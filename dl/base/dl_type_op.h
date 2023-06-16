@@ -1,0 +1,34 @@
+/**
+* @file		dl_type_op.h
+* @brief	通用类型运算
+*
+*
+* @version	1.0
+* @author	lveyou
+* @date		23-06-16
+*
+* @note
+*/
+#pragma once
+
+#include "base/dl_type_def.h"
+
+namespace dl::TypeOperator
+{
+
+template<typename T, size_t N>
+constexpr std::array<T, N>& operator+=(std::array<T, N>& a, const std::array<T, N>& b)
+{
+	for (size_t i = 0; i < N; ++i)
+		a[i] += b[i];
+	return a;
+}
+
+template<typename T, size_t N>
+constexpr std::array<T, N> operator+(const std::array<T, N>& a, const std::array<T, N>& b)
+{
+	std::array<T, N> ret = a;
+	return ret += b;
+}
+
+}

@@ -1,0 +1,6 @@
+﻿cmake_minimum_required (VERSION 3.12)
+
+project ("dl")
+
+add_subdirectory ("dl")
+add_subdirectory ("dltest")

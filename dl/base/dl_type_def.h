@@ -1,0 +1,39 @@
+/**
+* @file		dl_type_def.h
+* @brief	通用类型定义
+*
+*
+* @version	1.0
+* @author	lveyou
+* @date		23-06-16
+*
+* @note		
+*/
+#pragma once
+
+#include <array>
+
+namespace dl
+{
+
+using real = float;
+
+using Point0 = std::array<int, 0>;
+using Point1 = std::array<int, 1>;
+using Point2 = std::array<int, 2>;
+using Point3 = std::array<int, 3>;
+using Point = Point2;
+
+using Point0U = std::array<unsigned, 0>;
+using Point1U = std::array<unsigned, 1>;
+using Point2U = std::array<unsigned, 2>;
+using Point3U = std::array<unsigned, 3>;
+using PointU = Point2U;
+
+using Position0 = std::array<real, 0>;
+using Position1 = std::array<real, 1>;
+using Position2 = std::array<real, 2>;
+using Position3 = std::array<real, 3>;
+using Position = Position2;
+
+}
