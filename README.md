@@ -1,7 +1,7 @@
-# cppeasy
+# dl
 
 #### 介绍
-让C++变得更简单
+C++ drawing library
 
 #### 软件架构
 软件架构说明
