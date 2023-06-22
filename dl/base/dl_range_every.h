@@ -1,0 +1,202 @@
+/**
+* @file		dl_range_every.h
+* @brief	范围操作
+*
+*
+* @version	1.0
+* @author	lveyou
+* @date		23-06-22
+*
+* @note		所有元素执行同一操作
+*/
+#pragma once
+
+#include <algorithm>
+#include <cmath>
+
+namespace dl
+{
+namespace Every
+{
+/**
+* @brief 四舍五入
+*/
+template<typename C>
+void Round(C& c)
+{
+	for (auto& iter : c)
+		iter = std::round(iter);
+}
+template<typename C>
+[[nodiscard]]
+C Round(const C& c)
+{
+	C ret = c;
+	Round(ret);
+	return ret;
+}
+
+
+/**
+* @brief 取下界
+*/
+template<typename C>
+void Floor(C& c)
+{
+	for (auto& iter : c)
+		iter = std::floor(iter);
+}
+template<typename C>
+[[nodiscard]]
+C Floor(const C& c)
+{
+	C ret = c;
+	Floor(ret);
+	return ret;
+}
+/**
+* @brief 取上界
+*/
+template<typename C>
+void Ceil(C& c)
+{
+	for (auto& iter : c)
+		iter = std::ceil(iter);
+}
+template<typename C>
+[[nodiscard]]
+C Ceil(const C& c)
+{
+	C ret = c;
+	Ceil(ret);
+	return ret;
+}
+
+/**
+* @brief 取闭区间
+*/
+template<typename C, typename T>
+constexpr void Clamp(C& c, const T& v_min, const T& v_max)
+{
+	for (auto& iter : c)
+		iter = std::clamp(iter, v_min, v_max);
+}
+template<typename C, typename T>
+[[nodiscard]]
+constexpr C Clamp(const C& c, const T& v_min, const T& v_max)
+{
+	C ret = c;
+	Clamp(ret, v_min, v_max);
+	return ret;
+}
+
+/**
+* @brief 取[0, 1]
+*/
+template<typename C>
+void Saturate(C& c)
+{
+	for (auto& iter : c)
+		iter = saturate(iter);
+}
+template<typename C>
+[[nodiscard]]
+C Saturate(const C& c)
+{
+	C ret = c;
+	Saturate(ret);
+	return ret;
+}
+
+/**
+* @brief 取绝对值
+*/
+template<typename C>
+void Abs(C& c)
+{
+	for (auto& iter : c)
+		iter = std::abs(iter);
+}
+template<typename C>
+[[nodiscard]]
+C Abs(const C& c)
+{
+	C ret = c;
+	Abs(ret);
+	return ret;
+}
+
+
+/**
+* @brief 判断容器所有元素都等于某值
+* @param[in] c 操作的容器
+* @param[in] v 要比较的值
+*/
+template<typename C, typename V>
+bool Equal(const C& c, const V& v)
+{
+	for (auto& iter : c)
+	{
+		if (iter != v)
+			return false;
+	}
+	return true;
+}
+
+
+template<typename C>
+bool Zero(const C& c)
+{
+	return Equal(c, 0);
+}
+
+/**
+	* @brief 移除容器所有元素都等于某值
+	* @param[in] c 操作的容器
+	* @param[in] v 要比较的值
+*/
+template<typename C, typename V>
+C Erase(const C& c, const V& v)
+{
+	C ret;
+	for (auto& iter : c)
+	{
+		if (iter != v)
+			ret.push_back(iter);
+	}
+	return ret;
+}
+
+/**
+* @brief 替换容器所有元素都等于某值
+* @param[in] c 操作的容器
+* @param[in] v 要替换的值
+* @param[in] v_new 新值
+*/
+template<typename C, typename V>
+void Replace(C& c, const V& v, const V& v_new)
+{
+	for (auto& iter : c)
+	{
+		if (iter == v)
+			iter = v_new;
+	}
+}
+
+/**
+* @brief 对容器每个元素进行delete操作
+* @param[in] c 操作的容器
+* @param[in] clear 为真时调用clear
+*/
+template<typename C>
+void Delete(C& c, bool clear = true)
+{
+	for (auto& iter : c)
+	{
+		delete iter;
+	}
+	if (clear)
+		c.clear();
+}
+}
+}

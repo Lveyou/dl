@@ -1,6 +1,6 @@
 /**
 * @file		dl_type.h
-* @brief	通用类型
+* @brief	閫氱敤绫诲瀷
 *
 *
 * @version	1.0
