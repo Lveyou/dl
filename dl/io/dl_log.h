@@ -18,7 +18,7 @@
 
 #include "dl_platform.h"
 
-#ifdef DL_PLATFORM_WIN32
+#if (DL_PLATFORM == DL_PLATFORM_WIN32)
 #include <stacktrace>
 #include <format>
 #include <windows.h>

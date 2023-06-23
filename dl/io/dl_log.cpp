@@ -20,8 +20,16 @@ void log(std::string_view str, const std::source_location location /*= std::sour
 		s += std::to_string(std::stacktrace::current());
 	}
 	std::cout << s << std::endl;
-	OutputDebugString(s.c_str());
-	OutputDebugString("\n");
+
+	// 转为wstring再输出
+	DWORD len = MultiByteToWideChar(CP_UTF8, NULL, s.c_str(), -1, 0, 0);
+	std::wstring wcs;
+	wcs.resize(len);
+	MultiByteToWideChar(CP_UTF8, NULL, s.c_str(), -1, wcs.data(), len);
+	wcs.pop_back();
+
+	OutputDebugStringW(wcs.c_str());
+	OutputDebugStringW(L"\n");
 }
 #endif
 

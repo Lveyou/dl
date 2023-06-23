@@ -13,6 +13,21 @@
 
 namespace dl
 {
-void initEngine();
-void releaseEngine();
+void InitEngine();
+void ReleaseEngine();
+
+class SystemImp;
+class System
+{
+public:
+	System();
+	~System();
+	/**
+	* @brief 创建窗口 并进入 游戏循环
+	*/
+	void Start();
+private:
+	SystemImp* _imp;
+};
+extern System* g_system;
 }

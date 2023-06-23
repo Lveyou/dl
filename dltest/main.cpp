@@ -9,7 +9,7 @@ using namespace dl;
 
 int main()
 {
-	initEngine();
+	InitEngine();
 
 	log("hello dl!");
 	log("中文");
@@ -22,6 +22,8 @@ int main()
 
 	log(to_string(d));
 
-	releaseEngine();
+	g_system->Start();
+
+	ReleaseEngine();
 	return 0;
 }
