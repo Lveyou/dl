@@ -1,6 +1,5 @@
 ﻿cmake_minimum_required (VERSION 3.12)
 project ("dltest")
-#add_compile_options("/utf-8")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/source-charset:utf-8>")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:utf-8>")
 
@@ -11,13 +10,13 @@ message(${PROJECT_SOURCE_DIR})
 
 # 添加源、设置可执行文件
 aux_source_directory(${PROJECT_SOURCE_DIR} SRC_LIST_TEST)
-add_executable (dltest ${SRC_LIST_TEST})
+add_executable (${PROJECT_NAME} ${SRC_LIST_TEST})
 
 # 自头文件
 #include_directories(${PROJECT_SOURCE_DIR}/dl)
 #link_directories(${PROJECT_BINARY_DIR}/dl)
 
-set_property(TARGET dltest PROPERTY CXX_STANDARD 23)
+set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD 23)
 
 
 # dl库

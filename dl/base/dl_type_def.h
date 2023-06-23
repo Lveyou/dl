@@ -15,9 +15,6 @@
 
 namespace dl
 {
-
-using real = float;
-
 using Point0 = std::array<int, 0>;
 using Point1 = std::array<int, 1>;
 using Point2 = std::array<int, 2>;
@@ -30,10 +27,49 @@ using Point2U = std::array<unsigned, 2>;
 using Point3U = std::array<unsigned, 3>;
 using PointU = Point2U;
 
+
+using real = float;
 using Position0 = std::array<real, 0>;
 using Position1 = std::array<real, 1>;
 using Position2 = std::array<real, 2>;
 using Position3 = std::array<real, 3>;
 using Position = Position2;
+
+using real_time = float;
+
+inline real operator""_r(long double r)
+{
+	return static_cast<real>(r);
+}
+inline real operator""_r(unsigned long long r)
+{
+	return static_cast<real>(r);
+}
+inline real_time operator""_rt(long double r)
+{
+	return static_cast<real_time>(r);
+}
+inline real_time operator""_rt(unsigned long long r)
+{
+	return static_cast<real_time>(r);
+}
+
+template<typename T, typename T1>
+constexpr T1 frac(const T& n, const T& d)
+{
+	return static_cast<T1>(n) / static_cast<T1>(d);
+}
+
+template<typename T>
+real frac_r(T x, T y)
+{
+	return frac<T, real>(x, y);
+}
+template<typename T>
+real_time frac_rt(T x, T y)
+{
+	return frac<T, real_time>(x, y);
+}
+
 
 }

@@ -3,9 +3,14 @@
 #include "dl_io.h"
 #include "dl_string.h"
 #include "dl_system.h"
+#include "dl_time.h"
 
 using namespace dl;
 
+void Run()
+{
+	log(std::to_string(g_time->GetFPS()));
+}
 
 int main()
 {
@@ -22,6 +27,7 @@ int main()
 
 	log(to_string(d));
 
+	g_system->SetFuncRun(Run);
 	g_system->Start();
 
 	ReleaseEngine();

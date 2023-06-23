@@ -1,5 +1,6 @@
 #include "dl_system.h"
 #include "io/dl_log.h"
+#include "dl_time.h"
 
 #include <GLFW/glfw3.h>
 
@@ -13,12 +14,14 @@ void InitEngine()
 	system("chcp 65001");
 #endif
 	g_log = new LogSystem;
+	g_time = new Time;
 	g_system = new System;
 }
 
 void ReleaseEngine()
 {
 	delete g_system;
+	delete g_time;
 	delete g_log;
 }
 
@@ -77,7 +80,9 @@ static void CallbackMouseButton(GLFWwindow* window, int button, int action, int 
 	//g_input->_set_key_mouse(button, action);
 }
 
-System::System()
+System::System() :
+	_funcInit{ nullptr },
+	_funcRun{ nullptr }
 {
 	_imp = new SystemImp;
 }
@@ -130,7 +135,7 @@ void System::Start()
 	//g_factory->_init_defualt_res();
 	//g_audio->_init_path();
 	//g_ui->_resize(param._size);//初始化ui大小
-	//if (_funcInit) _funcInit();//初始化函数
+	if (_funcInit) _funcInit();//初始化函数
 	//g_factory->_save_cache();
 	//g_vk->InitSecond();//依赖用户加载的资源
 	//-----------------游戏循环-----------------------
@@ -142,7 +147,7 @@ void System::Start()
 		//g_physics->Update();//计算物理
 
 		//g_ui->_run(LogicType::UPDATE);
-		//if (_funcRun) _funcRun();//帧函数
+		if (_funcRun) _funcRun();//帧函数
 		//g_ui->_run(LogicType::RENDER);
 		//-----------------vk------------------
 		//vector<VK::DrawCall> list_dc;
@@ -150,7 +155,7 @@ void System::Start()
 		//g_vk->Update(list_dc, list_dc_translucent);
 		//g_vk->Render(_imp->_window, list_dc, list_dc_translucent);
 		////
-		//g_time->_update();//计时
+		g_time->_update();//计时
 	}
 	//----------------资源释放------------------------
 	//g_vk->Release();
