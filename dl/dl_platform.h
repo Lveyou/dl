@@ -6,14 +6,23 @@
 * @author	lveyou
 * @date		23-06-23
 *
-* @note
+* @note		必须使用 DL_PLATFORM ==  DL_PLATFORM_WIN32
+			来判断，避免未包含头文件引起误判
 */
 #pragma once
 
+#define DL_PLATFORM_WIN32 0
+#define DL_PLATFORM_LINUX 1
+#define DL_PLATFORM_ERROR -1
+
+#define DL_PLATFORM DL_PLATFORM_ERROR
+
 #ifdef _WIN32
-#define DL_PLATFORM_WIN32
+#undef	DL_PLATFORM
+#define	DL_PLATFORM DL_PLATFORM_WIN32
 #endif
 
 #ifdef __linux__
-#define DL_PLATFORM_LINUX
+#undef	DL_PLATFORM
+#define	DL_PLATFORM DL_PLATFORM_LINUX
 #endif

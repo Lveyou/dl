@@ -1,6 +1,7 @@
 ﻿cmake_minimum_required (VERSION 3.12)
 
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/source-charset:utf-8>")
+add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:utf-8>")
 #add_compile_options("/utf-8")
 
 # 将源代码添加到此项目的可执行文件。

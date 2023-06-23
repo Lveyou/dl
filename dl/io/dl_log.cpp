@@ -4,7 +4,7 @@ namespace dl
 {
 LogSystem* g_log = nullptr;
 
-#ifdef DL_PLATFORM_WIN32
+#if (DL_PLATFORM == DL_PLATFORM_WIN32)
 void log(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
 {
 	const LogSystem::Setting& setting = g_log->GetSetting();
@@ -26,7 +26,7 @@ void log(std::string_view str, const std::source_location location /*= std::sour
 #endif
 
 
-#ifdef DL_PLATFORM_LINUX
+#if (DL_PLATFORM == DL_PLATFORM_LINUX)
 void log(std::string_view str)
 {
 	std::cout << str << std::endl;

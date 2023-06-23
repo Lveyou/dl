@@ -1,6 +1,6 @@
 /**
 * @file		dl_system.h
-* @brief	ÒýÇæÖ÷ÏµÍ³
+* @brief	å¼•æ“Žä¸»ç³»ç»Ÿ
 *
 *
 * @version	1.0

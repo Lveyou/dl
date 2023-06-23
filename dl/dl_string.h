@@ -10,7 +10,7 @@
 * @note
 */
 #pragma once
-#ifdef DL_PLATFORM_WIN32
+#if (DL_PLATFORM == DL_PLATFORM_WIN32)
 #include <format>
 #endif
 #include <array>
@@ -35,7 +35,7 @@ std::string to_string(const std::array<T, N>& arr, std::string_view delimiter = 
 	return ret;
 }
 
-#ifdef DL_PLATFORM_WIN32
+#if (DL_PLATFORM == DL_PLATFORM_WIN32)
 /**
 * @brief array的format特化
 * @note 
