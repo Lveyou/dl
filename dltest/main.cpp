@@ -27,6 +27,7 @@ int main()
 
 	log(to_string(d));
 
+	g_time->SetFPS(60);
 	g_system->SetFuncRun(Run);
 	g_system->Start();
 

@@ -61,14 +61,14 @@ constexpr T1 frac(const T& n, const T& d)
 }
 
 template<typename T>
-real frac_r(T x, T y)
+real frac_r(const T& n, const T& d)
 {
-	return frac<T, real>(x, y);
+	return frac<T, real>(n, d);
 }
 template<typename T>
-real_time frac_rt(T x, T y)
+real_time frac_rt(const T& n, const T& d)
 {
-	return frac<T, real_time>(x, y);
+	return frac<T, real_time>(n, d);
 }
 
 

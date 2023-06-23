@@ -24,7 +24,6 @@ public:
 	Time() :
 		_delta{ 0 },
 		_fps{ 0 },
-		_deltaExpect{ frac_rt(1, 60) },
 		_fpsExpect{ 60 },
 		_countSec{ 0 },
 		_countFrame{ 0 }
@@ -32,6 +31,7 @@ public:
 		_start = std::chrono::high_resolution_clock::now();
 		_last = _start;
 		_delta = 0;
+		_cacl_expect();
 	}
 	/**
 	* @brief 返回帧间隔
@@ -53,10 +53,7 @@ public:
 	void SetFPS(unsigned fps)
 	{
 		_fpsExpect = fps;
-		if (_fpsExpect)
-			_deltaExpect = 1_rt / _fpsExpect;
-		else
-			_deltaExpect = 0;
+		_cacl_expect();
 	}
 	/**
 	* @brief 返回游戏运行累计时间
@@ -100,11 +97,18 @@ private:
 	real_time _countSec;		//时间计数（用于fps计算）
 	unsigned _countFrame;		//帧计数（用于fps计算）
 
+	std::chrono::nanoseconds _deltaExpectNS;
+
 	std::chrono::high_resolution_clock::time_point _start;//起始时间
 	std::chrono::high_resolution_clock::time_point _last;//上帧时间
 
 	//帧末尾，计算这一帧花费时间（但是下一帧才访问到）
 	void _update();
+
+	// 根据期望fps计算期望delta
+	void _cacl_expect();
+	// 控制帧率
+	void _sleep();
 };
 extern Time* g_time;
 }

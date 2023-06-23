@@ -4,6 +4,10 @@
 
 #include <GLFW/glfw3.h>
 
+#if (DL_PLATFORM == DL_PLATFORM_WIN32)
+#pragma comment(lib, "Winmm.lib")
+#endif
+
 namespace dl
 {
 System* g_system = nullptr;
@@ -139,8 +143,12 @@ void System::Start()
 	//g_factory->_save_cache();
 	//g_vk->InitSecond();//依赖用户加载的资源
 	//-----------------游戏循环-----------------------
+#if (DL_PLATFORM == DL_PLATFORM_WIN32)
+	timeBeginPeriod(1);
+#endif
 	while (!glfwWindowShouldClose(_imp->_window))
 	{
+
 		//g_input->_update();//覆盖旧状态
 		glfwPollEvents();
 
@@ -155,6 +163,8 @@ void System::Start()
 		//g_vk->Update(list_dc, list_dc_translucent);
 		//g_vk->Render(_imp->_window, list_dc, list_dc_translucent);
 		////
+
+		g_time->_sleep();// 延时
 		g_time->_update();//计时
 	}
 	//----------------资源释放------------------------
@@ -162,6 +172,9 @@ void System::Start()
 	//Imp::DeleteEngine();
 	glfwDestroyWindow(_imp->_window);
 	glfwTerminate();
+#if (DL_PLATFORM == DL_PLATFORM_WIN32)
+	timeEndPeriod(1);
+#endif
 }
 
 }

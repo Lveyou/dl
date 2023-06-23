@@ -71,5 +71,34 @@ void Time::_update()
 	}
 }
 
+void Time::_cacl_expect()
+{
+	if (_fpsExpect)
+		_deltaExpect = 1_rt / _fpsExpect;
+	else
+		_deltaExpect = 0;
+	_deltaExpectNS = (std::chrono::microseconds)(int)(_deltaExpect * 1000000);
+}
+
+void Time::_sleep()
+{
+	using namespace std::chrono;
+	if (_fpsExpect == 0)
+		;
+	else
+	{
+		steady_clock::time_point t_expect = _last + _deltaExpectNS;
+
+		nanoseconds st = t_expect - high_resolution_clock::now();
+		if (st > 1100us)
+			std::this_thread::sleep_for(st - 1000us);
+
+		while (t_expect - high_resolution_clock::now() > 100us)
+		{
+			
+		}
+	}
+}
+
 }
 
