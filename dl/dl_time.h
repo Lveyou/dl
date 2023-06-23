@@ -11,6 +11,7 @@
 */
 #pragma once
 
+#include <string>
 #include <chrono>
 #include "dl_type.h"
 

@@ -1,4 +1,5 @@
 #include "dl_time.h"
+#include <thread>
 #include <fmt/format.h>
 #include "io/dl_log.h"
 
@@ -87,13 +88,13 @@ void Time::_sleep()
 		;
 	else
 	{
-		steady_clock::time_point t_expect = _last + _deltaExpectNS;
+		high_resolution_clock::time_point t_expect = _last + _deltaExpectNS;
 
 		nanoseconds st = t_expect - high_resolution_clock::now();
 		if (st > 1100us)
 			std::this_thread::sleep_for(st - 1000us);
 
-		while (t_expect - high_resolution_clock::now() > 100us)
+		while (t_expect - high_resolution_clock::now() > 50us)
 		{
 			
 		}
