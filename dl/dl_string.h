@@ -10,8 +10,10 @@
 * @note
 */
 #pragma once
-
+#ifdef DL_PLATFORM_WIN32
 #include <format>
+#endif
+#include <array>
 #include <string>
 
 namespace dl
@@ -33,6 +35,7 @@ std::string to_string(const std::array<T, N>& arr, std::string_view delimiter = 
 	return ret;
 }
 
+#ifdef DL_PLATFORM_WIN32
 /**
 * @brief array的format特化
 * @note 
@@ -60,4 +63,5 @@ struct std::formatter<std::array<T, N>, CharT> : std::formatter<std::string, Cha
 				std::format("{}, {}, {}, {}", t[0], t[1], t[2], t[3]), fc);
 	}
 };
+#endif
 }

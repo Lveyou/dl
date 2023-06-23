@@ -4,6 +4,7 @@ namespace dl
 {
 LogSystem* g_log = nullptr;
 
+#ifdef DL_PLATFORM_WIN32
 void log(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
 {
 	const LogSystem::Setting& setting = g_log->GetSetting();
@@ -19,11 +20,19 @@ void log(std::string_view str, const std::source_location location /*= std::sour
 		s += std::to_string(std::stacktrace::current());
 	}
 	std::cout << s << std::endl;
-#ifdef DL_PLATFORM_WIN32
 	OutputDebugString(s.c_str());
 	OutputDebugString("\n");
-#endif
 }
+#endif
+
+
+#ifdef DL_PLATFORM_LINUX
+void log(std::string_view str)
+{
+	std::cout << str << std::endl;
+}
+#endif
+
 
 }
 

@@ -14,6 +14,6 @@
 #define DL_PLATFORM_WIN32
 #endif
 
-#ifdef _linux
+#ifdef __linux__
 #define DL_PLATFORM_LINUX
 #endif

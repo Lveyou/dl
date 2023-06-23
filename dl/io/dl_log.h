@@ -14,8 +14,10 @@
 #include <string_view>
 #include <iostream>
 #include <source_location>
+#ifdef DL_PLATFORM_WIN32
 #include <stacktrace>
 #include <format>
+#endif
 #include <stack>
 
 #include "dl_platform.h"
@@ -50,7 +52,13 @@ extern LogSystem* g_log;
 /**
 * @brief 输出日志
 */
+#ifdef DL_PLATFORM_WIN32
 void log(std::string_view str,
 	const std::source_location location = std::source_location::current());
+#endif
+
+#ifdef DL_PLATFORM_LINUX
+void log(std::string_view str);
+#endif
 
 }
