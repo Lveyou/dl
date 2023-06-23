@@ -1,13 +1,23 @@
 ﻿cmake_minimum_required (VERSION 3.12)
-
+project ("dltest")
 add_compile_options("/utf-8")
 
-# 将源代码添加到此项目的可执行文件。
-aux_source_directory(${PROJECT_SOURCE_DIR}/dltest/ SRC_LIST)
-add_executable (dltest ${SRC_LIST})
 
-include_directories(${PROJECT_SOURCE_DIR}/dl)
+# dl目录
+message(${CMAKE_SOURCE_DIR})
+# dltest 目录
+message(${PROJECT_SOURCE_DIR})
 
+# 添加源、设置可执行文件
+aux_source_directory(${PROJECT_SOURCE_DIR} SRC_LIST_TEST)
+add_executable (dltest ${SRC_LIST_TEST})
 
-set_property(TARGET dltest PROPERTY CXX_STANDARD 20)
+# 自头文件
+#include_directories(${PROJECT_SOURCE_DIR}/dl)
+#link_directories(${PROJECT_BINARY_DIR}/dl)
 
+# dl库
+include_directories(${CMAKE_SOURCE_DIR}/dl)
+target_link_libraries(${PROJECT_NAME} dl)
+
+set_property(TARGET dltest PROPERTY CXX_STANDARD 23)

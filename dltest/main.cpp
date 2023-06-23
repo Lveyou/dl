@@ -2,14 +2,17 @@
 #include "dl_range.h"
 #include "dl_io.h"
 #include "dl_string.h"
+#include "dl_system.h"
 
 using namespace dl;
 
 
-
-
 int main()
 {
+	initEngine();
+
+	log("hello dl!");
+	log("中文");
 	constexpr Point a{100, 100};
 	constexpr Point b{200, 200};
 
@@ -18,5 +21,7 @@ int main()
 	constexpr Point d = Every::Clamp(c, 120, 150);
 
 	log(to_string(d));
+
+	releaseEngine();
 	return 0;
 }

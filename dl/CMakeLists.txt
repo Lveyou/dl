@@ -3,9 +3,13 @@
 add_compile_options("/utf-8")
 
 # 将源代码添加到此项目的可执行文件。
-aux_source_directory(${PROJECT_SOURCE_DIR}/dl/base SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl/base SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl/io SRC_LIST)
 add_library (dl ${SRC_LIST})
 
+# 自包含头文件
+include_directories(${CMAKE_SOURCE_DIR}/dl)
 
-set_property(TARGET dl PROPERTY CXX_STANDARD 20)
+set_property(TARGET dl PROPERTY CXX_STANDARD 23)
 
