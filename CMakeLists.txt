@@ -2,7 +2,7 @@
 
 project ("dl")
 
-
+add_subdirectory ("third/fmt")
 add_subdirectory ("third/glfw")
 add_subdirectory ("dl")
 add_subdirectory ("dltest")

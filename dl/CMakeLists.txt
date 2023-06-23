@@ -15,5 +15,7 @@ include_directories(${CMAKE_SOURCE_DIR}/dl)
 
 set_property(TARGET dl PROPERTY CXX_STANDARD 23)
 
+# fmt
+target_link_libraries(${PROJECT_NAME} PRIVATE fmt)
 # glfw
 target_link_libraries(${PROJECT_NAME} PRIVATE glfw)

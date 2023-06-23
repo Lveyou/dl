@@ -20,9 +20,10 @@
 
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 #include <stacktrace>
-#include <format>
 #include <windows.h>
 #endif
+
+#include <fmt/format.h>
 
 namespace dl
 {

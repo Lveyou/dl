@@ -17,8 +17,12 @@ add_executable (dltest ${SRC_LIST_TEST})
 #include_directories(${PROJECT_SOURCE_DIR}/dl)
 #link_directories(${PROJECT_BINARY_DIR}/dl)
 
+set_property(TARGET dltest PROPERTY CXX_STANDARD 23)
+
+
 # dl库
 include_directories(${CMAKE_SOURCE_DIR}/dl)
 target_link_libraries(${PROJECT_NAME} dl)
 
-set_property(TARGET dltest PROPERTY CXX_STANDARD 23)
+# fmt
+include_directories(${CMAKE_SOURCE_DIR}/third/fmt/include)

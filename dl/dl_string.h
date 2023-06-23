@@ -10,15 +10,13 @@
 * @note
 */
 #pragma once
-#if (DL_PLATFORM == DL_PLATFORM_WIN32)
-#include <format>
-#endif
 #include <array>
 #include <string>
 
+#include <fmt/core.h>
+
 namespace dl
 {
-
 /**
 * @brief array通用toString
 */
@@ -36,33 +34,33 @@ std::string to_string(const std::array<T, N>& arr, std::string_view delimiter = 
 	return ret;
 }
 
-#if (DL_PLATFORM == DL_PLATFORM_WIN32)
-/**
-* @brief array的format特化
-* @note 
-*/
-template<typename T, size_t N, typename CharT>
-struct std::formatter<std::array<T, N>, CharT> : std::formatter<std::string, CharT>
-{
-	template <typename FormatParseContext>
-	auto parse(FormatParseContext& pc)
-	{
-		return pc.end();
-	}
-
-	template<typename FormatContext>
-	auto format(array<T, N> t, FormatContext& fc)
-	{
-		if constexpr (N == 2)
-			return std::formatter<std::string, CharT>::format(
-				std::format("{}, {}", t[0], t[1]), fc);
-		if constexpr (N == 3)
-			return std::formatter<std::string, CharT>::format(
-				std::format("{}, {}, {}", t[0], t[1], t[2]), fc);
-		if constexpr (N == 4)
-			return std::formatter<std::string, CharT>::format(
-				std::format("{}, {}, {}, {}", t[0], t[1], t[2], t[3]), fc);
-	}
-};
-#endif
+//#if (DL_PLATFORM == DL_PLATFORM_WIN32)
+///**
+//* @brief array的format特化
+//* @note 
+//*/
+//template<typename T, size_t N, typename CharT>
+//struct std::formatter<std::array<T, N>, CharT> : std::formatter<std::string, CharT>
+//{
+//	template <typename FormatParseContext>
+//	auto parse(FormatParseContext& pc)
+//	{
+//		return pc.end();
+//	}
+//
+//	template<typename FormatContext>
+//	auto format(array<T, N> t, FormatContext& fc)
+//	{
+//		if constexpr (N == 2)
+//			return std::formatter<std::string, CharT>::format(
+//				std::format("{}, {}", t[0], t[1]), fc);
+//		if constexpr (N == 3)
+//			return std::formatter<std::string, CharT>::format(
+//				std::format("{}, {}, {}", t[0], t[1], t[2]), fc);
+//		if constexpr (N == 4)
+//			return std::formatter<std::string, CharT>::format(
+//				std::format("{}, {}, {}, {}", t[0], t[1], t[2], t[3]), fc);
+//	}
+//};
+//#endif
 }

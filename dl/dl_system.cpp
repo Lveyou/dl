@@ -100,7 +100,7 @@ void System::Start()
 	//glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);//设置窗口禁止修改大小
 
 	_imp->_monitor = glfwGetPrimaryMonitor();
-	log(std::format("当前显示器：{}", glfwGetMonitorName(_imp->_monitor)));
+	log(fmt::format("当前显示器：{}", glfwGetMonitorName(_imp->_monitor)));
 
 	_imp->_window = glfwCreateWindow((int)800, (int)600,
 		"dltest", nullptr, nullptr);

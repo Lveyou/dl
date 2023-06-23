@@ -11,7 +11,7 @@ void log(std::string_view str, const std::source_location location /*= std::sour
 	std::string s;
 	if (setting._bSourceLocation)
 	{
-		s += std::format("{}({}): ",
+		s += fmt::format("{}({}): ",
 			location.file_name(), location.line());
 	}
 	s += str;
