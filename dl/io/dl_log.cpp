@@ -21,7 +21,7 @@ void log(std::string_view str, const std::source_location location /*= std::sour
 	}
 	std::cout << s << std::endl;
 
-	// ×ªÎªwstringÔÙÊä³ö
+	// è½¬ä¸ºwstringå†è¾“å‡º
 	DWORD len = MultiByteToWideChar(CP_UTF8, NULL, s.c_str(), -1, 0, 0);
 	std::wstring wcs;
 	wcs.resize(len);
