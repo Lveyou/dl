@@ -7,6 +7,7 @@ add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:utf-8>")
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/base SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/io SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl/math SRC_LIST)
 add_library (${PROJECT_NAME} ${SRC_LIST})
 
 # 自包含头文件
@@ -18,3 +19,7 @@ set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD 23)
 target_link_libraries(${PROJECT_NAME} PRIVATE fmt)
 # glfw
 target_link_libraries(${PROJECT_NAME} PRIVATE glfw)
+# vulkan
+find_package(Vulkan REQUIRED)
+include_directories(${Vulkan_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME} PRIVATE ${Vulkan_LIBRARIES})

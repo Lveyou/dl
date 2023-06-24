@@ -1,6 +1,7 @@
 #include "dl_system.h"
 #include "io/dl_log.h"
 #include "dl_time.h"
+#include "vk/dl_vk.h"
 
 #include <GLFW/glfw3.h>
 
@@ -134,7 +135,7 @@ void System::Start()
 	//设置鼠标按键回调
 	glfwSetMouseButtonCallback(_imp->_window, CallbackMouseButton);
 	//------------------创建VK------------------------
-	//g_vk = new VK(_imp->_window);
+	g_vk = new VK(_imp->_window);
 	//g_factory->_init_path();
 	//g_factory->_init_defualt_res();
 	//g_audio->_init_path();

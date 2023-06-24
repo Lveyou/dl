@@ -1,6 +1,6 @@
 /**
 * @file		dl_algorithm.h
-* @brief	Ëã·¨
+* @brief	ç®—æ³•
 *
 *
 * @version	1.0
@@ -11,11 +11,14 @@
 */
 #pragma once
 
+#include <algorithm>
+#include <cassert>
+#include "dl_range.h"
 
 namespace dl
 {
 	/**
-	* @brief ÏŞÖÆÊıÖµµ½ [0, 1]
+	* @brief é™åˆ¶æ•°å€¼åˆ° [0, 1]
 	*/
 	template<typename T>
 	constexpr T saturate(const T& x)
@@ -24,7 +27,7 @@ namespace dl
 	}
 
 	/**
-	* @brief ÊÇ·ñÊıÖµÔÚ[0, 1]
+	* @brief æ˜¯å¦æ•°å€¼åœ¨[0, 1]
 	*/
 	template<typename T>
 	constexpr T is_saturate(const T& x)
@@ -33,10 +36,10 @@ namespace dl
 	}
 
 	/**
-	* @brief ÏòÁ¿²æ³Ë
+	* @brief å‘é‡å‰ä¹˜
 	*/
 	template<typename T>
-	constexpr array<T, 3> cross(const array<T, 3>& a, const array<T, 3>& b)
+	constexpr std::array<T, 3> cross(const std::array<T, 3>& a, const std::array<T, 3>& b)
 	{
 		return {
 			a[1] * b[2] - a[2] * b[1],
@@ -45,13 +48,13 @@ namespace dl
 	}
 
 
-	//! ¶ÔÈİÆ÷ÈÎÒâÔªËØµÄÅĞ¶Ï
+	//! å¯¹å®¹å™¨ä»»æ„å…ƒç´ çš„åˆ¤æ–­
 	namespace Any
 	{
 		/**
-		* @brief ÅĞ¶ÏÈİÆ÷ÈÎÒâÔªËØµÈÓÚÄ³Öµ
-		* @param[in] container ²Ù×÷µÄÈİÆ÷
-		* @param[in] v Òª±È½ÏµÄÖµ
+		* @brief åˆ¤æ–­å®¹å™¨ä»»æ„å…ƒç´ ç­‰äºæŸå€¼
+		* @param[in] container æ“ä½œçš„å®¹å™¨
+		* @param[in] v è¦æ¯”è¾ƒçš„å€¼
 		*/
 		template<typename C, typename V>
 		bool Equal(const C& container, const V& v)
@@ -72,9 +75,9 @@ namespace dl
 		}
 
 		/**
-			* @brief ÅĞ¶ÏÈİÆ÷ÈÎÒâÔªËØÂú×ãÌõ¼ş
-			* @param[in] container ²Ù×÷µÄÈİÆ÷
-			* @param[in] func Ìõ¼ş
+			* @brief åˆ¤æ–­å®¹å™¨ä»»æ„å…ƒç´ æ»¡è¶³æ¡ä»¶
+			* @param[in] container æ“ä½œçš„å®¹å™¨
+			* @param[in] func æ¡ä»¶
 		*/
 		template<typename C, typename F>
 		bool Yes(const C& container, F func)
@@ -87,156 +90,9 @@ namespace dl
 			return false;
 		}
 	}
-
-	//! ¶ÔÈİÆ÷Ã¿¸öÔªËØµ¥¶ÀµÄ²Ù×÷£¨¶à¶Ô¶àµÄ¹ØÏµ£©
-	namespace Each
-	{
-		/**
-		* @brief È¡Á½Õß×îĞ¡ÖµÎªĞÂÔªËØ
-		* @note ÀàĞÍ³¤¶ÈÒ»ÖÂ£¬ËùÒÔÓÃarray
-		*/
-		template<typename T, size_t N>
-		array<T, N> Min(const array<T, N>& a, const array<T, N>& b)
-		{
-			array<T, N> ret;
-			for (size_t i = 0; i < N; ++i)
-			{
-				ret[i] = std::min(a[i], b[i]);
-			}
-			return ret;
-		}
-
-		/**
-		* @brief ÏŞÖÆÔªËØµ½ Ç°±Õºó¿ªÇø¼ä£¨¹ı´ó×Ô¶¯¼õ1£©
-		* @note ²»ÄÜÊÇ¸¡µãĞÍ
-		*/
-		template<IsInteger T, size_t N>
-		array<T, N> Limit(const array<T, N>& a, const array<T, N>& b, const array<T, N>& c)
-		{
-			array<T, N> ret;
-			for (size_t i = 0; i < N; ++i)
-			{
-				if (a[i] < b[i])
-					ret[i] = b[i];
-				else if (a[i] >= c[i])
-					ret[i] = c[i] - 1;
-				else
-					ret[i] = a[i];
-			}
-			return ret;
-		}
-
-		/**
-		* @brief Ã¿¸öÔªËØ¶¼Ğ¡ÓÚ·µ»ØÕæ
-		* @note ÀàĞÍ³¤¶ÈÒ»ÖÂ£¬ËùÒÔÓÃarray
-		*/
-		template<typename T, size_t N>
-		constexpr bool Less(const array<T, N>& a, const array<T, N>& b)
-		{
-			for (size_t i = 0; i < N; ++i)
-			{
-				if (!(a[i] < b[i]))
-					return false;
-			}
-			return true;
-		}
-		/**
-		* @brief ÏßĞÔ²åÖµ
-		* @param[in] a ÈİÆ÷a
-		* @param[in] b ÈİÆ÷b
-		* @param[in] t ÏµÊı
-		*/
-		template<IsReal T, size_t N>
-		array<T, N> Lerp(const array<T, N>& a, const array<T, N>& b, T t)
-		{
-			array<T, N> ret;
-			for (size_t i = 0; i < N; ++i)
-			{
-				ret[i] = std::lerp(a[i], b[i], t);
-			}
-			return ret;
-		}
-
-		/**
-		* @brief ´«Èë2¸öÈİÆ÷£¬¶ÔÃ¿¸öÔªËØ½øĞĞÏßĞÔ²åÖµ
-		* @param[in] a ÈİÆ÷a
-		* @param[in] b ÈİÆ÷b
-		* @param[in] t ÏµÊı
-		* @param[in] func ¶Ô½á¹ûµÄ²Ù×÷£¨±ÈÈçround)
-		*/
-		template<typename T, size_t N, IsReal R>
-		array<T, N> Lerp(const array<T, N>& a, const array<T, N>& b, R t, R(*func)(R))
-		{
-			array<T, N> ret;
-			for (size_t i = 0; i < N; ++i)
-			{
-				ret[i] = (T)func(std::lerp((R)a[i], (R)b[i], t));
-			}
-			return ret;
-		}
-	}
-	//! ´ÓÈİÆ÷Ñ¡Ôñ1»òN¸öÔªËØ
-	namespace Pick
-	{
-
-		/**
-		* @brief ·µ»ØÈİÆ÷×î´óÖµ
-		* @param[in] container ²Ù×÷µÄÈİÆ÷
-		* @retval Îª¿ÕÊ±£¬·µ»ØÀàĞÍµÄ×îĞ¡Öµ
-		*/
-		template<typename C>
-		C::value_type Max(const C& container)
-		{
-			using V = C::value_type;
-			V ret = std::numeric_limits<V>::min();
-			for (auto& iter : container)
-			{
-				ret = max(ret, iter);
-			}
-			return ret;
-		}
-
-
-		/**
-		* @brief »ñÈ¡ÈİÆ÷ÔªËØ£¬Èç¹ûĞ¡ÁË£¬¾ÍÀ©Èİ
-		* @attention ¶ÔÒıÓÃÈ¡µØÖ·£¬²¢·ÇÔ­±¾ÒıÓÃ¶ÔÏóµÄµØÖ·
-		* @attention resize¿ÉÄÜµ¼ÖÂÖØ·ÖÅäÄÚ´æ£¬µ«²»»áĞŞ¸Ä¾ÉÔªËØÖµ
-		*/
-		template<typename T>
-		T& CreateIfEmpty(vector<T>& vec, size_t n)
-		{
-			if (n >= vec.size())
-				vec.resize(n + 1);
-			return vec[n];
-		}
-
-		/**
-		* @brief »ñÈ¡ÈİÆ÷ÔªËØ£¬Èç¹ûĞ¡ÁË£¬¾ÍÀ©Èİ
-		*/
-		template<typename T>
-		T* CreateIfEmpty(vector<T>* vec, size_t n)
-		{
-			if (n >= vec->size())
-				vec->resize(n + 1);
-			return &(*vec)[n];
-		}
-		/**
-		* @brief »ñÈ¡ÈİÆ÷ÔªËØ£¬Èç¹ûĞ¡ÁË£¬¾ÍÀ©Èİ
-		*/
-		template<typename T>
-		T& CreateIfEmpty(vector<vector<T>>& vec, size_t n0, size_t n1)
-		{
-			if (n0 >= vec.size())
-				vec.resize(n0 + 1);
-			return CreateIfEmpty(vec[n0], n1);
-		}
-
-
-	}
-
 	/**
-		* @brief ¶¯Ì¬ÀàĞÍÇ¿×ª
-		* @note ¼ÇµÃ´«ÈëÖ¸Õë½øĞĞ¶àÌ¬
+		* @brief åŠ¨æ€ç±»å‹å¼ºè½¬
+		* @note è®°å¾—ä¼ å…¥æŒ‡é’ˆè¿›è¡Œå¤šæ€
 	*/
 	template<typename T>
 	[[deprecated]]
@@ -247,10 +103,10 @@ namespace dl
 
 
 	/**
-	* @brief ÏŞÖÆµ½´óÓÚÄ³¸öÖµ£¬Èç¹ûĞŞ¸ÄÁËÔ­ÖµÔò·µ»Øtrue
+	* @brief é™åˆ¶åˆ°å¤§äºæŸä¸ªå€¼ï¼Œå¦‚æœä¿®æ”¹äº†åŸå€¼åˆ™è¿”å›true
 	*/
 	template<typename T, size_t N>
-	bool limit_bigger(array<T, N>& a, const array<T, N>& limit)
+	bool limit_bigger(std::array<T, N>& a, const std::array<T, N>& limit)
 	{
 		bool ret = false;
 		for (int i = 0; i != N; ++i)
@@ -268,9 +124,9 @@ namespace dl
 	//-------------------------------------------------------other-----------------------------------------
 
 	/**
-		* @brief ´ÓÈİÆ÷containerÖĞÒÆ³ı ×îºó Æ¥Åäµ½µÄaÔªËØ Ö®Ç°£¨°üº¬a£©µÄËùÓĞÔªËØ£¬Èç¹ûÃ»ÓĞÆ¥Åäµ½£¬ÔòÊ²Ã´¶¼²»×ö¡£
-		* @param container ²Ù×÷µÄÈİÆ÷
-		* @param[in] a ÒªÆ¥ÅäµÄÔªËØ
+		* @brief ä»å®¹å™¨containerä¸­ç§»é™¤ æœ€å åŒ¹é…åˆ°çš„aå…ƒç´  ä¹‹å‰ï¼ˆåŒ…å«aï¼‰çš„æ‰€æœ‰å…ƒç´ ï¼Œå¦‚æœæ²¡æœ‰åŒ¹é…åˆ°ï¼Œåˆ™ä»€ä¹ˆéƒ½ä¸åšã€‚
+		* @param container æ“ä½œçš„å®¹å™¨
+		* @param[in] a è¦åŒ¹é…çš„å…ƒç´ 
 		* @remarks {"data/image/cat.png", '/'} -> "cat.png"
 	*/
 	template<typename T, typename V>
@@ -281,14 +137,14 @@ namespace dl
 		if (iter != container.rend())
 			container.erase(container.begin(), iter.base());
 	}
-	//! ÒÆ³ıËã·¨
+	//! ç§»é™¤ç®—æ³•
 	namespace Erase
 	{
 		/**
-		* @brief ´ÓÈİÆ÷containerÖĞÒÆ³ı ×îºó Æ¥Åäµ½µÄaÔªËØ Ö®ºó£¨²»°üº¬a£©µÄËùÓĞÔªËØ£¬Èç¹ûÃ»ÓĞÆ¥Åäµ½£¬ÔòÊ²Ã´¶¼²»×ö¡£
-		* @param container ²Ù×÷µÄÈİÆ÷
-		* @param[in] a ÒªÆ¥ÅäµÄÔªËØ
-		* @retval ³É¹¦ÒÆ³ı·µ»Øtrue
+		* @brief ä»å®¹å™¨containerä¸­ç§»é™¤ æœ€å åŒ¹é…åˆ°çš„aå…ƒç´  ä¹‹åï¼ˆä¸åŒ…å«aï¼‰çš„æ‰€æœ‰å…ƒç´ ï¼Œå¦‚æœæ²¡æœ‰åŒ¹é…åˆ°ï¼Œåˆ™ä»€ä¹ˆéƒ½ä¸åšã€‚
+		* @param container æ“ä½œçš„å®¹å™¨
+		* @param[in] a è¦åŒ¹é…çš„å…ƒç´ 
+		* @retval æˆåŠŸç§»é™¤è¿”å›true
 		* @remarks {"data/image/cat.png", '.'} -> "data/image/cat."
 		*/
 		template<typename T, typename V>
@@ -301,7 +157,7 @@ namespace dl
 			return true;
 		}
 		/**
-		* @brief ´ÓÈİÆ÷aÖĞÒÆ³ı ´æÔÚÓÚÈİÆ÷bµÄÔªËØ
+		* @brief ä»å®¹å™¨aä¸­ç§»é™¤ å­˜åœ¨äºå®¹å™¨bçš„å…ƒç´ 
 		*/
 		template<typename T>
 		void Match(T& a, const T& b)
@@ -315,39 +171,13 @@ namespace dl
 			}
 		}
 	}
-	//! Ìî³äËã·¨
-	namespace Fill
-	{
-		/**
-		* @brief ÈİÆ÷containerÌî0
-		*/
-		template<typename T>
-		void Zero(T& container)
-		{
-			for (auto& iter : container)
-				iter = 0;
-		}
-
-		/**
-		* @brief Ìî³äÎªÍ¬Ò»Öµ
-		*/
-		template<typename T, size_t N>
-		array<T, N> All(const T& v)
-		{
-			array<T, N> ret;
-			for (auto& iter : ret)
-				iter = v;
-			return v;
-		}
-	}
-
-
+	
 
 	/**
-		* @brief ´ÓÈİÆ÷container²»¶ÏÈ¡³öµÚÒ»¸öÔªËØ£¬Ö´ĞĞ²Ù×÷
-		* @param container ²Ù×÷µÄÈİÆ÷
-		* @param[in] func ¶ÔÔªËØÖ´ĞĞµÄ²Ù×÷
-		* @note ½«ÈİÆ÷ÖÃ¿Õ¿ÉÒÔÖĞ¶ÏÖ´ĞĞ
+		* @brief ä»å®¹å™¨containerä¸æ–­å–å‡ºç¬¬ä¸€ä¸ªå…ƒç´ ï¼Œæ‰§è¡Œæ“ä½œ
+		* @param container æ“ä½œçš„å®¹å™¨
+		* @param[in] func å¯¹å…ƒç´ æ‰§è¡Œçš„æ“ä½œ
+		* @note å°†å®¹å™¨ç½®ç©ºå¯ä»¥ä¸­æ–­æ‰§è¡Œ
 	*/
 	template<PopFrontAble C, typename F>
 	void operate_front(C& container, F func)
@@ -361,14 +191,14 @@ namespace dl
 		}
 	}
 
-	//! ÀàËÆ×Ó´®µÄ²Ù×÷
+	//! ç±»ä¼¼å­ä¸²çš„æ“ä½œ
 	namespace Sub
 	{
 		/**
-		* @brief ×Ó´®Æ¥Åä
-		* @param a ÈİÆ÷a
-		* @param b ÈİÆ÷b
-		* @retval bÊÇaµÄ×Ó´®£¬Ôò·µ»Øtrue
+		* @brief å­ä¸²åŒ¹é…
+		* @param a å®¹å™¨a
+		* @param b å®¹å™¨b
+		* @retval bæ˜¯açš„å­ä¸²ï¼Œåˆ™è¿”å›true
 		*/
 		template<typename T>
 		bool IsSub(const T& a, const T& b)
@@ -377,8 +207,8 @@ namespace dl
 		}
 
 		/**
-		* @brief ×Ó´®Æ¥Åä
-		* @retval bÊÇaµÄ×Ó´®£¬²¢ÇÒÔÚÍ·²¿£¬Ôò·µ»Øtrue
+		* @brief å­ä¸²åŒ¹é…
+		* @retval bæ˜¯açš„å­ä¸²ï¼Œå¹¶ä¸”åœ¨å¤´éƒ¨ï¼Œåˆ™è¿”å›true
 		*/
 		template<typename T>
 		bool IsBegin(const T& a, const T& b)
@@ -399,62 +229,62 @@ namespace dl
 	}
 
 
-	//! ²éÕÒËã·¨
-	namespace Find
-	{
-		/**
-		* @brief find£¬·µ»ØÏÂ±ê
-		* @note Ê§°Ü·µ»Ø-1
-		*/
-		template<typename T, typename V>
-		size_t Index(const T& container, const V& v)
-		{
-			size_t size = container.size();
-			for (size_t i = 0; i < size; ++i)
-			{
-				if (container[i] == v)
-				{
-					return i;
-				}
-			}
-			return -1;
-		}
-		/**
-		* @brief find£¬·µ»ØÏÂ±ê
-		* @note Ê§°Ü·µ»Øy == size
-		*/
-		template<typename T, typename V>
-		array<size_t, 2> Index(const vector<vector<T>>& container, const V& v)
-		{
-			array<size_t, 2> ret{};
-			for (; ret[1] < container.size(); ++ret[1])
-			{
-				auto& line = container[ret[1]];
-				for (ret[0] = 0; ret[0] < line.size(); ++ret[0])
-				{
-					if (line[ret[0]] == v)
-					{
-						return ret;
-					}
-				}
-			}
-			return ret;
-		}
-	}
+	//! æŸ¥æ‰¾ç®—æ³•
+	//namespace Find
+	//{
+	//	/**
+	//	* @brief findï¼Œè¿”å›ä¸‹æ ‡
+	//	* @note å¤±è´¥è¿”å›-1
+	//	*/
+	//	template<typename T, typename V>
+	//	size_t Index(const T& container, const V& v)
+	//	{
+	//		size_t size = container.size();
+	//		for (size_t i = 0; i < size; ++i)
+	//		{
+	//			if (container[i] == v)
+	//			{
+	//				return i;
+	//			}
+	//		}
+	//		return -1;
+	//	}
+	//	/**
+	//	* @brief findï¼Œè¿”å›ä¸‹æ ‡
+	//	* @note å¤±è´¥è¿”å›y == size
+	//	*/
+	//	template<typename T, typename V>
+	//	array<size_t, 2> Index(const vector<vector<T>>& container, const V& v)
+	//	{
+	//		array<size_t, 2> ret{};
+	//		for (; ret[1] < container.size(); ++ret[1])
+	//		{
+	//			auto& line = container[ret[1]];
+	//			for (ret[0] = 0; ret[0] < line.size(); ++ret[0])
+	//			{
+	//				if (line[ret[0]] == v)
+	//				{
+	//					return ret;
+	//				}
+	//			}
+	//		}
+	//		return ret;
+	//	}
+	//}
 
-	//! ËùÓĞÔªËØ²Ù×÷£¬·µ»ØÒ»¸öÖµ
+	//! æ‰€æœ‰å…ƒç´ æ“ä½œï¼Œè¿”å›ä¸€ä¸ªå€¼
 	namespace Accumulate
 	{
-		//ÒòÎª¼õ ºÍ ³ıÊÇÄæ²Ù×÷£¬ÆäÖµ»¥·´£¬ËùÒÔÕâ¶ù²»ÊµÏÖ
-		//±ê×¼¿âµÄaccumulateĞèÒª´«Èë³õÖµ£¬ÕâÀï¼ò»¯ÁË
+		//å› ä¸ºå‡ å’Œ é™¤æ˜¯é€†æ“ä½œï¼Œå…¶å€¼äº’åï¼Œæ‰€ä»¥è¿™å„¿ä¸å®ç°
+		//æ ‡å‡†åº“çš„accumulateéœ€è¦ä¼ å…¥åˆå€¼ï¼Œè¿™é‡Œç®€åŒ–äº†
 
-		//! ÇóºÍsum
+		//! æ±‚å’Œsum
 		template<typename C>
 		constexpr auto Add(const C& container)
 		{
 			using V = std::decay_t<decltype(container)>;
 			using T = typename V::value_type;
-			if (container.empty())\
+			if (container.empty())
 				return T{};
 			T ret = *container.begin();
 			for (auto iter = container.begin() + 1; iter != container.end(); ++iter)
@@ -462,7 +292,7 @@ namespace dl
 			return ret;
 		}
 
-		//! Çó»ıproduct
+		//! æ±‚ç§¯product
 		template<typename C>
 		constexpr auto Mul(const C& container)
 		{
@@ -479,8 +309,8 @@ namespace dl
 
 
 	/**
-		* @brief È¡µØÖ·£¬¿ÉÓÃÓÚÓÒÖµ
-		* @note ×¢Òâ¶ÔÏóÉúÃüÖÜÆÚ
+		* @brief å–åœ°å€ï¼Œå¯ç”¨äºå³å€¼
+		* @note æ³¨æ„å¯¹è±¡ç”Ÿå‘½å‘¨æœŸ
 	*/
 	template<typename T>
 	inline T* pointer(T&& x)
@@ -489,7 +319,7 @@ namespace dl
 	}
 
 	/**
-		* @brief ¼ÓÉÏconstĞŞÊÎ
+		* @brief åŠ ä¸Šconstä¿®é¥°
 	*/
 	template<typename T>
 	inline const T& constant(T& v)
@@ -500,7 +330,7 @@ namespace dl
 
 
 	/**
-		* @brief Ìæ»»ÈİÆ÷ÔªËØÖµ
+		* @brief æ›¿æ¢å®¹å™¨å…ƒç´ å€¼
 	*/
 	//template<typename T, typename V>
 	//inline void replace(T& vec, V v, V v_new)
@@ -513,7 +343,7 @@ namespace dl
 	//}
 
 	/**
-		* @brief ·µ»Ø ÖØ¸´ÔªËØÎ»ÖÃ£¬Ã»ÓĞ·µ»Øend
+		* @brief è¿”å› é‡å¤å…ƒç´ ä½ç½®ï¼Œæ²¡æœ‰è¿”å›end
 	*/
 	template<typename C>
 	auto find_equal(C& container)
@@ -533,7 +363,7 @@ namespace dl
 
 
 	/**
-		* @brief ¸ôn¸öÔªËØ¾Í²åÈë1¸ö·Ö¸î·û£¬Ê×Î²²»»á³öÏÖ·Ö¸î·û
+		* @brief éš”nä¸ªå…ƒç´ å°±æ’å…¥1ä¸ªåˆ†å‰²ç¬¦ï¼Œé¦–å°¾ä¸ä¼šå‡ºç°åˆ†å‰²ç¬¦
 		* @remarks { "1234567890", ',', 3} -> 123,456,789,0
 	*/
 	template<typename T, typename V>
@@ -542,7 +372,7 @@ namespace dl
 		if (container.size() <= per_num)
 			return T(container);
 
-		size_t num = (container.size() - 1) / per_num;//Ã¿3¸ö²åÈë¼ÆËãµÃ³ö£º9 -> 2; 11 -> 3
+		size_t num = (container.size() - 1) / per_num;//æ¯3ä¸ªæ’å…¥è®¡ç®—å¾—å‡ºï¼š9 -> 2; 11 -> 3
 		T ret;
 		ret.resize(num + container.size());
 
@@ -553,7 +383,7 @@ namespace dl
 		{
 			*iter_ret++ = *iter++;
 			++i;
-			//Âúper_num¶îÍâ¼ÓÈëÒ»¸öv£¬ÇÒ²»Îª×îºóÒ»¸ö
+			//æ»¡per_numé¢å¤–åŠ å…¥ä¸€ä¸ªvï¼Œä¸”ä¸ä¸ºæœ€åä¸€ä¸ª
 			if (i % per_num == 0
 				&& i < container.size())
 				*iter_ret++ = v;
@@ -563,7 +393,7 @@ namespace dl
 	}
 
 	/**
-		* @brief ´ÓºóÃæÍùÇ°£¬¸ôn¸öÔªËØ¾Í²åÈë1¸öÖµ£¬Ê×Î²²»»á³öÏÖ·Ö¸î·û
+		* @brief ä»åé¢å¾€å‰ï¼Œéš”nä¸ªå…ƒç´ å°±æ’å…¥1ä¸ªå€¼ï¼Œé¦–å°¾ä¸ä¼šå‡ºç°åˆ†å‰²ç¬¦
 		* @remarks { "123456789", ',', 3} -> 123,456,789
 	*/
 	template<typename T, typename V>
@@ -572,7 +402,7 @@ namespace dl
 		if (container.size() <= per_num)
 			return T(container);
 
-		size_t num = (container.size() - 1) / per_num;//Ã¿3¸ö²åÈë¼ÆËãµÃ³ö£º9 -> 2; 11 -> 3
+		size_t num = (container.size() - 1) / per_num;//æ¯3ä¸ªæ’å…¥è®¡ç®—å¾—å‡ºï¼š9 -> 2; 11 -> 3
 		T ret;
 		ret.resize(num + container.size());
 
@@ -583,7 +413,7 @@ namespace dl
 		{
 			*iter_ret++ = *iter++;
 			++i;
-			//Âúper_num¶îÍâ¼ÓÈëÒ»¸öv£¬ÇÒ²»Îª×îºóÒ»¸ö
+			//æ»¡per_numé¢å¤–åŠ å…¥ä¸€ä¸ªvï¼Œä¸”ä¸ä¸ºæœ€åä¸€ä¸ª
 			if (i % per_num == 0
 				&& i < container.size())
 				*iter_ret++ = v;
@@ -593,44 +423,44 @@ namespace dl
 	}
 
 	/**
-	* @brief ÒÔ ÔªËØ ·Ö¸î ÈİÆ÷
-	* @param[in] container ÈİÆ÷
-	* @param[in] delimiter ·Ö¸î·û
-	* @param[out] ret ·µ»Ø·Ö¸îÖ®ºóµÄ
+	* @brief ä»¥ å…ƒç´  åˆ†å‰² å®¹å™¨
+	* @param[in] container å®¹å™¨
+	* @param[in] delimiter åˆ†å‰²ç¬¦
+	* @param[out] ret è¿”å›åˆ†å‰²ä¹‹åçš„
 	*
-	* @note ·µ»ØÊıÁ¿±Ø¶¨Îª·Ö¸î·ûÊıÁ¿+1
+	* @note è¿”å›æ•°é‡å¿…å®šä¸ºåˆ†å‰²ç¬¦æ•°é‡+1
 	*
 	* @remarks {1,2,2,5,} -> {1 2 2 5 0}
 	* @remarks {,1,2,2,5} -> {0 1 2 2 5}
 	* @remarks {,,1,,,2,2,5} -> {0 0 1 0 0 2 2 5}
 	*/
 	template<typename T, typename V>
-	void split(const T& container, V delimiter, vector<T>& ret)
+	void split(const T& container, V delimiter, std::vector<T>& ret)
 	{
 		if (container.empty())return;
 
-		//Ö÷µü´úÆ÷Î»ÖÃ
+		//ä¸»è¿­ä»£å™¨ä½ç½®
 		auto iter_begin = container.begin();
 
 		while (true)
 		{
-			//µ±Ç°Î»ÖÃ¾ÍÊÇ·Ö¸ô·û£¬ÔòÌí¼Ó ¿ÕÔªËØ
+			//å½“å‰ä½ç½®å°±æ˜¯åˆ†éš”ç¬¦ï¼Œåˆ™æ·»åŠ  ç©ºå…ƒç´ 
 			if (*iter_begin == delimiter)
 			{
 				ret.push_back(T());
 				if (++iter_begin == container.end())
 				{
-					ret.push_back(T());//»¹Òª¶îÍâÌí¼ÓÒ»¸ö
+					ret.push_back(T());//è¿˜è¦é¢å¤–æ·»åŠ ä¸€ä¸ª
 					return;
 				}
 			}
 			else
 			{
-				//·Ö¸ô·ûÎ»ÖÃ
+				//åˆ†éš”ç¬¦ä½ç½®
 				auto iter_find = find(iter_begin, container.end(), delimiter);
 
 				if (iter_find == container.end())
-				{//·Ö¸ô·û Î´ÕÒµ½£¨ËµÃ÷×Ö·û´®¶ÁÍêÁË£¬×îºóÃ»ÓĞ·Ö¸ô·ûµÄÇé¿ö£©
+				{//åˆ†éš”ç¬¦ æœªæ‰¾åˆ°ï¼ˆè¯´æ˜å­—ç¬¦ä¸²è¯»å®Œäº†ï¼Œæœ€åæ²¡æœ‰åˆ†éš”ç¬¦çš„æƒ…å†µï¼‰
 					ret.emplace_back(T(iter_begin, container.end()));
 					return;
 				}
@@ -644,28 +474,28 @@ namespace dl
 	}
 
 	/**
-	* @brief ÒÔ ÔªËØ ·Ö¸î ÈİÆ÷
-	* @param[in] container ÈİÆ÷
-	* @param[in] delimiter ·Ö¸î·û
-	* @param[out] ret ·µ»Ø·Ö¸îÖ®ºóµÄ
+	* @brief ä»¥ å…ƒç´  åˆ†å‰² å®¹å™¨
+	* @param[in] container å®¹å™¨
+	* @param[in] delimiter åˆ†å‰²ç¬¦
+	* @param[out] ret è¿”å›åˆ†å‰²ä¹‹åçš„
 	*
-	* @note ²»»á¹¹Ôì¿ÕÔªËØ
+	* @note ä¸ä¼šæ„é€ ç©ºå…ƒç´ 
 	*
 	* @remarks {1,2,2,5,} -> {1 2 2 5}
 	* @remarks {,1,2,2,5} -> {1 2 2 5}
 	* @remarks {,,1,,,2,2,5} -> {1 2 2 5}
 	*/
 	template<typename T, typename V>
-	void split_no_empty(const T& container, V delimiter, vector<T>& ret)
+	void split_no_empty(const T& container, V delimiter, std::vector<T>& ret)
 	{
 		if (container.empty())return;
 
-		//Ö÷µü´úÆ÷Î»ÖÃ
+		//ä¸»è¿­ä»£å™¨ä½ç½®
 		auto iter_begin = container.begin();
 
 		while (true)
 		{
-			//µ±Ç°Î»ÖÃ¾ÍÊÇ·Ö¸ô·û£¬²»Ìí¼Ó ¿ÕÔªËØ£¬Ö»ÍùºóÒÆ¶¯
+			//å½“å‰ä½ç½®å°±æ˜¯åˆ†éš”ç¬¦ï¼Œä¸æ·»åŠ  ç©ºå…ƒç´ ï¼Œåªå¾€åç§»åŠ¨
 			if (*iter_begin == delimiter)
 			{
 				if (++iter_begin == container.end())
@@ -673,11 +503,11 @@ namespace dl
 			}
 			else
 			{
-				//·Ö¸ô·ûÎ»ÖÃ
+				//åˆ†éš”ç¬¦ä½ç½®
 				auto iter_find = find(iter_begin, container.end(), delimiter);
 
 				if (iter_find == container.end())
-				{//·Ö¸ô·û Î´ÕÒµ½£¨ËµÃ÷×Ö·û´®¶ÁÍêÁË£¬×îºóÃ»ÓĞ·Ö¸ô·ûµÄÇé¿ö£©
+				{//åˆ†éš”ç¬¦ æœªæ‰¾åˆ°ï¼ˆè¯´æ˜å­—ç¬¦ä¸²è¯»å®Œäº†ï¼Œæœ€åæ²¡æœ‰åˆ†éš”ç¬¦çš„æƒ…å†µï¼‰
 					ret.emplace_back(T(iter_begin, container.end()));
 					return;
 				}
@@ -691,33 +521,33 @@ namespace dl
 	}
 
 	/**
-	* @brief ÒÔ ×Ó´® ·Ö¸î ÈİÆ÷
-	* @param[in] container ÈİÆ÷
-	* @param[in] delimiter ·Ö¸î·û
-	* @param[out] ret ·µ»Ø·Ö¸îÖ®ºóµÄ
+	* @brief ä»¥ å­ä¸² åˆ†å‰² å®¹å™¨
+	* @param[in] container å®¹å™¨
+	* @param[in] delimiter åˆ†å‰²ç¬¦
+	* @param[out] ret è¿”å›åˆ†å‰²ä¹‹åçš„
 	*
 	*
-	* @remarks "xxABCxxABCxxABC"£¬xx" ->  {"", "ABC", "ABC", "ABC"}
+	* @remarks "xxABCxxABCxxABC"ï¼Œxx" ->  {"", "ABC", "ABC", "ABC"}
 	*/
 	template<typename T>
-	void split_sub(const T& container, const T& delimiter, vector<T>& ret)
+	void split_sub(const T& container, const T& delimiter, std::vector<T>& ret)
 	{
 		dnd_assert(!delimiter.empty());
 
 		auto iter_pre = container.begin();
 		auto iter_d = delimiter.begin();
 
-		bool mode_d = false;//ÊÇ·ñÆ¥Åä·Ö¸ô·ûÖĞ
+		bool mode_d = false;//æ˜¯å¦åŒ¹é…åˆ†éš”ç¬¦ä¸­
 		auto iter_cur = iter_pre;
 
-		auto iter_cat = iter_pre;//¿ªÊ¼Æ¥Åä·Ö¸ô·ûµÄÎ»ÖÃ
+		auto iter_cat = iter_pre;//å¼€å§‹åŒ¹é…åˆ†éš”ç¬¦çš„ä½ç½®
 
 		while (true)
 		{
 			if (!mode_d)
-			{//Õı³£Ä£Ê½
+			{//æ­£å¸¸æ¨¡å¼
 				if (*iter_cur == *iter_d)
-				{//Æ¥Åäµ½·Ö¸ô·ûÊ×¸ö£¬½øÈëÆ¥ÅäÄ£Ê½
+				{//åŒ¹é…åˆ°åˆ†éš”ç¬¦é¦–ä¸ªï¼Œè¿›å…¥åŒ¹é…æ¨¡å¼
 					mode_d = true;
 					iter_cat = iter_cur;
 					++iter_cur;
@@ -735,9 +565,9 @@ namespace dl
 				}
 			}
 			else
-			{//Æ¥ÅäÄ£Ê½
+			{//åŒ¹é…æ¨¡å¼
 				if (iter_d == delimiter.end())
-				{//ÍêÈ«Æ¥Åä·Ö¸ô·û
+				{//å®Œå…¨åŒ¹é…åˆ†éš”ç¬¦
 					ret.push_back(T(iter_pre, iter_cat));
 					mode_d = false;
 					iter_d = delimiter.begin();
@@ -746,19 +576,19 @@ namespace dl
 				}
 
 				if (iter_cur == container.end())
-				{//×Ö·û½áÊø£¬Î´ÍêÈ«Æ¥Åä
+				{//å­—ç¬¦ç»“æŸï¼Œæœªå®Œå…¨åŒ¹é…
 					ret.push_back(T(iter_pre, iter_cur));
 					return;
 				}
 
 				if (*iter_cur == *iter_d)
-				{//µ±Ç°Æ¥Åä
+				{//å½“å‰åŒ¹é…
 					++iter_cur;
 					++iter_d;
 					continue;
 				}
 				else
-				{//²»Æ¥Åä£¬½øÈëÆÕÍ¨Ä£Ê½
+				{//ä¸åŒ¹é…ï¼Œè¿›å…¥æ™®é€šæ¨¡å¼
 					mode_d = false;
 					iter_d = delimiter.begin();
 					continue;
@@ -768,12 +598,12 @@ namespace dl
 	}
 
 	/**
-	* @brief ³É¶Ô±éÀú
-	* @param[in] container ÈİÆ÷
-	* @param[in] func ²Ù×÷º¯Êı
-	* @param[in] ring ÎªÕæÊ±£¬Ä©Î²ÔªËØ Óë Ê×ÔªËØ³É¶ÔÔÙ²Ù×÷Ò»´Î
+	* @brief æˆå¯¹éå†
+	* @param[in] container å®¹å™¨
+	* @param[in] func æ“ä½œå‡½æ•°
+	* @param[in] ring ä¸ºçœŸæ—¶ï¼Œæœ«å°¾å…ƒç´  ä¸ é¦–å…ƒç´ æˆå¯¹å†æ“ä½œä¸€æ¬¡
 	*
-	* @note ringÎªÕæÊ±£¬1¸öÔªËØ²Ù×÷{0, 0}£¬2¸öÔªËØ²Ù×÷{0, 1}, {1, 0}
+	* @note ringä¸ºçœŸæ—¶ï¼Œ1ä¸ªå…ƒç´ æ“ä½œ{0, 0}ï¼Œ2ä¸ªå…ƒç´ æ“ä½œ{0, 1}, {1, 0}
 	*/
 	template<typename C, typename F>
 	void for_couple(const C& container, F func, bool ring = false)
@@ -797,17 +627,17 @@ namespace dl
 	}
 
 	/**
-	* @brief ±éÀúÊ÷£¨Ê¹ÓÃÕ»£¬Éî¶ÈÓÅÏÈ£©
-	* @param[in] root ¸ù½Úµã
-	* @param[in] func_child »ñÈ¡×Ó½Úµãº¯Êı
-	* @param[in] func ²Ù×÷½Úµãº¯Êı
+	* @brief éå†æ ‘ï¼ˆä½¿ç”¨æ ˆï¼Œæ·±åº¦ä¼˜å…ˆï¼‰
+	* @param[in] root æ ¹èŠ‚ç‚¹
+	* @param[in] func_child è·å–å­èŠ‚ç‚¹å‡½æ•°
+	* @param[in] func æ“ä½œèŠ‚ç‚¹å‡½æ•°
 	*
-	* @note ×¢ÒâTÎªÖ¸ÕëÀàĞÍ¡£¿ÉÒÔ³¢ÊÔÊ¹ÓÃNTreeÀà
+	* @note æ³¨æ„Tä¸ºæŒ‡é’ˆç±»å‹ã€‚å¯ä»¥å°è¯•ä½¿ç”¨NTreeç±»
 	*/
 	template<IsPointer T, typename FC, typename F>
 	void for_tree(T root, FC func_child, F func)
 	{
-		stack<T> s;
+		std::stack<T> s;
 		s.push(root);
 
 		while (!s.empty())
@@ -816,7 +646,7 @@ namespace dl
 			s.pop();
 			func(node_this);
 
-			//·´ÏòÌí¼Ó£¬ÕâÑù×ó×ÓÊ÷ÏÈ±éÀú
+			//åå‘æ·»åŠ ï¼Œè¿™æ ·å·¦å­æ ‘å…ˆéå†
 			using C = decltype(func_child(node_this));
 			C c = func_child(node_this);
 			for (auto iter = c->rbegin(); iter != c->rend(); ++iter)
@@ -828,7 +658,7 @@ namespace dl
 	}
 
 	/**
-	* @brief RAIIÇåÀí²Ù×÷
+	* @brief RAIIæ¸…ç†æ“ä½œ
 	*/
 	template<typename F>
 	class finally
@@ -841,8 +671,8 @@ namespace dl
 	};
 
 	/**
-		* @brief ·µ»Ø¾²Ì¬Êı×é³¤¶È
-		* @note Ê¹ÓÃstd::size£¬ÀàËÆC::aÊ±²ÅĞèÊ¹ÓÃ×Ô¼º
+		* @brief è¿”å›é™æ€æ•°ç»„é•¿åº¦
+		* @note ä½¿ç”¨std::sizeï¼Œç±»ä¼¼C::aæ—¶æ‰éœ€ä½¿ç”¨è‡ªå·±
 	*/
 	/*template<typename T, size_t N>
 	[[deprecated]]
@@ -853,7 +683,7 @@ namespace dl
 
 
 	/**
-		* @brief ·µ»ØÊı×é×îºóÒ»¸öÔªËØ
+		* @brief è¿”å›æ•°ç»„æœ€åä¸€ä¸ªå…ƒç´ 
 	*/
 	template<typename T, size_t N>
 	constexpr T& arr_last(const T(&arr)[N])
@@ -862,7 +692,7 @@ namespace dl
 	}
 
 	/**
-		* @brief ·µ»Ø·ûºÅ£¬ÕıÊı·µ»Ø1¡¢¸ºÊı·µ»Ø-1¡¢0·µ»Ø0
+		* @brief è¿”å›ç¬¦å·ï¼Œæ­£æ•°è¿”å›1ã€è´Ÿæ•°è¿”å›-1ã€0è¿”å›0
 	*/
 	template<IsSigned T>
 	constexpr T sign(const T& v)
@@ -876,7 +706,7 @@ namespace dl
 	}
 
 	/**
-		* @brief ¶Ô½ÇÏß¾àÀë£¨×¢Òâ²»ÊÇÕæµÄ¶Ô½ÇÏß£¬¶øÊÇÈ¡¿í¸ß½Ï´óÕß£©
+		* @brief å¯¹è§’çº¿è·ç¦»ï¼ˆæ³¨æ„ä¸æ˜¯çœŸçš„å¯¹è§’çº¿ï¼Œè€Œæ˜¯å–å®½é«˜è¾ƒå¤§è€…ï¼‰
 	*/
 	/*template<typename T, size_t N>
 	constexpr T diagonal_distance(const array<T, N>& p0, const array<T, N>& p1)
@@ -890,21 +720,21 @@ namespace dl
 	{
 		C dt = p1 - p0;
 		Every::Abs(dt);
-		return Pick::Max(dt);
+		return Select::Max(dt);
 	}
 
 	/**
-	* @brief ¹Ì¶¨Ìõ¼şµÄ×Ö·û´®£¬Éú³ÉÎ¨Ò»id
-	* @param[in] str ×Ö·ûÊı×é
+	* @brief å›ºå®šæ¡ä»¶çš„å­—ç¬¦ä¸²ï¼Œç”Ÿæˆå”¯ä¸€id
+	* @param[in] str å­—ç¬¦æ•°ç»„
 	*
-	* @note ×î¶à10¸ö×Ö·û£¬¿É°üº¬ ×ÖÄ¸¡¢Êı×Ö¡¢ÏÂ»®Ïß¡¢µã
-	* @note Óëbase64Ò»ÖÂ£¬ÏÂ»®ÏßÌæ»»+£¬µãÌæ»»/
+	* @note æœ€å¤š10ä¸ªå­—ç¬¦ï¼Œå¯åŒ…å« å­—æ¯ã€æ•°å­—ã€ä¸‹åˆ’çº¿ã€ç‚¹
+	* @note ä¸base64ä¸€è‡´ï¼Œä¸‹åˆ’çº¿æ›¿æ¢+ï¼Œç‚¹æ›¿æ¢/
 	*/
 	template<size_t N>
 	consteval uint64_t str_uid(const char(&str)[N])
 	{
-		//64 / 6 = 10 ÔÙ¼Ó1½áÊø·û
-		static_assert(N > 0 && N <= 11, "×Ö·û´®³¤¶È¹ı³¤£¡");
+		//64 / 6 = 10 å†åŠ 1ç»“æŸç¬¦
+		static_assert(N > 0 && N <= 11, "å­—ç¬¦ä¸²é•¿åº¦è¿‡é•¿ï¼");
 		uint64_t ret = 0;
 		for (size_t i = 0; i < N - 1; ++i)
 		{
@@ -921,7 +751,7 @@ namespace dl
 			else if (ch == 46)
 				ch = 63;
 			else
-				dnd_assert(0 && "Ö»ÄÜÊÇ×ÖÄ¸¡¢Êı×Ö¡¢ÏÂ»®Ïß¡¢µã£¡");
+				assert(0 && "åªèƒ½æ˜¯å­—æ¯ã€æ•°å­—ã€ä¸‹åˆ’çº¿ã€ç‚¹ï¼");
 
 			ret |= ((uint64_t)ch << (i * 6));
 		}

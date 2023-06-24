@@ -20,7 +20,6 @@
 
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 #include <stacktrace>
-#include <windows.h>
 #endif
 
 #include <fmt/format.h>

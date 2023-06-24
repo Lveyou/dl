@@ -1,0 +1,69 @@
+/**
+* @file		dl_range_select.h
+* @brief	范围操作
+*
+*
+* @version	1.0
+* @author	lveyou
+* @date		23-06-22
+*
+* @note		从容器选择最符合的一个元素
+*/
+#pragma once
+
+#include <vector>
+
+namespace dl::Select
+{
+/**
+* @brief 返回容器最大值
+* @param[in] container 操作的容器
+* @retval 为空时，返回类型的最小值
+*/
+template<typename C>
+C::value_type Max(const C& container)
+{
+	using V = C::value_type;
+	V ret = std::numeric_limits<V>::min();
+	for (auto& iter : container)
+	{
+		ret = max(ret, iter);
+	}
+	return ret;
+}
+
+
+/**
+* @brief 获取容器元素，如果小了，就扩容
+* @attention 对引用取地址，并非原本引用对象的地址
+* @attention resize可能导致重分配内存，但不会修改旧元素值
+*/
+template<typename T>
+T& CreateIfEmpty(std::vector<T>& vec, size_t n)
+{
+	if (n >= vec.size())
+		vec.resize(n + 1);
+	return vec[n];
+}
+
+/**
+* @brief 获取容器元素，如果小了，就扩容
+*/
+template<typename T>
+T* CreateIfEmpty(std::vector<T>* vec, size_t n)
+{
+	if (n >= vec->size())
+		vec->resize(n + 1);
+	return &(*vec)[n];
+}
+/**
+* @brief 获取容器元素，如果小了，就扩容
+*/
+template<typename T>
+T& CreateIfEmpty(std::vector<std::vector<T>>& vec, size_t n0, size_t n1)
+{
+	if (n0 >= vec.size())
+		vec.resize(n0 + 1);
+	return CreateIfEmpty(vec[n0], n1);
+}
+}

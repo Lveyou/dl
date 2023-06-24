@@ -13,7 +13,7 @@
 #include <array>
 #include <string>
 
-#include <fmt/core.h>
+//#include <fmt/core.h>
 
 namespace dl
 {

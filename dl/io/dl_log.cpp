@@ -1,5 +1,11 @@
 #include "dl_log.h"
 
+#if (DL_PLATFORM == DL_PLATFORM_WIN32)
+#define NOMINMAX
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#endif
+
 namespace dl
 {
 LogSystem* g_log = nullptr;

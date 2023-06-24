@@ -19,13 +19,19 @@ using Point0 = std::array<int, 0>;
 using Point1 = std::array<int, 1>;
 using Point2 = std::array<int, 2>;
 using Point3 = std::array<int, 3>;
+using Point4 = std::array<int, 4>;
 using Point = Point2;
+
+using Rect = Point4;
 
 using Point0U = std::array<unsigned, 0>;
 using Point1U = std::array<unsigned, 1>;
 using Point2U = std::array<unsigned, 2>;
 using Point3U = std::array<unsigned, 3>;
+using Point4U = std::array<unsigned, 4>;
 using PointU = Point2U;
+
+using Size = PointU;
 
 
 using real = float;
@@ -33,23 +39,27 @@ using Position0 = std::array<real, 0>;
 using Position1 = std::array<real, 1>;
 using Position2 = std::array<real, 2>;
 using Position3 = std::array<real, 3>;
+using Position4 = std::array<real, 4>;
 using Position = Position2;
+
+using Triangle = std::array<Position, 3>;
+
 
 using real_time = float;
 
-inline real operator""_r(long double r)
+inline constexpr real operator""_r(long double r)
 {
 	return static_cast<real>(r);
 }
-inline real operator""_r(unsigned long long r)
+inline constexpr real operator""_r(unsigned long long r)
 {
 	return static_cast<real>(r);
 }
-inline real_time operator""_rt(long double r)
+inline constexpr real_time operator""_rt(long double r)
 {
 	return static_cast<real_time>(r);
 }
-inline real_time operator""_rt(unsigned long long r)
+inline constexpr real_time operator""_rt(unsigned long long r)
 {
 	return static_cast<real_time>(r);
 }

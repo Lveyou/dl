@@ -13,5 +13,3 @@
 
 #include "base/dl_type_def.h"
 #include "base/dl_type_op.h"
-
-using namespace dl::TypeOperator;
