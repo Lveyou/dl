@@ -13,7 +13,7 @@
 #include <array>
 #include <string>
 
-//#include <fmt/core.h>
+#include <fmt/core.h>
 
 namespace dl
 {
@@ -31,6 +31,36 @@ std::string to_string(const std::array<T, N>& arr, std::string_view delimiter = 
 		ret += delimiter;
 	}
 	ret += std::to_string(arr[N - 1]);
+	return ret;
+}
+
+/**
+* @brief 对2维string进行排版（保证列对齐）
+* @note 例如：a,  bcde,  cd
+*/
+template<size_t W, size_t H>
+std::array<std::string, H> to_string(const std::array<std::array<std::string, W>, H>& arr)
+{
+	//每一列得到一个最大宽度
+	std::array<size_t, W> mul_col{};
+	for (size_t j = 0; j < H; ++j)
+	{
+		for (size_t i = 0; i < W; ++i)
+		{
+			if (arr[j][i].size() > mul_col[i])
+				mul_col[i] = arr[j][i].size();
+		}
+	}
+	//合并每行
+	std::array<std::string, H> ret;
+	for (size_t i = 0; i < W; ++i)
+	{
+		std::string fmt = std::string("{:<") + std::to_string(mul_col[i] + 1) + "}";
+		for (size_t j = 0; j < H; ++j)
+		{
+			ret[j] += fmt::vformat(fmt, fmt::make_format_args(arr[j][i]));
+		}
+	}
 	return ret;
 }
 

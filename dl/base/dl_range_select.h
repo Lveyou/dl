@@ -27,7 +27,7 @@ C::value_type Max(const C& container)
 	V ret = std::numeric_limits<V>::min();
 	for (auto& iter : container)
 	{
-		ret = max(ret, iter);
+		ret = std::max(ret, iter);
 	}
 	return ret;
 }

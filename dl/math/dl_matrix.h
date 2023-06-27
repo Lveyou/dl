@@ -22,6 +22,7 @@
 #include <array>
 #include "dl_type.h"
 #include "dl_math.h"
+#include "dl_string.h"
 
 namespace dl
 {
@@ -76,7 +77,7 @@ public:
 	*/
 	const Col& operator[](size_t j) const
 	{
-		dnd_assert(j < N);
+		assert(j < N);
 		return _col[j];
 	}
 
@@ -210,6 +211,11 @@ public:
 		}
 		log(str);
 	}
+
+	const T& At(size_t i) const
+	{
+		return _d[i];
+	}
 private:
 	union
 	{
@@ -227,7 +233,7 @@ bool operator==(const Matrix<T, M, N>& a, const Matrix<T, M, N>& b)
 {
 	for (size_t k = 0; k < Matrix<T, M, N>::MN; ++k)
 	{
-		if (a._d[k] != b._d[k])
+		if (a.At(k) != b.At(k))
 			return false;
 	}
 	return true;

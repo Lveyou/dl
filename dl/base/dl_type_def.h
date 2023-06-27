@@ -43,9 +43,10 @@ using Position4 = std::array<real, 4>;
 using Position = Position2;
 
 using Triangle = std::array<Position, 3>;
-
+using Quad = std::array<Position, 4>;
 
 using real_time = float;
+using Color = std::array<float, 4>;
 
 inline constexpr real operator""_r(long double r)
 {

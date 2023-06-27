@@ -18,6 +18,7 @@
 #include <GLFW/glfw3.h>
 
 #include "math/dl_matrix.h"
+#include "render/dl_sprite.h"
 
 namespace dl
 {
@@ -131,8 +132,8 @@ public:
 		VkDeviceMemory _vertexBufferMemory;			//顶点缓冲内存
 		VkDeviceSize _vertexBufferSize;				//顶点缓冲大小
 
-		vector<Sprite*> _allSprite;
-		vector<Sprite*> _allSpriteTrans;
+		std::vector<Sprite*> _allSprite;
+		std::vector<Sprite*> _allSpriteTrans;
 
 		size_t _id;
 		size_t _numVertex;
