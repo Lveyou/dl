@@ -13,3 +13,5 @@
 
 #include "base/dl_type_def.h"
 #include "base/dl_type_op.h"
+#include "base/dl_type_create.h"
+#include "base/dl_type_convert.h"

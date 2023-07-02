@@ -13,6 +13,10 @@
 */
 #pragma once
 
+#include "dl_type.h"
+#include "memory/dl_memory_pool.h"
+#include "math/dl_coor.h"
+
 namespace dl
 {
 

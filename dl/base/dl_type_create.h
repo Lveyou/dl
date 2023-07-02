@@ -1,0 +1,158 @@
+/**
+* @file		dl_type_create
+* @brief	类型创建
+*
+*
+* @version	1.0
+* @author	lveyou
+* @date		23-07-02
+*
+* @note		
+*/
+#pragma once
+
+#include "base/dl_type_def.h"
+#include "base/dl_type_convert.h"
+#include "dl_concept.h"
+
+namespace dl{
+
+//------------------------Quad----------------------
+/**
+* @brief 创建一个Quad，通过左上角和右下角的坐标
+* @param[in] lt 左上角坐标
+* @param[in] rb 右下角坐标
+*/
+constexpr Quad createQuad(const Position& lt, const Position& rb)
+{
+	return { lt, {rb[0], lt[1]}, rb, {lt[0], rb[1]} };
+}
+
+constexpr Quad createQuad(const Rect& rect)
+{
+	return createQuad(toPosition(rect[0], rect[1]), toPosition(rect[2], rect[3]));
+}
+/**
+* @brief 创建一个Quad，通过两点和线条宽度
+*/
+Quad createQuad(const Position& p0, const Position& p1, real d)
+{
+	real at = atan2(p1[1] - p0[1], p1[0] - p0[0]);
+
+	real dy = d * cos(at) / 2_r;
+	real dx = d * sin(at) / 2_r;
+
+	return{
+		p0 + Position{dx, -dy},
+		p1 + Position{dx, -dy},
+		p1 + Position{-dx, dy},
+		p0 + Position{-dx, dy} };
+}
+
+/**
+* @brief 创建一个Quad，可选依据大小居中
+* @param[in] size 大小
+*/
+template<IsBase T>
+constexpr Quad createQuad(T size, bool center = true)
+{
+	if (center)
+	{
+		real size_half = (real)size / 2_r;
+		return { Position{-size_half, -size_half}, Position{ size_half, -size_half },
+			Position{size_half, size_half}, Position{-size_half, size_half} };
+	}
+	else
+	{
+		return { Position{}, Position{(real)size, 0},
+			Position{(real)size, (real)size}, Position{0, (real)size} };
+	}
+}
+
+
+/**
+* @brief 创建一个Quad，可选依据大小居中
+* @param[in] size 大小
+*/
+constexpr Quad createQuad(Position size, bool center = true)
+{
+	if (center)
+	{
+		real w_half = size[0] / 2.0f;
+		real h_half = size[1] / 2.0f;
+		return { Position{-w_half, -h_half}, Position{ w_half, -h_half }, Position{w_half, h_half}, Position{-w_half, h_half} };
+	}
+	else
+	{
+		return { Position{}, Position{size[0], 0}, Position{size[0], size[1]}, Position{0, size[1]} };
+	}
+}
+
+/**
+* @brief 创建一个Quad，可选依据大小居中
+* @param[in] size 大小
+*/
+constexpr Quad createQuad(Size size, bool center = true)
+{
+	return createQuad(toPosition(size), center);
+}
+
+
+//------------------------Rect----------------------
+/**
+* @brief 创建一个Rect，依据大小
+* @param[in] size 大小
+*/
+constexpr Rect createRect(const Size& size)
+{
+	return { 0, 0, (int)size[0], (int)size[1] };
+}
+/**
+* @brief 创建一个Rect，依据左上角和大小
+* @param[in] lt 左上角
+* @param[in] size 大小
+*/
+constexpr Rect createRect(const Point& lt, const Size& size)
+{
+	return { lt[0], lt[1], lt[0] + (int)size[0], lt[1] + (int)size[1] };
+}
+/**
+* @brief 创建一个Rect，依据左上角和右下角
+* @param[in] lt 左上角
+* @param[in] rb 右下角
+*/
+constexpr Rect createRect(const Point& lt, const Point& rb)
+{
+	return { lt[0], lt[1], rb[0], rb[1] };
+}
+
+//------------------------RectU----------------------
+/**
+* @brief 创建一个RectU，依据大小
+* @param[in] size 大小
+*/
+constexpr RectU createRectU(const Size& size)
+{
+	return { 0, 0, size[0], size[1] };
+}
+/**
+* @brief 创建一个正方形RectU，依据大小
+* @param[in] size 大小
+*/
+constexpr RectU createRectU(unsigned size)
+{
+	return { 0, 0, size, size };
+}
+/**
+* @brief 创建一个Rect，依据左上角和大小
+* @param[in] lt 左上角
+* @param[in] size 大小
+*/
+constexpr RectU createRectU(const PointU& lt, const Size& size)
+{
+	return { lt[0], lt[1], lt[0] + size[0], lt[1] + size[1] };
+}
+
+
+
+}

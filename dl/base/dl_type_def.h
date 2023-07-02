@@ -32,7 +32,7 @@ using Point4U = std::array<unsigned, 4>;
 using PointU = Point2U;
 
 using Size = PointU;
-
+using RectU = Point4U;
 
 using real = float;
 using Position0 = std::array<real, 0>;
