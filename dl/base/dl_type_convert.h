@@ -16,29 +16,29 @@
 #include "base/dl_type_def.h"
 
 namespace dl{
-template<typename T, std::size_t N>
-constexpr std::array<float, N> toPosition(const std::array<T, N>& a)
+template<typename T1, typename T, std::size_t N>
+constexpr std::array<T1, N> toArray(const std::array<T, N>& a)
 {
-	std::array<float, N> ret;
+	std::array<T1, N> ret;
 	for (std::size_t i = 0; i < N; ++i)
 	{
-		ret[i] = static_cast<float>(a[i]);
+		ret[i] = static_cast<T1>(a[i]);
 	}
 	return ret;
 }
 
-//template<typename T, std::size_t N, >
-//constexpr std::array<float, N> toPosition(std::initializer_list<T> l)
-//{
-//	return std::to_array(l);
-//	/*static_assert(N == l.size());
-//	std::array<float, N> ret;
-//	for (std::size_t i = 0; i < N; ++i)
-//	{
-//		ret[i] = static_cast<float>(a[i]);
-//	}
-//	return ret;*/
-//}
+template<typename T, std::size_t N>
+constexpr std::array<Position::value_type, N> toPosition(const std::array<T, N>& a)
+{
+	return toArray<Position::value_type>(a);
+}
+
+template<typename T, std::size_t N>
+constexpr std::array<Point::value_type, N> toPoint(const std::array<T, N>& a)
+{
+	return toArray<Point::value_type>(a);
+}
+
 
 template<typename T, std::size_t N, typename T1, typename ...Args>
 constexpr void toArrayImp(std::array<T, N>& arr, const T1& a, Args... args)
@@ -62,10 +62,10 @@ std::array<real, sizeof...(Args)> toPosition(Args... args)
 	return toArray<real>(args...);
 }
 
-//template<typename ...Args>
-//constexpr std::array<real, N> toPosition(Args... args)
-//{
-//	return toArray<real>(args);
-//}
+template<typename ...Args>
+std::array<Point::value_type, sizeof...(Args)> toPoint(Args... args)
+{
+	return toArray<Point::value_type>(args...);
+}
 
 }

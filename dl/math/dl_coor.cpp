@@ -1,5 +1,8 @@
 #include "dl_coor.h"
 
+#include <cassert>
+#include "io/dl_log.h"
+
 namespace dl
 {
 Coor* Coor::Create(Coor* parent /*= nullptr*/)
@@ -18,13 +21,13 @@ Coor* Coor::Clone()
 	return ret;
 }
 
-void Coor::DtPosition(const Vector2& dt)
+void Coor::DtPosition(const Position& dt)
 {
 	_position += dt;
 }
 
 
-void Coor::DtScale(const Vector2& dt)
+void Coor::DtScale(const Position& dt)
 {
 	_scale += dt;
 }
@@ -42,13 +45,13 @@ void Coor::DtRotate(real dt)
 }
 
 
-void Coor::SetPosition(const Vector2& pos)
+void Coor::SetPosition(const Position& pos)
 {
 	_position = pos;
 }
 
 
-void Coor::SetScale(const Vector2& scale)
+void Coor::SetScale(const Position& scale)
 {
 	_scale = scale;
 }
@@ -57,25 +60,25 @@ void Coor::SetParent(Coor* coor)
 {
 	if (this == coor)
 	{
-		debug_err("自己不能设置父坐标系为自己！");
+		log("自己不能设置父坐标系为自己！");
 		return;
 	}
 	if (_rootIndex)
 	{
-		debug_err("根坐标系不能设置父坐标系！");
+		log("根坐标系不能设置父坐标系！");
 		return;
 	}
 	_parent = coor;
 }
 
 
-Vector2 Coor::GetPosition() const
+Position Coor::GetPosition() const
 {
 	return _position;
 }
 
 
-Vector2 Coor::GetScale() const
+Position Coor::GetScale() const
 {
 	return _scale;
 }
@@ -94,7 +97,7 @@ Coor* Coor::GetParent() const
 	return _parent;
 }
 
-Vector2 Coor::ThisToParent(Vector2 pos) const
+Position Coor::ThisToParent(Position pos) const
 {
 	//先旋转、再缩放、位移
 	if (_rotate)
@@ -126,7 +129,7 @@ Vector2 Coor::ThisToParent(Vector2 pos) const
 
 
 
-Vector2 Coor::ParentToThis(Vector2 pos) const
+Position Coor::ParentToThis(Position pos) const
 {
 	pos -= _position;
 
@@ -155,7 +158,7 @@ Vector2 Coor::ParentToThis(Vector2 pos) const
 	return pos;
 }
 
-Vector2 Coor::ThisToWorld(Vector2 pos) const
+Position Coor::ThisToWorld(Position pos) const
 {
 	//有parent，则转换到parent，直到没有
 	/*const Coor* coor = this;
@@ -170,14 +173,14 @@ Vector2 Coor::ThisToWorld(Vector2 pos) const
 		ThisToParent(pos);
 }
 
-Vector2 Coor::WorldToThis(Vector2 pos) const
+Position Coor::WorldToThis(Position pos) const
 {
 	return _parent ?
 		ParentToThis(_parent->WorldToThis(pos)) :
 		ParentToThis(pos);
 }
 
-Vector2 Coor::ThisToRoot(Vector2 pos) const
+Position Coor::ThisToRoot(Position pos) const
 {
 	//是根节点，或者判断其父亲，直到没有parent
 	if (this->_rootIndex)

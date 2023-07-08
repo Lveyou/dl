@@ -16,6 +16,7 @@
 #include "dl_type.h"
 #include "memory/dl_memory_pool.h"
 #include "math/dl_coor.h"
+#include "dl_align.h"
 
 namespace dl
 {
@@ -29,6 +30,13 @@ constexpr Position POS_NORMAL = { LENGTH_NORMAL ,LENGTH_NORMAL };
 constexpr Quad QUAD_DEFAULT_SPRITE = createQuad(POS_ZERO, POS_NORMAL);
 constexpr Position SIZE_DEFAULT_SPRITE = { LENGTH_NORMAL, LENGTH_NORMAL };
 
+using UV = std::array<float, 2>;
+
+struct SpriteID
+{
+	std::size_t _idTex;	//!< 纹理下标
+	std::size_t _idRect;//!< 区域下标
+};
 
 class Sprite
 {
@@ -84,9 +92,9 @@ public:
 	}
 
 	//! 手动设置uv后，纹理区域id失效
-	void SetUV(size_t index, floatx2 uv);
+	void SetUV(size_t index, const UV& uv);
 
-	floatx2 GetUV(size_t index);
+	UV GetUV(size_t index);
 
 	//! 是否非透明精灵（四个顶点颜色均为非透明）
 	bool IsColorOne();
@@ -140,13 +148,13 @@ private:
 	{}
 
 	Quad _quad; //64byte
-	array<Color, 4> _col;//64byte
+	std::array<Color, 4> _col;//64byte
 
-	array<Position, 4> _uv;//32byte
+	std::array<Position, 4> _uv;//32byte
 
 	//默认没有，可以直接指向rootCoor，不拥有资源
 	Coor* _coor;
-	Vector4* _viewport;
+	Position4* _viewport;
 	Rect* _scissorRect;
 	unsigned _sampler;
 
@@ -193,7 +201,7 @@ public:
 private:
 	Coor* _coor;
 	bool _bOwnCoor;
-	vector<gcSprite>  _allSprite;
+	std::vector<gcSprite>  _allSprite;
 	real _t;
 	unsigned _fps;
 };

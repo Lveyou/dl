@@ -137,5 +137,23 @@ constexpr std::array<T, N> operator/(const std::array<T, N>& a, const T& b)
 	return ret /= b;
 }
 
+//------------------------------取负号------------------------
+template<typename T, std::size_t N>
+constexpr std::array<T, N> operator-(const std::array<T, N>& a)
+{
+	std::array<T, N> ret = a;
+	for (std::size_t i = 0; i < N; ++i)
+		ret[i] = -ret[i];
+	return ret;
+}
+
+template<typename T, std::size_t N>
+constexpr std::array<T, N> operator+(const std::array<T, N>& a)
+{
+	std::array<T, N> ret = a;
+	for (std::size_t i = 0; i < N; ++i)
+		ret[i] = +ret[i];
+	return ret;
+}
 
 }

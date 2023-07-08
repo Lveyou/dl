@@ -19,6 +19,7 @@
 
 #include "math/dl_matrix.h"
 #include "render/dl_sprite.h"
+#include "base/dl_type_user.h"
 
 namespace dl
 {
@@ -146,6 +147,7 @@ public:
 		}
 	};
 
+	using Viewport = std::array<float, 4>;
 	//2dDrawCall 按 以下优先级排序拆分（每一项都不同产生拆分，所以跨Canvas必然产生拆分）
 	//1.半透明最后（放入单独的list处理）
 	//2.Canvas（顶点 + 纹理）
@@ -157,7 +159,7 @@ public:
 	{
 		Canvas* _canvas;
 		Coor* _rootCoor;
-		floatx4* _viewport;
+		Viewport* _viewport;
 		Rect* _scissorRect;
 		unsigned _sampler;
 
@@ -178,7 +180,7 @@ public:
 	struct DrawCallList
 	{
 		DrawCall _dc;
-		vector<Sprite*> _listSpr;
+		std::vector<Sprite*> _listSpr;
 		bool operator==(const DrawCallList& b)
 		{
 			return _dc == b._dc;
@@ -211,17 +213,17 @@ public:
 		VkPipeline _graphicsPipeline;					//图形管线
 		VkPipeline _graphicsPipelineTrans;				//图形管线（alpha混合）
 		VkDescriptorSetLayout _descriptorSetLayout;		//描述符集合布局
-		vector<VkBuffer> _uniformBuffers;				//统一缓冲
-		vector<VkDeviceMemory> _uniformBuffersMemory;	//统一缓冲内存
+		std::vector<VkBuffer> _uniformBuffers;				//统一缓冲
+		std::vector<VkDeviceMemory> _uniformBuffersMemory;	//统一缓冲内存
 		VkDescriptorPool _descriptorPool;				//描述符池
-		vector<VkDescriptorSet> _descriptorSets;		//所有描述符集
+		std::vector<VkDescriptorSet> _descriptorSets;		//所有描述符集
 		VkBuffer _indexBuffer;							//索引缓冲（注意是32位）
 		VkDeviceMemory _indexBufferMemory;				//索引缓冲内存
 		VkSampler _textureSampler;						//纹理采样器
-		array<CBO, NUM_MAX_ROOT_COOR> _allCBO;			//常量缓冲
+		std::array<CBO, NUM_MAX_ROOT_COOR> _allCBO;			//常量缓冲
 		size_t _curPushConstant;						//当前使用 常量缓冲 下标
 		Matrix4 _mat2D;								//2d世界坐标系
-		vector<Canvas*> _allCanvas;						//所有画布
+		std::vector<Canvas*> _allCanvas;						//所有画布
 		RenderInfo2D _renderInfo;						//绘制信息
 	};
 
