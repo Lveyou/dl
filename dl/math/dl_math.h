@@ -21,8 +21,8 @@
 //! 类似std::numbers的常数
 namespace dl::Numbers
 {
-	constexpr real EARTH_RADIUS = 6371.393_r;//!< 地球半径km
-	constexpr real GRAVITY = 9.8_r;//!< 地球重力加速度（赤道最小）
+	constexpr Float EARTH_fADIUS = 6371.393_f;//!< 地球半径km
+	constexpr Float GRAVITY = 9.8_f;//!< 地球重力加速度（赤道最小）
 }
 
 //! 类似numeric头文件的数值操作
@@ -50,9 +50,9 @@ namespace dl::Numeric
 * @brief 2维装箱算法
 * @param[in] size 箱子大小
 * @param map_size 传入矩形的数组，失败返回剩余的矩形
-* @param[out] map_ret 返回装入的矩形信息
+* @param[out] map_fet 返回装入的矩形信息
 */
-//void RectBinPack(const Size& size, list<>& map_rect, map<size_t, RectU>& map_ret)
+//void RectBinPack(const Size& size, list<>& map_fect, map<size_t, RectU>& map_fet)
 //{
 //	//0按面积排序
 //}
@@ -523,7 +523,7 @@ constexpr unsigned AlignPow2(unsigned x, unsigned align)
 * @param[in] n 分子
 * @param[in] d 分母
 */
-constexpr unsigned div_round(unsigned n, unsigned d)
+constexpr unsigned div_found(unsigned n, unsigned d)
 {
 	unsigned q = n / d;
 	unsigned r = n % d;
@@ -536,7 +536,7 @@ constexpr unsigned div_round(unsigned n, unsigned d)
 * @param[in] n 分子
 * @param[in] d 分母
 */
-constexpr unsigned div_round_fast(unsigned n, unsigned d)
+constexpr unsigned div_found_fast(unsigned n, unsigned d)
 {
 	return (n + (d >> 1)) / d;
 }
@@ -567,7 +567,7 @@ constexpr float OffsetOrder(float order, int u = 1, int v = 0, int w = 0)
 /**
 * @brief 叉乘
 */
-constexpr real CrossProduct(const Position2& a, const Position2& b)
+constexpr Float CrossProduct(const Position2& a, const Position2& b)
 {
 	return a[0] * b[1] - a[1] * b[0];
 }
@@ -597,21 +597,21 @@ constexpr T DotProduct(const std::array<T, N>& a, const std::array<T, N>& b)
 * @brief 球面线性插值
 * @note 普通线性插值存在于std::lerp
 */
-Position4 Slerp(const Position4& q0, const Position4& q1, const real& t)
+Position4 Slerp(const Position4& q0, const Position4& q1, const Float& t)
 {
-	real magnitude = sqrt(DisPow2(q0) * DisPow2(q1));
+	Float magnitude = sqrt(DisPow2(q0) * DisPow2(q1));
 	assert(magnitude > 0);
-	real product = DotProduct(q0, q1) / magnitude;
-	real product_abs = abs(product);
-	if (product_abs < 1_r - std::numeric_limits<real>::epsilon())
+	Float product = DotProduct(q0, q1) / magnitude;
+	Float product_abs = abs(product);
+	if (product_abs < 1_f - std::numeric_limits<Float>::epsilon())
 	{
-		real theta = acos(product_abs);
-		real d = sin(theta);
+		Float theta = acos(product_abs);
+		Float d = sin(theta);
 		assert(d > 0);
 		
-		real sign = product < 0 ? -1_r : 1_r;
-		real s0 = sin((1_r - t) * theta) / d;
-		real s1 = sin(sign * t * theta) / d;
+		Float sign = product < 0 ? -1_f : 1_f;
+		Float s0 = sin((1_f - t) * theta) / d;
+		Float s1 = sin(sign * t * theta) / d;
 
 		return q0 * s0 + q1 * s1;
 	}

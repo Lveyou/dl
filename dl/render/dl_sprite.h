@@ -24,7 +24,7 @@ namespace dl
 constexpr float Z_DEFAULT = 0.0f;
 constexpr float Z_DEFAULT_UI = Math::OffsetOrder(Z_DEFAULT);
 
-constexpr real LENGTH_NORMAL = 32.0f;
+constexpr Float LENGTH_NORMAL = 32.0f;
 constexpr Position POS_ZERO = { 0 ,0 };
 constexpr Position POS_NORMAL = { LENGTH_NORMAL ,LENGTH_NORMAL };
 constexpr Quad QUAD_DEFAULT_SPRITE = createQuad(POS_ZERO, POS_NORMAL);
@@ -193,7 +193,7 @@ public:
 	void RenderFrame(size_t index);
 
 	//! 传入帧时间
-	void Render(real dt);
+	void Render(Float dt);
 
 	void Clear() { _allSprite.clear(); }
 
@@ -202,7 +202,7 @@ private:
 	Coor* _coor;
 	bool _bOwnCoor;
 	std::vector<gcSprite>  _allSprite;
-	real _t;
+	Float _t;
 	unsigned _fps;
 };
 }

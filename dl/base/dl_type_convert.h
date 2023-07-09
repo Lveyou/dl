@@ -57,9 +57,9 @@ constexpr std::array<T, sizeof...(Args) + 1> toArray(const T& a, Args... args)
 }
 
 template<typename ...Args>
-std::array<real, sizeof...(Args)> toPosition(Args... args)
+std::array<Float, sizeof...(Args)> toPosition(Args... args)
 {
-	return toArray<real>(args...);
+	return toArray<Float>(args...);
 }
 
 template<typename ...Args>

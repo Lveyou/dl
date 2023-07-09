@@ -1,6 +1,6 @@
 /**
 * @file		dl_type_user.h
-* @brief	³£ÓÃÀàĞÍ
+* @brief	å¸¸ç”¨ç±»å‹
 *
 *
 * @version	1.0
@@ -14,13 +14,13 @@
 
 namespace dl
 {
-//! »æÍ¼ĞÅÏ¢2d
+//! ç»˜å›¾ä¿¡æ¯2d
 struct RenderInfo2D
 {
-	size_t _numDrawCall;			//!< drawcallÊıÁ¿
-	size_t _numDrawCallTranslucent;//!< °ëÍ¸Ã÷drawcallÊıÁ¿
-	size_t _numSprite;				//!< »æÖÆ¾«ÁéÊıÁ¿
-	size_t _numSpriteTranslucent;	//!< »æÖÆ°ëÍ¸Ã÷¾«ÁéÊıÁ¿
+	size_t _numDrawCall;			//!< drawcallæ•°é‡
+	size_t _numDrawCallTranslucent;//!< åŠé€æ˜drawcallæ•°é‡
+	size_t _numSprite;				//!< ç»˜åˆ¶ç²¾çµæ•°é‡
+	size_t _numSpriteTranslucent;	//!< ç»˜åˆ¶åŠé€æ˜ç²¾çµæ•°é‡
 	RenderInfo2D() :
 		_numDrawCall(0),
 		_numDrawCallTranslucent(0),
@@ -28,14 +28,14 @@ struct RenderInfo2D
 		_numSpriteTranslucent(0)
 	{}
 };
-//! »æÍ¼ĞÅÏ¢3d
+//! ç»˜å›¾ä¿¡æ¯3d
 struct RenderInfo3D
 {
-	size_t _numDrawCall;			//!< drawcallÊıÁ¿
-	size_t _numActor;				//!< actorÊıÁ¿
-	size_t _numLightDir;			//!< Æ½ĞĞ¹â
-	size_t _numLightDot;			//!< µã¹âÔ´
-	size_t _numLightSpot;			//!< ¾Û¹âµÆ
+	size_t _numDrawCall;			//!< drawcallæ•°é‡
+	size_t _numActor;				//!< actoræ•°é‡
+	size_t _numLightDir;			//!< å¹³è¡Œå…‰
+	size_t _numLightDot;			//!< ç‚¹å…‰æº
+	size_t _numLightSpot;			//!< èšå…‰ç¯
 	RenderInfo3D() :
 		_numDrawCall(0),
 		_numActor(0),
@@ -45,13 +45,13 @@ struct RenderInfo3D
 	{}
 };
 
-//! Éè±¸ÊôĞÔ
+//! è®¾å¤‡å±æ€§
 struct DeviceInfo
 {
 	std::string _namePC;
 	struct
 	{
 		std::string _name;
-	}_monitor;	//!< ÏÔÊ¾Æ÷
+	}_monitor;	//!< æ˜¾ç¤ºå™¨
 };
 }

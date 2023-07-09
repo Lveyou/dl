@@ -11,9 +11,9 @@
 */
 #pragma once
 
-#define DL_PLATFORM_WIN32 0
-#define DL_PLATFORM_LINUX 1
-#define DL_PLATFORM_ERROR -1
+#define DL_PLATFORM_ERROR 0
+#define DL_PLATFORM_WIN32 1
+#define DL_PLATFORM_LINUX 2
 
 #define DL_PLATFORM DL_PLATFORM_ERROR
 

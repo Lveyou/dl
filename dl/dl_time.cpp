@@ -50,13 +50,13 @@ std::string Time::TimeStamp2String(time_t t, StringFormat sf /*= StringFormat::S
 void Time::_update()
 {
 	auto current = std::chrono::high_resolution_clock::now();
-	_delta = std::chrono::duration<real_time, std::chrono::seconds::period>
+	_delta = std::chrono::duration<FloatTime, std::chrono::seconds::period>
 		(current - _last).count();
 	//防止过大
-	if (_delta > 1.0_rt)
+	if (_delta > 1.0_ft)
 	{
 		log(fmt::format("帧间隔（{}）过大，将限制为1.0s。", _delta));
-		_delta = 1.0_rt;
+		_delta = 1.0_ft;
 	}
 	//重置时间点
 	_last = current;
@@ -64,18 +64,18 @@ void Time::_update()
 	//fps计算
 	++_countFrame;
 	_countSec += _delta;
-	if (_countSec >= 1.0_rt)
+	if (_countSec >= 1.0_ft)
 	{
 		_fps = _countFrame;
 		_countFrame = 0;
-		_countSec -= 1.0_rt;
+		_countSec -= 1.0_ft;
 	}
 }
 
 void Time::_cacl_expect()
 {
 	if (_fpsExpect)
-		_deltaExpect = 1_rt / _fpsExpect;
+		_deltaExpect = 1_ft / _fpsExpect;
 	else
 		_deltaExpect = 0;
 	_deltaExpectNS = (std::chrono::microseconds)(int)(_deltaExpect * 1000000);

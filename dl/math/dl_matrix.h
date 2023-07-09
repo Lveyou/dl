@@ -45,13 +45,13 @@ public:
 	*		5, 6
 	*	});
 	*/
-	Matrix(const std::array<Row, M>& mul_row)
+	Matrix(const std::array<Row, M>& mul_fow)
 	{
 		for (size_t j = 0; j < N; ++j)
 		{
 			for (size_t i = 0; i < M; ++i)
 			{
-				_col[j][i] = mul_row[i][j];
+				_col[j][i] = mul_fow[i][j];
 			}
 		}
 	}
@@ -127,12 +127,12 @@ public:
 	* @brief 获得行列式的值，Determinant(A)
 	* @note 需要递归余子式
 	*/
-//	real GetDet()
+//	Float GetDet()
 //	{
 //		static_dnd_assert(M == N);
 //		if (M == 1)
 //			return _d[0];
-//		real ret = 0;
+//		Float ret = 0;
 //		//生成代数余子式 共M个，单个大小为M-1
 //		Matrix<T, M - 1, N - 1> m;//假装它是行列式
 //		for (size_t k = 0; k < M; ++k)
@@ -165,7 +165,7 @@ public:
 			for (size_t i = 0; i < M; ++i)
 			{
 				if (i == j)
-					_col[j][i] = 1_r;
+					_col[j][i] = 1_f;
 				else
 					_col[j][i] = 0;
 			}
@@ -200,9 +200,9 @@ public:
 			}
 		}
 		//合并为M行
-		std::array<std::string, M> str_row = dl::to_string(str_wh);
+		std::array<std::string, M> str_fow = dl::to_string(str_wh);
 		for (size_t i = 0; i < M; ++i)
-			log(str_row[i]);
+			log(str_fow[i]);
 
 		std::string str = "Memory: ";
 		for (size_t k = 0; k < MN; ++k)
@@ -224,7 +224,7 @@ private:
 	};
 };
 
-using Matrix4 = Matrix<real, 4, 4>;
+using Matrix4 = Matrix<Float, 4, 4>;
 
 
 //! 判断相等
@@ -294,10 +294,10 @@ Matrix4 CreateIdentity()
 Matrix4 CreateTranslation(const Position3& t)
 {
 	Matrix4 m;
-	m[0][0] = 1_r; m[1][0] = 0; m[2][0] = 0; m[3][0] = t[0];
-	m[0][1] = 0; m[1][1] = 1_r; m[2][1] = 0; m[3][1] = t[1];
-	m[0][2] = 0; m[1][2] = 0; m[2][2] = 1_r; m[3][2] = t[2];
-	m[0][3] = 0; m[1][3] = 0; m[2][3] = 0; m[3][3] = 1_r;
+	m[0][0] = 1_f; m[1][0] = 0; m[2][0] = 0; m[3][0] = t[0];
+	m[0][1] = 0; m[1][1] = 1_f; m[2][1] = 0; m[3][1] = t[1];
+	m[0][2] = 0; m[1][2] = 0; m[2][2] = 1_f; m[3][2] = t[2];
+	m[0][3] = 0; m[1][3] = 0; m[2][3] = 0; m[3][3] = 1_f;
 	return m;
 }
 
@@ -312,15 +312,15 @@ void ApplyTranslation(Matrix4& m, const Position3& t)
 /**
 * @brief 创建旋转矩阵
 */
-Matrix4 CreateRotation(const Position3& axis, real angle)
+Matrix4 CreateRotation(const Position3& axis, Float angle)
 {
 	using namespace Math;
-	real a = angle;
-	real c = cos(a);
-	real s = sin(a);
+	Float a = angle;
+	Float c = cos(a);
+	Float s = sin(a);
 
 	Position3 n = Normalize(axis);
-	Position3 t = n * (1_r - c);
+	Position3 t = n * (1_f - c);
 
 	Matrix4 m;
 	m[0][0] = c + t[0] * n[0];
@@ -341,7 +341,7 @@ Matrix4 CreateRotation(const Position3& axis, real angle)
 	m[3][0] = 0;
 	m[3][1] = 0;
 	m[3][2] = 0;
-	m[3][3] = 1_r;
+	m[3][3] = 1_f;
 	return m;
 }
 
@@ -351,29 +351,29 @@ Matrix4 CreateRotation(const Position3& axis, real angle)
 Matrix4 CreateRotation(const Position4& q)
 {
 	Matrix4 m;
-	real q00 = q[0] * q[0];
-	real q11 = q[1] * q[1];
-	real q12 = q[1] * q[2];
-	real q03 = q[0] * q[3];
-	real q13 = q[1] * q[3];
-	real q02 = q[0] * q[2];
-	real q22 = q[2] * q[2];
-	real q23 = q[2] * q[3];
-	real q01 = q[0] * q[1];
-	real q33 = q[3] * q[3];
-	m[0][0] = 2_r * (q00 + q11) - 1_r;
-	m[1][0] = 2_r * (q12 - q03);
-	m[2][0] = 2_r * (q13 + q02);
+	Float q00 = q[0] * q[0];
+	Float q11 = q[1] * q[1];
+	Float q12 = q[1] * q[2];
+	Float q03 = q[0] * q[3];
+	Float q13 = q[1] * q[3];
+	Float q02 = q[0] * q[2];
+	Float q22 = q[2] * q[2];
+	Float q23 = q[2] * q[3];
+	Float q01 = q[0] * q[1];
+	Float q33 = q[3] * q[3];
+	m[0][0] = 2_f * (q00 + q11) - 1_f;
+	m[1][0] = 2_f * (q12 - q03);
+	m[2][0] = 2_f * (q13 + q02);
 	m[3][0] = 0;
-	m[0][1] = 2_r * (q12 + q03);
-	m[1][1] = 2_r * (q00 + q22) - 1_r;
-	m[2][1] = 2_r * (q23 - q01);
+	m[0][1] = 2_f * (q12 + q03);
+	m[1][1] = 2_f * (q00 + q22) - 1_f;
+	m[2][1] = 2_f * (q23 - q01);
 	m[3][1] = 0;
-	m[0][2] = 2_r * (q13 - q02);
-	m[1][2] = 2_r * (q23 + q01);
-	m[2][2] = 2_r * (q00 + q33) -1; 
+	m[0][2] = 2_f * (q13 - q02);
+	m[1][2] = 2_f * (q23 + q01);
+	m[2][2] = 2_f * (q00 + q33) -1; 
 	m[3][2] = 0; m[0][3] = 0; m[1][3] = 0; m[2][3] = 0;
-	m[3][3] = 1_r;
+	m[3][3] = 1_f;
 	return m;
 }
 
@@ -387,7 +387,7 @@ Matrix4 CreateScaling(const Position3& s)
 	m[0][0] = s[0]; m[1][0] = 0; m[2][0] = 0; m[3][0] = 0;
 	m[0][1] = 0; m[1][1] = s[1]; m[2][1] = 0; m[3][1] = 0;
 	m[0][2] = 0; m[1][2] = 0; m[2][2] = s[2]; m[3][2] = 0;
-	m[0][3] = 0; m[1][3] = 0; m[2][3] = 0; m[3][3] = 1_r;
+	m[0][3] = 0; m[1][3] = 0; m[2][3] = 0; m[3][3] = 1_f;
 	return m;
 }
 
@@ -405,44 +405,44 @@ Matrix4 CreateLookTo(const Position3& eye, const Position3& dir, const Position3
 	m[0][0] = s[0]; m[1][0] = s[1]; m[2][0] = s[2]; m[3][0] = -DotProduct(s, eye);
 	m[0][1] = u[0]; m[1][1] = u[1]; m[2][1] = u[2]; m[3][1] = -DotProduct(u, eye);
 	m[0][2] = -f[0]; m[1][2] = -f[1]; m[2][2] = -f[2]; m[3][2] = DotProduct(f, eye);
-	m[0][3] = 0; m[1][3] = 0; m[2][3] = 0; m[3][3] = 1_r;
+	m[0][3] = 0; m[1][3] = 0; m[2][3] = 0; m[3][3] = 1_f;
 	return m;
 }
 
 /**
 * @brief 创建透视投影矩阵 [0, 1]
 */
-Matrix4 CreatePerspective(real fovy, real aspect, real z_near, real z_far)
+Matrix4 CreatePerspective(Float fovy, Float aspect, Float z_near, Float z_far)
 {
-	assert(abs(aspect - std::numeric_limits<real>::epsilon()) > 0);
+	assert(abs(aspect - std::numeric_limits<Float>::epsilon()) > 0);
 
-	real x = tan(fovy / 2_r);
+	Float x = tan(fovy / 2_f);
 
 	Matrix4 m;
-	m[0][0] = 1_r / (aspect * x); m[1][0] = 0; m[2][0] = 0; m[3][0] = 0;
-	m[0][1] = 0; m[1][1] = 1_r / x; m[2][1] = 0; m[3][1] = 0;
+	m[0][0] = 1_f / (aspect * x); m[1][0] = 0; m[2][0] = 0; m[3][0] = 0;
+	m[0][1] = 0; m[1][1] = 1_f / x; m[2][1] = 0; m[3][1] = 0;
 	m[0][2] = 0; m[1][2] = 0;
 	m[2][2] = z_far / (z_near - z_far);
 	m[3][2] = -(z_far * z_near) / (z_far - z_near);
-	m[0][3] = 0; m[1][3] = 0; m[2][3] = -1_r; m[3][3] = 0;
+	m[0][3] = 0; m[1][3] = 0; m[2][3] = -1_f; m[3][3] = 0;
 	return m;
 }
 /**
 * @brief 创建正交投影矩阵 [0, 1]
 */
-Matrix4 CreateOrthogonal(real left, real top, real right, real bottom, real z_near, real z_far)
+Matrix4 CreateOrthogonal(Float left, Float top, Float right, Float bottom, Float z_near, Float z_far)
 {
 	Matrix4 m;
-	m[0][0] = 2_r / (right - left); m[1][0] = 0;
+	m[0][0] = 2_f / (right - left); m[1][0] = 0;
 	m[2][0] = 0; m[3][0] = -(right + left) / (right - left);
 
-	m[0][1] = 0; m[1][1] = 2_r / (top - bottom);
+	m[0][1] = 0; m[1][1] = 2_f / (top - bottom);
 	m[2][1] = 0; m[3][1] = -(top + bottom) / (top - bottom);
 
 	m[0][2] = 0; m[1][2] = 0;
-	m[2][2] = -1_r / (z_far - z_near);m[3][2] = -z_near / (z_far - z_near);
+	m[2][2] = -1_f / (z_far - z_near);m[3][2] = -z_near / (z_far - z_near);
 
-	m[0][3] = 0; m[1][3] = 0;m[2][3] = 0; m[3][3] = 1_r;
+	m[0][3] = 0; m[1][3] = 0;m[2][3] = 0; m[3][3] = 1_f;
 	return m;
 }
 
@@ -453,29 +453,29 @@ Matrix4 CreateOrthogonal(real left, real top, real right, real bottom, real z_ne
 */
 Matrix4 GetInverse(const Matrix4& m)
 {
-	real Coef00 = m[2][2] * m[3][3] - m[3][2] * m[2][3];
-	real Coef02 = m[1][2] * m[3][3] - m[3][2] * m[1][3];
-	real Coef03 = m[1][2] * m[2][3] - m[2][2] * m[1][3];
+	Float Coef00 = m[2][2] * m[3][3] - m[3][2] * m[2][3];
+	Float Coef02 = m[1][2] * m[3][3] - m[3][2] * m[1][3];
+	Float Coef03 = m[1][2] * m[2][3] - m[2][2] * m[1][3];
 
-	real Coef04 = m[2][1] * m[3][3] - m[3][1] * m[2][3];
-	real Coef06 = m[1][1] * m[3][3] - m[3][1] * m[1][3];
-	real Coef07 = m[1][1] * m[2][3] - m[2][1] * m[1][3];
+	Float Coef04 = m[2][1] * m[3][3] - m[3][1] * m[2][3];
+	Float Coef06 = m[1][1] * m[3][3] - m[3][1] * m[1][3];
+	Float Coef07 = m[1][1] * m[2][3] - m[2][1] * m[1][3];
 
-	real Coef08 = m[2][1] * m[3][2] - m[3][1] * m[2][2];
-	real Coef10 = m[1][1] * m[3][2] - m[3][1] * m[1][2];
-	real Coef11 = m[1][1] * m[2][2] - m[2][1] * m[1][2];
+	Float Coef08 = m[2][1] * m[3][2] - m[3][1] * m[2][2];
+	Float Coef10 = m[1][1] * m[3][2] - m[3][1] * m[1][2];
+	Float Coef11 = m[1][1] * m[2][2] - m[2][1] * m[1][2];
 
-	real Coef12 = m[2][0] * m[3][3] - m[3][0] * m[2][3];
-	real Coef14 = m[1][0] * m[3][3] - m[3][0] * m[1][3];
-	real Coef15 = m[1][0] * m[2][3] - m[2][0] * m[1][3];
+	Float Coef12 = m[2][0] * m[3][3] - m[3][0] * m[2][3];
+	Float Coef14 = m[1][0] * m[3][3] - m[3][0] * m[1][3];
+	Float Coef15 = m[1][0] * m[2][3] - m[2][0] * m[1][3];
 
-	real Coef16 = m[2][0] * m[3][2] - m[3][0] * m[2][2];
-	real Coef18 = m[1][0] * m[3][2] - m[3][0] * m[1][2];
-	real Coef19 = m[1][0] * m[2][2] - m[2][0] * m[1][2];
+	Float Coef16 = m[2][0] * m[3][2] - m[3][0] * m[2][2];
+	Float Coef18 = m[1][0] * m[3][2] - m[3][0] * m[1][2];
+	Float Coef19 = m[1][0] * m[2][2] - m[2][0] * m[1][2];
 
-	real Coef20 = m[2][0] * m[3][1] - m[3][0] * m[2][1];
-	real Coef22 = m[1][0] * m[3][1] - m[3][0] * m[1][1];
-	real Coef23 = m[1][0] * m[2][1] - m[2][0] * m[1][1];
+	Float Coef20 = m[2][0] * m[3][1] - m[3][0] * m[2][1];
+	Float Coef22 = m[1][0] * m[3][1] - m[3][0] * m[1][1];
+	Float Coef23 = m[1][0] * m[2][1] - m[2][0] * m[1][1];
 
 	Position4 Fac0{ Coef00, Coef00, Coef02, Coef03 };
 	Position4 Fac1{ Coef04, Coef04, Coef06, Coef07 };
@@ -506,9 +506,9 @@ Matrix4 GetInverse(const Matrix4& m)
 	Position4 Row0{ ret[0][0], ret[1][0], ret[2][0], ret[3][0] };
 
 	Position4 Dot0{ m[0] * Row0 };
-	real Dot1 = (Dot0[0] + Dot0[1]) + (Dot0[2] + Dot0[3]);
+	Float Dot1 = (Dot0[0] + Dot0[1]) + (Dot0[2] + Dot0[3]);
 
-	real OneOverDeterminant = (real)1 / Dot1;
+	Float OneOverDeterminant = (Float)1 / Dot1;
 	ret *= OneOverDeterminant;
 	return ret;
 }

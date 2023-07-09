@@ -32,12 +32,12 @@ public:
 
 	void DtPosition(const Position& dt);
 	void DtScale(const Position& dt);
-	void DtScale(real dt);
-	void DtRotate(real dt);
+	void DtScale(Float dt);
+	void DtRotate(Float dt);
 
 	void SetPosition(const Position& pos);
 	void SetScale(const Position& scale);
-	void SetScale(real scale)
+	void SetScale(Float scale)
 	{
 		SetScale({ scale, scale });
 	}
@@ -46,7 +46,7 @@ public:
 
 	Position GetPosition() const;
 	Position GetScale() const;
-	real GetRotate() const;
+	Float GetRotate() const;
 
 	Coor* GetParent() const;
 	/**
@@ -98,7 +98,7 @@ private:
 	{}
 	Position _position;
 	Position _scale;
-	real _rotate;
+	Float _rotate;
 	Coor* _parent;//为nullptr时代表窗口坐标系
 	size_t _rootIndex;//非0说明为根坐标系，根坐标系parent必须为nullptr
 };

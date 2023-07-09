@@ -33,13 +33,13 @@ void Coor::DtScale(const Position& dt)
 }
 
 
-void Coor::DtScale(real dt)
+void Coor::DtScale(Float dt)
 {
 	DtScale({ dt,dt });
 }
 
 
-void Coor::DtRotate(real dt)
+void Coor::DtRotate(Float dt)
 {
 	_rotate += dt;
 }
@@ -84,7 +84,7 @@ Position Coor::GetScale() const
 }
 
 
-real Coor::GetRotate() const
+Float Coor::GetRotate() const
 {
 	return _rotate;
 }
@@ -102,12 +102,12 @@ Position Coor::ThisToParent(Position pos) const
 	//先旋转、再缩放、位移
 	if (_rotate)
 	{//此处有待优化
-		real cos_r = cos(-_rotate);
-		real sin_r = sin(-_rotate);
-		real cos_a = cos_r * pos[0];
-		real cos_b = cos_r * pos[1];
-		real sin_a = sin_r * pos[0];
-		real sin_b = sin_r * pos[1];
+		Float cos_r = cos(-_rotate);
+		Float sin_r = sin(-_rotate);
+		Float cos_a = cos_r * pos[0];
+		Float cos_b = cos_r * pos[1];
+		Float sin_a = sin_r * pos[0];
+		Float sin_b = sin_r * pos[1];
 
 		pos[0] = cos_a + sin_b;
 		pos[1] = cos_b - sin_a;
@@ -144,12 +144,12 @@ Position Coor::ParentToThis(Position pos) const
 	//相反
 	if (_rotate)
 	{//此处有待优化
-		real cos_r = cos(_rotate);
-		real sin_r = sin(_rotate);
-		real cos_a = cos_r * pos[0];
-		real cos_b = cos_r * pos[1];
-		real sin_a = sin_r * pos[0];
-		real sin_b = sin_r * pos[1];
+		Float cos_r = cos(_rotate);
+		Float sin_r = sin(_rotate);
+		Float cos_a = cos_r * pos[0];
+		Float cos_b = cos_r * pos[1];
+		Float sin_a = sin_r * pos[0];
+		Float sin_b = sin_r * pos[1];
 
 		pos[0] = cos_a + sin_b;
 		pos[1] = cos_b - sin_a;

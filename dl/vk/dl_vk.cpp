@@ -1934,7 +1934,7 @@ void VK::_update_uniform_buffer(uint32_t currentImage)
 	Matrix4 mat_view = _camera->GetMatrixView();
 
 	Matrix4 mat_proj = Mat::CreatePerspective(
-		(real)Math::PI(1, 4), _extentSwapChain.width / (float)_extentSwapChain.height,
+		(Float)Math::PI(1, 4), _extentSwapChain.width / (float)_extentSwapChain.height,
 		0.1f, 1000.0f);
 
 	mat_proj[1][1] *= -1;//翻转Y轴
@@ -2915,13 +2915,13 @@ void VK::Update(vector<DrawCall>& list_dc, vector<DrawCall>& list_dc_translucent
 
 	Matrix4 mat_proj = Mat::CreateOrthogonal(
 		0.0f, 0.0f,
-		(real)_extentSwapChain.width, (real)_extentSwapChain.height,
+		(Float)_extentSwapChain.width, (Float)_extentSwapChain.height,
 		0.0f, 1.0f);
 
 	ubo._viewProj = mat_proj * mat_view;
 	//向下平移h
 	Mat::ApplyTranslation(ubo._viewProj,
-		Vector3{ 0.0f, -(real)_extentSwapChain.height, 0.0f });
+		Vector3{ 0.0f, -(Float)_extentSwapChain.height, 0.0f });
 
 
 	void* data;

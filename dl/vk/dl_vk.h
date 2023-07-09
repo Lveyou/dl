@@ -20,6 +20,7 @@
 #include "math/dl_matrix.h"
 #include "render/dl_sprite.h"
 #include "base/dl_type_user.h"
+#include "memory/dl_buffer.h"
 
 namespace dl
 {
@@ -254,13 +255,13 @@ public:
 	/**
 	* @brief 一帧逻辑（无需等待上帧完成的操作）
 	*/
-	void Update(vector<DrawCall>& list_dc, vector<DrawCall>& list_dc_translucent);
+	void Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_translucent);
 
 	/**
 	* @brief 绘制一帧
 	*/
 	void Render(GLFWwindow* window,
-		const vector<DrawCall>& list_dc, const vector<DrawCall>& list_dc_translucent);
+		const std::vector<DrawCall>& list_dc, const std::vector<DrawCall>& list_dc_translucent);
 
 	/**
 	* @brief 设置帧缓冲大小发生变化
@@ -278,10 +279,11 @@ public:
 			debug_test(pCallbackData->pMessage);
 		else if (messageSeverity == VK_DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT)
 			debug_info(pCallbackData->pMessage);
-		else */if (messageSeverity == VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT)
-debug_warn(pCallbackData->pMessage);
+		else */
+		if (messageSeverity == VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT)
+			log(pCallbackData->pMessage);
 		else if (messageSeverity == VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT)
-debug_dam(pCallbackData->pMessage);//提高了一个等级，方便断点
+			log(pCallbackData->pMessage);//提高了一个等级，方便断点
 
 		return VK_FALSE;
 	}
@@ -331,7 +333,7 @@ debug_dam(pCallbackData->pMessage);//提高了一个等级，方便断点
 	* @brief 创建顶点缓冲（CPU不可访问，用于模型）
 	*/
 	template <typename T>
-	void CreateVertexBufferGPU(const vector<T>& vertices,
+	void CreateVertexBufferGPU(const std::vector<T>& vertices,
 		VkBuffer& vertexBuffer,
 		VkDeviceMemory& vertexBufferMemory)
 	{
@@ -383,7 +385,7 @@ debug_dam(pCallbackData->pMessage);//提高了一个等级，方便断点
 	* @note 小于65535个顶点，使用16位
 	*/
 	template<typename T>
-	void CreateIndexBuffer(const vector<T>& indices, VkBuffer& indexBuffer, VkDeviceMemory& indexBufferMemory)
+	void CreateIndexBuffer(const std::vector<T>& indices, VkBuffer& indexBuffer, VkDeviceMemory& indexBufferMemory)
 	{
 		VkDeviceSize bufferSize = sizeof(T) * indices.size();
 

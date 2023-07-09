@@ -1,0 +1,96 @@
+/**
+* @file		dl_buffer.h
+* @brief	表示一段内存
+*
+* @version	1.0
+* @author	lveyou
+* @date		23-03-17
+*
+* @note		使用malloc和free
+* @note		废弃，改为vector<uint8_t>
+* @note		Ref为引用，View为视图
+*/
+#pragma once
+
+#include <vector>
+#include <string>
+
+namespace dl
+{
+using Buffer = std::vector<std::byte>;
+using BufferView = std::span<std::byte>;
+
+//! 弱引用（设计为可修改，毕竟直接引用指针）
+//struct BufferRef
+//{
+//	BufferRef(Buffer& buf)
+//	{
+//		_p = buf.data();
+//		_size = buf.size();
+//	}
+//	BufferRef(unsigned char* p, size_t size)
+//	{
+//		_p = (Byte*)p;
+//		_size = size;
+//	}
+//	BufferRef(std::vector<char>& vec)
+//	{
+//		_p = (Byte*)vec.data();
+//		_size = vec.size();
+//	}
+//
+//	Byte* data() { return _p; }
+//	size_t size() { return _size; }
+//	bool empty() { return _size == 0 || !_p; }
+//private:
+//	Byte* _p;
+//	size_t _size;
+//};
+//
+////! Buffer转16进制
+//std::string toString(const Buffer& buf, bool add_tag = false);
+//
+//
+//Buffer createBuffer(unsigned char* p, size_t size);
+//Buffer createBuffer(std::vector<char>& vec);
+//Buffer createBuffer(const std::string& path_name);
+//
+////! 弱引用不可修改
+//struct BufferView
+//{
+//	BufferView(BufferRef buf)
+//	{
+//		_p = buf.data();
+//		_size = buf.size();
+//	}
+//	BufferView(Buffer& buf)
+//	{
+//		_p = buf.data();
+//		_size = buf.size();
+//	}
+//	BufferView(const unsigned char* p, size_t size)
+//	{
+//		_p = (const Byte*)p;
+//		_size = size;
+//	}
+//	BufferView(const std::vector<char>& vec)
+//	{
+//		_p = (const Byte*)vec.data();
+//		_size = vec.size();
+//	}
+//	BufferView(const std::string& str)
+//	{
+//		_p = (const Byte*)str.data();
+//		_size = str.size();
+//	}
+//
+//	const Byte* data() { return _p; }
+//	size_t size() { return _size; }
+//	bool empty() { return _size == 0 || !_p; }
+//private:
+//	const Byte* _p;
+//	size_t _size;
+//};
+
+}
+

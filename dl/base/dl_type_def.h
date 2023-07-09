@@ -34,35 +34,35 @@ using PointU = Point2U;
 using Size = PointU;
 using RectU = Point4U;
 
-using real = float;
-using Position0 = std::array<real, 0>;
-using Position1 = std::array<real, 1>;
-using Position2 = std::array<real, 2>;
-using Position3 = std::array<real, 3>;
-using Position4 = std::array<real, 4>;
+using Float = float;
+using Position0 = std::array<Float, 0>;
+using Position1 = std::array<Float, 1>;
+using Position2 = std::array<Float, 2>;
+using Position3 = std::array<Float, 3>;
+using Position4 = std::array<Float, 4>;
 using Position = Position2;
 
 using Triangle = std::array<Position, 3>;
 using Quad = std::array<Position, 4>;
 
-using real_time = float;
+using FloatTime = float;
 using Color = std::array<float, 4>;
 
-inline constexpr real operator""_r(long double r)
+inline constexpr Float operator""_f(long double r)
 {
-	return static_cast<real>(r);
+	return static_cast<Float>(r);
 }
-inline constexpr real operator""_r(unsigned long long r)
+inline constexpr Float operator""_f(unsigned long long r)
 {
-	return static_cast<real>(r);
+	return static_cast<Float>(r);
 }
-inline constexpr real_time operator""_rt(long double r)
+inline constexpr FloatTime operator""_ft(long double r)
 {
-	return static_cast<real_time>(r);
+	return static_cast<FloatTime>(r);
 }
-inline constexpr real_time operator""_rt(unsigned long long r)
+inline constexpr FloatTime operator""_ft(unsigned long long r)
 {
-	return static_cast<real_time>(r);
+	return static_cast<FloatTime>(r);
 }
 
 template<typename T, typename T1>
@@ -72,14 +72,14 @@ constexpr T1 frac(const T& n, const T& d)
 }
 
 template<typename T>
-real frac_r(const T& n, const T& d)
+Float frac_r(const T& n, const T& d)
 {
-	return frac<T, real>(n, d);
+	return frac<T, Float>(n, d);
 }
 template<typename T>
-real_time frac_rt(const T& n, const T& d)
+FloatTime frac_rt(const T& n, const T& d)
 {
-	return frac<T, real_time>(n, d);
+	return frac<T, FloatTime>(n, d);
 }
 
 

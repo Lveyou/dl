@@ -35,12 +35,12 @@ constexpr Quad createQuad(const Rect& rect)
 /**
 * @brief 创建一个Quad，通过两点和线条宽度
 */
-Quad createQuad(const Position& p0, const Position& p1, real d)
+Quad createQuad(const Position& p0, const Position& p1, Float d)
 {
-	real at = atan2(p1[1] - p0[1], p1[0] - p0[0]);
+	Float at = atan2(p1[1] - p0[1], p1[0] - p0[0]);
 
-	real dy = d * cos(at) / 2_r;
-	real dx = d * sin(at) / 2_r;
+	Float dy = d * cos(at) / 2_f;
+	Float dx = d * sin(at) / 2_f;
 
 	return{
 		p0 + Position{dx, -dy},
@@ -58,14 +58,14 @@ constexpr Quad createQuad(T size, bool center = true)
 {
 	if (center)
 	{
-		real size_half = (real)size / 2_r;
+		Float size_half = (Float)size / 2_r;
 		return { Position{-size_half, -size_half}, Position{ size_half, -size_half },
 			Position{size_half, size_half}, Position{-size_half, size_half} };
 	}
 	else
 	{
-		return { Position{}, Position{(real)size, 0},
-			Position{(real)size, (real)size}, Position{0, (real)size} };
+		return { Position{}, Position{(Float)size, 0},
+			Position{(Float)size, (Float)size}, Position{0, (Float)size} };
 	}
 }
 
@@ -78,8 +78,8 @@ constexpr Quad createQuad(Position size, bool center = true)
 {
 	if (center)
 	{
-		real w_half = size[0] / 2.0f;
-		real h_half = size[1] / 2.0f;
+		Float w_half = size[0] / 2.0f;
+		Float h_half = size[1] / 2.0f;
 		return { Position{-w_half, -h_half}, Position{ w_half, -h_half }, Position{w_half, h_half}, Position{-w_half, h_half} };
 	}
 	else
