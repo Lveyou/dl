@@ -34,3 +34,15 @@
 /dl/.vs
 /out
 /.vscode
+/build/*.user
+/build/x64
+/build/.vs
+/build/dl/Debug
+/build/dl/dl.dir
+/build/dltest/Debug
+/build/dltest/dltest.dir
+/build/third/fmt/fmt.dir
+/build/third/fmt/Debug
+/build/third/glfw/src/Debug
+/build/third/glfw/src/glfw.dir
+/build/dltest/*.user
