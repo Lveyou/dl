@@ -24,3 +24,5 @@ target_link_libraries(${PROJECT_NAME} PRIVATE glfw)
 find_package(Vulkan REQUIRED)
 include_directories(${Vulkan_INCLUDE_DIRS})
 target_link_libraries(${PROJECT_NAME} PRIVATE ${Vulkan_LIBRARIES})
+# stb_image
+include_directories(${CMAKE_SOURCE_DIR}/third/stb_image)

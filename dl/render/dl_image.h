@@ -19,8 +19,10 @@ namespace dl{
 
 using Image = Vector2<uint32_t>;
 
+Image* CreateImage(const Size& size, const Color& col);
+Image* CreateImage(std::string_view path_name);
 
-Image* CreateImage(std::string_view str_path);
+bool SaveImage(const Image* img, std::string_view path_name);
 //
 //class Image
 //{

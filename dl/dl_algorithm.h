@@ -298,7 +298,7 @@ namespace dl
 		{
 			using V = std::decay_t<decltype(container)>;
 			using T = typename V::value_type;
-			if (container.empty())\
+			if (container.empty())
 				return T{};
 			T ret = *container.begin();
 			for (auto iter = container.begin() + 1; iter != container.end(); ++iter)

@@ -645,7 +645,7 @@ public:
 	}
 
 	//！导出交换链图像
-	void ScreenShot(string_view path_name)
+	void ScreenShot(std::string_view path_name)
 	{
 		uint32_t width = _extentSwapChain.width;
 		uint32_t height = _extentSwapChain.height;
@@ -657,7 +657,7 @@ public:
 		vkGetPhysicalDeviceFormatProperties(_physicalDevice, _formatSwapChainImage, &format_props);
 		if (!(format_props.optimalTilingFeatures & VK_FORMAT_FEATURE_BLIT_SRC_BIT))
 		{
-			debug("不支持blit，将使用copy替代！");
+			log("不支持blit，将使用copy替代！");
 			support_blit = false;
 		}
 
@@ -665,7 +665,7 @@ public:
 		vkGetPhysicalDeviceFormatProperties(_physicalDevice, VK_FORMAT_R8G8B8A8_UNORM, &format_props);
 		if (!(format_props.linearTilingFeatures & VK_FORMAT_FEATURE_BLIT_DST_BIT))
 		{
-			debug("不支持blit到线性布局image，将使用copy替代！");
+			log("不支持blit到线性布局image，将使用copy替代！");
 			support_blit = false;
 		}
 
@@ -690,7 +690,7 @@ public:
 		VkImage dst_image;
 		if (vkCreateImage(_device, &create_info, nullptr, &dst_image) != VK_SUCCESS)
 		{
-			log_error("创建dst_image失败！");
+			log_err("创建dst_image失败！");
 			return;
 		}
 		//创建内存内存
@@ -705,12 +705,12 @@ public:
 			VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
 		if (vkAllocateMemory(_device, &memAllocInfo, nullptr, &dstImageMemory) != VK_SUCCESS)
 		{
-			debug_err("分配指定内存失败！");
+			log_err("分配指定内存失败！");
 			return;
 		}
 		if (vkBindImageMemory(_device, dst_image, dstImageMemory, 0) != VK_SUCCESS)
 		{
-			debug_err("绑定图像与内存失败！");
+			log_err("绑定图像与内存失败！");
 			return;
 		}
 
@@ -792,7 +792,7 @@ public:
 			std::vector<VkFormat> formatsBGR = { VK_FORMAT_B8G8R8A8_SRGB, VK_FORMAT_B8G8R8A8_UNORM, VK_FORMAT_B8G8R8A8_SNORM };
 			color_bgr = (std::find(formatsBGR.begin(), formatsBGR.end(), _formatSwapChainImage) != formatsBGR.end());
 		}
-		Image* image = Image::Create({ width, height }, ColorDef::CYAN);
+		Image* image = dl::CreateImage({ width, height }, ColorDef::CYAN);
 		uint32_t* p = image->GetData();
 		//复制像素（a通道并未填充，需要自己赋ff）
 		for (uint32_t y = 0; y < height; y++)
@@ -814,7 +814,7 @@ public:
 			}
 			data += sub_res_layout.rowPitch;
 		}
-		image->SaveToFile(path_name);
+		dl::SaveImage(image, path_name);
 		delete image;
 
 		//清理资源
@@ -824,7 +824,7 @@ public:
 	}
 
 	//！导出图像
-	void ExportTexture(Texture tex, string_view path_name)
+	void ExportTexture(Texture tex, std::string_view path_name)
 	{
 		uint32_t width = tex._width;
 		uint32_t height = tex._height;
@@ -963,7 +963,7 @@ public:
 		vkMapMemory(_device, dstImageMemory, 0, VK_WHOLE_SIZE, 0, (void**)&data);
 		data += sub_res_layout.offset;
 
-		Image* image = Image::Create({ width, height }, ColorDef::CYAN);
+		Image* image = dl::CreateImage({ width, height }, ColorDef::CYAN);
 		uint32_t* p = image->GetData();
 		//复制像素（a通道并未填充，需要自己赋ff）
 		for (uint32_t y = 0; y < height; y++)
@@ -977,7 +977,7 @@ public:
 			}
 			data += sub_res_layout.rowPitch;
 		}
-		image->SaveToFile(path_name);
+		dl::SaveImage(image, path_name);
 		delete image;
 
 		//清理资源
@@ -1186,9 +1186,9 @@ private:
 		_create_sync_objects();
 
 		//创建默认3d管线贴图
-		Image* image = Image::Create({ 32, 32 }, ColorDef::GRAY);
+		Image* image = dl::CreateImage({ 32, 32 }, ColorDef::GRAY);
 		size_t id = CreateTextureReal(image, true);
-		dnd_assert(id == 0);
+		assert(id == 0);
 		_mapPath2Texture[""] = 0;
 
 		//默认材质
