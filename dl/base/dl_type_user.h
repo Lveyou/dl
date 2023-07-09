@@ -54,4 +54,7 @@ struct DeviceInfo
 		std::string _name;
 	}_monitor;	//!< 显示器
 };
+
+
+
 }

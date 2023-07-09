@@ -20,6 +20,8 @@ void log(std::string_view str, const std::source_location location /*= std::sour
 		s += fmt::format("{}({}): ",
 			location.file_name(), location.line());
 	}
+	s += LogSystem::Level2String(setting._level);
+	s += ": ";
 	s += str;
 	if (setting._bStackTrace)
 	{

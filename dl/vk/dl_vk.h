@@ -13,14 +13,18 @@
 
 #include <optional>
 #include <vector>
+#include <unordered_map>
 
 #define GLFW_INCLUDE_VULKAN
 #include <GLFW/glfw3.h>
 
+#include "io/dl_log.h"
 #include "math/dl_matrix.h"
 #include "render/dl_sprite.h"
 #include "base/dl_type_user.h"
 #include "memory/dl_buffer.h"
+#include "vk/dl_vertex.h"
+#include "render/dl_image.h"
 
 namespace dl
 {
@@ -500,16 +504,16 @@ public:
 	{
 		if (id >= _allPushConstant.size())
 		{
-			debug_err(format("超过 推送常量区上限：{}", _allPushConstant.size()));
+			log(fmt::format("超过 推送常量区上限：{}", _allPushConstant.size()));
 			return nullptr;
 		}
 		return &_allPushConstant[id];
 	}
 
 	//! 更新骨骼ubo（实例id)
-	void UpdateUboBone(size_t id, vector<Matrix4>& trans)
+	void UpdateUboBone(size_t id, std::vector<Matrix4>& trans)
 	{
-		dnd_assert(trans.size() <= NUM_MAX_BONE_TRANS);
+		assert(trans.size() <= NUM_MAX_BONE_TRANS);
 
 		size_t size = sizeof(Matrix4) * trans.size();
 		size_t index = id * NUM_MAX_FRAME_IN_FLIGHT + _currentFrame;
@@ -528,19 +532,19 @@ public:
 			if (!_mapBoneUse[i])
 				return i;
 		}
-		debug_err("无可用骨骼ub！");
+		log("无可用骨骼ub！");
 		return -1;
 	}
 	//! 设置蒙皮id可用
 	void SetUboBoneFree(size_t id)
 	{
-		dnd_assert(_mapBoneUse[id]);
+		assert(_mapBoneUse[id]);
 		_mapBoneUse[id] = false;
 	}
 	//! 设置蒙皮id占用（描述符创建时就已经映射）
 	void SetUboBoneUse(size_t id)
 	{
-		dnd_assert(!_mapBoneUse[id]);
+		assert(!_mapBoneUse[id]);
 		_mapBoneUse[id] = true;
 	}
 
@@ -686,7 +690,7 @@ public:
 		VkImage dst_image;
 		if (vkCreateImage(_device, &create_info, nullptr, &dst_image) != VK_SUCCESS)
 		{
-			debug_err("创建dst_image失败！");
+			log_error("创建dst_image失败！");
 			return;
 		}
 		//创建内存内存
@@ -1073,60 +1077,60 @@ public:
 	}
 private:
 	VkInstance _instance;							//vk实例
-	vector<VkExtensionProperties> _allExtension;	//所有扩展，返回获得
-	vector<VkLayerProperties> _allLayer;			//所有层，返回获得
-	vector<const char*> _allValidationLayer;		//验证层，手动设置
+	std::vector<VkExtensionProperties> _allExtension;	//所有扩展，返回获得
+	std::vector<VkLayerProperties> _allLayer;			//所有层，返回获得
+	std::vector<const char*> _allValidationLayer;		//验证层，手动设置
 	VkPhysicalDevice _physicalDevice;				//所选物理设备
-	vector<VkPhysicalDevice> _allPhysicalDevice;	//所有物理设备
+	std::vector<VkPhysicalDevice> _allPhysicalDevice;	//所有物理设备
 	VkDevice _device;								//逻辑设备
 	VkQueue _graphicsQueue;							//图形队列
 	VkSurfaceKHR _surface;							//窗口表面
 	VkQueue _presentQueue;							//呈现队列
-	vector<const char*> _allDeviceExtension;		//物理设备所需扩展，手动设置
+	std::vector<const char*> _allDeviceExtension;		//物理设备所需扩展，手动设置
 	VkSwapchainKHR _swapChain;						//交换链
-	vector<VkImage> _allImageSwapChain;				//交换链图像
+	std::vector<VkImage> _allImageSwapChain;				//交换链图像
 	VkFormat _formatSwapChainImage;					//交换链图像格式
 	VkExtent2D _extentSwapChain;					//交换链范围
-	vector<VkImageView> _allImageViewSwapChain;		//交换链图像视图
+	std::vector<VkImageView> _allImageViewSwapChain;		//交换链图像视图
 	VkRenderPass _renderPass;						//渲染流程
 	VkPipelineLayout _pipelineLayout;				//管线布局
 	VkPipelineLayout _pipelineLayoutBone;			//管线布局（骨骼动画）
 	VkPipeline _graphicsPipeline;					//图形管线
 	VkPipeline _graphicsPipelineBone;				//图形管线（骨骼动画）
-	vector<VkFramebuffer> _allFrameBufferSwapChain;	//交换链帧缓冲区
+	std::vector<VkFramebuffer> _allFrameBufferSwapChain;	//交换链帧缓冲区
 	VkCommandPool _commandPool;						//命令池
-	vector<VkCommandBuffer> _allCommandBuffer;		//命令缓冲区（依赖于命令池，自动释放）
-	vector<VkSemaphore> _allSemaphoreImageAvailable;//同步对象（交换链图像可用）
-	vector<VkSemaphore> _allSemaphoreRenderFinished;//同步对象（绘制完成）
-	vector<VkFence> _allFenceInFlight;				//同步对象（绘制过程）
+	std::vector<VkCommandBuffer> _allCommandBuffer;		//命令缓冲区（依赖于命令池，自动释放）
+	std::vector<VkSemaphore> _allSemaphoreImageAvailable;//同步对象（交换链图像可用）
+	std::vector<VkSemaphore> _allSemaphoreRenderFinished;//同步对象（绘制完成）
+	std::vector<VkFence> _allFenceInFlight;				//同步对象（绘制过程）
 	uint32_t _currentFrame;							//当前帧
 	bool _bFrameBufferResize;						//帧缓冲大小发生变化
 	VkDebugUtilsMessengerEXT _debugMessenger;		//调试信使
 	VkDescriptorSetLayout _descriptorSetLayout;		//描述符集合布局
 	VkDescriptorSetLayout _descriptorSetLayoutBone;	//描述符集合布局（骨骼动画）
-	vector<VkBuffer> _uniformBuffers;				//统一缓冲
-	vector<VkDeviceMemory> _uniformBuffersMemory;	//统一缓冲内存
+	std::vector<VkBuffer> _uniformBuffers;				//统一缓冲
+	std::vector<VkDeviceMemory> _uniformBuffersMemory;	//统一缓冲内存
 	VkDescriptorPool _descriptorPool;				//描述符池
 	VkDescriptorPool _descriptorPoolBone;			//描述符池（带骨骼动画）
-	vector<VkDescriptorSet> _descriptorSets;		//所有描述符集
-	vector<VkDescriptorSet> _descriptorSetsBone;	//所有描述符集（带骨骼动画）
+	std::vector<VkDescriptorSet> _descriptorSets;		//所有描述符集
+	std::vector<VkDescriptorSet> _descriptorSetsBone;	//所有描述符集（带骨骼动画）
 	VkSampler _textureSampler;						//纹理采样器
 	VkImage _depthImage;							//深度图像
 	VkDeviceMemory _depthImageMemory;				//深度图像内存
 	VkImageView _depthImageView;					//深度图像视图
-	array<PushConstantData, NUM_MAX_ACTOR> _allPushConstant;//常量缓冲
+	std::array<PushConstantData, NUM_MAX_ACTOR> _allPushConstant;//常量缓冲
 	size_t _curPushConstant;						//当前使用 常量缓冲 下标
 	Camera* _camera;								//当前摄像机（设置vp矩阵）
 	Camera _cameraDefault;							//默认相机
-	vector<Texture> _allTexture3D;					//3d使用的所有贴图
-	unordered_map<string, size_t> _mapPath2Texture;	//文件路径 -> 纹理下标
-	vector<VkBuffer> _ubMaterial;					//材质缓冲
-	vector<VkDeviceMemory> _ubMaterialMemory;		//材质缓冲内存
-	vector<Material> _allMaterial;					//所有已添加材质（计数和避免重复）
-	vector<VkBuffer> _ubBone;						//骨骼ub
-	vector<VkDeviceMemory> _ubBoneMemory;			//骨骼ub内存
-	vector<bool> _mapBoneUse;						//骨骼ub使用表
-	vector<Primitive> _allPrimitive;				//所有图元
+	std::vector<Texture> _allTexture3D;					//3d使用的所有贴图
+	std::unordered_map<std::string, size_t> _mapPath2Texture;	//文件路径 -> 纹理下标
+	std::vector<VkBuffer> _ubMaterial;					//材质缓冲
+	std::vector<VkDeviceMemory> _ubMaterialMemory;		//材质缓冲内存
+	std::vector<Material> _allMaterial;					//所有已添加材质（计数和避免重复）
+	std::vector<VkBuffer> _ubBone;						//骨骼ub
+	std::vector<VkDeviceMemory> _ubBoneMemory;			//骨骼ub内存
+	std::vector<bool> _mapBoneUse;						//骨骼ub使用表
+	std::vector<Primitive> _allPrimitive;				//所有图元
 	VkSampleCountFlagBits _msaaSamples;				//msaa采样数
 	VkImage _colorImage;								//离屏图像
 	VkDeviceMemory _colorImageMemory;				//离屏图像内存
@@ -1203,7 +1207,7 @@ private:
 	//检查拓展支持数
 	void _check_extension();
 	//返回需要的扩展（根据验证层）
-	vector<const char*> _get_required_extensions();
+	std::vector<const char*> _get_required_extensions();
 	//创建实例
 	void _create_instance();
 	//创建验证层
@@ -1222,7 +1226,7 @@ private:
 		if (CreateDebugUtilsMessengerEXT(_instance, &createInfo,
 			nullptr, &_debugMessenger) != VK_SUCCESS)
 		{
-			debug_err("开启调试信使失败！");
+			log_err("开启调试信使失败！");
 			return;
 		}
 	}
@@ -1284,7 +1288,7 @@ private:
 
 	//记录命令
 	void _record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_image,
-		const vector<DrawCall>& list_dc, const vector<DrawCall>& list_dc_translucent);
+		const std::vector<DrawCall>& list_dc, const std::vector<DrawCall>& list_dc_translucent);
 
 	//重建交换链
 	void _rebuild_swap_chain(GLFWwindow* window);
