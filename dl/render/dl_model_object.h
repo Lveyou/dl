@@ -12,6 +12,11 @@
 */
 #pragma once
 
+#include <string>
+#include <unordered_map>
+
+#include "io/dl_file.h"
+
 namespace dl
 {
 
@@ -20,10 +25,10 @@ struct ModelObjectMaterial
 {
 	//最后转为Model时，变为可以用的着色器资源
 	Material _material;
-	string _materialName;
+	std::string _materialName;
 	//路径为空，则表示没有（VK加载时会返回0）
-	string _pathTexDiffuse;
-	string _pathTexNormal;
+	std::string _pathTexDiffuse;
+	std::string _pathTexNormal;
 
 	void Load(StreamInput& s)
 	{
@@ -56,14 +61,14 @@ class ModelObject
 	friend class ModelLoader;
 public:
 	//从源文件加载模型
-	static vector<ModelObject*> Create(string_view path_name, string_view res_name);
+	static std::vector<ModelObject*> Create(std::string_view path_name, std::string_view res_name);
 
-	void Load(string_view path_name)
+	void Load(std::string_view path_name)
 	{
 		StreamInput s;
 		if (!s.LoadFromFile(path_name, true))
 		{
-			debug_warn("文件加载失败：" + string{ path_name });
+			log_warn("文件加载失败：" + std::string{ path_name });
 			return;
 		}
 				
@@ -92,7 +97,7 @@ public:
 	}
 
 	//保存到文件
-	void SaveToFile(string_view path_name)
+	void SaveToFile(std::string_view path_name)
 	{
 		StreamOutput s;
 			
@@ -130,21 +135,21 @@ public:
 	}
 
 	//转换贴图路径
-	void ConvertTexturePath(string_view path)
+	void ConvertTexturePath(std::string_view path)
 	{
 		//避免重复导出同一张图像
-		unordered_map<string, string> map_out;
+		std::unordered_map<std::string, std::string> map_out;
 
-		auto fn_output = [&map_out, path](string& path_name, size_t i, string_view tag)
+		auto fn_output = [&map_out, path](std::string& path_name, size_t i, std::string_view tag)
 		{
 			if (path_name.empty())
 				return;
 			auto iter = map_out.find(path_name);
 			if (iter == map_out.end())
 			{
-				string fmt = g_file->GetExtension(path_name);
-				string name = format("{}{}{}.{}", path, tag, i, fmt);
-				g_file->Copy(path_name, name);
+				std::string fmt = File::GetExtension(path_name);
+				std::string name = fmt::format("{}{}{}.{}", path, tag, i, fmt);
+				File::Copy(path_name, name);
 				map_out[path_name] = name;
 				//返回path_name前，先记录到表
 				path_name = name;
@@ -162,14 +167,14 @@ public:
 		}
 	}
 private:
-	vector<ModelObjectSub> _allSub;
+	std::vector<ModelObjectSub> _allSub;
 
-	vector<Vertex> _allVertex;//顶点缓存
-	vector<VertexBone> _allVertexBone;//顶点缓存（有骨骼动画时使用）
-	vector<uint32_t> _allIndex;//索引缓存
+	std::vector<Vertex> _allVertex;//顶点缓存
+	std::vector<VertexBone> _allVertexBone;//顶点缓存（有骨骼动画时使用）
+	std::vector<uint32_t> _allIndex;//索引缓存
 
 	//所有材质（对于assimp来说，似乎总会至少有一个DefaultMaterial，但我们不使用它）
-	vector<ModelObjectMaterial> _allMaterial;
+	std::vector<ModelObjectMaterial> _allMaterial;
 
 	//所有骨骼（转移给Model，不用删除）
 	BoneData* _boneData;//骨骼数据

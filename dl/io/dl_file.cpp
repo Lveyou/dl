@@ -3,6 +3,10 @@
 namespace dl
 {
 
+std::u8string_view cast_u8string(std::string_view str)
+{
+	return std::u8string_view((char8_t*)str.data(), str.size());
+}
 
 Buffer File::GetBuffer(ifstream& ifs)
 {
@@ -291,6 +295,97 @@ bool File::CheckPathFileModified(string_view path_name, string_view cache, bool 
 		}
 		return not_match;
 	}
+	return true;
+}
+
+void File::DeleteContent(std::string_view path_name)
+{
+	path p{ cast_u8string(path_name) };
+	if (!exists(p))
+		return;
+	for (auto& de : std::filesystem::directory_iterator(p))
+	{
+		std::filesystem::remove_all(de.path());
+	}
+}
+
+bool File::Copy(std::string_view source, string_view target)
+{
+	path p0{ cast_u8string(source) };
+	path p1{ cast_u8string(target) };
+	std::error_code e;
+	copy(p0, p1, e);
+	if (e)
+	{
+		debug_err(toString(e));
+		return false;
+	}
+	return true;
+}
+
+std::string File::GetExtension(std::string_view path_name, bool has_dot /*= false*/)
+{
+	path p{ cast_u8string(path_name) };
+	string ret = CodeCvt::cvt_wc_u8(p.extension().c_str());
+	if (!has_dot && !ret.empty())
+		return string{ ret.begin() + 1, ret.end() };
+	return ret;
+}
+
+std::string File::GetFilename(std::string_view path_name)
+{
+	path p{ cast_u8string(path_name) };
+	return CodeCvt::cvt_wc_u8(p.filename().c_str());
+}
+
+std::string File::GetStem(std::string_view path_name)
+{
+	path p{ cast_u8string(path_name) };
+	return CodeCvt::cvt_wc_u8(p.stem().c_str());
+}
+
+bool File::CreateDirectory(std::string_view path)
+{
+	//create_directory要求父目录存在？？
+	std::filesystem::path p{ cast_u8string(path) };
+	return create_directories(p);
+}
+
+std::string File::GetPathCurrent()
+{
+	path p = current_path();
+	std::string ret = CodeCvt::cvt_wc_u8(p.c_str());
+	ret += '/';
+	String::CvtPathSlash(ret);
+	return ret;
+}
+
+std::string File::GetPathTemp()
+{
+	path p = temp_directory_path();
+	std::string ret = CodeCvt::cvt_wc_u8(p.c_str());
+	String::CvtPathSlash(ret);
+	return ret;
+}
+
+bool File::IsExist(std::string_view path_name)
+{
+	path p{ cast_u8string(path_name) };
+	return exists(p);
+}
+
+bool File::Delete(std::string_view path_name, bool all /*= false*/)
+{
+	path p{ cast_u8string(path_name) };
+	return all ? remove_all(p) : remove(p);
+}
+
+bool File::SaveBuffer(const Buffer& buf, std::string_view path_name)
+{
+	std::ofstream ofs(CodeCvt::cvt_u8_mb(path_name), std::ios::binary);
+	if (!ofs.is_open())
+		return false;
+	ofs.write((char*)buf._p, buf._size);
 	return true;
 }
 

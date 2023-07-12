@@ -27,6 +27,8 @@
 #include "render/dl_image.h"
 #include "render/dl_model.h"
 #include "base/dl_color.h"
+#include "render/dl_model_object.h"
+#include "render/dl_camera.h"
 
 namespace dl
 {
@@ -838,7 +840,7 @@ public:
 		vkGetPhysicalDeviceFormatProperties(_physicalDevice, VK_FORMAT_R8G8B8A8_UNORM, &format_props);
 		if (!(format_props.optimalTilingFeatures & VK_FORMAT_FEATURE_BLIT_SRC_BIT))
 		{
-			debug("不支持blit，将使用copy替代！");
+			log("不支持blit，将使用copy替代！");
 			support_blit = false;
 		}
 
@@ -846,7 +848,7 @@ public:
 		vkGetPhysicalDeviceFormatProperties(_physicalDevice, VK_FORMAT_R8G8B8A8_UNORM, &format_props);
 		if (!(format_props.linearTilingFeatures & VK_FORMAT_FEATURE_BLIT_DST_BIT))
 		{
-			debug("不支持blit到线性布局image，将使用copy替代！");
+			log("不支持blit到线性布局image，将使用copy替代！");
 			support_blit = false;
 		}
 
@@ -868,7 +870,7 @@ public:
 		VkImage dst_image;
 		if (vkCreateImage(_device, &create_info, nullptr, &dst_image) != VK_SUCCESS)
 		{
-			debug_err("创建dst_image失败！");
+			log_err("创建dst_image失败！");
 			return;
 		}
 		//创建图像内存
@@ -883,12 +885,12 @@ public:
 			VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
 		if (vkAllocateMemory(_device, &memAllocInfo, nullptr, &dstImageMemory) != VK_SUCCESS)
 		{
-			debug_err("分配指定内存失败！");
+			log_err("分配指定内存失败！");
 			return;
 		}
 		if (vkBindImageMemory(_device, dst_image, dstImageMemory, 0) != VK_SUCCESS)
 		{
-			debug_err("绑定图像与内存失败！");
+			log_err("绑定图像与内存失败！");
 			return;
 		}
 
@@ -1202,7 +1204,7 @@ private:
 		m._pathTexDiffuse = "";
 		m._pathTexNormal = "";
 		size_t id_mat = CreatePrimitive(m);
-		dnd_assert(id_mat == 0);
+		assert(id_mat == 0);
 
 		_create_2d();
 	}

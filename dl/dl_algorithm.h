@@ -13,6 +13,9 @@
 
 #include <algorithm>
 #include <cassert>
+#include <stack>
+#include <vector>
+
 #include "dl_range.h"
 
 namespace dl

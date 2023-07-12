@@ -6,6 +6,7 @@
 #include <GLFW/glfw3.h>
 
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
+#include <Windows.h>
 #pragma comment(lib, "Winmm.lib")
 #endif
 

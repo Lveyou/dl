@@ -1,22 +1,22 @@
 /**
 * @file		dl_file.h
-* @brief	ÎÄ¼şÏµÍ³
+* @brief	æ–‡ä»¶ç³»ç»Ÿ
 *
 *
 * @version	1.0
 * @author	lveyou
 * @date		21-08-09
 *
-* @note		·â×°¼ò»¯Ò»Ğ©²Ù×÷ÏµÍ³µÄÎÄ¼ş²Ù×÷¡£
+* @note		å°è£…ç®€åŒ–ä¸€äº›æ“ä½œç³»ç»Ÿçš„æ–‡ä»¶æ“ä½œã€‚
 *
-* @note		Ô­Ôò0£ºÊ¹ÓÃ/±íÊ¾Â·¾¶
-* @note		Ô­Ôò1£ºÂ·¾¶µÄ½áÎ²¹æ¶¨´øÓĞ/£¬ÒòÎªcdµ½ÅÌ¸ùÂ·¾¶±ØĞë¼Ó/£¬»¹ÒòÎªÏà¶ÔÂ·¾¶²»ÒÔ/¿ªÍ·
-* @note		Ô­Ôò2£ºÓÅÏÈÊ¹ÓÃÏà¶ÔÂ·¾¶£¬Ïà¶ÔÂ·¾¶¿ªÍ·²»´øÓĞ/
-* @note		Ô­Ôò3£º/±íÊ¾¸ùÂ·¾¶¡¢./±íÊ¾µ±Ç°Ä¿Â¼¡¢../±íÊ¾ÉÏÒ»Ä¿Â¼
+* @note		åŸåˆ™0ï¼šä½¿ç”¨/è¡¨ç¤ºè·¯å¾„
+* @note		åŸåˆ™1ï¼šè·¯å¾„çš„ç»“å°¾è§„å®šå¸¦æœ‰/ï¼Œå› ä¸ºcdåˆ°ç›˜æ ¹è·¯å¾„å¿…é¡»åŠ /ï¼Œè¿˜å› ä¸ºç›¸å¯¹è·¯å¾„ä¸ä»¥/å¼€å¤´
+* @note		åŸåˆ™2ï¼šä¼˜å…ˆä½¿ç”¨ç›¸å¯¹è·¯å¾„ï¼Œç›¸å¯¹è·¯å¾„å¼€å¤´ä¸å¸¦æœ‰/
+* @note		åŸåˆ™3ï¼š/è¡¨ç¤ºæ ¹è·¯å¾„ã€./è¡¨ç¤ºå½“å‰ç›®å½•ã€../è¡¨ç¤ºä¸Šä¸€ç›®å½•
 *
-* @note		ÓÅÏÈÊ¹ÓÃC++ÎÄ¼şÁ÷£¬ÎªÁË¼æÈİÔÙÒÔCÎÄ¼ş²Ù×÷ÊµÏÖ¡£
-* @note		¹¹Ôìpathºó»ùÓÚwstring×Ö·û´®
-* @note		ÓÉÓÚstd::filesystemµÄ×Ö·û±àÂë£¬ÎªÁË±ãÓÚÊ¹ÓÃ£¬ËùÒÔ·â×°Ò»²ã
+* @note		ä¼˜å…ˆä½¿ç”¨C++æ–‡ä»¶æµï¼Œä¸ºäº†å…¼å®¹å†ä»¥Cæ–‡ä»¶æ“ä½œå®ç°ã€‚
+* @note		æ„é€ pathååŸºäºwstringå­—ç¬¦ä¸²
+* @note		ç”±äºstd::filesystemçš„å­—ç¬¦ç¼–ç ï¼Œä¸ºäº†ä¾¿äºä½¿ç”¨ï¼Œæ‰€ä»¥å°è£…ä¸€å±‚
 */
 #pragma once
 
@@ -29,255 +29,183 @@
 
 namespace dl::File
 {
-	std::u8string_view cast_u8string(std::string_view str)
-	{
-		return std::u8string_view((char8_t*)str.data(), str.size());
-	}
+
 
 /**
-* @brief ±éÀúÎÄ¼ş¼ĞËùÓĞÎÄ¼ş
-* @param[in] path Â·¾¶
-* @param[out] ret ·µ»ØµÄÎÄ¼şÃû
-* @param[in] regex ÕıÔò±í´ïÊ½£¬ÀıÈç .(png|jpg)$
-* @param[in] recursion µİ¹éÎÄ¼ş¼Ğ
+* @brief éå†æ–‡ä»¶å¤¹æ‰€æœ‰æ–‡ä»¶
+* @param[in] path è·¯å¾„
+* @param[out] ret è¿”å›çš„æ–‡ä»¶å
+* @param[in] regex æ­£åˆ™è¡¨è¾¾å¼ï¼Œä¾‹å¦‚ .(png|jpg)$
+* @param[in] recursion é€’å½’æ–‡ä»¶å¤¹
 */
 void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 	std::string_view regex = "", bool recursion = true);
 
 
 /**
-* @brief ´ò¿ªÒ»¸öÎÄ¼ş£¨Ö»¶Á£©£¬¿ÉÄÜ´ÓÑ¹Ëõ°üÄÚ¶ÁÈ¡
-* @param[in] path_name Â·¾¶Ãû³Æ
-* @param[in] binary ÊÇ·ñÒÔ¶ş½øÖÆÄ£Ê½´ò¿ª
-* @retval ÎÄ¼ş¾ä±ú
+* @brief æ‰“å¼€ä¸€ä¸ªæ–‡ä»¶ï¼ˆåªè¯»ï¼‰ï¼Œå¯èƒ½ä»å‹ç¼©åŒ…å†…è¯»å–
+* @param[in] path_name è·¯å¾„åç§°
+* @param[in] binary æ˜¯å¦ä»¥äºŒè¿›åˆ¶æ¨¡å¼æ‰“å¼€
+* @retval æ–‡ä»¶å¥æŸ„
 *
-* @note Èç¹û³É¹¦¶ÁÈ¡£¬ÔòÓÃ»§ĞèÒªÊÖ¶¯ÊÍ·ÅÎÄ¼ş
+* @note å¦‚æœæˆåŠŸè¯»å–ï¼Œåˆ™ç”¨æˆ·éœ€è¦æ‰‹åŠ¨é‡Šæ”¾æ–‡ä»¶
 */
 FILE* GetFile(std::string_view path_name, bool is_binary = true);
 
 std::ifstream Get(std::string_view path_name, bool is_binary = true);
 
 /**
-* @brief ½«ÎÄ±¾ÎÄ¼ş´Ómb×ªµ½utf-8
-* @param[in] path_name Â·¾¶Ãû³Æ
-* @param[in] out Êä³öÎÄ¼şµÄÂ·¾¶Ãû³Æ
-* @retval Èç¹ûÊ§°Ü£¬»áÊä³öÈÕÖ¾
+* @brief å°†æ–‡æœ¬æ–‡ä»¶ä»mbè½¬åˆ°utf-8
+* @param[in] path_name è·¯å¾„åç§°
+* @param[in] out è¾“å‡ºæ–‡ä»¶çš„è·¯å¾„åç§°
+* @retval å¦‚æœå¤±è´¥ï¼Œä¼šè¾“å‡ºæ—¥å¿—
 */
 bool ConvertMb2U8(std::string_view path_name, std::string_view out);
 
 /**
-* @brief ·µ»ØÎÄ¼şÄÚ´æ
-* @param[in] path_name Â·¾¶Ãû³Æ
-* @retval ĞèÒªÊÖ¶¯ÊÍ·ÅÄÚ´æ
+* @brief è¿”å›æ–‡ä»¶å†…å­˜
+* @param[in] path_name è·¯å¾„åç§°
+* @retval éœ€è¦æ‰‹åŠ¨é‡Šæ”¾å†…å­˜
 */
 Buffer GetBuffer(std::string_view path_name);
 
 /**
-* @brief ·µ»ØÎÄ¼şÄÚ´æ
-* @param[in] ifs ÎÄ¼ş¾ä±ú
-* @retval ĞèÒªÊÖ¶¯ÊÍ·ÅÄÚ´æ
+* @brief è¿”å›æ–‡ä»¶å†…å­˜
+* @param[in] ifs æ–‡ä»¶å¥æŸ„
+* @retval éœ€è¦æ‰‹åŠ¨é‡Šæ”¾å†…å­˜
 */
-Buffer GetBuffer(ifstream& ifs);
+Buffer GetBuffer(std::ifstream& ifs);
 
 /**
-* @brief ½«ÄÚ´æ±£´æÎªÎÄ¼ş
-* @param[in] buf ÄÚ´æ
-* @param[in] path_name ±£´æÂ·¾¶£¨ÎÄ¼ş¼Ğ±ØĞë´æÔÚ£©
+* @brief å°†å†…å­˜ä¿å­˜ä¸ºæ–‡ä»¶
+* @param[in] buf å†…å­˜
+* @param[in] path_name ä¿å­˜è·¯å¾„ï¼ˆæ–‡ä»¶å¤¹å¿…é¡»å­˜åœ¨ï¼‰
 */
-bool SaveBuffer(const Buffer& buf, std::string_view path_name)
-{
-	std::ofstream ofs(CodeCvt::cvt_u8_mb(path_name), std::ios::binary);
-if (!ofs.is_open())
-	return false;
-ofs.write((char*)buf._p, buf._size);
-return true;
-}
+bool SaveBuffer(const Buffer& buf, std::string_view path_name);
 
 ///**
-//* @brief ·µ»ØÎÄ¼şBlake2bÖµ
-//* @param[in] path_name Â·¾¶Ãû³Æ
-//* @param[out] Blake2b ·µ»ØÖµ£¨512Î»£©
+//* @brief è¿”å›æ–‡ä»¶Blake2bå€¼
+//* @param[in] path_name è·¯å¾„åç§°
+//* @param[out] Blake2b è¿”å›å€¼ï¼ˆ512ä½ï¼‰
 //*/
 //bool HashBlake2b(std::string_view path_name, Crypto::Blake2b& blake2b);
 //
 ///**
-//* @brief Ğ§ÑéÎÄ¼şBlake2bÖµ
-//* @param[in] path_name Â·¾¶Ãû³Æ
-//* @param[in] digest ÏûÏ¢ÕªÒª£¨512Î»£©
+//* @brief æ•ˆéªŒæ–‡ä»¶Blake2bå€¼
+//* @param[in] path_name è·¯å¾„åç§°
+//* @param[in] digest æ¶ˆæ¯æ‘˜è¦ï¼ˆ512ä½ï¼‰
 //*/
 //bool HashBlake2bCheck(std::string_view path_name, const Crypto::Blake2b& digest);
 
 /**
-* @brief ·µ»ØÎÄ¼şcrc32Öµ
-* @param[in] path_name Â·¾¶Ãû³Æ
-* @retval 0´ú±íÊ§°Ü
+* @brief è¿”å›æ–‡ä»¶crc32å€¼
+* @param[in] path_name è·¯å¾„åç§°
+* @retval 0ä»£è¡¨å¤±è´¥
 */
 uint32_t GetCrc32(std::string_view path_name);
 
 
 /**
-* @brief ·µ»ØÎÄ¼şÊÇ·ñ´æÔÚ
-* @param[in] path_name Â·¾¶Ãû³Æ
-* @note ²»°üº¬Ñ¹Ëõ°üÄÚÎÄ¼ş
+* @brief è¿”å›æ–‡ä»¶æ˜¯å¦å­˜åœ¨
+* @param[in] path_name è·¯å¾„åç§°
+* @note ä¸åŒ…å«å‹ç¼©åŒ…å†…æ–‡ä»¶
 */
-bool IsExist(std::string_view path_name)
-{
-path p{ cast_u8string(path_name) };
-return exists(p);
-}
+bool IsExist(std::string_view path_name);
 
 /**
-* @brief É¾³ıÎÄ¼ş»òÂ·¾¶
-* @param[in] path_name Â·¾¶Ãû³Æ
-* @param[in] all ÎªÕæÊ±¿ÉÒÔÉ¾³ı·Ç¿ÕÎÄ¼ş¼Ğ
-* @retval É¾³ıÊ§°Ü·µ»Ø¼Ù
+* @brief åˆ é™¤æ–‡ä»¶æˆ–è·¯å¾„
+* @param[in] path_name è·¯å¾„åç§°
+* @param[in] all ä¸ºçœŸæ—¶å¯ä»¥åˆ é™¤éç©ºæ–‡ä»¶å¤¹
+* @retval åˆ é™¤å¤±è´¥è¿”å›å‡
 */
-bool Delete(std::string_view path_name, bool all = false)
-{
-path p{ cast_u8string(path_name) };
-return all ? remove_all(p) : remove(p);
-}
+bool Delete(std::string_view path_name, bool all = false);
 
 /**
-* @brief É¾³ıÎÄ¼ş¼ĞÄÚÈİ£¬µ«²»É¾³ıÎÄ¼ş¼Ğ
-* @param[in] path_name Â·¾¶Ãû³Æ
-* @note ÎÄ¼ş¼Ğ²»´æÔÚÔòÊ²Ã´¶¼²»×ö
+* @brief åˆ é™¤æ–‡ä»¶å¤¹å†…å®¹ï¼Œä½†ä¸åˆ é™¤æ–‡ä»¶å¤¹
+* @param[in] path_name è·¯å¾„åç§°
+* @note æ–‡ä»¶å¤¹ä¸å­˜åœ¨åˆ™ä»€ä¹ˆéƒ½ä¸åš
 */
-void DeleteContent(std::string_view path_name)
-{
-path p{ cast_u8string(path_name) };
-if (!exists(p))
-	return;
-for (auto& de : std::filesystem::directory_iterator(p))
-{
-	std::filesystem::remove_all(de.path());
-}
-}
+void DeleteContent(std::string_view path_name);
 
 /**
-* @brief ¸´ÖÆÎÄ¼ş
-* @param[in] source Ô´ÎÄ¼ş
-* @param[in] target Ä¿±êÎÄ¼ş
-* @note ÎÄ¼ş¼Ğ²»´æÔÚ»áÊ§°Ü
+* @brief å¤åˆ¶æ–‡ä»¶
+* @param[in] source æºæ–‡ä»¶
+* @param[in] target ç›®æ ‡æ–‡ä»¶
+* @note æ–‡ä»¶å¤¹ä¸å­˜åœ¨ä¼šå¤±è´¥
 */
-bool Copy(std::string_view source, string_view target)
-{
-path p0{ cast_u8string(source) };
-path p1{ cast_u8string(target) };
-std::error_code e;
-copy(p0, p1, e);
-if (e)
-{
-	debug_err(toString(e));
-	return false;
-}
-return true;
-}
+bool Copy(std::string_view source, std::string_view target);
 
 /**
-* @brief ·µ»ØÎÄ¼şºó×º
+* @brief è¿”å›æ–‡ä»¶åç¼€
 * @param[in] path_name
-* @param[in] has_dot	ÊÇ·ñº¬ÓĞ¡°.¡±£¬±ÈÈç.txt¶ø²»ÊÇtxt
+* @param[in] has_dot	æ˜¯å¦å«æœ‰â€œ.â€ï¼Œæ¯”å¦‚.txtè€Œä¸æ˜¯txt
 */
-std::string GetExtension(std::string_view path_name, bool has_dot = false)
-{
-path p{ cast_u8string(path_name) };
-string ret = CodeCvt::cvt_wc_u8(p.extension().c_str());
-if (!has_dot && !ret.empty())
-	return string{ ret.begin() + 1, ret.end() };
-return ret;
-}
+std::string GetExtension(std::string_view path_name, bool has_dot = false);
 
 /**
-* @brief ·µ»ØÎÄ¼şÃû
+* @brief è¿”å›æ–‡ä»¶å
 * @param[in] path_name
 */
-std::string GetFilename(std::string_view path_name)
-{
-path p{ cast_u8string(path_name) };
-return CodeCvt::cvt_wc_u8(p.filename().c_str());
-}
+std::string GetFilename(std::string_view path_name);
 
 /**
-* @brief ·µ»ØÎÄ¼şÃû²»º¬ºó×º
+* @brief è¿”å›æ–‡ä»¶åä¸å«åç¼€
 * @param[in] path_name
 */
-std::string GetStem(std::string_view path_name)
-{
-path p{ cast_u8string(path_name) };
-return CodeCvt::cvt_wc_u8(p.stem().c_str());
-}
+std::string GetStem(std::string_view path_name);
 /**
-* @brief ´´½¨Ä¿Â¼
-* @param[in] path Â·¾¶
+* @brief åˆ›å»ºç›®å½•
+* @param[in] path è·¯å¾„
 */
-bool CreateDirectory(std::string_view path)
-{
-//create_directoryÒªÇó¸¸Ä¿Â¼´æÔÚ£¿£¿
-std::filesystem::path p{ cast_u8string(path) };
-return create_directories(p);
-}
+bool CreateDirectory(std::string_view path);
 
 /**
-* @brief ·µ»ØÎÄ¼ş×îºóĞŞ¸ÄÊ±¼ä
-* @param[in] path_name Â·¾¶Ãû³Æ
-* @note ¸´ÖÆÏàÍ¬ÎÄ¼şÒ²»á¸üĞÂ£¬½¨ÒéÊ¹ÓÃGetCrc32
+* @brief è¿”å›æ–‡ä»¶æœ€åä¿®æ”¹æ—¶é—´
+* @param[in] path_name è·¯å¾„åç§°
+* @note å¤åˆ¶ç›¸åŒæ–‡ä»¶ä¹Ÿä¼šæ›´æ–°ï¼Œå»ºè®®ä½¿ç”¨GetCrc32
 */
 time_t GetFileLastWriteTime(std::string_view path_name);
 
 
 
 /**
-* @brief ÅĞ¶ÏÂ·¾¶ÄÚµÄÎÄ¼şÊÇ·ñÓĞĞŞ¸Ä£¨°üÀ¨Ôö¼Ó¡¢É¾³ıÎÄ¼ş£©
-* @param[in] path_name Â·¾¶Ãû³Æ
-* @param[in] cache ÓÃÓÚÉú³ÉºÍ±£´æµÄÎÄ¼şĞÅÏ¢µÄÎÄ¼ş
-* @param[in] update cacheÎÄ¼şÈç¹û´æÔÚÇÒ²»Æ¥Åä£¬ÊÇ·ñ¸üĞÂcache
+* @brief åˆ¤æ–­è·¯å¾„å†…çš„æ–‡ä»¶æ˜¯å¦æœ‰ä¿®æ”¹ï¼ˆåŒ…æ‹¬å¢åŠ ã€åˆ é™¤æ–‡ä»¶ï¼‰
+* @param[in] path_name è·¯å¾„åç§°
+* @param[in] cache ç”¨äºç”Ÿæˆå’Œä¿å­˜çš„æ–‡ä»¶ä¿¡æ¯çš„æ–‡ä»¶
+* @param[in] update cacheæ–‡ä»¶å¦‚æœå­˜åœ¨ä¸”ä¸åŒ¹é…ï¼Œæ˜¯å¦æ›´æ–°cache
 *
-* @note µÚÒ»´Î±ØÈ»·µ»ØÕæ£¬È»ºó¸ù¾İÎÄ¼şĞÅÏ¢Éú³ÉcacheÎÄ¼ş¡£ÏÂ´Îµ÷ÓÃ»áÒÀ¾İcacheÎÄ¼şÅĞ¶ÏÂ·¾¶ÄÚÎÄ¼şÊÇ·ñÓĞĞŞ¸Ä
-* ·¢Éú´íÎó·µ»ØÕæ
-* @note ¸ù¾İÎÄ¼şĞŞ¸ÄÊ±¼äÅĞ¶Ï
+* @note ç¬¬ä¸€æ¬¡å¿…ç„¶è¿”å›çœŸï¼Œç„¶åæ ¹æ®æ–‡ä»¶ä¿¡æ¯ç”Ÿæˆcacheæ–‡ä»¶ã€‚ä¸‹æ¬¡è°ƒç”¨ä¼šä¾æ®cacheæ–‡ä»¶åˆ¤æ–­è·¯å¾„å†…æ–‡ä»¶æ˜¯å¦æœ‰ä¿®æ”¹
+* å‘ç”Ÿé”™è¯¯è¿”å›çœŸ
+* @note æ ¹æ®æ–‡ä»¶ä¿®æ”¹æ—¶é—´åˆ¤æ–­
 */
 bool CheckPathFileModified(std::string_view path_name, std::string_view cache, bool update);
 
 /**
-* @brief ·µ»Ø¹¤×÷Ä¿Â¼
+* @brief è¿”å›å·¥ä½œç›®å½•
 */
-std::string GetPathCurrent()
-{
-path p = current_path();
-std::string ret = CodeCvt::cvt_wc_u8(p.c_str());
-ret += '/';
-String::CvtPathSlash(ret);
-return ret;
-}
+std::string GetPathCurrent();
 
 /**
-* @brief ·µ»ØÁÙÊ±Ä¿Â¼
-* @note Õâ¸öÎ»ÖÃ½øĞĞÎÄ¼şĞ´Èë£¬ÈİÒ×ÒıÆğÎóÉ±£¬Çë¸ÄÓÃg_factoryµÄ½Ó¿Ú
+* @brief è¿”å›ä¸´æ—¶ç›®å½•
+* @note è¿™ä¸ªä½ç½®è¿›è¡Œæ–‡ä»¶å†™å…¥ï¼Œå®¹æ˜“å¼•èµ·è¯¯æ€ï¼Œè¯·æ”¹ç”¨g_factoryçš„æ¥å£
 */
-std::string GetPathTemp()
-{
-path p = temp_directory_path();
-std::string ret = CodeCvt::cvt_wc_u8(p.c_str());
-String::CvtPathSlash(ret);
-return ret;
-}
-/**
-* @brief ·µ»ØÎÄ¼ş×îºóĞŞ¸ÄÊ±¼ä
-* @param[in] path_name Â·¾¶Ãû³Æ
-*/
-std::file_time_type GetFileLastWriteTime(std::string_view path_name)
-{
-return last_write_time(path_name);
-}
-
-//! C++20²ÅÓĞ±ê×¼»¯µÄ×ª»»·½Ê½s
-string LastWriteTimeTostring(const std::file_time_type& ftime)
-{
-string str;
-std::time_t cftime = file_time_type::clock::time_point(ftime).time_since_epoch();
-std::time_t cftime = std::chrono::system_clock::to_time_t();
-return std::asctime(std::localtime(&cftime));
-}
+std::string GetPathTemp();
+///**
+//* @brief è¿”å›æ–‡ä»¶æœ€åä¿®æ”¹æ—¶é—´
+//* @param[in] path_name è·¯å¾„åç§°
+//*/
+//std::file_time_type GetFileLastWriteTime(std::string_view path_name)
+//{
+//	return last_write_time(path_name);
+//}
+//
+////! C++20æ‰æœ‰æ ‡å‡†åŒ–çš„è½¬æ¢æ–¹å¼s
+//string LastWriteTimeTostring(const std::file_time_type& ftime)
+//{
+//	string str;
+//	std::time_t cftime = file_time_type::clock::time_point(ftime).time_since_epoch();
+//	std::time_t cftime = std::chrono::system_clock::to_time_t();
+//	return std::asctime(std::localtime(&cftime));
+//}
 	
 }

@@ -14,6 +14,7 @@
 #include <algorithm>
 #include <cmath>
 
+
 namespace dl
 {
 namespace Every
