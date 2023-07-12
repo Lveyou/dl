@@ -37,7 +37,7 @@ public:
 	* @note 如果min等于max，则返回min。如果min大于max则交换位置后比较，但会发出一条警告。
 	*/
 	template <typename T>
-	static T Real(T min, T max)
+	static T Float(T min, T max)
 	{
 		//参数检查
 		if (min > max)

@@ -1,33 +1,34 @@
 /**
 * @file		dl_vector2.h
-* @brief	2Î¬vector
+* @brief	2ç»´vector
 *
 *
 * @version	1.0
 * @author	lveyou
 * @date		23-07-09
 *
-* @note		Ìá¹©ĞĞÖ¸Õë£¬±ÜÃâ³Ë·¨¼ÆËã
-* @note		Éè¼ÆÎªÉî¿½±´£¬Óëstd::vectorÒ»ÖÂ
+* @note		æä¾›è¡ŒæŒ‡é’ˆï¼Œé¿å…ä¹˜æ³•è®¡ç®—
+* @note		è®¾è®¡ä¸ºæ·±æ‹·è´ï¼Œä¸std::vectorä¸€è‡´
 */
 #pragma once
 
 
-namespace dl{
+namespace dl
+{
 
 template<typename T>
 class Vector2
 {
 public:
 	/**
-	* @brief ¿Õ¹¹Ôì
+	* @brief ç©ºæ„é€ 
 	*/
 	Vector2() :
 		_w{ 0 }
 	{}
 
 	/**
-	* @brief ÒÔÖ¸¶¨´óĞ¡¹¹Ôì
+	* @brief ä»¥æŒ‡å®šå¤§å°æ„é€ 
 	*/
 	Vector2(const Size& size)
 	{
@@ -41,7 +42,7 @@ public:
 	}
 
 	/**
-	* @brief Ìî³äÖµ
+	* @brief å¡«å……å€¼
 	*/
 	void Fill(const T& v)
 	{
@@ -89,8 +90,8 @@ public:
 	}
 private:
 	std::vector<T> _data;
-	std::size_t _w;// ¿í
-	std::vector<T*> _ptrLine; // ĞĞÖ¸Õë
+	std::size_t _w;// å®½
+	std::vector<T*> _ptrLine; // è¡ŒæŒ‡é’ˆ
 };
 
 

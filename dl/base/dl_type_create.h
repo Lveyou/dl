@@ -15,7 +15,8 @@
 #include "base/dl_type_convert.h"
 #include "dl_concept.h"
 
-namespace dl{
+namespace dl
+{
 
 //------------------------Quad----------------------
 /**

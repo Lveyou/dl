@@ -25,6 +25,8 @@
 #include "memory/dl_buffer.h"
 #include "vk/dl_vertex.h"
 #include "render/dl_image.h"
+#include "render/dl_model.h"
+#include "base/dl_color.h"
 
 namespace dl
 {
@@ -557,7 +559,7 @@ public:
 	* @note 如果图像已创建，则直接返回id。失败返回0
 	* @note 空路径返回0
 	*/
-	size_t CreateTexture(string_view path_name);
+	size_t CreateTexture(std::string_view path_name);
 
 
 	//! 创建Canvas（2d管线资源）

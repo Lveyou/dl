@@ -37,7 +37,7 @@ public:
 	/**
 	* @brief 返回帧间隔
 	*/
-	real_time GetDelta()
+	FloatTime GetDelta()
 	{
 		return _delta;
 	}
@@ -59,10 +59,10 @@ public:
 	/**
 	* @brief 返回游戏运行累计时间
 	*/
-	real_time GetCurrent()
+	FloatTime GetCurrent()
 	{
 		auto current = std::chrono::high_resolution_clock::now();
-		return std::chrono::duration<real_time, std::chrono::seconds::period>
+		return std::chrono::duration<FloatTime, std::chrono::seconds::period>
 			(current - _start).count();
 	}
 
@@ -91,11 +91,11 @@ public:
 	*/
 	static std::string TimeStamp2String(time_t t, StringFormat sf = StringFormat::HH_MM_SS);
 private:
-	real_time _delta;			//(s)真实间隔时间
-	real_time _deltaExpect;		//(s)一帧应该运行的时间
+	FloatTime _delta;			//(s)真实间隔时间
+	FloatTime _deltaExpect;		//(s)一帧应该运行的时间
 	unsigned _fps;				//真实帧数
 	unsigned _fpsExpect;		//设置的帧数
-	real_time _countSec;		//时间计数（用于fps计算）
+	FloatTime _countSec;		//时间计数（用于fps计算）
 	unsigned _countFrame;		//帧计数（用于fps计算）
 
 	std::chrono::nanoseconds _deltaExpectNS;

@@ -26,3 +26,22 @@
 #undef	DL_PLATFORM
 #define	DL_PLATFORM DL_PLATFORM_LINUX
 #endif
+
+
+//! 是否64位
+consteval bool is_x64()
+{
+	return sizeof(void*) == 8;
+}
+
+//! 是否小端
+consteval bool is_little_endian()
+{
+	union
+	{
+		int a;
+		char b;
+	}num;
+	num.a = 1;
+	return !num.b;
+}
