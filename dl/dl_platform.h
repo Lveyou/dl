@@ -34,7 +34,7 @@ consteval bool is_x64()
 	return sizeof(void*) == 8;
 }
 
-//! 是否小端
+//! 字节序是否小端
 consteval bool is_little_endian()
 {
 	union
