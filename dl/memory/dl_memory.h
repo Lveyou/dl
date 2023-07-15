@@ -46,14 +46,5 @@ void Copy(void* target, size_t size, const void* source, size_t size_source)
 		memcpy(target, source, size_source);
 }
 
-/**
-* @brief utf-8的安全复制
-* @param[out] target 目标缓冲区
-* @param[in] size 目标缓冲区大小
-* @param[in] source 源字符串
-* @param[in] log 是否输出日志，在源字符串过大时
-*/
-void CpyU8(char* target, size_t size, string_view source, bool log = true);
-
 
 }

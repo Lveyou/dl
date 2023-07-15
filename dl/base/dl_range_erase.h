@@ -1,0 +1,49 @@
+/**
+* @file		dl_range_erase.h
+* @brief	范围移除
+*
+*
+* @version	1.0
+* @author	lveyou
+* @date		23-07-15
+*
+* @note		从容器移除元素
+*/
+#pragma once
+
+#include "base/dl_range_any.h"
+
+//! 移除算法
+namespace dl::Erase
+{
+/**
+* @brief 从容器container中移除 最后 匹配到的a元素 之后（不包含a）的所有元素，如果没有匹配到，则什么都不做。
+* @param container 操作的容器
+* @param[in] a 要匹配的元素
+* @retval 成功移除返回true
+* @remarks {"data/image/cat.png", '.'} -> "data/image/cat."
+*/
+template<typename T, typename V>
+bool TailFromLast(T& container, const V& a)
+{
+	auto iter = find(container.rbegin(), container.rend(), a);
+	if (iter == container.rend())
+		return false;
+	container.erase(iter.base(), container.end());
+	return true;
+}
+/**
+* @brief 从容器a中移除 存在于容器b的元素
+*/
+template<typename T>
+void Match(T& a, const T& b)
+{
+	for (auto iter = a.begin(); iter != a.end();)
+	{
+		if (Any::Equal(b, *iter))
+			iter = a.erase(iter);
+		else
+			++iter;
+	}
+}
+}

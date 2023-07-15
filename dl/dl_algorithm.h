@@ -51,48 +51,7 @@ namespace dl
 	}
 
 
-	//! 对容器任意元素的判断
-	namespace Any
-	{
-		/**
-		* @brief 判断容器任意元素等于某值
-		* @param[in] container 操作的容器
-		* @param[in] v 要比较的值
-		*/
-		template<typename C, typename V>
-		bool Equal(const C& container, const V& v)
-		{
-			for (auto& iter : container)
-			{
-				if (iter == v)
-					return true;
-			}
-			return false;
-		}
-
-
-		template<typename C>
-		bool Zero(const C& container)
-		{
-			return Equal(container, 0);
-		}
-
-		/**
-			* @brief 判断容器任意元素满足条件
-			* @param[in] container 操作的容器
-			* @param[in] func 条件
-		*/
-		template<typename C, typename F>
-		bool Yes(const C& container, F func)
-		{
-			for (auto& iter : container)
-			{
-				if (func(iter))
-					return true;
-			}
-			return false;
-		}
-	}
+	
 	/**
 		* @brief 动态类型强转
 		* @note 记得传入指针进行多态
@@ -140,47 +99,14 @@ namespace dl
 		if (iter != container.rend())
 			container.erase(container.begin(), iter.base());
 	}
-	//! 移除算法
-	namespace Erase
-	{
-		/**
-		* @brief 从容器container中移除 最后 匹配到的a元素 之后（不包含a）的所有元素，如果没有匹配到，则什么都不做。
-		* @param container 操作的容器
-		* @param[in] a 要匹配的元素
-		* @retval 成功移除返回true
-		* @remarks {"data/image/cat.png", '.'} -> "data/image/cat."
-		*/
-		template<typename T, typename V>
-		bool TailFromLast(T& container, const V& a)
-		{
-			auto iter = find(container.rbegin(), container.rend(), a);
-			if (iter == container.rend())
-				return false;
-			container.erase(iter.base(), container.end());
-			return true;
-		}
-		/**
-		* @brief 从容器a中移除 存在于容器b的元素
-		*/
-		template<typename T>
-		void Match(T& a, const T& b)
-		{
-			for (auto iter = a.begin(); iter != a.end();)
-			{
-				if (Any::Equal(b, *iter))
-					a.erase(iter++);
-				else
-					++iter;
-			}
-		}
-	}
+	
 	
 
 	/**
-		* @brief 从容器container不断取出第一个元素，执行操作
-		* @param container 操作的容器
-		* @param[in] func 对元素执行的操作
-		* @note 将容器置空可以中断执行
+	* @brief 从容器container不断取出第一个元素，执行操作
+	* @param container 操作的容器
+	* @param[in] func 对元素执行的操作
+	* @note 将容器置空可以中断执行
 	*/
 	template<PopFrontAble C, typename F>
 	void operate_front(C& container, F func)
@@ -275,40 +201,7 @@ namespace dl
 	//	}
 	//}
 
-	//! 所有元素操作，返回一个值
-	namespace Accumulate
-	{
-		//因为减 和 除是逆操作，其值互反，所以这儿不实现
-		//标准库的accumulate需要传入初值，这里简化了
-
-		//! 求和sum
-		template<typename C>
-		constexpr auto Add(const C& container)
-		{
-			using V = std::decay_t<decltype(container)>;
-			using T = typename V::value_type;
-			if (container.empty())
-				return T{};
-			T ret = *container.begin();
-			for (auto iter = container.begin() + 1; iter != container.end(); ++iter)
-				ret += *iter;
-			return ret;
-		}
-
-		//! 求积product
-		template<typename C>
-		constexpr auto Mul(const C& container)
-		{
-			using V = std::decay_t<decltype(container)>;
-			using T = typename V::value_type;
-			if (container.empty())
-				return T{};
-			T ret = *container.begin();
-			for (auto iter = container.begin() + 1; iter != container.end(); ++iter)
-				ret *= *iter;
-			return ret;
-		}
-	}
+	
 
 
 	/**
@@ -535,7 +428,7 @@ namespace dl
 	template<typename T>
 	void split_sub(const T& container, const T& delimiter, std::vector<T>& ret)
 	{
-		dnd_assert(!delimiter.empty());
+		assert(!delimiter.empty());
 
 		auto iter_pre = container.begin();
 		auto iter_d = delimiter.begin();

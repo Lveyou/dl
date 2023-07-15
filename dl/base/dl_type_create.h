@@ -24,19 +24,19 @@ namespace dl
 * @param[in] lt 左上角坐标
 * @param[in] rb 右下角坐标
 */
-constexpr Quad createQuad(const Position& lt, const Position& rb)
+inline constexpr Quad createQuad(const Position& lt, const Position& rb)
 {
 	return { lt, {rb[0], lt[1]}, rb, {lt[0], rb[1]} };
 }
 
-constexpr Quad createQuad(const Rect& rect)
+inline constexpr Quad createQuad(const Rect& rect)
 {
 	return createQuad(toPosition(rect[0], rect[1]), toPosition(rect[2], rect[3]));
 }
 /**
 * @brief 创建一个Quad，通过两点和线条宽度
 */
-Quad createQuad(const Position& p0, const Position& p1, Float d)
+inline Quad createQuad(const Position& p0, const Position& p1, Float d)
 {
 	Float at = atan2(p1[1] - p0[1], p1[0] - p0[0]);
 
@@ -75,7 +75,7 @@ constexpr Quad createQuad(T size, bool center = true)
 * @brief 创建一个Quad，可选依据大小居中
 * @param[in] size 大小
 */
-constexpr Quad createQuad(Position size, bool center = true)
+inline constexpr Quad createQuad(Position size, bool center = true)
 {
 	if (center)
 	{

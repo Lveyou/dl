@@ -6,6 +6,7 @@
 #include "io/dl_log.h"
 #include "memory/dl_buffer.h"
 #include "io/dl_file.h"
+#include "memory/dl_memory.h"
 
 namespace dl
 {

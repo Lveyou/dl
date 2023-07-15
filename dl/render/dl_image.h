@@ -13,7 +13,10 @@
 */
 #pragma once
 
+#include <string>
+
 #include "base/dl_vector2.h"
+#include "dl_type.h"
 
 namespace dl{
 

@@ -5,13 +5,29 @@
 
 #include "io/dl_log.h"
 #include "dl_algorithm.h"
+#include "memory/dl_code_cvt.h"
+#include "memory/dl_stream_input.h"
+#include "memory/dl_stream_output.h"
+#include "dl_string.h"
 
 namespace dl
 {
 
-std::u8string_view cast_u8string(std::string_view str)
+
+
+std::u8string_view CastU8StringView(std::string_view str)
 {
-	return std::u8string_view((char8_t*)str.data(), str.size());
+	return { (char8_t*)str.data(), str.size() };
+}
+
+std::string_view CastStringView(std::u8string_view str)
+{
+	return { (char*)str.data(), str.size() };
+}
+
+std::string ToString(std::u8string_view str)
+{
+	return { (char*)str.data(), str.size() };
 }
 
 Buffer File::GetBuffer(std::ifstream& ifs)
@@ -87,7 +103,7 @@ void File::GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 	using directory_iterator = std::filesystem::directory_iterator;
 	std::list<directory_iterator> vec_path;
 
-	directory_iterator path_iter{ cast_u8string(path) };
+	directory_iterator path_iter{ CastU8StringView(path) };
 	vec_path.push_back(path_iter);
 
 	bool no_reg = true;
@@ -109,8 +125,8 @@ void File::GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 				}
 				else
 				{
-					std::string path_name = CodeCvt::cvt_wc_u8(fe.path().c_str());
-					String::CvtPathSlash(path_name);
+					std::string path_name = fe.path().string();
+					//String::CvtPathSlash(path_name);
 
 					if (no_reg || std::regex_search(path_name, reg))
 						ret.emplace_back(path_name);
@@ -120,32 +136,34 @@ void File::GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 }
 
 
-FILE* File::GetFile(string_view path_name, bool is_binary /*= true*/)
+FILE* File::GetFile(std::string_view path_name, bool is_binary /*= true*/)
 {
 	//fp = nullptr;
 	//fopen_s(&fp, CodeCvt::cvt_u8_mb(path_name).c_str(), is_binary ? "rb" : "r");
 	//if (fp == nullptr)
 	//	return 0;
 	//return 1;
+	FILE* ret = nullptr;
+	fopen_s(&ret, std::string{ path_name }.c_str(), is_binary ? "rb" : "r");
 	return nullptr;
 }
 
-ifstream File::Get(string_view path_name, bool is_binary /*= true*/)
+std::ifstream File::Get(std::string_view path_name, bool is_binary /*= true*/)
 {
 	//CodeCvt::cvt_u8_mb(path_name)
 	//ifs.open(, is_binary ? (ifstream::binary | ifstream::in) : ifstream::in);
-	ifstream ret;
-	ret.open(path_name, is_binary ? (ifstream::binary | ifstream::in) : ifstream::in);
+	std::ifstream ret;
+	ret.open(path_name, is_binary ? (std::ifstream::binary | std::ifstream::in) : std::ifstream::in);
 	return ret;
 }
 
 
-bool File::ConvertMb2U8(string_view path_name, string_view out)
+bool File::ConvertMb2U8(std::string_view path_name, std::string_view out)
 {
 	std::ifstream ifs = Get(path_name, false);
 	if (!ifs.is_open())
 	{
-		log_err("转换文件编码，文件加载失败：" + string{ path_name });
+		log_err("转换文件编码，文件加载失败：" + std::string{ path_name });
 		return false;
 	}
 
@@ -154,35 +172,35 @@ bool File::ConvertMb2U8(string_view path_name, string_view out)
 	ofs.open(out);
 	if (!ofs.is_open())
 	{
-		log_err("转换文件编码，文件创建失败：" + string{ out });
+		log_err("转换文件编码，文件创建失败：" + std::string{ out });
 		return false;
 	}
 
 	std::istreambuf_iterator<char> beg(ifs), end;
-	string str(beg, end);
+	std::string str(beg, end);
 	ifs.close();
 
-	std::string str_u8 = CodeCvt::cvt_mb_u8(str.c_str());
+	std::string str_u8 = CodeCvt::MultiByteToUtf8(str);
 	ofs << str_u8;
 
 	return true;
 }
 
-time_t File::GetFileLastWriteTime(string_view path_name)
+time_t File::GetFileLastWriteTime(std::string_view path_name)
 {
 	struct _stat64 fileInfo;
-	string p = CodeCvt::cvt_u8_mb(path_name);
+	std::string p = CodeCvt::Utf8ToMultiByte(path_name);
 	if (_stat64(p.c_str(), &fileInfo) != 0)
 	{
-		debug_err("获取文件信息失败: " + string{ path_name });
+		log_err("获取文件信息失败: " + std::string{ path_name });
 	}
 	return fileInfo.st_mtime;
 }
 
 
-bool File::CheckPathFileModified(string_view path_name, string_view cache, bool update)
+bool File::CheckPathFileModified(std::string_view path_name, std::string_view cache, bool update)
 {
-	debug(format("尝试对文件夹进行改动检查：{}，cache：{}", path_name, cache));
+	log(fmt::format("尝试对文件夹进行改动检查：{}，cache：{}", path_name, cache));
 
 
 	constexpr uint32_t VERSION = 0;
@@ -196,15 +214,15 @@ bool File::CheckPathFileModified(string_view path_name, string_view cache, bool 
 	{//cache文件不存在
 
 		//按遍历加入即可
-		list<SL> list_sl;
+		std::list<SL> list_sl;
 
-		vector<string> mul_file;
+		std::vector<std::string> mul_file;
 		GetPathFileAll(path_name, mul_file);
 
 		//遍历文件夹所有文件，记录{path_name, write_time}
 		for (auto& iter : mul_file)
 		{
-			debug("开始读取文件：" + iter);
+			log("开始读取文件：" + iter);
 
 			//
 			uint32_t crc32 = GetCrc32(iter);
@@ -231,7 +249,7 @@ bool File::CheckPathFileModified(string_view path_name, string_view cache, bool 
 
 		if (!s.LoadFromFile(cache))
 		{
-			debug_err("输入流从cache加载失败：" + string{ cache });
+			log_err("输入流从cache加载失败：" + std::string{ cache });
 			return true;
 		}
 
@@ -240,17 +258,17 @@ bool File::CheckPathFileModified(string_view path_name, string_view cache, bool 
 		s.Read(&version);
 		if (version != VERSION)
 		{
-			debug_err("VERSION值不匹配！");
+			log_err("VERSION值不匹配！");
 			return true;
 		}
 
-		list<SL> list_sl;
+		std::list<SL> list_sl;
 		s.Read(&list_sl);
 
 		//读取到cache文件数据后，再与现有文件比对
 		bool not_match = false;
 
-		vector<string> mul_file;
+		std::vector<std::string> mul_file;
 		GetPathFileAll(path_name, mul_file);
 
 		//数量不一致
@@ -277,7 +295,7 @@ bool File::CheckPathFileModified(string_view path_name, string_view cache, bool 
 				if (crc32 != iter->_crc32
 					|| iter_file != iter->_pathName)
 				{
-					debug_msg(format("此文件发生了修改（或新增）：{}，crc32：{} -> {}",
+					log_msg(format("此文件发生了修改（或新增）：{}，crc32：{} -> {}",
 						iter_file, iter->_crc32, crc32));
 					not_match = true;
 					break;
@@ -296,7 +314,7 @@ bool File::CheckPathFileModified(string_view path_name, string_view cache, bool 
 
 			//再重建
 			if (CheckPathFileModified(path_name, cache, false) == false)
-				debug_err("此处应该返回真。");
+				log_err("此处应该返回真。");
 		}
 		return not_match;
 	}
@@ -305,7 +323,7 @@ bool File::CheckPathFileModified(string_view path_name, string_view cache, bool 
 
 void File::DeleteContent(std::string_view path_name)
 {
-	path p{ cast_u8string(path_name) };
+	std::filesystem::path p{ CastU8StringView(path_name) };
 	if (!exists(p))
 		return;
 	for (auto& de : std::filesystem::directory_iterator(p))
@@ -314,15 +332,15 @@ void File::DeleteContent(std::string_view path_name)
 	}
 }
 
-bool File::Copy(std::string_view source, string_view target)
+bool File::Copy(std::string_view source, std::string_view target)
 {
-	path p0{ cast_u8string(source) };
-	path p1{ cast_u8string(target) };
+	std::filesystem::path p0{ CastU8StringView(source) };
+	std::filesystem::path p1{ CastU8StringView(target) };
 	std::error_code e;
 	copy(p0, p1, e);
 	if (e)
 	{
-		debug_err(toString(e));
+		log_err(to_string(e));
 		return false;
 	}
 	return true;
@@ -330,36 +348,36 @@ bool File::Copy(std::string_view source, string_view target)
 
 std::string File::GetExtension(std::string_view path_name, bool has_dot /*= false*/)
 {
-	path p{ cast_u8string(path_name) };
-	string ret = CodeCvt::cvt_wc_u8(p.extension().c_str());
+	std::filesystem::path p{ CastU8StringView(path_name) };
+	std::string ret = ToString(p.extension().u8string());
 	if (!has_dot && !ret.empty())
-		return string{ ret.begin() + 1, ret.end() };
+		return std::string{ ret.begin() + 1, ret.end() };
 	return ret;
 }
 
 std::string File::GetFilename(std::string_view path_name)
 {
-	path p{ cast_u8string(path_name) };
-	return CodeCvt::cvt_wc_u8(p.filename().c_str());
+	std::filesystem::path p{ CastU8StringView(path_name) };
+	return ToString(p.filename().u8string());
 }
 
 std::string File::GetStem(std::string_view path_name)
 {
-	path p{ cast_u8string(path_name) };
-	return CodeCvt::cvt_wc_u8(p.stem().c_str());
+	std::filesystem::path p{ CastU8StringView(path_name) };
+	return ToString(p.stem().u8string());
 }
 
 bool File::CreateDirectory(std::string_view path)
 {
 	//create_directory要求父目录存在？？
-	std::filesystem::path p{ cast_u8string(path) };
+	std::filesystem::path p{ CastU8StringView(path) };
 	return create_directories(p);
 }
 
 std::string File::GetPathCurrent()
 {
-	path p = current_path();
-	std::string ret = CodeCvt::cvt_wc_u8(p.c_str());
+	std::filesystem::path p = std::filesystem::current_path();
+	std::string ret = ToString(p.u8string());
 	ret += '/';
 	String::CvtPathSlash(ret);
 	return ret;
@@ -367,30 +385,30 @@ std::string File::GetPathCurrent()
 
 std::string File::GetPathTemp()
 {
-	path p = temp_directory_path();
-	std::string ret = CodeCvt::cvt_wc_u8(p.c_str());
+	std::filesystem::path p = std::filesystem::temp_directory_path();
+	std::string ret = ToString(p.u8string());
 	String::CvtPathSlash(ret);
 	return ret;
 }
 
 bool File::IsExist(std::string_view path_name)
 {
-	path p{ cast_u8string(path_name) };
+	std::filesystem::path p{ CastU8StringView(path_name) };
 	return exists(p);
 }
 
 bool File::Delete(std::string_view path_name, bool all /*= false*/)
 {
-	path p{ cast_u8string(path_name) };
+	std::filesystem::path p{ CastU8StringView(path_name) };
 	return all ? remove_all(p) : remove(p);
 }
 
 bool File::SaveBuffer(const Buffer& buf, std::string_view path_name)
 {
-	std::ofstream ofs(CodeCvt::cvt_u8_mb(path_name), std::ios::binary);
+	std::ofstream ofs(CodeCvt::Utf8ToMultiByte(path_name), std::ios::binary);
 	if (!ofs.is_open())
 		return false;
-	ofs.write((char*)buf._p, buf._size);
+	ofs.write((char*)buf.data(), buf.size());
 	return true;
 }
 

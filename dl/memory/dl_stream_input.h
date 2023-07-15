@@ -19,6 +19,7 @@
 
 #include "dl_concept.h"
 #include "memory/dl_buffer.h"
+#include "io/dl_log.h"
 
 
 namespace dl

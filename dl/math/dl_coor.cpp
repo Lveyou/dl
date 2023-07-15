@@ -60,12 +60,12 @@ void Coor::SetParent(Coor* coor)
 {
 	if (this == coor)
 	{
-		log("×Ô¼º²»ÄÜÉèÖÃ¸¸×ø±êÏµÎª×Ô¼º£¡");
+		log("è‡ªå·±ä¸èƒ½è®¾ç½®çˆ¶åæ ‡ç³»ä¸ºè‡ªå·±ï¼");
 		return;
 	}
 	if (_rootIndex)
 	{
-		log("¸ù×ø±êÏµ²»ÄÜÉèÖÃ¸¸×ø±êÏµ£¡");
+		log("æ ¹åæ ‡ç³»ä¸èƒ½è®¾ç½®çˆ¶åæ ‡ç³»ï¼");
 		return;
 	}
 	_parent = coor;
@@ -99,9 +99,9 @@ Coor* Coor::GetParent() const
 
 Position Coor::ThisToParent(Position pos) const
 {
-	//ÏÈÐý×ª¡¢ÔÙËõ·Å¡¢Î»ÒÆ
+	//å…ˆæ—‹è½¬ã€å†ç¼©æ”¾ã€ä½ç§»
 	if (_rotate)
-	{//´Ë´¦ÓÐ´ýÓÅ»¯
+	{//æ­¤å¤„æœ‰å¾…ä¼˜åŒ–
 		Float cos_r = cos(-_rotate);
 		Float sin_r = sin(-_rotate);
 		Float cos_a = cos_r * pos[0];
@@ -141,9 +141,9 @@ Position Coor::ParentToThis(Position pos) const
 	{
 		pos[1] /= _scale[1];
 	}
-	//Ïà·´
+	//ç›¸å
 	if (_rotate)
-	{//´Ë´¦ÓÐ´ýÓÅ»¯
+	{//æ­¤å¤„æœ‰å¾…ä¼˜åŒ–
 		Float cos_r = cos(_rotate);
 		Float sin_r = sin(_rotate);
 		Float cos_a = cos_r * pos[0];
@@ -160,7 +160,7 @@ Position Coor::ParentToThis(Position pos) const
 
 Position Coor::ThisToWorld(Position pos) const
 {
-	//ÓÐparent£¬Ôò×ª»»µ½parent£¬Ö±µ½Ã»ÓÐ
+	//æœ‰parentï¼Œåˆ™è½¬æ¢åˆ°parentï¼Œç›´åˆ°æ²¡æœ‰
 	/*const Coor* coor = this;
 	while (coor->_parent)
 	{
@@ -182,7 +182,7 @@ Position Coor::WorldToThis(Position pos) const
 
 Position Coor::ThisToRoot(Position pos) const
 {
-	//ÊÇ¸ù½Úµã£¬»òÕßÅÐ¶ÏÆä¸¸Ç×£¬Ö±µ½Ã»ÓÐparent
+	//æ˜¯æ ¹èŠ‚ç‚¹ï¼Œæˆ–è€…åˆ¤æ–­å…¶çˆ¶äº²ï¼Œç›´åˆ°æ²¡æœ‰parent
 	if (this->_rootIndex)
 		return pos;
 
@@ -203,7 +203,7 @@ Position Coor::ThisToRoot(Position pos) const
 
 Coor* Coor::GetRoot()
 {
-	//ÊÇ¸ù½Úµã£¬»òÕßÅÐ¶ÏÆä¸¸Ç×£¬Ö±µ½Ã»ÓÐparent
+	//æ˜¯æ ¹èŠ‚ç‚¹ï¼Œæˆ–è€…åˆ¤æ–­å…¶çˆ¶äº²ï¼Œç›´åˆ°æ²¡æœ‰parent
 	if (this->_rootIndex)
 		return this;
 

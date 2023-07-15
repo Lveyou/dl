@@ -12,6 +12,11 @@
 */
 #pragma once
 
+#include <cstddef>
+#include <vector>
+
+#include "dl_type.h"
+#include "base/dl_range_accumulate.h"
 
 namespace dl
 {
@@ -32,12 +37,19 @@ public:
 	*/
 	Vector2(const Size& size)
 	{
-		_w = size[0];
-		_data.resize(Accumulate::Mul(size));
-		_ptrLine.resize(size[1]);
-		for (size_t i = 0; i < _ptrLine.size(); ++i)
+		_init(size);
+	}
+
+	/**
+	* @brief 以指定大小构造，并传入指针赋值初始化
+	*/
+	Vector2(const Size& size, const T* p)
+	{
+		_init(size);
+
+		for (size_t i = 0; i < _data.size(); ++i)
 		{
-			_ptrLine[i] = _data.data() + i;
+			_data[i] = *(p + i);
 		}
 	}
 
@@ -60,12 +72,12 @@ public:
 		return _data.data();
 	}
 
-	unsigned GetWidth()
+	unsigned GetWidth() const
 	{
 		return _w;
 	}
 
-	unsigned GetHeight()
+	unsigned GetHeight() const
 	{
 		return (unsigned)_ptrLine.size();
 	}
@@ -92,6 +104,17 @@ private:
 	std::vector<T> _data;
 	std::size_t _w;// 宽
 	std::vector<T*> _ptrLine; // 行指针
+
+	void _init(const Size& size)
+	{
+		_w = size[0];
+		_data.resize(Accumulate::Mul(size));
+		_ptrLine.resize(size[1]);
+		for (size_t i = 0; i < _ptrLine.size(); ++i)
+		{
+			_ptrLine[i] = _data.data() + i;
+		}
+	}
 };
 
 

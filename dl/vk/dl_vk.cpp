@@ -1,5 +1,7 @@
 #include "dl_vk.h"
 
+#include <set>
+
 namespace dl
 {
 VK* g_vk = nullptr;
@@ -11,19 +13,19 @@ void VK::_check_extension()
 
 	if (extensionCount == 0)
 	{
-		debug_err("extensionCount 为0！");
+		log_err("extensionCount 为0！");
 		return;
 	}
 	else
-		debug(format("{} extensions supported", extensionCount));
+		log_err(fmt::format("{} extensions supported", extensionCount));
 
 	_allExtension.resize(extensionCount);
 	vkEnumerateInstanceExtensionProperties(nullptr, &extensionCount, _allExtension.data());
 
-	debug("available extensions:");
+	log("available extensions:");
 	for (auto& iter : _allExtension)
 	{
-		debug(iter.extensionName);
+		log(iter.extensionName);
 	}
 }
 
@@ -455,13 +457,13 @@ VkShaderModule VK::CreateShaderModule(Buffer& buf)
 {
 	VkShaderModuleCreateInfo createInfo{};
 	createInfo.sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
-	createInfo.codeSize = buf._size;
-	createInfo.pCode = (const uint32_t*)buf._p;
+	createInfo.codeSize = buf.size();
+	createInfo.pCode = (const uint32_t*)buf.data();
 
 	VkShaderModule shaderModule;
 	if (vkCreateShaderModule(_device, &createInfo, nullptr, &shaderModule) != VK_SUCCESS)
 	{
-		debug_dam("创建shader模块失败！");
+		log_damage("创建shader模块失败！");
 		return nullptr;
 	}
 	return shaderModule;
@@ -553,8 +555,8 @@ void VK::_create_render_pass()
 void VK::_create_graphics_pipeline()
 {
 	//加载shader文件
-	Buffer vertShaderCode = g_file->GetBuffer("shader/vert.spv");
-	Buffer fragShaderCode = g_file->GetBuffer("shader/frag.spv");
+	Buffer vertShaderCode = File::GetBuffer("shader/vert.spv");
+	Buffer fragShaderCode = File::GetBuffer("shader/frag.spv");
 	//创建shader模块
 	VkShaderModule vertShaderModule = CreateShaderModule(vertShaderCode);
 	VkShaderModule fragShaderModule = CreateShaderModule(fragShaderCode);
@@ -675,7 +677,7 @@ void VK::_create_graphics_pipeline()
 
 	if (vkCreatePipelineLayout(_device, &pipelineLayoutInfo, nullptr, &_pipelineLayout) != VK_SUCCESS)
 	{
-		debug_dam("创建管线布局失败！");
+		log_damage("创建管线布局失败！");
 		return;
 	}
 
@@ -713,22 +715,20 @@ void VK::_create_graphics_pipeline()
 
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &_graphicsPipeline) != VK_SUCCESS)
 	{
-		debug_dam("图形管线创建失败！");
+		log_damage("图形管线创建失败！");
 		return;
 	}
 
 	//资源释放
 	vkDestroyShaderModule(_device, fragShaderModule, nullptr);
 	vkDestroyShaderModule(_device, vertShaderModule, nullptr);
-	vertShaderCode.Delete();
-	fragShaderCode.Delete();
 }
 
 void VK::_create_graphics_pipeline_bone()
 {
 	//加载shader文件
-	Buffer vertShaderCode = g_file->GetBuffer("shader/vert_bone.spv");
-	Buffer fragShaderCode = g_file->GetBuffer("shader/frag_bone.spv");
+	Buffer vertShaderCode = File::GetBuffer("shader/vert_bone.spv");
+	Buffer fragShaderCode = File::GetBuffer("shader/frag_bone.spv");
 	//创建shader模块
 	VkShaderModule vertShaderModule = CreateShaderModule(vertShaderCode);
 	VkShaderModule fragShaderModule = CreateShaderModule(fragShaderCode);
@@ -839,7 +839,7 @@ void VK::_create_graphics_pipeline_bone()
 	pushConstantRange.offset = 0;
 	pushConstantRange.size = sizeof(PushConstantData);
 
-	array<VkDescriptorSetLayout, 2> dsp_set_layout = {
+	std::array<VkDescriptorSetLayout, 2> dsp_set_layout = {
 		_descriptorSetLayout,
 		_descriptorSetLayoutBone
 	};
@@ -853,7 +853,7 @@ void VK::_create_graphics_pipeline_bone()
 
 	if (vkCreatePipelineLayout(_device, &pipelineLayoutInfo, nullptr, &_pipelineLayoutBone) != VK_SUCCESS)
 	{
-		debug_dam("创建管线布局失败！");
+		log_damage("创建管线布局失败！");
 		return;
 	}
 
@@ -891,16 +891,13 @@ void VK::_create_graphics_pipeline_bone()
 
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &_graphicsPipelineBone) != VK_SUCCESS)
 	{
-		debug_dam("图形管线创建失败！");
+		log_damage("图形管线创建失败！");
 		return;
 	}
 
 	//资源释放
 	vkDestroyShaderModule(_device, fragShaderModule, nullptr);
 	vkDestroyShaderModule(_device, vertShaderModule, nullptr);
-	vertShaderCode.Delete();
-	fragShaderCode.Delete();
-}
 
 
 void VK::_create_frame_buffer()
