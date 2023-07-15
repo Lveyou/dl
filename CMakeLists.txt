@@ -2,6 +2,7 @@
 
 project ("dl")
 
+add_subdirectory ("third/lz4")
 add_subdirectory ("third/fmt")
 add_subdirectory ("third/glfw")
 add_subdirectory ("dl")

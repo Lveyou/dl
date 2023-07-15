@@ -7,7 +7,7 @@
 * @author	lveyou
 * @date		23-06-22
 *
-* @note
+* @note		不得包含dl_range.h
 */
 #pragma once
 
@@ -16,7 +16,7 @@
 #include <stack>
 #include <vector>
 
-#include "dl_range.h"
+#include "dl_concept.h"
 
 namespace dl
 {
@@ -708,24 +708,7 @@ namespace dl
 			return 0;
 	}
 
-	/**
-		* @brief 对角线距离（注意不是真的对角线，而是取宽高较大者）
-	*/
-	/*template<typename T, size_t N>
-	constexpr T diagonal_distance(const array<T, N>& p0, const array<T, N>& p1)
-	{
-		array<T, N> dt = p1 - p0;
-		Every::Abs(dt);
-		return Pick::Max(dt);
-	}*/
-	template<typename C>
-	constexpr C::value_type diagonal_distance(const C& p0, const C& p1)
-	{
-		C dt = p1 - p0;
-		Every::Abs(dt);
-		return Select::Max(dt);
-	}
-
+	
 	/**
 	* @brief 固定条件的字符串，生成唯一id
 	* @param[in] str 字符数组

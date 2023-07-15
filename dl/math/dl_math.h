@@ -17,6 +17,7 @@
 #include "io/dl_log.h"
 #include "dl_concept.h"
 #include "dl_algorithm.h"
+#include "dl_range.h"
 
 //! 类似std::numbers的常数
 namespace dl::Numbers
@@ -638,12 +639,24 @@ Position4 Slerp(const Position4& q0, const Position4& q1, const Float& t)
 //}
 
 /**
+* @brief 对角线距离（注意不是真的对角线，而是取宽高较大者）
+*/
+template<typename C>
+constexpr C::value_type DistanceDiagonal(const C& p0, const C& p1)
+{
+	C dt = p1 - p0;
+	Every::Abs(dt);
+	return Select::Max(dt);
+}
+
+
+/**
 * @brief 线性插值 画线算法
 */
 std::vector<Point> DrawLineLerp(const Point& p0, const Point& p1)
 {
 	std::vector<Point> ret;
-	int N = diagonal_distance(p0, p1);
+	int N = DistanceDiagonal(p0, p1);
 	for (int step = 0; step <= N; ++step) 
 	{
 		double t = N ? ((double)step / N) : 0.0;
@@ -958,5 +971,6 @@ constexpr bool IsDotInTriangle(const Position& dot, const Triangle& triangle)
 		t1 * t3 >= 0 &&
 		t2 * t3 >= 0;
 }
+
 
 }

@@ -1,43 +1,41 @@
 #include "dl_stream_input.h"
 
 #include <cassert>
+#include <fstream>
 
 #include "io/dl_log.h"
 #include "memory/dl_buffer.h"
+#include "io/dl_file.h"
 
 namespace dl
 {
 
-StreamInput::StreamInput()
+StreamInput::StreamInput() :
+	_head{0}
 {
-	_buffer = NULL;
-	_head = 0;
-	_size = 0;
-
 }
 
 StreamInput::~StreamInput()
 {
-	free(_buffer);
 }
 
 const std::byte* StreamInput::GetBuffer()
 {
-	return _buffer;
+	return _buf.data();
 }
 
 bool StreamInput::Read(void* data, size_t byte_count)
 {
 	size_t result_head = _head + byte_count;
 
-	if (result_head > _size)
+	if (result_head > _buf.size())
 	{
 		log_warn("Read超出了buffer大小！");
-		_head = _size;
+		_head = _buf.size();
 		return false;
 	}
 
-	memcpy(data, _buffer + _head, byte_count);
+	memcpy(data, _buf.data() + _head, byte_count);
 
 	_head = result_head;
 	return true;
@@ -45,44 +43,38 @@ bool StreamInput::Read(void* data, size_t byte_count)
 
 bool StreamInput::LoadFromFile(std::string_view path_name, bool decompress, size_t length)
 {
-	ifstream ifs = File::GetFile(path_name;
-	if (!g_file->GetFile(path_name, ifs, true))
+	std::ifstream ifs = File::Get(path_name);
+	if (!ifs.is_open())
 	{
 		return false;
 	}
 
 	//有可能已经加载过了
-	free(_buffer);
+	_buf.clear();
+	_head = 0;
 
 	if (decompress || length == 0)
 	{
 		ifs.seekg(0, std::ios::end);
-		_size = (size_t)ifs.tellg();
+		_buf.resize((size_t)ifs.tellg());
 	}
 	else
 	{
 		ifs.seekg(length, std::ios::beg);
-		_size = length;
+		_buf.resize(length);
 	}
 
 
 	ifs.seekg(0);
-
-
-	_buffer = (byte*)malloc(_size);
-	ifs.read((char*)_buffer, _size);
+	ifs.read((char*)_buf.data(), _buf.size());
 
 	ifs.close();
 
-	_head = 0;
 
 	if (decompress)
 	{
-		Buffer zip = Create{ _buffer, _size };
-		Buffer buf = Memory::DecompressLz4(zip);
-		free(_buffer);
-		_buffer = buf._p;
-		_size = buf._size;
+		BufferView zip { _buf };
+		_buf = Memory::DecompressLz4(zip);
 	}
 
 	return true;
@@ -91,32 +83,23 @@ bool StreamInput::LoadFromFile(std::string_view path_name, bool decompress, size
 void StreamInput::LoadFromMemory(Buffer buf, bool decompress)
 {
 	//有可能已经加载过了
-	free(_buffer);
+	_buf.clear();
+	_head = 0;
 
 	if (decompress)
 	{
-		Buffer unzip = Memory::DecompressLz4(buf);
-		_buffer = unzip._p;
-		_size = unzip._size;
+		_buf = Memory::DecompressLz4(buf);
 	}
 	else
 	{
-		_size = buf._size;
-		_buffer = (byte*)malloc(_size);
-
-		memcpy(_buffer, buf._p, buf._size);
+		_buf = buf;
 	}
-	_head = 0;
 }
-
-
-
-
 
 
 void StreamInput::SetPos(size_t pos)
 {
-	if (pos > _size)
+	if (pos > _buf.size())
 	{
 		log_err("SetPos超出了buffer大小！");
 		return;
@@ -127,9 +110,8 @@ void StreamInput::SetPos(size_t pos)
 
 bool StreamInput::IsEnd()
 {
-	assert(_head <= _size);
-
-	return _head == _size;
+	assert(_head <= _buf.size());
+	return _head == _buf.size();
 }
 
 }

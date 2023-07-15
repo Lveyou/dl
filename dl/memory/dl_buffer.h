@@ -21,6 +21,21 @@ namespace dl
 using Buffer = std::vector<std::byte>;
 using BufferView = std::span<std::byte>;
 
+//! Buffer构造string，不一定是合法的字符串
+std::string CreateString(BufferView buf)
+{
+	std::string ret = { (char*)buf.data(), buf.size() };
+	//assert(is_utf8(ret));
+	return ret;
+}
+
+//! 创建buffer
+BufferView CreateBufferView(std::string_view str)
+{
+	return { (std::byte*)str.data(), str.size() };
+}
+
+
 //! 弱引用（设计为可修改，毕竟直接引用指针）
 //struct BufferRef
 //{

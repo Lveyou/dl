@@ -1,5 +1,11 @@
 #include "io/dl_file.h"
 
+#include <filesystem>
+#include <regex>
+
+#include "io/dl_log.h"
+#include "dl_algorithm.h"
+
 namespace dl
 {
 
@@ -8,78 +14,78 @@ std::u8string_view cast_u8string(std::string_view str)
 	return std::u8string_view((char8_t*)str.data(), str.size());
 }
 
-Buffer File::GetBuffer(ifstream& ifs)
+Buffer File::GetBuffer(std::ifstream& ifs)
 {
 	Buffer ret;
 
 	ifs.seekg(0, std::ios::end);
-	ret._size = ifs.tellg();
+	ret.resize(ifs.tellg());
 	ifs.seekg(0, std::ios::beg);
 
 
-	ret._p = new byte[ret._size];
-	ifs.read((char*)ret._p, ret._size);
+	ifs.read((char*)ret.data(), ret.size());
 	ifs.seekg(0, std::ios::beg);
 	return ret;
 }
 
 
-dnd::Buffer File::GetBuffer(string_view path_name)
+Buffer File::GetBuffer(std::string_view path_name)
 {
-	ifstream ifs;
-	if (!GetFile(path_name, ifs, true))
+	std::ifstream ifs = Get(path_name, true);
+	if (!ifs.is_open())
 	{
-		debug_err("文件打开失败: " + string{ path_name });
+		log_err("文件打开失败: " + std::string{ path_name });
 		return {};
 	}
 	return GetBuffer(ifs);
 }
+//
+//
+//bool File::HashBlake2b(string_view path_name, Crypto::Blake2b& blake2b)
+//{
+//	Buffer buf = GetBuffer(path_name);
+//	if (buf.Empty())
+//		return false;
+//
+//	blake2b = Crypto::HashBlake2b(buf);
+//	buf.Delete();
+//
+//	return true;
+//}
+//
+//
+//bool File::HashBlake2bCheck(string_view path_name, const Crypto::Blake2b& digest)
+//{
+//	Buffer buf = GetBuffer(path_name);
+//	if (buf.Empty())
+//		return false;
+//
+//	bool ret = Crypto::HashBlake2bCheck(buf, digest);
+//	buf.Delete();
+//
+//	return ret;
+//}
+//
+//
+//uint32_t File::GetCrc32(string_view path_name)
+//{
+//	Buffer buf = GetBuffer(path_name);
+//	if (buf.Empty())
+//		return 0;
+//
+//	uint32_t ret = Crypto::HashCrc32(buf);
+//	buf.Delete();
+//	return ret;
+//}
 
 
-bool File::HashBlake2b(string_view path_name, Crypto::Blake2b& blake2b)
-{
-	Buffer buf = GetBuffer(path_name);
-	if (buf.Empty())
-		return false;
-
-	blake2b = Crypto::HashBlake2b(buf);
-	buf.Delete();
-
-	return true;
-}
-
-
-bool File::HashBlake2bCheck(string_view path_name, const Crypto::Blake2b& digest)
-{
-	Buffer buf = GetBuffer(path_name);
-	if (buf.Empty())
-		return false;
-
-	bool ret = Crypto::HashBlake2bCheck(buf, digest);
-	buf.Delete();
-
-	return ret;
-}
-
-
-uint32_t File::GetCrc32(string_view path_name)
-{
-	Buffer buf = GetBuffer(path_name);
-	if (buf.Empty())
-		return 0;
-
-	uint32_t ret = Crypto::HashCrc32(buf);
-	buf.Delete();
-	return ret;
-}
-
-
-void File::GetPathFileAll(string_view path, vector<string>& ret, string_view regex, bool recursion)
+void File::GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
+	std::string_view regex, bool recursion)
 {
 	//构造path后是wstring，最后返回再转为utf-8
 
 	using directory_iterator = std::filesystem::directory_iterator;
-	list<directory_iterator> vec_path;
+	std::list<directory_iterator> vec_path;
 
 	directory_iterator path_iter{ cast_u8string(path) };
 	vec_path.push_back(path_iter);
@@ -88,10 +94,9 @@ void File::GetPathFileAll(string_view path, vector<string>& ret, string_view reg
 	std::regex reg;
 	if (!regex.empty())
 	{
-		reg = string{ regex };
+		reg = std::string{ regex };
 		no_reg = false;
 	}
-
 
 	operate_front(vec_path, [&](const directory_iterator& iter_path)
 		{
@@ -104,7 +109,7 @@ void File::GetPathFileAll(string_view path, vector<string>& ret, string_view reg
 				}
 				else
 				{
-					string path_name = CodeCvt::cvt_wc_u8(fe.path().c_str());
+					std::string path_name = CodeCvt::cvt_wc_u8(fe.path().c_str());
 					String::CvtPathSlash(path_name);
 
 					if (no_reg || std::regex_search(path_name, reg))

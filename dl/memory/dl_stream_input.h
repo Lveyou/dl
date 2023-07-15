@@ -34,7 +34,7 @@ public:
 	~StreamInput();
 
 	const std::byte* GetBuffer();
-	size_t GetSize() { return _size; }
+	size_t GetSize() { return _buf.size(); }
 
 	template <IsCopyable T>
 	void Read(T* data)
@@ -161,10 +161,8 @@ public:
 
 	bool IsEnd();
 private:
-
-	std::byte* _buffer;
+	Buffer _buf;
 	size_t _head;
-	size_t _size;
 };
 
 }
