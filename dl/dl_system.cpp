@@ -179,5 +179,140 @@ void System::Start()
 #endif
 }
 
+
+void System::SetCursorPosition(Point xy)
+{
+	glfwSetCursorPos(_imp->_window, xy[0], xy[1]);
+}
+
+Size System::GetWindowSize()
+{
+	int width, height;
+	glfwGetWindowSize(_imp->_window, &width, &height);
+	return Math::CastU(Point{ width, height });
+}
+
+Size System::GetWorkArea()
+{
+	int x, y, w, h;
+	glfwGetMonitorWorkarea(_imp->_monitor, &x, &y, &w, &h);
+	return { (unsigned)w, (unsigned)h };
+}
+
+void System::SetWindowPoint(const Point& xy)
+{
+	glfwSetWindowPos(_imp->_window, xy[0], xy[1]);
+}
+
+void System::SetWindowCenter()
+{
+	Size s = GetWorkArea();
+	Size size_window = GetWindowSize();
+	Point xy = (toPoint(s) - toPoint(size_window)) / 2;
+	SetWindowPoint(xy);
+}
+
+void System::SetCursorMode(CursorMode mode)
+{
+	if (_cursorMode == mode)
+		return;
+	_imp->_bClearCursorDt = true;
+	_cursorMode = mode;
+
+	switch (mode)
+	{
+	case CursorMode::NORMAL:
+		glfwSetInputMode(_imp->_window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+		break;
+	case CursorMode::HIDE:
+		glfwSetInputMode(_imp->_window, GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
+		break;
+	case CursorMode::DISABLE:
+		glfwSetInputMode(_imp->_window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+		break;
+	default:
+		assert(0);
+		break;
+	}
+}
+
+const RenderInfo2D& System::GetRenderInfo2D()
+{
+	return g_vk->GetRenderInfo2D();
+}
+
+const RenderInfo3D& System::GetRenderInfo3D()
+{
+	return g_vk->GetRenderInfo3D();
+}
+
+void System::ScreenShot(std::string_view path_name)
+{
+	g_vk->ScreenShot(path_name);
+}
+
+void to_json(json& j, const ParamWindow& p)
+{
+	j = json{ {"title", p._strTitle}, {"size", p._size} };
+}
+
+void from_json(const json& j, ParamWindow& p)
+{
+	j.at("title").get_to<string>(p._strTitle);
+	j.at("size").get_to<Size>(p._size);
+}
+
+void System::Start(string_view json_window, string_view json_path)
+{
+	//0
+	do
+	{
+		if (!json_path.empty())
+		{
+			ifstream ifs;
+			if (!g_file->GetFile(json_path, ifs))
+			{
+				debug_warn(format("打开失败，将使用默认值！{}", json_path));
+				break;
+			}
+			json j = json::parse(ifs);
+			g_factory->SetPath(j["image"], j["model"], j["binary"], j["temp"]);
+			//删除输出目录
+			bool delete_binary = false;
+			bool delete_2d = false;
+			bool delete_3d = false;
+			json_get(j, "delete_binary", delete_binary);
+			json_get(j, "delete_2d", delete_2d);
+			json_get(j, "delete_3d", delete_3d);
+			g_factory->DeleteBinary(delete_binary, delete_2d, delete_3d);
+
+			g_audio->SetPath(j["audio"]);
+		}
+	} while (false);
+
+
+	//1
+	ParamWindow param_window;
+	do
+	{
+		if (json_window.empty())
+		{
+			debug_warn("json_window为空，将使用默认值！");
+			break;
+		}
+		ifstream ifs;
+		if (!g_file->GetFile(json_window, ifs))
+		{
+			debug_warn(format("打开失败，将使用默认值！{}", json_window));
+			break;
+		}
+		json j = json::parse(ifs);
+		param_window = j.get<ParamWindow>();
+	} while (false);
+
+	Start(param_window);
+}
+
+
 }
 

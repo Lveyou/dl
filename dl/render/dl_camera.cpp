@@ -1,5 +1,9 @@
 #include "render/dl_camera.h"
 
+#include "dl_time.h"
+#include "dl_system.h"
+#include "io/dl_input.h"
+
 namespace dl
 {
 void Camera::RunControllerFPS()
@@ -11,7 +15,7 @@ void Camera::RunControllerFPS()
 	Matrix4 mat_self_inv = Mat::GetInverse(mat_self);
 
 	//自身偏移（自己的前方为-z轴）
-	Vector3 pos_dt = {};
+	Position3 pos_dt = {};
 	if (g_input->KeyState(KeyCode::W))
 	{//w 前进
 		pos_dt[2] -= speed_position;
@@ -32,9 +36,9 @@ void Camera::RunControllerFPS()
 		pos_dt[0] += speed_position;
 	}
 	//偏移从自身到世界
-	Vector4 pos_world = mat_self_inv * toVector4(pos_dt, 1.0f);
+	Position4 pos_world = mat_self_inv * append(pos_dt, 1.0f);
 
-	_position = toVector3(pos_world);
+	_position = subtract(pos_world);
 
 	//---------------------------------------------旋转视角--------------------------------------
 	Point mouse_dt = g_input->GetCursorPositionDelta();
@@ -45,11 +49,11 @@ void Camera::RunControllerFPS()
 	{
 		//x移动 绕up轴旋转 看得方向
 		Matrix4 mat_up = Mat::CreateRotation(_upDirection, -mouse_dt[0] * speed_rotation);
-		Vector3 v_right = Math::CrossProduct(_upDirection, _lookDirection);
+		Position3 v_right = Math::CrossProduct(_upDirection, _lookDirection);
 		//y移动 绕right轴旋转 看得方向
 		Matrix4 mat_right = Mat::CreateRotation(v_right, mouse_dt[1] * speed_rotation);
 
-		_lookDirection = toVector3(mat_up * mat_right * toVector4(_lookDirection, 1.0f));
+		_lookDirection = subtract(mat_up * mat_right * append(_lookDirection, 1.0f));
 	}
 	//设置禁用鼠标
 	if (!g_input->KeyState(KeyCode::LEFT_CONTROL))

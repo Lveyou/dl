@@ -64,7 +64,7 @@ void VK::_create_instance()
 
 	if (vkCreateInstance(&createInfo, nullptr, &_instance) != VK_SUCCESS)
 	{
-		debug_err("vkCreateInstance 失败！");
+		log_err("vkCreateInstance 失败！");
 	}
 }
 
@@ -77,10 +77,10 @@ void VK::_check_layer()
 	vkEnumerateInstanceLayerProperties(&layerCount, _allLayer.data());
 
 	//打印所有layer
-	debug("available layers:");
+	log("available layers:");
 	for (auto& iter : _allLayer)
 	{
-		debug(iter.layerName);
+		log(iter.layerName);
 	}
 }
 
@@ -111,7 +111,7 @@ bool VK::_check_validation_layer()
 	//验证层开启 且不支持
 	if (ENABLE_VALIDATION_LAYERS && !support)
 	{
-		debug_err("验证层不支持！");
+		log_err("验证层不支持！");
 		return false;
 	}
 	return ENABLE_VALIDATION_LAYERS;
@@ -124,7 +124,7 @@ void VK::_create_physical_device()
 
 	if (deviceCount == 0)
 	{
-		debug_err("没有物理设备支持！");
+		log_err("没有物理设备支持！");
 		return;
 	}
 	_allPhysicalDevice.resize(deviceCount);
@@ -143,7 +143,7 @@ void VK::_create_physical_device()
 	}
 	if (_physicalDevice == VK_NULL_HANDLE)
 	{
-		debug_err("没有物理设备支持所要求的特性！");
+		log_err("没有物理设备支持所要求的特性！");
 		return;
 	}
 }
@@ -273,7 +273,7 @@ void VK::_create_logical_device()
 
 	if (vkCreateDevice(_physicalDevice, &createInfo, nullptr, &_device) != VK_SUCCESS)
 	{
-		debug_err("创建逻辑设备失败！");
+		log_err("创建逻辑设备失败！");
 	}
 	//从device获得图形队列
 	vkGetDeviceQueue(_device, indices._graphicsFamily.value(), 0, &_graphicsQueue);
@@ -303,7 +303,7 @@ void VK::_create_surface(GLFWwindow* window)
 {
 	if (glfwCreateWindowSurface(_instance, window, nullptr, &_surface) != VK_SUCCESS)
 	{
-		debug_err("创建窗口表面失败！");
+		log_err("创建窗口表面失败！");
 	}
 }
 
@@ -354,7 +354,7 @@ void VK::_create_swap_chain(GLFWwindow* window)
 
 	if (vkCreateSwapchainKHR(_device, &createInfo, nullptr, &_swapChain) != VK_SUCCESS)
 	{
-		debug_err("创建交换链失败！");
+		log_err("创建交换链失败！");
 		return;
 	}
 	//获取交换链图像
@@ -547,7 +547,7 @@ void VK::_create_render_pass()
 
 	if (vkCreateRenderPass(_device, &renderPassInfo, nullptr, &_renderPass) != VK_SUCCESS)
 	{
-		debug_dam("渲染流程创建失败！");
+		log_damage("渲染流程创建失败！");
 		return;
 	}
 }
@@ -898,7 +898,7 @@ void VK::_create_graphics_pipeline_bone()
 	//资源释放
 	vkDestroyShaderModule(_device, fragShaderModule, nullptr);
 	vkDestroyShaderModule(_device, vertShaderModule, nullptr);
-
+}
 
 void VK::_create_frame_buffer()
 {
@@ -924,7 +924,7 @@ void VK::_create_frame_buffer()
 
 		if (vkCreateFramebuffer(_device, &framebufferInfo, nullptr, &_allFrameBufferSwapChain[i]) != VK_SUCCESS)
 		{
-			debug_dam("创建帧缓冲区失败！");
+			log_damage("创建帧缓冲区失败！");
 			return;
 		}
 	}
@@ -941,7 +941,7 @@ void VK::_create_command_pool()
 
 	if (vkCreateCommandPool(_device, &poolInfo, nullptr, &_commandPool) != VK_SUCCESS)
 	{
-		debug_dam("创建命令池失败！");
+		log_damage("创建命令池失败！");
 		return;
 	}
 }
@@ -959,13 +959,13 @@ void VK::_create_command_buffer()
 	if (vkAllocateCommandBuffers(_device, &allocInfo,
 		&_allCommandBuffer[_currentFrame]) != VK_SUCCESS)
 	{
-		debug("创建命令缓冲区失败！");
+		log("创建命令缓冲区失败！");
 		return;
 	}
 }
 
 void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_image,
-	const vector<DrawCall>& list_dc, const vector<DrawCall>& list_dc_translucent)
+	const std::vector<DrawCall>& list_dc, const std::vector<DrawCall>& list_dc_translucent)
 {
 	VkCommandBufferBeginInfo beginInfo{};
 	beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
@@ -975,7 +975,7 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	//开始记录
 	if (vkBeginCommandBuffer(command_buffer, &beginInfo) != VK_SUCCESS)
 	{
-		debug_dam("记录命令缓冲区失败！（Begin）");
+		log_damage("记录命令缓冲区失败！（Begin）");
 		return;
 	}
 
@@ -1014,19 +1014,19 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	vkCmdSetScissor(command_buffer, 0, 1, &scissor);
 
 
-	FactoryImp* imp = g_factory->GetImp();
-	//3d
-	for (vector<Model*>& mul : imp->_allMulModel)
-	{
-		for (Model* model : mul)
-		{
-			RenderModel(command_buffer, model);
-		}
-	}
+	//FactoryImp* imp = g_factory->GetImp();
+	////3d
+	//for (std::vector<Model*>& mul : imp->_allMulModel)
+	//{
+	//	for (Model* model : mul)
+	//	{
+	//		RenderModel(command_buffer, model);
+	//	}
+	//}
 	_curPushConstant = 1;
 	//--------------------------------2d---------------------------------------
 	//单个dc
-	auto fn_render_dc = [&](const vector<DrawCall>& list_dc)
+	auto fn_render_dc = [&](const std::vector<DrawCall>& list_dc)
 		{
 			for (const DrawCall& dc : list_dc)
 			{
@@ -1098,13 +1098,13 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	//结束记录
 	if (vkEndCommandBuffer(command_buffer) != VK_SUCCESS)
 	{
-		debug_dam("记录命令缓冲区失败！（End）");
+		log_damage("记录命令缓冲区失败！（End）");
 		return;
 	}
 }
 
 void VK::Render(GLFWwindow* window,
-	const vector<DrawCall>& list_dc, const vector<DrawCall>& list_dc_translucent)
+	const std::vector<DrawCall>& list_dc, const std::vector<DrawCall>& list_dc_translucent)
 {
 	constexpr auto TIME_OUT = std::numeric_limits<uint64_t>::max();
 	vkWaitForFences(_device, 1, &_allFenceInFlight[_currentFrame], VK_TRUE, TIME_OUT);
@@ -1120,7 +1120,7 @@ void VK::Render(GLFWwindow* window,
 	}
 	else if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR)
 	{
-		debug_dam("获取交换链图像失败！");
+		log_damage("获取交换链图像失败！");
 		return;
 	}
 	//只有在我们提交工作时才重置围栏
@@ -1154,7 +1154,7 @@ void VK::Render(GLFWwindow* window,
 	//提交
 	if (vkQueueSubmit(_graphicsQueue, 1, &submitInfo, _allFenceInFlight[_currentFrame]) != VK_SUCCESS)
 	{
-		debug_dam("命令缓冲区提交失败！");
+		log_damage("命令缓冲区提交失败！");
 		return;
 	}
 	//呈现
@@ -1179,7 +1179,7 @@ void VK::Render(GLFWwindow* window,
 	}
 	else if (result != VK_SUCCESS)
 	{
-		debug_dam("呈现交换链图像失败！");
+		log_damage("呈现交换链图像失败！");
 		return;
 	}
 
@@ -1205,7 +1205,7 @@ void VK::_create_sync_objects()
 			|| vkCreateSemaphore(_device, &semaphoreInfo, nullptr, &_allSemaphoreRenderFinished[i]) != VK_SUCCESS
 			|| vkCreateFence(_device, &fenceInfo, nullptr, &_allFenceInFlight[i]) != VK_SUCCESS)
 		{
-			debug_dam("同步对象创建失败！");
+			log_damage("同步对象创建失败！");
 			return;
 		}
 	}
@@ -1217,7 +1217,7 @@ std::vector<const char*> VK::_get_required_extensions()
 	const char** glfwExtensions;
 	glfwExtensions = glfwGetRequiredInstanceExtensions(&glfwExtensionCount);
 
-	vector<const char*> extensions(glfwExtensions, glfwExtensions + glfwExtensionCount);
+	std::vector<const char*> extensions(glfwExtensions, glfwExtensions + glfwExtensionCount);
 
 	if (ENABLE_VALIDATION_LAYERS)
 	{
@@ -1281,7 +1281,7 @@ void VK::CreateBuffer(VkDeviceSize size, VkBufferUsageFlags usage, VkMemoryPrope
 
 	if (vkCreateBuffer(_device, &bufferInfo, nullptr, &buffer) != VK_SUCCESS)
 	{
-		debug_err("创建缓冲区失败！");
+		log_err("创建缓冲区失败！");
 		return;
 	}
 
@@ -1295,7 +1295,7 @@ void VK::CreateBuffer(VkDeviceSize size, VkBufferUsageFlags usage, VkMemoryPrope
 
 	if (vkAllocateMemory(_device, &allocInfo, nullptr, &bufferMemory) != VK_SUCCESS)
 	{
-		debug_err("分配缓冲区内存失败！");
+		log_err("分配缓冲区内存失败！");
 		return;
 	}
 
@@ -1335,7 +1335,7 @@ uint32_t VK::FindMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags propertie
 		}
 	}
 
-	debug_dam("未找到合适的内存类型");
+	log_damage("未找到合适的内存类型");
 	return 0;
 }
 
@@ -1383,7 +1383,7 @@ void VK::CreateImage(uint32_t w, uint32_t h, uint32_t mip_level, VkSampleCountFl
 
 	if (vkCreateImage(_device, &imageInfo, nullptr, &image) != VK_SUCCESS)
 	{
-		debug_err("创建图像失败！");
+		log_err("创建图像失败！");
 		return;
 	}
 
@@ -1397,7 +1397,7 @@ void VK::CreateImage(uint32_t w, uint32_t h, uint32_t mip_level, VkSampleCountFl
 
 	if (vkAllocateMemory(_device, &allocInfo, nullptr, &imageMemory) != VK_SUCCESS)
 	{
-		debug_err("分配图像内存失败！");
+		log_err("分配图像内存失败！");
 		return;
 	}
 
@@ -1406,7 +1406,7 @@ void VK::CreateImage(uint32_t w, uint32_t h, uint32_t mip_level, VkSampleCountFl
 
 size_t VK::CreateTextureReal(Image* image, bool delete_image)
 {
-	dnd_assert(image);
+	assert(image);
 
 	Texture tex;
 
@@ -1477,7 +1477,7 @@ VkImageView VK::CreateImageView(VkImage image, VkFormat format,
 	VkImageView imageView;
 	if (vkCreateImageView(_device, &viewInfo, nullptr, &imageView) != VK_SUCCESS)
 	{
-		debug_err("创建图像视图失败！");
+		log_err("创建图像视图失败！");
 		return nullptr;
 	}
 	return imageView;
@@ -1629,7 +1629,7 @@ void VK::TransitionImageLayout(VkImage image, VkFormat format,
 	}
 	else
 	{
-		debug_err("不支持的转换！");
+		log_err("不支持的转换！");
 		return;
 	}
 	vkCmdPipelineBarrier(
@@ -1687,7 +1687,7 @@ void VK::_create_descriptor_set_layout()
 	if (vkCreateDescriptorSetLayout(_device, &layoutInfo, nullptr,
 		&_descriptorSetLayout) != VK_SUCCESS)
 	{
-		debug_dam("创建描述符集合失败！");
+		log_damage("创建描述符集合失败！");
 		return;
 	}
 }
@@ -1713,7 +1713,7 @@ void VK::_create_descriptor_set_layout_bone()
 	if (vkCreateDescriptorSetLayout(_device, &layoutInfo, nullptr,
 		&_descriptorSetLayoutBone) != VK_SUCCESS)
 	{
-		debug_dam("创建描述符集合失败！");
+		log_damage("创建描述符集合失败！");
 		return;
 	}
 }
@@ -1788,7 +1788,7 @@ void VK::_create_descriptor_pool()
 
 	if (vkCreateDescriptorPool(_device, &poolInfo, nullptr, &_descriptorPool) != VK_SUCCESS)
 	{
-		debug_err("创建描述符池失败！");
+		log_err("创建描述符池失败！");
 		return;
 	}
 }
@@ -1815,7 +1815,7 @@ void VK::_create_descriptor_pool_bone()
 
 	if (vkCreateDescriptorPool(_device, &poolInfo, nullptr, &_descriptorPoolBone) != VK_SUCCESS)
 	{
-		debug_err("创建描述符池失败！");
+		log_err("创建描述符池失败！");
 		return;
 	}
 }
@@ -1834,7 +1834,7 @@ void VK::_create_descriptor_sets()
 	_descriptorSets.resize(num);
 	if (vkAllocateDescriptorSets(_device, &allocInfo, _descriptorSets.data()) != VK_SUCCESS)
 	{
-		debug_err("分配描述符集失败！");
+		log_err("分配描述符集失败！");
 		return;
 	}
 }
@@ -1853,7 +1853,7 @@ void VK::_create_descriptor_sets_bone()
 	_descriptorSetsBone.resize(num);
 	if (vkAllocateDescriptorSets(_device, &allocInfo, _descriptorSetsBone.data()) != VK_SUCCESS)
 	{
-		debug_err("分配描述符集失败！");
+		log_err("分配描述符集失败！");
 		return;
 	}
 
@@ -1919,7 +1919,7 @@ void VK::_create_texture_sampler()
 
 	if (vkCreateSampler(_device, &samplerInfo, nullptr, &_textureSampler) != VK_SUCCESS)
 	{
-		debug_dam("创建纹理采样器失败！");
+		log_damage("创建纹理采样器失败！");
 		return;
 	}
 }
@@ -1965,7 +1965,7 @@ VkFormat VK::FindSupportedFormat(const std::vector<VkFormat>& candidates, VkImag
 			return format;
 		}
 	}
-	debug_dam("查找支持的格式失败！");
+	log_damage("查找支持的格式失败！");
 	return VK_FORMAT_UNDEFINED;
 }
 
@@ -2177,13 +2177,13 @@ void VK::_create_2d()
 	if (vkCreateDescriptorSetLayout(_device, &layoutInfo, nullptr,
 		&_2d._descriptorSetLayout) != VK_SUCCESS)
 	{
-		debug_dam("创建描述符集合失败！");
+		log_damage("创建描述符集合失败！");
 		return;
 	}
 	//1.管线
 	//加载shader文件
-	Buffer vertShaderCode = g_file->GetBuffer("shader/vert_2d.spv");
-	Buffer fragShaderCode = g_file->GetBuffer("shader/frag_2d.spv");
+	Buffer vertShaderCode = File::GetBuffer("shader/vert_2d.spv");
+	Buffer fragShaderCode = File::GetBuffer("shader/frag_2d.spv");
 	//创建shader模块
 	VkShaderModule vertShaderModule = CreateShaderModule(vertShaderCode);
 	VkShaderModule fragShaderModule = CreateShaderModule(fragShaderCode);
@@ -2306,7 +2306,7 @@ void VK::_create_2d()
 
 	if (vkCreatePipelineLayout(_device, &pipelineLayoutInfo, nullptr, &_2d._pipelineLayout) != VK_SUCCESS)
 	{
-		debug_dam("创建2d管线布局失败！");
+		log_damage("创建2d管线布局失败！");
 		return;
 	}
 
@@ -2345,7 +2345,7 @@ void VK::_create_2d()
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
 		&_2d._graphicsPipeline) != VK_SUCCESS)
 	{
-		debug_dam("2d图形管线创建失败！");
+		log_damage("2d图形管线创建失败！");
 		return;
 	}
 
@@ -2356,15 +2356,17 @@ void VK::_create_2d()
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
 		&_2d._graphicsPipelineTrans) != VK_SUCCESS)
 	{
-		debug_dam("2d图形管线创建失败！");
+		log_damage("2d图形管线创建失败！");
 		return;
 	}
 
 	//资源释放
 	vkDestroyShaderModule(_device, fragShaderModule, nullptr);
 	vkDestroyShaderModule(_device, vertShaderModule, nullptr);
-	vertShaderCode.Delete();
-	fragShaderCode.Delete();
+	vertShaderCode.clear();
+	vertShaderCode.shrink_to_fit();
+	fragShaderCode.clear();
+	fragShaderCode.shrink_to_fit();
 	//3.纹理采样器
 	VkSamplerCreateInfo samplerInfo{};
 	samplerInfo.sType = VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO;
@@ -2398,11 +2400,11 @@ void VK::_create_2d()
 
 	if (vkCreateSampler(_device, &samplerInfo, nullptr, &_2d._textureSampler) != VK_SUCCESS)
 	{
-		debug_dam("创建纹理采样器失败！");
+		log_damage("创建纹理采样器失败！");
 		return;
 	}
 	//3.5 索引缓冲
-	vector<uint32_t> indices;
+	std::vector<uint32_t> indices;
 	indices.resize(NUM_2D_INDEX);
 
 	uint32_t n = 0;
@@ -2446,7 +2448,7 @@ void VK::_create_2d()
 
 	if (vkCreateDescriptorPool(_device, &poolInfo, nullptr, &_2d._descriptorPool) != VK_SUCCESS)
 	{
-		debug_err("创建描述符池失败！");
+		log_err("创建描述符池失败！");
 		return;
 	}
 	//6.分配描述符
@@ -2462,7 +2464,7 @@ void VK::_create_2d()
 	_2d._descriptorSets.resize(num);
 	if (vkAllocateDescriptorSets(_device, &allocInfo, _2d._descriptorSets.data()) != VK_SUCCESS)
 	{
-		debug_err("分配2d描述符集失败！");
+		log_err("分配2d描述符集失败！");
 		return;
 	}
 }
@@ -2475,7 +2477,7 @@ void VK::GenerateMipmaps(VkImage image, VkFormat imageFormat, int32_t texWidth, 
 	if (!(formatProperties.optimalTilingFeatures
 		& VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT))
 	{
-		debug_dam("不支持当前纹理格式的线性过滤！");
+		log_damage("不支持当前纹理格式的线性过滤！");
 		return;
 	}
 
@@ -2591,16 +2593,16 @@ VkSampleCountFlagBits VK::GetMaxUsableSampleCount()
 	return VK_SAMPLE_COUNT_1_BIT;
 }
 
-size_t VK::CreateTexture(string_view path_name)
+size_t VK::CreateTexture(std::string_view path_name)
 {
-	string str = string{ path_name };
+	std::string str = std::string{ path_name };
 	auto iter = _mapPath2Texture.find(str);
 	if (iter != _mapPath2Texture.end())
 	{
 		return iter->second;
 	}
 
-	Image* image = Image::Create(str);
+	Image* image = dl::CreateImage(str);
 	if (!image)
 		return 0;
 	size_t ret = CreateTextureReal(image, true);
@@ -2611,8 +2613,8 @@ size_t VK::CreateTexture(string_view path_name)
 
 void VK::CreateCanvas(size_t id, Image* image)
 {
-	dnd_assert(image);
-	dnd_assert(id == _2d._allCanvas.size());
+	assert(image);
+	assert(id == _2d._allCanvas.size());
 	Canvas* canvas = new Canvas;
 	canvas->_id = id;
 	canvas->_texture = CreateTexture2D(image);
@@ -2662,7 +2664,7 @@ void VK::CreateCanvas(size_t id, Image* image)
 
 Texture VK::CreateTexture2D(Image* image)
 {
-	dnd_assert(image);
+	assert(image);
 
 	Texture tex;
 
@@ -2718,7 +2720,7 @@ Texture VK::CreateTexture2D(Image* image)
 	return tex;
 }
 
-void VK::Update(vector<DrawCall>& list_dc, vector<DrawCall>& list_dc_translucent)
+void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_translucent)
 {
 	_2d._renderInfo._numSprite = 0;
 	_2d._renderInfo._numSpriteTranslucent = 0;
@@ -2727,7 +2729,7 @@ void VK::Update(vector<DrawCall>& list_dc, vector<DrawCall>& list_dc_translucent
 	//半透明需要排序，后面生成dc
 
 	//生成dc，并按z排序
-	multimap<float, DrawCall> map_dc_translucent;
+	std::multimap<float, DrawCall> map_dc_translucent;
 	for (Canvas*& canvas : _2d._allCanvas)
 	{
 		_2d._renderInfo._numSprite += canvas->_allSprite.size();
@@ -2748,7 +2750,7 @@ void VK::Update(vector<DrawCall>& list_dc, vector<DrawCall>& list_dc_translucent
 		//1.拆分所有精灵到不同drawCall
 		//（由于后render的在后面，所以反过来添加，这样同order先Render的就不能通过z测试）
 
-		list<DrawCallList> draw_call;
+		std::list<DrawCallList> draw_call;
 		for (auto iter = canvas->_allSprite.rbegin(); iter != canvas->_allSprite.rend(); ++iter)
 		{
 			Sprite* spr = *iter;
@@ -2781,7 +2783,7 @@ void VK::Update(vector<DrawCall>& list_dc, vector<DrawCall>& list_dc_translucent
 			{
 				for (size_t i = 0; i != 4; ++i)
 				{
-					Vector2 pos = spr->_quad[i];
+					Position pos = spr->_quad[i];
 					//坐标变换
 					if (spr->_coor)
 					{
@@ -2821,7 +2823,7 @@ void VK::Update(vector<DrawCall>& list_dc, vector<DrawCall>& list_dc_translucent
 		}
 		//4.生成按z的drawCall（意味着z值不同不能合并，目前为止。只有z值相同，且Dc相同才能合并）
 		//半透精灵 z测试是 LESS_EQUAL，所以 后Render的 后添加
-		vector<DrawCallZ> vec_dc_z;
+		std::vector<DrawCallZ> vec_dc_z;
 		for (auto iter = canvas->_allSpriteTrans.begin();
 			iter != canvas->_allSpriteTrans.end();
 			++iter)
@@ -2906,9 +2908,9 @@ void VK::Update(vector<DrawCall>& list_dc, vector<DrawCall>& list_dc_translucent
 
 
 	Matrix4 mat_view = Mat::CreateLookTo(
-		Vector3{ 0.0f, 0.0f, 0.0f },
-		Vector3{ 0.0f, 0.0f, 1.0f },
-		Vector3{ 0.0f, -1.0f, 0.0f });
+		Position3{ 0.0f, 0.0f, 0.0f },
+		Position3{ 0.0f, 0.0f, 1.0f },
+		Position3{ 0.0f, -1.0f, 0.0f });
 
 	Matrix4 mat_proj = Mat::CreateOrthogonal(
 		0.0f, 0.0f,
@@ -2918,7 +2920,7 @@ void VK::Update(vector<DrawCall>& list_dc, vector<DrawCall>& list_dc_translucent
 	ubo._viewProj = mat_proj * mat_view;
 	//向下平移h
 	Mat::ApplyTranslation(ubo._viewProj,
-		Vector3{ 0.0f, -(Float)_extentSwapChain.height, 0.0f });
+		Position3{ 0.0f, -(Float)_extentSwapChain.height, 0.0f });
 
 
 	void* data;

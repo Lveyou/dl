@@ -46,4 +46,40 @@ void Match(T& a, const T& b)
 			++iter;
 	}
 }
+
+/**
+* @brief 移除子串，第一个
+* @retval 成功返回true
+*/
+template<typename T>
+bool HeadSub(T& a, const T& b)
+{
+	auto iter0 = std::search(a.begin(), a.end(), b.begin(), b.end());
+	if (iter0 == a.end())
+		return false;
+	auto iter1 = iter0;
+	std::advance(iter1, b.size());
+	a.erase(iter0, iter1);
+	return true;
+}
+
+/**
+* @brief 移除第一个找到的值
+* @param[in] container 操作的容器
+* @param[in] v 比较的值
+*/
+template<typename C, typename V>
+bool First(C& container, const V& v)
+{
+	for (auto iter = container.begin(); iter != container.end(); ++iter)
+	{
+		if (*iter == v)
+		{
+			container.erase(iter);
+			return true;
+		}
+	}
+	return false;
+}
+
 }

@@ -12,6 +12,7 @@
 #pragma once
 
 #include <vulkan/vulkan.h>
+#include "dl_type.h"
 
 namespace dl
 {

@@ -13,6 +13,7 @@
 #pragma once
 
 #include "dl_type.h"
+#include "math/dl_matrix.h"
 
 namespace dl
 {

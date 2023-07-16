@@ -68,4 +68,19 @@ std::array<Point::value_type, sizeof...(Args)> toPoint(Args... args)
 	return toArray<Point::value_type>(args...);
 }
 
+
+template<typename T, typename ...Args>
+constexpr void CheckPositive(const T& a, Args... args)
+{
+	static_assert(a >= 0);
+	CheckPositive(args...);
+}
+
+template<typename ...Args>
+std::array<Size::value_type, sizeof...(Args)> toSize(Args... args, bool check = true)
+{
+	CheckPositive(args...);
+	return toArray<Size::value_type>(args...);
+}
+
 }

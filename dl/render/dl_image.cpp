@@ -25,7 +25,7 @@ dl::Image* CreateImage(std::string_view path_name)
 
 	if (!pixels)
 	{
-		log_err(fmt::format("¼ÓÔØÍ¼ÏñÊ§°Ü£º{}", path_name));
+		log_err(fmt::format("åŠ è½½å›¾åƒå¤±è´¥ï¼š{}", path_name));
 		return nullptr;
 	}
 	Image* ret = new Image(

@@ -9,6 +9,13 @@
 */
 #pragma once
 
+#include <cstdint>
+#include <vector>
+#include <string>
+#include <unordered_map>
+
+#include "memory/dl_stream_input.h"
+#include "memory/dl_stream_output.h"
 
 namespace dl
 {
@@ -22,7 +29,7 @@ public:
 	struct Node
 	{
 		uint32_t _crc32;//文件效验值
-		vector<string> _allSub;//子模型缓存路径
+		std::vector<std::string> _allSub;//子模型缓存路径
 		void Load(StreamInput& s)
 		{
 			s.Read(&_crc32);
@@ -34,23 +41,23 @@ public:
 			s.Write(&_allSub);
 		}
 	};
-	Node* Get(string_view path_name)
+	Node* Get(std::string_view path_name)
 	{
-		auto iter = _allModel.find(string{ path_name });
+		auto iter = _allModel.find(std::string{ path_name });
 		if (iter == _allModel.end())
 			return nullptr;
 		return &iter->second;
 	}
-	Node* Add(string_view path_name)
+	Node* Add(std::string_view path_name)
 	{
-		auto p = _allModel.insert(make_pair(path_name, Node()));
+		auto p = _allModel.insert(std::make_pair(path_name, Node()));
 		if (p.second)
 		{
 			return &p.first->second;
 		}
 		return nullptr;
 	}
-	void Load(string_view path_name)
+	void Load(std::string_view path_name)
 	{
 		StreamInput s;
 		if (!s.LoadFromFile(path_name))
@@ -65,14 +72,14 @@ public:
 		s.Read64(&size);
 		for (size_t i = 0; i < size; ++i)
 		{
-			string name;
+			std::string name;
 			Node node;
 			s.Read(&name);
 			node.Load(s);
 			_allModel[name] = node;
 		}
 	}
-	void Save(string_view path_name)
+	void Save(std::string_view path_name)
 	{
 		StreamOutput s;
 
@@ -90,7 +97,7 @@ public:
 	}
 private:
 	//所有模型 文件名 -> node
-	unordered_map<string, Node> _allModel;
+	std::unordered_map<std::string, Node> _allModel;
 };
 
 }

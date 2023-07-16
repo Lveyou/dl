@@ -80,6 +80,7 @@ constexpr T Limit(const T& v, const T& v_min, const T& v_max)
 * @note 当出现负数时转为0，且输出日志（log为真时才输出日志）
 */
 template<typename T, size_t N>
+[[deprecated]]
 std::array<unsigned, N> CastU(const std::array<T, N>& a, bool show_log = true)
 {
 	std::array<unsigned, N> ret;
@@ -101,6 +102,7 @@ std::array<unsigned, N> CastU(const std::array<T, N>& a, bool show_log = true)
 * @brief 有符号转无符号，直接转换，负数会直接转为大正数
 */
 template<typename T, size_t N>
+[[deprecated]]
 std::array<unsigned, N> CastUDefault(const std::array<T, N>& a)
 {
 	std::array<unsigned, N> ret;

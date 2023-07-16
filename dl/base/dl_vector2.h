@@ -62,7 +62,7 @@ public:
 			iter = v;
 	}
 
-	std::byte* GetBuffer()
+	std::byte* GetBuffer() const
 	{
 		return (std::byte*)_data.data();
 	}
@@ -102,7 +102,7 @@ public:
 	}
 private:
 	std::vector<T> _data;
-	std::size_t _w;// 宽
+	unsigned _w;// 宽
 	std::vector<T*> _ptrLine; // 行指针
 
 	void _init(const Size& size)

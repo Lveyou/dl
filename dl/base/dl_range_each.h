@@ -98,4 +98,44 @@ std::array<T, N> Lerp(const std::array<T, N>& a, const std::array<T, N>& b, R t,
 	}
 	return ret;
 }
+
+/**
+* @brief 判断两个容器 每个元素都满足条件
+* @param[in] container0 操作的容器
+* @param[in] container1 操作的容器
+* @param[in] func 条件
+*/
+template<typename C0, typename C1, typename F>
+bool Yes(const C0& container0, const C1& container1, F func)
+{
+	if (container0.size() != container1.size())
+		return false;
+	auto iter0 = container0.begin();
+	auto iter1 = container1.begin();
+	while (iter0 != container0.end())
+	{
+		if (!func(*iter0, *iter1))
+			return false;
+		++iter0;
+		++iter1;
+	}
+	return true;
+}
+
+/**
+* @brief 复制容器
+* @param[in] tar 目标容器
+* @param[in] src 源容器
+*/
+template<typename C0, typename C1>
+void Clone(C1& tar, const C0& src)
+{
+	tar.resize(src.size());
+	auto iter0 = src.begin();
+	auto iter1 = tar.begin();
+	while (iter0 != src.end())
+	{
+		*iter1 = *iter0;
+	}
+}
 }

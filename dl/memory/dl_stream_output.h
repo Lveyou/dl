@@ -18,6 +18,7 @@
 #include <string>
 
 #include "dl_concept.h"
+#include "dl_algorithm.h"
 
 namespace dl
 {

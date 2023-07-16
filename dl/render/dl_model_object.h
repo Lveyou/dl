@@ -16,6 +16,11 @@
 #include <unordered_map>
 
 #include "io/dl_file.h"
+#include "vk/dl_vertex.h"
+#include "memory/dl_stream_input.h"
+#include "memory/dl_stream_output.h"
+#include "render/dl_model_common.h"
+#include "render/dl_model_bone.h"
 
 namespace dl
 {

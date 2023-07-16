@@ -53,4 +53,21 @@ bool Yes(const C& container, F func)
 	}
 	return false;
 }
+
+/**
+* @brief 判断容器任意元素小于某值
+* @param[in] container 操作的容器
+* @param[in] v 要比较的值
+*/
+template<typename C, typename V>
+bool Less(const C& container, const V& v)
+{
+	for (auto& iter : container)
+	{
+		if (iter < v)
+			return true;
+	}
+	return false;
+}
+
 }

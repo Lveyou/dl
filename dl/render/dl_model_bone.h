@@ -11,8 +11,11 @@
 */
 #pragma once
 
+#include <vector>
+
 #include "memory/dl_stream_output.h"
 #include "memory/dl_stream_input.h"
+#include "math/dl_matrix.h"
 
 namespace dl
 {

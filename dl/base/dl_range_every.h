@@ -14,6 +14,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include "dl_algorithm.h"
 
 namespace dl
 {
@@ -144,6 +145,22 @@ bool Equal(const C& c, const V& v)
 	return true;
 }
 
+/**
+* @brief 判断容器所有元素都 不等于某值
+* @param[in] container 操作的容器
+* @param[in] v 要比较的值
+*/
+template<typename C, typename V>
+bool NotEqual(const C& container, const V& v)
+{
+	for (auto& iter : container)
+	{
+		if (iter == v)
+			return false;
+	}
+	return true;
+}
+
 
 template<typename C>
 bool Zero(const C& c)
@@ -152,11 +169,29 @@ bool Zero(const C& c)
 }
 
 /**
+* @brief 移除容器所有元素都等于某值
+* @param[in] container 操作的容器
+* @param[in] v 要比较的值
+*/
+template<typename C, typename V>
+void Erase(C& container, const V& v)
+{
+	for (auto iter = container.begin(); iter != container.end();)
+	{
+		if (*iter == v)
+			iter = container.erase(iter);
+		else
+			++iter;
+	}
+}
+
+/**
 	* @brief 移除容器所有元素都等于某值
 	* @param[in] c 操作的容器
 	* @param[in] v 要比较的值
 */
 template<typename C, typename V>
+[[nodiscard]]
 C Erase(const C& c, const V& v)
 {
 	C ret;
@@ -164,6 +199,29 @@ C Erase(const C& c, const V& v)
 	{
 		if (iter != v)
 			ret.push_back(iter);
+	}
+	return ret;
+}
+
+/**
+* @brief 移除容器所有元素 不在比较的容器
+* @param[in] container 操作的容器
+* @param[in] c_compare 比较的容器
+*/
+template<typename C, typename C1>
+size_t EraseNot(C& container, const C1& c_compare)
+{
+	size_t ret = 0;
+	for (auto iter = container.begin(); iter != container.end();)
+	{
+		auto iter1 = find(c_compare.begin(), c_compare.end(), *iter);
+		if (iter1 == c_compare.end())
+		{
+			iter = container.erase(iter);
+			++ret;
+		}
+		else
+			++iter;
 	}
 	return ret;
 }
