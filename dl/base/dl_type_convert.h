@@ -48,8 +48,8 @@ constexpr void toArrayImp(std::array<T, N>& arr, const T1& a, Args... args)
 		toArrayImp(arr, args...);
 }
 
-template<typename T, typename ...Args>
-constexpr std::array<T, sizeof...(Args) + 1> toArray(const T& a, Args... args)
+template<typename T, typename T1, typename ...Args>
+constexpr std::array<T, sizeof...(Args) + 1> toArray(const T1& a, Args... args)
 {
 	std::array<T, sizeof...(Args) + 1> ret;
 	toArrayImp(ret, a, args...);
@@ -57,9 +57,9 @@ constexpr std::array<T, sizeof...(Args) + 1> toArray(const T& a, Args... args)
 }
 
 template<typename ...Args>
-std::array<Float, sizeof...(Args)> toPosition(Args... args)
+std::array<Position::value_type, sizeof...(Args)> toPosition(Args... args)
 {
-	return toArray<Float>(args...);
+	return toArray<Position::value_type>(args...);
 }
 
 template<typename ...Args>

@@ -21,6 +21,17 @@ namespace dl
 void InitEngine();
 void ReleaseEngine();
 
+struct ParamWindow
+{
+	std::string _strTitle;
+	Size _size;
+
+	ParamWindow() :
+		_strTitle{ "C++ drawing library" },
+		_size{ 800,600 }
+	{}
+};
+
 class SystemImp;
 class System
 {
@@ -28,10 +39,19 @@ public:
 	using Func = void (*)(void);
 	System();
 	~System();
+
+	/**
+	* @brief 进入 游戏循环
+	* @param[in] json_window 窗口配置
+	* @param[in] json_path 资源路径配置
+	*/
+	void Start(std::string_view json_window,
+		std::string_view json_path = "");
+
 	/**
 	* @brief 创建窗口 并进入 游戏循环
 	*/
-	void Start();
+	void Start(const ParamWindow& param = {});
 	/**
 	* @brief 设置 初始化函数
 	*/

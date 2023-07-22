@@ -17,7 +17,7 @@ void VK::_check_extension()
 		return;
 	}
 	else
-		log_err(fmt::format("{} extensions supported", extensionCount));
+		log_err("{} extensions supported", extensionCount);
 
 	_allExtension.resize(extensionCount);
 	vkEnumerateInstanceExtensionProperties(nullptr, &extensionCount, _allExtension.data());
@@ -1412,7 +1412,7 @@ size_t VK::CreateTextureReal(Image* image, bool delete_image)
 
 	Size size = image->GetSize();
 	//mipmap数
-	tex._mipLevel = (uint32_t)(floor(log2(Pick::Max(size)))) + 1;
+	tex._mipLevel = (uint32_t)(floor(log2(Select::Max(size)))) + 1;
 
 	VkDeviceSize imageSize = image->GetSizeByte();
 	//复制到暂存缓冲

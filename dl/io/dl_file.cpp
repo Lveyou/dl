@@ -50,7 +50,7 @@ Buffer File::GetBuffer(std::string_view path_name)
 	std::ifstream ifs = Get(path_name, true);
 	if (!ifs.is_open())
 	{
-		log_err("文件打开失败: " + std::string{ path_name });
+		log_err("文件打开失败: {}", path_name );
 		return {};
 	}
 	return GetBuffer(ifs);
@@ -163,7 +163,7 @@ bool File::ConvertMb2U8(std::string_view path_name, std::string_view out)
 	std::ifstream ifs = Get(path_name, false);
 	if (!ifs.is_open())
 	{
-		log_err("转换文件编码，文件加载失败：" + std::string{ path_name });
+		log_err("转换文件编码，文件加载失败：{}", path_name);
 		return false;
 	}
 
@@ -172,7 +172,7 @@ bool File::ConvertMb2U8(std::string_view path_name, std::string_view out)
 	ofs.open(out);
 	if (!ofs.is_open())
 	{
-		log_err("转换文件编码，文件创建失败：" + std::string{ out });
+		log_err("转换文件编码，文件创建失败：{}", out );
 		return false;
 	}
 
@@ -192,7 +192,7 @@ time_t File::GetFileLastWriteTime(std::string_view path_name)
 	std::string p = CodeCvt::Utf8ToMultiByte(path_name);
 	if (_stat64(p.c_str(), &fileInfo) != 0)
 	{
-		log_err("获取文件信息失败: " + std::string{ path_name });
+		log_err("获取文件信息失败: {}", path_name);
 	}
 	return fileInfo.st_mtime;
 }
@@ -249,7 +249,7 @@ bool File::CheckPathFileModified(std::string_view path_name, std::string_view ca
 
 		if (!s.LoadFromFile(cache))
 		{
-			log_err("输入流从cache加载失败：" + std::string{ cache });
+			log_err("输入流从cache加载失败：{}", cache);
 			return true;
 		}
 
@@ -295,8 +295,8 @@ bool File::CheckPathFileModified(std::string_view path_name, std::string_view ca
 				if (crc32 != iter->_crc32
 					|| iter_file != iter->_pathName)
 				{
-					log_msg(format("此文件发生了修改（或新增）：{}，crc32：{} -> {}",
-						iter_file, iter->_crc32, crc32));
+					log_msg("此文件发生了修改（或新增）：{}，crc32：{} -> {}",
+						iter_file, iter->_crc32, crc32);
 					not_match = true;
 					break;
 				}
@@ -340,7 +340,7 @@ bool File::Copy(std::string_view source, std::string_view target)
 	copy(p0, p1, e);
 	if (e)
 	{
-		log_err(to_string(e));
+		log_err0(to_string(e));
 		return false;
 	}
 	return true;

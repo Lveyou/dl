@@ -105,66 +105,34 @@ extern LogSystem* g_log;
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 void log(std::string_view str,
 	const std::source_location location = std::source_location::current());
+
+void log_pause0(std::string_view str, const std::source_location location = std::source_location::current());
+void log_test0(std::string_view str, const std::source_location location = std::source_location::current());
+void log_info0(std::string_view str, const std::source_location location = std::source_location::current());
+void log_msg0(std::string_view str, const std::source_location location = std::source_location::current());
+void log_notice0(std::string_view str, const std::source_location location = std::source_location::current());
+void log_warn0(std::string_view str, const std::source_location location = std::source_location::current());
+void log_err0(std::string_view str, const std::source_location location = std::source_location::current());
+void log_damage0(std::string_view str, const std::source_location location = std::source_location::current());
+#define log_pause(str, ...) log_pause0(fmt::format(str, __VA_ARGS__), std::source_location::current())
+#define log_test(str, ...) log_test0(fmt::format(str, __VA_ARGS__), std::source_location::current())
+#define log_info(str, ...) log_info0(fmt::format(str, __VA_ARGS__), std::source_location::current())
+#define log_msg(str, ...) log_msg0(fmt::format(str, __VA_ARGS__), std::source_location::current())
+#define log_notice(str, ...) log_notice0(fmt::format(str, __VA_ARGS__), std::source_location::current())
+#define log_warn(str, ...) log_warn0(fmt::format(str, __VA_ARGS__), std::source_location::current())
+#define log_err(str, ...) log_err0(fmt::format(str, __VA_ARGS__), std::source_location::current())
+#define log_damage(str, ...) log_damage0(fmt::format(str, __VA_ARGS__), std::source_location::current())
+
 #endif
 
 #if (DL_PLATFORM == DL_PLATFORM_LINUX)
 void log(std::string_view str);
 #endif
 
-void log_pause(std::string_view str)
-{
-	g_log->PushLevel(LogSystem::Level::PAUSE);
-	log(str);
-	g_log->Pop();
-}
 
-void log_test(std::string_view str)
-{
-	g_log->PushLevel(LogSystem::Level::TEST);
-	log(str);
-	g_log->Pop();
-}
 
-void log_info(std::string_view str)
-{
-	g_log->PushLevel(LogSystem::Level::INFO);
-	log(str);
-	g_log->Pop();
-}
 
-void log_msg(std::string_view str)
-{
-	g_log->PushLevel(LogSystem::Level::MSG);
-	log(str);
-	g_log->Pop();
-}
 
-void log_notice(std::string_view str)
-{
-	g_log->PushLevel(LogSystem::Level::NOTICE);
-	log(str);
-	g_log->Pop();
-}
 
-void log_warn(std::string_view str)
-{
-	g_log->PushLevel(LogSystem::Level::WARN);
-	log(str);
-	g_log->Pop();
-}
-
-void log_err(std::string_view str)
-{
-	g_log->PushLevel(LogSystem::Level::ERR);
-	log(str);
-	g_log->Pop();
-}
-
-void log_damage(std::string_view str)
-{
-	g_log->PushLevel(LogSystem::Level::DAMAGE);
-	log(str);
-	g_log->Pop();
-}
 
 }

@@ -38,10 +38,10 @@ inline constexpr Quad createQuad(const Rect& rect)
 */
 inline Quad createQuad(const Position& p0, const Position& p1, Float d)
 {
-	Float at = atan2(p1[1] - p0[1], p1[0] - p0[0]);
+	Float at = atan2f(p1[1] - p0[1], p1[0] - p0[0]);
 
-	Float dy = d * cos(at) / 2_f;
-	Float dx = d * sin(at) / 2_f;
+	Float dy = d * cosf(at) / 2_f;
+	Float dx = d * sinf(at) / 2_f;
 
 	return{
 		p0 + Position{dx, -dy},

@@ -3,6 +3,9 @@ project ("dl")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/source-charset:utf-8>")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:utf-8>")
 
+# 禁用windows min max宏
+add_definitions(-DNOMINMAX)
+
 # 将源代码添加到此项目的可执行文件。
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/base SRC_LIST)
@@ -22,6 +25,8 @@ set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD 23)
 target_link_libraries(${PROJECT_NAME} PRIVATE lz4)
 # fmt
 target_link_libraries(${PROJECT_NAME} PRIVATE fmt)
+# json
+include_directories(${CMAKE_SOURCE_DIR}/third/json)
 # glfw
 target_link_libraries(${PROJECT_NAME} PRIVATE glfw)
 # vulkan

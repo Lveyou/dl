@@ -102,7 +102,7 @@ void StreamInput::SetPos(size_t pos)
 {
 	if (pos > _buf.size())
 	{
-		log_err("SetPos超出了buffer大小！");
+		log_err("SetPos超出了buffer大小！", 10);
 		return;
 	}
 	_head = pos;

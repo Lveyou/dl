@@ -267,7 +267,7 @@ public:
 		auto iter = _skinndeData->_allAnimation.find(std::string{ name });
 		if (iter == _skinndeData->_allAnimation.end())
 		{
-			log_err(fmt::format("指定动画不存在：{}", name));
+			log_err("指定动画不存在：{}", name);
 			return;
 		}
 		_clipName = std::string{ name };
@@ -276,7 +276,7 @@ public:
 			_t = clip._t0;
 		else if (Math::IsOutRange(t, clip._t0, clip._t1))
 		{
-			log_err(fmt::format("设置动画时间越界：{}，{}->{}", t, clip._t0, clip._t1));
+			log_err("设置动画时间越界：{}，{}->{}", t, clip._t0, clip._t1);
 			_t = clip._t0;
 		}
 		else

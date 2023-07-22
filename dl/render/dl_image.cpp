@@ -25,7 +25,7 @@ dl::Image* CreateImage(std::string_view path_name)
 
 	if (!pixels)
 	{
-		log_err(fmt::format("加载图像失败：{}", path_name));
+		log_err("加载图像失败：{}", path_name);
 		return nullptr;
 	}
 	Image* ret = new Image(

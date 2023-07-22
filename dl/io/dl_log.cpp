@@ -1,7 +1,6 @@
 #include "dl_log.h"
 
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
-#define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #endif
@@ -39,6 +38,64 @@ void log(std::string_view str, const std::source_location location /*= std::sour
 	OutputDebugStringW(wcs.c_str());
 	OutputDebugStringW(L"\n");
 }
+
+
+void log_notice0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
+{
+	g_log->PushLevel(LogSystem::Level::NOTICE);
+	log(str, location);
+	g_log->Pop();
+}
+
+void log_warn0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
+{
+	g_log->PushLevel(LogSystem::Level::WARN);
+	log(str, location);
+	g_log->Pop();
+}
+
+void log_err0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
+{
+	g_log->PushLevel(LogSystem::Level::ERR);
+	log(str, location);
+	g_log->Pop();
+}
+
+void log_damage0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
+{
+	g_log->PushLevel(LogSystem::Level::DAMAGE);
+	log(str, location);
+	g_log->Pop();
+}
+
+void log_pause0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
+{
+	g_log->PushLevel(LogSystem::Level::PAUSE);
+	log(str, location);
+	g_log->Pop();
+}
+
+void log_test0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
+{
+	g_log->PushLevel(LogSystem::Level::TEST);
+	log(str, location);
+	g_log->Pop();
+}
+
+
+void log_info0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
+{
+	g_log->PushLevel(LogSystem::Level::INFO);
+	log(str, location);
+	g_log->Pop();
+}
+
+void log_msg0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
+{
+	g_log->PushLevel(LogSystem::Level::MSG);
+	log(str, location);
+	g_log->Pop();
+}
 #endif
 
 
@@ -48,6 +105,8 @@ void log(std::string_view str)
 	std::cout << str << std::endl;
 }
 #endif
+
+
 
 
 }

@@ -1,14 +1,17 @@
 #include "dl_system.h"
-#include "io/dl_log.h"
-#include "dl_time.h"
-#include "vk/dl_vk.h"
-
-#include <GLFW/glfw3.h>
 
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 #include <Windows.h>
 #pragma comment(lib, "Winmm.lib")
 #endif
+// glfw必须包含在windows.h后面
+#include <GLFW/glfw3.h>
+
+
+#include "io/dl_log.h"
+#include "dl_time.h"
+#include "vk/dl_vk.h"
+#include "io/dl_json.h"
 
 namespace dl
 {
@@ -98,7 +101,7 @@ System::~System()
 	delete _imp;
 }
 
-void System::Start()
+void System::Start(const ParamWindow& param)
 {
 	//------------------创建窗口------------------------
 	if (!glfwInit())
@@ -113,8 +116,8 @@ void System::Start()
 	_imp->_monitor = glfwGetPrimaryMonitor();
 	log(fmt::format("当前显示器：{}", glfwGetMonitorName(_imp->_monitor)));
 
-	_imp->_window = glfwCreateWindow((int)800, (int)600,
-		"dltest", nullptr, nullptr);
+	_imp->_window = glfwCreateWindow((int)param._size[0], (int)param._size[1],
+		param._strTitle.c_str(), nullptr, nullptr);
 
 	if (!_imp->_window)
 	{
@@ -251,64 +254,44 @@ void System::ScreenShot(std::string_view path_name)
 	g_vk->ScreenShot(path_name);
 }
 
-void to_json(json& j, const ParamWindow& p)
+
+void System::Start(std::string_view json_window, std::string_view json_path)
 {
-	j = json{ {"title", p._strTitle}, {"size", p._size} };
-}
-
-void from_json(const json& j, ParamWindow& p)
-{
-	j.at("title").get_to<string>(p._strTitle);
-	j.at("size").get_to<Size>(p._size);
-}
-
-void System::Start(string_view json_window, string_view json_path)
-{
-	//0
-	do
-	{
-		if (!json_path.empty())
-		{
-			ifstream ifs;
-			if (!g_file->GetFile(json_path, ifs))
-			{
-				debug_warn(format("打开失败，将使用默认值！{}", json_path));
-				break;
-			}
-			json j = json::parse(ifs);
-			g_factory->SetPath(j["image"], j["model"], j["binary"], j["temp"]);
-			//删除输出目录
-			bool delete_binary = false;
-			bool delete_2d = false;
-			bool delete_3d = false;
-			json_get(j, "delete_binary", delete_binary);
-			json_get(j, "delete_2d", delete_2d);
-			json_get(j, "delete_3d", delete_3d);
-			g_factory->DeleteBinary(delete_binary, delete_2d, delete_3d);
-
-			g_audio->SetPath(j["audio"]);
-		}
-	} while (false);
-
-
-	//1
-	ParamWindow param_window;
-	do
-	{
+	auto fn_load_path = [&](){
 		if (json_window.empty())
-		{
-			debug_warn("json_window为空，将使用默认值！");
-			break;
-		}
-		ifstream ifs;
-		if (!g_file->GetFile(json_window, ifs))
-		{
-			debug_warn(format("打开失败，将使用默认值！{}", json_window));
-			break;
-		}
-		json j = json::parse(ifs);
-		param_window = j.get<ParamWindow>();
-	} while (false);
+			return;
+		json j = Json::Parse(json_path);
+		if (j.is_null())
+			return;
+		
+		//g_factory->SetPath(j["image"], j["model"], j["binary"], j["temp"]);
+		//删除输出目录
+		bool delete_binary = false;
+		bool delete_2d = false;
+		bool delete_3d = false;
+		Json::Get(j, "delete_binary", delete_binary);
+		Json::Get(j, "delete_2d", delete_2d);
+		Json::Get(j, "delete_3d", delete_3d);
+		//g_factory->DeleteBinary(delete_binary, delete_2d, delete_3d);
+
+		//g_audio->SetPath(j["audio"]);
+	};
+
+	ParamWindow param_window;
+	auto fn_load_window = [&]() {
+		if (json_window.empty())
+			return;
+		json j = Json::Parse(json_path);
+		if (j.is_null())
+			return;
+		
+		Json::Get(j, "title", param_window._strTitle);
+		Json::Get(j, "size", param_window._size);
+		
+	};
+
+	fn_load_path(); 
+	fn_load_path();
 
 	Start(param_window);
 }
