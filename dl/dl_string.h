@@ -79,13 +79,7 @@ std::array<std::string, H> to_string(const std::array<std::array<std::string, W>
 }
 
 //! 错误码信息
-std::string to_string(std::error_code code)
-{
-	return fmt::format("{}({}): {}",
-		code.category().name(),
-		code.value(),
-		CodeCvt::MultiByteToUtf8(code.message()));
-}
+std::string to_string(std::error_code code);
 
 /**
 	* @brief 浮点转字符串，设置小数位数
@@ -133,7 +127,7 @@ constexpr std::string_view GetNotFileName()
 /**
 * @brief 移除不能作为文件名的字符
 */
-void EraseNotFileName(std::string& name)
+inline void EraseNotFileName(std::string& name)
 {
 	Erase::Match(name, std::string{ String::GetNotFileName() });
 }
@@ -141,7 +135,7 @@ void EraseNotFileName(std::string& name)
 /**
 * @brief 将字符串字母变为小写
 */
-void ToLower(std::string& str)
+inline void ToLower(std::string& str)
 {
 	std::transform(str.begin(), str.end(), str.begin(), ::tolower);
 }
@@ -243,7 +237,7 @@ std::string SplitIntegerToThousands(T integer)
 /**
 * @brief 分割字符串
 */
-std::vector<std::string> Split(const std::string& str, char d)
+inline std::vector<std::string> Split(const std::string& str, char d)
 {
 	std::vector<std::string> ret;
 	split(str, d, ret);
@@ -253,7 +247,7 @@ std::vector<std::string> Split(const std::string& str, char d)
 /**
 * @brief 分割字符串
 */
-std::vector<std::string> Split(const std::string& str, const std::string& d)
+inline std::vector<std::string> Split(const std::string& str, const std::string& d)
 {
 	std::vector<std::string> ret;
 	split_sub(str, d, ret);
@@ -428,7 +422,7 @@ std::string CvtRelativePath(std::string path_cur, std::string_view path);
 	* @brief 路径斜杠统一为/
 	* @param[in] path 路径
 */
-void CvtPathSlash(std::string& path)
+inline void CvtPathSlash(std::string& path)
 {
 	Every::Replace(path, '\\', '/');
 }

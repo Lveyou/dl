@@ -26,7 +26,7 @@ using Color3F = std::array<float, 3>;
 * @brief 创建随机颜色
 * @param[in] a 指定透明度
 */
-Color createColorRandom(float a = 1.0f)
+inline Color createColorRandom(float a = 1.0f)
 {
 	Color ret;
 	ret[0] = Random::Float(0_f, 1_f);
@@ -75,12 +75,12 @@ constexpr Color createColor(uint32_t dw)
 * @brief 创建颜色
 * @param[in] str 十六进制RGBA
 */
-Color createColor(const std::string& str)
+inline Color createColor(const std::string& str)
 {
 	return createColor((uint32_t)stoi(str, nullptr, 16));
 }
 	
-Color createColor(std::string_view str)
+inline Color createColor(std::string_view str)
 {
 	return createColor(std::string{ str });
 }
@@ -88,7 +88,7 @@ Color createColor(std::string_view str)
 /**
 * @brief 限制颜色值 到[0, 1]
 */
-void colorSaturate(Color& col)
+inline void colorSaturate(Color& col)
 {
 	Every::Saturate(col);
 }
@@ -96,19 +96,20 @@ void colorSaturate(Color& col)
 /**
 * @brief 反色，不包含透明通道
 */
-void colorInverse(Color& col)
+inline void colorInverse(Color& col)
 {
 	col = { 1.0f - col[0], 1.0f - col[1], 1.0f - col[2], col[3] };
 }
 
-Color colorInverse(const Color& col)
+[[nodiscard]]
+inline Color colorInverse(const Color& col)
 {
 	Color ret = col;
 	colorInverse(ret);
 	return ret;
 }
 
-Color operator""_c(unsigned long long x)
+inline Color operator""_c(unsigned long long x)
 {
 	return createColor((uint32_t)x);
 }

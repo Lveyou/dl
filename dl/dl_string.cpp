@@ -3,10 +3,18 @@
 #include <cstdarg>
 #include <cstdio>
 
-namespace dl::String
+namespace dl
 {
+std::string to_string(std::error_code code)
+{
+	return fmt::format("{}({}): {}",
+		code.category().name(),
+		code.value(),
+		CodeCvt::MultiByteToUtf8(code.message()));
+}
 
-
+namespace String
+{
 std::string Sprintf(const char* format, ...)
 {
 	va_list args;
@@ -58,6 +66,7 @@ std::string CvtRelativePath(std::string path_cur, std::string_view path)
 	}
 	return path_cur + std::string(path.begin() + i, path.end());
 }
-
-
 }
+}
+
+
