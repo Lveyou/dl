@@ -38,7 +38,7 @@ void TestLz4();
 /**
 * @brief memcpy_s的替代品
 */
-void Copy(void* target, size_t size, const void* source, size_t size_source)
+inline void Copy(void* target, size_t size, const void* source, size_t size_source)
 {
 	if (size < size_source)
 		memcpy(target, source, size);

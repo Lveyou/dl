@@ -412,4 +412,9 @@ bool File::SaveBuffer(const Buffer& buf, std::string_view path_name)
 	return true;
 }
 
+uint32_t File::GetCrc32(std::string_view path_name)
+{
+	return 0;
+}
+
 }

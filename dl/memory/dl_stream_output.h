@@ -19,6 +19,7 @@
 
 #include "dl_concept.h"
 #include "dl_algorithm.h"
+#include "memory/dl_buffer.h"
 
 namespace dl
 {
@@ -147,9 +148,8 @@ public:
 private:
 	void _realloc(size_t size);
 
-	std::byte* _buffer;
-	bool _delete;//默认会删除堆内存
+	Buffer _buf;
 	size_t _head;
-	size_t _size;
+	bool _delete;//默认会删除堆内存
 };
 }

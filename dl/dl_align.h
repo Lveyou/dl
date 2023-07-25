@@ -19,13 +19,13 @@
 
 namespace dl::Align
 {
-	enum class Direction : int
-	{
-		NEGATIVE = -1,
-		ORIGIN = 0,
-		POSITIVE = 1,
-		FARTHEST = std::numeric_limits<int>::min()
-	};
+enum class Direction : int
+{
+	NEGATIVE = -1,
+	ORIGIN = 0,
+	POSITIVE = 1,
+	FARTHEST = std::numeric_limits<int>::min()
+};
 
 //! 9方向定义（包含0为中心），以x正轴，朝y轴旋转
 //enum class Direction
@@ -94,10 +94,10 @@ struct HV
 	static const HV RT;
 };
 
-const HV HV::LT = { Horizontal::LEFT, Vertical::TOP };
-const HV HV::LC = { Horizontal::LEFT, Vertical::CENTER };
-const HV HV::BUTTOM = { Horizontal::LEFT, Vertical::CENTER };
-const HV HV::RT = { Horizontal::RIGHT, Vertical::TOP };
+//const HV HV::LT = { Horizontal::LEFT, Vertical::TOP };
+//const HV HV::LC = { Horizontal::LEFT, Vertical::CENTER };
+//const HV HV::BUTTOM = { Horizontal::LEFT, Vertical::CENTER };
+//const HV HV::RT = { Horizontal::RIGHT, Vertical::TOP };
 //
 //HV Direction2HV(const Direction& dir)
 //{
