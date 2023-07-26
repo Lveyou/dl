@@ -11,7 +11,8 @@
 */
 #pragma once
 
-#include "base/dl_type_def.h"
+#include <array>
+#include "dl_type_def.h"
 
 namespace dl
 {

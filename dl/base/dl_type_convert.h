@@ -13,9 +13,11 @@
 
 #include <array>
 #include <initializer_list>
-#include "base/dl_type_def.h"
 
-namespace dl{
+#include "dl_type_def.h"
+
+namespace dl
+{
 template<typename T1, typename T, std::size_t N>
 constexpr std::array<T1, N> toArray(const std::array<T, N>& a)
 {

@@ -18,6 +18,8 @@ add_library (${PROJECT_NAME} ${SRC_LIST})
 
 # 自包含头文件
 include_directories(${CMAKE_SOURCE_DIR}/dl)
+# linux 无法识别上面的头文件目录
+include_directories(/home/lveyou/dl/dl)
 
 set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD 23)
 

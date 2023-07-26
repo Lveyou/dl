@@ -11,8 +11,10 @@
 */
 #pragma once
 
+#include <limits>
 #include <vector>
 #include <numeric>
+#include <type_traits>
 
 namespace dl::Select
 {
@@ -22,10 +24,11 @@ namespace dl::Select
 * @retval 为空时，返回类型的最小值
 */
 template<typename C>
-C::value_type Max(const C& container)
+constexpr auto Max(const C& container)
 {
-	using V = C::value_type;
-	V ret = std::numeric_limits<V>::min();
+	using V = std::decay_t<decltype(container)>;
+	using T = typename V::value_type;
+	T ret = std::numeric_limits<V>::min();
 	for (auto& iter : container)
 	{
 		ret = std::max(ret, iter);
@@ -40,7 +43,7 @@ C::value_type Max(const C& container)
 * @attention resize可能导致重分配内存，但不会修改旧元素值
 */
 template<typename T>
-T& CreateIfEmpty(std::vector<T>& vec, size_t n)
+T& CreateIfEmpty(std::vector<T>& vec, std::size_t n)
 {
 	if (n >= vec.size())
 		vec.resize(n + 1);
@@ -51,7 +54,7 @@ T& CreateIfEmpty(std::vector<T>& vec, size_t n)
 * @brief 获取容器元素，如果小了，就扩容
 */
 template<typename T>
-T* CreateIfEmpty(std::vector<T>* vec, size_t n)
+T* CreateIfEmpty(std::vector<T>* vec, std::size_t n)
 {
 	if (n >= vec->size())
 		vec->resize(n + 1);
@@ -61,7 +64,7 @@ T* CreateIfEmpty(std::vector<T>* vec, size_t n)
 * @brief 获取容器元素，如果小了，就扩容
 */
 template<typename T>
-T& CreateIfEmpty(std::vector<std::vector<T>>& vec, size_t n0, size_t n1)
+T& CreateIfEmpty(std::vector<std::vector<T>>& vec, std::size_t n0, std::size_t n1)
 {
 	if (n0 >= vec.size())
 		vec.resize(n0 + 1);

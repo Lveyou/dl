@@ -578,7 +578,7 @@ Position4 Slerp(const Position4& q0, const Position4& q1, const Float& t);
 * @brief 对角线距离（注意不是真的对角线，而是取宽高较大者）
 */
 template<typename C>
-constexpr C::value_type DistanceDiagonal(const C& p0, const C& p1)
+constexpr auto DistanceDiagonal(const C& p0, const C& p1)
 {
 	C dt = p1 - p0;
 	Every::Abs(dt);

@@ -11,6 +11,8 @@
 */
 #pragma once
 
+#include <type_traits>
+
 //! 所有元素操作，返回一个值
 namespace Accumulate
 {
