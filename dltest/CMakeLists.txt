@@ -25,3 +25,13 @@ target_link_libraries(${PROJECT_NAME} dl)
 
 # fmt
 include_directories(${CMAKE_SOURCE_DIR}/third/fmt/include)
+
+# 资源文件夹
+set(DL_RES_PATH ${CMAKE_SOURCE_DIR}/res)
+# 目标文件夹
+set(DL_TEST_PATH ${CMAKE_BINARY_DIR}/dltest/${CMAKE_CONFIGURATION_TYPES})
+
+# 复制文件
+add_custom_command(TARGET ${PROJECT_NAME}
+    POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${DL_RES_PATH} ${DL_TEST_PATH})
