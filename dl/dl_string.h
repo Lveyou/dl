@@ -87,14 +87,14 @@ std::string to_string(std::error_code code);
 template<size_t N = 2>
 std::string to_string(double v)
 {
-	std::string f = "{:." + to_string(N) + "f}";
-	return fmt::format(f, v);
-	/*if constexpr (N == 2)
+	//  std::string f = "{:." + to_string(N) + "f}";
+	// return fmt::format(f, v);
+	if constexpr (N == 2)
 	{
-		return format("{:.2f}", v);
+		return fmt::format("{:.2f}", v);
 	}
 	else
-		return to_string(v);*/
+		return to_string(v);
 }
 /**
 * @brief byte特化（转为16进制）
@@ -108,7 +108,7 @@ std::string to_string(const std::array<std::byte, N>& buf, bool add_tag = false)
 
 	for (size_t i = 0; i < N; ++i)
 	{
-		ret += format("{:02x}", (unsigned char)buf[i]);
+		ret += fmt::format("{:02x}", (unsigned char)buf[i]);
 	}
 	return ret;
 }

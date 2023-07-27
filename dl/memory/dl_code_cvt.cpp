@@ -120,7 +120,7 @@ void Copy(char* target, size_t size, std::string_view source, bool log /*= true*
 {
 	if (size == 0)
 	{
-		log_warn("缓冲区大小为0！");
+		log_warn0("缓冲区大小为0！");
 		return;
 	}
 

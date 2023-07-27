@@ -10,7 +10,10 @@
 * @note		
 */
 #pragma once
+
 #include <concepts>
+
+#include "dl_platform.h"
 
 namespace dl
 {

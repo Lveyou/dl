@@ -37,6 +37,9 @@ consteval bool is_x64()
 //! 字节序是否小端
 consteval bool is_little_endian()
 {
+#if (DL_PLATFORM == DL_PLATFORM_LINUX)
+	return true;
+#else
 	union
 	{
 		int a;
@@ -44,4 +47,5 @@ consteval bool is_little_endian()
 	}num;
 	num.a = 1;
 	return !num.b;
+#endif
 }

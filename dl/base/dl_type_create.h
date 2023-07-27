@@ -1,5 +1,5 @@
 /**
-* @file		dl_type_create
+* @file		dl_type_create.h 
 * @brief	类型创建
 *
 *
@@ -15,7 +15,8 @@
 
 #include "dl_type_def.h"
 #include "dl_type_convert.h"
-#include "dl_concept.h"
+#include "dl_type_op.h"
+#include "../dl_concept.h"
 
 namespace dl
 {

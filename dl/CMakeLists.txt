@@ -19,7 +19,6 @@ add_library (${PROJECT_NAME} ${SRC_LIST})
 # 自包含头文件
 include_directories(${CMAKE_SOURCE_DIR}/dl)
 # linux 无法识别上面的头文件目录
-include_directories(/home/lveyou/dl/dl)
 
 set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD 23)
 
@@ -38,5 +37,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE ${Vulkan_LIBRARIES})
 # stb_image
 include_directories(${CMAKE_SOURCE_DIR}/third/stb_image)
 # iconv
+if (CMAKE_HOST_WIN32)
 include_directories(${CMAKE_SOURCE_DIR}/third/libiconv/include)
 target_link_libraries(${PROJECT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/third/libiconv/lib/libiconvStaticD.lib)
+endif()

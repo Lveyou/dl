@@ -143,9 +143,8 @@ FILE* File::GetFile(std::string_view path_name, bool is_binary /*= true*/)
 	//if (fp == nullptr)
 	//	return 0;
 	//return 1;
-	FILE* ret = nullptr;
-	fopen_s(&ret, std::string{ path_name }.c_str(), is_binary ? "rb" : "r");
-	return nullptr;
+	FILE* ret = fopen(std::string{ path_name }.c_str(), is_binary ? "rb" : "r");
+	return ret;
 }
 
 std::ifstream File::Get(std::string_view path_name, bool is_binary /*= true*/)
@@ -228,7 +227,7 @@ bool File::CheckPathFileModified(std::string_view path_name, std::string_view ca
 			uint32_t crc32 = GetCrc32(iter);
 			SL sl;
 			sl._crc32 = crc32;
-			strcpy_s(sl._pathName, iter.c_str());
+			strcpy(sl._pathName, iter.c_str());
 
 			list_sl.emplace_back(sl);
 		}
