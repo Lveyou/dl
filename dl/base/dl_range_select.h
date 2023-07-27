@@ -28,7 +28,7 @@ constexpr auto Max(const C& container)
 {
 	using V = std::decay_t<decltype(container)>;
 	using T = typename V::value_type;
-	T ret = std::numeric_limits<V>::min();
+	T ret = std::numeric_limits<T>::min();
 	for (auto& iter : container)
 	{
 		ret = std::max(ret, iter);
