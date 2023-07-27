@@ -138,6 +138,7 @@ void log(std::string_view str, const std::source_location location /*= std::sour
 	SetLevelColor(setting._level);
 	std::string s;
 	s += fmt::format("|{: <7}", LogSystem::Level2String(setting._level));
+	s += fmt::format("|{:<48}", str);
 	{
 		std::string s1 = location.function_name();
 		using namespace std::literals;
@@ -145,7 +146,6 @@ void log(std::string_view str, const std::source_location location /*= std::sour
 		Erase::AllSub(s1, "__cdecl"s);
 		s += fmt::format("|{:_^24}", s1);
 	}
-	s += fmt::format("|{}", str);
 	Output(s);
 	OutputEndl();
 	// 堆栈信息

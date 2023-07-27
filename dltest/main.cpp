@@ -9,7 +9,7 @@ using namespace dl;
 
 void Run()
 {
-	log(std::to_string(g_time->GetFPS()));
+	//log(std::to_string(g_time->GetFPS()));
 }
 
 int main()
