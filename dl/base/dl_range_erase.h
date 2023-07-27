@@ -13,6 +13,8 @@
 
 #include "base/dl_range_any.h"
 
+#include <algorithm>
+
 //! 移除算法
 namespace dl::Erase
 {
@@ -61,6 +63,21 @@ bool HeadSub(T& a, const T& b)
 	std::advance(iter1, b.size());
 	a.erase(iter0, iter1);
 	return true;
+}
+
+/**
+* @brief 移除子串，所有
+* @retval 返回移除数量
+*/
+template<typename T>
+size_t AllSub(T& a, const T& b)
+{
+	size_t i = 0;
+	while (HeadSub(a, b))
+	{
+		++i;
+	}
+	return i;
 }
 
 /**

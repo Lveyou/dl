@@ -50,12 +50,10 @@ public:
 	{
 		Level _level			= Level::INFO;
 		bool _bSourceLocation	= true;
+		bool _bTimeStamp		= true;
 		bool _bStackTrace		= false;
 	};
-	LogSystem()
-	{
-		_stackSetting.push({});
-	}
+	LogSystem();
 
 	//! 返回当前设置
 	Setting& GetSetting()
