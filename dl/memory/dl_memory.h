@@ -9,6 +9,8 @@
 */
 #pragma once
 
+#include <cstring>
+
 #include "memory/dl_buffer.h"
 
 namespace dl::Memory

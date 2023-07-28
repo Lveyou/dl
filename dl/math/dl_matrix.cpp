@@ -173,7 +173,7 @@ dl::Matrix4 CreateLookTo(const Position3& eye, const Position3& dir, const Posit
 
 dl::Matrix4 CreatePerspective(Float fovy, Float aspect, Float z_near, Float z_far)
 {
-	assert(abs(aspect - std::numeric_limits<Float>::epsilon()) > 0);
+	assert(std::abs(aspect - std::numeric_limits<Float>::epsilon()) > 0);
 
 	Float x = tan(fovy / 2_f);
 

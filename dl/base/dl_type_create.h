@@ -62,7 +62,7 @@ constexpr Quad createQuad(T size, bool center = true)
 {
 	if (center)
 	{
-		Float size_half = (Float)size / 2_r;
+		Float size_half = (Float)size / 2_f;
 		return { Position{-size_half, -size_half}, Position{ size_half, -size_half },
 			Position{size_half, size_half}, Position{-size_half, size_half} };
 	}

@@ -147,12 +147,20 @@ FILE* File::GetFile(std::string_view path_name, bool is_binary /*= true*/)
 	return ret;
 }
 
+// clang 暂不支持string_view传参
+#if (DL_PLATFORM == DL_PLATFORM_WIN32)
+#define DL_FILE_MAKE_STRING(str) str
+#else
+#define DL_FILE_MAKE_STRING(str) std::string{ str }
+#endif
+
+
 std::ifstream File::Get(std::string_view path_name, bool is_binary /*= true*/)
 {
 	//CodeCvt::cvt_u8_mb(path_name)
 	//ifs.open(, is_binary ? (ifstream::binary | ifstream::in) : ifstream::in);
 	std::ifstream ret;
-	ret.open(path_name, is_binary ? (std::ifstream::binary | std::ifstream::in) : std::ifstream::in);
+	ret.open(DL_FILE_MAKE_STRING(path_name), is_binary ? (std::ifstream::binary | std::ifstream::in) : std::ifstream::in);
 	return ret;
 }
 
@@ -168,7 +176,7 @@ bool File::ConvertMb2U8(std::string_view path_name, std::string_view out)
 
 
 	std::ofstream ofs;
-	ofs.open(out);
+	ofs.open(DL_FILE_MAKE_STRING(out));
 	if (!ofs.is_open())
 	{
 		log_err("转换文件编码，文件创建失败：{}", out );
@@ -185,15 +193,24 @@ bool File::ConvertMb2U8(std::string_view path_name, std::string_view out)
 	return true;
 }
 
-time_t File::GetFileLastWriteTime(std::string_view path_name)
+time_t File::GetLastWriteTime(std::string_view path_name)
 {
-	struct _stat64 fileInfo;
-	std::string p = CodeCvt::Utf8ToMultiByte(path_name);
-	if (_stat64(p.c_str(), &fileInfo) != 0)
-	{
-		log_err("获取文件信息失败: {}", path_name);
-	}
-	return fileInfo.st_mtime;
+	using namespace std::filesystem;
+	using namespace std::chrono;
+	file_time_type t = last_write_time(path_name);
+	file_clock::time_point tp = file_time_type::clock::time_point(t);
+	nanoseconds dt = tp.time_since_epoch();
+	return (time_t)duration_cast<seconds>(dt).count();
+	// struct _stat64 fileInfo;
+	// std::string p = CodeCvt::Utf8ToMultiByte(path_name);
+	// if (_stat64(p.c_str(), &fileInfo) != 0)
+	// {
+	// 	log_err("获取文件信息失败: {}", path_name);
+	// }
+	// return fileInfo.st_mtime;
+
+
+//	return std::asctime(std::localtime(&cftime));
 }
 
 
@@ -257,7 +274,7 @@ bool File::CheckPathFileModified(std::string_view path_name, std::string_view ca
 		s.Read(&version);
 		if (version != VERSION)
 		{
-			log_err("VERSION值不匹配！");
+			log_err0("VERSION值不匹配！");
 			return true;
 		}
 
@@ -313,7 +330,7 @@ bool File::CheckPathFileModified(std::string_view path_name, std::string_view ca
 
 			//再重建
 			if (CheckPathFileModified(path_name, cache, false) == false)
-				log_err("此处应该返回真。");
+				log_err0("此处应该返回真。");
 		}
 		return not_match;
 	}

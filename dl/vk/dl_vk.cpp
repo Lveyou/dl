@@ -13,7 +13,7 @@ void VK::_check_extension()
 
 	if (extensionCount == 0)
 	{
-		log_err("extensionCount 为0！");
+		log_err0("extensionCount 为0！");
 		return;
 	}
 	else
@@ -64,7 +64,7 @@ void VK::_create_instance()
 
 	if (vkCreateInstance(&createInfo, nullptr, &_instance) != VK_SUCCESS)
 	{
-		log_err("vkCreateInstance 失败！");
+		log_err0("vkCreateInstance 失败！");
 	}
 }
 
@@ -111,7 +111,7 @@ bool VK::_check_validation_layer()
 	//验证层开启 且不支持
 	if (ENABLE_VALIDATION_LAYERS && !support)
 	{
-		log_err("验证层不支持！");
+		log_err0("验证层不支持！");
 		return false;
 	}
 	return ENABLE_VALIDATION_LAYERS;
@@ -124,7 +124,7 @@ void VK::_create_physical_device()
 
 	if (deviceCount == 0)
 	{
-		log_err("没有物理设备支持！");
+		log_err0("没有物理设备支持！");
 		return;
 	}
 	_allPhysicalDevice.resize(deviceCount);
@@ -143,7 +143,7 @@ void VK::_create_physical_device()
 	}
 	if (_physicalDevice == VK_NULL_HANDLE)
 	{
-		log_err("没有物理设备支持所要求的特性！");
+		log_err0("没有物理设备支持所要求的特性！");
 		return;
 	}
 }
@@ -273,7 +273,7 @@ void VK::_create_logical_device()
 
 	if (vkCreateDevice(_physicalDevice, &createInfo, nullptr, &_device) != VK_SUCCESS)
 	{
-		log_err("创建逻辑设备失败！");
+		log_err0("创建逻辑设备失败！");
 	}
 	//从device获得图形队列
 	vkGetDeviceQueue(_device, indices._graphicsFamily.value(), 0, &_graphicsQueue);
@@ -303,7 +303,7 @@ void VK::_create_surface(GLFWwindow* window)
 {
 	if (glfwCreateWindowSurface(_instance, window, nullptr, &_surface) != VK_SUCCESS)
 	{
-		log_err("创建窗口表面失败！");
+		log_err0("创建窗口表面失败！");
 	}
 }
 
@@ -354,7 +354,7 @@ void VK::_create_swap_chain(GLFWwindow* window)
 
 	if (vkCreateSwapchainKHR(_device, &createInfo, nullptr, &_swapChain) != VK_SUCCESS)
 	{
-		log_err("创建交换链失败！");
+		log_err0("创建交换链失败！");
 		return;
 	}
 	//获取交换链图像
@@ -463,7 +463,7 @@ VkShaderModule VK::CreateShaderModule(Buffer& buf)
 	VkShaderModule shaderModule;
 	if (vkCreateShaderModule(_device, &createInfo, nullptr, &shaderModule) != VK_SUCCESS)
 	{
-		log_damage("创建shader模块失败！");
+		log_damage0("创建shader模块失败！");
 		return nullptr;
 	}
 	return shaderModule;
@@ -547,7 +547,7 @@ void VK::_create_render_pass()
 
 	if (vkCreateRenderPass(_device, &renderPassInfo, nullptr, &_renderPass) != VK_SUCCESS)
 	{
-		log_damage("渲染流程创建失败！");
+		log_damage0("渲染流程创建失败！");
 		return;
 	}
 }
@@ -677,7 +677,7 @@ void VK::_create_graphics_pipeline()
 
 	if (vkCreatePipelineLayout(_device, &pipelineLayoutInfo, nullptr, &_pipelineLayout) != VK_SUCCESS)
 	{
-		log_damage("创建管线布局失败！");
+		log_damage0("创建管线布局失败！");
 		return;
 	}
 
@@ -715,7 +715,7 @@ void VK::_create_graphics_pipeline()
 
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &_graphicsPipeline) != VK_SUCCESS)
 	{
-		log_damage("图形管线创建失败！");
+		log_damage0("图形管线创建失败！");
 		return;
 	}
 
@@ -853,7 +853,7 @@ void VK::_create_graphics_pipeline_bone()
 
 	if (vkCreatePipelineLayout(_device, &pipelineLayoutInfo, nullptr, &_pipelineLayoutBone) != VK_SUCCESS)
 	{
-		log_damage("创建管线布局失败！");
+		log_damage0("创建管线布局失败！");
 		return;
 	}
 
@@ -891,7 +891,7 @@ void VK::_create_graphics_pipeline_bone()
 
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &_graphicsPipelineBone) != VK_SUCCESS)
 	{
-		log_damage("图形管线创建失败！");
+		log_damage0("图形管线创建失败！");
 		return;
 	}
 
@@ -924,7 +924,7 @@ void VK::_create_frame_buffer()
 
 		if (vkCreateFramebuffer(_device, &framebufferInfo, nullptr, &_allFrameBufferSwapChain[i]) != VK_SUCCESS)
 		{
-			log_damage("创建帧缓冲区失败！");
+			log_damage0("创建帧缓冲区失败！");
 			return;
 		}
 	}
@@ -941,7 +941,7 @@ void VK::_create_command_pool()
 
 	if (vkCreateCommandPool(_device, &poolInfo, nullptr, &_commandPool) != VK_SUCCESS)
 	{
-		log_damage("创建命令池失败！");
+		log_damage0("创建命令池失败！");
 		return;
 	}
 }
@@ -975,7 +975,7 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	//开始记录
 	if (vkBeginCommandBuffer(command_buffer, &beginInfo) != VK_SUCCESS)
 	{
-		log_damage("记录命令缓冲区失败！（Begin）");
+		log_damage0("记录命令缓冲区失败！（Begin）");
 		return;
 	}
 
@@ -1098,7 +1098,7 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	//结束记录
 	if (vkEndCommandBuffer(command_buffer) != VK_SUCCESS)
 	{
-		log_damage("记录命令缓冲区失败！（End）");
+		log_damage0("记录命令缓冲区失败！（End）");
 		return;
 	}
 }
@@ -1120,7 +1120,7 @@ void VK::Render(GLFWwindow* window,
 	}
 	else if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR)
 	{
-		log_damage("获取交换链图像失败！");
+		log_damage0("获取交换链图像失败！");
 		return;
 	}
 	//只有在我们提交工作时才重置围栏
@@ -1154,7 +1154,7 @@ void VK::Render(GLFWwindow* window,
 	//提交
 	if (vkQueueSubmit(_graphicsQueue, 1, &submitInfo, _allFenceInFlight[_currentFrame]) != VK_SUCCESS)
 	{
-		log_damage("命令缓冲区提交失败！");
+		log_damage0("命令缓冲区提交失败！");
 		return;
 	}
 	//呈现
@@ -1179,7 +1179,7 @@ void VK::Render(GLFWwindow* window,
 	}
 	else if (result != VK_SUCCESS)
 	{
-		log_damage("呈现交换链图像失败！");
+		log_damage0("呈现交换链图像失败！");
 		return;
 	}
 
@@ -1205,7 +1205,7 @@ void VK::_create_sync_objects()
 			|| vkCreateSemaphore(_device, &semaphoreInfo, nullptr, &_allSemaphoreRenderFinished[i]) != VK_SUCCESS
 			|| vkCreateFence(_device, &fenceInfo, nullptr, &_allFenceInFlight[i]) != VK_SUCCESS)
 		{
-			log_damage("同步对象创建失败！");
+			log_damage0("同步对象创建失败！");
 			return;
 		}
 	}
@@ -1281,7 +1281,7 @@ void VK::CreateBuffer(VkDeviceSize size, VkBufferUsageFlags usage, VkMemoryPrope
 
 	if (vkCreateBuffer(_device, &bufferInfo, nullptr, &buffer) != VK_SUCCESS)
 	{
-		log_err("创建缓冲区失败！");
+		log_err0("创建缓冲区失败！");
 		return;
 	}
 
@@ -1295,7 +1295,7 @@ void VK::CreateBuffer(VkDeviceSize size, VkBufferUsageFlags usage, VkMemoryPrope
 
 	if (vkAllocateMemory(_device, &allocInfo, nullptr, &bufferMemory) != VK_SUCCESS)
 	{
-		log_err("分配缓冲区内存失败！");
+		log_err0("分配缓冲区内存失败！");
 		return;
 	}
 
@@ -1335,7 +1335,7 @@ uint32_t VK::FindMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags propertie
 		}
 	}
 
-	log_damage("未找到合适的内存类型");
+	log_damage0("未找到合适的内存类型");
 	return 0;
 }
 
@@ -1383,7 +1383,7 @@ void VK::CreateImage(uint32_t w, uint32_t h, uint32_t mip_level, VkSampleCountFl
 
 	if (vkCreateImage(_device, &imageInfo, nullptr, &image) != VK_SUCCESS)
 	{
-		log_err("创建图像失败！");
+		log_err0("创建图像失败！");
 		return;
 	}
 
@@ -1397,7 +1397,7 @@ void VK::CreateImage(uint32_t w, uint32_t h, uint32_t mip_level, VkSampleCountFl
 
 	if (vkAllocateMemory(_device, &allocInfo, nullptr, &imageMemory) != VK_SUCCESS)
 	{
-		log_err("分配图像内存失败！");
+		log_err0("分配图像内存失败！");
 		return;
 	}
 
@@ -1477,7 +1477,7 @@ VkImageView VK::CreateImageView(VkImage image, VkFormat format,
 	VkImageView imageView;
 	if (vkCreateImageView(_device, &viewInfo, nullptr, &imageView) != VK_SUCCESS)
 	{
-		log_err("创建图像视图失败！");
+		log_err0("创建图像视图失败！");
 		return nullptr;
 	}
 	return imageView;
@@ -1629,7 +1629,7 @@ void VK::TransitionImageLayout(VkImage image, VkFormat format,
 	}
 	else
 	{
-		log_err("不支持的转换！");
+		log_err0("不支持的转换！");
 		return;
 	}
 	vkCmdPipelineBarrier(
@@ -1687,7 +1687,7 @@ void VK::_create_descriptor_set_layout()
 	if (vkCreateDescriptorSetLayout(_device, &layoutInfo, nullptr,
 		&_descriptorSetLayout) != VK_SUCCESS)
 	{
-		log_damage("创建描述符集合失败！");
+		log_damage0("创建描述符集合失败！");
 		return;
 	}
 }
@@ -1713,7 +1713,7 @@ void VK::_create_descriptor_set_layout_bone()
 	if (vkCreateDescriptorSetLayout(_device, &layoutInfo, nullptr,
 		&_descriptorSetLayoutBone) != VK_SUCCESS)
 	{
-		log_damage("创建描述符集合失败！");
+		log_damage0("创建描述符集合失败！");
 		return;
 	}
 }
@@ -1788,7 +1788,7 @@ void VK::_create_descriptor_pool()
 
 	if (vkCreateDescriptorPool(_device, &poolInfo, nullptr, &_descriptorPool) != VK_SUCCESS)
 	{
-		log_err("创建描述符池失败！");
+		log_err0("创建描述符池失败！");
 		return;
 	}
 }
@@ -1815,7 +1815,7 @@ void VK::_create_descriptor_pool_bone()
 
 	if (vkCreateDescriptorPool(_device, &poolInfo, nullptr, &_descriptorPoolBone) != VK_SUCCESS)
 	{
-		log_err("创建描述符池失败！");
+		log_err0("创建描述符池失败！");
 		return;
 	}
 }
@@ -1834,7 +1834,7 @@ void VK::_create_descriptor_sets()
 	_descriptorSets.resize(num);
 	if (vkAllocateDescriptorSets(_device, &allocInfo, _descriptorSets.data()) != VK_SUCCESS)
 	{
-		log_err("分配描述符集失败！");
+		log_err0("分配描述符集失败！");
 		return;
 	}
 }
@@ -1853,7 +1853,7 @@ void VK::_create_descriptor_sets_bone()
 	_descriptorSetsBone.resize(num);
 	if (vkAllocateDescriptorSets(_device, &allocInfo, _descriptorSetsBone.data()) != VK_SUCCESS)
 	{
-		log_err("分配描述符集失败！");
+		log_err0("分配描述符集失败！");
 		return;
 	}
 
@@ -1919,7 +1919,7 @@ void VK::_create_texture_sampler()
 
 	if (vkCreateSampler(_device, &samplerInfo, nullptr, &_textureSampler) != VK_SUCCESS)
 	{
-		log_damage("创建纹理采样器失败！");
+		log_damage0("创建纹理采样器失败！");
 		return;
 	}
 }
@@ -1965,7 +1965,7 @@ VkFormat VK::FindSupportedFormat(const std::vector<VkFormat>& candidates, VkImag
 			return format;
 		}
 	}
-	log_damage("查找支持的格式失败！");
+	log_damage0("查找支持的格式失败！");
 	return VK_FORMAT_UNDEFINED;
 }
 
@@ -2177,7 +2177,7 @@ void VK::_create_2d()
 	if (vkCreateDescriptorSetLayout(_device, &layoutInfo, nullptr,
 		&_2d._descriptorSetLayout) != VK_SUCCESS)
 	{
-		log_damage("创建描述符集合失败！");
+		log_damage0("创建描述符集合失败！");
 		return;
 	}
 	//1.管线
@@ -2306,7 +2306,7 @@ void VK::_create_2d()
 
 	if (vkCreatePipelineLayout(_device, &pipelineLayoutInfo, nullptr, &_2d._pipelineLayout) != VK_SUCCESS)
 	{
-		log_damage("创建2d管线布局失败！");
+		log_damage0("创建2d管线布局失败！");
 		return;
 	}
 
@@ -2345,7 +2345,7 @@ void VK::_create_2d()
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
 		&_2d._graphicsPipeline) != VK_SUCCESS)
 	{
-		log_damage("2d图形管线创建失败！");
+		log_damage0("2d图形管线创建失败！");
 		return;
 	}
 
@@ -2356,7 +2356,7 @@ void VK::_create_2d()
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
 		&_2d._graphicsPipelineTrans) != VK_SUCCESS)
 	{
-		log_damage("2d图形管线创建失败！");
+		log_damage0("2d图形管线创建失败！");
 		return;
 	}
 
@@ -2400,7 +2400,7 @@ void VK::_create_2d()
 
 	if (vkCreateSampler(_device, &samplerInfo, nullptr, &_2d._textureSampler) != VK_SUCCESS)
 	{
-		log_damage("创建纹理采样器失败！");
+		log_damage0("创建纹理采样器失败！");
 		return;
 	}
 	//3.5 索引缓冲
@@ -2448,7 +2448,7 @@ void VK::_create_2d()
 
 	if (vkCreateDescriptorPool(_device, &poolInfo, nullptr, &_2d._descriptorPool) != VK_SUCCESS)
 	{
-		log_err("创建描述符池失败！");
+		log_err0("创建描述符池失败！");
 		return;
 	}
 	//6.分配描述符
@@ -2464,7 +2464,7 @@ void VK::_create_2d()
 	_2d._descriptorSets.resize(num);
 	if (vkAllocateDescriptorSets(_device, &allocInfo, _2d._descriptorSets.data()) != VK_SUCCESS)
 	{
-		log_err("分配2d描述符集失败！");
+		log_err0("分配2d描述符集失败！");
 		return;
 	}
 }
@@ -2477,7 +2477,7 @@ void VK::GenerateMipmaps(VkImage image, VkFormat imageFormat, int32_t texWidth, 
 	if (!(formatProperties.optimalTilingFeatures
 		& VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT))
 	{
-		log_damage("不支持当前纹理格式的线性过滤！");
+		log_damage0("不支持当前纹理格式的线性过滤！");
 		return;
 	}
 

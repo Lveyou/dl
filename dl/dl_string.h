@@ -302,7 +302,7 @@ inline std::string ReplaceExtension(std::string_view path_name, std::string_view
 inline void EraseFilename(std::string& path_name)
 {
 	if (!Erase::TailFromLast(path_name, '/'))
-		log_err("不是一个有效路径！");
+		log_err0("不是一个有效路径！");
 }
 [[nodiscard]]
 inline std::string EraseFilename(std::string_view path_name)

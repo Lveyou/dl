@@ -694,7 +694,7 @@ public:
 		VkImage dst_image;
 		if (vkCreateImage(_device, &create_info, nullptr, &dst_image) != VK_SUCCESS)
 		{
-			log_err("创建dst_image失败！");
+			log_err0("创建dst_image失败！");
 			return;
 		}
 		//创建内存内存
@@ -709,12 +709,12 @@ public:
 			VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
 		if (vkAllocateMemory(_device, &memAllocInfo, nullptr, &dstImageMemory) != VK_SUCCESS)
 		{
-			log_err("分配指定内存失败！");
+			log_err0("分配指定内存失败！");
 			return;
 		}
 		if (vkBindImageMemory(_device, dst_image, dstImageMemory, 0) != VK_SUCCESS)
 		{
-			log_err("绑定图像与内存失败！");
+			log_err0("绑定图像与内存失败！");
 			return;
 		}
 
@@ -870,7 +870,7 @@ public:
 		VkImage dst_image;
 		if (vkCreateImage(_device, &create_info, nullptr, &dst_image) != VK_SUCCESS)
 		{
-			log_err("创建dst_image失败！");
+			log_err0("创建dst_image失败！");
 			return;
 		}
 		//创建图像内存
@@ -885,12 +885,12 @@ public:
 			VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
 		if (vkAllocateMemory(_device, &memAllocInfo, nullptr, &dstImageMemory) != VK_SUCCESS)
 		{
-			log_err("分配指定内存失败！");
+			log_err0("分配指定内存失败！");
 			return;
 		}
 		if (vkBindImageMemory(_device, dst_image, dstImageMemory, 0) != VK_SUCCESS)
 		{
-			log_err("绑定图像与内存失败！");
+			log_err0("绑定图像与内存失败！");
 			return;
 		}
 
@@ -1230,7 +1230,7 @@ private:
 		if (CreateDebugUtilsMessengerEXT(_instance, &createInfo,
 			nullptr, &_debugMessenger) != VK_SUCCESS)
 		{
-			log_err("开启调试信使失败！");
+			log_err0("开启调试信使失败！");
 			return;
 		}
 	}

@@ -62,7 +62,7 @@ public:
 		Read64(&size);
 		if (size > SIZE_STREAM_INPUT_CONTAINER_CHECK)
 		{
-			log_warn("不合理的读取值！");
+			log_warn0("不合理的读取值！");
 			return;
 		}
 		container->resize(size);
@@ -79,7 +79,7 @@ public:
 		Read64(&size);
 		if (size > SIZE_STREAM_INPUT_CONTAINER_CHECK)
 		{
-			log_warn("不合理的读取值！");
+			log_warn0("不合理的读取值！");
 			return;
 		}
 		container->resize((size_t)size);
@@ -95,7 +95,7 @@ public:
 		Read64(&size);
 		if (size > SIZE_STREAM_INPUT_CONTAINER_CHECK)
 		{
-			log_warn("不合理的读取值！");
+			log_warn0("不合理的读取值！");
 			return;
 		}
 		str->resize((size_t)size);
@@ -112,7 +112,7 @@ public:
 		Read64(&size);
 		if (size > SIZE_STREAM_INPUT_CONTAINER_CHECK)
 		{
-			log_warn("不合理的读取值！");
+			log_warn0("不合理的读取值！");
 			return;
 		}
 		for (size_t i = 0; i < size; ++i)
@@ -132,7 +132,7 @@ public:
 		Read64(&size);
 		if (size > SIZE_STREAM_INPUT_CONTAINER_CHECK)
 		{
-			log_warn("不合理的读取值！");
+			log_warn0("不合理的读取值！");
 			return;
 		}
 		for (size_t i = 0; i < size; ++i)

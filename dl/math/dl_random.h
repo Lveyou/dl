@@ -47,7 +47,9 @@ public:
 		}
 		static std::uniform_real_distribution<T> dist_double;
 		//设定区间
-		dist_double.param(std::uniform_real_distribution<T>::param_type(min, max));
+		using D = std::decay_t<decltype(dist_double)>;
+		using P = typename D::param_type;
+		dist_double.param(P{min, max});
 		return dist_double(_re);
 	}
 
@@ -66,7 +68,9 @@ public:
 		}
 		static std::uniform_int_distribution<T> dist_int;
 		//设定区间
-		dist_int.param(std::uniform_int_distribution<T>::param_type(min, max));
+		using D = std::decay_t<decltype(dist_int)>;
+		using P = typename D::param_type;
+		dist_int.param(P{min, max});
 		return dist_int(_re);
 	}
 

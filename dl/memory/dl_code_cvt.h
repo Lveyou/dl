@@ -49,7 +49,7 @@ size_t Sub(std::string_view str, size_t max);
 * @param[in] source 源字符串
 * @param[in] log 是否输出日志，在源字符串过大时
 */
-void Copy(char* target, size_t size, std::string_view source, bool log = true);
+void Copy(char* target, size_t size, std::string_view source, bool show_log = true);
 }
 
 //-----------------------------------------------cvt--------------------------------------------

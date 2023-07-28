@@ -18,7 +18,8 @@
 
 constexpr bool OUTPUT_DEBUG = false;
 
-namespace dl{
+namespace dl
+{
 struct GcRefInfo
 {
 	uint32_t _count;
@@ -29,8 +30,8 @@ struct GcRefInfo
 template<typename T>
 class GC
 {
-	template<typename T>
-	friend class PoolList;
+	//template<typename T>
+	//friend class PoolList;
 public:
 	GC() :_p(nullptr), _ref(nullptr) {}
 	GC(const GC<T>& b) : _p(b._p), _ref(b._ref) { if (_ref)++_ref->_count; }
@@ -178,8 +179,8 @@ private:
 		}
 		if (OUTPUT_DEBUG)
 		{
-			debug_test(format("释放 {}({}byte)({}/{})内存。",
-				typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), _listUsed.size(), _listFree.size()));
+			log_test("释放 {}({}byte)({}/{})内存。",
+				typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), _listUsed.size(), _listFree.size());
 		}
 			
 	}
@@ -212,8 +213,8 @@ private:
 			}
 			if (OUTPUT_DEBUG)
 			{
-				debug_test(format("转移 {}({}byte)({})内存。",
-					typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), count));
+				log_test("转移 {}({}byte)({})内存。",
+					typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), count);
 			}
 		}
 
@@ -235,8 +236,8 @@ private:
 			}
 			if (OUTPUT_DEBUG)
 			{
-				debug_test(format("分配 {}({}byte)({})内存。",
-					typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), _listFree.size()));
+				log_test("分配 {}({}byte)({})内存。",
+					typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), _listFree.size());
 			}
 		}
 

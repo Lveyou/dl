@@ -116,7 +116,7 @@ int Check(std::string_view str)
 	return 2;//utf8
 }
 
-void Copy(char* target, size_t size, std::string_view source, bool log /*= true*/)
+void Copy(char* target, size_t size, std::string_view source, bool show_log /*= true*/)
 {
 	if (size == 0)
 	{
@@ -130,8 +130,8 @@ void Copy(char* target, size_t size, std::string_view source, bool log /*= true*
 	{
 		//std::string str_mb = CodeCvt::cvt_u8_mb(source);
 
-		if (log)
-			log_warn("字符串过比缓冲区大：", source );
+		if (show_log)
+			log_warn("字符串过比缓冲区大：{}", source);
 
 		size_t sub_size = Sub(source, size - 1);
 

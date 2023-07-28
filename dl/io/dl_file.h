@@ -164,7 +164,7 @@ bool CreateDirectory(std::string_view path);
 * @param[in] path_name 路径名称
 * @note 复制相同文件也会更新，建议使用GetCrc32
 */
-time_t GetFileLastWriteTime(std::string_view path_name);
+time_t GetLastWriteTime(std::string_view path_name);
 
 
 
@@ -190,15 +190,8 @@ std::string GetPathCurrent();
 * @note 这个位置进行文件写入，容易引起误杀，请改用g_factory的接口
 */
 std::string GetPathTemp();
-///**
-//* @brief 返回文件最后修改时间
-//* @param[in] path_name 路径名称
-//*/
-//std::file_time_type GetFileLastWriteTime(std::string_view path_name)
-//{
-//	return last_write_time(path_name);
-//}
-//
+
+
 ////! C++20才有标准化的转换方式s
 //string LastWriteTimeTostring(const std::file_time_type& ftime)
 //{

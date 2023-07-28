@@ -31,7 +31,7 @@ bool StreamInput::Read(void* data, size_t byte_count)
 
 	if (result_head > _buf.size())
 	{
-		log_warn("Read超出了buffer大小！");
+		log_warn0("Read超出了buffer大小！");
 		_head = _buf.size();
 		return false;
 	}

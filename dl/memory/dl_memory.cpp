@@ -21,7 +21,7 @@ Buffer CompressLz4(BufferView unzip, double speed)
 	Buffer ret;
 	ret.resize((size_t)zip_max_size);
 
-	int zip_size = LZ4_compress_fast((char*)unzip.data(), (char*)ret.data(), (int)unzip.data(), zip_max_size, (int)(speed * 65536 + 1));
+	int zip_size = LZ4_compress_fast((char*)unzip.data(), (char*)ret.data(), (int)unzip.size(), zip_max_size, (int)(speed * 65536 + 1));
 	assert(zip_size >= 0);
 	ret.resize((size_t)zip_size);
 

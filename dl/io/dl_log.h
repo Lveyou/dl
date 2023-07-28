@@ -11,7 +11,7 @@
 */
 #pragma once
 
-#include <string_view>
+#include <string>
 #include <iostream>
 #include <source_location>
 #include <stack>
@@ -126,14 +126,14 @@ void log_damage0(std::string_view str, const std::source_location location = std
 #if (DL_PLATFORM == DL_PLATFORM_LINUX)
 void log(std::string_view str);
 
-#define log_pause0 log
-#define log_test0 log
-#define log_info0 log
-#define log_msg0 log
-#define log_notice0 log
-#define log_warn0 log
-#define log_err0 log
-#define log_damage0 log
+#define log_pause0(str) log(str)
+#define log_test0(str) log(str)
+#define log_info0(str) log(str)
+#define log_msg0(str) log(str)
+#define log_notice0(str) log(str)
+#define log_warn0(str) log(str)
+#define log_err0(str) log(str)
+#define log_damage0(str) log(str)
 
 #define log_pause(str, ...) log_pause0(fmt::format(str, __VA_ARGS__))
 #define log_test(str, ...) log_test0(fmt::format(str, __VA_ARGS__))
