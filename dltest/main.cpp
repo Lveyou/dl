@@ -4,12 +4,19 @@
 #include "dl_string.h"
 #include "dl_system.h"
 #include "dl_time.h"
+#include "render/dl_sprite.h"
 
 using namespace dl;
 
+
+gcSprite spr;
+
 void Run()
 {
+	//spr = g_factory
 	//log(std::to_string(g_time->GetFPS()));
+
+	spr->Render();
 }
 
 int main()

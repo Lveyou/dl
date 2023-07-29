@@ -16,6 +16,7 @@
 #include "dl_type.h"
 #include "memory/dl_memory_pool.h"
 #include "math/dl_coor.h"
+#include "math/dl_math.h"
 #include "dl_align.h"
 
 namespace dl
@@ -34,9 +35,14 @@ using UV = std::array<float, 2>;
 
 struct SpriteID
 {
-	std::size_t _idTex;	//!< 纹理下标
-	std::size_t _idRect;//!< 区域下标
+	std::size_t _tex;	//!< 纹理下标
+	std::size_t _rect;//!< 区域下标
 };
+
+inline std::string to_string(const SpriteID& id)
+{
+	return fmt::format("tex: {}, rect: {}", id._tex, id._rect);
+}
 
 class Sprite
 {

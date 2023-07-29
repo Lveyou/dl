@@ -15,6 +15,10 @@
 */
 #pragma once
 
+#include <list>
+#include <cassert>
+
+#include "io/dl_log.h"
 
 constexpr bool OUTPUT_DEBUG = false;
 

@@ -153,7 +153,6 @@ void System::Start(const ParamWindow& param)
 #endif
 	while (!glfwWindowShouldClose(_imp->_window))
 	{
-
 		//g_input->_update();//覆盖旧状态
 		glfwPollEvents();
 
@@ -163,17 +162,17 @@ void System::Start(const ParamWindow& param)
 		if (_funcRun) _funcRun();//帧函数
 		//g_ui->_run(LogicType::RENDER);
 		//-----------------vk------------------
-		//vector<VK::DrawCall> list_dc;
-		//vector<VK::DrawCall> list_dc_translucent;
-		//g_vk->Update(list_dc, list_dc_translucent);
-		//g_vk->Render(_imp->_window, list_dc, list_dc_translucent);
-		////
+		std::vector<VK::DrawCall> list_dc;
+		std::vector<VK::DrawCall> list_dc_translucent;
+		g_vk->Update(list_dc, list_dc_translucent);
+		g_vk->Render(_imp->_window, list_dc, list_dc_translucent);
+		//
 
 		g_time->_sleep();// 延时
 		g_time->_update();//计时
 	}
 	//----------------资源释放------------------------
-	//g_vk->Release();
+	g_vk->Release();
 	//Imp::DeleteEngine();
 	glfwDestroyWindow(_imp->_window);
 	glfwTerminate();

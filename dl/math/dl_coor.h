@@ -7,8 +7,9 @@
 * @author	lveyou
 * @date		21-08-11
 *
+* @note		右手坐标系与3d一致
 * @note		先旋转、再缩放、再平移
-* @note		旋转为顺时针
+* @note		旋转为 +x向+y。从窗口看是顺时针。
 * @note		窗口坐标系也就是世界坐标系
 * @note		根坐标系 将所有顶点 转换到自己。然后传递矩阵到GPU，说明除了根坐标系都不需要变换矩阵
 * @note		GetRoot和ThisToRoot改为非递归形式
