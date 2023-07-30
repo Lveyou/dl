@@ -41,6 +41,8 @@ if (CMAKE_HOST_WIN32)
 include_directories(${CMAKE_SOURCE_DIR}/third/libiconv/include)
 target_link_libraries(${PROJECT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/third/libiconv/lib/libiconvStaticD.lib)
 endif()
+# freetype
+target_link_libraries(${PROJECT_NAME} PRIVATE freetype)
 # openal
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenAL)
 # bullet3

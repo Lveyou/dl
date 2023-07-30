@@ -16,15 +16,38 @@
 
 #include "dl_concept.h"
 #include "io/dl_log.h"
+#include "dl_string.h"
 
 namespace dl::Align
 {
 enum class Direction : int
 {
-	NEGATIVE = -1,
-	ORIGIN = 0,
-	POSITIVE = 1,
+	BACK = -1,
+	ZERO = 0,
+	FRONT = 1,
 	FARTHEST = std::numeric_limits<int>::min()
+};
+
+using Direction2 = std::array<Direction, 2>;
+
+enum class Dir4
+{
+	RIGHT = 0,
+	BOTTOM,
+	LEFT,
+	TOP
+};
+
+enum class Dir8
+{
+	RIGHT = 0,
+	RB,
+	BOTTOM,
+	LB,
+	LEFT,
+	LT,
+	TOP,
+	RT
 };
 
 //! 9方向定义（包含0为中心），以x正轴，朝y轴旋转
@@ -51,12 +74,12 @@ enum class LTRB
 };
 
 //! 水平位置
-enum class Horizontal
-{
-	RIGHT = 1,
-	CENTER = 0,
-	LEFT = -1
-};
+//enum class Horizontal
+//{
+//	RIGHT = 1,
+//	CENTER = 0,
+//	LEFT = -1
+//};
 
 //! 斜角位置（4个点，quad用）
 enum class Corner
@@ -68,31 +91,32 @@ enum class Corner
 };
 
 //! 垂直位置
-enum class Vertical
-{
-	BUTTOM = 1,
-	CENTER = 0,
-	TOP = -1
-};
+//enum class Vertical
+//{
+//	BUTTOM = 1,
+//	CENTER = 0,
+//	TOP = -1
+//};
 
-struct HV
-{
-	Horizontal _h;
-	Vertical _v;
-	HV():
-		_h{ Horizontal::LEFT },
-		_v{ Vertical::TOP }
-	{}
-	HV(Horizontal h, Vertical v) :
-		_h{ h },
-		_v{ v }
-	{}
-
-	static const HV LT;
-	static const HV LC;
-	static const HV BUTTOM;
-	static const HV RT;
-};
+//
+//struct HV
+//{
+//	Horizontal _h;
+//	Vertical _v;
+//	HV():
+//		_h{ Horizontal::LEFT },
+//		_v{ Vertical::TOP }
+//	{}
+//	HV(Horizontal h, Vertical v) :
+//		_h{ h },
+//		_v{ v }
+//	{}
+//
+//	static const HV LT;
+//	static const HV LC;
+//	static const HV BUTTOM;
+//	static const HV RT;
+//};
 
 //const HV HV::LT = { Horizontal::LEFT, Vertical::TOP };
 //const HV HV::LC = { Horizontal::LEFT, Vertical::CENTER };
@@ -126,34 +150,13 @@ struct HV
 * @brief 根据大小和对齐，计算锚点
 * @note 例如{32, 24}居中对齐返回的是{16, 12}
 */
-template<IsSigned T>
-constexpr std::array<T, 2> Size2Anchor(const std::array<T, 2>& size, const HV& hv)
+template<IsSigned T, std::size_t N>
+constexpr std::array<T, N> Size2Anchor(const std::array<T, N>& size, const std::array<Direction, N>& dir)
 {
-	std::array<T, 2> ret;
-	switch (hv._h)
+	std::array<T, N> ret;
+	for (std::size_t i = 0; i < N; ++i)
 	{
-	case Horizontal::CENTER:
-		ret[0] = size[0] / (T)2;
-		break;
-	case Horizontal::RIGHT:
-		ret[0] = size[0];
-		break;
-	default:
-		ret[0] = 0;
-		break;
-	}
-
-	switch (hv._v)
-	{
-	case Vertical::CENTER:
-		ret[1] = size[1] / (T)2;
-		break;
-	case Vertical::BUTTOM:
-		ret[1] = size[1];
-		break;
-	default:
-		ret[1] = 0;
-		break;
+		ret[i] = (size[i] / static_cast<T>(2)) * ((int)dir[i] + 1);
 	}
 	return ret;
 }
@@ -161,30 +164,8 @@ constexpr std::array<T, 2> Size2Anchor(const std::array<T, 2>& size, const HV& h
 /**
 * @brief 锚点（字符串）返回 对齐
 * @param[in] anchor 九个方位center、lt、rt、rb、lb、left、right、top、buttom
-*//*
-Direction Anchor2Direction(std::string_view anchor)
-{
-	if (anchor == "center")
-		return Direction::CENTER;
-	if (anchor == "right")
-		return Direction::RIGHT;
-	if (anchor == "rb")
-		return Direction::RB;
-	if (anchor == "buttom")
-		return Direction::BUTTOM;
-	if (anchor == "lb")
-		return Direction::LB;
-	if (anchor == "left")
-		return Direction::LEFT;
-	if (anchor == "lt")
-		return Direction::LT;
-	if (anchor == "top")
-		return Direction::TOP;
-	if (anchor == "rt")
-		return Direction::RT;
-	log(fmt::format("错误的anchor：{}", anchor));
-	return Direction::CENTER;
-}*/
+*/
+Direction2 Anchor2Direction(std::string_view anchor);
 
 /**
 * @brief 锚点（字符串）返回 偏移
@@ -192,19 +173,7 @@ Direction Anchor2Direction(std::string_view anchor)
 * @ 也可以是 "12, 45"，注意逗号后有个空格，不过也可以没有空格
 * @note 例如{32, 24}居中对齐返回的是{16, 12}
 */
-//Point Anchor2Point(const Size& size, std::string_view anchor)
-//{
-//	if (anchor.empty())
-//		return {};
-//	if (isdigit(anchor[0]))
-//	{//数字直接返回
-//		return toPoint(anchor);
-//	}
-//	//center等，通过计算返回
-//	Direction dir = Anchor2Direction(anchor);
-//	HV hv = Direction2HV(dir);
-//	return Size2Anchor(toPoint(size), hv);
-//}
+Point Anchor2Point(const Size& size, std::string_view anchor);
 
 //-----------------------获取Rect斜角方位-----------------------------
 template<typename T>

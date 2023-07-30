@@ -9,7 +9,11 @@
 */
 #pragma once
 
+#include <string>
+
+#include "dl_type.h"
 #include "base/dl_array_enum.h"
+#include "math/dl_math.h"
 
 namespace dl{
 //! 手柄数量上限
@@ -52,7 +56,7 @@ public:
 	//设置振动
 	void SetVibration(Position lr);
 private:
-	size_t _id;
+	std::size_t _id;
 };
 
 //按键定义，与glfw一致
@@ -292,10 +296,7 @@ public:
 	/**
 	* @brief 返回鼠标位置。限制到窗口范围
 	*/
-	Point GetCursorPosition()
-	{
-		return Each::Limit(_cursorPos, {}, toPoint(g_system->GetWindowSize()));
-	}
+	Point GetCursorPosition();
 
 	/**
 	* @brief 返回鼠标位置，会超出窗口外，特殊情况使用。
@@ -421,6 +422,6 @@ private:
 
 };
 
-Input* g_input;
+extern Input* g_input;
 
 }

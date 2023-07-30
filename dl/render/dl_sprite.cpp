@@ -1,5 +1,6 @@
 #include "render/dl_sprite.h"
 #include "io/dl_input.h"
+#include "render/dl_factory.h"
 
 namespace dl
 {
@@ -11,31 +12,8 @@ void Sprite::Render()
 		//g_factory->SetOrderPickup(_z);
 	}
 
-	//g_factory->
+	g_factory->_render_sprite(this);
 
-	VK::Canvas* canvas = g_vk->GetCanvas(_id[0]);
-	assert(canvas);
-	const SpriteID& id = g_factory->GetImp()->_idTrans;
-
-	if (_id[1] == -1
-		|| !IsColorOne()
-		|| (_id[0] >= id[0]))
-	{	//可能是半透明
-		canvas->_allSpriteTrans.push_back(this);
-	}
-	else
-		canvas->_allSprite.push_back(this);
-}
-
-float Sprite::GetOrder() const
-{
-	return _z;
-}
-
-
-Quad Sprite::GetQuad() const
-{
-	return _quad;
 }
 
 
@@ -122,25 +100,6 @@ bool Sprite::IsPickup()
 	return Math::IsDotInTriangle(pos, Align::GetQuadTriangle0(_quad))
 		|| Math::IsDotInTriangle(pos, Align::GetQuadTriangle1(_quad));
 }
-
-Sprite::Sprite() :
-	_coor(nullptr),
-	_viewport(nullptr),
-	_scissorRect(nullptr),
-	_sampler(0),
-	_ui(false),
-	_bOwnCoor{false}
-{
-
-}
-
-Sprite::~Sprite()
-{
-	if (_bOwnCoor)
-		delete _coor;
-}
-
-
 
 
 //Sprite::Sprite(const Sprite& spr)

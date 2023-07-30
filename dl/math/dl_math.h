@@ -180,7 +180,7 @@ constexpr uint64_t CeilToPow2(uint64_t&& x)
 	DND_ARRAY_POW_LINE(48); DND_ARRAY_POW_LINE(49); DND_ARRAY_POW_LINE(50); DND_ARRAY_POW_LINE(51); DND_ARRAY_POW_LINE(52); DND_ARRAY_POW_LINE(53); DND_ARRAY_POW_LINE(54); DND_ARRAY_POW_LINE(55);
 	DND_ARRAY_POW_LINE(56); DND_ARRAY_POW_LINE(57); DND_ARRAY_POW_LINE(58); DND_ARRAY_POW_LINE(59); DND_ARRAY_POW_LINE(60); DND_ARRAY_POW_LINE(61); DND_ARRAY_POW_LINE(62); DND_ARRAY_POW_LINE(63);
 
-	dl::log("数值过大，超过2^63：" + std::to_string(x));
+	log("数值过大，超过2^63：" + std::to_string(x));
 	return 0;
 }
 #define DND_ARRAY_POW_LINE_32(index) if (x <= ARRAY_POW2_32[index])return ARRAY_POW2_32[index]
@@ -191,7 +191,7 @@ constexpr uint32_t CeilToPow2(uint32_t&& x)
 	DND_ARRAY_POW_LINE_32(16); DND_ARRAY_POW_LINE_32(17); DND_ARRAY_POW_LINE_32(18); DND_ARRAY_POW_LINE_32(19); DND_ARRAY_POW_LINE_32(20); DND_ARRAY_POW_LINE_32(21); DND_ARRAY_POW_LINE_32(22); DND_ARRAY_POW_LINE_32(23);
 	DND_ARRAY_POW_LINE_32(24); DND_ARRAY_POW_LINE_32(25); DND_ARRAY_POW_LINE_32(26); DND_ARRAY_POW_LINE_32(27); DND_ARRAY_POW_LINE_32(28); DND_ARRAY_POW_LINE_32(29); DND_ARRAY_POW_LINE_32(30); DND_ARRAY_POW_LINE_32(31);
 
-	dl::log("数值过大，超过2^31：" + std::to_string(x));
+	log("数值过大，超过2^31：" + std::to_string(x));
 	return 0;
 }
 /**
@@ -451,7 +451,7 @@ constexpr T Align(T x, T align)
 template<IsUnsigned T>
 constexpr T Align(T x, T align)
 {
-	dnd_assert(align != 0);
+	assert(align != 0);
 
 	T ret = align;
 	while (x > ret)
@@ -516,7 +516,7 @@ constexpr float OffsetOrder(float order, int u = 1, int v = 0, int w = 0)
 		* std::numeric_limits<float>::epsilon();
 	if (!is_saturate(ret))
 	{
-		log(fmt::format("order超出范围：{}", ret));
+		log_("order超出范围：{}", ret);
 		return saturate(ret);
 	}
 	return ret;

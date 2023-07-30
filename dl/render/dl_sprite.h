@@ -61,7 +61,7 @@ public:
 	void Render();
 
 	float GetOrder() const { return _z; }
-	Quad GetQuad() const;
+	Quad GetQuad() const { return _quad; }
 	Coor* GetCoor() const { return _coor; }
 
 	/**

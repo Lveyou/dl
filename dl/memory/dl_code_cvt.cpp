@@ -208,6 +208,21 @@ std::string Utf32ToUtf8(std::u32string_view str)
 {
 	return CvtString("UTF-32", "UTF-8", (char*)str.data(), str.size() * sizeof(char32_t));
 }
+
+std::u32string Utf8ToUtf32(std::string_view str)
+{
+	std::string out = CvtString("UTF-8", "UCS-4-INTERNAL", str.data(), str.size());
+	 
+	assert(out.size() % sizeof(char32_t) == 0);// 必须是sizeof(char32_t)的倍数
+	std::u32string ret((char32_t*)out.c_str(), out.size() / sizeof(char32_t));
+	return ret;
+}
+
+std::string WideCharToUtf8(std::wstring_view str)
+{
+	return CvtString("wchar_t", "UTF-8", (char*)str.data(), str.size() * sizeof(wchar_t));
+}
+
 // std::wstring cvt_u8_wc(string_view str)
 // {
 // 	string out = CvtString("UTF-8", "wchar_t", str.data(), str.size());

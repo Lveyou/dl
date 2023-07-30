@@ -18,6 +18,8 @@
 #include "io/dl_log.h"
 #include "render/dl_sprite.h"
 #include "render/dl_actor.h"
+#include "render/dl_font.h"
+#include "render/dl_text.h"
 #include "base/dl_color.h"
 
 namespace dl{
@@ -280,6 +282,8 @@ public:
 	*/
 	void ExportTexture2D();
 	FactoryImp* GetImp() { return _imp; }
+
+	void _render_sprite(Sprite* spr);
 private:
 	Factory();
 	~Factory();
@@ -308,6 +312,6 @@ private:
 
 };
 
-Factory* g_factory;
+extern Factory* g_factory;
 
 }

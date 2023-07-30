@@ -34,8 +34,8 @@ struct GcRefInfo
 template<typename T>
 class GC
 {
-	//template<typename T>
-	//friend class PoolList;
+	template<typename T>
+	friend class PoolList;
 public:
 	GC() :_p(nullptr), _ref(nullptr) {}
 	GC(const GC<T>& b) : _p(b._p), _ref(b._ref) { if (_ref)++_ref->_count; }

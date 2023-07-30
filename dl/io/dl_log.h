@@ -112,6 +112,8 @@ void log_notice0(std::string_view str, const std::source_location location = std
 void log_warn0(std::string_view str, const std::source_location location = std::source_location::current());
 void log_err0(std::string_view str, const std::source_location location = std::source_location::current());
 void log_damage0(std::string_view str, const std::source_location location = std::source_location::current());
+
+#define log_(str, ...) log(fmt::format(str, __VA_ARGS__), std::source_location::current())
 #define log_pause(str, ...) log_pause0(fmt::format(str, __VA_ARGS__), std::source_location::current())
 #define log_test(str, ...) log_test0(fmt::format(str, __VA_ARGS__), std::source_location::current())
 #define log_info(str, ...) log_info0(fmt::format(str, __VA_ARGS__), std::source_location::current())

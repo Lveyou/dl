@@ -66,6 +66,60 @@ std::string CvtRelativePath(std::string path_cur, std::string_view path)
 	}
 	return path_cur + std::string(path.begin() + i, path.end());
 }
+
+bool GetPathAndRes(std::string_view path_root, std::string_view path_name, std::string& path_real, std::string& res_name, std::string_view name /*= ""*/)
+{
+	if (IsRelativePath(path_name))
+	{
+		path_real = fmt::format("{}{}", path_root, path_name);
+		if (name.empty())
+		{
+			res_name = path_name;
+			if (Erase::TailFromLast(res_name, '.'))
+				res_name.pop_back();//去后缀
+			Every::Replace(res_name, '/', '.');//斜杠变.
+		}
+		else
+			res_name = name;
+	}
+	else
+	{
+		if (name.empty())
+		{
+			path_real = path_name;
+			res_name = "error";
+			log_err("绝对路径加载，必须设定资源名字！");
+			return false;
+		}
+		else
+		{
+			path_real = path_name;
+			res_name = name;
+		}
+	}
+	return true;
+}
+
+std::string GetResName(std::string_view path_root, std::string_view path_name)
+{
+	std::string name = std::string{ path_name };
+	auto iter_path = name.find(path_root);
+	if (iter_path != 0)
+	{
+		log_err0("路径错误：" + std::string{ name });
+	}
+	else
+		name.erase(0, path_root.size());
+
+	if (Erase::TailFromLast(name, '.'))//去后缀
+	{
+		name.pop_back();
+	}
+
+	Every::Replace(name, '/', '.');
+	return name;
+}
+
 }
 }
 

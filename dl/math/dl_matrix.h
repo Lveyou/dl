@@ -188,7 +188,7 @@ public:
 
 	void Dump()
 	{
-		log(fmt::format("{:=^32}", fmt::format("Matrix: {}x{}", M, N)));
+		log_("{:=^32}", fmt::format("Matrix: {}x{}", M, N));
 		
 		//所有元素
 		std::array<std::array<std::string, N>, M> str_wh;

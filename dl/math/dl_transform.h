@@ -15,34 +15,32 @@
 * @note		接口顺序为TRS，但变换顺序为SRT
 * @note		我们使用右手坐标系（+Z 指向上方）
 * 
-* @note		向坐标轴的负轴方向看，物体逆时针旋转（与2d一致）
+* @note		从正z向原点看，物体逆时针旋转（与2d一致）
 * 
 * @note		无须对应到CBV，Actor必须变换到世界坐标系，才对应CBV
 * @note		上传之前使用XMMatrixTranspose转置矩阵
 * @note		对于XMMatrix来说，左边为先变换，且 a *= b等价于 a = a * b
 * @note		TODO 以上作废
 * 
-* @note		glm为矩阵右乘法，即与函数调用顺序相反
+* @note		glm为矩阵右乘法，即与函数调用顺序相反（现在不使用glm）
 */
-export module DND.Transform;
+#pragma once
 
-import DND.Std;
-import DND.Type;
-import DND.Matrix;
+#include "dl_matrix.h"
 
-export namespace dnd
+
+namespace dl
 {
 
-constexpr Vector3 AXIS_X = { 1.0f, 0.0f, 0.0f };
-constexpr Vector3 AXIS_Y = { 0.0f, 1.0f, 0.0f };
-constexpr Vector3 AXIS_Z = { 0.0f, 0.0f, 1.0f };
+constexpr Position3 AXIS_X = { 1.0f, 0.0f, 0.0f };
+constexpr Position3 AXIS_Y = { 0.0f, 1.0f, 0.0f };
+constexpr Position3 AXIS_Z = { 0.0f, 0.0f, 1.0f };
 
 /**
 * @brief	3D坐标系
 */
 class Transform
 {
-	friend class TransformImp;
 public:
 	/**
 	* @brief 创建3d变换
@@ -54,23 +52,23 @@ public:
 		return ret;
 	}
 
-	Vector3 GetTranslation() { return _translation; }
-	Vector3 GetRotation() { return _rotation; }
+	Position3 GetTranslation() { return _translation; }
+	Position3 GetRotation() { return _rotation; }
 	Transform* GetParent() { return _parent; }
 
-	void SetTranslation(const Vector3& translation)
+	void SetTranslation(const Position3& translation)
 	{
 		_translation = translation;
 		_bNeedUpdate = true;
 	}
 
-	void SetRotation(const Vector3& rotation)
+	void SetRotation(const Position3& rotation)
 	{
 		_rotation = rotation;
 		_bNeedUpdate = true;
 	}
 
-	void SetScaling(const Vector3& scaling)
+	void SetScaling(const Position3& scaling)
 	{
 		_scaling = scaling;
 		_bNeedUpdate = true;
@@ -78,7 +76,7 @@ public:
 
 	void SetParent(Transform* parent) { _parent = parent; }
 
-	Vector3 ToWorld(const Vector3& pos);
+	Position3 ToWorld(const Position3& pos);
 
 	//! 返回变换矩阵（到父节点）
 	Matrix4 GetMatrix()
@@ -124,9 +122,9 @@ private:
 		_bNeedUpdate{ true }
 	{}
 
-	Vector3 _translation;
-	Vector3 _rotation;
-	Vector3 _scaling;
+	Position3 _translation;
+	Position3 _rotation;
+	Position3 _scaling;
 	Transform* _parent;
 	bool _bNeedUpdate;	//!< 是否需要更新，只有在写入cbv时才计算
 	Matrix4 _mat;//使用时更新

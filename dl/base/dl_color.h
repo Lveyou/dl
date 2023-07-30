@@ -15,7 +15,7 @@
 
 #include "math/dl_random.h"
 #include "base/dl_range_every.h"
-
+#include "dl_type.h"
 
 namespace dl
 {

@@ -64,7 +64,10 @@ constexpr size_t SIZE_BUFFER_STRING_CONVERT = 1024;
 * @param[in] code_page 代码页
 */
 std::string Utf8ToMultiByte(std::string_view str, std::string_view code_page = "");
-
+/**
+* @brief 字符串转换：utf8 -> utf32
+*/
+std::u32string Utf8ToUtf32(std::string_view str);
 
 //---------------------------------本地编码--------------------------------------------
 /**
@@ -78,6 +81,13 @@ std::string MultiByteToUtf8(std::string_view str, std::string_view code_page = "
 * @param[in] code_page 代码页
 */
 std::string MultiByteToUtf8(const char* str, std::string_view code_page = "");
+
+//---------------------------------宽字符--------------------------------------------
+/**
+* @brief 字符串转换：宽字符 -> utf8
+* @param[in] code_page 代码页
+*/
+std::string WideCharToUtf8(std::wstring_view str);
 
 //---------------------------------utf32--------------------------------------------
 /**

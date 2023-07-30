@@ -62,12 +62,19 @@ public:
 			iter = v;
 	}
 
-	std::byte* GetBuffer() const
+	bool IsEmpty() const { return _data.empty(); }
+
+	const std::byte* GetBuffer() const
 	{
-		return (std::byte*)_data.data();
+		return (const std::byte*)_data.data();
 	}
 
 	T* GetData()
+	{
+		return _data.data();
+	}
+	
+	const T* GetData() const
 	{
 		return _data.data();
 	}
@@ -82,9 +89,15 @@ public:
 		return (unsigned)_ptrLine.size();
 	}
 
-	Size GetSize()
+	Size GetSize() const
 	{
 		return { GetWidth(), GetHeight() };
+	}
+	
+	// 由于标准库 size与 length等价，不使用length命令
+	unsigned GetSizeMul() const
+	{
+		return GetWidth() * GetHeight();
 	}
 
 	size_t GetSizeByte()

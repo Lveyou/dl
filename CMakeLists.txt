@@ -2,10 +2,25 @@
 
 project ("dl")
 
+message("------------------解析第三方库------------------")
+message("------------------lz4 压缩库-------------------")
 add_subdirectory ("third/lz4")
+message("------------------fmt 文本格式化库--------------")
 add_subdirectory ("third/fmt")
+message("------------------glfw 窗口库------------------")
 add_subdirectory ("third/glfw")
+message("------------------freetype 字体解析库-----------")
+add_subdirectory ("third/freetype")
+message("------------------openal-soft 音频库-----------")
 add_subdirectory ("third/openal-soft")
+message("------------------bullet3 3d物理引擎库----------")
 add_subdirectory ("third/bullet3")
+
+message("------------------其余库以其他形式链接----------")
+message("------------------nlohmann-json json库---------")
+message("------------------iconv 文本编码转换库-----------")
+message("------------------stb_image 图像解析库----------")
+
+message("------------------解析dl-----------------------")
 add_subdirectory ("dl")
 add_subdirectory ("dltest")

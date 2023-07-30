@@ -12,7 +12,7 @@
 #pragma once
 
 #include <array>
-#include "dl_type_def.h"
+#include <cstdint>
 
 namespace dl
 {
@@ -156,5 +156,7 @@ constexpr std::array<T, N> operator+(const std::array<T, N>& a)
 		ret[i] = +ret[i];
 	return ret;
 }
+
+
 
 }

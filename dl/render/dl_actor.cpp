@@ -2,6 +2,14 @@
 
 #include <btBulletDynamicsCommon.h>
 
+#include "dl_time.h"
+#include "render/dl_model_bone.h"
+#include "vk/dl_vk.h"
+#include "dl_physics.h"
+#include "dl_factory.h"
+#include "dl_factory_imp.h"
+
+
 namespace dl
 {
 
@@ -11,11 +19,11 @@ void Test()
 		btDefaultCollisionConfiguration();
 }
 
-void Actor::Update(real_time dt /*= 0*/)
+void Actor::Update(FloatTime dt /*= 0*/)
 {
 	if (!_boneAnimation)
 	{
-		debug_warn("角色没有蒙皮动画，不需要调用Update！");
+		log_warn0("角色没有蒙皮动画，不需要调用Update！");
 		return;
 	}
 	//更新蒙皮
@@ -39,8 +47,8 @@ void Actor::Render()
 	//--------------------render-------------
 	FactoryImp* imp = g_factory->GetImp();
 
-	dnd_assert(_idModel < imp->_allMulModel.size());
-	vector<Model*>& mul_model = imp->_allMulModel[_idModel];
+	assert(_idModel < imp->_allMulModel.size());
+	std::vector<Model*>& mul_model = imp->_allMulModel[_idModel];
 
 	//ub骨骼id
 	size_t id_bone = _boneAnimation ? _boneAnimation->_id : -1;
@@ -50,7 +58,7 @@ void Actor::Render()
 		VK::PushConstantData* p = g_vk->GetPushConstant(id);
 		if (p == nullptr)
 		{
-			debug_warn("Actor绘制数量过多，多余的将不会绘制！");
+			log_warn0("Actor绘制数量过多，多余的将不会绘制！");
 			return;
 		}
 		p->_model = _trans->GetMatrixToWorld();
@@ -84,14 +92,14 @@ std::string Actor::GetAniName(size_t i)
 	BoneData* bone_data = _boneAnimation->_skinndeData;
 	if (i >= bone_data->_allAnimation.size())
 	{
-		debug_err(format("动画下标越界：{}/{}", i, bone_data->_allAnimation.size()));
+		log_warn("动画下标越界：{}/{}", i, bone_data->_allAnimation.size());
 		return {};
 	}
 	auto iter = bone_data->_allAnimation.begin();
 	advance(iter, i);
 	return iter->first;
 }
-void Actor::SwitchAni(string_view name)
+void Actor::SwitchAni(std::string_view name)
 {
 	if (_no_bone_animation())
 		return;
@@ -107,7 +115,7 @@ std::string Actor::GetAniCurrent()
 
 void Actor::CreateRigidBody()
 {
-	dnd_assert(!_rigidBody);
+	assert(!_rigidBody);
 	_rigidBody = g_physics->CreateRigidBodyDefault(_trans);
 }
 
@@ -122,7 +130,7 @@ bool Actor::_no_bone_animation()
 {
 	if (!_boneAnimation)
 	{
-		debug_err("角色不存在骨骼动画！");
+		log_err0("角色不存在骨骼动画！");
 		return true;
 	}
 	return false;

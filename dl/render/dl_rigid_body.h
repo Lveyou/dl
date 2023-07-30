@@ -1,5 +1,5 @@
 /**
-* @file		DND.RigidBody.ixx
+* @file		dl_rigid_body.h
 * @brief	3d刚体
 *
 *
@@ -9,13 +9,10 @@
 *
 * @note		
 */
-export module DND.RigidBody;
+#pragma once
 
-import DND.Std;
-import DND.Type;
-import DND.Math;
 
-export namespace dnd
+namespace dl
 {
 class RigidBodyImp;
 

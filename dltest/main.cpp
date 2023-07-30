@@ -16,7 +16,7 @@ void Run()
 	//spr = g_factory
 	//log(std::to_string(g_time->GetFPS()));
 
-	spr->Render();
+	//spr->Render();
 }
 
 int main()

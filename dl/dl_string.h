@@ -22,15 +22,30 @@
 #include <string>
 #include <system_error>
 
-#include <fmt/core.h>
+#include <fmt/format.h>
 
 #include "memory/dl_code_cvt.h"
 #include "dl_range.h"
 #include "dl_algorithm.h"
 #include "io/dl_log.h"
+#include "base/dl_type_def.h"
 
 namespace dl
 {
+
+//-----------------------------字符串连接-------------------
+inline std::string& operator+=(std::string a, std::string_view b)
+{
+	a.append(b);
+	return a;
+}
+
+inline std::string operator+(std::string a, std::string_view b)
+{
+	std::string ret = a;
+	return ret += b;
+}
+
 /**
 * @brief array通用to_string
 */
@@ -116,6 +131,25 @@ std::string to_string(const std::array<std::byte, N>& buf, bool add_tag = false)
 
 namespace String
 { 
+
+
+/**
+* @brief 字符串 -> Point
+*/
+template<std::size_t N>
+std::array<int, N> toPoint(std::string_view str)
+{
+	std::vector<std::string> vec;
+	split(std::string(str), ',', vec);
+	assert(vec.size() == N);
+	return { stoi(vec[0]), stoi(vec[1]) };
+}
+
+inline Point2 toPoint2(std::string_view str)
+{
+	return toPoint<2>(str);
+}
+
 /**
 * @brief 返回不能作为文件名的字符
 */
@@ -335,51 +369,20 @@ inline bool IsRelativePath(std::string_view path_name)
 	return true;
 }
 
-//
-///**
-//* @brief 返回真实路径、资源名
-//* @param[in] path_root 资源根目录
-//* @param[in] path_name 绝对路径 或 资源路径
-//* @param[out] path_real 文件路径（可直接加载）
-//* @param[out] res_name 资源名
-//* @param[in] name 手动命名
-//* @note 由路径斜杠变为点（.），因为斜杠不能作为文件夹名称
-//*/
-//bool GetPathAndRes(
-//	std::string_view path_root, std::string_view path_name,
-//	std::string& path_real, std::string& res_name,
-//	std::string_view name = "")
-//{
-//	if (IsRelativePath(path_name))
-//	{
-//		path_real = fmt::format("{}{}", path_root, path_name);
-//		if (name.empty())
-//		{
-//			res_name = path_name;
-//			if (Erase::TailFromLast(res_name, '.'))
-//				res_name.pop_back();//去后缀
-//			Every::Replace(res_name, '/', '.');//斜杠变.
-//		}
-//		else
-//			res_name = name;
-//	}
-//	else
-//	{
-//		if (name.empty())
-//		{
-//			path_real = path_name;
-//			res_name = "error";
-//			log_err("绝对路径加载，必须设定资源名字！");
-//			return false;
-//		}
-//		else
-//		{
-//			path_real = path_name;
-//			res_name = name;
-//		}
-//	}
-//	return true;
-//}
+
+/**
+* @brief 返回真实路径、资源名
+* @param[in] path_root 资源根目录
+* @param[in] path_name 绝对路径 或 资源路径
+* @param[out] path_real 文件路径（可直接加载）
+* @param[out] res_name 资源名
+* @param[in] name 手动命名
+* @note 由路径斜杠变为点（.），因为斜杠不能作为文件夹名称
+*/
+bool GetPathAndRes(
+	std::string_view path_root, std::string_view path_name,
+	std::string& path_real, std::string& res_name,
+	std::string_view name = "");
 
 
 /**
@@ -387,27 +390,9 @@ inline bool IsRelativePath(std::string_view path_name)
 * @param[in] path_root 资源根目录
 * @param[in] path_name 完整相对路径
 */
-//std::string GetResName(
-//	std::string_view path_root,
-//	std::string_view path_name)
-//{
-//	std::string name = std::string{ path_name };
-//	auto iter_path = name.find(path_root);
-//	if (iter_path != 0)
-//	{
-//		log_err("路径错误：" + std::string{ name });
-//	}
-//	else
-//		name.erase(0, path_root.size());
-//
-//	if (Erase::TailFromLast(name, '.'))//去后缀
-//	{
-//		name.pop_back();
-//	}
-//
-//	Every::Replace(name, '/', '.');
-//	return name;
-//}
+std::string GetResName(
+	std::string_view path_root,
+	std::string_view path_name);
 
 
 /**
@@ -419,8 +404,8 @@ inline bool IsRelativePath(std::string_view path_name)
 std::string CvtRelativePath(std::string path_cur, std::string_view path);
 
 /**
-	* @brief 路径斜杠统一为/
-	* @param[in] path 路径
+* @brief 路径斜杠统一为/
+* @param[in] path 路径
 */
 inline void CvtPathSlash(std::string& path)
 {
