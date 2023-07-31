@@ -9,9 +9,19 @@
 *
 */
 #pragma once
+
+#include <vector>
+#include <string>
+#include <cassert>
+
 #include <ft2build.h>
 #include FT_FREETYPE_H
 #include FT_STROKER_H
+
+#include "io/dl_log.h"
+#include "memory/dl_code_cvt.h"
+#include "dl_font.h"
+#include "base/dl_color.h"
 
 namespace dl
 { 
@@ -113,7 +123,7 @@ public:
 		auto fn_debug = [&](std::string_view str)
 		{
 			log_err("{}：{}，{}，{}，{}",
-				str, info._font, to_string(info._ch), info._size, info._outline);
+				str, info._font, std::to_string(info._ch), info._size, info._outline);
 		};
 
 		if (info._font >= _vecFace.size())
@@ -215,8 +225,8 @@ public:
 
 
 		//分配图像内存，以0颜色
-		Image* img_outline = Img::Create({ img_w ,img_h }, ColorDef::NONE);
-		Image* img = Img::Create({ img_w ,img_h }, ColorDef::NONE);
+		Image* img_outline = createImage({ img_w ,img_h }, ColorDef::NONE);
+		Image* img = createImage({ img_w ,img_h }, ColorDef::NONE);
 
 		//这里取得image buffer指针来赋值
 		uint32_t* p_lock = img_outline->GetData();
@@ -276,6 +286,6 @@ private:
 	std::vector<FT_Face> _vecFace;
 };
 
-FreeType* g_freetype;
+extern FreeType* g_freetype;
 
 }

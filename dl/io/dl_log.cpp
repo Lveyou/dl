@@ -122,9 +122,10 @@ void log(std::string_view str, const std::source_location location /*= std::sour
 	if (setting._bSourceLocation)
 	{
 		SetColorTime();
-		std::string s = fmt::format("{}({})",
+		// 此种格式才能在vs里跳转
+		std::string s = fmt::format("{}({}):",
 			location.file_name(), location.line());
-		Output(fmt::format("{:_<32}", s));
+		Output(fmt::format("{:.<48}", s));
 	}
 	// 时间戳
 	if (setting._bTimeStamp)
@@ -136,16 +137,25 @@ void log(std::string_view str, const std::source_location location /*= std::sour
 	
 	// 等级、函数名、内容
 	SetLevelColor(setting._level);
+	bool short_str = str.size() < 48;
 	std::string s;
-	s += fmt::format("|{: <7}", LogSystem::Level2String(setting._level));
-	s += fmt::format("|{:<48}", str);
+	s += fmt::format("|{:<7}", LogSystem::Level2String(setting._level));
+	if(short_str)
+		s += fmt::format("|{:<48}", str);
+	else
+		s += fmt::format("|{:.^48}", "");
 	{
 		std::string s1 = location.function_name();
 		using namespace std::literals;
+		if (Erase::TailFromLast(s1, '('))
+			s1.pop_back();
 		Erase::AllSub(s1, "void"s);
 		Erase::AllSub(s1, "__cdecl"s);
-		s += fmt::format("|{:_^24}", s1);
+		s += fmt::format("|{:^48}", s1);
 	}
+	// 长字符串单独输出到一行
+	if (!short_str)
+		s += fmt::format("\n\n\t{:<48}\n", str);
 	Output(s);
 	OutputEndl();
 	// 堆栈信息

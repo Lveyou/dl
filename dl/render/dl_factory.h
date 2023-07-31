@@ -38,7 +38,7 @@ class Camera;
 class Factory
 {
 	friend class System;
-	friend class Imp;
+	friend class Engine;
 public:
 	/**
 	* @brief 设置 各种路径

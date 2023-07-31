@@ -256,10 +256,6 @@ public:
 		};
 		_init(window);
 	}
-	void InitSecond()
-	{
-		//_create_descriptor_sets();
-	}
 
 	/**
 	* @brief 创建shader模块
@@ -802,7 +798,7 @@ public:
 			std::vector<VkFormat> formatsBGR = { VK_FORMAT_B8G8R8A8_SRGB, VK_FORMAT_B8G8R8A8_UNORM, VK_FORMAT_B8G8R8A8_SNORM };
 			color_bgr = (std::find(formatsBGR.begin(), formatsBGR.end(), _formatSwapChainImage) != formatsBGR.end());
 		}
-		Image* image = Img::Create({ width, height }, ColorDef::CYAN);
+		Image* image = createImage({ width, height }, ColorDef::CYAN);
 		uint32_t* p = image->GetData();
 		//复制像素（a通道并未填充，需要自己赋ff）
 		for (uint32_t y = 0; y < height; y++)
@@ -824,7 +820,7 @@ public:
 			}
 			data += sub_res_layout.rowPitch;
 		}
-		Img::Save(image, path_name);
+		saveImage(image, path_name);
 		delete image;
 
 		//清理资源
@@ -973,7 +969,7 @@ public:
 		vkMapMemory(_device, dstImageMemory, 0, VK_WHOLE_SIZE, 0, (void**)&data);
 		data += sub_res_layout.offset;
 
-		Image* image = Img::Create({ width, height }, ColorDef::CYAN);
+		Image* image = createImage({ width, height }, ColorDef::CYAN);
 		uint32_t* p = image->GetData();
 		//复制像素（a通道并未填充，需要自己赋ff）
 		for (uint32_t y = 0; y < height; y++)
@@ -987,7 +983,7 @@ public:
 			}
 			data += sub_res_layout.rowPitch;
 		}
-		Img::Save(image, path_name);
+		saveImage(image, path_name);
 		delete image;
 
 		//清理资源
@@ -1196,7 +1192,7 @@ private:
 		_create_sync_objects();
 
 		//创建默认3d管线贴图
-		Image* image = Img::Create({ 32, 32 }, ColorDef::GRAY);
+		Image* image = createImage({ 32, 32 }, ColorDef::GRAY);
 		size_t id = CreateTextureReal(image, true);
 		assert(id == 0);
 		_mapPath2Texture[""] = 0;

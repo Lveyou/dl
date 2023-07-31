@@ -5,6 +5,8 @@
 #include "dl_system.h"
 #include "dl_time.h"
 #include "render/dl_sprite.h"
+#include "render/dl_factory.h"
+#include "dl_engine.h"
 
 using namespace dl;
 
@@ -15,13 +17,14 @@ void Run()
 {
 	//spr = g_factory
 	//log(std::to_string(g_time->GetFPS()));
-
+	spr = g_factory->CreateSpriteDefault();
+	spr->Render();
 	//spr->Render();
 }
 
 int main()
 {
-	InitEngine();
+	Engine::Init();
 
 	log("hello dl!");
 	log("中文");
@@ -38,6 +41,6 @@ int main()
 	g_system->SetFuncRun(Run);
 	g_system->Start();
 
-	ReleaseEngine();
+	Engine::Release();
 	return 0;
 }

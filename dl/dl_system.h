@@ -18,8 +18,6 @@
 
 namespace dl
 {
-void InitEngine();
-void ReleaseEngine();
 
 struct ParamWindow
 {

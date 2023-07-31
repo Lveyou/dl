@@ -98,8 +98,6 @@ Buffer File::GetBuffer(std::string_view path_name)
 void File::GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 	std::string_view regex, bool recursion)
 {
-	//构造path后是wstring，最后返回再转为utf-8
-
 	using directory_iterator = std::filesystem::directory_iterator;
 	std::list<directory_iterator> vec_path;
 

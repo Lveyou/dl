@@ -12,27 +12,14 @@
 #include "dl_time.h"
 #include "vk/dl_vk.h"
 #include "io/dl_json.h"
+#include "render/dl_factory.h"
+#include "io/dl_input.h"
+#include "render/dl_physics.h"
 
 namespace dl
 {
-System* g_system = nullptr;
+System* g_system;
 
-void InitEngine()
-{
-#if (DL_PLATFORM == DL_PLATFORM_WIN32)
-	system("chcp 65001");
-#endif
-	g_log = new LogSystem;
-	g_time = new Time;
-	g_system = new System;
-}
-
-void ReleaseEngine()
-{
-	delete g_system;
-	delete g_time;
-	delete g_log;
-}
 
 class SystemImp
 {
@@ -125,8 +112,6 @@ void System::Start(const ParamWindow& param)
 		return;
 	}
 	//SetWindowCenter();
-	//按键依赖于glfw窗口句柄
-	//g_input = new Input;
 
 	//设置大小变化回调
 	glfwSetFramebufferSizeCallback(_imp->_window, CallbackFrameBufferResize);
@@ -140,23 +125,22 @@ void System::Start(const ParamWindow& param)
 	glfwSetMouseButtonCallback(_imp->_window, CallbackMouseButton);
 	//------------------创建VK------------------------
 	g_vk = new VK(_imp->_window);
-	//g_factory->_init_path();
-	//g_factory->_init_defualt_res();
+	g_factory->_init_path();
+	g_factory->_init_defualt_res();
 	//g_audio->_init_path();
 	//g_ui->_resize(param._size);//初始化ui大小
 	if (_funcInit) _funcInit();//初始化函数
-	//g_factory->_save_cache();
-	//g_vk->InitSecond();//依赖用户加载的资源
+	g_factory->_save_cache();
 	//-----------------游戏循环-----------------------
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 	timeBeginPeriod(1);
 #endif
 	while (!glfwWindowShouldClose(_imp->_window))
 	{
-		//g_input->_update();//覆盖旧状态
+		g_input->_update();//覆盖旧状态
 		glfwPollEvents();
 
-		//g_physics->Update();//计算物理
+		g_physics->Update();//计算物理
 
 		//g_ui->_run(LogicType::UPDATE);
 		if (_funcRun) _funcRun();//帧函数
@@ -173,7 +157,7 @@ void System::Start(const ParamWindow& param)
 	}
 	//----------------资源释放------------------------
 	g_vk->Release();
-	//Imp::DeleteEngine();
+	delete g_vk;
 	glfwDestroyWindow(_imp->_window);
 	glfwTerminate();
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)

@@ -37,6 +37,14 @@ struct SpriteID
 {
 	std::size_t _tex;	//!< 纹理下标
 	std::size_t _rect;//!< 区域下标
+	SpriteID() :
+		_tex{},
+		_rect{}
+	{}
+	SpriteID(std::size_t tex, std::size_t rect) :
+		_tex{ tex },
+		_rect{ rect }
+	{}
 };
 
 inline std::string to_string(const SpriteID& id)

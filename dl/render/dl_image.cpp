@@ -11,16 +11,15 @@
 
 namespace dl
 {
-namespace Img
-{
-dl::Image* Create(const Size& size, const Color& col)
+
+dl::Image* createImage(const Size& size, const Color& col)
 {
 	Image* ret = new Image(size);
 	ret->Fill(RGBA::Create(col));
 	return ret;
 }
 
-dl::Image* Create(std::string_view path_name)
+dl::Image* createImage(std::string_view path_name)
 {
 	int texWidth, texHeight, texChannels;
 	stbi_uc* pixels = stbi_load(std::string{ path_name }.c_str(),
@@ -37,13 +36,18 @@ dl::Image* Create(std::string_view path_name)
 	return ret;
 }
 
-bool Save(const Image* img, std::string_view path_name)
+bool saveImage(const Image* img, std::string_view path_name)
 {
 	return stbi_write_png(std::string{ path_name }.c_str(),
 		img->GetWidth(), img->GetHeight(),
 		4, img->GetBuffer(), 0);
 }
 
+
+
+
+namespace Img
+{
 void CalcLeastRect(const Image* img, RectU& rect)
 {
 	using namespace Align;

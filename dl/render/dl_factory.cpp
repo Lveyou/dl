@@ -506,8 +506,9 @@ void Factory::_init_path()
 {
 	if (!_bSetPath)
 	{
-		_strPathBinary = "binary/";
-		_bSetPath = true;
+		SetPath();
+		/*_strPathBinary = "binary/";
+		_bSetPath = true;*/
 	}
 
 	File::CreateDirectory(GetPathTemp());
@@ -671,7 +672,7 @@ bool FactoryImp::_reg_image(Image* image, size_t& id_tex, RectU& rect)
 		id_tex = _numTexStatic + _allTexPack.size();
 		_allTexPack.emplace_back(tex_pack);
 
-		Image* image_big = Img::Create(SIZE_TEXTURE_2D_SIZE, ColorDef::BLUE);
+		Image* image_big = createImage(SIZE_TEXTURE_2D_SIZE, ColorDef::BLUE);
 		g_vk->CreateCanvas(id_tex, image_big);
 		delete image_big;
 	}
@@ -708,7 +709,7 @@ void Factory::_load_sprite()
 			for (size_t i = 0; i != tex_size; ++i)
 			{
 				std::string tex_path = PATH_CACHE + to_string(i) + ".png";
-				Image* image_big = Img::Create(tex_path);
+				Image* image_big = createImage(tex_path);
 				if (image_big == nullptr)
 				{
 					log_err("纹理加载失败：{}", tex_path);
@@ -735,7 +736,7 @@ void Factory::_load_sprite()
 	{
 		log_("开始加载文件：{}", path_name);
 		//0.image
-		Image* image = Img::Create(path_name);
+		Image* image = createImage(path_name);
 		if (!image)
 			continue;
 		//1.meta
@@ -867,7 +868,7 @@ void Factory::_load_sprite()
 	for (auto& iter : all_snt)
 	{
 		//整个大图
-		Image* image_big = Img::Create(SIZE_TEXTURE_2D_SIZE, ColorDef::PURPLE);
+		Image* image_big = createImage(SIZE_TEXTURE_2D_SIZE, ColorDef::PURPLE);
 		size_t id_rect = 0;
 		for (FactoryImp::SheetNodeTarget& snt : iter)
 		{
@@ -875,7 +876,7 @@ void Factory::_load_sprite()
 			bool b_reg_special = false;//是否以特殊精灵创建
 			if (snt._sheetNode._pathName == ":")
 			{//纯色精灵
-				image = Img::Create(SIZE_SPRITE_DEFAULT, ColorDef::WHITE);
+				image = createImage(SIZE_SPRITE_DEFAULT, ColorDef::WHITE);
 				b_reg_special = true;
 				if (index_special == 0)
 				{//第一个为不透明纯色
@@ -889,7 +890,7 @@ void Factory::_load_sprite()
 			}
 			else
 			{
-				image = Img::Create(snt._sheetNode._pathName);
+				image = createImage(snt._sheetNode._pathName);
 			}
 			assert(image);
 			//加入到大图
@@ -923,7 +924,7 @@ void Factory::_load_sprite()
 			delete image;
 			++id_rect;
 		}
-		Img::Save(image_big, PATH_CACHE + to_string(id_tex) + ".png");
+		saveImage(image_big, PATH_CACHE + to_string(id_tex) + ".png");
 		//创建vk资源
 		g_vk->CreateCanvas(id_tex, image_big);
 		delete image_big;

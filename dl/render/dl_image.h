@@ -23,6 +23,24 @@ namespace dl{
 
 using Image = Vector2<uint32_t>;
 
+/**
+* @brief 创建图像
+* @param[in] size 大小
+* @param[in] color 颜色
+*/
+Image* createImage(const Size& size, const Color& col);
+/**
+* @brief 创建图像
+* @param[in] path_name 路径
+* @retval 用户需要使用delete释放获得的指针，除非失败返回了nullptr。
+*/
+Image* createImage(std::string_view path_name);
+
+/**
+* @brief 保存到图像
+*/
+bool saveImage(const Image* img, std::string_view path_name);
+
 namespace Img
 {
 /**
@@ -42,24 +60,6 @@ inline bool IsSupportFormat(std::string_view str, bool read)
 	return read ? Any::Equal(ARRAY_READ, str) : Any::Equal(ARRAY_WRITE, str);
 }
 
-
-/**
-* @brief 创建图像
-* @param[in] size 大小
-* @param[in] color 颜色
-*/
-Image* Create(const Size& size, const Color& col);
-/**
-* @brief 创建图像
-* @param[in] path_name 路径
-* @retval 用户需要使用delete释放获得的指针，除非失败返回了nullptr。
-*/
-Image* Create(std::string_view path_name);
-
-/**
-* @brief 保存到图像
-*/
-bool Save(const Image* img, std::string_view path_name);
 
 
 /**

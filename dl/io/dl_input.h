@@ -15,6 +15,8 @@
 #include "base/dl_array_enum.h"
 #include "math/dl_math.h"
 
+#undef DELETE
+
 namespace dl{
 //! 手柄数量上限
 constexpr size_t NUM_MAX_GAME_PAD = 4;

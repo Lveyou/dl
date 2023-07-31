@@ -2602,7 +2602,7 @@ size_t VK::CreateTexture(std::string_view path_name)
 		return iter->second;
 	}
 
-	Image* image = Img::Create(str);
+	Image* image = createImage(str);
 	if (!image)
 		return 0;
 	size_t ret = CreateTextureReal(image, true);
