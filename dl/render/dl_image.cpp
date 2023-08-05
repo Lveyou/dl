@@ -153,13 +153,13 @@ void AddImageRect(Image* img_tar, const Image* img_src, const RectU& rect, const
 	assert(img_tar && img_src);
 	if (!img_src || !img_src->IsEmpty())
 	{
-		log_err("传入img无效！");
+		log_err0("传入img无效！");
 		return;
 	}
 
 	if (!Math::IsRectInSize(rect, img_src->GetSize()))
 	{
-		log_err("源图像区域无效！");
+		log_err0("源图像区域无效！");
 		return;
 	}
 
@@ -169,7 +169,7 @@ void AddImageRect(Image* img_tar, const Image* img_src, const RectU& rect, const
 	if ((tar_xy[0] + s_size[0] > img_tar->GetWidth())
 		|| (tar_xy[1] + s_size[1] > img_tar->GetHeight()))
 	{
-		log_err("目标图像过小！");
+		log_err0("目标图像过小！");
 		return;
 	}
 

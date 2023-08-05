@@ -1,14 +1,15 @@
 #include "dl_engine.h"
 
+#include "dl_platform.h"
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 #define WIN32_LEAN_AND_MEAN
 #include <Windows.h>
 #endif
-#include "render\dl_free_type.h"
-#include "render\dl_factory.h"
-#include "render\dl_physics.h"
+#include "render/dl_free_type.h"
+#include "render/dl_factory.h"
+#include "render/dl_physics.h"
 #include "dl_time.h"
-#include "io\dl_input.h"
+#include "io/dl_input.h"
 #include "dl_system.h"
 
 

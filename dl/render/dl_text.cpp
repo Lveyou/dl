@@ -132,7 +132,7 @@ void Text::_set_string(const std::string* str, const std::u32string* p_str_utf)
 	if (str == nullptr
 		&& p_str_utf == nullptr)
 	{
-		log_err("参数不能同时为空！");
+		log_err0("参数不能同时为空！");
 		return;
 	}
 
@@ -206,7 +206,7 @@ void Text::_set_string(const std::string* str, const std::u32string* p_str_utf)
 	{
 		if (CodeCvt::Utf8::Check(_str.c_str()) == 0)
 		{
-			log_err("字符串不是u8编码！");
+			log_err0("字符串不是u8编码！");
 
 			std::string str_u8 = CodeCvt::MultiByteToUtf8(_str.c_str());
 			str_utf = CodeCvt::Utf8ToUtf32(str_u8);
@@ -244,7 +244,7 @@ void Text::_set_string(const std::string* str, const std::u32string* p_str_utf)
 			if (iter == 0)
 			{
 				if (iter != str_utf.back())
-					log_warn("空字符出现在非尾部！");
+					log_warn0("空字符出现在非尾部！");
 				break;
 			}
 
@@ -265,7 +265,7 @@ void Text::_set_string(const std::string* str, const std::u32string* p_str_utf)
 					//分长度处理
 					if (str_flag.empty())
 					{
-						log_err("空标签");
+						log_err0("空标签");
 					}
 					else if (str_flag.size() == 1)
 					{
@@ -368,7 +368,7 @@ void Text::_set_string(const std::string* str, const std::u32string* p_str_utf)
 					str_flag.push_back(ch);//TODO utf_char转wchar_t
 				break;
 			default:
-				log_err("错误的标签！");
+				log_err0("错误的标签！");
 				break;
 			}
 		}
@@ -381,7 +381,7 @@ void Text::_set_string(const std::string* str, const std::u32string* p_str_utf)
 			if (iter == 0)
 			{
 				if (iter != str_utf.back())
-					log_warn("空字符出现在非尾部！");
+					log_warn0("空字符出现在非尾部！");
 				break;;
 			}
 
@@ -571,15 +571,15 @@ void Text::_update_layout()
 
 bool Text::_is_char_can_first(char ch)
 {
+	// && ch != '，'
+	// && ch != '。'
+	// && ch != '！'
+	// && ch != '？'
 	return  !ispunct(ch)
 		|| (ch != ','
 			&& ch != '.'
 			&& ch != '!'
-			&& ch != '?'
-			&& ch != '，'
-			&& ch != '。'
-			&& ch != '！'
-			&& ch != '？');
+			&& ch != '?');
 }
 
 void Text::Render()

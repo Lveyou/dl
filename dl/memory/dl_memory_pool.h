@@ -34,7 +34,7 @@ struct GcRefInfo
 template<typename T>
 class GC
 {
-	template<typename T>
+	template<typename TT>
 	friend class PoolList;
 public:
 	GC() :_p(nullptr), _ref(nullptr) {}

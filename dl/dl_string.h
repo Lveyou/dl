@@ -34,13 +34,13 @@ namespace dl
 {
 
 //-----------------------------字符串连接-------------------
-inline std::string& operator+=(std::string a, std::string_view b)
+inline std::string& operator+=(std::string& a, std::string_view b)
 {
 	a.append(b);
 	return a;
 }
 
-inline std::string operator+(std::string a, std::string_view b)
+inline std::string operator+(const std::string& a, std::string_view b)
 {
 	std::string ret = a;
 	return ret += b;

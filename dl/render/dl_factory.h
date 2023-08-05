@@ -13,6 +13,7 @@
 #pragma once
 
 #include <unordered_map>
+#include <optional>
 
 #include "dl_type.h"
 #include "io/dl_log.h"
@@ -22,7 +23,8 @@
 #include "render/dl_text.h"
 #include "base/dl_color.h"
 
-namespace dl{
+namespace dl
+{
 
 constexpr Size SIZE_SPRITE_DEFAULT = { 32, 32 };
 constexpr std::string_view STR_PATH_2D = "2d/";

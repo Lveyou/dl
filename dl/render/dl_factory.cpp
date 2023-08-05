@@ -107,7 +107,7 @@ void Factory::LoadModel(std::string_view path_name, std::string_view name)
 		for (ModelObject* model_object : mul_model_object)
 		{//资源名+id
 			//文件名
-			std::string file_name = format("{}#{}", res_name, i);
+			std::string file_name = fmt::format("{}#{}", res_name, i);
 			//model文件
 			const std::string PATH_CACHE = GetPathBinary3D();
 			std::string path_child = PATH_CACHE + file_name + ".model";
@@ -257,7 +257,7 @@ Size Factory::GetSpriteTexSize(gcSprite& spr)
 	FactoryImp::SpriteInfo* spr_info = _imp->_get_sprite_info(spr_id);
 	if (!spr_info)
 	{
-		log_err("返回精灵信息失败！");
+		log_err0("返回精灵信息失败！");
 		return Math::CastU(SIZE_DEFAULT_SPRITE);
 	}
 	return Align::GetSize(spr_info->_rect);
@@ -669,7 +669,7 @@ bool FactoryImp::_reg_image(Image* image, size_t& id_tex, RectU& rect)
 		tex_pack.Reset({ SIZE_TEXTURE_2D, SIZE_TEXTURE_2D });
 		if (!tex_pack.Add(image->GetSize(), rect))
 		{
-			log_err("注册图像失败！可能是图像太大。需要小于SIZE_TEXTURE_2D。");
+			log_err0("注册图像失败！可能是图像太大。需要小于SIZE_TEXTURE_2D。");
 			return false;
 		}
 		id_tex = _numTexStatic + _allTexPack.size();

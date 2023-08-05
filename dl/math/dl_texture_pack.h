@@ -143,12 +143,14 @@ public:
 		std::multimap<unsigned, RectU> map_remain;
 		//初始空间
 		map_remain.insert( { _size[1], createRectU(_size) });
-		//按面积大小排序
-		stable_sort(all_box.begin(), all_box.end(), [&](const T& box0, const T& box1)
+
+		//按面积大小排序（list的sort本身就是稳定的）
+		all_box.sort([get_size](const T& box0, const T& box1)
 			{
 				return Accumulate::Mul(get_size(box0))
 				 > Accumulate::Mul(get_size(box1));
 			});
+
 		for (auto iter = all_box.begin(); iter != all_box.end();)
 		{
 			//获取大小

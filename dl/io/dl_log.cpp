@@ -242,6 +242,16 @@ void log(std::string_view str)
 {
 	std::cout << str << std::endl;
 }
+
+void log_err0(const std::exception& e)
+{
+	if (g_log->IsLevelLimit(LogSystem::Level::ERR))
+		return;
+	g_log->PushLevel(LogSystem::Level::ERR);
+	log("捕获到C++异常：" + CodeCvt::MultiByteToUtf8(e.what()));
+	g_log->Pop();
+}
+
 #endif
 
 

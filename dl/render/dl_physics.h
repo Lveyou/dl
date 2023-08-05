@@ -76,7 +76,7 @@ public:
 	{
 		if (shape_id >= _allShape.size())
 		{
-			log_err("shape id越界！");
+			log_err0("shape id越界！");
 			return nullptr;
 		}
 		RigidBody* ret = new RigidBody;

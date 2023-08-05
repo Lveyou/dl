@@ -169,6 +169,9 @@ void log(std::string_view str);
 #define log_err0(str) log(str)
 #define log_damage0(str) log(str)
 
+void log_err0(const std::exception& e);
+
+#define log_(str, ...) log(fmt::format(str, __VA_ARGS__))
 #define log_pause(str, ...) log_pause0(fmt::format(str, __VA_ARGS__))
 #define log_test(str, ...) log_test0(fmt::format(str, __VA_ARGS__))
 #define log_info(str, ...) log_info0(fmt::format(str, __VA_ARGS__))
