@@ -96,16 +96,7 @@ void SetLevelColor(LogSystem::Level level)
 	}
 }
 /**
-	* @brief 设置控制台空格颜色
-*/
-void SetColorBlank()
-{
-	SetConsoleTextAttribute(g_log_handle,
-		FOREGROUND_INTENSITY |
-		BACKGROUND_INTENSITY);
-}
-/**
-	* @brief 设置控制台 时间戳颜色
+* @brief 设置控制台 时间戳颜色
 */
 void SetColorTime()
 {
@@ -113,6 +104,16 @@ void SetColorTime()
 		BACKGROUND_GREEN | BACKGROUND_RED | BACKGROUND_BLUE |
 		BACKGROUND_INTENSITY |
 		FOREGROUND_INTENSITY);
+}
+/**
+* @brief 设置控制台空格颜色
+*/
+void SetColorBlank()
+{
+	SetColorTime();
+	//SetConsoleTextAttribute(g_log_handle,
+	//	FOREGROUND_INTENSITY);
+	//	//BACKGROUND_INTENSITY);
 }
 
 void log_imp(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
@@ -158,6 +159,7 @@ void log_imp(std::string_view str, const std::source_location location /*= std::
 	if (!short_str)
 		s += fmt::format("\n\n\t{:<48}\n", str);
 	Output(s);
+	SetColorBlank();
 	OutputEndl();
 	// 堆栈信息
 	if (setting._bStackTrace)

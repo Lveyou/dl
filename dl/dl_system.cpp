@@ -166,6 +166,48 @@ void System::Start(const ParamWindow& param)
 }
 
 
+void System::Start(std::string_view json_window, std::string_view json_path)
+{
+	auto fn_load_path = [&](){
+		if (json_window.empty())
+			return;
+		json j = Json::Parse(json_path);
+		if (j.is_null())
+			return;
+		
+		//g_factory->SetPath(j["image"], j["model"], j["binary"], j["temp"]);
+		//删除输出目录
+		bool delete_binary = false;
+		bool delete_2d = false;
+		bool delete_3d = false;
+		Json::Get(j, "delete_binary", delete_binary);
+		Json::Get(j, "delete_2d", delete_2d);
+		Json::Get(j, "delete_3d", delete_3d);
+		//g_factory->DeleteBinary(delete_binary, delete_2d, delete_3d);
+
+		//g_audio->SetPath(j["audio"]);
+	};
+
+	ParamWindow param_window;
+	auto fn_load_window = [&]() {
+		if (json_window.empty())
+			return;
+		json j = Json::Parse(json_path);
+		if (j.is_null())
+			return;
+		
+		Json::Get(j, "title", param_window._strTitle);
+		Json::Get(j, "size", param_window._size);
+		
+	};
+
+	fn_load_path(); 
+	fn_load_path();
+
+	Start(param_window);
+}
+
+
 void System::SetCursorPosition(Point xy)
 {
 	glfwSetCursorPos(_imp->_window, xy[0], xy[1]);
@@ -235,48 +277,6 @@ const RenderInfo3D& System::GetRenderInfo3D()
 void System::ScreenShot(std::string_view path_name)
 {
 	g_vk->ScreenShot(path_name);
-}
-
-
-void System::Start(std::string_view json_window, std::string_view json_path)
-{
-	auto fn_load_path = [&](){
-		if (json_window.empty())
-			return;
-		json j = Json::Parse(json_path);
-		if (j.is_null())
-			return;
-		
-		//g_factory->SetPath(j["image"], j["model"], j["binary"], j["temp"]);
-		//删除输出目录
-		bool delete_binary = false;
-		bool delete_2d = false;
-		bool delete_3d = false;
-		Json::Get(j, "delete_binary", delete_binary);
-		Json::Get(j, "delete_2d", delete_2d);
-		Json::Get(j, "delete_3d", delete_3d);
-		//g_factory->DeleteBinary(delete_binary, delete_2d, delete_3d);
-
-		//g_audio->SetPath(j["audio"]);
-	};
-
-	ParamWindow param_window;
-	auto fn_load_window = [&]() {
-		if (json_window.empty())
-			return;
-		json j = Json::Parse(json_path);
-		if (j.is_null())
-			return;
-		
-		Json::Get(j, "title", param_window._strTitle);
-		Json::Get(j, "size", param_window._size);
-		
-	};
-
-	fn_load_path(); 
-	fn_load_path();
-
-	Start(param_window);
 }
 
 

@@ -10,16 +10,29 @@
 
 using namespace dl;
 
-
-gcSprite spr;
+struct Base
+{
+	gcSprite spr;
+	gcText txt;
+};
+Base* base;
 
 void Run()
 {
 	//spr = g_factory
 	//log(std::to_string(g_time->GetFPS()));
-	spr = g_factory->CreateSpriteDefault();
-	spr->Render();
-	//spr->Render();
+	if (!base)
+	{
+		base = new Base;
+		base->spr = g_factory->CreateSpriteDefault();
+
+		base->txt = g_factory->CreateTextDefault();
+		base->txt->SetFontSize(120);
+		base->txt->SetString("C++ drawing libaray");
+	}
+	
+	base->spr->Render();
+	base->txt->Render();
 }
 
 int main()
@@ -36,6 +49,8 @@ int main()
 	constexpr Point d = Every::Clamp(c, 120, 150);
 
 	log(to_string(d));
+
+
 
 	g_time->SetFPS(60);
 	g_system->SetFuncRun(Run);
