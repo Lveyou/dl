@@ -108,11 +108,11 @@ public:
 
 	~GC()
 	{
-		//如果退出时崩溃到这里，说明有GC<T>后于PoolList析构，需要使其退出主函数之前析构
-		//简单说就是 不要使用gc全局变量，因为可能晚于GC系统析构
+		// 如果退出时崩溃到这里，说明有GC<T>后于PoolList析构，需要使其退出主函数之前析构
+		// 简单说就是 不要使用gc全局变量，因为可能晚于GC系统析构
 
-		//Text包含Sprite，如果Sprite先全局析构，再全局析构Text也会出问题（
-		//此问题已解决，先使用一下gcSprite，PoolList<Sprite>就会先于PoolList<Text>析构
+		// Text包含Sprite，如果Sprite先全局析构，再全局析构Text也会出问题（
+		// 此问题已解决，先使用一下gcSprite，PoolList<Sprite>就会先于PoolList<Text>析构
 		if (_p)
 		{
 			assert(_ref && _ref->_count > 0);

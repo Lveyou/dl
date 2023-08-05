@@ -8,6 +8,8 @@ VK* g_vk = nullptr;
 
 void VK::_check_extension()
 {
+	LogLimit l;
+
 	uint32_t extensionCount = 0;
 	vkEnumerateInstanceExtensionProperties(nullptr, &extensionCount, nullptr);
 
@@ -17,7 +19,7 @@ void VK::_check_extension()
 		return;
 	}
 	else
-		log_err("{} extensions supported", extensionCount);
+		log_msg("{} extensions supported", extensionCount);
 
 	_allExtension.resize(extensionCount);
 	vkEnumerateInstanceExtensionProperties(nullptr, &extensionCount, _allExtension.data());
@@ -77,6 +79,7 @@ void VK::_check_layer()
 	vkEnumerateInstanceLayerProperties(&layerCount, _allLayer.data());
 
 	//打印所有layer
+	LogLimit l;
 	log("available layers:");
 	for (auto& iter : _allLayer)
 	{

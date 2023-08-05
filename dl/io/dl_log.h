@@ -28,23 +28,24 @@ namespace dl
 {
 
 constexpr std::array<std::string_view, 9> DL_LOG_SYSTEM_LEVLE_NAME = {
-	"pause", "test", "info", "msg", "notice", "warn", "err", "damage"
+	"damage", "err", "warn", "notice", "msg", "info", "test", "pause",
 };
 
 
 class LogSystem
 {
 public:
+	//! 日志等级 越小越严重
 	enum class Level
 	{
-		PAUSE,
-		TEST,
-		INFO,
-		MSG,
-		NOTICE,
-		WARN,
+		DAMAGE,
 		ERR,
-		DAMAGE
+		WARN,
+		NOTICE,
+		MSG,
+		INFO,
+		TEST,
+		PAUSE,
 	};
 	struct Setting
 	{
@@ -59,6 +60,16 @@ public:
 	Setting& GetSetting()
 	{
 		return _stackSetting.top();
+	}
+
+	//! 设置日志输出等级（大于自己不输出）
+	void SetLevelLimit(Level level) { _levelLimit = level; }
+	Level GetLevelLimit() { return _levelLimit; }
+
+	//! 检查等级是否被限制输出
+	bool IsLevelLimit(Level level)
+	{
+		return level > _levelLimit;
 	}
 
 	//! 入栈设置
@@ -93,16 +104,32 @@ public:
 	}
 private:
 	std::stack<Setting> _stackSetting;
+	Level _levelLimit;
 };
 extern LogSystem* g_log;
 
+class LogLimit
+{
+public:
+	LogLimit(LogSystem::Level level = LogSystem::Level::DAMAGE)
+	{
+		_levelPre = g_log->GetLevelLimit();
+		g_log->SetLevelLimit(level);
+	}
+	~LogLimit()
+	{
+		g_log->SetLevelLimit(_levelPre);
+	}
+private:
+	LogSystem::Level _levelPre;
+};
 
 /**
 * @brief 输出日志
 */
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
-void log(std::string_view str,
-	const std::source_location location = std::source_location::current());
+//void log_imp(std::string_view str, const std::source_location location = std::source_location::current());
+
 
 void log_pause0(std::string_view str, const std::source_location location = std::source_location::current());
 void log_test0(std::string_view str, const std::source_location location = std::source_location::current());
@@ -112,6 +139,11 @@ void log_notice0(std::string_view str, const std::source_location location = std
 void log_warn0(std::string_view str, const std::source_location location = std::source_location::current());
 void log_err0(std::string_view str, const std::source_location location = std::source_location::current());
 void log_damage0(std::string_view str, const std::source_location location = std::source_location::current());
+
+//! 以当前设置输出
+void log(std::string_view str, const std::source_location location = std::source_location::current());
+
+void log_err0(const std::exception& e, const std::source_location location = std::source_location::current());
 
 #define log_(str, ...) log(fmt::format(str, __VA_ARGS__), std::source_location::current())
 #define log_pause(str, ...) log_pause0(fmt::format(str, __VA_ARGS__), std::source_location::current())

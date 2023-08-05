@@ -541,20 +541,23 @@ void Factory::_init_defualt_res()
 	AddColor("cyan", ColorDef::CYAN);
 
 	//默认字体
-	LoadFont("dnd/defualt_font");
+	LoadFont("dl/default_font");
 
 	//-------------默认模型-------------------
-	//加载model_object
-	ModelObject* model_object = new ModelObject;
-	model_object->Load("dnd/defualt_model");
-	//model_object -> model
-	Model* model = g_vk->CreateModel(model_object);
-	delete model_object;
-	assert(model);
+	if (false)
+	{
+		//加载model_object
+		ModelObject* model_object = new ModelObject;
+		model_object->Load("dl/default_model");
+		//model_object -> model
+		Model* model = g_vk->CreateModel(model_object);
+		delete model_object;
+		assert(model);
 
-	size_t id = _imp->_allMulModel.size();
-	_imp->_mapName2Model[":"] = id;
-	_imp->_allMulModel.push_back({ model });
+		size_t id = _imp->_allMulModel.size();
+		_imp->_mapName2Model[":"] = id;
+		_imp->_allMulModel.push_back({ model });
+	}
 }
 
 

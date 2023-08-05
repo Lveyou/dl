@@ -73,7 +73,7 @@ public:
 		StreamInput s;
 		if (!s.LoadFromFile(path_name, true))
 		{
-			log_warn("文件加载失败：", path_name );
+			log_warn("文件加载失败：{}", path_name );
 			return;
 		}
 				

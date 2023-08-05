@@ -8,6 +8,7 @@
 
 #include "dl_time.h"
 #include "base/dl_range_erase.h"
+#include "memory/dl_code_cvt.h"
 
 namespace dl
 {
@@ -114,7 +115,7 @@ void SetColorTime()
 		FOREGROUND_INTENSITY);
 }
 
-void log(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
+void log_imp(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
 {
 	const LogSystem::Setting& setting = g_log->GetSetting();
 
@@ -166,63 +167,71 @@ void log(std::string_view str, const std::source_location location /*= std::sour
 	}
 }
 
+#define DL_LOG_OUTPUT(level)\
+if (g_log->IsLevelLimit(level))\
+	return;\
+g_log->PushLevel(level);\
+log_imp(str, location);\
+g_log->Pop()
 
 void log_notice0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
 {
-	g_log->PushLevel(LogSystem::Level::NOTICE);
-	log(str, location);
-	g_log->Pop();
+	DL_LOG_OUTPUT(LogSystem::Level::NOTICE);
 }
 
 void log_warn0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
 {
-	g_log->PushLevel(LogSystem::Level::WARN);
-	log(str, location);
-	g_log->Pop();
+	DL_LOG_OUTPUT(LogSystem::Level::WARN);
 }
 
 void log_err0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
 {
-	g_log->PushLevel(LogSystem::Level::ERR);
-	log(str, location);
-	g_log->Pop();
+	DL_LOG_OUTPUT(LogSystem::Level::ERR);
 }
 
 void log_damage0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
 {
-	g_log->PushLevel(LogSystem::Level::DAMAGE);
-	log(str, location);
-	g_log->Pop();
+	DL_LOG_OUTPUT(LogSystem::Level::DAMAGE);
 }
 
 void log_pause0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
 {
-	g_log->PushLevel(LogSystem::Level::PAUSE);
-	log(str, location);
-	g_log->Pop();
+	DL_LOG_OUTPUT(LogSystem::Level::PAUSE);
 }
 
 void log_test0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
 {
-	g_log->PushLevel(LogSystem::Level::TEST);
-	log(str, location);
-	g_log->Pop();
+	DL_LOG_OUTPUT(LogSystem::Level::TEST);
 }
 
 
 void log_info0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
 {
-	g_log->PushLevel(LogSystem::Level::INFO);
-	log(str, location);
-	g_log->Pop();
+	DL_LOG_OUTPUT(LogSystem::Level::INFO);
 }
 
 void log_msg0(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
 {
-	g_log->PushLevel(LogSystem::Level::MSG);
-	log(str, location);
+	DL_LOG_OUTPUT(LogSystem::Level::MSG);
+}
+
+void log_err0(const std::exception& e, const std::source_location location /*= std::source_location::current()*/)
+{
+	if (g_log->IsLevelLimit(LogSystem::Level::ERR))
+		return;
+	g_log->PushLevel(LogSystem::Level::ERR);
+	log_imp("捕获到C++异常：" + CodeCvt::MultiByteToUtf8(e.what()), location);
 	g_log->Pop();
 }
+
+void log(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
+{
+	if (g_log->IsLevelLimit(g_log->GetSetting()._level))
+		return;
+	log_imp(str, location);
+}
+
+
 #endif
 
 
@@ -234,7 +243,8 @@ void log(std::string_view str)
 #endif
 
 
-LogSystem::LogSystem()
+LogSystem::LogSystem():
+	_levelLimit{ Level::PAUSE }
 {
 	_stackSetting.push({});
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)

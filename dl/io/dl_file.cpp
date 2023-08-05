@@ -101,8 +101,16 @@ void File::GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 	using directory_iterator = std::filesystem::directory_iterator;
 	std::list<directory_iterator> vec_path;
 
-	directory_iterator path_iter{ CastU8StringView(path) };
-	vec_path.push_back(path_iter);
+	try
+	{
+		directory_iterator path_iter{ CastU8StringView(path) };
+		vec_path.push_back(path_iter);
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err0(e);
+		return;
+	}
 
 	bool no_reg = true;
 	std::regex reg;
