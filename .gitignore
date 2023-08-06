@@ -46,3 +46,4 @@
 /build/third/glfw/src/Debug
 /build/third/glfw/src/glfw.dir
 /build/dltest/*.user
+/build/android/.idea
