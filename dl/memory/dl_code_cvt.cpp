@@ -204,14 +204,16 @@ std::string MultiByteToUtf8(std::string_view str, std::string_view code_page)
 	return CvtString(code_page, "UTF-8", str.data(), str.size());
 }
 
+// UTF-16 UTF-32 会带上bom，参考：https://zzz.buzz/2016/07/30/bom-in-iconv/
+
 std::string Utf32ToUtf8(std::u32string_view str)
 {
-	return CvtString("UTF-32", "UTF-8", (char*)str.data(), str.size() * sizeof(char32_t));
+	return CvtString("UTF-32LE", "UTF-8", (char*)str.data(), str.size() * sizeof(char32_t));
 }
 
 std::u32string Utf8ToUtf32(std::string_view str)
 {
-	std::string out = CvtString("UTF-8", "UCS-4-INTERNAL", str.data(), str.size());
+	std::string out = CvtString("UTF-8", "UTF-32LE", str.data(), str.size());
 	 
 	assert(out.size() % sizeof(char32_t) == 0);// 必须是sizeof(char32_t)的倍数
 	std::u32string ret((char32_t*)out.c_str(), out.size() / sizeof(char32_t));
