@@ -47,10 +47,5 @@ target_link_libraries(${PROJECT_NAME} PRIVATE freetype)
 if (CMAKE_HOST_WIN32)
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenAL)
 endif()
-# bullet3
-# 3实际上没有教程，似乎已经弃坑（这里使用2的版本）
-# https://github.com/bulletphysics/bullet3/issues/4002
-include_directories(${CMAKE_SOURCE_DIR}/third/bullet3/src)
-target_link_libraries(${PROJECT_NAME} PRIVATE LinearMath)
-target_link_libraries(${PROJECT_NAME} PRIVATE BulletCollision)
-target_link_libraries(${PROJECT_NAME} PRIVATE BulletDynamics)
+# ode
+target_link_libraries(${PROJECT_NAME} PRIVATE ODE)

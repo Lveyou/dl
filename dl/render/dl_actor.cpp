@@ -1,7 +1,5 @@
 #include "dl_actor.h"
 
-#include <btBulletDynamicsCommon.h>
-
 #include "dl_time.h"
 #include "render/dl_model_bone.h"
 #include "vk/dl_vk.h"
@@ -12,12 +10,6 @@
 
 namespace dl
 {
-
-void Test()
-{
-	btDefaultCollisionConfiguration* collisionConfiguration = new
-		btDefaultCollisionConfiguration();
-}
 
 void Actor::Update(FloatTime dt /*= 0*/)
 {

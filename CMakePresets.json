@@ -9,9 +9,7 @@
             "installDir": "${sourceDir}/out/install/${presetName}",
             "cacheVariables": {
                 "CMAKE_C_COMPILER": "cl.exe",
-                "CMAKE_CXX_COMPILER": "cl.exe",
-                "BUILD_EXTRAS": false,
-                "BUILD_UNIT_TESTS": false
+                "CMAKE_CXX_COMPILER": "cl.exe"
             },
             "condition": {
                 "type": "equals",
@@ -48,9 +46,7 @@
                 "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",
                 "CMAKE_C_COMPILER": "/usr/bin/clang",
                 "CMAKE_CXX_COMPILER": "/usr/bin/clang++",
-                "CMAKE_BUILD_TYPE": "Debug",
-                "BUILD_EXTRAS": false,
-                "BUILD_UNIT_TESTS": false
+                "CMAKE_BUILD_TYPE": "Debug"
             }
         }
     ]
