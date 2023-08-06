@@ -4,8 +4,11 @@
 #include <Windows.h>
 #pragma comment(lib, "Winmm.lib")
 #endif
+
+#if (DL_PLATFORM != DL_PLATFORM_ANDROID)
 // glfw必须包含在windows.h后面
 #include <GLFW/glfw3.h>
+#endif
 
 
 #include "io/dl_log.h"

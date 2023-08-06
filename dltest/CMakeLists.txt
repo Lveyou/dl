@@ -16,7 +16,9 @@ add_executable (${PROJECT_NAME} ${SRC_LIST_TEST})
 #include_directories(${PROJECT_SOURCE_DIR}/dl)
 #link_directories(${PROJECT_BINARY_DIR}/dl)
 
+if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD 23)
+endif()
 
 
 # dl库

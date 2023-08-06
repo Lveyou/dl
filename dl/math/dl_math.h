@@ -10,14 +10,19 @@
 #pragma once
 
 #include <numeric>
-#include <numbers>
 #include <list>
+#include <version>
 
 #include "dl_type.h"
 #include "io/dl_log.h"
 #include "dl_concept.h"
 #include "dl_algorithm.h"
 #include "dl_range.h"
+
+#include "dl_platform.h"
+#if (DL_PLATFORM == DL_PLATFORM_WIN32)
+#include <numbers>
+#endif
 
 //! 类似std::numbers的常数
 namespace dl::Numbers
@@ -202,7 +207,11 @@ constexpr uint32_t CeilToPow2(uint32_t&& x)
 template <typename T>
 inline T CeilToPow2(const T& x)
 {
+#if (DL_PLATFORM == DL_PLATFORM_WIN32)
 	return std::bit_ceil(x);
+#else
+    return CeilToPow2(x);
+#endif
 }
 
 
@@ -359,7 +368,11 @@ std::vector<Point> getCircle(const Point& xy, unsigned rad);
 */
 constexpr double PI(unsigned n, unsigned d = 1)
 {
+#ifdef __cpp_lib_concepts
 	return std::numbers::pi * n / d;
+#else
+	return 3.1415926535897932384626433832795 * n / d;
+#endif
 }
 
 /**

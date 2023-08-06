@@ -14,6 +14,7 @@
 #define DL_PLATFORM_ERROR 0
 #define DL_PLATFORM_WIN32 1
 #define DL_PLATFORM_LINUX 2
+#define DL_PLATFORM_ANDROID 3
 
 #define DL_PLATFORM DL_PLATFORM_ERROR
 
@@ -27,6 +28,11 @@
 #define	DL_PLATFORM DL_PLATFORM_LINUX
 #endif
 
+#ifdef ANDROID
+#undef	DL_PLATFORM
+#define	DL_PLATFORM DL_PLATFORM_ANDROID
+#endif
+
 
 //! 是否64位
 consteval bool is_x64()
@@ -37,7 +43,7 @@ consteval bool is_x64()
 //! 字节序是否小端
 consteval bool is_little_endian()
 {
-#if (DL_PLATFORM == DL_PLATFORM_LINUX)
+#if (DL_PLATFORM == DL_PLATFORM_LINUX || DL_PLATFORM == DL_PLATFORM_ANDROID)
 	return true;
 #else
 	union

@@ -13,20 +13,20 @@
 
 #include <string>
 #include <iostream>
-#include <source_location>
 #include <stack>
+#include <array>
 
 #include "dl_platform.h"
 
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 #include <stacktrace>
+#include <source_location>
 #endif
 
 #include <fmt/format.h>
 
 namespace dl
 {
-
 constexpr std::array<std::string_view, 9> DL_LOG_SYSTEM_LEVLE_NAME = {
 	"damage", "err", "warn", "notice", "msg", "info", "test", "pause",
 };
@@ -157,8 +157,8 @@ void log_err0(const std::exception& e, const std::source_location location = std
 
 #endif
 
-#if (DL_PLATFORM == DL_PLATFORM_LINUX)
-void log(std::string_view str);
+#if (DL_PLATFORM == DL_PLATFORM_LINUX) || (DL_PLATFORM == DL_PLATFORM_ANDROID)
+	void log(std::string_view str);
 
 #define log_pause0(str) log(str)
 #define log_test0(str) log(str)

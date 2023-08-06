@@ -15,8 +15,12 @@
 #include <vector>
 #include <unordered_map>
 
+#include "dl_platform.h"
+#if (DL_PLATFORM != DL_PLATFORM_ANDROID)
 #define GLFW_INCLUDE_VULKAN
 #include <GLFW/glfw3.h>
+#else
+#endif
 
 #include "io/dl_log.h"
 #include "math/dl_matrix.h"

@@ -14,21 +14,31 @@ namespace dl
 {
 
 
-
+#if (DL_PLATFORM == DL_PLATFORM_ANDROID)
+std::string_view CastU8StringView(std::string_view str)
+{
+	return { str.data(), str.size() };
+}
+std::string ToString(std::string_view str)
+{
+    return { (char*)str.data(), str.size() };
+}
+#else
 std::u8string_view CastU8StringView(std::string_view str)
 {
 	return { (char8_t*)str.data(), str.size() };
 }
+std::string ToString(std::u8string_view str)
+{
+	return { (char*)str.data(), str.size() };
+}
+#endif
 
 std::string_view CastStringView(std::u8string_view str)
 {
 	return { (char*)str.data(), str.size() };
 }
 
-std::string ToString(std::u8string_view str)
-{
-	return { (char*)str.data(), str.size() };
-}
 
 Buffer File::GetBuffer(std::ifstream& ifs)
 {

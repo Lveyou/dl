@@ -2,23 +2,36 @@
 
 project ("dl")
 
+
+message("生成目标平台：${CMAKE_SYSTEM}")
+
 message("------------------解析第三方库------------------")
 message("------------------lz4 压缩库-------------------")
 add_subdirectory ("third/lz4")
 message("------------------fmt 文本格式化库--------------")
 add_subdirectory ("third/fmt")
+if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 message("------------------glfw 窗口库------------------")
 add_subdirectory ("third/glfw")
+endif()
 message("------------------freetype 字体解析库-----------")
 add_subdirectory ("third/freetype")
 message("------------------openal-soft 音频库-----------")
+if (CMAKE_SYSTEM_NAME MATCHES "Windwos")
 add_subdirectory ("third/openal-soft")
+endif()
+if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 message("------------------ode 物理引擎库-----------")
 add_subdirectory ("third/ode")
+endif()
+
+if (NOT CMAKE_SYSTEM_NAME MATCHES "Windows")
+message("------------------iconv 文本编码转换库-----------")
+#add_subdirectory ("third/libiconv")
+endif()
 
 message("------------------其余库以其他形式链接----------")
 message("------------------nlohmann-json json库---------")
-message("------------------iconv 文本编码转换库-----------")
 message("------------------stb_image 图像解析库----------")
 
 message("------------------解析dl-----------------------")
