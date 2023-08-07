@@ -11,14 +11,21 @@ C++ drawing library
 #### 安装教程
 
 win32
-1.  安装 vs2022 preview（包含cmake工具）
+1.  安装 vs2022（包含C++环境、cmake工具）
 2.  安装 VulkanSDK（https://vulkan.lunarg.com/sdk/home）
-3.  打开文件夹，选中根目录CMakeLists.txt
-4.	上方选中x64 Dedug编译执行即可
+3.  使用 vs打开项目文件夹，选中根目录CMakeLists.txt
+4.	上方选中 A.Windows x64 Debug，然后选择dltest.exe编译执行
+5.	或 用vs打开build/windows/dl.sln 编译执行
 
 linux
 1.	安装 vscode
-2.	选中 Clang编译执行
+2.	安装 VulkanSDK、X11等依赖库
+3.	打开 项目文件夹，选中根目录CMakeLists.txt生成
+4.	安装 vscode相关插件，cmake、C++等
+5.	下方选中 B.Linux Clang 编译执行dltest
+
+android
+1.	暂不支持
 
 #### 使用说明
 

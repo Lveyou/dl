@@ -10,6 +10,10 @@ message("------------------lz4 压缩库-------------------")
 add_subdirectory ("third/lz4")
 message("------------------fmt 文本格式化库--------------")
 add_subdirectory ("third/fmt")
+
+message("------------------lunasvg svg格式库-----------")
+add_subdirectory ("third/lunasvg")
+
 if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 message("------------------glfw 窗口库------------------")
 add_subdirectory ("third/glfw")

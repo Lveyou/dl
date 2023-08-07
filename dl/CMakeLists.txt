@@ -30,6 +30,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE lz4)
 target_link_libraries(${PROJECT_NAME} PRIVATE fmt)
 # json
 include_directories(${CMAKE_SOURCE_DIR}/third/json)
+# lunasvg
+target_link_libraries(${PROJECT_NAME} PRIVATE lunasvg)
 # glfw
 if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 target_link_libraries(${PROJECT_NAME} PRIVATE glfw)

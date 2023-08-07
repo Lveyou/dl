@@ -10,6 +10,8 @@
 * @note		基本的图像对象，使用stb_image库加载
 * @note		基于4字节的n32颜色，内部通道为ABGR，接口使用Color.h规定的
 * @note		注意转为char访问时，需要考虑字节序
+* 
+* @note		svg格式解析基于lunasvg
 */
 #pragma once
 
@@ -27,14 +29,23 @@ using Image = Vector2<uint32_t>;
 * @brief 创建图像
 * @param[in] size 大小
 * @param[in] color 颜色
+* @retval 用户需要使用delete释放获得的指针，除非失败返回了nullptr
 */
 Image* createImage(const Size& size, const Color& col);
 /**
 * @brief 创建图像
 * @param[in] path_name 路径
-* @retval 用户需要使用delete释放获得的指针，除非失败返回了nullptr。
+* @retval 用户需要使用delete释放获得的指针，除非失败返回了nullptr
 */
 Image* createImage(std::string_view path_name);
+
+/**
+* @brief 创建图像 从svg
+* @param[in] path_name 路径
+* @param[in] size 大小
+* @retval 用户需要使用delete释放获得的指针，除非失败返回了nullptr
+*/
+Image* createImageSvg(std::string_view path_name, const Size& size);
 
 /**
 * @brief 保存到图像

@@ -4,6 +4,7 @@
 #include <stb_image.h>
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include <stb_image_write.h>
+#include <lunasvg.h>
 
 #include "base/dl_color.h"
 #include "dl_align.h"
@@ -33,6 +34,26 @@ dl::Image* createImage(std::string_view path_name)
 	Image* ret = new Image(
 		Size{ (unsigned)texWidth, (unsigned)texHeight },
 		(uint32_t*)pixels);
+	return ret;
+}
+
+Image* createImageSvg(std::string_view path_name, const Size& size)
+{
+	using namespace lunasvg;
+	auto doc = Document::loadFromFile(std::string{ path_name });
+	if (!doc)
+	{
+		log_err("加载svg图像失败：{}", path_name);
+		return nullptr;
+	}
+	auto bitmap = doc->renderToBitmap(size[0], size[1], 0);
+	if (!bitmap.valid())
+	{
+		log_err("加载svg图像失败1：{}", path_name);
+		return nullptr;
+	}
+	bitmap.convertToRGBA();
+	Image* ret = new Image(size, (uint32_t*)bitmap.data());
 	return ret;
 }
 
@@ -151,7 +172,7 @@ bool IsHaveTranslucent(const Image* img, const RectU& rect)
 void AddImageRect(Image* img_tar, const Image* img_src, const RectU& rect, const PointU& tar_xy)
 {
 	assert(img_tar && img_src);
-	if (!img_src || !img_src->IsEmpty())
+	if (!img_src || img_src->IsEmpty())
 	{
 		log_err0("传入img无效！");
 		return;

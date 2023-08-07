@@ -7,6 +7,7 @@
 #include "render/dl_sprite.h"
 #include "render/dl_factory.h"
 #include "dl_engine.h"
+#include "io/dl_file.h"
 
 using namespace dl;
 
@@ -14,6 +15,7 @@ struct Base
 {
 	gcSprite spr;
 	gcText txt;
+	gcSprite spr_logo;
 };
 Base* base;
 
@@ -29,10 +31,14 @@ void Run()
 		base->txt = g_factory->CreateTextDefault();
 		base->txt->SetFontSize(120);
 		base->txt->SetString("C++ drawing libaray");
+
+		base->spr_logo = g_factory->CreateSprite("vk_logo");
+		base->spr_logo->SetOrder(0.5f);
 	}
 	
 	base->spr->Render();
 	base->txt->Render();
+	base->spr_logo->Render();
 }
 
 int main()
@@ -50,7 +56,10 @@ int main()
 
 	log(to_string(d));
 
-
+	//
+	File::CreateDirectory("image/");
+	Image* img = createImageSvg("vulkan-logo.svg", { 800, 600 });
+	saveImage(img, "image/vk_logo.png");
 
 	g_time->SetFPS(60);
 	g_system->SetFuncRun(Run);
