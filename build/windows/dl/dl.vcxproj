@@ -1,0 +1,341 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{B9E40425-AA00-36C6-B98B-207129A09F13}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.19041.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>dl</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\dl\build\windows\dl\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">dl.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">dl</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\dl\build\windows\dl\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">dl.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">dl</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">E:\dl\build\windows\dl\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">dl.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">dl</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">E:\dl\build\windows\dl\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">dl.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">dl</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.lib</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\dl\dl;E:\dl\third\json;D:\VulkanSDK\1.3.216.0\Include;E:\dl\third\stb_image;E:\dl\third\libiconv\include;E:\dl\third\lz4;E:\dl\third\fmt\include;E:\dl\third\lunasvg\include;E:\dl\third\glfw\include;E:\dl\build\windows\third\freetype\include;E:\dl\third\freetype\include;E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /source-charset:utf-8 /execution-charset:utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NOMINMAX;dIDEDOUBLE;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;NOMINMAX;dIDEDOUBLE;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\dl\dl;E:\dl\third\json;D:\VulkanSDK\1.3.216.0\Include;E:\dl\third\stb_image;E:\dl\third\libiconv\include;E:\dl\third\lz4;E:\dl\third\fmt\include;E:\dl\third\lunasvg\include;E:\dl\third\glfw\include;E:\dl\build\windows\third\freetype\include;E:\dl\third\freetype\include;E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\dl\dl;E:\dl\third\json;D:\VulkanSDK\1.3.216.0\Include;E:\dl\third\stb_image;E:\dl\third\libiconv\include;E:\dl\third\lz4;E:\dl\third\fmt\include;E:\dl\third\lunasvg\include;E:\dl\third\glfw\include;E:\dl\build\windows\third\freetype\include;E:\dl\third\freetype\include;E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\dl\dl;E:\dl\third\json;D:\VulkanSDK\1.3.216.0\Include;E:\dl\third\stb_image;E:\dl\third\libiconv\include;E:\dl\third\lz4;E:\dl\third\fmt\include;E:\dl\third\lunasvg\include;E:\dl\third\glfw\include;E:\dl\build\windows\third\freetype\include;E:\dl\third\freetype\include;E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /source-charset:utf-8 /execution-charset:utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;NOMINMAX;dIDEDOUBLE;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;NOMINMAX;dIDEDOUBLE;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\dl\dl;E:\dl\third\json;D:\VulkanSDK\1.3.216.0\Include;E:\dl\third\stb_image;E:\dl\third\libiconv\include;E:\dl\third\lz4;E:\dl\third\fmt\include;E:\dl\third\lunasvg\include;E:\dl\third\glfw\include;E:\dl\build\windows\third\freetype\include;E:\dl\third\freetype\include;E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\dl\dl;E:\dl\third\json;D:\VulkanSDK\1.3.216.0\Include;E:\dl\third\stb_image;E:\dl\third\libiconv\include;E:\dl\third\lz4;E:\dl\third\fmt\include;E:\dl\third\lunasvg\include;E:\dl\third\glfw\include;E:\dl\build\windows\third\freetype\include;E:\dl\third\freetype\include;E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\dl\dl;E:\dl\third\json;D:\VulkanSDK\1.3.216.0\Include;E:\dl\third\stb_image;E:\dl\third\libiconv\include;E:\dl\third\lz4;E:\dl\third\fmt\include;E:\dl\third\lunasvg\include;E:\dl\third\glfw\include;E:\dl\build\windows\third\freetype\include;E:\dl\third\freetype\include;E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /source-charset:utf-8 /execution-charset:utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;NOMINMAX;dIDEDOUBLE;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;NOMINMAX;dIDEDOUBLE;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\dl\dl;E:\dl\third\json;D:\VulkanSDK\1.3.216.0\Include;E:\dl\third\stb_image;E:\dl\third\libiconv\include;E:\dl\third\lz4;E:\dl\third\fmt\include;E:\dl\third\lunasvg\include;E:\dl\third\glfw\include;E:\dl\build\windows\third\freetype\include;E:\dl\third\freetype\include;E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\dl\dl;E:\dl\third\json;D:\VulkanSDK\1.3.216.0\Include;E:\dl\third\stb_image;E:\dl\third\libiconv\include;E:\dl\third\lz4;E:\dl\third\fmt\include;E:\dl\third\lunasvg\include;E:\dl\third\glfw\include;E:\dl\build\windows\third\freetype\include;E:\dl\third\freetype\include;E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\dl\dl;E:\dl\third\json;D:\VulkanSDK\1.3.216.0\Include;E:\dl\third\stb_image;E:\dl\third\libiconv\include;E:\dl\third\lz4;E:\dl\third\fmt\include;E:\dl\third\lunasvg\include;E:\dl\third\glfw\include;E:\dl\build\windows\third\freetype\include;E:\dl\third\freetype\include;E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /source-charset:utf-8 /execution-charset:utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;NOMINMAX;dIDEDOUBLE;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;NOMINMAX;dIDEDOUBLE;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\dl\dl;E:\dl\third\json;D:\VulkanSDK\1.3.216.0\Include;E:\dl\third\stb_image;E:\dl\third\libiconv\include;E:\dl\third\lz4;E:\dl\third\fmt\include;E:\dl\third\lunasvg\include;E:\dl\third\glfw\include;E:\dl\build\windows\third\freetype\include;E:\dl\third\freetype\include;E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\dl\dl;E:\dl\third\json;D:\VulkanSDK\1.3.216.0\Include;E:\dl\third\stb_image;E:\dl\third\libiconv\include;E:\dl\third\lz4;E:\dl\third\fmt\include;E:\dl\third\lunasvg\include;E:\dl\third\glfw\include;E:\dl\build\windows\third\freetype\include;E:\dl\third\freetype\include;E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="E:\dl\dl\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule E:/dl/dl/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe -SE:/dl -BE:/dl/build/windows --check-stamp-file E:/dl/build/windows/dl/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageHandleStandardArgs.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageMessage.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindVulkan.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\dl\build\windows\dl\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule E:/dl/dl/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe -SE:/dl -BE:/dl/build/windows --check-stamp-file E:/dl/build/windows/dl/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageHandleStandardArgs.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageMessage.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindVulkan.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\dl\build\windows\dl\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule E:/dl/dl/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe -SE:/dl -BE:/dl/build/windows --check-stamp-file E:/dl/build/windows/dl/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageHandleStandardArgs.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageMessage.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindVulkan.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">E:\dl\build\windows\dl\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule E:/dl/dl/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe -SE:/dl -BE:/dl/build/windows --check-stamp-file E:/dl/build/windows/dl/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageHandleStandardArgs.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageMessage.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindVulkan.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">E:\dl\build\windows\dl\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="E:\dl\dl\dl_align.cpp" />
+    <ClCompile Include="E:\dl\dl\dl_engine.cpp" />
+    <ClCompile Include="E:\dl\dl\dl_string.cpp" />
+    <ClCompile Include="E:\dl\dl\dl_system.cpp" />
+    <ClCompile Include="E:\dl\dl\dl_time.cpp" />
+    <ClCompile Include="E:\dl\dl\base\dl_type.cpp" />
+    <ClCompile Include="E:\dl\dl\io\dl_file.cpp" />
+    <ClCompile Include="E:\dl\dl\io\dl_input.cpp" />
+    <ClCompile Include="E:\dl\dl\io\dl_json.cpp" />
+    <ClCompile Include="E:\dl\dl\io\dl_log.cpp" />
+    <ClCompile Include="E:\dl\dl\math\dl_coor.cpp" />
+    <ClCompile Include="E:\dl\dl\math\dl_math.cpp" />
+    <ClCompile Include="E:\dl\dl\math\dl_matrix.cpp" />
+    <ClCompile Include="E:\dl\dl\math\dl_random.cpp" />
+    <ClCompile Include="E:\dl\dl\memory\dl_buffer.cpp" />
+    <ClCompile Include="E:\dl\dl\memory\dl_code_cvt.cpp" />
+    <ClCompile Include="E:\dl\dl\memory\dl_memory.cpp" />
+    <ClCompile Include="E:\dl\dl\memory\dl_stream_input.cpp" />
+    <ClCompile Include="E:\dl\dl\memory\dl_stream_output.cpp" />
+    <ClCompile Include="E:\dl\dl\render\dl_actor.cpp" />
+    <ClCompile Include="E:\dl\dl\render\dl_camera.cpp" />
+    <ClCompile Include="E:\dl\dl\render\dl_factory.cpp" />
+    <ClCompile Include="E:\dl\dl\render\dl_image.cpp" />
+    <ClCompile Include="E:\dl\dl\render\dl_model_object.cpp" />
+    <ClCompile Include="E:\dl\dl\render\dl_physics.cpp" />
+    <ClCompile Include="E:\dl\dl\render\dl_rigid_body.cpp" />
+    <ClCompile Include="E:\dl\dl\render\dl_sprite.cpp" />
+    <ClCompile Include="E:\dl\dl\render\dl_text.cpp" />
+    <ClCompile Include="E:\dl\dl\vk\dl_vk.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="E:\dl\build\windows\ZERO_CHECK.vcxproj">
+      <Project>{BA46A6F3-0BD6-32F0-A442-A16F55EFF309}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="E:\dl\build\windows\third\ode\ODE.vcxproj">
+      <Project>{55656FDC-8435-3389-ABE5-F4B731DBA662}</Project>
+      <Name>ODE</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\dl\build\windows\third\fmt\fmt.vcxproj">
+      <Project>{472D7510-E5C6-3249-B0AB-DE31A29A89BA}</Project>
+      <Name>fmt</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\dl\build\windows\third\freetype\freetype.vcxproj">
+      <Project>{BCFEF78F-4C15-3A5E-9C80-3BF8ED4C93A4}</Project>
+      <Name>freetype</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\dl\build\windows\third\glfw\src\glfw.vcxproj">
+      <Project>{632AECEE-1B25-324E-A6A8-4DB6D15C3EC2}</Project>
+      <Name>glfw</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\dl\build\windows\third\lunasvg\lunasvg.vcxproj">
+      <Project>{AABF1BA1-7DBE-372B-9350-5716313E1BD1}</Project>
+      <Name>lunasvg</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\dl\build\windows\third\lz4\lz4.vcxproj">
+      <Project>{E2B48281-50DC-3BBE-BB56-39269F9E0742}</Project>
+      <Name>lz4</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

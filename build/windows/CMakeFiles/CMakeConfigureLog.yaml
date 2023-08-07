@@ -1,0 +1,1223 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CMakeDetermineSystem.cmake:204 (message)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      The system is: Windows - 10.0.22621 - AMD64
+  -
+    kind: "message-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+      生成启动时间为 2023-08-07 22:52:36。
+      
+      节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\3.26.4-msvc4\\CompilerIdC\\CompilerIdC.vcxproj”(默认目标)。
+      PrepareForBuild:
+        正在创建目录“Debug\\”。
+        正在创建目录“Debug\\CompilerIdC.tlog\\”。
+      InitializeBuildStatus:
+        正在创建“Debug\\CompilerIdC.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+        正在对“Debug\\CompilerIdC.tlog\\unsuccessfulbuild”执行 Touch 任务。
+      ClCompile:
+        D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc143.pdb" /external:W0 /Gd /TC /FC /errorReport:queue CMakeCCompilerId.c
+        CMakeCCompilerId.c
+      Link:
+        D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdC.exe" /INCREMENTAL:NO /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdC.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdC.lib" /MACHINE:X64 Debug\\CMakeCCompilerId.obj
+        CompilerIdC.vcxproj -> E:\\dl\\build\\windows\\CMakeFiles\\3.26.4-msvc4\\CompilerIdC\\CompilerIdC.exe
+      PostBuildEvent:
+        for %%i in (cl.exe) do @echo CMAKE_C_COMPILER=%%~$PATH:i
+        :VCEnd
+        CMAKE_C_COMPILER=D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\Hostx64\\x64\\cl.exe
+      FinalizeBuildStatus:
+        正在删除文件“Debug\\CompilerIdC.tlog\\unsuccessfulbuild”。
+        正在对“Debug\\CompilerIdC.tlog\\CompilerIdC.lastbuildstate”执行 Touch 任务。
+      已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\3.26.4-msvc4\\CompilerIdC\\CompilerIdC.vcxproj”(默认目标)的操作。
+      
+      已成功生成。
+          0 个警告
+          0 个错误
+      
+      已用时间 00:00:01.47
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.exe"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.vcxproj"
+      
+      The C compiler identification is MSVC, found in:
+        E:/dl/build/windows/CMakeFiles/3.26.4-msvc4/CompilerIdC/CompilerIdC.exe
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CMakeDetermineCXXCompiler.cmake:126 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+      生成启动时间为 2023-08-07 22:52:38。
+      
+      节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\3.26.4-msvc4\\CompilerIdCXX\\CompilerIdCXX.vcxproj”(默认目标)。
+      PrepareForBuild:
+        正在创建目录“Debug\\”。
+        正在创建目录“Debug\\CompilerIdCXX.tlog\\”。
+      InitializeBuildStatus:
+        正在创建“Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+        正在对“Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild”执行 Touch 任务。
+      ClCompile:
+        D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc143.pdb" /external:W0 /Gd /TP /FC /errorReport:queue CMakeCXXCompilerId.cpp
+        CMakeCXXCompilerId.cpp
+      Link:
+        D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdCXX.exe" /INCREMENTAL:NO /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdCXX.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdCXX.lib" /MACHINE:X64 Debug\\CMakeCXXCompilerId.obj
+        CompilerIdCXX.vcxproj -> E:\\dl\\build\\windows\\CMakeFiles\\3.26.4-msvc4\\CompilerIdCXX\\CompilerIdCXX.exe
+      PostBuildEvent:
+        for %%i in (cl.exe) do @echo CMAKE_CXX_COMPILER=%%~$PATH:i
+        :VCEnd
+        CMAKE_CXX_COMPILER=D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\Hostx64\\x64\\cl.exe
+      FinalizeBuildStatus:
+        正在删除文件“Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild”。
+        正在对“Debug\\CompilerIdCXX.tlog\\CompilerIdCXX.lastbuildstate”执行 Touch 任务。
+      已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\3.26.4-msvc4\\CompilerIdCXX\\CompilerIdCXX.vcxproj”(默认目标)的操作。
+      
+      已成功生成。
+          0 个警告
+          0 个错误
+      
+      已用时间 00:00:01.25
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.exe"
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.vcxproj"
+      
+      The CXX compiler identification is MSVC, found in:
+        E:/dl/build/windows/CMakeFiles/3.26.4-msvc4/CompilerIdCXX/CompilerIdCXX.exe
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CMakeDetermineCompilerABI.cmake:57 (try_compile)"
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-0cia5f"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-0cia5f"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+      CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-0cia5f
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_27985.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:52:39。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-0cia5f\\cmTC_27985.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_27985.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-0cia5f\\Debug\\”。
+          正在创建目录“cmTC_27985.dir\\Debug\\cmTC_27985.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_27985.dir\\Debug\\cmTC_27985.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_27985.dir\\Debug\\cmTC_27985.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_27985.dir\\Debug\\\\" /Fd"cmTC_27985.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\vs2022\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\share\\cmake-3.26\\Modules\\CMakeCCompilerABI.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          CMakeCCompilerABI.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_27985.dir\\Debug\\\\" /Fd"cmTC_27985.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\vs2022\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\share\\cmake-3.26\\Modules\\CMakeCCompilerABI.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-0cia5f\\Debug\\cmTC_27985.exe" /INCREMENTAL /ILK:"cmTC_27985.dir\\Debug\\cmTC_27985.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-0cia5f/Debug/cmTC_27985.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-0cia5f/Debug/cmTC_27985.lib" /MACHINE:X64  /machine:x64 cmTC_27985.dir\\Debug\\CMakeCCompilerABI.obj
+          cmTC_27985.vcxproj -> E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-0cia5f\\Debug\\cmTC_27985.exe
+        FinalizeBuildStatus:
+          正在删除文件“cmTC_27985.dir\\Debug\\cmTC_27985.tlog\\unsuccessfulbuild”。
+          正在对“cmTC_27985.dir\\Debug\\cmTC_27985.tlog\\cmTC_27985.lastbuildstate”执行 Touch 任务。
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-0cia5f\\cmTC_27985.vcxproj”(默认目标)的操作。
+        
+        已成功生成。
+            0 个警告
+            0 个错误
+        
+        已用时间 00:00:01.29
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CMakeDetermineCompilerABI.cmake:57 (try_compile)"
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-ew8yal"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-ew8yal"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /W3 /GR /EHsc"
+      CMAKE_CXX_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-ew8yal
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_01048.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:52:41。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-ew8yal\\cmTC_01048.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_01048.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-ew8yal\\Debug\\”。
+          正在创建目录“cmTC_01048.dir\\Debug\\cmTC_01048.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_01048.dir\\Debug\\cmTC_01048.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_01048.dir\\Debug\\cmTC_01048.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /GR /Fo"cmTC_01048.dir\\Debug\\\\" /Fd"cmTC_01048.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\vs2022\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\share\\cmake-3.26\\Modules\\CMakeCXXCompilerABI.cpp"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          CMakeCXXCompilerABI.cpp
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /GR /Fo"cmTC_01048.dir\\Debug\\\\" /Fd"cmTC_01048.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\vs2022\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\share\\cmake-3.26\\Modules\\CMakeCXXCompilerABI.cpp"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-ew8yal\\Debug\\cmTC_01048.exe" /INCREMENTAL /ILK:"cmTC_01048.dir\\Debug\\cmTC_01048.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-ew8yal/Debug/cmTC_01048.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-ew8yal/Debug/cmTC_01048.lib" /MACHINE:X64  /machine:x64 cmTC_01048.dir\\Debug\\CMakeCXXCompilerABI.obj
+          cmTC_01048.vcxproj -> E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-ew8yal\\Debug\\cmTC_01048.exe
+        FinalizeBuildStatus:
+          正在删除文件“cmTC_01048.dir\\Debug\\cmTC_01048.tlog\\unsuccessfulbuild”。
+          正在对“cmTC_01048.dir\\Debug\\cmTC_01048.tlog\\cmTC_01048.lastbuildstate”执行 Touch 任务。
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-ew8yal\\cmTC_01048.vcxproj”(默认目标)的操作。
+        
+        已成功生成。
+            0 个警告
+            0 个错误
+        
+        已用时间 00:00:01.28
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckCSourceCompiles.cmake:76 (cmake_check_source_compiles)"
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/FindThreads.cmake:97 (CHECK_C_SOURCE_COMPILES)"
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/FindThreads.cmake:163 (_threads_check_libc)"
+      - "third/glfw/CMakeLists.txt:62 (find_package)"
+    checks:
+      - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-smcu3v"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-smcu3v"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+      CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "E:/dl/third/glfw/CMake/modules"
+    buildResult:
+      variable: "CMAKE_HAVE_LIBC_PTHREAD"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-smcu3v
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_42752.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:52:43。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-smcu3v\\cmTC_42752.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_42752.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-smcu3v\\Debug\\”。
+          正在创建目录“cmTC_42752.dir\\Debug\\cmTC_42752.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_42752.dir\\Debug\\cmTC_42752.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_42752.dir\\Debug\\cmTC_42752.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CMAKE_HAVE_LIBC_PTHREAD /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_42752.dir\\Debug\\\\" /Fd"cmTC_42752.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-smcu3v\\src.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          src.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CMAKE_HAVE_LIBC_PTHREAD /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_42752.dir\\Debug\\\\" /Fd"cmTC_42752.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-smcu3v\\src.c"
+        E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-smcu3v\\src.c(1,10): fatal  error C1083: 无法打开包括文件: “pthread.h”: No such file or directory [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-smcu3v\\cmTC_42752.vcxproj]
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-smcu3v\\cmTC_42752.vcxproj”(默认目标)的操作 - 失败。
+        
+        生成失败。
+        
+        “E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-smcu3v\\cmTC_42752.vcxproj”(默认目标) (1) ->
+        (ClCompile 目标) -> 
+          E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-smcu3v\\src.c(1,10): fatal  error C1083: 无法打开包括文件: “pthread.h”: No such file or directory [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-smcu3v\\cmTC_42752.vcxproj]
+        
+            0 个警告
+            1 个错误
+        
+        已用时间 00:00:01.02
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckLibraryExists.cmake:71 (try_compile)"
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/FindThreads.cmake:112 (CHECK_LIBRARY_EXISTS)"
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/FindThreads.cmake:175 (_threads_check_lib)"
+      - "third/glfw/CMakeLists.txt:62 (find_package)"
+    checks:
+      - "Looking for pthread_create in pthreads"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-omle3r"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-omle3r"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+      CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "E:/dl/third/glfw/CMake/modules"
+    buildResult:
+      variable: "CMAKE_HAVE_PTHREADS_CREATE"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-omle3r
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_ec7b2.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:52:44。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-omle3r\\cmTC_ec7b2.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_ec7b2.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-omle3r\\Debug\\”。
+          正在创建目录“cmTC_ec7b2.dir\\Debug\\cmTC_ec7b2.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_ec7b2.dir\\Debug\\cmTC_ec7b2.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_ec7b2.dir\\Debug\\cmTC_ec7b2.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_ec7b2.dir\\Debug\\\\" /Fd"cmTC_ec7b2.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-omle3r\\CheckFunctionExists.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          CheckFunctionExists.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_ec7b2.dir\\Debug\\\\" /Fd"cmTC_ec7b2.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-omle3r\\CheckFunctionExists.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-omle3r\\Debug\\cmTC_ec7b2.exe" /INCREMENTAL /ILK:"cmTC_ec7b2.dir\\Debug\\cmTC_ec7b2.ilk" /NOLOGO pthreads.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-omle3r/Debug/cmTC_ec7b2.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-omle3r/Debug/cmTC_ec7b2.lib" /MACHINE:X64  /machine:x64 cmTC_ec7b2.dir\\Debug\\CheckFunctionExists.obj
+        LINK : fatal error LNK1104: 无法打开文件“pthreads.lib” [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-omle3r\\cmTC_ec7b2.vcxproj]
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-omle3r\\cmTC_ec7b2.vcxproj”(默认目标)的操作 - 失败。
+        
+        生成失败。
+        
+        “E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-omle3r\\cmTC_ec7b2.vcxproj”(默认目标) (1) ->
+        (Link 目标) -> 
+          LINK : fatal error LNK1104: 无法打开文件“pthreads.lib” [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-omle3r\\cmTC_ec7b2.vcxproj]
+        
+            0 个警告
+            1 个错误
+        
+        已用时间 00:00:01.11
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckLibraryExists.cmake:71 (try_compile)"
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/FindThreads.cmake:112 (CHECK_LIBRARY_EXISTS)"
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/FindThreads.cmake:176 (_threads_check_lib)"
+      - "third/glfw/CMakeLists.txt:62 (find_package)"
+    checks:
+      - "Looking for pthread_create in pthread"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-447w5e"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-447w5e"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+      CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+      CMAKE_MODULE_PATH: "E:/dl/third/glfw/CMake/modules"
+    buildResult:
+      variable: "CMAKE_HAVE_PTHREAD_CREATE"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-447w5e
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_3fa01.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:52:46。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-447w5e\\cmTC_3fa01.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_3fa01.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-447w5e\\Debug\\”。
+          正在创建目录“cmTC_3fa01.dir\\Debug\\cmTC_3fa01.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_3fa01.dir\\Debug\\cmTC_3fa01.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_3fa01.dir\\Debug\\cmTC_3fa01.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_3fa01.dir\\Debug\\\\" /Fd"cmTC_3fa01.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-447w5e\\CheckFunctionExists.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          CheckFunctionExists.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_3fa01.dir\\Debug\\\\" /Fd"cmTC_3fa01.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-447w5e\\CheckFunctionExists.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-447w5e\\Debug\\cmTC_3fa01.exe" /INCREMENTAL /ILK:"cmTC_3fa01.dir\\Debug\\cmTC_3fa01.ilk" /NOLOGO pthread.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-447w5e/Debug/cmTC_3fa01.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-447w5e/Debug/cmTC_3fa01.lib" /MACHINE:X64  /machine:x64 cmTC_3fa01.dir\\Debug\\CheckFunctionExists.obj
+        LINK : fatal error LNK1104: 无法打开文件“pthread.lib” [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-447w5e\\cmTC_3fa01.vcxproj]
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-447w5e\\cmTC_3fa01.vcxproj”(默认目标)的操作 - 失败。
+        
+        生成失败。
+        
+        “E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-447w5e\\cmTC_3fa01.vcxproj”(默认目标) (1) ->
+        (Link 目标) -> 
+          LINK : fatal error LNK1104: 无法打开文件“pthread.lib” [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-447w5e\\cmTC_3fa01.vcxproj]
+        
+            0 个警告
+            1 个错误
+        
+        已用时间 00:00:01.11
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckIncludeFiles.cmake:137 (try_compile)"
+      - "third/ode/CMakeLists.txt:52 (check_include_files)"
+    checks:
+      - "Looking for include file alloca.h"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-ob6bt0"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-ob6bt0"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE_ALLOCA_H"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-ob6bt0
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_c9969.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:52:48。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-ob6bt0\\cmTC_c9969.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_c9969.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-ob6bt0\\Debug\\”。
+          正在创建目录“cmTC_c9969.dir\\Debug\\cmTC_c9969.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_c9969.dir\\Debug\\cmTC_c9969.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_c9969.dir\\Debug\\cmTC_c9969.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_c9969.dir\\Debug\\\\" /Fd"cmTC_c9969.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-ob6bt0\\HAVE_ALLOCA_H.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          HAVE_ALLOCA_H.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_c9969.dir\\Debug\\\\" /Fd"cmTC_c9969.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-ob6bt0\\HAVE_ALLOCA_H.c"
+        E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-ob6bt0\\HAVE_ALLOCA_H.c(2,10): fatal  error C1083: 无法打开包括文件: “alloca.h”: No such file or directory [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-ob6bt0\\cmTC_c9969.vcxproj]
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-ob6bt0\\cmTC_c9969.vcxproj”(默认目标)的操作 - 失败。
+        
+        生成失败。
+        
+        “E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-ob6bt0\\cmTC_c9969.vcxproj”(默认目标) (1) ->
+        (ClCompile 目标) -> 
+          E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-ob6bt0\\HAVE_ALLOCA_H.c(2,10): fatal  error C1083: 无法打开包括文件: “alloca.h”: No such file or directory [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-ob6bt0\\cmTC_c9969.vcxproj]
+        
+            0 个警告
+            1 个错误
+        
+        已用时间 00:00:00.98
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckFunctionExists.cmake:91 (try_compile)"
+      - "third/ode/CMakeLists.txt:53 (check_function_exists)"
+    checks:
+      - "Looking for gettimeofday"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-jq1ep3"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-jq1ep3"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE_GETTIMEOFDAY"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-jq1ep3
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_c67b3.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:52:49。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jq1ep3\\cmTC_c67b3.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_c67b3.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jq1ep3\\Debug\\”。
+          正在创建目录“cmTC_c67b3.dir\\Debug\\cmTC_c67b3.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_c67b3.dir\\Debug\\cmTC_c67b3.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_c67b3.dir\\Debug\\cmTC_c67b3.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=gettimeofday /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_c67b3.dir\\Debug\\\\" /Fd"cmTC_c67b3.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jq1ep3\\CheckFunctionExists.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          CheckFunctionExists.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=gettimeofday /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_c67b3.dir\\Debug\\\\" /Fd"cmTC_c67b3.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jq1ep3\\CheckFunctionExists.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jq1ep3\\Debug\\cmTC_c67b3.exe" /INCREMENTAL /ILK:"cmTC_c67b3.dir\\Debug\\cmTC_c67b3.ilk" /NOLOGO opengl32.lib glu32.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-jq1ep3/Debug/cmTC_c67b3.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-jq1ep3/Debug/cmTC_c67b3.lib" /MACHINE:X64  /machine:x64 cmTC_c67b3.dir\\Debug\\CheckFunctionExists.obj
+        CheckFunctionExists.obj : error LNK2019: 无法解析的外部符号 gettimeofday，函数 main 中引用了该符号 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jq1ep3\\cmTC_c67b3.vcxproj]
+        E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jq1ep3\\Debug\\cmTC_c67b3.exe : fatal error LNK1120: 1 个无法解析的外部命令 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jq1ep3\\cmTC_c67b3.vcxproj]
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jq1ep3\\cmTC_c67b3.vcxproj”(默认目标)的操作 - 失败。
+        
+        生成失败。
+        
+        “E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jq1ep3\\cmTC_c67b3.vcxproj”(默认目标) (1) ->
+        (Link 目标) -> 
+          CheckFunctionExists.obj : error LNK2019: 无法解析的外部符号 gettimeofday，函数 main 中引用了该符号 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jq1ep3\\cmTC_c67b3.vcxproj]
+          E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jq1ep3\\Debug\\cmTC_c67b3.exe : fatal error LNK1120: 1 个无法解析的外部命令 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jq1ep3\\cmTC_c67b3.vcxproj]
+        
+            0 个警告
+            2 个错误
+        
+        已用时间 00:00:01.21
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckIncludeFiles.cmake:137 (try_compile)"
+      - "third/ode/CMakeLists.txt:54 (check_include_files)"
+    checks:
+      - "Looking for include file inttypes.h"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-26uh4f"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-26uh4f"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE_INTTYPES_H"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-26uh4f
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_bd293.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:52:51。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-26uh4f\\cmTC_bd293.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_bd293.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-26uh4f\\Debug\\”。
+          正在创建目录“cmTC_bd293.dir\\Debug\\cmTC_bd293.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_bd293.dir\\Debug\\cmTC_bd293.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_bd293.dir\\Debug\\cmTC_bd293.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_bd293.dir\\Debug\\\\" /Fd"cmTC_bd293.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-26uh4f\\HAVE_INTTYPES_H.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          HAVE_INTTYPES_H.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_bd293.dir\\Debug\\\\" /Fd"cmTC_bd293.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-26uh4f\\HAVE_INTTYPES_H.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-26uh4f\\Debug\\cmTC_bd293.exe" /INCREMENTAL /ILK:"cmTC_bd293.dir\\Debug\\cmTC_bd293.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-26uh4f/Debug/cmTC_bd293.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-26uh4f/Debug/cmTC_bd293.lib" /MACHINE:X64  /machine:x64 cmTC_bd293.dir\\Debug\\HAVE_INTTYPES_H.obj
+          cmTC_bd293.vcxproj -> E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-26uh4f\\Debug\\cmTC_bd293.exe
+        FinalizeBuildStatus:
+          正在删除文件“cmTC_bd293.dir\\Debug\\cmTC_bd293.tlog\\unsuccessfulbuild”。
+          正在对“cmTC_bd293.dir\\Debug\\cmTC_bd293.tlog\\cmTC_bd293.lastbuildstate”执行 Touch 任务。
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-26uh4f\\cmTC_bd293.vcxproj”(默认目标)的操作。
+        
+        已成功生成。
+            0 个警告
+            0 个错误
+        
+        已用时间 00:00:01.27
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckFunctionExists.cmake:91 (try_compile)"
+      - "third/ode/CMakeLists.txt:55 (check_function_exists)"
+    checks:
+      - "Looking for isnan"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-e8swse"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-e8swse"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE_ISNAN"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-e8swse
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_1d68f.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:52:53。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-e8swse\\cmTC_1d68f.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_1d68f.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-e8swse\\Debug\\”。
+          正在创建目录“cmTC_1d68f.dir\\Debug\\cmTC_1d68f.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_1d68f.dir\\Debug\\cmTC_1d68f.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_1d68f.dir\\Debug\\cmTC_1d68f.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=isnan /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_1d68f.dir\\Debug\\\\" /Fd"cmTC_1d68f.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-e8swse\\CheckFunctionExists.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          CheckFunctionExists.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=isnan /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_1d68f.dir\\Debug\\\\" /Fd"cmTC_1d68f.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-e8swse\\CheckFunctionExists.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-e8swse\\Debug\\cmTC_1d68f.exe" /INCREMENTAL /ILK:"cmTC_1d68f.dir\\Debug\\cmTC_1d68f.ilk" /NOLOGO opengl32.lib glu32.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-e8swse/Debug/cmTC_1d68f.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-e8swse/Debug/cmTC_1d68f.lib" /MACHINE:X64  /machine:x64 cmTC_1d68f.dir\\Debug\\CheckFunctionExists.obj
+        CheckFunctionExists.obj : error LNK2019: 无法解析的外部符号 isnan，函数 main 中引用了该符号 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-e8swse\\cmTC_1d68f.vcxproj]
+        E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-e8swse\\Debug\\cmTC_1d68f.exe : fatal error LNK1120: 1 个无法解析的外部命令 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-e8swse\\cmTC_1d68f.vcxproj]
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-e8swse\\cmTC_1d68f.vcxproj”(默认目标)的操作 - 失败。
+        
+        生成失败。
+        
+        “E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-e8swse\\cmTC_1d68f.vcxproj”(默认目标) (1) ->
+        (Link 目标) -> 
+          CheckFunctionExists.obj : error LNK2019: 无法解析的外部符号 isnan，函数 main 中引用了该符号 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-e8swse\\cmTC_1d68f.vcxproj]
+          E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-e8swse\\Debug\\cmTC_1d68f.exe : fatal error LNK1120: 1 个无法解析的外部命令 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-e8swse\\cmTC_1d68f.vcxproj]
+        
+            0 个警告
+            2 个错误
+        
+        已用时间 00:00:01.20
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckFunctionExists.cmake:91 (try_compile)"
+      - "third/ode/CMakeLists.txt:56 (check_function_exists)"
+    checks:
+      - "Looking for isnanf"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-bb0h86"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-bb0h86"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE_ISNANF"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-bb0h86
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_21485.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:52:54。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-bb0h86\\cmTC_21485.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_21485.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-bb0h86\\Debug\\”。
+          正在创建目录“cmTC_21485.dir\\Debug\\cmTC_21485.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_21485.dir\\Debug\\cmTC_21485.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_21485.dir\\Debug\\cmTC_21485.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=isnanf /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_21485.dir\\Debug\\\\" /Fd"cmTC_21485.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-bb0h86\\CheckFunctionExists.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          CheckFunctionExists.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=isnanf /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_21485.dir\\Debug\\\\" /Fd"cmTC_21485.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-bb0h86\\CheckFunctionExists.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-bb0h86\\Debug\\cmTC_21485.exe" /INCREMENTAL /ILK:"cmTC_21485.dir\\Debug\\cmTC_21485.ilk" /NOLOGO opengl32.lib glu32.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-bb0h86/Debug/cmTC_21485.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-bb0h86/Debug/cmTC_21485.lib" /MACHINE:X64  /machine:x64 cmTC_21485.dir\\Debug\\CheckFunctionExists.obj
+        CheckFunctionExists.obj : error LNK2019: 无法解析的外部符号 isnanf，函数 main 中引用了该符号 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-bb0h86\\cmTC_21485.vcxproj]
+        E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-bb0h86\\Debug\\cmTC_21485.exe : fatal error LNK1120: 1 个无法解析的外部命令 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-bb0h86\\cmTC_21485.vcxproj]
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-bb0h86\\cmTC_21485.vcxproj”(默认目标)的操作 - 失败。
+        
+        生成失败。
+        
+        “E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-bb0h86\\cmTC_21485.vcxproj”(默认目标) (1) ->
+        (Link 目标) -> 
+          CheckFunctionExists.obj : error LNK2019: 无法解析的外部符号 isnanf，函数 main 中引用了该符号 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-bb0h86\\cmTC_21485.vcxproj]
+          E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-bb0h86\\Debug\\cmTC_21485.exe : fatal error LNK1120: 1 个无法解析的外部命令 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-bb0h86\\cmTC_21485.vcxproj]
+        
+            0 个警告
+            2 个错误
+        
+        已用时间 00:00:01.22
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckIncludeFiles.cmake:137 (try_compile)"
+      - "third/ode/CMakeLists.txt:57 (check_include_files)"
+    checks:
+      - "Looking for include file malloc.h"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-z1wdl2"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-z1wdl2"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE_MALLOC_H"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-z1wdl2
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_c25db.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:52:56。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-z1wdl2\\cmTC_c25db.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_c25db.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-z1wdl2\\Debug\\”。
+          正在创建目录“cmTC_c25db.dir\\Debug\\cmTC_c25db.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_c25db.dir\\Debug\\cmTC_c25db.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_c25db.dir\\Debug\\cmTC_c25db.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_c25db.dir\\Debug\\\\" /Fd"cmTC_c25db.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-z1wdl2\\HAVE_MALLOC_H.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          HAVE_MALLOC_H.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_c25db.dir\\Debug\\\\" /Fd"cmTC_c25db.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-z1wdl2\\HAVE_MALLOC_H.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-z1wdl2\\Debug\\cmTC_c25db.exe" /INCREMENTAL /ILK:"cmTC_c25db.dir\\Debug\\cmTC_c25db.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-z1wdl2/Debug/cmTC_c25db.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-z1wdl2/Debug/cmTC_c25db.lib" /MACHINE:X64  /machine:x64 cmTC_c25db.dir\\Debug\\HAVE_MALLOC_H.obj
+          cmTC_c25db.vcxproj -> E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-z1wdl2\\Debug\\cmTC_c25db.exe
+        FinalizeBuildStatus:
+          正在删除文件“cmTC_c25db.dir\\Debug\\cmTC_c25db.tlog\\unsuccessfulbuild”。
+          正在对“cmTC_c25db.dir\\Debug\\cmTC_c25db.tlog\\cmTC_c25db.lastbuildstate”执行 Touch 任务。
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-z1wdl2\\cmTC_c25db.vcxproj”(默认目标)的操作。
+        
+        已成功生成。
+            0 个警告
+            0 个错误
+        
+        已用时间 00:00:01.26
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckFunctionExists.cmake:91 (try_compile)"
+      - "third/ode/CMakeLists.txt:58 (check_function_exists)"
+    checks:
+      - "Looking for pthread_attr_setstacklazy"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-l1qxfd"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-l1qxfd"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE_PTHREAD_ATTR_SETSTACKLAZY"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-l1qxfd
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_14765.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:52:58。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-l1qxfd\\cmTC_14765.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_14765.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-l1qxfd\\Debug\\”。
+          正在创建目录“cmTC_14765.dir\\Debug\\cmTC_14765.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_14765.dir\\Debug\\cmTC_14765.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_14765.dir\\Debug\\cmTC_14765.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_attr_setstacklazy /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_14765.dir\\Debug\\\\" /Fd"cmTC_14765.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-l1qxfd\\CheckFunctionExists.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          CheckFunctionExists.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_attr_setstacklazy /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_14765.dir\\Debug\\\\" /Fd"cmTC_14765.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-l1qxfd\\CheckFunctionExists.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-l1qxfd\\Debug\\cmTC_14765.exe" /INCREMENTAL /ILK:"cmTC_14765.dir\\Debug\\cmTC_14765.ilk" /NOLOGO opengl32.lib glu32.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-l1qxfd/Debug/cmTC_14765.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-l1qxfd/Debug/cmTC_14765.lib" /MACHINE:X64  /machine:x64 cmTC_14765.dir\\Debug\\CheckFunctionExists.obj
+        CheckFunctionExists.obj : error LNK2019: 无法解析的外部符号 pthread_attr_setstacklazy，函数 main 中引用了该符号 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-l1qxfd\\cmTC_14765.vcxproj]
+        E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-l1qxfd\\Debug\\cmTC_14765.exe : fatal error LNK1120: 1 个无法解析的外部命令 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-l1qxfd\\cmTC_14765.vcxproj]
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-l1qxfd\\cmTC_14765.vcxproj”(默认目标)的操作 - 失败。
+        
+        生成失败。
+        
+        “E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-l1qxfd\\cmTC_14765.vcxproj”(默认目标) (1) ->
+        (Link 目标) -> 
+          CheckFunctionExists.obj : error LNK2019: 无法解析的外部符号 pthread_attr_setstacklazy，函数 main 中引用了该符号 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-l1qxfd\\cmTC_14765.vcxproj]
+          E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-l1qxfd\\Debug\\cmTC_14765.exe : fatal error LNK1120: 1 个无法解析的外部命令 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-l1qxfd\\cmTC_14765.vcxproj]
+        
+            0 个警告
+            2 个错误
+        
+        已用时间 00:00:01.22
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckFunctionExists.cmake:91 (try_compile)"
+      - "third/ode/CMakeLists.txt:59 (check_function_exists)"
+    checks:
+      - "Looking for pthread_condattr_setclock"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-b4v6fd"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-b4v6fd"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE_PTHREAD_CONDATTR_SETCLOCK"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-b4v6fd
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_8cf48.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:52:59。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-b4v6fd\\cmTC_8cf48.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_8cf48.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-b4v6fd\\Debug\\”。
+          正在创建目录“cmTC_8cf48.dir\\Debug\\cmTC_8cf48.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_8cf48.dir\\Debug\\cmTC_8cf48.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_8cf48.dir\\Debug\\cmTC_8cf48.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_condattr_setclock /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_8cf48.dir\\Debug\\\\" /Fd"cmTC_8cf48.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-b4v6fd\\CheckFunctionExists.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          CheckFunctionExists.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_condattr_setclock /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_8cf48.dir\\Debug\\\\" /Fd"cmTC_8cf48.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-b4v6fd\\CheckFunctionExists.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-b4v6fd\\Debug\\cmTC_8cf48.exe" /INCREMENTAL /ILK:"cmTC_8cf48.dir\\Debug\\cmTC_8cf48.ilk" /NOLOGO opengl32.lib glu32.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-b4v6fd/Debug/cmTC_8cf48.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-b4v6fd/Debug/cmTC_8cf48.lib" /MACHINE:X64  /machine:x64 cmTC_8cf48.dir\\Debug\\CheckFunctionExists.obj
+        CheckFunctionExists.obj : error LNK2019: 无法解析的外部符号 pthread_condattr_setclock，函数 main 中引用了该符号 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-b4v6fd\\cmTC_8cf48.vcxproj]
+        E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-b4v6fd\\Debug\\cmTC_8cf48.exe : fatal error LNK1120: 1 个无法解析的外部命令 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-b4v6fd\\cmTC_8cf48.vcxproj]
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-b4v6fd\\cmTC_8cf48.vcxproj”(默认目标)的操作 - 失败。
+        
+        生成失败。
+        
+        “E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-b4v6fd\\cmTC_8cf48.vcxproj”(默认目标) (1) ->
+        (Link 目标) -> 
+          CheckFunctionExists.obj : error LNK2019: 无法解析的外部符号 pthread_condattr_setclock，函数 main 中引用了该符号 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-b4v6fd\\cmTC_8cf48.vcxproj]
+          E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-b4v6fd\\Debug\\cmTC_8cf48.exe : fatal error LNK1120: 1 个无法解析的外部命令 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-b4v6fd\\cmTC_8cf48.vcxproj]
+        
+            0 个警告
+            2 个错误
+        
+        已用时间 00:00:01.26
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckIncludeFiles.cmake:137 (try_compile)"
+      - "third/ode/CMakeLists.txt:60 (check_include_files)"
+    checks:
+      - "Looking for include file stdint.h"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-jwomxe"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-jwomxe"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE_STDINT_H"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-jwomxe
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_6961b.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:53:01。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jwomxe\\cmTC_6961b.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_6961b.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jwomxe\\Debug\\”。
+          正在创建目录“cmTC_6961b.dir\\Debug\\cmTC_6961b.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_6961b.dir\\Debug\\cmTC_6961b.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_6961b.dir\\Debug\\cmTC_6961b.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_6961b.dir\\Debug\\\\" /Fd"cmTC_6961b.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jwomxe\\HAVE_STDINT_H.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          HAVE_STDINT_H.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_6961b.dir\\Debug\\\\" /Fd"cmTC_6961b.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jwomxe\\HAVE_STDINT_H.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jwomxe\\Debug\\cmTC_6961b.exe" /INCREMENTAL /ILK:"cmTC_6961b.dir\\Debug\\cmTC_6961b.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-jwomxe/Debug/cmTC_6961b.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-jwomxe/Debug/cmTC_6961b.lib" /MACHINE:X64  /machine:x64 cmTC_6961b.dir\\Debug\\HAVE_STDINT_H.obj
+          cmTC_6961b.vcxproj -> E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jwomxe\\Debug\\cmTC_6961b.exe
+        FinalizeBuildStatus:
+          正在删除文件“cmTC_6961b.dir\\Debug\\cmTC_6961b.tlog\\unsuccessfulbuild”。
+          正在对“cmTC_6961b.dir\\Debug\\cmTC_6961b.tlog\\cmTC_6961b.lastbuildstate”执行 Touch 任务。
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-jwomxe\\cmTC_6961b.vcxproj”(默认目标)的操作。
+        
+        已成功生成。
+            0 个警告
+            0 个错误
+        
+        已用时间 00:00:01.30
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckIncludeFiles.cmake:137 (try_compile)"
+      - "third/ode/CMakeLists.txt:61 (check_include_files)"
+    checks:
+      - "Looking for include file sys/time.h"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-vsba69"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-vsba69"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE_SYS_TIME_H"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-vsba69
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_19764.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:53:03。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vsba69\\cmTC_19764.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_19764.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vsba69\\Debug\\”。
+          正在创建目录“cmTC_19764.dir\\Debug\\cmTC_19764.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_19764.dir\\Debug\\cmTC_19764.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_19764.dir\\Debug\\cmTC_19764.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_19764.dir\\Debug\\\\" /Fd"cmTC_19764.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vsba69\\HAVE_SYS_TIME_H.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          HAVE_SYS_TIME_H.c
+        E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vsba69\\HAVE_SYS_TIME_H.c(2,10): fatal  error C1083: 无法打开包括文件: “sys/time.h”: No such file or directory [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vsba69\\cmTC_19764.vcxproj]
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_19764.dir\\Debug\\\\" /Fd"cmTC_19764.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vsba69\\HAVE_SYS_TIME_H.c"
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vsba69\\cmTC_19764.vcxproj”(默认目标)的操作 - 失败。
+        
+        生成失败。
+        
+        “E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vsba69\\cmTC_19764.vcxproj”(默认目标) (1) ->
+        (ClCompile 目标) -> 
+          E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vsba69\\HAVE_SYS_TIME_H.c(2,10): fatal  error C1083: 无法打开包括文件: “sys/time.h”: No such file or directory [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vsba69\\cmTC_19764.vcxproj]
+        
+            0 个警告
+            1 个错误
+        
+        已用时间 00:00:01.00
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckIncludeFiles.cmake:137 (try_compile)"
+      - "third/ode/CMakeLists.txt:62 (check_include_files)"
+    checks:
+      - "Looking for include file sys/types.h"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-qfq6n3"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-qfq6n3"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE_SYS_TYPES_H"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-qfq6n3
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_1277a.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:53:04。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-qfq6n3\\cmTC_1277a.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_1277a.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-qfq6n3\\Debug\\”。
+          正在创建目录“cmTC_1277a.dir\\Debug\\cmTC_1277a.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_1277a.dir\\Debug\\cmTC_1277a.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_1277a.dir\\Debug\\cmTC_1277a.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_1277a.dir\\Debug\\\\" /Fd"cmTC_1277a.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-qfq6n3\\HAVE_SYS_TYPES_H.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          HAVE_SYS_TYPES_H.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_1277a.dir\\Debug\\\\" /Fd"cmTC_1277a.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-qfq6n3\\HAVE_SYS_TYPES_H.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-qfq6n3\\Debug\\cmTC_1277a.exe" /INCREMENTAL /ILK:"cmTC_1277a.dir\\Debug\\cmTC_1277a.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-qfq6n3/Debug/cmTC_1277a.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-qfq6n3/Debug/cmTC_1277a.lib" /MACHINE:X64  /machine:x64 cmTC_1277a.dir\\Debug\\HAVE_SYS_TYPES_H.obj
+          cmTC_1277a.vcxproj -> E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-qfq6n3\\Debug\\cmTC_1277a.exe
+        FinalizeBuildStatus:
+          正在删除文件“cmTC_1277a.dir\\Debug\\cmTC_1277a.tlog\\unsuccessfulbuild”。
+          正在对“cmTC_1277a.dir\\Debug\\cmTC_1277a.tlog\\cmTC_1277a.lastbuildstate”执行 Touch 任务。
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-qfq6n3\\cmTC_1277a.vcxproj”(默认目标)的操作。
+        
+        已成功生成。
+            0 个警告
+            0 个错误
+        
+        已用时间 00:00:01.26
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckIncludeFiles.cmake:137 (try_compile)"
+      - "third/ode/CMakeLists.txt:63 (check_include_files)"
+    checks:
+      - "Looking for include file unistd.h"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-6g2uqi"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-6g2uqi"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE_UNISTD_H"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-6g2uqi
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_6beeb.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:53:06。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-6g2uqi\\cmTC_6beeb.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_6beeb.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-6g2uqi\\Debug\\”。
+          正在创建目录“cmTC_6beeb.dir\\Debug\\cmTC_6beeb.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_6beeb.dir\\Debug\\cmTC_6beeb.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_6beeb.dir\\Debug\\cmTC_6beeb.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_6beeb.dir\\Debug\\\\" /Fd"cmTC_6beeb.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-6g2uqi\\HAVE_UNISTD_H.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          HAVE_UNISTD_H.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_6beeb.dir\\Debug\\\\" /Fd"cmTC_6beeb.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-6g2uqi\\HAVE_UNISTD_H.c"
+        E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-6g2uqi\\HAVE_UNISTD_H.c(2,10): fatal  error C1083: 无法打开包括文件: “unistd.h”: No such file or directory [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-6g2uqi\\cmTC_6beeb.vcxproj]
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-6g2uqi\\cmTC_6beeb.vcxproj”(默认目标)的操作 - 失败。
+        
+        生成失败。
+        
+        “E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-6g2uqi\\cmTC_6beeb.vcxproj”(默认目标) (1) ->
+        (ClCompile 目标) -> 
+          E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-6g2uqi\\HAVE_UNISTD_H.c(2,10): fatal  error C1083: 无法打开包括文件: “unistd.h”: No such file or directory [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-6g2uqi\\cmTC_6beeb.vcxproj]
+        
+            0 个警告
+            1 个错误
+        
+        已用时间 00:00:00.99
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckFunctionExists.cmake:91 (try_compile)"
+      - "third/ode/CMakeLists.txt:64 (check_function_exists)"
+    checks:
+      - "Looking for _isnan"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-dknbmh"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-dknbmh"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE__ISNAN"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-dknbmh
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_2ac4d.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:53:07。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-dknbmh\\cmTC_2ac4d.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_2ac4d.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-dknbmh\\Debug\\”。
+          正在创建目录“cmTC_2ac4d.dir\\Debug\\cmTC_2ac4d.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_2ac4d.dir\\Debug\\cmTC_2ac4d.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_2ac4d.dir\\Debug\\cmTC_2ac4d.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=_isnan /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_2ac4d.dir\\Debug\\\\" /Fd"cmTC_2ac4d.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-dknbmh\\CheckFunctionExists.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          CheckFunctionExists.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=_isnan /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_2ac4d.dir\\Debug\\\\" /Fd"cmTC_2ac4d.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-dknbmh\\CheckFunctionExists.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-dknbmh\\Debug\\cmTC_2ac4d.exe" /INCREMENTAL /ILK:"cmTC_2ac4d.dir\\Debug\\cmTC_2ac4d.ilk" /NOLOGO opengl32.lib glu32.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-dknbmh/Debug/cmTC_2ac4d.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-dknbmh/Debug/cmTC_2ac4d.lib" /MACHINE:X64  /machine:x64 cmTC_2ac4d.dir\\Debug\\CheckFunctionExists.obj
+          cmTC_2ac4d.vcxproj -> E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-dknbmh\\Debug\\cmTC_2ac4d.exe
+        FinalizeBuildStatus:
+          正在删除文件“cmTC_2ac4d.dir\\Debug\\cmTC_2ac4d.tlog\\unsuccessfulbuild”。
+          正在对“cmTC_2ac4d.dir\\Debug\\cmTC_2ac4d.tlog\\cmTC_2ac4d.lastbuildstate”执行 Touch 任务。
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-dknbmh\\cmTC_2ac4d.vcxproj”(默认目标)的操作。
+        
+        已成功生成。
+            0 个警告
+            0 个错误
+        
+        已用时间 00:00:01.24
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckFunctionExists.cmake:91 (try_compile)"
+      - "third/ode/CMakeLists.txt:65 (check_function_exists)"
+    checks:
+      - "Looking for _isnanf"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-vv3qpe"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-vv3qpe"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE__ISNANF"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-vv3qpe
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_108a6.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:53:09。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vv3qpe\\cmTC_108a6.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_108a6.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vv3qpe\\Debug\\”。
+          正在创建目录“cmTC_108a6.dir\\Debug\\cmTC_108a6.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_108a6.dir\\Debug\\cmTC_108a6.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_108a6.dir\\Debug\\cmTC_108a6.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=_isnanf /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_108a6.dir\\Debug\\\\" /Fd"cmTC_108a6.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vv3qpe\\CheckFunctionExists.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          CheckFunctionExists.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=_isnanf /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_108a6.dir\\Debug\\\\" /Fd"cmTC_108a6.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vv3qpe\\CheckFunctionExists.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vv3qpe\\Debug\\cmTC_108a6.exe" /INCREMENTAL /ILK:"cmTC_108a6.dir\\Debug\\cmTC_108a6.ilk" /NOLOGO opengl32.lib glu32.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-vv3qpe/Debug/cmTC_108a6.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-vv3qpe/Debug/cmTC_108a6.lib" /MACHINE:X64  /machine:x64 cmTC_108a6.dir\\Debug\\CheckFunctionExists.obj
+          cmTC_108a6.vcxproj -> E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vv3qpe\\Debug\\cmTC_108a6.exe
+        FinalizeBuildStatus:
+          正在删除文件“cmTC_108a6.dir\\Debug\\cmTC_108a6.tlog\\unsuccessfulbuild”。
+          正在对“cmTC_108a6.dir\\Debug\\cmTC_108a6.tlog\\cmTC_108a6.lastbuildstate”执行 Touch 任务。
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-vv3qpe\\cmTC_108a6.vcxproj”(默认目标)的操作。
+        
+        已成功生成。
+            0 个警告
+            0 个错误
+        
+        已用时间 00:00:01.24
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckFunctionExists.cmake:91 (try_compile)"
+      - "third/ode/CMakeLists.txt:66 (check_function_exists)"
+    checks:
+      - "Looking for __isnan"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-39lrzz"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-39lrzz"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE___ISNAN"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-39lrzz
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_9a8a7.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:53:10。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-39lrzz\\cmTC_9a8a7.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_9a8a7.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-39lrzz\\Debug\\”。
+          正在创建目录“cmTC_9a8a7.dir\\Debug\\cmTC_9a8a7.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_9a8a7.dir\\Debug\\cmTC_9a8a7.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_9a8a7.dir\\Debug\\cmTC_9a8a7.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=__isnan /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_9a8a7.dir\\Debug\\\\" /Fd"cmTC_9a8a7.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-39lrzz\\CheckFunctionExists.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          CheckFunctionExists.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=__isnan /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_9a8a7.dir\\Debug\\\\" /Fd"cmTC_9a8a7.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-39lrzz\\CheckFunctionExists.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-39lrzz\\Debug\\cmTC_9a8a7.exe" /INCREMENTAL /ILK:"cmTC_9a8a7.dir\\Debug\\cmTC_9a8a7.ilk" /NOLOGO opengl32.lib glu32.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-39lrzz/Debug/cmTC_9a8a7.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-39lrzz/Debug/cmTC_9a8a7.lib" /MACHINE:X64  /machine:x64 cmTC_9a8a7.dir\\Debug\\CheckFunctionExists.obj
+        CheckFunctionExists.obj : error LNK2019: 无法解析的外部符号 __isnan，函数 main 中引用了该符号 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-39lrzz\\cmTC_9a8a7.vcxproj]
+        E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-39lrzz\\Debug\\cmTC_9a8a7.exe : fatal error LNK1120: 1 个无法解析的外部命令 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-39lrzz\\cmTC_9a8a7.vcxproj]
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-39lrzz\\cmTC_9a8a7.vcxproj”(默认目标)的操作 - 失败。
+        
+        生成失败。
+        
+        “E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-39lrzz\\cmTC_9a8a7.vcxproj”(默认目标) (1) ->
+        (Link 目标) -> 
+          CheckFunctionExists.obj : error LNK2019: 无法解析的外部符号 __isnan，函数 main 中引用了该符号 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-39lrzz\\cmTC_9a8a7.vcxproj]
+          E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-39lrzz\\Debug\\cmTC_9a8a7.exe : fatal error LNK1120: 1 个无法解析的外部命令 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-39lrzz\\cmTC_9a8a7.vcxproj]
+        
+            0 个警告
+            2 个错误
+        
+        已用时间 00:00:01.25
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/vs2022/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.26/Modules/CheckFunctionExists.cmake:91 (try_compile)"
+      - "third/ode/CMakeLists.txt:67 (check_function_exists)"
+    checks:
+      - "Looking for __isnanf"
+    directories:
+      source: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-wuqq63"
+      binary: "E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-wuqq63"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+    buildResult:
+      variable: "HAVE___ISNANF"
+      cached: true
+      stdout: |
+        Change Dir: E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-wuqq63
+        
+        Run Build Command(s):D:/vs2022/MSBuild/Current/Bin/amd64/MSBuild.exe cmTC_ffa78.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n && 适用于 .NET Framework MSBuild 版本 17.7.2+d6990bcfa
+        生成启动时间为 2023-08-07 22:53:12。
+        
+        节点 1 上的项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-wuqq63\\cmTC_ffa78.vcxproj”(默认目标)。
+        PrepareForBuild:
+          正在创建目录“cmTC_ffa78.dir\\Debug\\”。
+          正在创建目录“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-wuqq63\\Debug\\”。
+          正在创建目录“cmTC_ffa78.dir\\Debug\\cmTC_ffa78.tlog\\”。
+        InitializeBuildStatus:
+          正在创建“cmTC_ffa78.dir\\Debug\\cmTC_ffa78.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_ffa78.dir\\Debug\\cmTC_ffa78.tlog\\unsuccessfulbuild”执行 Touch 任务。
+        ClCompile:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=__isnanf /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_ffa78.dir\\Debug\\\\" /Fd"cmTC_ffa78.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-wuqq63\\CheckFunctionExists.c"
+          用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.37.32820 版
+          版权所有(C) Microsoft Corporation。保留所有权利。
+          CheckFunctionExists.c
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=__isnanf /D "CMAKE_INTDIR=\\"Debug\\"" /Gm- /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_ffa78.dir\\Debug\\\\" /Fd"cmTC_ffa78.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-wuqq63\\CheckFunctionExists.c"
+        Link:
+          D:\\vs2022\\VC\\Tools\\MSVC\\14.37.32820\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-wuqq63\\Debug\\cmTC_ffa78.exe" /INCREMENTAL /ILK:"cmTC_ffa78.dir\\Debug\\cmTC_ffa78.ilk" /NOLOGO opengl32.lib glu32.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-wuqq63/Debug/cmTC_ffa78.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"E:/dl/build/windows/CMakeFiles/CMakeScratch/TryCompile-wuqq63/Debug/cmTC_ffa78.lib" /MACHINE:X64  /machine:x64 cmTC_ffa78.dir\\Debug\\CheckFunctionExists.obj
+        CheckFunctionExists.obj : error LNK2019: 无法解析的外部符号 __isnanf，函数 main 中引用了该符号 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-wuqq63\\cmTC_ffa78.vcxproj]
+        E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-wuqq63\\Debug\\cmTC_ffa78.exe : fatal error LNK1120: 1 个无法解析的外部命令 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-wuqq63\\cmTC_ffa78.vcxproj]
+        已完成生成项目“E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-wuqq63\\cmTC_ffa78.vcxproj”(默认目标)的操作 - 失败。
+        
+        生成失败。
+        
+        “E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-wuqq63\\cmTC_ffa78.vcxproj”(默认目标) (1) ->
+        (Link 目标) -> 
+          CheckFunctionExists.obj : error LNK2019: 无法解析的外部符号 __isnanf，函数 main 中引用了该符号 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-wuqq63\\cmTC_ffa78.vcxproj]
+          E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-wuqq63\\Debug\\cmTC_ffa78.exe : fatal error LNK1120: 1 个无法解析的外部命令 [E:\\dl\\build\\windows\\CMakeFiles\\CMakeScratch\\TryCompile-wuqq63\\cmTC_ffa78.vcxproj]
+        
+            0 个警告
+            2 个错误
+        
+        已用时间 00:00:01.21
+        
+      exitCode: 1
+...

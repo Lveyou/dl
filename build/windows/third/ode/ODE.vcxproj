@@ -1,0 +1,522 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{55656FDC-8435-3389-ABE5-F4B731DBA662}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.19041.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>ODE</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\dl\build\windows\third\ode\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">ODE.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">ode_doublesd</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\dl\build\windows\third\ode\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">ODE.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">ode_doubles</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">E:\dl\build\windows\third\ode\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">ODE.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">ode_doubles</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">E:\dl\build\windows\third\ode\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">ODE.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">ode_doubles</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.lib</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;E:\dl\third\ode\OPCODE;E:\dl\third\ode\OPCODE\Ice;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;_OU_NAMESPACE=odeou;_OU_FEATURE_SET=_OU_FEATURE_SET_ATOMICS;_OU_TARGET_OS=_OU_TARGET_OS_WINDOWS;dOU_ENABLED;_CRT_SECURE_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;ODE_LIB;dIDEDOUBLE;CCD_IDEDOUBLE;dBUILTIN_THREADING_IMPL_ENABLED;dTRIMESH_ENABLED;dTRIMESH_OPCODE;dATOMICS_ENABLED;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;_OU_NAMESPACE=odeou;_OU_FEATURE_SET=_OU_FEATURE_SET_ATOMICS;_OU_TARGET_OS=_OU_TARGET_OS_WINDOWS;dOU_ENABLED;_CRT_SECURE_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;ODE_LIB;dIDEDOUBLE;CCD_IDEDOUBLE;dBUILTIN_THREADING_IMPL_ENABLED;dTRIMESH_ENABLED;dTRIMESH_OPCODE;dATOMICS_ENABLED;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;E:\dl\third\ode\OPCODE;E:\dl\third\ode\OPCODE\Ice;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;E:\dl\third\ode\OPCODE;E:\dl\third\ode\OPCODE\Ice;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;E:\dl\third\ode\OPCODE;E:\dl\third\ode\OPCODE\Ice;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_OU_NAMESPACE=odeou;_OU_FEATURE_SET=_OU_FEATURE_SET_ATOMICS;_OU_TARGET_OS=_OU_TARGET_OS_WINDOWS;dNODEBUG;dOU_ENABLED;_CRT_SECURE_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;ODE_LIB;dIDEDOUBLE;CCD_IDEDOUBLE;dBUILTIN_THREADING_IMPL_ENABLED;dTRIMESH_ENABLED;dTRIMESH_OPCODE;dATOMICS_ENABLED;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_OU_NAMESPACE=odeou;_OU_FEATURE_SET=_OU_FEATURE_SET_ATOMICS;_OU_TARGET_OS=_OU_TARGET_OS_WINDOWS;dNODEBUG;dOU_ENABLED;_CRT_SECURE_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;ODE_LIB;dIDEDOUBLE;CCD_IDEDOUBLE;dBUILTIN_THREADING_IMPL_ENABLED;dTRIMESH_ENABLED;dTRIMESH_OPCODE;dATOMICS_ENABLED;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;E:\dl\third\ode\OPCODE;E:\dl\third\ode\OPCODE\Ice;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;E:\dl\third\ode\OPCODE;E:\dl\third\ode\OPCODE\Ice;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;E:\dl\third\ode\OPCODE;E:\dl\third\ode\OPCODE\Ice;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_OU_NAMESPACE=odeou;_OU_FEATURE_SET=_OU_FEATURE_SET_ATOMICS;_OU_TARGET_OS=_OU_TARGET_OS_WINDOWS;dNODEBUG;dOU_ENABLED;_CRT_SECURE_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;ODE_LIB;dIDEDOUBLE;CCD_IDEDOUBLE;dBUILTIN_THREADING_IMPL_ENABLED;dTRIMESH_ENABLED;dTRIMESH_OPCODE;dATOMICS_ENABLED;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_OU_NAMESPACE=odeou;_OU_FEATURE_SET=_OU_FEATURE_SET_ATOMICS;_OU_TARGET_OS=_OU_TARGET_OS_WINDOWS;dNODEBUG;dOU_ENABLED;_CRT_SECURE_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;ODE_LIB;dIDEDOUBLE;CCD_IDEDOUBLE;dBUILTIN_THREADING_IMPL_ENABLED;dTRIMESH_ENABLED;dTRIMESH_OPCODE;dATOMICS_ENABLED;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;E:\dl\third\ode\OPCODE;E:\dl\third\ode\OPCODE\Ice;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;E:\dl\third\ode\OPCODE;E:\dl\third\ode\OPCODE\Ice;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;E:\dl\third\ode\OPCODE;E:\dl\third\ode\OPCODE\Ice;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_OU_NAMESPACE=odeou;_OU_FEATURE_SET=_OU_FEATURE_SET_ATOMICS;_OU_TARGET_OS=_OU_TARGET_OS_WINDOWS;dNODEBUG;dOU_ENABLED;_CRT_SECURE_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;ODE_LIB;dIDEDOUBLE;CCD_IDEDOUBLE;dBUILTIN_THREADING_IMPL_ENABLED;dTRIMESH_ENABLED;dTRIMESH_OPCODE;dATOMICS_ENABLED;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_OU_NAMESPACE=odeou;_OU_FEATURE_SET=_OU_FEATURE_SET_ATOMICS;_OU_TARGET_OS=_OU_TARGET_OS_WINDOWS;dNODEBUG;dOU_ENABLED;_CRT_SECURE_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;ODE_LIB;dIDEDOUBLE;CCD_IDEDOUBLE;dBUILTIN_THREADING_IMPL_ENABLED;dTRIMESH_ENABLED;dTRIMESH_OPCODE;dATOMICS_ENABLED;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;E:\dl\third\ode\OPCODE;E:\dl\third\ode\OPCODE\Ice;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\dl\build\windows\third\ode\include;E:\dl\build\windows\third\ode\ode\src;E:\dl\third\ode\include;E:\dl\third\ode\ode\src;E:\dl\third\ode\ode\src\joints;E:\dl\third\ode\ou\include;E:\dl\third\ode\OPCODE;E:\dl\third\ode\OPCODE\Ice;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="E:\dl\third\ode\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule E:/dl/third/ode/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe -SE:/dl -BE:/dl/build/windows --check-stamp-file E:/dl/build/windows/third/ode/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\BasicConfigVersion-ExactVersion.cmake.in;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CMakeDependentOption.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CMakePackageConfigHelpers.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CPack.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CPackComponent.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckCSourceCompiles.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckFunctionExists.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckIncludeFile.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckIncludeFiles.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckLibraryExists.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindOpenGL.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageHandleStandardArgs.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageMessage.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindThreads.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\GNUInstallDirs.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\WriteBasicConfigVersionFile.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Templates\CPackConfig.cmake.in;E:\dl\third\ode\cmake\cmake_uninstall.cmake.in;E:\dl\third\ode\config.h.cmake.in;E:\dl\third\ode\include\ode\precision.h.in;E:\dl\third\ode\include\ode\version.h.in;E:\dl\third\ode\libccd\src\ccd\precision.h.in;E:\dl\third\ode\ode-config.cmake.in;E:\dl\third\ode\ode-config.in;E:\dl\third\ode\ode.pc.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\dl\build\windows\third\ode\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule E:/dl/third/ode/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe -SE:/dl -BE:/dl/build/windows --check-stamp-file E:/dl/build/windows/third/ode/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\BasicConfigVersion-ExactVersion.cmake.in;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CMakeDependentOption.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CMakePackageConfigHelpers.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CPack.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CPackComponent.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckCSourceCompiles.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckFunctionExists.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckIncludeFile.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckIncludeFiles.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckLibraryExists.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindOpenGL.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageHandleStandardArgs.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageMessage.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindThreads.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\GNUInstallDirs.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\WriteBasicConfigVersionFile.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Templates\CPackConfig.cmake.in;E:\dl\third\ode\cmake\cmake_uninstall.cmake.in;E:\dl\third\ode\config.h.cmake.in;E:\dl\third\ode\include\ode\precision.h.in;E:\dl\third\ode\include\ode\version.h.in;E:\dl\third\ode\libccd\src\ccd\precision.h.in;E:\dl\third\ode\ode-config.cmake.in;E:\dl\third\ode\ode-config.in;E:\dl\third\ode\ode.pc.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\dl\build\windows\third\ode\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule E:/dl/third/ode/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe -SE:/dl -BE:/dl/build/windows --check-stamp-file E:/dl/build/windows/third/ode/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\BasicConfigVersion-ExactVersion.cmake.in;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CMakeDependentOption.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CMakePackageConfigHelpers.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CPack.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CPackComponent.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckCSourceCompiles.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckFunctionExists.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckIncludeFile.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckIncludeFiles.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckLibraryExists.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindOpenGL.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageHandleStandardArgs.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageMessage.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindThreads.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\GNUInstallDirs.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\WriteBasicConfigVersionFile.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Templates\CPackConfig.cmake.in;E:\dl\third\ode\cmake\cmake_uninstall.cmake.in;E:\dl\third\ode\config.h.cmake.in;E:\dl\third\ode\include\ode\precision.h.in;E:\dl\third\ode\include\ode\version.h.in;E:\dl\third\ode\libccd\src\ccd\precision.h.in;E:\dl\third\ode\ode-config.cmake.in;E:\dl\third\ode\ode-config.in;E:\dl\third\ode\ode.pc.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">E:\dl\build\windows\third\ode\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule E:/dl/third/ode/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe -SE:/dl -BE:/dl/build/windows --check-stamp-file E:/dl/build/windows/third/ode/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\BasicConfigVersion-ExactVersion.cmake.in;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CMakeDependentOption.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CMakePackageConfigHelpers.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CPack.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CPackComponent.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckCSourceCompiles.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckFunctionExists.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckIncludeFile.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckIncludeFiles.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\CheckLibraryExists.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindOpenGL.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageHandleStandardArgs.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindPackageMessage.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\FindThreads.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\GNUInstallDirs.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Modules\WriteBasicConfigVersionFile.cmake;D:\vs2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-3.26\Templates\CPackConfig.cmake.in;E:\dl\third\ode\cmake\cmake_uninstall.cmake.in;E:\dl\third\ode\config.h.cmake.in;E:\dl\third\ode\include\ode\precision.h.in;E:\dl\third\ode\include\ode\version.h.in;E:\dl\third\ode\libccd\src\ccd\precision.h.in;E:\dl\third\ode\ode-config.cmake.in;E:\dl\third\ode\ode-config.in;E:\dl\third\ode\ode.pc.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">E:\dl\build\windows\third\ode\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="E:\dl\third\ode\ode\src\array.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\array.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\box.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\capsule.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_cylinder_box.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_cylinder_plane.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_cylinder_sphere.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_kernel.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\collision_kernel.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_quadtreespace.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_sapspace.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_space.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\collision_space_internal.h" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\collision_std.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_transform.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\collision_transform.h" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\collision_trimesh_colliders.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_trimesh_disabled.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\collision_trimesh_gimpact.h" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\collision_trimesh_internal.h" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\collision_trimesh_opcode.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_util.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\collision_util.h" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\common.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\convex.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\coop_matrix_types.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\cylinder.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\default_threading.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\default_threading.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\error.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\error.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\export-dif.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\fastdot.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\fastdot_impl.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\fastldltfactor.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\fastldltfactor_impl.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\fastldltsolve.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\fastldltsolve_impl.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\fastlsolve.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\fastlsolve_impl.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\fastltsolve.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\fastltsolve_impl.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\fastvecscale.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\fastvecscale_impl.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\heightfield.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\heightfield.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\lcp.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\lcp.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\mass.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\mat.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\mat.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\matrix.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\matrix.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\memory.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\misc.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\nextafterf.c" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\objects.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\objects.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\obstack.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\obstack.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\ode.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\odeinit.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\odemath.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\odemath.h" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\odeou.h" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\odetls.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\plane.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\quickstep.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\quickstep.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\ray.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\resource_control.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\resource_control.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\rotation.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\simple_cooperative.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\simple_cooperative.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\sphere.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\step.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\step.h" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\threaded_solver_ldlt.h" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\threading_atomics_provs.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\threading_base.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\threading_base.h" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\threading_fake_sync.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\threading_impl.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\threading_impl.h" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\threading_impl_posix.h" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\threading_impl_templates.h" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\threading_impl_win.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\threading_pool_posix.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\threading_pool_win.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\threadingutils.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\timer.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\typedefs.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\util.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\util.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\amotor.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\amotor.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\ball.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\ball.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\contact.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\contact.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\dball.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\dball.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\dhinge.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\dhinge.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\fixed.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\fixed.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\hinge.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\hinge.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\hinge2.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\hinge2.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\joint.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\joint.h" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\joint_internal.h" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\joints.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\lmotor.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\lmotor.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\null.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\null.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\piston.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\piston.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\plane2d.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\plane2d.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\pr.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\pr.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\pu.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\pu.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\slider.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\slider.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\transmission.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\transmission.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\joints\universal.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\joints\universal.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_convex_trimesh.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_cylinder_trimesh.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_trimesh_box.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_trimesh_ccylinder.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_trimesh_internal.cpp" />
+    <ClInclude Include="E:\dl\third\ode\ode\src\collision_trimesh_internal_impl.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_trimesh_opcode.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_trimesh_plane.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_trimesh_ray.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_trimesh_sphere.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_trimesh_trimesh.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\collision_trimesh_trimesh_old.cpp" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_AABBCollider.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_AABBCollider.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_AABBTree.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_AABBTree.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_BaseModel.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_BaseModel.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_BoxBoxOverlap.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_Collider.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_Collider.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_Common.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_Common.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_HybridModel.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_HybridModel.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_IceHook.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_LSSAABBOverlap.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_LSSCollider.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_LSSCollider.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_LSSTriOverlap.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_MeshInterface.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_MeshInterface.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_Model.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_Model.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_OBBCollider.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_OBBCollider.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_OptimizedTree.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_OptimizedTree.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_Picking.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_Picking.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_PlanesAABBOverlap.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_PlanesCollider.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_PlanesCollider.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_PlanesTriOverlap.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_RayAABBOverlap.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_RayCollider.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_RayCollider.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_RayTriOverlap.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_Settings.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_SphereAABBOverlap.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_SphereCollider.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_SphereCollider.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_SphereTriOverlap.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_TreeBuilders.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_TreeBuilders.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_TreeCollider.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_TreeCollider.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_TriBoxOverlap.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_TriTriOverlap.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\OPC_VolumeCollider.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\OPC_VolumeCollider.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Opcode.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Opcode.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Stdafx.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Ice\IceAABB.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceAABB.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceAxes.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceBoundingSphere.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Ice\IceContainer.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceContainer.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceFPU.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Ice\IceHPoint.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceHPoint.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Ice\IceIndexedTriangle.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceIndexedTriangle.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceLSS.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Ice\IceMatrix3x3.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceMatrix3x3.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Ice\IceMatrix4x4.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceMatrix4x4.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceMemoryMacros.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Ice\IceOBB.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceOBB.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IcePairs.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Ice\IcePlane.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IcePlane.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Ice\IcePoint.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IcePoint.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IcePreprocessor.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Ice\IceRandom.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceRandom.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Ice\IceRay.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceRay.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Ice\IceRevisitedRadix.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceRevisitedRadix.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Ice\IceSegment.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceSegment.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Ice\IceTriangle.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceTriangle.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceTriList.h" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceTypes.h" />
+    <ClCompile Include="E:\dl\third\ode\OPCODE\Ice\IceUtils.cpp" />
+    <ClInclude Include="E:\dl\third\ode\OPCODE\Ice\IceUtils.h" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\odeou.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ode\src\odetls.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ou\src\ou\atomic.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ou\src\ou\customization.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ou\src\ou\malloc.cpp" />
+    <ClCompile Include="E:\dl\third\ode\ou\src\ou\threadlocalstorage.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="E:\dl\build\windows\ZERO_CHECK.vcxproj">
+      <Project>{BA46A6F3-0BD6-32F0-A442-A16F55EFF309}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
