@@ -37,3 +37,9 @@ set(DL_TEST_PATH ${CMAKE_BINARY_DIR}/dltest/${CMAKE_CONFIGURATION_TYPES})
 add_custom_command(TARGET ${PROJECT_NAME}
     POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${DL_RES_PATH} ${DL_TEST_PATH})
+
+    
+install(TARGETS dltest
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_PREFIX}/bin)
+
+install(DIRECTORY ../res/ DESTINATION bin)
