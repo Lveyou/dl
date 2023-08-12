@@ -158,16 +158,18 @@ void log_err0(const std::exception& e, const std::source_location location = std
 #endif
 
 #if (DL_PLATFORM == DL_PLATFORM_LINUX) || (DL_PLATFORM == DL_PLATFORM_ANDROID)
-	void log(std::string_view str);
 
-#define log_pause0(str) log(str)
-#define log_test0(str) log(str)
-#define log_info0(str) log(str)
-#define log_msg0(str) log(str)
-#define log_notice0(str) log(str)
-#define log_warn0(str) log(str)
-#define log_err0(str) log(str)
-#define log_damage0(str) log(str)
+void log(std::string_view str);
+
+inline void log_pause0(std::string_view str) { log(str); }
+inline void log_test0(std::string_view str) { log(str); }
+inline void log_info0(std::string_view str) { log(str); }
+inline void log_msg0(std::string_view str)  { log(str); }
+inline void log_notice0(std::string_view str)  { log(str); }
+inline void log_warn0(std::string_view str) { log(str); }
+inline void log_err0(std::string_view str) { log(str); }
+inline void log_damage0(std::string_view str)  { log(str); }
+
 
 void log_err0(const std::exception& e);
 

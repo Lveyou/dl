@@ -28,7 +28,7 @@
 #define	DL_PLATFORM DL_PLATFORM_LINUX
 #endif
 
-#ifdef ANDROID
+#ifdef __ANDROID__
 #undef	DL_PLATFORM
 #define	DL_PLATFORM DL_PLATFORM_ANDROID
 #endif

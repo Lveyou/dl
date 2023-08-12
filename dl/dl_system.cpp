@@ -93,6 +93,7 @@ System::~System()
 
 void System::Start(const ParamWindow& param)
 {
+#if (DL_PLATFORM != DL_PLATFORM_ANDROID)
 	//------------------创建窗口------------------------
 	if (!glfwInit())
 	{
@@ -126,6 +127,8 @@ void System::Start(const ParamWindow& param)
 	glfwSetCursorPosCallback(_imp->_window, CallbackCursorPos);
 	//设置鼠标按键回调
 	glfwSetMouseButtonCallback(_imp->_window, CallbackMouseButton);
+#endif
+
 	//------------------创建VK------------------------
 	g_vk = new VK(_imp->_window);
 	g_factory->_init_path();
@@ -245,6 +248,10 @@ void System::SetWindowCenter()
 
 void System::SetCursorMode(CursorMode mode)
 {
+#if (DL_PLATFORM == DL_PLATFORM_ANDROID)
+	assert(0);
+	return;
+#else
 	if (_cursorMode == mode)
 		return;
 	_imp->_bClearCursorDt = true;
@@ -265,6 +272,7 @@ void System::SetCursorMode(CursorMode mode)
 		assert(0);
 		break;
 	}
+#endif
 }
 
 const RenderInfo2D& System::GetRenderInfo2D()

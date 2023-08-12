@@ -6,10 +6,21 @@
 
 #include "io/dl_log.h"
 #include "memory/dl_memory.h"
+#include "dl_platform.h"
 
 
 namespace dl::CodeCvt
 {
+#if (DL_PLATFORM == DL_PLATFORM_ANDROID)
+std::string CvtString(std::string_view from, std::string_view to, const char* buf, size_t buf_size)
+{
+	//前置条件检查
+	if (buf_size == 0)
+		return {};
+
+	return {buf, buf_size};
+}
+#else
 std::string CvtString(std::string_view from, std::string_view to, const char* buf, size_t buf_size)
 {
 	//前置条件检查
@@ -67,6 +78,8 @@ std::string CvtString(std::string_view from, std::string_view to, const char* bu
 	iconv_close(cd);
 	return ret;
 }
+#endif
+
 namespace Utf8
 {
 int Check(std::string_view str)

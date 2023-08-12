@@ -20,6 +20,9 @@
 #define GLFW_INCLUDE_VULKAN
 #include <GLFW/glfw3.h>
 #else
+#include <vulkan/vulkan.h>
+#include <vulkan/vulkan_android.h>
+#include "dl_wrap_glfw.h"
 #endif
 
 #include "io/dl_log.h"

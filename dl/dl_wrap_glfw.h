@@ -1,0 +1,54 @@
+/**
+* @file		dl_wrap_glfw.h
+* @brief	glfw类型包装
+*
+*
+* @version	1.0
+* @author	lveyou
+* @date		23-08-12
+* 
+* @note		安卓不支持glfw
+*/
+#pragma once
+
+namespace dl
+{
+class GLFWwindow
+{
+public:
+    ANativeWindow* _window;
+};
+
+class GLFWmonitor
+{
+
+};
+
+inline bool glfwInit() { return true; }
+
+inline bool glfwWindowShouldClose(GLFWwindow* window) { return false; }
+
+inline void glfwGetFramebufferSize(GLFWwindow* window, int* w, int* h)
+{
+    *w = 800;
+    *h = 600;
+}
+
+inline const char** glfwGetRequiredInstanceExtensions(uint32_t* count)
+{
+    *count = 0;
+    return nullptr;
+}
+
+inline void glfwWaitEvents(){}
+inline void glfwPollEvents(){}
+inline void glfwDestroyWindow(GLFWwindow* window){}
+inline void glfwTerminate(){}
+inline void glfwSetCursorPos(GLFWwindow* window, int x, int y){}
+
+inline void glfwGetWindowSize(GLFWwindow* window, int* w, int* h){}
+inline void glfwGetMonitorWorkarea(GLFWmonitor* monitor, int* x, int* y, int* w, int* h){}
+inline void glfwGetWindowSize(GLFWwindow* window, int x, int y){}
+inline void glfwSetWindowPos(GLFWwindow* window, int x, int y){}
+
+}

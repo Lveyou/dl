@@ -1,10 +1,18 @@
-#include <jni.h>
-#include <string>
+//#include <jni.h>
 
-extern "C" JNIEXPORT jstring JNICALL
-Java_com_lveyou_dltest_MainActivity_stringFromJNI(
-        JNIEnv* env,
-        jobject /* this */) {
-    std::string hello = "Hello from C++";
-    return env->NewStringUTF(hello.c_str());
+/*
+void android_main(android_app *state)
+{
 }
+
+static void engineHandleCmd(android_app *pApp, int32_t cmd)
+{
+    switch (cmd)
+    {
+        case APP_CMD_INIT_WINDOW:
+            ANativeWindow *pWindow = state->pApp->window;
+            // Pass pWindow on to the application somehow.
+            break;
+    }
+}
+ */

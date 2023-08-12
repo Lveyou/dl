@@ -11,13 +11,16 @@
 */
 #pragma once
 
+#include "dl_platform.h"
+#if (DL_PLATFORM != DL_PLATFORM_ANDROID)
 #include <concepts>
+#endif
 
 #include "dl_platform.h"
 
 namespace dl
 {
-
+#if (DL_PLATFORM != DL_PLATFORM_ANDROID)
 //标准库为小写下划线命名，我们使用大写开头
 template<typename T>
 concept PopFrontAble = requires(T x) { x.pop_front(); };
@@ -57,5 +60,18 @@ concept IsBase = std::is_fundamental<T>::value;
 //! 是指针类型
 template<typename T>
 concept IsPointer = std::is_pointer<T>::value;
+#else
+#define PopFrontAble typename
+#define IsUnsigned typename
+#define IsSigned typename
+#define IsInteger typename
+#define IsReal typename
+#define IsStandardLayout typename
+#define IsTrivial typename
+#define IsPod typename
+#define IsCopyable typename
+#define IsBase typename
+#define IsPointer typename
+#endif
 
 }

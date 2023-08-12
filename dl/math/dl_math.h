@@ -94,7 +94,7 @@ std::array<unsigned, N> CastU(const std::array<T, N>& a, bool show_log = true)
 		if (a[i] < 0)
 		{
 			if(show_log)
-				dl::log("有符号转无符号出现负数！");
+				log_warn0("有符号转无符号出现负数！");
 			ret[i] = 0;
 		}
 		else
@@ -433,7 +433,7 @@ constexpr double PI(unsigned n, unsigned d = 1)
 * @note 负数向右对齐
 */
 template<IsReal T>
-constexpr T Align(T x, T align)
+constexpr T AlignF(T x, T align)
 {
 	dnd_assert(align > 0);
 

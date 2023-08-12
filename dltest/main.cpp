@@ -54,7 +54,7 @@ int main()
 
 	constexpr Point d = Every::Clamp(c, 120, 150);
 
-	log(to_string(d));
+	//log(to_string(d));
 
 	//
 	File::CreateDirectory("image/");

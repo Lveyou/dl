@@ -304,10 +304,20 @@ bool VK::_check_device_extension(VkPhysicalDevice device)
 
 void VK::_create_surface(GLFWwindow* window)
 {
+#if (DL_PLATFORM == DL_PLATFORM_ANDROID)
+    VkAndroidSurfaceCreateInfoKHR surfaceCreateInfo;
+    surfaceCreateInfo.sType = VK_STRUCTURE_TYPE_ANDROID_SURFACE_CREATE_INFO_KHR;
+    surfaceCreateInfo.window = window->_window;
+    if(vkCreateAndroidSurfaceKHR(_instance, &surfaceCreateInfo, nullptr, &_surface) != VK_SUCCESS)
+    {
+        log_err0("创建窗口表面失败！");
+    }
+#else
 	if (glfwCreateWindowSurface(_instance, window, nullptr, &_surface) != VK_SUCCESS)
 	{
 		log_err0("创建窗口表面失败！");
 	}
+#endif
 }
 
 void VK::_create_swap_chain(GLFWwindow* window)
@@ -467,7 +477,7 @@ VkShaderModule VK::CreateShaderModule(Buffer& buf)
 	if (vkCreateShaderModule(_device, &createInfo, nullptr, &shaderModule) != VK_SUCCESS)
 	{
 		log_damage0("创建shader模块失败！");
-		return nullptr;
+		return {};
 	}
 	return shaderModule;
 }
@@ -1481,7 +1491,7 @@ VkImageView VK::CreateImageView(VkImage image, VkFormat format,
 	if (vkCreateImageView(_device, &viewInfo, nullptr, &imageView) != VK_SUCCESS)
 	{
 		log_err0("创建图像视图失败！");
-		return nullptr;
+		return 0;
 	}
 	return imageView;
 }

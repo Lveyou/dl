@@ -26,7 +26,7 @@ dl::Align::Direction2 Anchor2Direction(std::string_view anchor)
 		return { Direction::BACK, Direction::FRONT };
 	if (anchor == "rt")
 		return { Direction::BACK, Direction::FRONT };
-	log_("错误的anchor：{}", anchor);
+	log_err("错误的anchor：{}", anchor);
 	return { Direction::ZERO, Direction::ZERO };
 }
 

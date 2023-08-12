@@ -47,8 +47,8 @@ if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 include_directories(${CMAKE_SOURCE_DIR}/third/libiconv/include)
 target_link_libraries(${PROJECT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/third/libiconv/libiconvStaticD.lib)
 elseif(CMAKE_SYSTEM_NAME MATCHES "Android")
-include_directories(${CMAKE_SOURCE_DIR}/third/libiconv/include)
-target_link_libraries(${PROJECT_NAME} PRIVATE Libiconv)
+#include_directories(${CMAKE_SOURCE_DIR}/third/libiconv/include)
+#target_link_libraries(${PROJECT_NAME} PRIVATE Libiconv)
 endif()
 
 # freetype
@@ -60,7 +60,9 @@ add_definitions(-DAL_LIBTYPE_STATIC)
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenAL)
 endif()
 # ode
+if (CMAKE_SYSTEM_NAME MATCHES "Windwos")
 target_link_libraries(${PROJECT_NAME} PRIVATE ODE)
+endif()
 
 
 # 安装
