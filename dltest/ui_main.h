@@ -12,6 +12,7 @@
 #pragma once
 
 #include "ui/dl_ui.h"
+using namespace dl;
 
 class UIMain
 {

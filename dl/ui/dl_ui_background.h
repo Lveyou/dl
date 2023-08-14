@@ -11,12 +11,22 @@
 */
 #pragma once
 
+#include "render/dl_sprite.h"
+#include "render/dl_sprite9.h"
+
 namespace dl
 {
 //! 绘图背景
 class Background
 {
 public:
+	enum class Type
+	{
+		NONE,
+		SPRITE,
+		SPRITE9
+	};
+
 	static Background* Create()
 	{
 		Background* ret = new Background;
@@ -26,11 +36,17 @@ public:
 	Background* Clone()
 	{
 		Background* ret = new Background;
-		size_t i = _ui.index();
-		if (i == 0)
-			ret->Set(g_factory->CloneSprite(get<gcSprite>(_ui)));
-		else if (i == 1)
-			ret->Set(get<Sprite9*>(_ui)->Clone());
+		switch (_ui._type)
+		{
+		case Type::SPRITE:
+			ret->_ui._spr = g_factory->CloneSprite(_ui._spr);
+			break;
+		case Type::SPRITE9:
+			ret->_ui._spr9 = _ui._spr9->Clone();
+			break;
+		default:
+			break;
+		}
 		ret->_extraSize = _extraSize;
 		ret->_offset = _offset;
 		return ret;
@@ -38,36 +54,53 @@ public:
 
 	void Set(gcSprite spr)
 	{
+		assert(_ui._type == Type::NONE);
+
 		if (!spr->IsOwnCoor())
 		{//为精灵添加一个独立的Coor
 			Coor* coor = Coor::Create(spr->GetCoor());
 			spr->SetCoor(coor, true);
 		}
-		_ui = spr;
+		_ui._spr = spr;
+		_ui._type = Type::SPRITE;
 	}
 	void Set(Sprite9* spr9)
 	{
-		_ui = spr9;
+		assert(_ui._type == Type::NONE);
+		_ui._spr9 = spr9;
+		_ui._type = Type::SPRITE9;
 	}
 
 	Size GetSize()
 	{
 		Size size;
-		size_t i = _ui.index();
-		if (i == 0)
-			size = Math::CastU(get<gcSprite>(_ui)->GetSize());
-		else if (i == 1)
-			size = get<Sprite9*>(_ui)->GetSize();
+		switch (_ui._type)
+		{
+		case Type::SPRITE:
+			size = Math::CastU(_ui._spr->GetSize());
+			break;
+		case Type::SPRITE9:
+			size = _ui._spr9->GetSize();
+			break;
+		default:
+			break;
+		}
 		return Math::CastU(toPoint(size) + _extraSize);
 	}
 
 	void SetSize(const Size& size)
 	{
-		size_t i = _ui.index();
-		if (i == 0)
-			get<gcSprite>(_ui)->SetQuad(createQuad(size, false));
-		else if (i == 1)
-			get<Sprite9*>(_ui)->SetRect(createRect(size));
+		switch (_ui._type)
+		{
+		case Type::SPRITE:
+			_ui._spr->SetQuad(createQuad(size, false));
+			break;
+		case Type::SPRITE9:
+			_ui._spr9->SetRect(createRect(size));
+			break;
+		default:
+			break;
+		}
 	}
 	/**
 	* @brief 设置偏移
@@ -96,53 +129,77 @@ public:
 
 	Coor* GetCoor()
 	{
-		size_t i = _ui.index();
-		if (i == 0)
-			return get<gcSprite>(_ui)->GetCoor();
-		else if (i == 1)
-			return get<Sprite9*>(_ui)->GetCoor();
+		switch (_ui._type)
+		{
+		case Type::SPRITE:
+			return _ui._spr->GetCoor();
+		case Type::SPRITE9:
+			return _ui._spr9->GetCoor();
+		default:
+			return nullptr;
+		}
 	}
 
 	bool IsPickup()
 	{
-		size_t i = _ui.index();
-		if (i == 0)
-			return get<gcSprite>(_ui)->IsPickup();
-		else if (i == 1)
-			return get<Sprite9*>(_ui)->IsPickup();
+		switch (_ui._type)
+		{
+		case Type::SPRITE:
+			return _ui._spr->IsPickup();
+		case Type::SPRITE9:
+			return _ui._spr9->IsPickup();
+		default:
+			return false;
+		}
 	}
 
 	void Render()
 	{
-		size_t i = _ui.index();
-		if (i == 0)
-			get<gcSprite>(_ui)->Render();
-		else if (i == 1)
-			get<Sprite9*>(_ui)->Render();
+		switch (_ui._type)
+		{
+		case Type::SPRITE:
+			_ui._spr->Render();
+			break;
+		case Type::SPRITE9:
+			_ui._spr9->Render();
+			break;
+		default:
+			break;
+		}
 	}
 
 	void SetOrder(float order)
 	{
-		size_t i = _ui.index();
-		if (i == 0)
-			get<gcSprite>(_ui)->SetOrder(order);
-		else if (i == 1)
-			get<Sprite9*>(_ui)->SetOrder(order);
+		switch (_ui._type)
+		{
+		case Type::SPRITE:
+			_ui._spr->SetOrder(order);
+			break;
+		case Type::SPRITE9:
+			_ui._spr9->SetOrder(order);
+			break;
+		default:
+			break;
+		}
 	}
 
 	void SetUI(bool ui)
 	{
-		size_t i = _ui.index();
-		if (i == 0)
-			get<gcSprite>(_ui)->SetUI(ui);
-		else if (i == 1)
-			get<Sprite9*>(_ui)->SetUI(ui);
+		switch (_ui._type)
+		{
+		case Type::SPRITE:
+			_ui._spr->SetUI(ui);
+			break;
+		case Type::SPRITE9:
+			_ui._spr9->SetUI(ui);
+			break;
+		default:
+			break;
+		}
 	}
 	~Background()
 	{
-		size_t i = _ui.index();
-		if (i == 1)
-			delete (get<Sprite9*>(_ui));
+		delete _ui._spr9;
 	}
 private:
 	Background() :
@@ -152,9 +209,9 @@ private:
 
 	struct UI
 	{
-		std::size_t _type;
+		Type _type		= Background::Type::NONE;
 		gcSprite _spr;
-		Sprite9* _spr9;
+		Sprite9* _spr9	= nullptr;
 	}_ui;
 
 	Point _extraSize;

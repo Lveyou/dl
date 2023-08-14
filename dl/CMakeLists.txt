@@ -66,6 +66,10 @@ if (CMAKE_SYSTEM_NAME MATCHES "Windwos")
 target_link_libraries(${PROJECT_NAME} PRIVATE ODE)
 endif()
 
+if (CMAKE_SYSTEM_NAME MATCHES "Android")
+	find_library(log-lib log)
+	target_link_libraries(${PROJECT_NAME} PRIVATE ${log-lib})
+endif()
 
 # 安装
 FILE(GLOB INCLUDE_LIST "*.h")

@@ -500,7 +500,7 @@ private:
 
 }
 
-namespace dnd
+namespace dl
 {
 // panel可能是全局的，注意生命周期
 extern UI::Manager* g_ui;

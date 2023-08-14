@@ -57,7 +57,7 @@ public:
 		{
 			if (!_allNode.empty())
 			{
-				log_err("根节点已经存在，不能重复添加！");
+				log_err0("根节点已经存在，不能重复添加！");
 				return nullptr;
 			}
 			Node* node = new Node(v, nullptr);
@@ -68,7 +68,7 @@ public:
 		Node* node_parent = Get(parent);
 		if (!node_parent)
 		{
-			log_err("父节点不存在！");
+			log_err0("父节点不存在！");
 			return nullptr;
 		}
 		Node* node = new Node(v, node_parent);
@@ -97,7 +97,7 @@ public:
 		if (_allNode.empty())
 			return;
 
-		stack<Node*> s;
+		std::stack<Node*> s;
 		s.push(_allNode.front());
 
 		while (!s.empty())

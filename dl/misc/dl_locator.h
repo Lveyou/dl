@@ -11,6 +11,7 @@
 */
 #pragma once
 
+#include "io/dl_log.h"
 #include "math/dl_math.h"
 
 namespace dl
@@ -58,7 +59,7 @@ public:
 	{
 		if (!_sl.Check())
 		{
-			log_err("定位器无效！");
+			log_err0("定位器无效！");
 			_sl = SL();
 		}
 	}
@@ -79,7 +80,7 @@ public:
 				_x = 0;
 				if (dx > _sl._num)
 				{
-					log_warn("元素过宽！");
+					log_warn0("元素过宽！");
 				}
 			}
 			Position ret = _sl._start + (_sl._dt * toPosition(_x, _y)) + offset;
@@ -96,7 +97,7 @@ public:
 				_y = 0;
 				if (dy > _sl._num)
 				{
-					log_warn("元素过高！");
+					log_warn0("元素过高！");
 				}
 			}
 			Position ret = _sl._start + (_sl._dt * toPosition(_x, _y)) + offset;
