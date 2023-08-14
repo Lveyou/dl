@@ -1,0 +1,88 @@
+﻿cmake_minimum_required (VERSION 3.12)
+project ("dl")
+add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/source-charset:utf-8>")
+add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:utf-8>")
+
+# 禁用windows min max宏
+add_definitions(-DNOMINMAX)
+
+# 将源代码添加到此项目的可执行文件。
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl/base SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl/io SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl/math SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl/memory SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl/render SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl/vk SRC_LIST)
+add_library (${PROJECT_NAME} ${SRC_LIST})
+
+# 自包含头文件
+include_directories(${CMAKE_SOURCE_DIR}/dl)
+# linux 无法识别上面的头文件目录
+
+if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
+set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD 23)
+endif()
+
+# lz4
+target_link_libraries(${PROJECT_NAME} PRIVATE lz4)
+# fmt
+target_link_libraries(${PROJECT_NAME} PRIVATE fmt)
+# json
+include_directories(${CMAKE_SOURCE_DIR}/third/json)
+# lunasvg
+target_link_libraries(${PROJECT_NAME} PRIVATE lunasvg)
+# glfw
+if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
+target_link_libraries(${PROJECT_NAME} PRIVATE glfw)
+endif()
+# vulkan
+find_package(Vulkan REQUIRED)
+include_directories(${Vulkan_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME} PRIVATE ${Vulkan_LIBRARIES})
+# stb_image
+include_directories(${CMAKE_SOURCE_DIR}/third/stb_image)
+# iconv
+if (CMAKE_SYSTEM_NAME MATCHES "Windows")
+include_directories(${CMAKE_SOURCE_DIR}/third/libiconv/include)
+target_link_libraries(${PROJECT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/third/libiconv/libiconvStaticD.lib)
+elseif(CMAKE_SYSTEM_NAME MATCHES "Android")
+#include_directories(${CMAKE_SOURCE_DIR}/third/libiconv/include)
+#target_link_libraries(${PROJECT_NAME} PRIVATE Libiconv)
+endif()
+
+# freetype
+target_link_libraries(${PROJECT_NAME} PRIVATE freetype)
+# openal
+if (CMAKE_SYSTEM_NAME MATCHES "Windwos")
+add_definitions(-DLIBTYPE=STATIC)
+add_definitions(-DAL_LIBTYPE_STATIC)
+target_link_libraries(${PROJECT_NAME} PRIVATE OpenAL)
+endif()
+# ode
+if (CMAKE_SYSTEM_NAME MATCHES "Windwos")
+target_link_libraries(${PROJECT_NAME} PRIVATE ODE)
+endif()
+
+if (CMAKE_SYSTEM_NAME MATCHES "Android")
+	find_library(log-lib log)
+	target_link_libraries(${PROJECT_NAME} PRIVATE ${log-lib})
+endif()
+
+# 安装
+FILE(GLOB INCLUDE_LIST "*.h")
+FILE(GLOB INCLUDE_LIST_BASE "base/*.h")
+FILE(GLOB INCLUDE_LIST_IO "io/*.h")
+FILE(GLOB INCLUDE_LIST_MATH "math/*.h")
+FILE(GLOB INCLUDE_LIST_MEMORY "memory/*.h")
+FILE(GLOB INCLUDE_LIST_RENDER "render/*.h")
+
+install(FILES ${INCLUDE_LIST} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl)
+install(FILES ${INCLUDE_LIST_BASE} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/base)
+install(FILES ${INCLUDE_LIST_IO} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/io)
+install(FILES ${INCLUDE_LIST_MATH} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/math)
+install(FILES ${INCLUDE_LIST_MEMORY} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/memory)
+install(FILES ${INCLUDE_LIST_RENDER} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/render)
+
+install(TARGETS dl
+	ARCHIVE DESTINATION ${CMAKE_INSTALL_PREFIX}/lib)
