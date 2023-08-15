@@ -254,6 +254,30 @@ void log_err0(const std::exception& e)
 
 #endif
 
+#if (DL_PLATFORM == DL_PLATFORM_ANDROID)
+
+#include <android/log.h>
+
+void log(std::string_view s)
+{
+	int prio = ANDROID_LOG_INFO;
+	const char* tag = "TS";
+	const char* fmt = "%s";
+	const char* str = s.data();
+	__android_log_print(prio, tag, fmt, str);
+	// std::cout << str << std::endl;
+}
+
+void log_err0(const std::exception& e)
+{
+	if (g_log->IsLevelLimit(LogSystem::Level::ERR))
+		return;
+	g_log->PushLevel(LogSystem::Level::ERR);
+	log("捕获到C++异常：" + CodeCvt::MultiByteToUtf8(e.what()));
+	g_log->Pop();
+}
+
+#endif
 
 LogSystem::LogSystem():
 	_levelLimit{ Level::PAUSE }

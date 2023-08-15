@@ -1,13 +1,15 @@
-#include "dl_type.h"
-#include "dl_range.h"
-#include "dl_io.h"
-#include "dl_string.h"
-#include "dl_system.h"
-#include "dl_time.h"
-#include "render/dl_sprite.h"
-#include "render/dl_factory.h"
-#include "dl_engine.h"
-#include "io/dl_file.h"
+#include <dl_type.h>
+#include <dl_range.h>
+#include <dl_io.h>
+#include <dl_string.h>
+#include <dl_system.h>
+#include <dl_time.h>
+#include <render/dl_sprite.h>
+#include <render/dl_factory.h>
+#include <dl_engine.h>
+#include <io/dl_file.h>
+
+#include "ui_main.h"
 
 using namespace dl;
 
@@ -18,6 +20,8 @@ struct Base
 	gcSprite spr_logo;
 };
 Base* base;
+
+UIMain* g_uiMain;
 
 void Run()
 {

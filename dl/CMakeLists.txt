@@ -14,6 +14,8 @@ aux_source_directory(${CMAKE_SOURCE_DIR}/dl/math SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/memory SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/render SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/vk SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl/ui SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl/misc SRC_LIST)
 add_library (${PROJECT_NAME} ${SRC_LIST})
 
 # 自包含头文件
@@ -64,6 +66,10 @@ if (CMAKE_SYSTEM_NAME MATCHES "Windwos")
 target_link_libraries(${PROJECT_NAME} PRIVATE ODE)
 endif()
 
+if (CMAKE_SYSTEM_NAME MATCHES "Android")
+	find_library(log-lib log)
+	target_link_libraries(${PROJECT_NAME} PRIVATE ${log-lib})
+endif()
 
 # 安装
 FILE(GLOB INCLUDE_LIST "*.h")
