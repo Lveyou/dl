@@ -21,6 +21,11 @@
 #include "base/dl_tree.h"
 #include "dl_ui_background.h"
 #include "render/dl_factory.h"
+#include "ui/dl_ui_sprite.h"
+#include "ui/dl_ui_text.h"
+#include "ui/dl_ui_msg_box.h"
+#include "ui/dl_ui_button.h"
+#include "io/dl_json.h"
 
 namespace dl::UI
 {
@@ -235,7 +240,7 @@ enum class ElementType
 	MSG_BOX
 };
 
-ElementType String2ElementType(string_view str)
+ElementType String2ElementType(std::string_view str)
 {
 	if (str == "text")
 		return ElementType::TEXT;
@@ -247,7 +252,7 @@ ElementType String2ElementType(string_view str)
 		return ElementType::BACKGROUND;
 	else
 	{
-		debug_err(format("未知的type字段：{}", str));
+		log_err("未知的type字段：{}", str);
 		return ElementType::UNKNOWN;
 	}
 }
@@ -287,23 +292,23 @@ public:
 	/**
 	* @brief 创建一个UI::Text
 	*/
-	UI::Text* CreateText(string_view name);
+	UI::Text* CreateText(std::string_view name);
 	/**
 	* @brief 创建一个Text，忽略UI::Text的额外的信息
 	*/
-	gcText CreateTextOnly(string_view name);
+	gcText CreateTextOnly(std::string_view name);
 	/**
 	* @brief 创建一个MsgBox
 	*/
-	MsgBox* CreateMsgBox(string_view name);
+	MsgBox* CreateMsgBox(std::string_view name);
 	/**
 	* @brief 创建一个ButtonSprite
 	*/
-	ButtonSprite* CreateButtonSprite(string_view name);
+	ButtonSprite* CreateButtonSprite(std::string_view name);
 	/**
 	* @brief 创建一个Background
 	*/
-	Background* CreateBackground(string_view name);
+	Background* CreateBackground(std::string_view name);
 
 	//-------------------------------默认（创建失败时使用）---------------------------
 	enum class ButtonStyle
@@ -332,16 +337,7 @@ public:
 	/**
 	* @brief 注册多个，传入目录。会调用RegisterEnd
 	*/
-	void RegisterAll(std::string_view path)
-	{
-		std::vector<std::string> all_file;
-		File::GetPathFileAll(path, all_file, ".json");
-		for (auto& iter : all_file)
-		{
-			Register(iter);
-		}
-		RegisterEnd();
-	}
+	void RegisterAll(std::string_view path);
 
 	/**
 	* @brief 设置拾取ui的当前order
@@ -367,8 +363,8 @@ public:
 	*/
 	void RenderDebug()
 	{
-		_mulPriCoor.Clear();
-		_mulPriQuad.Clear();
+		//_mulPriCoor.Clear();
+		//_mulPriQuad.Clear();
 		//
 		for (auto& node : _allPanel)
 		{
@@ -376,20 +372,20 @@ public:
 			if (!panel->IsRender())
 				continue;
 			//Panel Coor
-			Primitive::Coor* pri_coor = _mulPriCoor.Get(panel->_coor);
-			pri_coor->Render();
-			//组件处理
-			for (Components* cpts : panel->_ele)
-			{
-				if (Cpt::ElementData* cpt = cpts->Get<Cpt::ElementData>())
-				{
-					Primitive::QuadLine* pri_quad = _mulPriQuad.Get();
-					pri_quad->GetCoor()->SetParent(panel->_coor);
-					pri_quad->Set(createQuad(cpt->_size, false) + cpt->GetOffset());
-					pri_quad->SetColor(ColorDef::PURPLE);
-					pri_quad->Render();
-				}
-			}
+			//Primitive::Coor* pri_coor = _mulPriCoor.Get(panel->_coor);
+			//pri_coor->Render();
+			////组件处理
+			//for (Components* cpts : panel->_ele)
+			//{
+			//	if (Cpt::ElementData* cpt = cpts->Get<Cpt::ElementData>())
+			//	{
+			//		Primitive::QuadLine* pri_quad = _mulPriQuad.Get();
+			//		pri_quad->GetCoor()->SetParent(panel->_coor);
+			//		pri_quad->Set(createQuad(cpt->_size, false) + cpt->GetOffset());
+			//		pri_quad->SetColor(ColorDef::PURPLE);
+			//		pri_quad->Render();
+			//	}
+			//}
 		}
 	}
 
@@ -403,25 +399,23 @@ public:
 	}
 
 	//! system调用
-	void _run(const LogicType& lt)
+	void _update()
 	{
 		auto fn = [&](Panel* p)
 			{
 				if (p->_bAutoRun)
-					p->Run(lt);
+					p->_update();
 			};
 		_allPanel.ForEach(fn);
-
-		//最后状态还原
-		if (lt.IsRender())
-		{
-			auto fn = [&](Panel* p)
-				{
-					p->_bUpdate = false;
-					p->_bRender = false;
-				};
-			_allPanel.ForEach(fn);
-		}
+	}
+	void _render()
+	{
+		auto fn = [&](Panel* p)
+			{
+				p->_bUpdate = false;
+				p->_bRender = false;
+			};
+		_allPanel.ForEach(fn);
 	}
 
 
@@ -449,36 +443,36 @@ private:
 	Panel* _panelRoot;
 
 	//! 当前ui缩放
-	real _uiScale;
+	Float _uiScale;
 
 	float _orderPickup;
 
 	//-------------------------模板--------------------------
 	//! 直接保存实例，通过Clone复制，这样效率最高
-	unordered_map<string, Text*> _allText;
-	unordered_map<string, MsgBox*> _allMsgBox;
-	unordered_map<string, ButtonSprite*> _allBtnSprite;
-	unordered_map<string, Background*> _allBackground;
+	std::unordered_map<std::string, Text*> _allText;
+	std::unordered_map<std::string, MsgBox*> _allMsgBox;
+	std::unordered_map<std::string, ButtonSprite*> _allBtnSprite;
+	std::unordered_map<std::string, Background*> _allBackground;
 
 
 	//! 进行预读取，保证按依赖顺序加载
 	struct RegKey
 	{
 		ElementType _type;
-		string _name;
-		string _json;//编译器bug，不能直接保存json _j
+		std::string _name;
+		std::string _json;//编译器bug，不能直接保存json _j
 
 		bool operator<(const RegKey& b)
 		{
 			return _type < b._type;
 		}
 	};
-	list<RegKey> _allReg;
+	std::list<RegKey> _allReg;
 
-	void _reg_text(json& j, const string& name);
-	void _reg_msg_box(json& j, const string& name);
-	void _reg_button(json& j, const string& name);
-	void _reg_background(json& j, const string& name);
+	void _reg_text(json& j, const std::string& name);
+	void _reg_msg_box(json& j, const std::string& name);
+	void _reg_button(json& j, const std::string& name);
+	void _reg_background(json& j, const std::string& name);
 
 	void _release()
 	{
@@ -493,8 +487,8 @@ private:
 	}
 
 	//----------------------调试绘图------------------------
-	MemoryBank<Primitive::Coor> _mulPriCoor;
-	MemoryBank<Primitive::QuadLine> _mulPriQuad;
+	//MemoryBank<Primitive::Coor> _mulPriCoor;
+	//MemoryBank<Primitive::QuadLine> _mulPriQuad;
 };
 
 

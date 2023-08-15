@@ -9,18 +9,12 @@
 *
 * @note		
 */
+#pragma once
 
-export module DND.UI.Sprite;
+#include "render/dl_sprite.h"
+#include "dl_component.h"
 
-import DND.Std;
-import DND.Type;
-import DND.Algorithm;
-import DND.Sprite;
-import DND.Coor;
-import DND.Component;
-import DND.System;
-
-export namespace dnd::UI
+namespace dl::UI
 {
 
 //! ui精灵
@@ -53,12 +47,9 @@ public:
 		return ret;
 	}
 
-	void Run(const LogicType& lt)
+	void Render()
 	{
-		if (lt.IsRender())
-		{
-			_spr->Render();
-		}
+		_spr->Render();
 	}
 
 	bool IsPickup()
@@ -74,34 +65,7 @@ public:
 
 	Coor* GetCoor() { return _spr->GetCoor(); }
 
-	void SetMode(const Size& size, Mode mode)
-	{
-		_size = size;
-		_mode = mode;
-
-		Size real_size = Every::Zero(_size) ? g_system->GetWindowSize() : _size;
-		
-
-		switch (_mode)
-		{
-		case STATIC:
-			_spr->SetQuad(createQuad(real_size, false));
-			break;
-		case FILL:
-			_spr->SetQuad(createQuad(real_size, false));
-			break;
-		case MOVIE:
-			_spr->SetQuad(createQuad(real_size, false));
-			break;
-		case CUT:
-			_spr->SetQuad(createQuad(real_size, false));
-			break;
-		default:
-			break;
-		}
-		_cptElemData._hv = Align::HV::LT;
-		_cptElemData._size = toVector2(real_size);
-	}
+	void SetMode(const Size& size, Mode mode);
 
 	Mode GetMode() { return _mode; }
 	Size GetSize() { return _size; }
@@ -122,7 +86,7 @@ private:
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;
 	Cpt::SetOrder _cptSetOrder;
-	Cpt::Run _cptRun;
+	Cpt::Render _cptRender;
 	Cpt::GetCoor _cptGetCoor;
 	Cpt::ElementData _cptElemData;
 
@@ -132,12 +96,12 @@ private:
 	{
 		_cptDeleteThis = std::bind(&UI::Sprite::_delete_this, this);
 		_cptSetOrder = std::bind(&UI::Sprite::SetOrder, this, std::placeholders::_1);
-		_cptRun = std::bind(&UI::Sprite::Run, this, std::placeholders::_1);
+		_cptRender = std::bind(&UI::Sprite::Render, this);
 		_cptGetCoor = std::bind(&UI::Sprite::GetCoor, this);
 
 		_cpt.PushBack(&_cptDeleteThis);
 		_cpt.PushBack(&_cptSetOrder);
-		_cpt.PushBack(&_cptRun);
+		_cpt.PushBack(&_cptRender);
 		_cpt.PushBack(&_cptGetCoor);
 
 		_cpt.PushBack(&_cptElemData);

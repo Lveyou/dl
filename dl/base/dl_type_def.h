@@ -48,6 +48,9 @@ using Quad = std::array<Position, 4>;
 using FloatTime = float;
 using Color = std::array<float, 4>;
 
+// 一维使用std::size_t 故不额外定义
+using Index2 = std::array<std::size_t, 2>;
+
 inline constexpr Float operator""_f(long double r)
 {
 	return static_cast<Float>(r);

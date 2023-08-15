@@ -9,24 +9,14 @@
 *
 * @note		包含一个gcText，和整体对齐
 */
+#pragma once
 
-export module DND.UI.Text;
+#include <string>
 
-import DND.Std;
-import DND.Type;
-import DND.Algorithm;
-import DND.ArrayEnum;
-import DND.Sprite;
-import DND.Text;
-import DND.Component;
-import DND.String;
-import DND.Coor;
-import DND.Math;
-import DND.NTree;
-import DND.Language;
-import DND.Factory;
+#include "render/dl_text.h"
+#include "misc/dl_language.h"
 
-export namespace dnd::UI
+namespace dl::UI
 {
 
 //! ui文本
@@ -37,7 +27,7 @@ public:
 	{
 		Text* ret = new Text;
 		ret->_txt = txt;
-		ret->SetElementData(Align::HV::LC);
+		ret->SetElementData(Align::LC);
 		ret->SetOrder(Z_DEFAULT_UI);
 		return ret;
 	}
@@ -59,12 +49,9 @@ public:
 		return ret;
 	}
 
-	void Run(const LogicType& lt)
+	void Render()
 	{
-		if (lt.IsRender())
-		{
-			_txt->Render();
-		}
+		_txt->Render();
 	}
 
 	bool IsPickup()
@@ -84,16 +71,16 @@ public:
 	* @brief 设置语言
 	* @note 设置后在修改语言时，可以自动更新
 	*/
-	void SetLang(string_view tag, string_view name)
+	void SetLang(std::string_view tag, std::string_view name)
 	{
-		_cptLang._str = { string{tag}, string{name} };
+		_cptLang._str = { std::string{tag}, std::string{name} };
 		_cptLang._func = std::bind(&Text::_refresh_lang, this, std::placeholders::_1, std::placeholders::_2);
 		_cpt.PushBack(&_cptLang);
 
 		_refresh_lang(tag, name);
 	}
 
-	void SetString(string_view str)
+	void SetString(std::string_view str)
 	{
 		_txt->SetString(str);
 		RefreshElementData();
@@ -104,9 +91,9 @@ public:
 	*/
 	gcText GetText() { return _txt; }
 
-	void SetElementData(const Align::HV& hv)
+	void SetElementData(const Align::Direction2& hv)
 	{
-		_cptElemData._size = toVector2(_txt->GetSize());
+		_cptElemData._size = toPosition(_txt->GetSize());
 		_cptElemData._anchor = {};
 		_cptElemData._hv = hv;
 
@@ -132,7 +119,7 @@ private:
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;
 	Cpt::SetOrder _cptSetOrder;
-	Cpt::Run _cptRun;
+	Cpt::Render _cptRender;
 	Cpt::GetCoor _cptGetCoor;
 	Cpt::Lang _cptLang;
 	Cpt::ElementData _cptElemData;
@@ -143,20 +130,20 @@ private:
 	{
 		_cptDeleteThis = std::bind(&Text::_delete_this, this);
 		_cptSetOrder = std::bind(&Text::SetOrder, this, std::placeholders::_1);
-		_cptRun = std::bind(&Text::Run, this, std::placeholders::_1);
+		_cptRender = std::bind(&Text::Render, this);
 		_cptGetCoor = std::bind(&Text::GetCoor, this);
 		_cptSetOrder = std::bind(&Text::SetOrder, this, std::placeholders::_1);
 
 		_cpt.PushBack(&_cptDeleteThis);
 		_cpt.PushBack(&_cptSetOrder);
-		_cpt.PushBack(&_cptRun);
+		_cpt.PushBack(&_cptRender);
 		_cpt.PushBack(&_cptGetCoor);
 		_cpt.PushBack(&_cptSetOrder);
 
 		_cpt.PushBack(&_cptElemData);
 	}
 	//回调
-	void _refresh_lang(string_view tag, string_view name)
+	void _refresh_lang(std::string_view tag, std::string_view name)
 	{
 		SetString(lang(tag, name));
 	}

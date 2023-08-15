@@ -1,6 +1,6 @@
 #include "ui/dl_ui.h"
 
-namespace dnd::UI
+namespace dl::UI
 {
 
 void Panel::Add(Components* cpts)
@@ -8,7 +8,7 @@ void Panel::Add(Components* cpts)
 	//ElementData组件处理
 	Cpt::ElementData* ele_data = cpts->Get<Cpt::ElementData>();
 
-	Vector2 offset{};
+	Position offset{};
 	if (ele_data)
 	{//计算offset
 		offset = ele_data->GetOffset();
@@ -28,7 +28,7 @@ void Panel::Add(Components* cpts)
 			}
 			else
 			{
-				debug_warn("TODO：暂未处理没有ele_data情况！");
+				log_warn0("TODO：暂未处理没有ele_data情况！");
 			}
 
 			//if (_bDisableLocator)//禁用定位器，允许用户手动设置位置
@@ -58,26 +58,26 @@ void Panel::Add(Components* cpts)
 	_ele.push_back(cpts);
 }
 
-void Panel::Add(string_view json_path)
+void Panel::Add(std::string_view json_path)
 {
-	ifstream ifs;
-	if (!g_file->GetFile(json_path, ifs))
+	std::ifstream ifs;
+	if (!File::GetFile(json_path, ifs))
 	{
-		debug_err(format("json文件并不存在：{}", json_path));
+		log_err("json文件并不存在：{}", json_path);
 		return;
 	}
 	json j = json::parse(ifs);
 	for (auto& iter : j)
 	{
-		string type;
-		string str;
-		json_get(iter, "type", type);
-		json_get(iter, "string", str);
+		std::string type;
+		std::string str;
+		Json::Get(iter, "type", type);
+		Json::Get(iter, "string", str);
 		//解析type
-		vector<string> vec_type = String::Split(type, '.');
+		std::vector<std::string> vec_type = String::Split(type, '.');
 		if (vec_type.size() != 2)
 		{
-			debug_err("元素的type应该有两个字段！");
+			log_err0("元素的type应该有两个字段！");
 			continue;
 		}
 		ElementType ele_type = String2ElementType(vec_type[0]);
@@ -125,17 +125,17 @@ void Panel::Run(const LogicType& lt)
 
 
 			//如果自己是radio且打开，则将其它radio变为非open
-			if (UI::Control* c = iter->Cast<UI::Control>())
+			if (UI::ButtonBase* c = iter->Cast<UI::ButtonBase>())
 			{
-				if (c->GetMode() == UI::Control::Mode::RADIO
+				if (c->GetMode() == UI::ButtonBase::Mode::RADIO
 					&& c->IsOpen())
 				{
 					for (auto& iter1 : _ele)
 					{
 						if (iter1 != iter)
 						{
-							UI::Control* c1 = iter1->Cast<UI::Control>();
-							if (c1 && c1->GetMode() == UI::Control::Mode::RADIO)
+							UI::ButtonBase* c1 = iter1->Cast<UI::ButtonBase>();
+							if (c1 && c1->GetMode() == UI::ButtonBase::Mode::RADIO)
 							{
 								c1->SetOpen(false);
 							}
@@ -229,7 +229,7 @@ dnd::MsgBox* Manager::CreateMsgBoxDefault()
 dnd::UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
 {
 	//34/55 约等于 0.618
-	Vector2 size{ 32, 32 };
+	Position size{ 32, 32 };
 	switch (style)
 	{
 	case ButtonStyle::SMALL:
@@ -435,9 +435,9 @@ void Manager::_reg_button(json& j, const string& name)
 		}
 		//mode
 		if (mode == "switch")
-			btn->SetMode(UI::Control::Mode::SWITCH);
+			btn->SetMode(UI::ButtonBase::Mode::SWITCH);
 		else if (mode == "radio")
-			btn->SetMode(UI::Control::Mode::RADIO);
+			btn->SetMode(UI::ButtonBase::Mode::RADIO);
 
 		_allBtnSprite[name] = btn;
 		debug_msg(format("成功注册一个ButtonSprite：{}", name));
@@ -520,5 +520,17 @@ void Manager::RegisterEnd()
 	}
 }
 
+void Manager::RegisterAll(std::string_view path)
+{
+	std::vector<std::string> all_file;
+	File::GetPathFileAll(path, all_file, ".json");
+	for (auto& iter : all_file)
+	{
+		Register(iter);
+	}
+	RegisterEnd();
 }
+
+}
+
 

@@ -1,0 +1,210 @@
+/**
+* @file		dl_ui_button_base.h
+* @brief	UI系统之按钮基类
+*
+*
+* @version	1.0
+* @author	lveyou
+* @date		22-10-08
+*
+* @note		按钮、开关、Radio的逻辑相似，都算Control
+* @note		以主流的界面设计（渐变效果）
+* @note		状态是瞬间切换，方便代码处理（界面是渐变处理）
+* @note		tab等操作与控件无关，在Panel处理（添加一个合适大小的选中框）
+*/
+#pragma once
+
+#include "math/dl_coor.h"
+#include "dl_type.h"
+#include "io/dl_input.h"
+
+namespace dl::UI
+{
+
+//! 按钮(Button、Switch、Radio）
+class ButtonBase
+{
+public:
+	enum class State
+	{
+		NORMAL, //!< 普通
+		OVER,	//!< 鼠标经过
+		DOWN,	//!< 持续按下
+		MAX_NUM
+	};
+
+	enum class Mode
+	{
+		BUTTON, //!< 按钮
+		SWITCH, //!< 开关，按下后不会自动弹起，再次点击后弹起
+		RADIO,	//!< 收音机按钮，按下后就不能弹起，只能通过代码弹起
+	};
+
+	ButtonBase() :
+		_state(State::NORMAL),
+		_statePre(State::NORMAL),
+		_mode(Mode::BUTTON),
+		_bOpen{ false },
+		_bDisable(false),
+		_cpt{this}
+	{
+		_coor = Coor::Create();
+		_init_cpt();
+	}
+
+	//克隆使用
+	ButtonBase(const ButtonBase& b) :
+		_state(b._state),
+		_statePre(b._statePre),
+		_mode(b._mode),
+		_bOpen{ b._bOpen },
+		_bDisable(b._bDisable),
+		_cpt{ this }
+	{
+		_coor = Coor::Create(const_cast<ButtonBase&>(b).GetCoor()->GetParent());
+		_init_cpt();
+	}
+
+
+	void Update();
+	void Render();
+
+	/**
+	* @brief 控件被点击
+	* @note 对于 button来说，单击并释放才会触发
+	* @note 对于 switch来说，单击并释放才会触发
+	* @note 对于 radio来说，单击才会触发
+	*/
+	bool IsClick();
+
+	//! 经过按钮，直到离开控件再次进入才会返回真
+	bool IsThrough();
+
+	bool IsRadio() { return _mode == Mode::RADIO; }
+
+	bool IsOpen() { return _bOpen; }
+
+	void SetOpen(bool open);
+
+	void SetMode(Mode mode);
+
+	void SetDisable(bool disable) { _bDisable = disable; }
+
+	/**
+	* @brief 设置按钮音效
+	* @param[in] click 点击音效
+	* @param[in] over 经过音效
+	*
+	* @note 默认为空字符串，为没有音效
+	*/
+	void SetSound(std::string_view click, std::string_view over)
+	{
+		_strSndClick = std::string{ click };
+		_strSndOver = std::string{ over };
+	}
+
+	State GetState() { return _state; }
+
+	Coor* GetCoor() { return _coor; }
+
+	virtual bool IsPickup() = 0;
+	virtual void SetOrder(float order) = 0;
+	virtual Position GetSize() = 0;
+	virtual Position GetAnchor() = 0;
+
+	void SetElementData(const Align::Direction2& hv)
+	{
+		_cptElemData._size = GetSize();
+		_cptElemData._anchor = GetAnchor();
+		_cptElemData._hv = hv;
+	}
+
+	Components* GetCpt() { return &_cpt; }
+
+	Mode GetMode() { return _mode; }
+
+	virtual ~ButtonBase()
+	{
+		delete _coor;
+	}
+private:
+	State _state;
+	State _statePre;
+	bool _bDisable;
+
+	Mode _mode;
+	bool _bOpen;//! 普通按钮不使用
+	bool _isSwitchClick;//! 开关按钮辅助判断
+
+	//! 经过与点击音效
+	std::string _strSndClick;
+	std::string _strSndOver;
+protected:
+	Coor* _coor;
+
+	//! 返回索引
+	std::size_t GetIndex(State state)
+	{
+		if (_bDisable)
+		{
+			if (state == State::NORMAL || state == State::OVER)
+				return 3;
+			else if (state == State::DOWN)
+				return 4;
+		}
+		else
+		{
+			return (std::size_t)state;
+		}
+	}
+
+
+private:
+	//--------------------------组件------------------------
+	Components _cpt;
+	Cpt::DeleteThis _cptDeleteThis;
+	Cpt::Update _cptUpdate;
+	Cpt::Render _cptRender;
+	Cpt::IsPickup _cptIsPickup;
+	Cpt::SetOrder _cptSetOrder;
+	Cpt::GetCoor _cptGetCoor;
+	Cpt::IsClick _cptIsClick;
+	Cpt::ElementData _cptElemData;
+
+	void _delete_this() { delete this; }
+
+	void _init_cpt()
+	{
+		_cptDeleteThis = std::bind(&ButtonBase::_delete_this, this);
+		_cptUpdate = std::bind(&ButtonBase::Update, this);
+		_cptRender = std::bind(&ButtonBase::Render, this);
+		_cptIsPickup = std::bind(&ButtonBase::IsPickup, this);
+		_cptSetOrder = std::bind(&ButtonBase::SetOrder, this, std::placeholders::_1);
+		_cptGetCoor = std::bind(&ButtonBase::GetCoor, this);
+		_cptIsClick = std::bind(&ButtonBase::IsClick, this);
+
+		_cpt.PushBack(&_cptDeleteThis);
+		_cpt.PushBack(&_cptUpdate);
+		_cpt.PushBack(&_cptRender);
+		_cpt.PushBack(&_cptIsPickup);
+		_cpt.PushBack(&_cptSetOrder);
+		_cpt.PushBack(&_cptGetCoor);
+		_cpt.PushBack(&_cptIsClick);
+
+		_cpt.PushBack(&_cptElemData);
+	}
+
+
+	static ButtonBase* _clickControl;//防止在按钮外面按下左键移动到按钮内也能触发Click
+
+	/**
+	* @brief 重载此函数，制定控件行为
+	*/
+	virtual void UpdateChild(State state_pre, State state) = 0;
+
+	void _update_button();
+	void _update_switch();
+	void _update_radio();
+};
+
+}
