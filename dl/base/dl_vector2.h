@@ -62,6 +62,17 @@ public:
 			iter = v;
 	}
 
+	/**
+	* @brief 插入行
+	*/
+	void PushBack(std::vector<T>& vec)
+	{
+		assert(vec.size() == _w);
+		_data.append(vec);
+		_rebuild_ptr_line(_ptrLine.size() + 1);
+	}
+
+
 	bool IsEmpty() const { return _data.empty(); }
 
 	const std::byte* GetBuffer() const
@@ -122,11 +133,14 @@ private:
 	{
 		_w = size[0];
 		_data.resize(Accumulate::Mul(size));
-		_ptrLine.resize(size[1]);
+		_rebuild_ptr_line(size[1]);
+	}
+	// 重建行指针
+	void _rebuild_ptr_line(std::size_t h)
+	{
+		_ptrLine.resize(h);
 		for (size_t i = 0; i < _ptrLine.size(); ++i)
-		{
 			_ptrLine[i] = _data.data() + i;
-		}
 	}
 };
 

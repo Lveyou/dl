@@ -12,6 +12,8 @@
 #pragma once
 
 #include "ui/dl_ui_button_base.h"
+#include "render/dl_sprite.h"
+#include "render/dl_text.h"
 
 namespace dl::UI
 {
@@ -44,18 +46,7 @@ public:
 	*/
 	void AddText(gcText txt, const std::vector<Color>& mul_col, const std::vector<Position>& mul_offset);
 
-	void SetString(std::string_view str)
-	{
-		if (!_txtData)
-		{
-			log_warn0("按钮并没有添加文本，将自动添加文本！");
-			gcText txt = g_factory->CreateText();
-			AddText(txt, 
-				{ColorDef::RED, ColorDef::RED, ColorDef::WHITE}, 
-				{ {}, {0, -1}, {0, 1} });
-		}
-		_txtData->_txt->SetString(str);
-	}
+	void SetString(std::string_view str);
 
 
 	virtual bool IsPickup() override
