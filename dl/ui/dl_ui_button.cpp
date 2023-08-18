@@ -1,4 +1,5 @@
 #include "dl_ui_button.h"
+#include "render/dl_factory.h"
 
 namespace dl::UI
 {
@@ -26,7 +27,7 @@ UI::ButtonSprite* ButtonSprite::Clone()
 	return ret;
 }
 
-void ButtonSprite::AddText(gcText txt, const vector<Color>& mul_col, const vector<Position>& mul_offset)
+void ButtonSprite::AddText(gcText txt, const std::vector<Color>& mul_col, const std::vector<Position>& mul_offset)
 {
 	assert(!_txtData);
 	_txtData = new TextData;
@@ -68,7 +69,7 @@ void ButtonSprite::AddText(gcText txt, const vector<Color>& mul_col, const vecto
 			_txtData->_col[4] = mul_col[4];
 		}
 		else if(mul_col.size() != 3)
-			debug_warn("传入过多的颜色没有意义！");
+			log_warn0("传入过多的颜色没有意义！");
 	}
 
 	for (size_t i = 0; i < mul_offset.size() && i < 5; ++i)
@@ -78,6 +79,19 @@ void ButtonSprite::AddText(gcText txt, const vector<Color>& mul_col, const vecto
 
 	_txtData->_txt->GetCoor()->SetParent(_coor);
 	_txtData->_txt->SetOrder(Math::OffsetOrder(_spr[0]->GetOrder(), 0, 0, -1));
+}
+
+void ButtonSprite::SetString(std::string_view str)
+{
+	if (!_txtData)
+	{
+		log_warn0("按钮并没有添加文本，将自动添加文本！");
+		gcText txt = g_factory->CreateText();
+		AddText(txt,
+			{ ColorDef::RED, ColorDef::RED, ColorDef::WHITE },
+			{ {}, {0, -1}, {0, 1} });
+	}
+	_txtData->_txt->SetString(str);
 }
 
 }

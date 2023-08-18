@@ -11,8 +11,10 @@
 */
 #pragma once
 
+#include "base/dl_vector2.h"
+
 //! 查找算法
-namespace Find
+namespace dl::Find
 {
 /**
 * @brief find，返回下标
@@ -30,4 +32,25 @@ size_t FirstIndex(const T& container, const V& v)
 	}
 	return -1;
 }
+
+/**
+* @brief find，返回下标
+* @note 失败返回 -1, -1
+*/
+template<typename T, typename V>
+Index2 FirstIndex(const Vector2<T>& container, const V& v)
+{
+	for (size_t j = 0; j < container.GetHeight(); ++j)
+	{
+		for (size_t i = 0; i < container.GetWidth(); ++i)
+		{
+			if (container[i, j] == v)
+			{
+				return { i, j };
+			}
+		}
+	}
+	return { -1, -1 };
+}
+
 }

@@ -151,48 +151,44 @@ void ButtonBase::_update_radio()
 	}
 }
 
-void ButtonBase::Run(const LogicType& lt)
+#define snd_play
+
+void ButtonBase::Update()
 {
-	if (lt.IsUpdate())
+	if (_bDisable)
 	{
-		if (_bDisable)
-		{
-			RunChild(LogicType::UPDATE, _statePre, _state);
-			return;
-		}
-
-		_statePre = _state;
-		switch (_mode)
-		{
-		case Mode::BUTTON:
-			_update_button();
-			break;
-		case Mode::SWITCH:
-			_update_switch();
-			break;
-		case Mode::RADIO:
-			_update_radio();
-			break;
-		default:
-			break;
-		}
-
-		if (!_strSndClick.empty() && IsClick())
-			snd_play(_strSndClick.c_str());
-
-		if (!_strSndOver.empty() && IsThrough())
-			snd_play(_strSndOver.c_str());
-
-		RunChild(LogicType::UPDATE, _statePre, _state);
+		UpdateChild(_statePre, _state);
+		return;
 	}
 
-
-
-	if (lt.IsRender())
+	_statePre = _state;
+	switch (_mode)
 	{
-		RunChild(LogicType::RENDER, _statePre, _state);
+	case Mode::BUTTON:
+		_update_button();
+		break;
+	case Mode::SWITCH:
+		_update_switch();
+		break;
+	case Mode::RADIO:
+		_update_radio();
+		break;
+	default:
+		break;
 	}
 
+	if (!_strSndClick.empty() && IsClick())
+		snd_play(_strSndClick.c_str());
+
+	if (!_strSndOver.empty() && IsThrough())
+		snd_play(_strSndOver.c_str());
+
+	UpdateChild(_statePre, _state);
+}
+
+void ButtonBase::Render()
+{
+	RenderChild(_statePre, _state);
 }
 
 void ButtonBase::SetOpen(bool open)
@@ -206,11 +202,11 @@ bool ButtonBase::IsClick()
 {
 	switch (_mode)
 	{
-	case dnd::UI::ButtonBase::Mode::BUTTON:
+	case Mode::BUTTON:
 		return (_statePre == State::DOWN) && (_state == State::OVER);
-	case dnd::UI::ButtonBase::Mode::SWITCH:
+	case Mode::SWITCH:
 		return (!_bDisable && _isSwitchClick);
-	case dnd::UI::ButtonBase::Mode::RADIO:
+	case Mode::RADIO:
 		return (_statePre == State::OVER) && (_state == State::DOWN);
 	default:
 		return false;

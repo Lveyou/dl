@@ -17,6 +17,8 @@
 #include "math/dl_coor.h"
 #include "dl_type.h"
 #include "io/dl_input.h"
+#include "dl_align.h"
+#include "dl_component.h"
 
 namespace dl::UI
 {
@@ -201,6 +203,7 @@ private:
 	* @brief 重载此函数，制定控件行为
 	*/
 	virtual void UpdateChild(State state_pre, State state) = 0;
+	virtual void RenderChild(State state_pre, State state) = 0;
 
 	void _update_button();
 	void _update_switch();

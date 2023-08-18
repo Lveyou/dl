@@ -17,6 +17,7 @@
 #include "memory/dl_stream_output.h"
 #include "dl_type.h"
 #include "base/dl_range_find.h"
+#include "base/dl_vector2.h"
 
 namespace dl::FileCsv
 {
@@ -164,9 +165,9 @@ void Serialize(std::string_view path_name, std::string_view out)
 	std::vector<TypeFlag> vec_flag;
 
 	//寻找 = 的位置
-	std::array<std::size_t, 2> pos = Find::FirstIndex(mul_str, "=");
+	Index2 pos = Find::FirstIndex(mul_str, "=");
 
-	if (pos[1] == mul_str.size())
+	if (pos[1] == -1)
 	{
 		log_err("=标签查找失败：{}", path_name);
 		return;
