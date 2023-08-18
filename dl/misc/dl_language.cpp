@@ -14,76 +14,70 @@ Language::Language() :
 
 void Language::LoadCsv(std::string_view path_name)
 {
-	std::vector<std::vector<std::string>> mul_str;
+	Vector2<std::string> mul_str;
 	if (!FileCsv::Read(path_name, mul_str))
 		return;
 
-	bool first = true;
-	for (auto& buffer : mul_str)
-	{
-		if (first)
-		{//读首行标记
-			if (buffer.empty())
-			{
-				log_err("首行为空：{}", path_name);
-				return;
-			}
+	assert(0);
+	//if (mul_str.GetWidth() != 2)
+	//{
+	//	log_err("列数不为2：{}", path_name);
+	//	return;
+	//}
 
-			std::vector<std::string>& vec_str = buffer;
+	//bool first = true;
+	//for (std::size_t j = 0; j < mul_str.GetHeight(); ++j)
+	//{
+	//	if (first)
+	//	{//读首行标记
+	//		std::span<std::string> vec_str = mul_str[j];
 
-			if (vec_str.empty()
-				|| vec_str.size() < 3)
-			{
-				log_err("拆分后，元素数量过少（首行）：{}", path_name);
-				return;
-			}
+	//		//语言标签已存在
+	//		if (!_vecName.empty())
+	//		{
+	//			if (_vecName.size() + 2 != vec_str.size())
+	//			{
+	//				log_err("语言标签已存在，请勿重复定义：{}", path_name);
+	//				return;
+	//			}
+	//			for (size_t i = 0; i != _vecName.size(); ++i)
+	//			{
+	//				if (_vecName[i] != vec_str[i + 2])
+	//				{
+	//					log_err("语言标签不匹配：{}, {}, {}, {}", path_name, i + 2, _vecName[i], vec_str[i + 2]);
+	//					return;
+	//				}
+	//			}
+	//		}
+	//		else
+	//		{//不存在时则记录
+	//			for (size_t i = 2; i != vec_str.size(); ++i)
+	//			{
+	//				_vecName.push_back(vec_str[i]);
+	//			}
+	//		}
+	//		first = false;
+	//	}
+	//	else
+	//	{
+	//		if (buffer.empty())
+	//			continue;
 
-			//语言标签已存在
-			if (!_vecName.empty())
-			{
-				if (_vecName.size() + 2 != vec_str.size())
-				{
-					log_err("语言标签已存在，且当前文件过少：{}", path_name);
-					return;
-				}
-				for (size_t i = 0; i != _vecName.size(); ++i)
-				{
-					if (_vecName[i] != vec_str[i + 2])
-					{
-						log_err("语言标签不匹配：{}, {}, {}, {}", path_name, i + 2, _vecName[i], vec_str[i + 2]);
-						return;
-					}
-				}
-			}
-			else
-			{//不存在时则记录
-				for (size_t i = 2; i != vec_str.size(); ++i)
-				{
-					_vecName.push_back(vec_str[i]);
-				}
-			}
-			first = false;
-		}
-		else
-		{
-			if (buffer.empty())
-				continue;
+	//		std::vector<std::string> vec_str = buffer;
 
-			std::vector<std::string> vec_str = buffer;
+	//		if (vec_str.size() != _vecName.size() + 2)
+	//		{
+	//			log_err("拆分后，元素数量不匹配：", path_name);
+	//			return;
+	//		}
 
-			if (vec_str.size() != _vecName.size() + 2)
-			{
-				log_err("拆分后，元素数量不匹配：", path_name);
-				return;
-			}
-
-			auto& iter = _map2.Add({ vec_str[1], vec_str[0] });
-			for (size_t i = 2; i != vec_str.size(); ++i)
-			{
-				iter._str.push_back(vec_str[i]);
-			}
-		}
-	}
+	//		auto& iter = _map2.Add({ buffer[1], buffer[0] });
+	//		for (size_t i = 2; i != buffer.size(); ++i)
+	//		{
+	//			iter._str.push_back(buffer[i]);
+	//		}
+	//	}
+	//}
 }
 
 std::string_view Language::Get(std::string_view tag, std::string_view name)

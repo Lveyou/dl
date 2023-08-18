@@ -9,11 +9,14 @@
 *
 * @note		提供行指针，避免乘法计算
 * @note		设计为深拷贝，与std::vector一致
+* @note		访问以y，x
 */
 #pragma once
 
 #include <cstddef>
 #include <vector>
+#include <span>
+#include <cassert>
 
 #include "dl_type.h"
 #include "base/dl_range_accumulate.h"
@@ -54,6 +57,33 @@ public:
 	}
 
 	/**
+	* @brief 返回第j行
+	*/
+	std::span<T> operator[](std::size_t j)
+	{
+		assert(j < _ptrLine.size());
+		return { _ptrLine[j], _w };
+	}
+
+	/**
+	* @brief 返回第j行 第i个
+	* @note 与传统[]访问一致，先访问行
+	*/
+	/*T& operator[](std::size_t j, std::size_t i)
+	{
+		assert(j < _ptrLine.size());
+		assert(i < _w);
+		return _ptrLine[j][i];
+	}*/
+
+	const T& Get(std::size_t j, std::size_t i) const
+	{
+		assert(j < _ptrLine.size());
+		assert(i < _w);
+		return _ptrLine[j][i];
+	}
+
+	/**
 	* @brief 填充值
 	*/
 	void Fill(const T& v)
@@ -68,7 +98,7 @@ public:
 	void PushBack(std::vector<T>& vec)
 	{
 		assert(vec.size() == _w);
-		_data.append(vec);
+		_data.insert(_data.end(), vec.begin(), vec.end());
 		_rebuild_ptr_line(_ptrLine.size() + 1);
 	}
 

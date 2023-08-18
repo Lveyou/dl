@@ -44,13 +44,13 @@ Index2 FirstIndex(const Vector2<T>& container, const V& v)
 	{
 		for (size_t i = 0; i < container.GetWidth(); ++i)
 		{
-			if (container[i, j] == v)
+			if (container.Get(j, i) == v)
 			{
 				return { i, j };
 			}
 		}
 	}
-	return { -1, -1 };
+	return { -1z, -1z };
 }
 
 }

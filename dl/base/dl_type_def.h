@@ -68,6 +68,16 @@ inline constexpr FloatTime operator""_ft(unsigned long long r)
 	return static_cast<FloatTime>(r);
 }
 
+#pragma warning(disable:4455)
+inline constexpr std::size_t operator""z(unsigned long long i)
+{
+	return static_cast<std::size_t>(i);
+}
+inline constexpr std::size_t operator""uz(unsigned long long i)
+{
+	return static_cast<std::size_t>(i);
+}
+
 template<typename T, typename T1>
 constexpr T1 frac(const T& n, const T& d)
 {

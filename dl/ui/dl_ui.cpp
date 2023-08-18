@@ -1,5 +1,7 @@
 #include "ui/dl_ui.h"
 
+#include "io/dl_file.h"
+
 namespace dl::UI
 {
 
@@ -60,8 +62,8 @@ void Panel::Add(Components* cpts)
 
 void Panel::Add(std::string_view json_path)
 {
-	std::ifstream ifs;
-	if (!File::GetFile(json_path, ifs))
+	std::ifstream ifs = File::Get(json_path);
+	if (!ifs.is_open())
 	{
 		log_err("json文件并不存在：{}", json_path);
 		return;
@@ -94,51 +96,36 @@ void Panel::Add(std::string_view json_path)
 	}
 }
 
-void Panel::Run(const LogicType& lt)
+void Panel::Update()
 {
-
-	if (lt.IsUpdate())
+	_bUpdate = true;
+	if (_bNeedRefreshPos)
 	{
-		_bUpdate = true;
-		if (_bNeedRefreshPos)
-		{
-			_bNeedRefreshPos = false;
+		_bNeedRefreshPos = false;
 
-			_refresh_pos((*_node->_parent)->GetSize());
-		}
+		_refresh_pos((*_node->_parent)->GetSize());
 	}
-
-	if (lt.IsRender())
+	for (Components* comps : _ele)
 	{
-		_bRender = true;
-		/*if (_bg)
+		Cpt::Update* cpt = comps->Get<Cpt::Update>();
+		if(!cpt)
+			continue;
+		cpt->Call();
+
+		//如果自己是radio且打开，则将其它radio变为非open
+		if (UI::ButtonBase* c = comps->Cast<UI::ButtonBase>())
 		{
-			_bg->_spr->Render();
-		}*/
-	}
-
-	for (auto& iter : _ele)
-	{
-		if (auto cpt = iter->Get<Cpt::Run>())
-		{
-			cpt->Call(lt);
-
-
-			//如果自己是radio且打开，则将其它radio变为非open
-			if (UI::ButtonBase* c = iter->Cast<UI::ButtonBase>())
+			if (c->GetMode() == UI::ButtonBase::Mode::RADIO
+				&& c->IsOpen())
 			{
-				if (c->GetMode() == UI::ButtonBase::Mode::RADIO
-					&& c->IsOpen())
+				for (Components* comps1 : _ele)
 				{
-					for (auto& iter1 : _ele)
+					if (comps1 != comps)
 					{
-						if (iter1 != iter)
+						UI::ButtonBase* c1 = comps1->Cast<UI::ButtonBase>();
+						if (c1 && c1->GetMode() == UI::ButtonBase::Mode::RADIO)
 						{
-							UI::ButtonBase* c1 = iter1->Cast<UI::ButtonBase>();
-							if (c1 && c1->GetMode() == UI::ButtonBase::Mode::RADIO)
-							{
-								c1->SetOpen(false);
-							}
+							c1->SetOpen(false);
 						}
 					}
 				}
@@ -147,69 +134,86 @@ void Panel::Run(const LogicType& lt)
 	}
 }
 
-void Panel::_refresh_pos(const Size& size)
+void Panel::Render()
 {
-	_coor->SetPosition(_posPixel + _posScale * size);
+	_bRender = true;
+	/*if (_bg)
+		{
+			_bg->_spr->Render();
+		}*/
+
+	for (Components* comps : _ele)
+	{
+		Cpt::Render* cpt = comps->Get<Cpt::Render>();
+		if (!cpt)
+			continue;
+		cpt->Call();
+	}
 }
 
-dnd::UI::Text* Manager::CreateText(string_view name)
+void Panel::_refresh_pos(const Size& size)
 {
-	auto iter = _allText.find(string{ name });
+	_coor->SetPosition(_posPixel + _posScale * toPosition(size));
+}
+
+UI::Text* Manager::CreateText(std::string_view name)
+{
+	auto iter = _allText.find(std::string{ name });
 	if (iter == _allText.end())
 	{
-		debug_err(format("UI::Text不存在，请使用Register注册：{}", name));
+		log_err("UI::Text不存在，请使用Register注册：{}", name);
 		return UI::Text::Create(g_factory->CreateTextDefault());
 	}
 	return iter->second->Clone();
 }
 
 
-dnd::gcText Manager::CreateTextOnly(string_view name)
+gcText Manager::CreateTextOnly(std::string_view name)
 {
-	auto iter = _allText.find(string{ name });
+	auto iter = _allText.find(std::string{ name });
 	if (iter == _allText.end())
 	{
-		debug_err(format("UI::Text不存在，请使用Register注册：{}", name));
+		log_err("UI::Text不存在，请使用Register注册：{}", name);
 		return g_factory->CreateTextDefault();
 	}
 	return g_factory->CloneText(iter->second->GetText());
 }
 
 
-dnd::MsgBox* Manager::CreateMsgBox(string_view name)
+MsgBox* Manager::CreateMsgBox(std::string_view name)
 {
-	auto iter = _allMsgBox.find(string{ name });
+	auto iter = _allMsgBox.find(std::string{ name });
 	if (iter == _allMsgBox.end())
 	{
-		debug_err(format("MsgBox不存在，请使用Register注册：{}", name));
+		log_err("MsgBox不存在，请使用Register注册：{}", name);
 		return CreateMsgBoxDefault();
 	}
 	return iter->second->Clone();
 }
 
-dnd::UI::ButtonSprite* Manager::CreateButtonSprite(string_view name)
+UI::ButtonSprite* Manager::CreateButtonSprite(std::string_view name)
 {
-	auto iter = _allBtnSprite.find(string{ name });
+	auto iter = _allBtnSprite.find(std::string{ name });
 	if (iter == _allBtnSprite.end())
 	{
-		debug_err(format("ButtonSprite不存在，请使用Register注册：{}", name));
+		log_err("ButtonSprite不存在，请使用Register注册：{}", name);
 		return CreateButtonSpriteDefault();
 	}
 	return iter->second->Clone();
 }
 
-dnd::Background* Manager::CreateBackground(string_view name)
+Background* Manager::CreateBackground(std::string_view name)
 {
-	auto iter = _allBackground.find(string{ name });
+	auto iter = _allBackground.find(std::string{ name });
 	if (iter == _allBackground.end())
 	{
-		debug_err(format("Background不存在，请使用Register注册：{}", name));
+		log_err("Background不存在，请使用Register注册：{}", name);
 		return CreateBackgroundDefault();
 	}
 	return iter->second->Clone();
 }
 
-dnd::MsgBox* Manager::CreateMsgBoxDefault()
+MsgBox* Manager::CreateMsgBoxDefault()
 {
 	Background* bg = CreateBackgroundDefault();
 	bg->SetExtra({ 32,32 });
@@ -226,7 +230,7 @@ dnd::MsgBox* Manager::CreateMsgBoxDefault()
 	return ret;
 }
 
-dnd::UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
+UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
 {
 	//34/55 约等于 0.618
 	Position size{ 32, 32 };
@@ -246,7 +250,7 @@ dnd::UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
 		break;
 	}
 
-	vector<gcSprite> mul_spr;
+	std::vector<gcSprite> mul_spr;
 	mul_spr.resize(3);
 	for (size_t i = 0; i < 3; ++i)
 	{
@@ -260,7 +264,7 @@ dnd::UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
 	return ret;
 }
 
-dnd::Background* Manager::CreateBackgroundDefault()
+Background* Manager::CreateBackgroundDefault()
 {
 	Background* ret = Background::Create();
 	gcSprite spr = g_factory->CreateSpriteDefault();
@@ -269,51 +273,51 @@ dnd::Background* Manager::CreateBackgroundDefault()
 	return ret;
 }
 
-void Manager::Register(string_view json_path)
+void Manager::Register(std::string_view json_path)
 {
-	ifstream ifs;
-	if (!g_file->GetFile(json_path, ifs))
+	std::ifstream ifs = File::Get(json_path);
+	if (!ifs.is_open())
 	{
-		debug_err(format("json文件并不存在：{}", json_path));
+		log_err("json文件并不存在：{}", json_path);
 		return;
 	}
 	json j = json::parse(ifs);
 	RegKey key;
 
 	//类型名字检查
-	string type;
-	json_get(j, "type", type);
+	std::string type;
+	Json::Get(j, "type", type);
 	if (type.empty())
 	{
-		debug_err(format_empty("必须含有type字段！例如text"));
+		log_err0("必须含有type字段！例如text");
 		return;
 	}
-	json_get(j, "name", key._name);
+	Json::Get(j, "name", key._name);
 	if (key._name.empty())
 	{
-		debug_err(format_empty("必须含有name字段！例如normal"));
+		log_err0("必须含有name字段！例如normal");
 		return;
 	}
 	key._type = String2ElementType(type);
 	if (key._type == ElementType::UNKNOWN)
 		return;
 
-	key._json = string{ json_path };
+	key._json = std::string{ json_path };
 	_allReg.push_back(key);
 }
 
-void Manager::_reg_background(json& j, const string& name)
+void Manager::_reg_background(json& j, const std::string& name)
 {
 	if (_allBackground.contains(name))
 	{
-		debug_err(format("name错误（不能为空，或重复）：{}", name));
+		log_err("name错误（不能为空，或重复）：{}", name);
 		return;
 	}
 	Background* bg = nullptr;
-	string spr;
-	string spr9;
-	json_get(j, "spr", spr);
-	json_get(j, "spr9", spr9);
+	std::string spr;
+	std::string spr9;
+	Json::Get(j, "spr", spr);
+	Json::Get(j, "spr9", spr9);
 
 	if (!spr.empty())
 	{
@@ -331,63 +335,63 @@ void Manager::_reg_background(json& j, const string& name)
 	if (bg)
 	{
 		Point extra;
-		if (json_get(j, "extra", extra))
+		if (Json::Get(j, "extra", extra))
 			bg->SetExtra(extra);
 		Point offset;
-		if (json_get(j, "offset", offset))
+		if (Json::Get(j, "offset", offset))
 			bg->SetOffset(offset);
 
 		_allBackground[name] = bg;
-		debug_msg(format("成功注册一个Background：{}", name));
+		log_msg("成功注册一个Background：{}", name);
 	}
 	else
 	{
-		debug_msg(format("没有有效的字段：{}（spr、spr9）", name));
+		log_msg("没有有效的字段：{}（spr、spr9）", name);
 	}
 }
 
-void Manager::_reg_text(json& j, const string& name)
+void Manager::_reg_text(json& j, const std::string& name)
 {
 	if (_allText.contains(name))
 	{
-		debug_err(format("name错误（不能为空，或重复）：{}", name));
+		log_err("name错误（不能为空，或重复）：{}", name);
 		return;
 	}
 
-	string color;
-	string color_o;
-	string color_s;
-	string anchor;
+	std::string color;
+	std::string color_o;
+	std::string color_s;
+	std::string anchor;
 	size_t id;
 	unsigned size;
-	string str;
-	optional<Color> opt_color;
-	optional<Color> opt_color_o;
-	optional<Color> opt_color_s;
-	Align::HV hv;
+	std::string str;
+	std::optional<Color> opt_color;
+	std::optional<Color> opt_color_o;
+	std::optional<Color> opt_color_s;
+	Align::Direction2 hv;
 
 	//id、大小、颜色
-	json_get(j, "id", id);
+	Json::Get(j, "id", id);
 	if (id >= g_factory->GetFontSize())
 	{
-		debug_err(format("id越界：{}", id));
+		log_err("id越界：{}", id);
 		return;
 	}
-	json_get(j, "size", size);
-	json_get(j, "string", str);
+	Json::Get(j, "size", size);
+	Json::Get(j, "string", str);
 
 	//颜色
-	if (json_get(j, "color", color))
+	if (Json::Get(j, "color", color))
 		opt_color = g_factory->GetColor(color);
-	if (json_get(j, "color_o", color_o))
+	if (Json::Get(j, "color_o", color_o))
 		opt_color_o = g_factory->GetColor(color_o);
-	if (json_get(j, "color_s", color_s))
+	if (Json::Get(j, "color_s", color_s))
 		opt_color_s = g_factory->GetColor(color_s);
 
 	//对齐
-	if (json_get(j, "anchor", anchor))
+	if (Json::Get(j, "anchor", anchor))
 	{
-		hv = Align::Direction2HV(Align::Anchor2Direction(anchor));
+		hv = Align::Anchor2Direction(anchor);
 	}
 
 	gcText txt = g_factory->CreateText(id, size);
@@ -403,30 +407,30 @@ void Manager::_reg_text(json& j, const string& name)
 	ret->SetElementData(hv);
 
 	_allText[name] = ret;
-	debug_msg(format("成功注册一个Text：{}", name));
+	log_msg("成功注册一个Text：{}", name);
 }
 
-void Manager::_reg_button(json& j, const string& name)
+void Manager::_reg_button(json& j, const std::string& name)
 {
 	if (_allBtnSprite.contains(name))
 	{
-		debug_err(format("name错误（不能为空，或重复）：{}", name));
+		log_err("name错误（不能为空，或重复）：{}", name);
 		return;
 	}
 
-	string style;
-	string mode;
-	string spr;
-	string txt;
+	std::string style;
+	std::string mode;
+	std::string spr;
+	std::string txt;
 
-	json_get(j, "style", style);
-	json_get(j, "mode", mode);
-	json_get(j, "spr", spr);
-	json_get(j, "txt", txt);
+	Json::Get(j, "style", style);
+	Json::Get(j, "mode", mode);
+	Json::Get(j, "spr", spr);
+	Json::Get(j, "txt", txt);
 
 	if (style == "sprite")
 	{
-		vector<gcSprite> mul_spr = g_factory->CreateSpriteMulti(spr);
+		std::vector<gcSprite> mul_spr = g_factory->CreateSpriteMulti(spr);
 		ButtonSprite* btn = ButtonSprite::Create(mul_spr);
 		if (!txt.empty())
 		{
@@ -440,37 +444,37 @@ void Manager::_reg_button(json& j, const string& name)
 			btn->SetMode(UI::ButtonBase::Mode::RADIO);
 
 		_allBtnSprite[name] = btn;
-		debug_msg(format("成功注册一个ButtonSprite：{}", name));
+		log_msg("成功注册一个ButtonSprite：{}", name);
 	}
 	else
 	{
-		debug_err(format("style未知：{}", style));
+		log_msg("style未知：{}", style);
 		return;
 	}
 
 }
 
-void Manager::_reg_msg_box(json& j, const string& name)
+void Manager::_reg_msg_box(json& j, const std::string& name)
 {
 	if (_allMsgBox.contains(name))
 	{
-		debug_err(format("name错误（不能为空，或重复）：{}", name));
+		log_err("name错误（不能为空，或重复）：{}", name);
 		return;
 	}
 
-	string bg;
-	string txtTitle;
-	string txt;
-	string btn;
-	string btnClose;
-	real dxBtn;
+	std::string bg;
+	std::string txtTitle;
+	std::string txt;
+	std::string btn;
+	std::string btnClose;
+	Float dxBtn;
 
-	json_get(j, "bg", bg);
-	json_get(j, "txt_title", txtTitle);
-	json_get(j, "txt", txt);
-	json_get(j, "btn", btn);
-	json_get(j, "btn_close", btnClose);
-	json_get(j, "dx_btn", dxBtn);
+	Json::Get(j, "bg", bg);
+	Json::Get(j, "txt_title", txtTitle);
+	Json::Get(j, "txt", txt);
+	Json::Get(j, "btn", btn);
+	Json::Get(j, "btn_close", btnClose);
+	Json::Get(j, "dx_btn", dxBtn);
 
 	Background* p_bg = CreateBackground(bg);
 	MsgBox* msg_box = MsgBox::Create(
@@ -482,7 +486,7 @@ void Manager::_reg_msg_box(json& j, const string& name)
 		dxBtn);
 
 	_allMsgBox[name] = msg_box;
-	debug_msg(format("成功注册一个MsgBox：{}", name));
+	log_msg("成功注册一个MsgBox：{}", name);
 }
 
 void Manager::RegisterEnd()
@@ -491,10 +495,10 @@ void Manager::RegisterEnd()
 
 	for (RegKey& key : _allReg)
 	{
-		ifstream ifs;
-		if (!g_file->GetFile(key._json, ifs))
+		std::ifstream ifs = File::Get(key._json);
+		if (!ifs.is_open())
 		{
-			debug_err(format("json文件并不存在：{}", key._json));
+			log_err("json文件并不存在：{}", key._json);
 			return;
 		}
 		json j = json::parse(ifs);
@@ -514,7 +518,7 @@ void Manager::RegisterEnd()
 			_reg_msg_box(j, key._name);
 			break;
 		default:
-			dnd_assert(0);
+			assert(0);
 			break;
 		}
 	}

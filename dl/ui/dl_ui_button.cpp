@@ -94,4 +94,36 @@ void ButtonSprite::SetString(std::string_view str)
 	_txtData->_txt->SetString(str);
 }
 
+void ButtonSprite::_create(const std::vector<gcSprite>& mul_spr)
+{
+	for (size_t i = 0; i < 3; ++i)
+	{
+		_spr[i] = mul_spr.size() > i ? mul_spr[i] : g_factory->CreateSpriteDefault();
+	}
+	if (mul_spr.size() <= 3)
+	{//灰度叠加禁用效果
+		if (mul_spr.size() < 3)
+			log_err0("精灵按钮至少需要3个精灵！");
+		_sprDisable[0] = g_factory->CloneSprite(mul_spr[0]);
+		_sprDisable[1] = g_factory->CloneSprite(mul_spr[2]);
+		_sprDisable[0]->SetColor(ColorDef::DISABLE);
+		_sprDisable[1]->SetColor(ColorDef::DISABLE);
+	}
+	if (mul_spr.size() == 4)
+	{//用一样的禁用状态
+		_sprDisable[0] = mul_spr[3];
+		_sprDisable[1] = g_factory->CloneSprite(mul_spr[3]);
+	}
+	else if (mul_spr.size() >= 5)
+	{//2个禁用状态
+		if (mul_spr.size() > 5)
+			log_warn0("传入超过5个精灵没有意义！");
+		_sprDisable[0] = mul_spr[3];
+		_sprDisable[1] = mul_spr[4];
+	}
+
+	//
+	_update_coor();
+}
+
 }

@@ -78,6 +78,7 @@ public:
 	* @node 默认情况会自动调用
 	*/
 	void Update();
+	void Render();
 
 	/**
 	* @brief 设置是否自动执行
@@ -404,7 +405,7 @@ public:
 		auto fn = [&](Panel* p)
 			{
 				if (p->_bAutoRun)
-					p->_update();
+					p->Update();
 			};
 		_allPanel.ForEach(fn);
 	}

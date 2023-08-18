@@ -18,6 +18,8 @@
 #include "dl_type.h"
 #include "base/dl_range_find.h"
 #include "base/dl_vector2.h"
+#include "math/dl_math.h"
+#include "memory/dl_stream_input.h"
 
 namespace dl::FileCsv
 {
@@ -175,7 +177,7 @@ void Serialize(std::string_view path_name, std::string_view out)
 
 	//字段行
 	{
-		std::vector<std::string>& vec_str = mul_str[pos[1]];
+		std::span<std::string> vec_str = mul_str[pos[1]];
 
 		//最大字段长度
 		std::size_t max_size = 1;
@@ -227,7 +229,7 @@ void Serialize(std::string_view path_name, std::string_view out)
 			else
 			{
 				size_t pos = vec_str[i].find("str");
-				if (pos != string::npos)
+				if (pos != std::string::npos)
 				{
 					if (sizeof(char) > max_size)
 						max_size = sizeof(char);
@@ -236,10 +238,10 @@ void Serialize(std::string_view path_name, std::string_view out)
 					if (start != line_size) vec_flag.push_back({ TypeFlag::ALIGN, start - line_size });
 
 					//
-					size_t str_length = stoi(string(vec_str[i].begin() + 3, vec_str[i].end()));
+					size_t str_length = std::stoi(std::string(vec_str[i].begin() + 3, vec_str[i].end()));
 					if (str_length == 0)
 					{
-						debug_err("字符串必须指定长度，例如str8：" + string{path_name});
+						log_err("字符串必须指定长度，例如str8：{}", path_name);
 						str_length = 16;//手动设置大小
 					}
 					vec_flag.push_back({ TypeFlag::STRING, str_length });
@@ -283,9 +285,9 @@ void Serialize(std::string_view path_name, std::string_view out)
 		});
 
 	//数据行
-	for (size_t h = pos[1] + 1; h < mul_str.size(); ++h)
+	for (size_t h = pos[1] + 1; h < mul_str.GetHeight(); ++h)
 	{
-		std::vector<std::string>& vec_str = mul_str[h];
+		std::span<std::string> vec_str = mul_str[h];
 
 		if (vec_str[pos[0]] != "+")
 		{
@@ -302,7 +304,7 @@ void Serialize(std::string_view path_name, std::string_view out)
 
 		if (vec_str.size() != w)
 		{
-			string str_all;
+			std::string str_all;
 			for (auto& iter : vec_str)
 			{
 				str_all += iter;
@@ -328,7 +330,7 @@ if (vec_flag[i]._type == TypeFlag::flag)\
 type v = 0;\
 if (!vec_str[j].empty())\
 {\
-	if(Sub::IsBegin(vec_str[j], string("0x")))\
+	if(Sub::IsBegin(vec_str[j], std::string("0x")))\
 		v = func(vec_str[j], nullptr, 16);\
 	else\
 		v = func(vec_str[j]);\
@@ -363,7 +365,7 @@ continue;\
 				if (vec_str[j].empty())
 					*(char*)(p + offset) = 0;
 				else//strcpy_s并没有考虑源过大
-					CodeCvt::cpy_u8((char*)(p + offset), vec_flag[i]._size, vec_str[j]);
+					CodeCvt::Utf8::Copy((char*)(p + offset), vec_flag[i]._size, vec_str[j]);
 
 				//strcpy_s((char*)(p + offset), vec_flag[i]._size, vec_str[j].c_str());
 				offset += sizeof(char) * vec_flag[i]._size;
@@ -375,7 +377,7 @@ continue;\
 
 		if (line_size != offset)
 		{
-			debug_err("单行写入大小不匹配：" + string{ path_name });
+			log_err("单行写入大小不匹配：{}", path_name );
 		}
 
 		s.Write(p, line_size);

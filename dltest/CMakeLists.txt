@@ -26,6 +26,8 @@ target_link_libraries(${PROJECT_NAME} dl)
 
 # fmt
 include_directories(${CMAKE_SOURCE_DIR}/third/fmt/include)
+# json
+include_directories(${CMAKE_SOURCE_DIR}/third/json)
 
 # 资源文件夹
 set(DL_RES_PATH ${CMAKE_SOURCE_DIR}/res)
