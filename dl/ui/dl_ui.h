@@ -241,7 +241,7 @@ enum class ElementType
 	MSG_BOX
 };
 
-ElementType String2ElementType(std::string_view str)
+inline ElementType String2ElementType(std::string_view str)
 {
 	if (str == "text")
 		return ElementType::TEXT;
@@ -402,21 +402,24 @@ public:
 	//! system调用
 	void _update()
 	{
-		auto fn = [&](Panel* p)
-			{
+		_allPanel.ForEach([&](Panel* p){
 				if (p->_bAutoRun)
 					p->Update();
-			};
-		_allPanel.ForEach(fn);
+			});
 	}
 	void _render()
 	{
-		auto fn = [&](Panel* p)
-			{
-				p->_bUpdate = false;
-				p->_bRender = false;
-			};
-		_allPanel.ForEach(fn);
+		_allPanel.ForEach([&](Panel* p){
+				if (p->_bAutoRun)
+					p->Render();
+			});
+	}
+	void _pre_update()
+	{
+		_allPanel.ForEach([&](Panel* p) {
+			p->_bUpdate = false;
+			p->_bRender = false;
+			});
 	}
 
 

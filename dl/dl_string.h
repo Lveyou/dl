@@ -255,7 +255,7 @@ inline std::string GetUtf8ByWchar(wchar_t wc, size_t offset)
 //}
 
 /**
-	* @brief pintf替代品，一般情况不使用
+* @brief pintf替代品，一般情况不使用
 */
 std::string Sprintf(const char* format, ...);
 

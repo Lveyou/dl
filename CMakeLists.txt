@@ -34,6 +34,10 @@ message("------------------iconv 文本编码转换库-----------")
 #add_subdirectory ("third/libiconv")
 endif()
 
+message("------------------squirrel 脚本语言-----------")
+add_subdirectory ("third/squirrel")
+
+
 message("------------------其余库以其他形式链接----------")
 message("------------------nlohmann-json json库---------")
 message("------------------stb_image 图像解析库----------")

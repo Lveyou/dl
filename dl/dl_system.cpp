@@ -18,6 +18,7 @@
 #include "render/dl_factory.h"
 #include "io/dl_input.h"
 #include "render/dl_physics.h"
+#include "ui/dl_ui.h"
 
 namespace dl
 {
@@ -148,9 +149,10 @@ void System::Start(const ParamWindow& param)
 
 		g_physics->Update();//计算物理
 
-		//g_ui->_run(LogicType::UPDATE);
+		g_ui->_pre_update();
+		g_ui->_update();
 		if (_funcRun) _funcRun();//帧函数
-		//g_ui->_run(LogicType::RENDER);
+		g_ui->_render();
 		//-----------------vk------------------
 		std::vector<VK::DrawCall> list_dc;
 		std::vector<VK::DrawCall> list_dc_translucent;

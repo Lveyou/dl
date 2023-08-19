@@ -16,6 +16,7 @@ aux_source_directory(${CMAKE_SOURCE_DIR}/dl/render SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/vk SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/ui SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/misc SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl/script SRC_LIST)
 add_library (${PROJECT_NAME} ${SRC_LIST})
 
 # 自包含头文件
@@ -65,6 +66,8 @@ endif()
 if (CMAKE_SYSTEM_NAME MATCHES "Windwos")
 target_link_libraries(${PROJECT_NAME} PRIVATE ODE)
 endif()
+
+target_link_libraries(${PROJECT_NAME} PRIVATE squirrel_static)
 
 if (CMAKE_SYSTEM_NAME MATCHES "Android")
 	find_library(log-lib log)

@@ -20,8 +20,23 @@ public:
 	UIMain()
 	{
 		_panel = g_ui->CreatePanel();
-		_panel->Add("ui/main.json");
+
+		{
+			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
+			_panel->Add(btn->GetCpt());
+		}
+
+		_btn = g_ui->CreateButtonSpriteDefault();
+		_btn->GetCoor()->SetPosition({ 200,200 });
+		_btn->SetString("button");
+	}
+
+	void Run()
+	{
+		_btn->Update();
+		_btn->Render();
 	}
 private:
 	UI::Panel* _panel;
+	UI::ButtonSprite* _btn;
 };

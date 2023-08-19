@@ -100,4 +100,27 @@ Language::~Language()
 {
 }
 
+std::string_view lang(std::string_view tag_name)
+{
+	if (tag_name.empty())
+		return "";
+	if (tag_name[0] != '@')
+		return tag_name;
+
+	if (tag_name.size() > 1
+		&& tag_name[1] == '@')
+	{//前面两个@@转义为@
+		return std::string_view(tag_name.begin() + 1, tag_name.end());
+	}
+	std::string ret = std::string(tag_name.begin() + 1, tag_name.end());
+	std::vector<std::string> vec = String::Split(ret, '.');
+	if (vec.size() != 2)
+	{
+		log_err("分解语言配置失败：{}，你应该输入例如：@menu.start", tag_name);
+		return "split_error";
+	}
+
+	return g_lang->Get(vec[0], vec[1]);
+}
+
 }

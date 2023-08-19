@@ -11,12 +11,15 @@
 #include "dl_time.h"
 #include "io/dl_input.h"
 #include "dl_system.h"
+#include "ui/dl_ui.h"
+#include "script/dl_squirrel.h"
 
 
 namespace dl
 {
 
-FreeType* g_freetype;
+FreeType* g_freetype; 
+UI::Manager* g_ui;
 
 void Engine::Init()
 {
@@ -46,10 +49,14 @@ void Engine::Init()
 	//g_ui = new UI::Manager;
 	//g_lang = new Language;
 	g_physics = new Physics;
+	g_ui = new UI::Manager;
+	g_squirrel = new Squirrel;
 }
 
 void Engine::Release()
 {
+	delete g_squirrel;
+	delete g_ui;
 	delete g_physics;
 	//delete g_lang;
 	//delete g_ui;

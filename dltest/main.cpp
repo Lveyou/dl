@@ -8,6 +8,7 @@
 #include <render/dl_factory.h>
 #include <dl_engine.h>
 #include <io/dl_file.h>
+#include <script/dl_squirrel.h>
 
 #include "ui_main.h"
 
@@ -23,26 +24,34 @@ Base* base;
 
 UIMain* g_uiMain;
 
+void Init()
+{
+	base = new Base;
+	base->spr = g_factory->CreateSpriteDefault();
+
+	base->txt = g_factory->CreateTextDefault();
+	base->txt->SetFontSize(120);
+	base->txt->SetString("C++ drawing libaray");
+
+	base->spr_logo = g_factory->CreateSprite("vk_logo");
+	base->spr_logo->SetOrder(0.5f);
+
+	g_uiMain = new UIMain;
+
+	Buffer buf = File::GetBuffer("script/test.nut");
+	//g_squirrel->Compile(buf);
+
+	g_squirrel->Call();
+}
+
 void Run()
 {
-	//spr = g_factory
-	//log(std::to_string(g_time->GetFPS()));
-	if (!base)
-	{
-		base = new Base;
-		base->spr = g_factory->CreateSpriteDefault();
+	g_uiMain->Run();
 
-		base->txt = g_factory->CreateTextDefault();
-		base->txt->SetFontSize(120);
-		base->txt->SetString("C++ drawing libaray");
-
-		base->spr_logo = g_factory->CreateSprite("vk_logo");
-		base->spr_logo->SetOrder(0.5f);
-	}
-	
-	base->spr->Render();
+	/*base->spr->Render();
 	base->txt->Render();
-	base->spr_logo->Render();
+	base->spr_logo->Render();*/
+
 }
 
 int main()
@@ -66,6 +75,7 @@ int main()
 	saveImage(img, "image/vk_logo.png");
 
 	g_time->SetFPS(60);
+	g_system->SetFuncInit(Init);
 	g_system->SetFuncRun(Run);
 	g_system->Start();
 
