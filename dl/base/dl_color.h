@@ -109,6 +109,11 @@ inline Color colorInverse(const Color& col)
 	return ret;
 }
 
+inline bool isColorOpaque(const Color& col)
+{
+	return col[3] == 1.0f;
+}
+
 inline Color operator""_c(unsigned long long x)
 {
 	return createColor((uint32_t)x);

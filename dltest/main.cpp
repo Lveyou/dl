@@ -9,6 +9,7 @@
 #include <dl_engine.h>
 #include <io/dl_file.h>
 #include <script/dl_squirrel.h>
+#include <render/dl_graphics.h>
 
 #include "ui_main.h"
 
@@ -51,6 +52,11 @@ void Run()
 	/*base->spr->Render();
 	base->txt->Render();
 	base->spr_logo->Render();*/
+
+	g_gfx->Dot({ 400, 300, 0.5f });
+	g_gfx->Line({ 20, 20, 0 }, { 800, 600, 0 });
+	g_gfx->Triangle({ 400, 10, 0 }, { 10, 500, 0 }, { 750, 550, 0 });
+	g_gfx->TriangleSolid({ 0, 0, 0 }, { 100, 0, 0 }, { 10, 250, 0 });
 
 }
 

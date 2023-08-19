@@ -151,7 +151,11 @@ void System::Start(const ParamWindow& param)
 
 		g_ui->_pre_update();
 		g_ui->_update();
+
+		g_vk->GfxLock();
 		if (_funcRun) _funcRun();//帧函数
+		g_vk->GfxUnlock();
+
 		g_ui->_render();
 		//-----------------vk------------------
 		std::vector<VK::DrawCall> list_dc;

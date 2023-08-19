@@ -120,6 +120,9 @@ constexpr bool ENABLE_VALIDATION_LAYERS = false;
 //最大演员实例数量
 constexpr size_t NUM_MAX_ACTOR = 10240;
 
+//gfx种类数量
+constexpr std::size_t NUM_GFX = 4;
+
 class VK
 {
 public:
@@ -247,6 +250,42 @@ public:
 		Matrix4 _mat2D;								//2d世界坐标系
 		std::vector<Canvas*> _allCanvas;						//所有画布
 		RenderInfo2D _renderInfo;						//绘制信息
+	};
+
+	struct VertexBuffer
+	{
+		VkBuffer _vertexBuffer;						//顶点缓冲（每帧改变）
+		VkDeviceMemory _vertexBufferMemory;			//顶点缓冲内存
+		VkDeviceSize _vertexBufferSize;				//顶点缓冲大小
+
+		VertexGfx* _vertex;
+		std::size_t _index;
+		std::size_t _num;
+
+		void Delete(VkDevice device)
+		{
+			vkDestroyBuffer(device, _vertexBuffer, nullptr);
+			vkFreeMemory(device, _vertexBufferMemory, nullptr);
+		}
+	};
+
+	struct VKGfx
+	{
+		struct UBO
+		{
+			alignas(16) Matrix4 _viewProj;
+		};
+		VkPipelineLayout _pipelineLayout;				//管线布局
+		// 点、线、三角形、实心三角形（半透明x2）
+		std::array<VkPipeline, NUM_GFX * 2> _vecGraphicsPipeline;// 图形管线
+		VkDescriptorSetLayout _descriptorSetLayout;		//描述符集合布局
+		std::vector<VkBuffer> _uniformBuffers;				//统一缓冲
+		std::vector<VkDeviceMemory> _uniformBuffersMemory;	//统一缓冲内存
+		VkDescriptorPool _descriptorPool;				//描述符池
+		std::vector<VkDescriptorSet> _descriptorSets;	//所有描述符集
+
+		// 点、线、三角形、实心三角形（半透明x2）
+		std::array<VertexBuffer, NUM_GFX * 2> _arrVB;
 	};
 
 	VK(GLFWwindow* window) :
@@ -1026,6 +1065,7 @@ public:
 
 	~VK()
 	{
+		_delete_gfx();
 		_delete_2d();
 
 		vkDestroySampler(_device, _textureSampler, nullptr);
@@ -1147,6 +1187,7 @@ private:
 	//图元在描述符的实际下标如下：
 	//index = _idPrimitive * NUM_MAX_FRAME_IN_FLIGHT + _currentFrame;
 	VK2D _2d;										//2d管线
+	VKGfx _gfx;										// gfx管线
 
 	void _init(GLFWwindow* window)
 	{
@@ -1211,6 +1252,7 @@ private:
 		assert(id_mat == 0);
 
 		_create_2d();
+		_create_gfx();
 	}
 	//检查拓展支持数
 	void _check_extension();
@@ -1336,28 +1378,80 @@ private:
 	}
 	//2d管线
 	void _create_2d();
-	void _delete_2d()
+	void _delete_2d();
+
+	// gfx管线
+	void _create_gfx();
+	void _delete_gfx();
+
+public:
+
+	void GfxLock()
 	{
-		vkDestroySampler(_device, _2d._textureSampler, nullptr);
-		for (auto& iter : _2d._allCanvas)
+		for (VertexBuffer& vb : _gfx._arrVB)
 		{
-			iter->Delete(_device);
-			delete iter;
+			vkMapMemory(_device, vb._vertexBufferMemory, 0,
+				vb._vertexBufferSize, 0, (void**)&vb._vertex);
+			vb._index = 0;
 		}
-		//索引缓冲
-		vkDestroyBuffer(_device, _2d._indexBuffer, nullptr);
-		vkFreeMemory(_device, _2d._indexBufferMemory, nullptr);
-		//ub
-		for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; i++)
+	}
+	void GfxUnlock()
+	{
+		for (VertexBuffer& vb : _gfx._arrVB)
 		{
-			vkDestroyBuffer(_device, _2d._uniformBuffers[i], nullptr);
-			vkFreeMemory(_device, _2d._uniformBuffersMemory[i], nullptr);
+			vkUnmapMemory(_device, vb._vertexBufferMemory);
 		}
-		vkDestroyDescriptorPool(_device, _2d._descriptorPool, nullptr);
-		vkDestroyDescriptorSetLayout(_device, _2d._descriptorSetLayout, nullptr);
-		vkDestroyPipeline(_device, _2d._graphicsPipeline, nullptr);
-		vkDestroyPipeline(_device, _2d._graphicsPipelineTrans, nullptr);
-		vkDestroyPipelineLayout(_device, _2d._pipelineLayout, nullptr);
+
+	}
+
+	void GfxPushDot(const VertexGfx& v)
+	{
+		bool opaque = isColorOpaque(v._color);
+		VertexBuffer& vb = _gfx._arrVB[0 + !opaque * NUM_GFX];
+		if (vb._index == vb._num)
+		{
+			log_err0("超过上限！");
+			return;
+		}
+		vb._vertex[vb._index++] = v;
+	}
+	void GfxPushLine(const VertexGfx& v0, const VertexGfx& v1)
+	{
+		bool opaque = isColorOpaque(v0._color) && isColorOpaque(v1._color);
+		VertexBuffer& vb = _gfx._arrVB[1 + !opaque * NUM_GFX];
+		if (vb._index == vb._num)
+		{
+			log_err0("超过上限！");
+			return;
+		}
+		vb._vertex[vb._index++] = v0;
+		vb._vertex[vb._index++] = v1;
+	}
+	void GfxPushTriangle(const VertexGfx& v0, const VertexGfx& v1, const VertexGfx& v2)
+	{
+		bool opaque = isColorOpaque(v0._color) && isColorOpaque(v1._color) && isColorOpaque(v2._color);
+		VertexBuffer& vb = _gfx._arrVB[2 + !opaque * NUM_GFX];
+		if (vb._index == vb._num)
+		{
+			log_err0("超过上限！");
+			return;
+		}
+		vb._vertex[vb._index++] = v0;
+		vb._vertex[vb._index++] = v1;
+		vb._vertex[vb._index++] = v2;
+	}
+	void GfxPushTriangleSolid(const VertexGfx& v0, const VertexGfx& v1, const VertexGfx& v2)
+	{
+		bool opaque = isColorOpaque(v0._color) && isColorOpaque(v1._color) && isColorOpaque(v2._color);
+		VertexBuffer& vb = _gfx._arrVB[3 + !opaque * NUM_GFX];
+		if (vb._index == vb._num)
+		{
+			log_err0("超过上限！");
+			return;
+		}
+		vb._vertex[vb._index++] = v0;
+		vb._vertex[vb._index++] = v1;
+		vb._vertex[vb._index++] = v2;
 	}
 };
 

@@ -13,6 +13,7 @@
 #include "dl_system.h"
 #include "ui/dl_ui.h"
 #include "script/dl_squirrel.h"
+#include "render/dl_graphics.h"
 
 
 namespace dl
@@ -20,6 +21,7 @@ namespace dl
 
 FreeType* g_freetype; 
 UI::Manager* g_ui;
+Graphics* g_gfx;
 
 void Engine::Init()
 {
@@ -51,10 +53,12 @@ void Engine::Init()
 	g_physics = new Physics;
 	g_ui = new UI::Manager;
 	g_squirrel = new Squirrel;
+	g_gfx = new Graphics;
 }
 
 void Engine::Release()
 {
+	delete g_gfx;
 	delete g_squirrel;
 	delete g_ui;
 	delete g_physics;
