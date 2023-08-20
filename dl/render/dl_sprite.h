@@ -8,7 +8,7 @@
 * @date		21-08-07
 *
 * @note		SpriteSheet为多个精灵的组合。
-* @note		索引左上角为0，顺时针增加
+* @note		索引左上角为0，顺时针增加。三角形索引为012、023。
 * @note		CanvasID和TexID对用户来说，是不用理解含义的
 */
 #pragma once

@@ -16,9 +16,7 @@
 
 #include "dl_algorithm.h"
 
-namespace dl
-{
-namespace Every
+namespace dl::Every
 {
 /**
 * @brief 四舍五入
@@ -256,6 +254,5 @@ void Delete(C& c, bool clear = true)
 	}
 	if (clear)
 		c.clear();
-}
 }
 }

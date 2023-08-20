@@ -18,7 +18,7 @@
 #include "render/dl_factory.h"
 #include "io/dl_input.h"
 #include "render/dl_physics.h"
-#include "ui/dl_ui.h"
+#include "ui/dl_ui_manager.h"
 
 namespace dl
 {

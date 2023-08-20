@@ -20,14 +20,7 @@ void Output(const std::string& str)
 	std::cout << str;
 
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
-	// 转为wstring再输出
-	DWORD len = MultiByteToWideChar(CP_UTF8, NULL, str.c_str(), -1, 0, 0);
-	std::wstring wcs;
-	wcs.resize(len);
-	MultiByteToWideChar(CP_UTF8, NULL, str.c_str(), -1, wcs.data(), len);
-	wcs.pop_back();
-
-	OutputDebugStringW(wcs.c_str());
+	OutputDebugStringW(CodeCvt::Utf8ToWideChar(str).c_str());
 #endif
 }
 
@@ -167,6 +160,25 @@ void log_imp(std::string_view str, const std::source_location location /*= std::
 		Output(std::to_string(std::stacktrace::current()));
 		OutputEndl();
 	}
+
+	if (g_log->IsLevelMsgBox(setting._level))
+	{
+#if (DL_PLATFORM == DL_PLATFORM_WIN32)
+		std::string title = fmt::format("{}({}) {} {}",
+			location.file_name(), location.line(),
+			Time::TimeStamp2String(time(0)), LogSystem::Level2String(setting._level));
+		int ret = MessageBoxW(NULL, CodeCvt::Utf8ToWideChar(str).c_str(),
+			CodeCvt::Utf8ToWideChar(title).c_str(), MB_ABORTRETRYIGNORE | MB_ICONERROR | MB_DEFBUTTON3);
+		if (ret == IDABORT)
+			exit(1);
+		else if (ret == IDRETRY)
+			__debugbreak();
+		else if (ret == IDIGNORE)
+			;
+		else
+			assert(0);
+#endif
+	}
 }
 
 #define DL_LOG_OUTPUT(level)\
@@ -279,8 +291,9 @@ void log_err0(const std::exception& e)
 
 #endif
 
-LogSystem::LogSystem():
-	_levelLimit{ Level::PAUSE }
+LogSystem::LogSystem() :
+	_levelLimit{ Level::PAUSE },
+	_levelMsgBox{ Level::ERR }
 {
 	_stackSetting.push({});
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)

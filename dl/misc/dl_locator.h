@@ -28,6 +28,18 @@ public:
 		DIAGONAL,//!< 斜着
 	};
 
+	static Layout String2Layout(std::string_view str)
+	{
+		if (String::EqualToLower(str, "row"))
+			return Layout::ROW;
+		if (String::EqualToLower(str, "col"))
+			return Layout::COLUMN;
+		if (String::EqualToLower(str, "diag"))
+			return Layout::DIAGONAL;
+		log_err("未知布局格式：{}", str);
+		return Layout::ROW;
+	}
+
 	//! 创建参数
 	struct SL
 	{

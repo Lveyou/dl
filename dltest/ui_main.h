@@ -11,7 +11,7 @@
 */
 #pragma once
 
-#include "ui/dl_ui.h"
+#include <dl_ui.h>
 using namespace dl;
 
 class UIMain
@@ -20,6 +20,14 @@ public:
 	UIMain()
 	{
 		_panel = g_ui->CreatePanel();
+		_panel->SetPosScale({ 0.5f, 0.5f });
+		_panel->SetLocator("main");
+
+		{
+			UI::Text* txt = g_ui->CreateText("title");
+			txt->SetString("dl库测试程序v0.1");
+			_panel->Add(txt->GetCpt());
+		}
 
 		{
 			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();

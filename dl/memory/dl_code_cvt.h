@@ -65,6 +65,10 @@ constexpr size_t SIZE_BUFFER_STRING_CONVERT = 1024;
 */
 std::string Utf8ToMultiByte(std::string_view str, std::string_view code_page = "");
 /**
+* @brief 字符串转换：utf8 -> 宽字符
+*/
+std::wstring Utf8ToWideChar(std::string_view str);
+/**
 * @brief 字符串转换：utf8 -> utf32
 */
 std::u32string Utf8ToUtf32(std::string_view str);

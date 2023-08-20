@@ -46,6 +46,7 @@ inline std::string operator+(const std::string& a, std::string_view b)
 	return ret += b;
 }
 
+
 /**
 * @brief array通用to_string
 */
@@ -187,13 +188,18 @@ inline std::string ToLower(const std::string& str)
 /**
 * @brief 字符串相等，并且不区分大小写
 */
-inline bool EqualToLower(const std::string& a, const std::string& b)
+inline bool EqualToLower(std::string_view a, std::string_view b)
 {
 	if (a.size() != b.size())
 		return false;
 	if (a.empty())
 		return true;
-	return ToLower(a) == ToLower(b);
+	for (size_t i = 0; i < a.size(); ++i)
+	{
+		if (std::tolower(a[i]) != std::tolower(b[i]))
+			return false;
+	}
+	return true;
 }
 
 /**

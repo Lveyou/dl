@@ -12,7 +12,7 @@
 #pragma once
 
 //! 类似子串的操作
-namespace Sub
+namespace dl::Sub
 {
 /**
 * @brief 子串匹配

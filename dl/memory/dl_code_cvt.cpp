@@ -238,6 +238,14 @@ std::string WideCharToUtf8(std::wstring_view str)
 	return CvtString("wchar_t", "UTF-8", (char*)str.data(), str.size() * sizeof(wchar_t));
 }
 
+std::wstring Utf8ToWideChar(std::string_view str)
+{
+	std::string out = CvtString("UTF-8", "wchar_t", str.data(), str.size());
+
+	std::wstring ret((wchar_t*)out.c_str(), out.size() / sizeof(wchar_t));
+	return ret;
+}
+
 // std::wstring cvt_u8_wc(string_view str)
 // {
 // 	string out = CvtString("UTF-8", "wchar_t", str.data(), str.size());

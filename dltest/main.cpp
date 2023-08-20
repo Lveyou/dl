@@ -27,6 +27,8 @@ UIMain* g_uiMain;
 
 void Init()
 {
+	g_ui->RegisterAll("ui/");
+
 	base = new Base;
 	base->spr = g_factory->CreateSpriteDefault();
 

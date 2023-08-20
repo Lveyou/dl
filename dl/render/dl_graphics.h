@@ -22,10 +22,55 @@ public:
 	Graphics():
 		_col{ColorDef::WHITE}
 	{}
+	//-----------------------------基础------------------------------
 	void Dot(const Position3& p);
 	void Line(const Position3& p0, const Position3& p1);
 	void Triangle(const Position3& p0, const Position3& p1, const Position3& p2);
 	void TriangleSolid(const Position3& p0, const Position3& p1, const Position3& p2);
+
+	//-----------------------------拓展------------------------------
+	//! 四边形
+	void Quad(const Position3& p0, const Position3& p1, const Position3& p2, const Position3& p3)
+	{
+		Line(p0, p1);
+		Line(p1, p2);
+		Line(p2, p3);
+		Line(p3, p0);
+	}
+	//! 四边形 填充
+	void QuadSolid(const Position3& p0, const Position3& p1, const Position3& p2, const Position3& p3)
+	{
+		TriangleSolid(p0, p1, p2);
+		TriangleSolid(p0, p2, p3);
+	}
+
+	//! 矩形
+	void Rectangle(const Position3& p0, const Position3& p1)
+	{
+		Quad(p0, { p1[0], p0[0] }, p1, { p0[0], p1[1] });
+	}
+	//! 矩形填充
+	void RectangleSolid(const Position3& p0, const Position3& p1)
+	{
+		QuadSolid(p0, { p1[0], p0[0] }, p1, { p0[0], p1[1] });
+	}
+
+	//! 多边形
+	void Polygon(const std::vector<Position3>& vec_pos)
+	{
+		for_couple(vec_pos, [&](const Position3& p0, const Position3& p1) {
+			Line(p0, p1);
+			}, true);
+	}
+	//! 多边形 填充（不支持复杂形状，完美绘制需要扫描线之类的算法）
+	void PolygonSolid(const std::vector<Position3>& vec_pos)
+	{
+		Position3 center = Accumulate::Add(vec_pos) / (Float)vec_pos.size();
+		for_couple(vec_pos, [&](const Position3& p0, const Position3& p1) {
+			TriangleSolid(center, p0, p1);
+			}, true);
+	}
+
 private:
 	Matrix4 _mat;
 	Color _col;

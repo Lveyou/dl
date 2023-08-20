@@ -13,7 +13,7 @@
 #include "dl_concept.h"
 
 //! 对容器任意元素的判断
-namespace Any
+namespace dl::Any
 {
 /**
 * @brief 判断容器任意元素等于某值

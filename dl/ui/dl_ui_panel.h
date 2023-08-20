@@ -1,0 +1,260 @@
+/**
+* @file		dl_ui_panel.h
+* @brief	ui之panel
+*
+*
+* @version	1.0
+* @author	lveyou
+* @date		23-08-31
+* 
+* @note		表示多个元素组合成的界面
+*/
+#pragma once
+
+#include "dl_component.h"
+#include "base/dl_type_def.h"
+#include "misc/dl_locator.h"
+#include "base/dl_tree.h"
+#include "dl_ui_background.h"
+#include "render/dl_factory.h"
+#include "ui/dl_ui_sprite.h"
+#include "ui/dl_ui_text.h"
+#include "ui/dl_ui_msg_box.h"
+#include "ui/dl_ui_button.h"
+#include "io/dl_json.h"
+
+namespace dl::UI
+{
+enum class ElementType
+{
+	UNKNOWN = -1,
+	BACKGROUND,
+	TEXT,
+	BUTTON,
+	MSG_BOX,
+	LOCATOR
+};
+
+inline ElementType String2ElementType(std::string_view str)
+{
+	if (String::EqualToLower(str, "text"))
+		return ElementType::TEXT;
+	if (String::EqualToLower(str, "msg_box"))
+		return ElementType::MSG_BOX;
+	if (String::EqualToLower(str, "button"))
+		return ElementType::BUTTON;
+	if (String::EqualToLower(str, "background"))
+		return ElementType::BACKGROUND;
+	if (String::EqualToLower(str, "locator"))
+		return ElementType::LOCATOR;
+
+	log_err("未知的type字段：{}", str);
+	return ElementType::UNKNOWN;
+}
+
+class Panel
+{
+	friend class Manager;
+public:
+	/**
+	* @brief 添加一个Element
+	*/
+	void Add(Components* cpts);
+
+	/**
+	* @brief 添加多个Element，通过json文件
+	*/
+	void Add(std::string_view json_path);
+
+	/**
+	* @brief 设置 像素位置
+	*/
+	void SetPosPixel(const Position& pos_pixel)
+	{
+		_posPixel = pos_pixel;
+		_coor->SetPosition(_posPixel);
+	}
+	void DtPosPixel(const Position& dt)
+	{
+		_posPixel += dt;
+		_coor->DtPosition(dt);
+	}
+	/**
+	* @brief 设置 比例位置
+	*/
+	void SetPosScale(const Position& pos_scale)
+	{
+		_posScale = pos_scale;
+		_bNeedRefreshPos = true;
+	}
+	/**
+	* @brief 设置Locator
+	*/
+	void SetLocator(const Locator::SL& sl)
+	{
+		_locator = { sl };
+		_bNeedRefreshLocator = true;
+	}
+	void SetLocator(std::string_view name);
+
+	/**
+	* @brief 执行逻辑
+	* @node 默认情况会自动调用
+	*/
+	void Update();
+	void Render();
+
+	/**
+	* @brief 设置是否自动执行
+	*/
+	void SetAutoRun(bool auto_run) { _bAutoRun = auto_run; }
+
+	/**
+	* @brief 执行了Render
+	*/
+	bool IsRender() { return _bRender; }
+
+	/**
+	* @brief 返回被点击的元素
+	* @retval 没有返回-1
+	*/
+	size_t GetIndexCilck()
+	{
+		size_t i = 0;
+		for (auto& iter : _ele)
+		{
+			if (auto cpt = iter->Get<Cpt::IsClick>())
+			{
+				if (cpt->Call())
+					return i;
+			}
+			++i;
+		}
+		return -1;
+	}
+
+	/**
+	* @brief index元素是否open状态
+	* @retval 失败返回false，并输出日志
+	*/
+	bool IsIndexOpen(size_t index)
+	{
+		if (index >= _ele.size())
+		{
+			log_err("越界！");
+			return false;
+		}
+		if (auto cpt = _ele[index]->Get<Cpt::IsOpen>())
+		{
+			return cpt->Call();
+		}
+
+		log_err("对象没有Open组件！");
+		return false;
+	}
+
+	/**
+	* @brief 返回大小
+	* @param 背景存在则根据背景大小，不存在则根据Locator
+	*/
+	Size GetSize()
+	{
+		if (_bg)
+		{
+			return _bg->GetSize();
+		}
+		return _locator.GetSize();
+	}
+
+	void SetBackgroundSize(const Size& size)
+	{
+		if (!_bg)
+			_bg = Background::Create();
+		gcSprite spr = g_factory->CreateSpriteDefault(ColorDef::NONE);
+		spr->SetQuad(createQuad(size, false));
+
+		_bg->Set(spr);
+		_bg->GetCoor()->SetParent(_coor);
+	}
+
+
+private:
+	Panel() :
+		_order{ Z_DEFAULT_UI },
+		_bAutoRun{ true },
+		_bNeedRefreshPos{ false },
+		_bNeedRefreshLocator{ false },
+		_bDisableLocator{ false },
+		_bUpdate{ false },
+		_bRender{ false },
+		_posPixel{},
+		_posScale{},
+		_bg{ nullptr }
+	{
+		_coor = Coor::Create();
+	}
+	~Panel()
+	{
+		//删除元素
+		for (auto& iter : _ele)
+		{
+			if (auto cpt = iter->Get<Cpt::DeleteThis>())
+			{
+				cpt->Call();
+			}
+		}
+		delete _bg;
+		delete _coor;
+	}
+	std::vector<Panel*> _child;//子面板
+	std::vector<Components*> _ele;//子元素
+
+	Coor* _coor;
+	float _order;
+
+	bool _bAutoRun;//自动运行
+	bool _bNeedRefreshPos; //更新位置
+	bool _bNeedRefreshLocator; //重新定位
+	bool _bDisableLocator;//暂未使用
+	bool _bUpdate;//此帧运行
+	bool _bRender;//此帧运行
+
+	//树节点引用
+	NTree<Panel*>::Node* _node;
+
+	//location
+	Position _posPixel;
+	Position _posScale;
+
+	//locator
+	Locator _locator;
+
+	//背景
+	Background* _bg;
+
+
+	void _refresh_lang()
+	{
+
+	}
+
+	void _refresh_pos(const Size& size);
+
+	//! 更新大小
+	void _refresh_size(const Size& size)
+	{
+		for (auto& iter : _ele)
+		{
+			if (UI::Sprite* spr = iter->Cast<UI::Sprite>())
+			{
+				if (Every::Zero(spr->GetSize()))
+				{
+					spr->SetMode(size, spr->GetMode());
+				}
+			}
+		}
+	}
+};
+
+}
+

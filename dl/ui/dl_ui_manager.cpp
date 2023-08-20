@@ -1,160 +1,10 @@
-#include "ui/dl_ui.h"
+#include "ui/dl_ui_manager.h"
 
 #include "io/dl_file.h"
+#include "dl_string.h"
 
 namespace dl::UI
 {
-
-void Panel::Add(Components* cpts)
-{
-	//ElementData组件处理
-	Cpt::ElementData* ele_data = cpts->Get<Cpt::ElementData>();
-
-	Position offset{};
-	if (ele_data)
-	{//计算offset
-		offset = ele_data->GetOffset();
-	}
-
-	//组件处理
-	for (AnyType& iter : cpts->GetVectorAny())
-	{
-		if (auto cpt = iter.Cast<Cpt::GetCoor>())
-		{
-			Coor* coor = cpt->Call();
-			coor->SetParent(_coor);
-			if (ele_data)
-			{
-				coor->SetPosition(_locator.Get(
-					Math::CastU(ele_data->_size), offset));
-			}
-			else
-			{
-				log_warn0("TODO：暂未处理没有ele_data情况！");
-			}
-
-			//if (_bDisableLocator)//禁用定位器，允许用户手动设置位置
-			//	coor->DtPosition(offset);
-			//else
-			//	coor->SetPosition(_locator.Get() + offset);
-		}
-		else if (auto cpt = iter.Cast<Cpt::SetOrder>())
-		{
-			cpt->Call(_order);
-		}
-		else if (auto cpt = iter.Cast<Panel*>())
-		{
-			*cpt = this;
-		}
-	}
-
-
-	//元素是 spr
-	/*if (auto cpt = cpts->Cast<Sprite>())
-	{
-		_add_sprite(cpt);
-	}*/
-
-
-
-	_ele.push_back(cpts);
-}
-
-void Panel::Add(std::string_view json_path)
-{
-	std::ifstream ifs = File::Get(json_path);
-	if (!ifs.is_open())
-	{
-		log_err("json文件并不存在：{}", json_path);
-		return;
-	}
-	json j = json::parse(ifs);
-	for (auto& iter : j)
-	{
-		std::string type;
-		std::string str;
-		Json::Get(iter, "type", type);
-		Json::Get(iter, "string", str);
-		//解析type
-		std::vector<std::string> vec_type = String::Split(type, '.');
-		if (vec_type.size() != 2)
-		{
-			log_err0("元素的type应该有两个字段！");
-			continue;
-		}
-		ElementType ele_type = String2ElementType(vec_type[0]);
-		if (ele_type == ElementType::UNKNOWN)
-			continue;
-		if (ele_type == ElementType::BUTTON)
-		{
-			ButtonSprite* btn = g_ui->CreateButtonSprite(vec_type[1]);
-			btn->SetString(lang(str));
-			Add(btn->GetCpt());
-		}
-
-		//debug(type + str);
-	}
-}
-
-void Panel::Update()
-{
-	_bUpdate = true;
-	if (_bNeedRefreshPos)
-	{
-		_bNeedRefreshPos = false;
-
-		_refresh_pos((*_node->_parent)->GetSize());
-	}
-	for (Components* comps : _ele)
-	{
-		Cpt::Update* cpt = comps->Get<Cpt::Update>();
-		if(!cpt)
-			continue;
-		cpt->Call();
-
-		//如果自己是radio且打开，则将其它radio变为非open
-		if (UI::ButtonBase* c = comps->Cast<UI::ButtonBase>())
-		{
-			if (c->GetMode() == UI::ButtonBase::Mode::RADIO
-				&& c->IsOpen())
-			{
-				for (Components* comps1 : _ele)
-				{
-					if (comps1 != comps)
-					{
-						UI::ButtonBase* c1 = comps1->Cast<UI::ButtonBase>();
-						if (c1 && c1->GetMode() == UI::ButtonBase::Mode::RADIO)
-						{
-							c1->SetOpen(false);
-						}
-					}
-				}
-			}
-		}
-	}
-}
-
-void Panel::Render()
-{
-	_bRender = true;
-	/*if (_bg)
-		{
-			_bg->_spr->Render();
-		}*/
-
-	for (Components* comps : _ele)
-	{
-		Cpt::Render* cpt = comps->Get<Cpt::Render>();
-		if (!cpt)
-			continue;
-		cpt->Call();
-	}
-}
-
-void Panel::_refresh_pos(const Size& size)
-{
-	_coor->SetPosition(_posPixel + _posScale * toPosition(size));
-}
 
 UI::Text* Manager::CreateText(std::string_view name)
 {
@@ -211,6 +61,17 @@ Background* Manager::CreateBackground(std::string_view name)
 		return CreateBackgroundDefault();
 	}
 	return iter->second->Clone();
+}
+
+dl::Locator::SL Manager::CreateLocator(std::string_view name)
+{
+	auto iter = _allLocator.find(std::string{ name });
+	if (iter == _allLocator.end())
+	{
+		log_err("Locator不存在，请使用Register注册：{}", name);
+		return {};
+	}
+	return iter->second;
 }
 
 MsgBox* Manager::CreateMsgBoxDefault()
@@ -281,7 +142,9 @@ void Manager::Register(std::string_view json_path)
 		log_err("json文件并不存在：{}", json_path);
 		return;
 	}
-	json j = json::parse(ifs);
+	json j = Json::Parse(json_path);
+	if (j.is_null())
+		return;
 	RegKey key;
 
 	//类型名字检查
@@ -489,6 +352,27 @@ void Manager::_reg_msg_box(json& j, const std::string& name)
 	log_msg("成功注册一个MsgBox：{}", name);
 }
 
+void Manager::_reg_locator(json& j, std::string_view name)
+{
+	if (_allLocator.contains(std::string{ name }))
+	{
+		log_err("name错误（不能为空，或重复）：{}", name);
+		return;
+	}
+
+	Locator::SL loc;
+	std::string layout;
+
+	Json::Get(j, "dt", loc._dt);
+	if (Json::Get(j, "layout", layout))
+		loc._layout = Locator::String2Layout(layout);
+	Json::Get(j, "num", loc._num);
+	Json::Get(j, "start", loc._start);
+
+	_allLocator[std::string{ name }] = loc;
+	log_msg("成功注册一个Locator：{}", name);
+}
+
 void Manager::RegisterEnd()
 {
 	_allReg.sort();
@@ -516,6 +400,9 @@ void Manager::RegisterEnd()
 			break;
 		case ElementType::MSG_BOX:
 			_reg_msg_box(j, key._name);
+			break;
+		case ElementType::LOCATOR:
+			_reg_locator(j, key._name);
 			break;
 		default:
 			assert(0);

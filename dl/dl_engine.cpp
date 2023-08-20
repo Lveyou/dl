@@ -11,7 +11,7 @@
 #include "dl_time.h"
 #include "io/dl_input.h"
 #include "dl_system.h"
-#include "ui/dl_ui.h"
+#include "ui/dl_ui_manager.h"
 #include "script/dl_squirrel.h"
 #include "render/dl_graphics.h"
 

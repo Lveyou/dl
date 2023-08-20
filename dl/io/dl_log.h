@@ -72,6 +72,12 @@ public:
 		return level > _levelLimit;
 	}
 
+	//! 检查等级是否可以弹窗（小于等于自己）
+	bool IsLevelMsgBox(Level level)
+	{
+		return level <= _levelMsgBox;
+	}
+
 	//! 入栈设置
 	void Push(const Setting& setting)
 	{
@@ -104,7 +110,8 @@ public:
 	}
 private:
 	std::stack<Setting> _stackSetting;
-	Level _levelLimit;
+	Level _levelLimit; // 限制等级
+	Level _levelMsgBox;// 弹窗等级
 };
 extern LogSystem* g_log;
 

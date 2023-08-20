@@ -14,7 +14,7 @@
 #include <type_traits>
 
 //! 所有元素操作，返回一个值
-namespace Accumulate
+namespace dl::Accumulate
 {
 //因为减 和 除是逆操作，其值互反，所以这儿不实现
 //标准库的accumulate需要传入初值，这里简化了
