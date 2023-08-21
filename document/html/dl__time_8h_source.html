@@ -1,0 +1,162 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>dl: dl/dl_time.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">dl
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.5 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>首页</span></a></li>
+      <li><a href="pages.html"><span>相关页面</span></a></li>
+      <li><a href="namespaces.html"><span>命名空间</span></a></li>
+      <li><a href="concepts.html"><span>概念</span></a></li>
+      <li><a href="annotated.html"><span>类</span></a></li>
+      <li class="current"><a href="files.html"><span>文件</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>文件列表</span></a></li>
+      <li><a href="globals.html"><span>文件成员</span></a></li>
+    </ul>
+  </div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">dl_time.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="dl__time_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;chrono&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="vk_2dl__type_8h.html">dl_type.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>{</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="classdl_1_1_time.html">   21</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_time.html">Time</a></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>{</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classdl_1_1_time.html#af18a9ee98e70982bfe2975391d7221a5">   23</a></span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_system.html">System</a>;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classdl_1_1_time.html#abb9f213a3d334bb6ec66b1762ebdf106">   25</a></span>    <a class="code hl_function" href="classdl_1_1_time.html#abb9f213a3d334bb6ec66b1762ebdf106">Time</a>() :</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        _delta{ 0 },</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        _fps{ 0 },</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        _fpsExpect{ 60 },</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        _countSec{ 0 },</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        _countFrame{ 0 }</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        _start = std::chrono::high_resolution_clock::now();</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        _last = _start;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        _delta = 0;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        _cacl_expect();</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    }</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classdl_1_1_time.html#a13c0222166dac85dde3c002bad2b0f54">   40</a></span>    <a class="code hl_typedef" href="namespacedl.html#ac6695b7cb8160d2c472d5b179d48edef">FloatTime</a> <a class="code hl_function" href="classdl_1_1_time.html#a13c0222166dac85dde3c002bad2b0f54">GetDelta</a>()</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="keywordflow">return</span> _delta;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    }</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classdl_1_1_time.html#ae78d65b750238ac78f4255fa599caad3">   47</a></span>    <span class="keywordtype">unsigned</span> <a class="code hl_function" href="classdl_1_1_time.html#ae78d65b750238ac78f4255fa599caad3">GetFPS</a>()</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keywordflow">return</span> _fps;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    }</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classdl_1_1_time.html#af8154200b8bc69539cfc8d8dae65a7ec">   54</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_time.html#af8154200b8bc69539cfc8d8dae65a7ec">SetFPS</a>(<span class="keywordtype">unsigned</span> fps)</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        _fpsExpect = fps;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        _cacl_expect();</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    }</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classdl_1_1_time.html#a33846e85406ebd2fca9a9cb8d5cfaa7b">   62</a></span>    <a class="code hl_typedef" href="namespacedl.html#ac6695b7cb8160d2c472d5b179d48edef">FloatTime</a> <a class="code hl_function" href="classdl_1_1_time.html#a33846e85406ebd2fca9a9cb8d5cfaa7b">GetCurrent</a>()</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keyword">auto</span> current = std::chrono::high_resolution_clock::now();</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">return</span> std::chrono::duration&lt;FloatTime, std::chrono::seconds::period&gt;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            (current - _start).count();</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    }</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="comment">//--------------------------------时间戳--------------------------------</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classdl_1_1_time.html#a43772c5801fe0a8a6cbefcbaaecbb09a">   73</a></span><span class="comment"></span>    <span class="keyword">static</span> time_t <a class="code hl_function" href="classdl_1_1_time.html#a43772c5801fe0a8a6cbefcbaaecbb09a">GetTimeStamp</a>();</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classdl_1_1_time.html#afb0f1876740bd614bf5f934daa69df2b">   79</a></span>    <span class="keyword">static</span> std::string <a class="code hl_function" href="classdl_1_1_time.html#afb0f1876740bd614bf5f934daa69df2b">TimeStampDelta2String</a>(time_t t);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79d">   81</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79d">StringFormat</a></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    {</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <a class="code hl_enumvalue" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79da5bbb7f70ba1ff07871254527ada854db">HH_MM_SS</a>,</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <a class="code hl_enumvalue" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79da99f8dd59380712a0fe1df53b4671691a">YYYY_MM_DD</a>,</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <a class="code hl_enumvalue" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79da774618930c1bdcede417fea1140c818e">YYYY_MM_DD_HH_MM</a>,</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <a class="code hl_enumvalue" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79daad31db9f0cebcfc2824dbca57964eba5">YYYY_MM_DD_HH_MM_SS</a>,</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    };</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="classdl_1_1_time.html#a3accfc7e30d5aa8abc3f1338e17279be">   92</a></span>    <span class="keyword">static</span> std::string <a class="code hl_function" href="classdl_1_1_time.html#a3accfc7e30d5aa8abc3f1338e17279be">TimeStamp2String</a>(time_t t, <a class="code hl_enumeration" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79d">StringFormat</a> sf = <a class="code hl_enumvalue" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79da5bbb7f70ba1ff07871254527ada854db">StringFormat::HH_MM_SS</a>);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <a class="code hl_typedef" href="namespacedl.html#ac6695b7cb8160d2c472d5b179d48edef">FloatTime</a> _delta;           <span class="comment">//(s)真实间隔时间</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <a class="code hl_typedef" href="namespacedl.html#ac6695b7cb8160d2c472d5b179d48edef">FloatTime</a> _deltaExpect;     <span class="comment">//(s)一帧应该运行的时间</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordtype">unsigned</span> _fps;              <span class="comment">//真实帧数</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordtype">unsigned</span> _fpsExpect;        <span class="comment">//设置的帧数</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <a class="code hl_typedef" href="namespacedl.html#ac6695b7cb8160d2c472d5b179d48edef">FloatTime</a> _countSec;        <span class="comment">//时间计数（用于fps计算）</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="keywordtype">unsigned</span> _countFrame;       <span class="comment">//帧计数（用于fps计算）</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    std::chrono::nanoseconds _deltaExpectNS;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    std::chrono::high_resolution_clock::time_point _start;<span class="comment">//起始时间</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    std::chrono::high_resolution_clock::time_point _last;<span class="comment">//上帧时间</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="comment">//帧末尾，计算这一帧花费时间（但是下一帧才访问到）</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keywordtype">void</span> _update();</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="comment">// 根据期望fps计算期望delta</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordtype">void</span> _cacl_expect();</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="comment">// 控制帧率</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordtype">void</span> _sleep();</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>};</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="keyword">extern</span> <a class="code hl_class" href="classdl_1_1_time.html">Time</a>* <a class="code hl_variable" href="namespacedl.html#abad076e8b724b27e7fb434b058716157">g_time</a>;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>}</div>
+<div class="ttc" id="aclassdl_1_1_system_html"><div class="ttname"><a href="classdl_1_1_system.html">dl::System</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__system_8h_source.html#l00034">dl_system.h:35</a></div></div>
+<div class="ttc" id="aclassdl_1_1_time_html"><div class="ttname"><a href="classdl_1_1_time.html">dl::Time</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__time_8h_source.html#l00021">dl_time.h:22</a></div></div>
+<div class="ttc" id="aclassdl_1_1_time_html_a13c0222166dac85dde3c002bad2b0f54"><div class="ttname"><a href="classdl_1_1_time.html#a13c0222166dac85dde3c002bad2b0f54">dl::Time::GetDelta</a></div><div class="ttdeci">FloatTime GetDelta()</div><div class="ttdoc">返回帧间隔</div><div class="ttdef"><b>Definition:</b> <a href="dl__time_8h_source.html#l00040">dl_time.h:40</a></div></div>
+<div class="ttc" id="aclassdl_1_1_time_html_a33846e85406ebd2fca9a9cb8d5cfaa7b"><div class="ttname"><a href="classdl_1_1_time.html#a33846e85406ebd2fca9a9cb8d5cfaa7b">dl::Time::GetCurrent</a></div><div class="ttdeci">FloatTime GetCurrent()</div><div class="ttdoc">返回游戏运行累计时间</div><div class="ttdef"><b>Definition:</b> <a href="dl__time_8h_source.html#l00062">dl_time.h:62</a></div></div>
+<div class="ttc" id="aclassdl_1_1_time_html_a3accfc7e30d5aa8abc3f1338e17279be"><div class="ttname"><a href="classdl_1_1_time.html#a3accfc7e30d5aa8abc3f1338e17279be">dl::Time::TimeStamp2String</a></div><div class="ttdeci">static std::string TimeStamp2String(time_t t, StringFormat sf=StringFormat::HH_MM_SS)</div><div class="ttdoc">时间戳 -&gt; xxxx-xx-xx xx:xx:xx 具体参见第二个参数</div></div>
+<div class="ttc" id="aclassdl_1_1_time_html_a43772c5801fe0a8a6cbefcbaaecbb09a"><div class="ttname"><a href="classdl_1_1_time.html#a43772c5801fe0a8a6cbefcbaaecbb09a">dl::Time::GetTimeStamp</a></div><div class="ttdeci">static time_t GetTimeStamp()</div><div class="ttdoc">返回时间戳</div></div>
+<div class="ttc" id="aclassdl_1_1_time_html_abb9f213a3d334bb6ec66b1762ebdf106"><div class="ttname"><a href="classdl_1_1_time.html#abb9f213a3d334bb6ec66b1762ebdf106">dl::Time::Time</a></div><div class="ttdeci">Time()</div><div class="ttdef"><b>Definition:</b> <a href="dl__time_8h_source.html#l00025">dl_time.h:25</a></div></div>
+<div class="ttc" id="aclassdl_1_1_time_html_ac04e2ff5803f9e3da305059d2197a79d"><div class="ttname"><a href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79d">dl::Time::StringFormat</a></div><div class="ttdeci">StringFormat</div><div class="ttdef"><b>Definition:</b> <a href="dl__time_8h_source.html#l00081">dl_time.h:82</a></div></div>
+<div class="ttc" id="aclassdl_1_1_time_html_ac04e2ff5803f9e3da305059d2197a79da5bbb7f70ba1ff07871254527ada854db"><div class="ttname"><a href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79da5bbb7f70ba1ff07871254527ada854db">dl::Time::StringFormat::HH_MM_SS</a></div><div class="ttdeci">@ HH_MM_SS</div></div>
+<div class="ttc" id="aclassdl_1_1_time_html_ac04e2ff5803f9e3da305059d2197a79da774618930c1bdcede417fea1140c818e"><div class="ttname"><a href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79da774618930c1bdcede417fea1140c818e">dl::Time::StringFormat::YYYY_MM_DD_HH_MM</a></div><div class="ttdeci">@ YYYY_MM_DD_HH_MM</div></div>
+<div class="ttc" id="aclassdl_1_1_time_html_ac04e2ff5803f9e3da305059d2197a79da99f8dd59380712a0fe1df53b4671691a"><div class="ttname"><a href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79da99f8dd59380712a0fe1df53b4671691a">dl::Time::StringFormat::YYYY_MM_DD</a></div><div class="ttdeci">@ YYYY_MM_DD</div></div>
+<div class="ttc" id="aclassdl_1_1_time_html_ac04e2ff5803f9e3da305059d2197a79daad31db9f0cebcfc2824dbca57964eba5"><div class="ttname"><a href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79daad31db9f0cebcfc2824dbca57964eba5">dl::Time::StringFormat::YYYY_MM_DD_HH_MM_SS</a></div><div class="ttdeci">@ YYYY_MM_DD_HH_MM_SS</div></div>
+<div class="ttc" id="aclassdl_1_1_time_html_ae78d65b750238ac78f4255fa599caad3"><div class="ttname"><a href="classdl_1_1_time.html#ae78d65b750238ac78f4255fa599caad3">dl::Time::GetFPS</a></div><div class="ttdeci">unsigned GetFPS()</div><div class="ttdoc">返回fps</div><div class="ttdef"><b>Definition:</b> <a href="dl__time_8h_source.html#l00047">dl_time.h:47</a></div></div>
+<div class="ttc" id="aclassdl_1_1_time_html_af8154200b8bc69539cfc8d8dae65a7ec"><div class="ttname"><a href="classdl_1_1_time.html#af8154200b8bc69539cfc8d8dae65a7ec">dl::Time::SetFPS</a></div><div class="ttdeci">void SetFPS(unsigned fps)</div><div class="ttdoc">返回fps</div><div class="ttdef"><b>Definition:</b> <a href="dl__time_8h_source.html#l00054">dl_time.h:54</a></div></div>
+<div class="ttc" id="aclassdl_1_1_time_html_afb0f1876740bd614bf5f934daa69df2b"><div class="ttname"><a href="classdl_1_1_time.html#afb0f1876740bd614bf5f934daa69df2b">dl::Time::TimeStampDelta2String</a></div><div class="ttdeci">static std::string TimeStampDelta2String(time_t t)</div><div class="ttdoc">时间戳间隔 -&gt; xx:xx:xx</div></div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00016">dl_array2.h:17</a></div></div>
+<div class="ttc" id="anamespacedl_html_abad076e8b724b27e7fb434b058716157"><div class="ttname"><a href="namespacedl.html#abad076e8b724b27e7fb434b058716157">dl::g_time</a></div><div class="ttdeci">Time * g_time</div></div>
+<div class="ttc" id="anamespacedl_html_ac6695b7cb8160d2c472d5b179d48edef"><div class="ttname"><a href="namespacedl.html#ac6695b7cb8160d2c472d5b179d48edef">dl::FloatTime</a></div><div class="ttdeci">float FloatTime</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__def_8h_source.html#l00048">dl_type_def.h:48</a></div></div>
+<div class="ttc" id="avk_2dl__type_8h_html"><div class="ttname"><a href="vk_2dl__type_8h.html">dl_type.h</a></div><div class="ttdoc">通用类型</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+</small></address>
+</body>
+</html>

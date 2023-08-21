@@ -1,0 +1,154 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>dl: dl/math/dl_coor.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">dl
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.5 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>首页</span></a></li>
+      <li><a href="pages.html"><span>相关页面</span></a></li>
+      <li><a href="namespaces.html"><span>命名空间</span></a></li>
+      <li><a href="concepts.html"><span>概念</span></a></li>
+      <li><a href="annotated.html"><span>类</span></a></li>
+      <li class="current"><a href="files.html"><span>文件</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>文件列表</span></a></li>
+      <li><a href="globals.html"><span>文件成员</span></a></li>
+    </ul>
+  </div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_d483d22d183a78db490f3ff6a4a958eb.html">math</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">dl_coor.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="dl__coor_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;dl_type.h&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>{</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html">   26</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_coor.html">Coor</a></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>{</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#a328c093d609680cca505905c6d49901a">   28</a></span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_factory.html">Factory</a>;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#a8c487b78f637f869c1c7678abc9ab348">   30</a></span>    <span class="keyword">static</span> <a class="code hl_class" href="classdl_1_1_coor.html">Coor</a>* <a class="code hl_function" href="classdl_1_1_coor.html#a8c487b78f637f869c1c7678abc9ab348">Create</a>(<a class="code hl_class" href="classdl_1_1_coor.html">Coor</a>* parent = <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#a3d9cf155ec8310281b90debebe5b5e3c">   32</a></span>    <a class="code hl_class" href="classdl_1_1_coor.html">Coor</a>* <a class="code hl_function" href="classdl_1_1_coor.html#a3d9cf155ec8310281b90debebe5b5e3c">Clone</a>();</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#af5343ba17a3e1e6e82408bd70b22882c">   34</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_coor.html#af5343ba17a3e1e6e82408bd70b22882c">DtPosition</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a>&amp; dt);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#ac2f50ef3eabb1b61f8bab53f08592f77">   35</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_coor.html#ac2f50ef3eabb1b61f8bab53f08592f77">DtScale</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a>&amp; dt);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#a7dda85b5eaa8f96d67194b38515ba905">   36</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_coor.html#a7dda85b5eaa8f96d67194b38515ba905">DtScale</a>(<a class="code hl_typedef" href="namespacedl.html#a2d3bde4324b38bd8a938aacb5752fd53">Float</a> dt);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#a6624fec30ecf790dd730c333fcfd7a9c">   37</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_coor.html#a6624fec30ecf790dd730c333fcfd7a9c">DtRotate</a>(<a class="code hl_typedef" href="namespacedl.html#a2d3bde4324b38bd8a938aacb5752fd53">Float</a> dt);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#ac842ba1357161275d79fcffa72d49316">   39</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_coor.html#ac842ba1357161275d79fcffa72d49316">SetPosition</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a>&amp; pos);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#ae83783a357f8c115b4603d63f5837c69">   40</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_coor.html#ae83783a357f8c115b4603d63f5837c69">SetScale</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a>&amp; scale);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#a5ede8bfcbfc6222c7d1f5ad6c8e2f21f">   41</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_coor.html#a5ede8bfcbfc6222c7d1f5ad6c8e2f21f">SetScale</a>(<a class="code hl_typedef" href="namespacedl.html#a2d3bde4324b38bd8a938aacb5752fd53">Float</a> scale)</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <a class="code hl_function" href="classdl_1_1_coor.html#ae83783a357f8c115b4603d63f5837c69">SetScale</a>({ scale, scale });</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    }</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#a411d31e37f28e6217a7cb30142a35845">   46</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_coor.html#a411d31e37f28e6217a7cb30142a35845">SetParent</a>(<a class="code hl_class" href="classdl_1_1_coor.html">Coor</a>* coor);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#a7ba1d769b6ce5ee97bf2dc5898623c1b">   48</a></span>    <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> <a class="code hl_function" href="classdl_1_1_coor.html#a7ba1d769b6ce5ee97bf2dc5898623c1b">GetPosition</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#ab060c65b73e37b563c5f82a4cce7473f">   49</a></span>    <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> <a class="code hl_function" href="classdl_1_1_coor.html#ab060c65b73e37b563c5f82a4cce7473f">GetScale</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#a9714d49b68969200e8dcdadd5b5ab4a6">   50</a></span>    <a class="code hl_typedef" href="namespacedl.html#a2d3bde4324b38bd8a938aacb5752fd53">Float</a> <a class="code hl_function" href="classdl_1_1_coor.html#a9714d49b68969200e8dcdadd5b5ab4a6">GetRotate</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#a11d135c42a5f4af5b88515c02b52308e">   52</a></span>    <a class="code hl_class" href="classdl_1_1_coor.html">Coor</a>* <a class="code hl_function" href="classdl_1_1_coor.html#a11d135c42a5f4af5b88515c02b52308e">GetParent</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#aca7822959414f799ba0d4642bc3a2973">   56</a></span>    <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> <a class="code hl_function" href="classdl_1_1_coor.html#aca7822959414f799ba0d4642bc3a2973">ThisToWorld</a>(<a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> pos) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#aa8b584510ea4bb6f096ec5ef6f54efdf">   61</a></span>    <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> <a class="code hl_function" href="classdl_1_1_coor.html#aa8b584510ea4bb6f096ec5ef6f54efdf">ThisToParent</a>(<a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> pos) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#a4796860c2b4b368495c067037448dc97">   66</a></span>    <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> <a class="code hl_function" href="classdl_1_1_coor.html#a4796860c2b4b368495c067037448dc97">WorldToThis</a>(<a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> pos) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#aa68f90c66a82acea3e45ad94e395c13a">   71</a></span>    <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> <a class="code hl_function" href="classdl_1_1_coor.html#aa68f90c66a82acea3e45ad94e395c13a">ParentToThis</a>(<a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> pos) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#a9633a727dfd72b7c1d42e8a96ce32aef">   76</a></span>    <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> <a class="code hl_function" href="classdl_1_1_coor.html#a9633a727dfd72b7c1d42e8a96ce32aef">ThisToRoot</a>(<a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> pos) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#a35c0e9853d47da05198ded09d24c7a75">   82</a></span>    <a class="code hl_class" href="classdl_1_1_coor.html">Coor</a>* <a class="code hl_function" href="classdl_1_1_coor.html#a35c0e9853d47da05198ded09d24c7a75">GetRoot</a>();</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classdl_1_1_coor.html#a27cf830727584ba6d674194773eb4849">   88</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classdl_1_1_coor.html#a27cf830727584ba6d674194773eb4849">GetRootIndex</a>()</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <span class="keywordflow">return</span> _rootIndex;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    }</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <a class="code hl_variable" href="dl__ui__list__box_8h.html#a3d61e863cad13f8cfe339ae2910759a8">Coor</a>() :</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        _position{},</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        _scale{1.0f, 1.0f},</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        _rotate{},</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        _parent{nullptr},</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        _rootIndex{0}</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    {}</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> _position;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> _scale;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <a class="code hl_typedef" href="namespacedl.html#a2d3bde4324b38bd8a938aacb5752fd53">Float</a> _rotate;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <a class="code hl_variable" href="dl__ui__list__box_8h.html#a3d61e863cad13f8cfe339ae2910759a8">Coor</a>* _parent;<span class="comment">//为nullptr时代表窗口坐标系</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordtype">size_t</span> _rootIndex;<span class="comment">//非0说明为根坐标系，根坐标系parent必须为nullptr</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>};</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>}</div>
+<div class="ttc" id="aclassdl_1_1_coor_html"><div class="ttname"><a href="classdl_1_1_coor.html">dl::Coor</a></div><div class="ttdoc">2d坐标系</div><div class="ttdef"><b>Definition:</b> <a href="dl__coor_8h_source.html#l00026">dl_coor.h:27</a></div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a11d135c42a5f4af5b88515c02b52308e"><div class="ttname"><a href="classdl_1_1_coor.html#a11d135c42a5f4af5b88515c02b52308e">dl::Coor::GetParent</a></div><div class="ttdeci">Coor * GetParent() const</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a27cf830727584ba6d674194773eb4849"><div class="ttname"><a href="classdl_1_1_coor.html#a27cf830727584ba6d674194773eb4849">dl::Coor::GetRootIndex</a></div><div class="ttdeci">size_t GetRootIndex()</div><div class="ttdoc">获取它的根坐标系id</div><div class="ttdef"><b>Definition:</b> <a href="dl__coor_8h_source.html#l00088">dl_coor.h:88</a></div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a35c0e9853d47da05198ded09d24c7a75"><div class="ttname"><a href="classdl_1_1_coor.html#a35c0e9853d47da05198ded09d24c7a75">dl::Coor::GetRoot</a></div><div class="ttdeci">Coor * GetRoot()</div><div class="ttdoc">获取它的根坐标系</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a3d9cf155ec8310281b90debebe5b5e3c"><div class="ttname"><a href="classdl_1_1_coor.html#a3d9cf155ec8310281b90debebe5b5e3c">dl::Coor::Clone</a></div><div class="ttdeci">Coor * Clone()</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a411d31e37f28e6217a7cb30142a35845"><div class="ttname"><a href="classdl_1_1_coor.html#a411d31e37f28e6217a7cb30142a35845">dl::Coor::SetParent</a></div><div class="ttdeci">void SetParent(Coor *coor)</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a4796860c2b4b368495c067037448dc97"><div class="ttname"><a href="classdl_1_1_coor.html#a4796860c2b4b368495c067037448dc97">dl::Coor::WorldToThis</a></div><div class="ttdeci">Position WorldToThis(Position pos) const</div><div class="ttdoc">将点 从 世界坐标系 转到 自身坐标系</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a5ede8bfcbfc6222c7d1f5ad6c8e2f21f"><div class="ttname"><a href="classdl_1_1_coor.html#a5ede8bfcbfc6222c7d1f5ad6c8e2f21f">dl::Coor::SetScale</a></div><div class="ttdeci">void SetScale(Float scale)</div><div class="ttdef"><b>Definition:</b> <a href="dl__coor_8h_source.html#l00041">dl_coor.h:41</a></div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a6624fec30ecf790dd730c333fcfd7a9c"><div class="ttname"><a href="classdl_1_1_coor.html#a6624fec30ecf790dd730c333fcfd7a9c">dl::Coor::DtRotate</a></div><div class="ttdeci">void DtRotate(Float dt)</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a7ba1d769b6ce5ee97bf2dc5898623c1b"><div class="ttname"><a href="classdl_1_1_coor.html#a7ba1d769b6ce5ee97bf2dc5898623c1b">dl::Coor::GetPosition</a></div><div class="ttdeci">Position GetPosition() const</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a7dda85b5eaa8f96d67194b38515ba905"><div class="ttname"><a href="classdl_1_1_coor.html#a7dda85b5eaa8f96d67194b38515ba905">dl::Coor::DtScale</a></div><div class="ttdeci">void DtScale(Float dt)</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a8c487b78f637f869c1c7678abc9ab348"><div class="ttname"><a href="classdl_1_1_coor.html#a8c487b78f637f869c1c7678abc9ab348">dl::Coor::Create</a></div><div class="ttdeci">static Coor * Create(Coor *parent=nullptr)</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a9633a727dfd72b7c1d42e8a96ce32aef"><div class="ttname"><a href="classdl_1_1_coor.html#a9633a727dfd72b7c1d42e8a96ce32aef">dl::Coor::ThisToRoot</a></div><div class="ttdeci">Position ThisToRoot(Position pos) const</div><div class="ttdoc">将点 从 自身坐标系 转到 根坐标系</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a9714d49b68969200e8dcdadd5b5ab4a6"><div class="ttname"><a href="classdl_1_1_coor.html#a9714d49b68969200e8dcdadd5b5ab4a6">dl::Coor::GetRotate</a></div><div class="ttdeci">Float GetRotate() const</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_aa68f90c66a82acea3e45ad94e395c13a"><div class="ttname"><a href="classdl_1_1_coor.html#aa68f90c66a82acea3e45ad94e395c13a">dl::Coor::ParentToThis</a></div><div class="ttdeci">Position ParentToThis(Position pos) const</div><div class="ttdoc">将点 从 父坐标系 转到 自身坐标系</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_aa8b584510ea4bb6f096ec5ef6f54efdf"><div class="ttname"><a href="classdl_1_1_coor.html#aa8b584510ea4bb6f096ec5ef6f54efdf">dl::Coor::ThisToParent</a></div><div class="ttdeci">Position ThisToParent(Position pos) const</div><div class="ttdoc">将点 从 自身坐标系 转到 父坐标系</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_ab060c65b73e37b563c5f82a4cce7473f"><div class="ttname"><a href="classdl_1_1_coor.html#ab060c65b73e37b563c5f82a4cce7473f">dl::Coor::GetScale</a></div><div class="ttdeci">Position GetScale() const</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_ac2f50ef3eabb1b61f8bab53f08592f77"><div class="ttname"><a href="classdl_1_1_coor.html#ac2f50ef3eabb1b61f8bab53f08592f77">dl::Coor::DtScale</a></div><div class="ttdeci">void DtScale(const Position &amp;dt)</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_ac842ba1357161275d79fcffa72d49316"><div class="ttname"><a href="classdl_1_1_coor.html#ac842ba1357161275d79fcffa72d49316">dl::Coor::SetPosition</a></div><div class="ttdeci">void SetPosition(const Position &amp;pos)</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_aca7822959414f799ba0d4642bc3a2973"><div class="ttname"><a href="classdl_1_1_coor.html#aca7822959414f799ba0d4642bc3a2973">dl::Coor::ThisToWorld</a></div><div class="ttdeci">Position ThisToWorld(Position pos) const</div><div class="ttdoc">将点 从 自身坐标系 转到 世界坐标系</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_ae83783a357f8c115b4603d63f5837c69"><div class="ttname"><a href="classdl_1_1_coor.html#ae83783a357f8c115b4603d63f5837c69">dl::Coor::SetScale</a></div><div class="ttdeci">void SetScale(const Position &amp;scale)</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_af5343ba17a3e1e6e82408bd70b22882c"><div class="ttname"><a href="classdl_1_1_coor.html#af5343ba17a3e1e6e82408bd70b22882c">dl::Coor::DtPosition</a></div><div class="ttdeci">void DtPosition(const Position &amp;dt)</div></div>
+<div class="ttc" id="aclassdl_1_1_factory_html"><div class="ttname"><a href="classdl_1_1_factory.html">dl::Factory</a></div><div class="ttdoc">资源工厂 @info 加载、管理、创建各种资源</div><div class="ttdef"><b>Definition:</b> <a href="dl__factory_8h_source.html#l00040">dl_factory.h:41</a></div></div>
+<div class="ttc" id="adl__ui__list__box_8h_html_a3d61e863cad13f8cfe339ae2910759a8"><div class="ttname"><a href="dl__ui__list__box_8h.html#a3d61e863cad13f8cfe339ae2910759a8">Coor</a></div><div class="ttdeci">import DND Coor</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00020">dl_ui_list_box.h:20</a></div></div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00016">dl_array2.h:17</a></div></div>
+<div class="ttc" id="anamespacedl_html_a2d3bde4324b38bd8a938aacb5752fd53"><div class="ttname"><a href="namespacedl.html#a2d3bde4324b38bd8a938aacb5752fd53">dl::Float</a></div><div class="ttdeci">float Float</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__def_8h_source.html#l00037">dl_type_def.h:37</a></div></div>
+<div class="ttc" id="anamespacedl_html_ad409f6c31bd4012baedfc1a1b40ff3e8"><div class="ttname"><a href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">dl::Position</a></div><div class="ttdeci">Position2 Position</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__def_8h_source.html#l00043">dl_type_def.h:43</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+</small></address>
+</body>
+</html>

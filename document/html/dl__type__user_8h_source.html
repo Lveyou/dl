@@ -1,0 +1,127 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>dl: dl/base/dl_type_user.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">dl
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.5 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>首页</span></a></li>
+      <li><a href="pages.html"><span>相关页面</span></a></li>
+      <li><a href="namespaces.html"><span>命名空间</span></a></li>
+      <li><a href="concepts.html"><span>概念</span></a></li>
+      <li><a href="annotated.html"><span>类</span></a></li>
+      <li class="current"><a href="files.html"><span>文件</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>文件列表</span></a></li>
+      <li><a href="globals.html"><span>文件成员</span></a></li>
+    </ul>
+  </div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_78beb56c8eba7ccc6c64d7863d88a69e.html">base</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">dl_type_user.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="dl__type__user_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>{</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structdl_1_1_render_info2_d.html">   19</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structdl_1_1_render_info2_d.html">RenderInfo2D</a></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>{</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="structdl_1_1_render_info2_d.html#ac92651b624d246c940647625ec393cbc">   21</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdl_1_1_render_info2_d.html#ac92651b624d246c940647625ec393cbc">_numDrawCall</a>;            </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="structdl_1_1_render_info2_d.html#ae5cc2c30eabb263e2b026d99735e6d9c">   22</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdl_1_1_render_info2_d.html#ae5cc2c30eabb263e2b026d99735e6d9c">_numDrawCallTranslucent</a>;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structdl_1_1_render_info2_d.html#adf5fa6f3968ad8adc9ed0b9b85b68a79">   23</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdl_1_1_render_info2_d.html#adf5fa6f3968ad8adc9ed0b9b85b68a79">_numSprite</a>;              </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structdl_1_1_render_info2_d.html#ab3ed5ee3561aee9797c0da818170bf73">   24</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdl_1_1_render_info2_d.html#ab3ed5ee3561aee9797c0da818170bf73">_numSpriteTranslucent</a>;   </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="structdl_1_1_render_info2_d.html#a7d91609596a58916a18352e5871eeb3d">   25</a></span>    <a class="code hl_function" href="structdl_1_1_render_info2_d.html#a7d91609596a58916a18352e5871eeb3d">RenderInfo2D</a>() :</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <a class="code hl_variable" href="structdl_1_1_render_info2_d.html#ac92651b624d246c940647625ec393cbc">_numDrawCall</a>(0),</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <a class="code hl_variable" href="structdl_1_1_render_info2_d.html#ae5cc2c30eabb263e2b026d99735e6d9c">_numDrawCallTranslucent</a>(0),</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        <a class="code hl_variable" href="structdl_1_1_render_info2_d.html#adf5fa6f3968ad8adc9ed0b9b85b68a79">_numSprite</a>(0),</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <a class="code hl_variable" href="structdl_1_1_render_info2_d.html#ab3ed5ee3561aee9797c0da818170bf73">_numSpriteTranslucent</a>(0)</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    {}</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>};</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structdl_1_1_render_info3_d.html">   33</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structdl_1_1_render_info3_d.html">RenderInfo3D</a></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>{</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structdl_1_1_render_info3_d.html#ad5dba5497fd933a61272e247e4b7e0b6">   35</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdl_1_1_render_info3_d.html#ad5dba5497fd933a61272e247e4b7e0b6">_numDrawCall</a>;            </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structdl_1_1_render_info3_d.html#adeb4f193ef0dec6c9c96dde043a13fb8">   36</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdl_1_1_render_info3_d.html#adeb4f193ef0dec6c9c96dde043a13fb8">_numActor</a>;               </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structdl_1_1_render_info3_d.html#a4f9670fe9c25f4e0abecc1df324cfb75">   37</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdl_1_1_render_info3_d.html#a4f9670fe9c25f4e0abecc1df324cfb75">_numLightDir</a>;            </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structdl_1_1_render_info3_d.html#aabebcd6b275228c1afbf5317a4e786a2">   38</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdl_1_1_render_info3_d.html#aabebcd6b275228c1afbf5317a4e786a2">_numLightDot</a>;            </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structdl_1_1_render_info3_d.html#ae34c10ca0408e6ef850b1606e92dcda9">   39</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdl_1_1_render_info3_d.html#ae34c10ca0408e6ef850b1606e92dcda9">_numLightSpot</a>;           </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structdl_1_1_render_info3_d.html#acb4a14e9648a22b673220864cd2ef5bb">   40</a></span>    <a class="code hl_function" href="structdl_1_1_render_info3_d.html#acb4a14e9648a22b673220864cd2ef5bb">RenderInfo3D</a>() :</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        <a class="code hl_variable" href="structdl_1_1_render_info3_d.html#ad5dba5497fd933a61272e247e4b7e0b6">_numDrawCall</a>(0),</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <a class="code hl_variable" href="structdl_1_1_render_info3_d.html#adeb4f193ef0dec6c9c96dde043a13fb8">_numActor</a>(0),</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <a class="code hl_variable" href="structdl_1_1_render_info3_d.html#a4f9670fe9c25f4e0abecc1df324cfb75">_numLightDir</a>(0),</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <a class="code hl_variable" href="structdl_1_1_render_info3_d.html#aabebcd6b275228c1afbf5317a4e786a2">_numLightDot</a>(0),</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <a class="code hl_variable" href="structdl_1_1_render_info3_d.html#ae34c10ca0408e6ef850b1606e92dcda9">_numLightSpot</a>(0)</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    {}</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>};</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structdl_1_1_device_info.html">   50</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structdl_1_1_device_info.html">DeviceInfo</a></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>{</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structdl_1_1_device_info.html#af62184736b9701c8d2f8f30652dd0816">   52</a></span>    std::string <a class="code hl_variable" href="structdl_1_1_device_info.html#af62184736b9701c8d2f8f30652dd0816">_namePC</a>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keyword">struct</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="structdl_1_1_device_info.html#a5b703c2c25d715ebacd21760c5ad608d">   55</a></span>        std::string <a class="code hl_variable" href="structdl_1_1_device_info.html#a5b703c2c25d715ebacd21760c5ad608d">_name</a>;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structdl_1_1_device_info.html#ac3c33a2e8bbfeeb7bf5efca671805435">   56</a></span>    }<a class="code hl_variable" href="structdl_1_1_device_info.html#ac3c33a2e8bbfeeb7bf5efca671805435">_monitor</a>;  </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>};</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>}</div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00016">dl_array2.h:17</a></div></div>
+<div class="ttc" id="astructdl_1_1_device_info_html"><div class="ttname"><a href="structdl_1_1_device_info.html">dl::DeviceInfo</a></div><div class="ttdoc">设备属性</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00050">dl_type_user.h:51</a></div></div>
+<div class="ttc" id="astructdl_1_1_device_info_html_a5b703c2c25d715ebacd21760c5ad608d"><div class="ttname"><a href="structdl_1_1_device_info.html#a5b703c2c25d715ebacd21760c5ad608d">dl::DeviceInfo::_name</a></div><div class="ttdeci">std::string _name</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00055">dl_type_user.h:55</a></div></div>
+<div class="ttc" id="astructdl_1_1_device_info_html_ac3c33a2e8bbfeeb7bf5efca671805435"><div class="ttname"><a href="structdl_1_1_device_info.html#ac3c33a2e8bbfeeb7bf5efca671805435">dl::DeviceInfo::_monitor</a></div><div class="ttdeci">struct dl::DeviceInfo::@0 _monitor</div><div class="ttdoc">显示器</div></div>
+<div class="ttc" id="astructdl_1_1_device_info_html_af62184736b9701c8d2f8f30652dd0816"><div class="ttname"><a href="structdl_1_1_device_info.html#af62184736b9701c8d2f8f30652dd0816">dl::DeviceInfo::_namePC</a></div><div class="ttdeci">std::string _namePC</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00052">dl_type_user.h:52</a></div></div>
+<div class="ttc" id="astructdl_1_1_render_info2_d_html"><div class="ttname"><a href="structdl_1_1_render_info2_d.html">dl::RenderInfo2D</a></div><div class="ttdoc">绘图信息2d</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00019">dl_type_user.h:20</a></div></div>
+<div class="ttc" id="astructdl_1_1_render_info2_d_html_a7d91609596a58916a18352e5871eeb3d"><div class="ttname"><a href="structdl_1_1_render_info2_d.html#a7d91609596a58916a18352e5871eeb3d">dl::RenderInfo2D::RenderInfo2D</a></div><div class="ttdeci">RenderInfo2D()</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00025">dl_type_user.h:25</a></div></div>
+<div class="ttc" id="astructdl_1_1_render_info2_d_html_ab3ed5ee3561aee9797c0da818170bf73"><div class="ttname"><a href="structdl_1_1_render_info2_d.html#ab3ed5ee3561aee9797c0da818170bf73">dl::RenderInfo2D::_numSpriteTranslucent</a></div><div class="ttdeci">size_t _numSpriteTranslucent</div><div class="ttdoc">绘制半透明精灵数量</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00024">dl_type_user.h:24</a></div></div>
+<div class="ttc" id="astructdl_1_1_render_info2_d_html_ac92651b624d246c940647625ec393cbc"><div class="ttname"><a href="structdl_1_1_render_info2_d.html#ac92651b624d246c940647625ec393cbc">dl::RenderInfo2D::_numDrawCall</a></div><div class="ttdeci">size_t _numDrawCall</div><div class="ttdoc">drawcall数量</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00021">dl_type_user.h:21</a></div></div>
+<div class="ttc" id="astructdl_1_1_render_info2_d_html_adf5fa6f3968ad8adc9ed0b9b85b68a79"><div class="ttname"><a href="structdl_1_1_render_info2_d.html#adf5fa6f3968ad8adc9ed0b9b85b68a79">dl::RenderInfo2D::_numSprite</a></div><div class="ttdeci">size_t _numSprite</div><div class="ttdoc">绘制精灵数量</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00023">dl_type_user.h:23</a></div></div>
+<div class="ttc" id="astructdl_1_1_render_info2_d_html_ae5cc2c30eabb263e2b026d99735e6d9c"><div class="ttname"><a href="structdl_1_1_render_info2_d.html#ae5cc2c30eabb263e2b026d99735e6d9c">dl::RenderInfo2D::_numDrawCallTranslucent</a></div><div class="ttdeci">size_t _numDrawCallTranslucent</div><div class="ttdoc">半透明drawcall数量</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00022">dl_type_user.h:22</a></div></div>
+<div class="ttc" id="astructdl_1_1_render_info3_d_html"><div class="ttname"><a href="structdl_1_1_render_info3_d.html">dl::RenderInfo3D</a></div><div class="ttdoc">绘图信息3d</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00033">dl_type_user.h:34</a></div></div>
+<div class="ttc" id="astructdl_1_1_render_info3_d_html_a4f9670fe9c25f4e0abecc1df324cfb75"><div class="ttname"><a href="structdl_1_1_render_info3_d.html#a4f9670fe9c25f4e0abecc1df324cfb75">dl::RenderInfo3D::_numLightDir</a></div><div class="ttdeci">size_t _numLightDir</div><div class="ttdoc">平行光</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00037">dl_type_user.h:37</a></div></div>
+<div class="ttc" id="astructdl_1_1_render_info3_d_html_aabebcd6b275228c1afbf5317a4e786a2"><div class="ttname"><a href="structdl_1_1_render_info3_d.html#aabebcd6b275228c1afbf5317a4e786a2">dl::RenderInfo3D::_numLightDot</a></div><div class="ttdeci">size_t _numLightDot</div><div class="ttdoc">点光源</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00038">dl_type_user.h:38</a></div></div>
+<div class="ttc" id="astructdl_1_1_render_info3_d_html_acb4a14e9648a22b673220864cd2ef5bb"><div class="ttname"><a href="structdl_1_1_render_info3_d.html#acb4a14e9648a22b673220864cd2ef5bb">dl::RenderInfo3D::RenderInfo3D</a></div><div class="ttdeci">RenderInfo3D()</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00040">dl_type_user.h:40</a></div></div>
+<div class="ttc" id="astructdl_1_1_render_info3_d_html_ad5dba5497fd933a61272e247e4b7e0b6"><div class="ttname"><a href="structdl_1_1_render_info3_d.html#ad5dba5497fd933a61272e247e4b7e0b6">dl::RenderInfo3D::_numDrawCall</a></div><div class="ttdeci">size_t _numDrawCall</div><div class="ttdoc">drawcall数量</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00035">dl_type_user.h:35</a></div></div>
+<div class="ttc" id="astructdl_1_1_render_info3_d_html_adeb4f193ef0dec6c9c96dde043a13fb8"><div class="ttname"><a href="structdl_1_1_render_info3_d.html#adeb4f193ef0dec6c9c96dde043a13fb8">dl::RenderInfo3D::_numActor</a></div><div class="ttdeci">size_t _numActor</div><div class="ttdoc">actor数量</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00036">dl_type_user.h:36</a></div></div>
+<div class="ttc" id="astructdl_1_1_render_info3_d_html_ae34c10ca0408e6ef850b1606e92dcda9"><div class="ttname"><a href="structdl_1_1_render_info3_d.html#ae34c10ca0408e6ef850b1606e92dcda9">dl::RenderInfo3D::_numLightSpot</a></div><div class="ttdeci">size_t _numLightSpot</div><div class="ttdoc">聚光灯</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00039">dl_type_user.h:39</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+</small></address>
+</body>
+</html>

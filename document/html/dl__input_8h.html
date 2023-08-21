@@ -1,0 +1,299 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>dl: dl/io/dl_input.h 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">dl
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.5 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>首页</span></a></li>
+      <li><a href="pages.html"><span>相关页面</span></a></li>
+      <li><a href="namespaces.html"><span>命名空间</span></a></li>
+      <li><a href="concepts.html"><span>概念</span></a></li>
+      <li><a href="annotated.html"><span>类</span></a></li>
+      <li class="current"><a href="files.html"><span>文件</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>文件列表</span></a></li>
+      <li><a href="globals.html"><span>文件成员</span></a></li>
+    </ul>
+  </div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_8618662f707661daa8368f9a64c30c2e.html">io</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#enum-members">枚举</a> &#124;
+<a href="#var-members">变量</a>  </div>
+  <div class="headertitle"><div class="title">dl_input.h 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>键盘与手柄等按键操作  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &lt;string&gt;</code><br />
+<code>#include &quot;dl_type.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="dl__array__enum_8h_source.html">base/dl_array_enum.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="dl__math_8h_source.html">math/dl_math.h</a>&quot;</code><br />
+</div>
+<p><a href="dl__input_8h_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_game_pad.html">dl::GamePad</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_input.html">dl::Input</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespacedl"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html">dl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:a9a9c6f421dcef7f54e6c106f7c57cd27"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27">dl::PadCode</a> { <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27afbaedde498cdead4f2780217646e9ba1">dl::UP</a> = 0x0001
+, <a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27ac4e0e4e3118472beeb2ae75827450f1f">dl::DOWN</a> = 0x0002
+, <a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27a684d325a7303f52e64011467ff5c5758">dl::LEFT</a> = 0x0004
+, <a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27a21507b40c80068eda19865706fdc2403">dl::RIGHT</a> = 0x0008
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27ab078ffd28db767c502ac367053f6e0ac">dl::START</a> = 0x0010
+, <a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27a1dd26f1f1790f0b56d5752fb0fbecef0">dl::BACK</a> = 0x0020
+, <a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27ae8280907c8d32d5af0f36e5442e84a34">dl::LS</a> = 0x0040
+, <a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27a8cee5050eeb7c783e8bfaa73003ced3a">dl::RS</a> = 0x0080
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27ac951270e425b15fc20c64da4341c1d89">dl::LB</a> = 0x0100
+, <a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27ac8ee22e1fc2165dfd3d2b04aef93b2f2">dl::RB</a> = 0x0200
+, <a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27a7fc56270e7a70fa81a5935b72eacbe29">dl::A</a> = 0x1000
+, <a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27a9d5ed678fe57bcca610140957afab571">dl::B</a> = 0x2000
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27a02129bb861061d1a052c592e2dc6b383">dl::X</a> = 0x4000
+, <a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27a57cec4137b614c87cb4e24a3d003a3e0">dl::Y</a> = 0x8000
+<br />
+ }</td></tr>
+<tr class="separator:a9a9c6f421dcef7f54e6c106f7c57cd27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad5deb33d72803411d8e683df50ce8451"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451">dl::MouseCode</a> { <br />
+&#160;&#160;<a class="el" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451a684d325a7303f52e64011467ff5c5758">dl::LEFT</a> = 0
+, <a class="el" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451a21507b40c80068eda19865706fdc2403">dl::RIGHT</a> = 1
+, <a class="el" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451a43eedd8685eb86592022f8da962e3474">dl::MIDDLE</a> = 2
+, <a class="el" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451a38f116b378c238da61441a45c8244f40">dl::KEY4</a> = 3
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451aeee64f31eb4c654992996116445becaa">dl::KEY5</a> = 4
+, <a class="el" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451ae5e7abb1dcbce47241f39acd61705954">dl::KEY6</a> = 5
+, <a class="el" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451a2052240c6a3ed053895279010e2f65df">dl::KEY7</a> = 6
+, <a class="el" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451af447f5c03508de4d88e340390ba7c78f">dl::LAST</a> = 7
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451a15b86f6dcce64d246ed38b5371043af6">dl::MAX_NUM</a> = 8
+<br />
+ }</td></tr>
+<tr class="separator:ad5deb33d72803411d8e683df50ce8451"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a38a0162879cdbfbbe99ba16e7a170132"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132">dl::KeyCode</a> : int { <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a696b031073e74bf2cb98e5ef201d4aa3">dl::UNKNOWN</a> = -1
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a6506ae39fdca9845e3a6de3865183e57">dl::SPACE</a> = 32
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a9df35983f4024e31955de0f1e545e888">dl::APOSTROPHE</a> = 39
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a4d9b3e9fc12849d060371eb65154c751">dl::COMMA</a> = 44
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132affc0d9b54a1fe677c4c9e6b050e67c81">dl::MINUS</a> = 45
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ade58a28573783fe95304a260ccd90362">dl::PERIOD</a> = 46
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a646da671ca01bb5d84dbb5fb2238dc8e">dl::SLASH</a> = 47
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a856e451f7bfbbdf10048150a6f8707e0">dl::KEY0</a> = 48
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132af05255283ea75fbfda3a014433c989a6">dl::KEY1</a> = 49
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a3ba0243df1e59420d253107b10acebfe">dl::KEY2</a> = 50
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8a90fa6a3df087e0e8508ed77d495d8e">dl::KEY3</a> = 51
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a38f116b378c238da61441a45c8244f40">dl::KEY4</a> = 52
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132aeee64f31eb4c654992996116445becaa">dl::KEY5</a> = 53
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ae5e7abb1dcbce47241f39acd61705954">dl::KEY6</a> = 54
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a2052240c6a3ed053895279010e2f65df">dl::KEY7</a> = 55
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132afec4e6bc949bfec2d31cc3eef4df70a5">dl::KEY8</a> = 56
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132af44b7f61c0685a7fe78a18b937d82bea">dl::KEY9</a> = 57
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132abaaceccc27b1d4e0968c999583f97de5">dl::SEMICOLON</a> = 59
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a969f331a87d8c958473c32b4d0e61a44">dl::EQUAL</a> = 61
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a7fc56270e7a70fa81a5935b72eacbe29">dl::A</a> = 65
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a9d5ed678fe57bcca610140957afab571">dl::B</a> = 66
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">dl::C</a> = 67
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132af623e75af30e62bbd73d6df5b50bb7b5">dl::D</a> = 68
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a3a3ea00cfc35332cedf6e5e9a32e94da">dl::E</a> = 69
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a800618943025315f869e4e1f09471012">dl::F</a> = 70
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132adfcf28d0734569a6a693bc8194de62bf">dl::G</a> = 71
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196">dl::H</a> = 72
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132add7536794b63bf90eccfd37f9b147d7f">dl::I</a> = 73
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132aff44570aca8241914870afbc310cdb85">dl::J</a> = 74
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132aa5f3c6a11b03839d46af9fb43c97c188">dl::K</a> = 75
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ad20caec3b48a1eef164cb4ca81ba2587">dl::L</a> = 76
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">dl::M</a> = 77
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">dl::N</a> = 78
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132af186217753c37b9b9f958d906208506e">dl::O</a> = 79
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a44c29edb103a2872f519ad0c9a0fdaaa">dl::P</a> = 80
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132af09564c9ca56850d4cd6b3319e541aee">dl::Q</a> = 81
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ae1e1d3d40573127e9ee0480caf1283d6">dl::R</a> = 82
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a5dbc98dcc983a70728bd082d1a47546e">dl::S</a> = 83
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::T</a> = 84
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a4c614360da93c0a041b22e537de151eb">dl::U</a> = 85
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce">dl::V</a> = 86
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276">dl::W</a> = 87
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a02129bb861061d1a052c592e2dc6b383">dl::X</a> = 88
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a57cec4137b614c87cb4e24a3d003a3e0">dl::Y</a> = 89
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a21c2e59531c8710156d34a3c30ac81d5">dl::Z</a> = 90
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0c2629e56daed25c9df918961d0cc03f">dl::LEFT_BRACKET</a> = 91
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132aecb4a6f3440c2ed0dff59f17375a27c0">dl::BACKSLASH</a> = 92
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a91d8d0b84f26c3e30fb064ea4fc1090f">dl::RIGHT_BRACKET</a> = 93
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a1547ad05c44be2cc614be32159bf666b">dl::GRAVE_ACCENT</a> = 96
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a1ab6dcd85380f2d3e882fbd2f6fda566">dl::WORLD_1</a> = 161
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132acb8104ace1979f9537c7f40de0622a22">dl::WORLD_2</a> = 162
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132adaaedac409335b869929ea43fa44be5d">dl::ESCAPE</a> = 256
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a331b3100a485d8cacff1d3df8e9b0c13">dl::ENTER</a> = 257
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132af684bf05fa3e81528c84d1d281d839f1">dl::TAB</a> = 258
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a6f5d8e41084b4d3d47fa621c459eede1">dl::BACKSPACE</a> = 259
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a61ee777e7f71dc466c3b2c685d8d313b">dl::INSERT</a> = 260
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a32f68a60cef40faedbc6af20298c1a1e">dl::DELETE</a> = 261
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a21507b40c80068eda19865706fdc2403">dl::RIGHT</a> = 262
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a684d325a7303f52e64011467ff5c5758">dl::LEFT</a> = 263
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ac4e0e4e3118472beeb2ae75827450f1f">dl::DOWN</a> = 264
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132afbaedde498cdead4f2780217646e9ba1">dl::UP</a> = 265
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ae791d936f894ce58dd18bf603edcb9b4">dl::PAGE_UP</a> = 266
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ae9a23c5ce3d34b40123d65ca14b2e88f">dl::PAGE_DOWN</a> = 267
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a710533dd879dd1202e5c73b27705bf02">dl::HOME</a> = 268
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab1a326c06d88bf042f73d70f50197905">dl::END</a> = 269
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ae40af1d5cc55c55ae0bb25953f7a7ee2">dl::CAPS_LOCK</a> = 280
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a324bf1f059b99e2882bc1d567080d8ed">dl::SCROLL_LOCK</a> = 281
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132acb0d0bf9279e78f982deba761110e434">dl::NUM_LOCK</a> = 282
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a853f8ded7a96b5a765704974e6a3ca96">dl::PRINT_SCREEN</a> = 283
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a291554596c183e837f0a6bec3767c891">dl::PAUSE</a> = 284
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ae1dffc8709f31a4987c8a88334107e89">dl::F1</a> = 290
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132afe5c3684dce76cdd9f7f42430868aa74">dl::F2</a> = 291
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a4b6bf4b531770872d4328ce69bef5627">dl::F3</a> = 292
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ae7e0e72401a9f2718ed0f39f2861d702">dl::F4</a> = 293
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a37f438df6a6d5ba4c17ef8ca58562f00">dl::F5</a> = 294
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a1faf42f2823f184eb2c9f0dffe5d73f2">dl::F6</a> = 295
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a47489eb597b7db34caa24b1fc78fc839">dl::F7</a> = 296
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a4787509ad9f9d747a81a30e9dde3d4a7">dl::F8</a> = 297
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a892a245e287c163080b23db737d3c4c9">dl::F9</a> = 298
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab213ce22ca6ad4eda8db82966b9b6e5a">dl::F10</a> = 299
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a643b0662422d1d0dffa3fca2e2bf28a8">dl::F11</a> = 300
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ae902674982fc99aa343cdd94da7476c3">dl::F12</a> = 301
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a95dfde4807d4d6a9eec499203b3c24a0">dl::F13</a> = 302
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a2468649b6215c4cdd2aef5095b3f5932">dl::F14</a> = 303
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ae53b55851b9ff4979f2c3ff434a4a138">dl::F15</a> = 304
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a56d8353718e6fdc78b8d69078a2cdb94">dl::F16</a> = 305
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132affa5882d1ddcf903bf0d0dbc30bfc604">dl::F17</a> = 306
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a810b30cdfc07fd7fff553a94b828ff78">dl::F18</a> = 307
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132acd7c2a221ef5d0a34acc0bcd679b2054">dl::F19</a> = 308
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132afc335adb3d69d3d8270769e1923ea4dc">dl::F20</a> = 309
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a77e9eee7c579eef5f3731ecf1053c02e">dl::F21</a> = 310
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a7fa06ead699fcbd63132370ffe13335a">dl::F22</a> = 311
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a889645d530078147e7dc69a9caadc31e">dl::F23</a> = 312
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132aebd7820c520d05eca2d775c37d141273">dl::F24</a> = 313
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132aabf9846f265ae3dea4bf9d740f5cb1aa">dl::F25</a> = 314
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132affb2ce8868d49c78376bf7e76c88fd52">dl::KP_0</a> = 320
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132afdcbdc22f7e22388bf5905c290bcfe4b">dl::KP_1</a> = 321
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a2d0bfa737eccfce7842cd2230eed6712">dl::KP_2</a> = 322
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a766b4a88cba7645629bac70fd01d8275">dl::KP_3</a> = 323
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a9c56f942b051ba23447e108e16a8b23b">dl::KP_4</a> = 324
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132adc271d081ca9fcbefdc42998313398d8">dl::KP_5</a> = 325
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a2091809ab6bdbc0a1975bf61d6099748">dl::KP_6</a> = 326
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a71f42e8faf0fb7cb14174c8481461c00">dl::KP_7</a> = 327
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a62e75b78c155e8549c5c5edb434a7757">dl::KP_8</a> = 328
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a3d548437292c0cd1662fc30d420f2c27">dl::KP_9</a> = 329
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a1a9c94725005bc4759507db8acc8da33">dl::KP_DECIMAL</a> = 330
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a7c333963ed187368820c5343b355e5bc">dl::KP_DIVIDE</a> = 331
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a2140df7839a3713724b35168defcc975">dl::KP_MULTIPLY</a> = 332
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a17de1e647789892e1fb512bf04db4866">dl::KP_SUBTRACT</a> = 333
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a30808a0391df7790292aa5c13f6195e4">dl::KP_ADD</a> = 334
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132adea24610606fb34c587a8fe8ed8f8389">dl::KP_ENTER</a> = 335
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a2cfe3b4f9911c5899d79f171d6b9cc4a">dl::KP_EQUAL</a> = 336
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab6c7e6204e97690efd79d6f513ed5613">dl::LEFT_SHIFT</a> = 340
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132addf133566f544b297f2f84874c283589">dl::LEFT_CONTROL</a> = 341
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a3a92f3bbf26e4ea5ea7ce7db2f432c56">dl::LEFT_ALT</a> = 342
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132afd816cf0346d4939b4cf3bed78dd7fde">dl::LEFT_SUPER</a> = 343
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a63a707029860972efa1c44ac6016e098">dl::RIGHT_SHIFT</a> = 344
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a80cdb34a10d276950f8b20b6814c9194">dl::RIGHT_CONTROL</a> = 345
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0123827c03dce5d07ebd43bd649a1073">dl::RIGHT_ALT</a> = 346
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8825bb5d58b44b72465799553acb964d">dl::RIGHT_SUPER</a> = 347
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a3ed53fbeb1eab0443561b68ca0c0b5cf">dl::MENU</a> = 348
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132af447f5c03508de4d88e340390ba7c78f">dl::LAST</a> = MENU
+, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a15b86f6dcce64d246ed38b5371043af6">dl::MAX_NUM</a> = 350
+<br />
+ }</td></tr>
+<tr class="separator:a38a0162879cdbfbbe99ba16e7a170132"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:aaff4eed820d780821a2c34da26e47de9"><td class="memItemLeft" align="right" valign="top">constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#aaff4eed820d780821a2c34da26e47de9">dl::NUM_MAX_GAME_PAD</a> = 4</td></tr>
+<tr class="memdesc:aaff4eed820d780821a2c34da26e47de9"><td class="mdescLeft">&#160;</td><td class="mdescRight">手柄数量上限  <a href="namespacedl.html#aaff4eed820d780821a2c34da26e47de9">更多...</a><br /></td></tr>
+<tr class="separator:aaff4eed820d780821a2c34da26e47de9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1447cf8f17a1e656643df1b48f2e33f9"><td class="memItemLeft" align="right" valign="top">Input *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a1447cf8f17a1e656643df1b48f2e33f9">dl::g_input</a></td></tr>
+<tr class="separator:a1447cf8f17a1e656643df1b48f2e33f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p >键盘与手柄等按键操作 </p>
+<dl class="section version"><dt>版本</dt><dd>1.0 </dd></dl>
+<dl class="section author"><dt>作者</dt><dd>lveyou </dd></dl>
+<dl class="section date"><dt>日期</dt><dd>21-03-30 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dl__input_8h_source.html">dl_input.h</a> 中定义.</p>
+</div></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+</small></address>
+</body>
+</html>

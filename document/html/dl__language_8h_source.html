@@ -1,0 +1,169 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>dl: dl/misc/dl_language.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">dl
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.5 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>首页</span></a></li>
+      <li><a href="pages.html"><span>相关页面</span></a></li>
+      <li><a href="namespaces.html"><span>命名空间</span></a></li>
+      <li><a href="concepts.html"><span>概念</span></a></li>
+      <li><a href="annotated.html"><span>类</span></a></li>
+      <li class="current"><a href="files.html"><span>文件</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>文件列表</span></a></li>
+      <li><a href="globals.html"><span>文件成员</span></a></li>
+    </ul>
+  </div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_f0dc580f54d1d7c03c105e5f92f5d3a8.html">misc</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">dl_language.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="dl__language_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;optional&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="dl__range_8h.html">dl_range.h</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="dl__unordered__map2_8h.html">base/dl_unordered_map2.h</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &quot;<a class="code" href="dl__log_8h.html">io/dl_log.h</a>&quot;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &quot;<a class="code" href="dl__string_8h.html">dl_string.h</a>&quot;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>{</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classdl_1_1_language.html">   27</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_language.html">Language</a></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>{</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classdl_1_1_language.html#a4a2120abfd9fe906b6bee16786176c20">   30</a></span>    <a class="code hl_function" href="classdl_1_1_language.html#a4a2120abfd9fe906b6bee16786176c20">Language</a>();</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classdl_1_1_language.html#aa79275eaf95870514f26ee18e2f42b8d">   35</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_language.html#aa79275eaf95870514f26ee18e2f42b8d">LoadCsv</a>(std::string_view path_name);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classdl_1_1_language.html#a9a68ff13911c5d267f5d72a3e52f2d9a">   40</a></span>    std::string_view <a class="code hl_function" href="classdl_1_1_language.html#a9a68ff13911c5d267f5d72a3e52f2d9a">Get</a>(std::string_view tag, std::string_view name);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classdl_1_1_language.html#a29a89bb8b5668f3a7f2d0ff093c852c3">   46</a></span>    std::optional&lt;std::string_view&gt; <a class="code hl_function" href="classdl_1_1_language.html#a29a89bb8b5668f3a7f2d0ff093c852c3">GetCheck</a>(std::string_view tag, std::string_view name)</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    {</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        Node* node = _map2.<a class="code hl_function" href="classdl_1_1_unordered_map2.html#a5acb187b0f39b640a995b346681b804e">Get</a>({ std::string{name}, std::string{tag} });</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keywordflow">if</span> (node)</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>            <span class="keywordflow">return</span> node-&gt;_str[_typeCur];</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>            <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    }</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="classdl_1_1_language.html#ae241586d6bd50765e6ff9166b46c6b3b">   60</a></span>    std::size_t <a class="code hl_function" href="classdl_1_1_language.html#ae241586d6bd50765e6ff9166b46c6b3b">GetTagSize</a>(std::string_view tag)</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordflow">return</span> _map2.<a class="code hl_function" href="classdl_1_1_unordered_map2.html#a56fc1f6d09f51ec710bb700b4242915a">GetXSize</a>(std::string{ tag });</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    }</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classdl_1_1_language.html#a1c8319ea065a3a1f4f16443d72009cdd">   69</a></span>    std::vector&lt;std::string_view&gt; <a class="code hl_function" href="classdl_1_1_language.html#a1c8319ea065a3a1f4f16443d72009cdd">GetTagNameAll</a>(std::string_view tag, std::string_view name)</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    {<span class="comment">//这个函数没有必要返回数量</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keyword">auto</span> y = _map2.<a class="code hl_function" href="classdl_1_1_unordered_map2.html#a8e97d0adaa253331d23ef96e4dca519b">GetContainerY</a>(std::string{ tag });</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keywordflow">if</span> (!y)</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        std::vector&lt;std::string_view&gt; ret;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter1 : *y)</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        {</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            <span class="keyword">const</span> std::string&amp; str =  iter1.first;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            <span class="keywordflow">if</span> (Sub::IsBegin&lt;std::string_view&gt;(str, name))</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                ret.push_back(str);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        }</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keywordflow">return</span> ret;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    }</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classdl_1_1_language.html#adba01fde050014203374537af0c9b867">   90</a></span>    <span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; <a class="code hl_function" href="classdl_1_1_language.html#adba01fde050014203374537af0c9b867">GetLangAll</a>();</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classdl_1_1_language.html#a51b94aef2e5ba1f7b08ae1c6b58f4f6e">   95</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_language.html#a51b94aef2e5ba1f7b08ae1c6b58f4f6e">SetLangCurrent</a>(std::size_t index);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="classdl_1_1_language.html#a2b2c80af6a4e887d457205b58f9459b2">   97</a></span>    <a class="code hl_function" href="classdl_1_1_language.html#a2b2c80af6a4e887d457205b58f9459b2">~Language</a>();</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    std::vector&lt;std::string&gt; _vecName;<span class="comment">//语言标签</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keyword">struct </span>Node</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    {</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        std::vector&lt;std::string&gt; _str;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    };</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="comment">//有Node，则必须保证至少有一个元素</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <a class="code hl_class" href="classdl_1_1_unordered_map2.html">UnorderedMap2&lt;std::string, Node&gt;</a> _map2;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordtype">size_t</span> _typeCur;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>};</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="keyword">extern</span> Language* <a class="code hl_variable" href="namespacedl.html#a5e3f43dd285769837ad38f80c24b6b16">g_lang</a>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="namespacedl.html#a4d496571f5ccd34eb0d9e897b1564f16">  119</a></span><span class="keyword">inline</span> std::string_view <a class="code hl_function" href="namespacedl.html#a4d496571f5ccd34eb0d9e897b1564f16">lang</a>(std::string_view tag, std::string_view name)</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>{</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacedl.html#a5e3f43dd285769837ad38f80c24b6b16">g_lang</a>-&gt;<a class="code hl_function" href="classdl_1_1_language.html#a9a68ff13911c5d267f5d72a3e52f2d9a">Get</a>(tag, name);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>}</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="namespacedl.html#a1087722e1b129eba0fb161ac3895880f">  128</a></span>std::string_view <a class="code hl_function" href="namespacedl.html#a4d496571f5ccd34eb0d9e897b1564f16">lang</a>(std::string_view tag_name);</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>}</div>
+<div class="ttc" id="aclassdl_1_1_language_html"><div class="ttname"><a href="classdl_1_1_language.html">dl::Language</a></div><div class="ttdoc">语言管理器</div><div class="ttdef"><b>Definition:</b> <a href="dl__language_8h_source.html#l00027">dl_language.h:28</a></div></div>
+<div class="ttc" id="aclassdl_1_1_language_html_a1c8319ea065a3a1f4f16443d72009cdd"><div class="ttname"><a href="classdl_1_1_language.html#a1c8319ea065a3a1f4f16443d72009cdd">dl::Language::GetTagNameAll</a></div><div class="ttdeci">std::vector&lt; std::string_view &gt; GetTagNameAll(std::string_view tag, std::string_view name)</div><div class="ttdoc">返回tag子项，以name字符串开头所有元素</div><div class="ttdef"><b>Definition:</b> <a href="dl__language_8h_source.html#l00069">dl_language.h:69</a></div></div>
+<div class="ttc" id="aclassdl_1_1_language_html_a29a89bb8b5668f3a7f2d0ff093c852c3"><div class="ttname"><a href="classdl_1_1_language.html#a29a89bb8b5668f3a7f2d0ff093c852c3">dl::Language::GetCheck</a></div><div class="ttdeci">std::optional&lt; std::string_view &gt; GetCheck(std::string_view tag, std::string_view name)</div><div class="ttdoc">失败返回false</div><div class="ttdef"><b>Definition:</b> <a href="dl__language_8h_source.html#l00046">dl_language.h:46</a></div></div>
+<div class="ttc" id="aclassdl_1_1_language_html_a2b2c80af6a4e887d457205b58f9459b2"><div class="ttname"><a href="classdl_1_1_language.html#a2b2c80af6a4e887d457205b58f9459b2">dl::Language::~Language</a></div><div class="ttdeci">~Language()</div></div>
+<div class="ttc" id="aclassdl_1_1_language_html_a4a2120abfd9fe906b6bee16786176c20"><div class="ttname"><a href="classdl_1_1_language.html#a4a2120abfd9fe906b6bee16786176c20">dl::Language::Language</a></div><div class="ttdeci">Language()</div></div>
+<div class="ttc" id="aclassdl_1_1_language_html_a51b94aef2e5ba1f7b08ae1c6b58f4f6e"><div class="ttname"><a href="classdl_1_1_language.html#a51b94aef2e5ba1f7b08ae1c6b58f4f6e">dl::Language::SetLangCurrent</a></div><div class="ttdeci">void SetLangCurrent(std::size_t index)</div><div class="ttdoc">设置当前语言</div></div>
+<div class="ttc" id="aclassdl_1_1_language_html_a9a68ff13911c5d267f5d72a3e52f2d9a"><div class="ttname"><a href="classdl_1_1_language.html#a9a68ff13911c5d267f5d72a3e52f2d9a">dl::Language::Get</a></div><div class="ttdeci">std::string_view Get(std::string_view tag, std::string_view name)</div><div class="ttdoc">失败返回特定字符串，并写入日志</div></div>
+<div class="ttc" id="aclassdl_1_1_language_html_aa79275eaf95870514f26ee18e2f42b8d"><div class="ttname"><a href="classdl_1_1_language.html#aa79275eaf95870514f26ee18e2f42b8d">dl::Language::LoadCsv</a></div><div class="ttdeci">void LoadCsv(std::string_view path_name)</div><div class="ttdoc">从CSV文件加载语言配置文件</div></div>
+<div class="ttc" id="aclassdl_1_1_language_html_adba01fde050014203374537af0c9b867"><div class="ttname"><a href="classdl_1_1_language.html#adba01fde050014203374537af0c9b867">dl::Language::GetLangAll</a></div><div class="ttdeci">const std::vector&lt; std::string &gt; &amp; GetLangAll()</div><div class="ttdoc">返回所有语言</div></div>
+<div class="ttc" id="aclassdl_1_1_language_html_ae241586d6bd50765e6ff9166b46c6b3b"><div class="ttname"><a href="classdl_1_1_language.html#ae241586d6bd50765e6ff9166b46c6b3b">dl::Language::GetTagSize</a></div><div class="ttdeci">std::size_t GetTagSize(std::string_view tag)</div><div class="ttdoc">返回tag包含的子项数量</div><div class="ttdef"><b>Definition:</b> <a href="dl__language_8h_source.html#l00060">dl_language.h:60</a></div></div>
+<div class="ttc" id="aclassdl_1_1_unordered_map2_html"><div class="ttname"><a href="classdl_1_1_unordered_map2.html">dl::UnorderedMap2</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__unordered__map2_8h_source.html#l00021">dl_unordered_map2.h:22</a></div></div>
+<div class="ttc" id="aclassdl_1_1_unordered_map2_html_a56fc1f6d09f51ec710bb700b4242915a"><div class="ttname"><a href="classdl_1_1_unordered_map2.html#a56fc1f6d09f51ec710bb700b4242915a">dl::UnorderedMap2::GetXSize</a></div><div class="ttdeci">std::size_t GetXSize(const K &amp;y)</div><div class="ttdoc">返回y的子项数量，没有返回0</div><div class="ttdef"><b>Definition:</b> <a href="dl__unordered__map2_8h_source.html#l00101">dl_unordered_map2.h:101</a></div></div>
+<div class="ttc" id="aclassdl_1_1_unordered_map2_html_a5acb187b0f39b640a995b346681b804e"><div class="ttname"><a href="classdl_1_1_unordered_map2.html#a5acb187b0f39b640a995b346681b804e">dl::UnorderedMap2::Get</a></div><div class="ttdeci">V * Get(K2 xy)</div><div class="ttdoc">返回位置元素，失败返回nullptr</div><div class="ttdef"><b>Definition:</b> <a href="dl__unordered__map2_8h_source.html#l00028">dl_unordered_map2.h:28</a></div></div>
+<div class="ttc" id="aclassdl_1_1_unordered_map2_html_a8e97d0adaa253331d23ef96e4dca519b"><div class="ttname"><a href="classdl_1_1_unordered_map2.html#a8e97d0adaa253331d23ef96e4dca519b">dl::UnorderedMap2::GetContainerY</a></div><div class="ttdeci">std::unordered_map&lt; K, V &gt; * GetContainerY(const K &amp;y)</div><div class="ttdoc">返回y的容器，失败返回nullptr</div><div class="ttdef"><b>Definition:</b> <a href="dl__unordered__map2_8h_source.html#l00111">dl_unordered_map2.h:111</a></div></div>
+<div class="ttc" id="adl__log_8h_html"><div class="ttname"><a href="dl__log_8h.html">dl_log.h</a></div><div class="ttdoc">日志系统</div></div>
+<div class="ttc" id="adl__range_8h_html"><div class="ttname"><a href="dl__range_8h.html">dl_range.h</a></div><div class="ttdoc">范围操作</div></div>
+<div class="ttc" id="adl__string_8h_html"><div class="ttname"><a href="dl__string_8h.html">dl_string.h</a></div><div class="ttdoc">字符串相关</div></div>
+<div class="ttc" id="adl__unordered__map2_8h_html"><div class="ttname"><a href="dl__unordered__map2_8h.html">dl_unordered_map2.h</a></div><div class="ttdoc">基于标准库散列表的2维实现</div></div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00016">dl_array2.h:17</a></div></div>
+<div class="ttc" id="anamespacedl_html_a4d496571f5ccd34eb0d9e897b1564f16"><div class="ttname"><a href="namespacedl.html#a4d496571f5ccd34eb0d9e897b1564f16">dl::lang</a></div><div class="ttdeci">std::string_view lang(std::string_view tag, std::string_view name)</div><div class="ttdoc">返回一个语言配置的字符串，传入 menu、start</div><div class="ttdef"><b>Definition:</b> <a href="dl__language_8h_source.html#l00119">dl_language.h:119</a></div></div>
+<div class="ttc" id="anamespacedl_html_a5e3f43dd285769837ad38f80c24b6b16"><div class="ttname"><a href="namespacedl.html#a5e3f43dd285769837ad38f80c24b6b16">dl::g_lang</a></div><div class="ttdeci">Language * g_lang</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+</small></address>
+</body>
+</html>

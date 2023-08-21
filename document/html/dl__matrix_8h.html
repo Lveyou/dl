@@ -1,0 +1,156 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>dl: dl/math/dl_matrix.h 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">dl
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.5 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>首页</span></a></li>
+      <li><a href="pages.html"><span>相关页面</span></a></li>
+      <li><a href="namespaces.html"><span>命名空间</span></a></li>
+      <li><a href="concepts.html"><span>概念</span></a></li>
+      <li><a href="annotated.html"><span>类</span></a></li>
+      <li class="current"><a href="files.html"><span>文件</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>文件列表</span></a></li>
+      <li><a href="globals.html"><span>文件成员</span></a></li>
+    </ul>
+  </div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_d483d22d183a78db490f3ff6a4a958eb.html">math</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#typedef-members">类型定义</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">dl_matrix.h 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>矩阵（列存储）  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &lt;array&gt;</code><br />
+<code>#include &quot;dl_type.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="dl__math_8h_source.html">dl_math.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="dl__string_8h_source.html">dl_string.h</a>&quot;</code><br />
+</div>
+<p><a href="dl__matrix_8h_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html">dl::Matrix&lt; T, M, N &gt;</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespacedl"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html">dl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespacedl_1_1_mat"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_mat.html">dl::Mat</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+类型定义</h2></td></tr>
+<tr class="memitem:a27842af2429bef94b6337d144f64f846"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a27842af2429bef94b6337d144f64f846">dl::Matrix4</a> = Matrix&lt; Float, 4, 4 &gt;</td></tr>
+<tr class="separator:a27842af2429bef94b6337d144f64f846"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a4e9d05ac0af6b4a7845bac400357b954"><td class="memTemplParams" colspan="2">template&lt;typename T , size_t M, size_t N&gt; </td></tr>
+<tr class="memitem:a4e9d05ac0af6b4a7845bac400357b954"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a4e9d05ac0af6b4a7845bac400357b954">dl::operator==</a> (const Matrix&lt; T, M, N &gt; &amp;a, const Matrix&lt; T, M, N &gt; &amp;b)</td></tr>
+<tr class="memdesc:a4e9d05ac0af6b4a7845bac400357b954"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断相等  <a href="namespacedl.html#a4e9d05ac0af6b4a7845bac400357b954">更多...</a><br /></td></tr>
+<tr class="separator:a4e9d05ac0af6b4a7845bac400357b954"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa302a146aef81e30d88311710aa652ab"><td class="memTemplParams" colspan="2">template&lt;typename T , size_t M, size_t N, size_t P&gt; </td></tr>
+<tr class="memitem:aa302a146aef81e30d88311710aa652ab"><td class="memTemplItemLeft" align="right" valign="top">Matrix&lt; T, M, N &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#aa302a146aef81e30d88311710aa652ab">dl::operator*</a> (const Matrix&lt; T, M, P &gt; &amp;a, const Matrix&lt; T, P, N &gt; &amp;b)</td></tr>
+<tr class="memdesc:aa302a146aef81e30d88311710aa652ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">矩阵乘法  <a href="namespacedl.html#aa302a146aef81e30d88311710aa652ab">更多...</a><br /></td></tr>
+<tr class="separator:aa302a146aef81e30d88311710aa652ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b083081493da60312597b10ccd38650"><td class="memTemplParams" colspan="2">template&lt;typename T , size_t M, size_t N&gt; </td></tr>
+<tr class="memitem:a4b083081493da60312597b10ccd38650"><td class="memTemplItemLeft" align="right" valign="top">std::array&lt; T, M &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a4b083081493da60312597b10ccd38650">dl::operator*</a> (const Matrix&lt; T, M, N &gt; &amp;a, const std::array&lt; T, N &gt; &amp;v)</td></tr>
+<tr class="memdesc:a4b083081493da60312597b10ccd38650"><td class="mdescLeft">&#160;</td><td class="mdescRight">矩阵 乘 向量  <a href="namespacedl.html#a4b083081493da60312597b10ccd38650">更多...</a><br /></td></tr>
+<tr class="separator:a4b083081493da60312597b10ccd38650"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad47cedc75e9587dde2f9d1d461a5e5ce"><td class="memItemLeft" align="right" valign="top">Matrix4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_mat.html#ad47cedc75e9587dde2f9d1d461a5e5ce">dl::Mat::CreateIdentity</a> ()</td></tr>
+<tr class="memdesc:ad47cedc75e9587dde2f9d1d461a5e5ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建平移矩阵  <a href="namespacedl_1_1_mat.html#ad47cedc75e9587dde2f9d1d461a5e5ce">更多...</a><br /></td></tr>
+<tr class="separator:ad47cedc75e9587dde2f9d1d461a5e5ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a518b7d5cabf8a0cd7a04c2ed49c706cf"><td class="memItemLeft" align="right" valign="top">Matrix4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_mat.html#a518b7d5cabf8a0cd7a04c2ed49c706cf">dl::Mat::CreateTranslation</a> (const Position3 &amp;t)</td></tr>
+<tr class="memdesc:a518b7d5cabf8a0cd7a04c2ed49c706cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建平移矩阵  <a href="namespacedl_1_1_mat.html#a518b7d5cabf8a0cd7a04c2ed49c706cf">更多...</a><br /></td></tr>
+<tr class="separator:a518b7d5cabf8a0cd7a04c2ed49c706cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66ced24c504897ebd30d70f5b0f2acbf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_mat.html#a66ced24c504897ebd30d70f5b0f2acbf">dl::Mat::ApplyTranslation</a> (Matrix4 &amp;m, const Position3 &amp;t)</td></tr>
+<tr class="memdesc:a66ced24c504897ebd30d70f5b0f2acbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">平移矩阵  <a href="namespacedl_1_1_mat.html#a66ced24c504897ebd30d70f5b0f2acbf">更多...</a><br /></td></tr>
+<tr class="separator:a66ced24c504897ebd30d70f5b0f2acbf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a11f384dbeee6ee2c282d8eaab3e74873"><td class="memItemLeft" align="right" valign="top">Matrix4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_mat.html#a11f384dbeee6ee2c282d8eaab3e74873">dl::Mat::CreateRotation</a> (const Position3 &amp;axis, Float angle)</td></tr>
+<tr class="memdesc:a11f384dbeee6ee2c282d8eaab3e74873"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建旋转矩阵  <a href="namespacedl_1_1_mat.html#a11f384dbeee6ee2c282d8eaab3e74873">更多...</a><br /></td></tr>
+<tr class="separator:a11f384dbeee6ee2c282d8eaab3e74873"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac64a41890a88a3e10989557fb970265c"><td class="memItemLeft" align="right" valign="top">Matrix4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_mat.html#ac64a41890a88a3e10989557fb970265c">dl::Mat::CreateRotation</a> (const Position4 &amp;q)</td></tr>
+<tr class="memdesc:ac64a41890a88a3e10989557fb970265c"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建旋转矩阵（四元数）  <a href="namespacedl_1_1_mat.html#ac64a41890a88a3e10989557fb970265c">更多...</a><br /></td></tr>
+<tr class="separator:ac64a41890a88a3e10989557fb970265c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf966c66eaa955411ca63f74be079c87"><td class="memItemLeft" align="right" valign="top">Matrix4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_mat.html#aaf966c66eaa955411ca63f74be079c87">dl::Mat::CreateScaling</a> (const Position3 &amp;s)</td></tr>
+<tr class="memdesc:aaf966c66eaa955411ca63f74be079c87"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建缩放矩阵  <a href="namespacedl_1_1_mat.html#aaf966c66eaa955411ca63f74be079c87">更多...</a><br /></td></tr>
+<tr class="separator:aaf966c66eaa955411ca63f74be079c87"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa62d2ca8c61251c357373136a69cabcc"><td class="memItemLeft" align="right" valign="top">Matrix4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_mat.html#aa62d2ca8c61251c357373136a69cabcc">dl::Mat::CreateLookTo</a> (const Position3 &amp;eye, const Position3 &amp;dir, const Position3 &amp;up)</td></tr>
+<tr class="memdesc:aa62d2ca8c61251c357373136a69cabcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建LookTo矩阵  <a href="namespacedl_1_1_mat.html#aa62d2ca8c61251c357373136a69cabcc">更多...</a><br /></td></tr>
+<tr class="separator:aa62d2ca8c61251c357373136a69cabcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43f1b69fcecd1ebacedf8c466ee11a4f"><td class="memItemLeft" align="right" valign="top">Matrix4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_mat.html#a43f1b69fcecd1ebacedf8c466ee11a4f">dl::Mat::CreatePerspective</a> (Float fovy, Float aspect, Float z_near, Float z_far)</td></tr>
+<tr class="memdesc:a43f1b69fcecd1ebacedf8c466ee11a4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建透视投影矩阵 [0, 1]  <a href="namespacedl_1_1_mat.html#a43f1b69fcecd1ebacedf8c466ee11a4f">更多...</a><br /></td></tr>
+<tr class="separator:a43f1b69fcecd1ebacedf8c466ee11a4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91fc4e5136e482c72ab54451a204820d"><td class="memItemLeft" align="right" valign="top">Matrix4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_mat.html#a91fc4e5136e482c72ab54451a204820d">dl::Mat::CreateOrthogonal</a> (Float left, Float top, Float right, Float bottom, Float z_near, Float z_far)</td></tr>
+<tr class="memdesc:a91fc4e5136e482c72ab54451a204820d"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建正交投影矩阵 [0, 1]  <a href="namespacedl_1_1_mat.html#a91fc4e5136e482c72ab54451a204820d">更多...</a><br /></td></tr>
+<tr class="separator:a91fc4e5136e482c72ab54451a204820d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a76a014cbfda77078f9b7a11b88147a80"><td class="memItemLeft" align="right" valign="top">Matrix4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_mat.html#a76a014cbfda77078f9b7a11b88147a80">dl::Mat::GetInverse</a> (const Matrix4 &amp;m)</td></tr>
+<tr class="memdesc:a76a014cbfda77078f9b7a11b88147a80"><td class="mdescLeft">&#160;</td><td class="mdescRight">获得逆矩阵  <a href="namespacedl_1_1_mat.html#a76a014cbfda77078f9b7a11b88147a80">更多...</a><br /></td></tr>
+<tr class="separator:a76a014cbfda77078f9b7a11b88147a80"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a31ea5ddc043c30cb63c0fd55d75c8fdf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_mat.html#a31ea5ddc043c30cb63c0fd55d75c8fdf">dl::Mat::Test</a> ()</td></tr>
+<tr class="memdesc:a31ea5ddc043c30cb63c0fd55d75c8fdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">验证正确性  <a href="namespacedl_1_1_mat.html#a31ea5ddc043c30cb63c0fd55d75c8fdf">更多...</a><br /></td></tr>
+<tr class="separator:a31ea5ddc043c30cb63c0fd55d75c8fdf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p >矩阵（列存储） </p>
+<dl class="section version"><dt>版本</dt><dd>1.0 </dd></dl>
+<dl class="section author"><dt>作者</dt><dd>lveyou </dd></dl>
+<dl class="section date"><dt>日期</dt><dd>22-10-17</dd></dl>
+<dl class="section note"><dt>注解</dt><dd>使用列优先存储（一列一列的内存分布，主要是可以直接传给glsl） </dd>
+<dd>
+数学定义：m X n矩阵是由，m行、n列组成的矩阵，对应ij </dd>
+<dd>
+右边矩阵先变换<ul>
+<li>- - - n(j,x) |11 12 13 14 |21 22 23 24 |31 32 33 34 |41 42 43 44 m(i,y) </li>
+</ul>
+</dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dl__matrix_8h_source.html">dl_matrix.h</a> 中定义.</p>
+</div></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+</small></address>
+</body>
+</html>

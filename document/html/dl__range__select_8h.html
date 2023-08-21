@@ -1,0 +1,108 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>dl: dl/base/dl_range_select.h 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">dl
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.5 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>首页</span></a></li>
+      <li><a href="pages.html"><span>相关页面</span></a></li>
+      <li><a href="namespaces.html"><span>命名空间</span></a></li>
+      <li><a href="concepts.html"><span>概念</span></a></li>
+      <li><a href="annotated.html"><span>类</span></a></li>
+      <li class="current"><a href="files.html"><span>文件</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>文件列表</span></a></li>
+      <li><a href="globals.html"><span>文件成员</span></a></li>
+    </ul>
+  </div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_78beb56c8eba7ccc6c64d7863d88a69e.html">base</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">dl_range_select.h 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>范围操作  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &lt;numeric&gt;</code><br />
+<code>#include &lt;type_traits&gt;</code><br />
+</div>
+<p><a href="dl__range__select_8h_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespacedl"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html">dl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespacedl_1_1_select"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_select.html">dl::Select</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:abd483aa59ad30cb9686888397615335a"><td class="memTemplParams" colspan="2">template&lt;typename C &gt; </td></tr>
+<tr class="memitem:abd483aa59ad30cb9686888397615335a"><td class="memTemplItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_select.html#abd483aa59ad30cb9686888397615335a">dl::Select::Max</a> (const C &amp;container)</td></tr>
+<tr class="memdesc:abd483aa59ad30cb9686888397615335a"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回容器最大值  <a href="namespacedl_1_1_select.html#abd483aa59ad30cb9686888397615335a">更多...</a><br /></td></tr>
+<tr class="separator:abd483aa59ad30cb9686888397615335a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60d278aa025a876e4bfbb147310b5aff"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a60d278aa025a876e4bfbb147310b5aff"><td class="memTemplItemLeft" align="right" valign="top">T &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_select.html#a60d278aa025a876e4bfbb147310b5aff">dl::Select::CreateIfEmpty</a> (std::vector&lt; T &gt; &amp;vec, std::size_t n)</td></tr>
+<tr class="memdesc:a60d278aa025a876e4bfbb147310b5aff"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取容器元素，如果小了，就扩容  <a href="namespacedl_1_1_select.html#a60d278aa025a876e4bfbb147310b5aff">更多...</a><br /></td></tr>
+<tr class="separator:a60d278aa025a876e4bfbb147310b5aff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ba965e745e68451db8b9ddaf2811825"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a3ba965e745e68451db8b9ddaf2811825"><td class="memTemplItemLeft" align="right" valign="top">T *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_select.html#a3ba965e745e68451db8b9ddaf2811825">dl::Select::CreateIfEmpty</a> (std::vector&lt; T &gt; *vec, std::size_t n)</td></tr>
+<tr class="memdesc:a3ba965e745e68451db8b9ddaf2811825"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取容器元素，如果小了，就扩容  <a href="namespacedl_1_1_select.html#a3ba965e745e68451db8b9ddaf2811825">更多...</a><br /></td></tr>
+<tr class="separator:a3ba965e745e68451db8b9ddaf2811825"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf336a9f3c5b54d876ca94ded0277ea9"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:acf336a9f3c5b54d876ca94ded0277ea9"><td class="memTemplItemLeft" align="right" valign="top">T &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_select.html#acf336a9f3c5b54d876ca94ded0277ea9">dl::Select::CreateIfEmpty</a> (std::vector&lt; std::vector&lt; T &gt; &gt; &amp;vec, std::size_t n0, std::size_t n1)</td></tr>
+<tr class="memdesc:acf336a9f3c5b54d876ca94ded0277ea9"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取容器元素，如果小了，就扩容  <a href="namespacedl_1_1_select.html#acf336a9f3c5b54d876ca94ded0277ea9">更多...</a><br /></td></tr>
+<tr class="separator:acf336a9f3c5b54d876ca94ded0277ea9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p >范围操作 </p>
+<dl class="section version"><dt>版本</dt><dd>1.0 </dd></dl>
+<dl class="section author"><dt>作者</dt><dd>lveyou </dd></dl>
+<dl class="section date"><dt>日期</dt><dd>23-06-22</dd></dl>
+<dl class="section note"><dt>注解</dt><dd>从容器选择最符合的一个元素 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dl__range__select_8h_source.html">dl_range_select.h</a> 中定义.</p>
+</div></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+</small></address>
+</body>
+</html>

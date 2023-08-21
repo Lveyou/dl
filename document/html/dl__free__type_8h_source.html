@@ -1,0 +1,393 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>dl: dl/render/dl_free_type.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">dl
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.5 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>首页</span></a></li>
+      <li><a href="pages.html"><span>相关页面</span></a></li>
+      <li><a href="namespaces.html"><span>命名空间</span></a></li>
+      <li><a href="concepts.html"><span>概念</span></a></li>
+      <li><a href="annotated.html"><span>类</span></a></li>
+      <li class="current"><a href="files.html"><span>文件</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>文件列表</span></a></li>
+      <li><a href="globals.html"><span>文件成员</span></a></li>
+    </ul>
+  </div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_fb7736e1c74498e30aec54e277779486.html">render</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">dl_free_type.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="dl__free__type_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;cassert&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;ft2build.h&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include FT_FREETYPE_H</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include FT_STROKER_H</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &quot;<a class="code" href="dl__log_8h.html">io/dl_log.h</a>&quot;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &quot;<a class="code" href="dl__code__cvt_8h.html">memory/dl_code_cvt.h</a>&quot;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &quot;<a class="code" href="dl__font_8h.html">dl_font.h</a>&quot;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &quot;<a class="code" href="dl__color_8h.html">base/dl_color.h</a>&quot;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>{ </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classdl_1_1_free_type.html">   29</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_free_type.html">FreeType</a></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>{</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="comment">//表示水平的一段连续数据</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_span.html">   33</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structdl_1_1_free_type_1_1_span.html">Span</a></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_span.html#a3055b229e6ed0306ecee8387213e1450">   35</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="structdl_1_1_free_type_1_1_span.html#a3055b229e6ed0306ecee8387213e1450">_x</a>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_span.html#a50576fec677bdf7d74434ae8cabb6820">   36</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="structdl_1_1_free_type_1_1_span.html#a50576fec677bdf7d74434ae8cabb6820">_y</a>;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_span.html#a6121587803c6d16a0543e1450cf17cbb">   37</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="structdl_1_1_free_type_1_1_span.html#a6121587803c6d16a0543e1450cf17cbb">_w</a>;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_span.html#a566e4c6ecad436de7c2cdf5026adba7b">   38</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="structdl_1_1_free_type_1_1_span.html#a566e4c6ecad436de7c2cdf5026adba7b">_coverage</a>;<span class="comment">//为uint8_t透明度</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_span.html#a58234c0f145d7062fd99858f10708ebd">   40</a></span>        <a class="code hl_function" href="structdl_1_1_free_type_1_1_span.html#a58234c0f145d7062fd99858f10708ebd">Span</a>(){}</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_span.html#a24aa124b594fc3a0926c58099fea0d07">   41</a></span>        <a class="code hl_function" href="structdl_1_1_free_type_1_1_span.html#a24aa124b594fc3a0926c58099fea0d07">Span</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <span class="keywordtype">int</span> w, <span class="keywordtype">int</span> coverage): </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>            <a class="code hl_variable" href="structdl_1_1_free_type_1_1_span.html#a3055b229e6ed0306ecee8387213e1450">_x</a>(x), <a class="code hl_variable" href="structdl_1_1_free_type_1_1_span.html#a50576fec677bdf7d74434ae8cabb6820">_y</a>(y), <a class="code hl_variable" href="structdl_1_1_free_type_1_1_span.html#a6121587803c6d16a0543e1450cf17cbb">_w</a>(w), <a class="code hl_variable" href="structdl_1_1_free_type_1_1_span.html#a566e4c6ecad436de7c2cdf5026adba7b">_coverage</a>(coverage)</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        {}</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    };</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="comment">//渲染器回调，写入Span</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classdl_1_1_free_type.html#a23e2119f01d1c7a33f07f99b9b99fc7a">   46</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_free_type.html#a23e2119f01d1c7a33f07f99b9b99fc7a">RasterCallback</a>(<span class="keywordtype">int</span> y, <span class="keywordtype">int</span> count, <span class="keyword">const</span> FT_Span* spans, <span class="keywordtype">void</span>* user)</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    {</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        std::vector&lt;Span&gt;* sptr = (std::vector&lt;Span&gt;*)user;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; count; ++i)</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            sptr-&gt;push_back(<a class="code hl_struct" href="structdl_1_1_free_type_1_1_span.html">Span</a>(spans[i].x, y, spans[i].len, spans[i].coverage));</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    }</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="comment">// 设置光栅参数，且渲染描边</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classdl_1_1_free_type.html#a84091e6a07507a33a47f03c2c3ea8242">   53</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_free_type.html#a84091e6a07507a33a47f03c2c3ea8242">RenderSpans</a>(FT_Library&amp; library, FT_Outline* outline, std::vector&lt;Span&gt;* spans)</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        FT_Raster_Params params;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        memset(&amp;params, 0, <span class="keyword">sizeof</span>(params));</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        params.flags = FT_RASTER_FLAG_AA | FT_RASTER_FLAG_DIRECT;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        params.gray_spans = <a class="code hl_function" href="classdl_1_1_free_type.html#a23e2119f01d1c7a33f07f99b9b99fc7a">RasterCallback</a>;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        params.user = spans;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        FT_Outline_Render(library, outline, &amp;params);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_char_rect.html">   63</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structdl_1_1_free_type_1_1_char_rect.html">CharRect</a></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_char_rect.html#a9dc0b99ead6121b37e49df9ec487191b">   65</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#a9dc0b99ead6121b37e49df9ec487191b">_xMin</a>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_char_rect.html#ad98b39e11e03dc0f1b18fe07918e3701">   66</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#ad98b39e11e03dc0f1b18fe07918e3701">_xMax</a>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_char_rect.html#ad1b57a24f237fef757d80483defb854f">   67</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#ad1b57a24f237fef757d80483defb854f">_yMin</a>;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_char_rect.html#a78d3163cde7be1c842379102a19bf401">   68</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#a78d3163cde7be1c842379102a19bf401">_yMax</a>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_char_rect.html#a61f5fc198af85e1f3b05c18e3de2495d">   70</a></span>        <a class="code hl_function" href="structdl_1_1_free_type_1_1_char_rect.html#a61f5fc198af85e1f3b05c18e3de2495d">CharRect</a>() {}</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_char_rect.html#a7691a453e695474dc1750cb947e3034f">   71</a></span>        <a class="code hl_function" href="structdl_1_1_free_type_1_1_char_rect.html#a7691a453e695474dc1750cb947e3034f">CharRect</a>(<span class="keywordtype">float</span> left, <span class="keywordtype">float</span> top, <span class="keywordtype">float</span> right, <span class="keywordtype">float</span> bottom): </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#a9dc0b99ead6121b37e49df9ec487191b">_xMin</a>(left), <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#ad98b39e11e03dc0f1b18fe07918e3701">_xMax</a>(right), <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#ad1b57a24f237fef757d80483defb854f">_yMin</a>(top), <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#a78d3163cde7be1c842379102a19bf401">_yMax</a>(bottom) </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        {}</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_char_rect.html#a64bdaea8d32d84eaea0025209928a345">   75</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="structdl_1_1_free_type_1_1_char_rect.html#a64bdaea8d32d84eaea0025209928a345">Include</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y)</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        {</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#a9dc0b99ead6121b37e49df9ec487191b">_xMin</a> = std::min(<a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#a9dc0b99ead6121b37e49df9ec487191b">_xMin</a>, <span class="keywordtype">float</span>(x));</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#ad1b57a24f237fef757d80483defb854f">_yMin</a> = std::min(<a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#ad1b57a24f237fef757d80483defb854f">_yMin</a>, <span class="keywordtype">float</span>(y));</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#ad98b39e11e03dc0f1b18fe07918e3701">_xMax</a> = std::max(<a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#ad98b39e11e03dc0f1b18fe07918e3701">_xMax</a>, <span class="keywordtype">float</span>(x));</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#a78d3163cde7be1c842379102a19bf401">_yMax</a> = std::max(<a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#a78d3163cde7be1c842379102a19bf401">_yMax</a>, <span class="keywordtype">float</span>(y));</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        }</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_char_rect.html#a64352335cf53ee3ea3d81ef4358a2750">   83</a></span>        <span class="keywordtype">float</span> <a class="code hl_function" href="structdl_1_1_free_type_1_1_char_rect.html#a64352335cf53ee3ea3d81ef4358a2750">Width</a>() { <span class="keywordflow">return</span> <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#ad98b39e11e03dc0f1b18fe07918e3701">_xMax</a> - <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#a9dc0b99ead6121b37e49df9ec487191b">_xMin</a> + 1; }</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="structdl_1_1_free_type_1_1_char_rect.html#a413d2ccdd4df9e1128251e631a6ad12f">   84</a></span>        <span class="keywordtype">float</span> <a class="code hl_function" href="structdl_1_1_free_type_1_1_char_rect.html#a413d2ccdd4df9e1128251e631a6ad12f">Height</a>() { <span class="keywordflow">return</span> <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#a78d3163cde7be1c842379102a19bf401">_yMax</a> - <a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#ad1b57a24f237fef757d80483defb854f">_yMin</a> + 1; }</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    };</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classdl_1_1_free_type.html#a37f08d4ed14e563a1c7b22062bc89360">   87</a></span>    <a class="code hl_function" href="classdl_1_1_free_type.html#a37f08d4ed14e563a1c7b22062bc89360">FreeType</a>()</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keywordflow">if</span> (FT_Init_FreeType(&amp;_library))</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        {</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            <a class="code hl_function" href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">log_err0</a>(<span class="stringliteral">&quot;FreeType初始化失败！&quot;</span>);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            _library = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        }</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="classdl_1_1_free_type.html#ab00b2fb744f8a3e3f3f7690ea620ffc2">   96</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classdl_1_1_free_type.html#ab00b2fb744f8a3e3f3f7690ea620ffc2">LoadFace</a>(std::string_view path_name)</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    {</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        FT_Face face;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keywordflow">if</span> (FT_New_Face(_library, <a class="code hl_function" href="namespacedl_1_1_code_cvt.html#adafbf90172e056e5fd49a60a726dc876">CodeCvt::Utf8ToMultiByte</a>(path_name).c_str(), 0, &amp;face))</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        {</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>            <a class="code hl_define" href="dl__log_8h.html#ac223c673947ffcfee00ba15e598e7840">log_err</a>(<span class="stringliteral">&quot;字体文件加载失败: {}&quot;</span>, path_name);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            <span class="keywordflow">return</span> -1;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        }</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        assert(FT_IS_SCALABLE(face));</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="comment">//从内存加载</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        <span class="comment">//FT_New_Memory_Face(library, (FT_Byte*)buffer, size, 0, &amp;face.face)</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        <span class="comment">//打印一些属性</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <a class="code hl_define" href="dl__log_8h.html#aaf207983271302248f97e3662ef1625e">log_msg</a>(<span class="stringliteral">&quot;成功加载一个字体：{}，{}&quot;</span>, _vecFace.size(), path_name);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        <a class="code hl_define" href="dl__log_8h.html#ab17d74120c9ad2d6ccb690ae6ddc4498">log_</a>(<span class="stringliteral">&quot;名称：{}&quot;</span>, face-&gt;family_name);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <a class="code hl_define" href="dl__log_8h.html#ab17d74120c9ad2d6ccb690ae6ddc4498">log_</a>(<span class="stringliteral">&quot;字形数：{}&quot;</span>, face-&gt;num_glyphs);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="comment">//debug(format(&quot;包围盒：({}, {})，({}, {})&quot;,</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="comment">//  face-&gt;bbox.xMin, face-&gt;bbox.xMax,</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="comment">//  face-&gt;bbox.yMin, face-&gt;bbox.yMax));</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        _vecFace.push_back(face);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <span class="keywordflow">return</span> _vecFace.size() - 1;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    }</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="classdl_1_1_free_type.html#a791acf7cee5e15973972365e0ba49be6">  120</a></span>    <a class="code hl_struct" href="structdl_1_1_char_image.html">CharImage</a>* <a class="code hl_function" href="classdl_1_1_free_type.html#a791acf7cee5e15973972365e0ba49be6">GetChar</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structdl_1_1_char_info.html">CharInfo</a>&amp; info)</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    {</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="comment">//错误输出</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <span class="keyword">auto</span> fn_debug = [&amp;](std::string_view str)</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        {</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>            <a class="code hl_define" href="dl__log_8h.html#ac223c673947ffcfee00ba15e598e7840">log_err</a>(<span class="stringliteral">&quot;{}：{}，{}，{}，{}&quot;</span>,</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>                str, info.<a class="code hl_variable" href="structdl_1_1_char_info.html#a777fb04d4e1403a65905ca1af51425ac">_font</a>, std::to_string(info.<a class="code hl_variable" href="structdl_1_1_char_info.html#a3d83df34973e9b5465d26bd755d96ef5">_ch</a>), info.<a class="code hl_variable" href="structdl_1_1_char_info.html#afe7d1eb4c34ea4b3ad849df16b2a7220">_size</a>, info.<a class="code hl_variable" href="structdl_1_1_char_info.html#ac4ef43eeb6e98a66154fb7fcc8bbf42e">_outline</a>);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        };</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        <span class="keywordflow">if</span> (info.<a class="code hl_variable" href="structdl_1_1_char_info.html#a777fb04d4e1403a65905ca1af51425ac">_font</a> &gt;= _vecFace.size())</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        {</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>            fn_debug(<span class="stringliteral">&quot;字体id越界&quot;</span>);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>            <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        }</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        <span class="keyword">const</span> <span class="keywordtype">char32_t</span>&amp; ch = info.<a class="code hl_variable" href="structdl_1_1_char_info.html#a3d83df34973e9b5465d26bd755d96ef5">_ch</a>;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span>&amp; size = info.<a class="code hl_variable" href="structdl_1_1_char_info.html#afe7d1eb4c34ea4b3ad849df16b2a7220">_size</a>;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span>&amp; outline = info.<a class="code hl_variable" href="structdl_1_1_char_info.html#ac4ef43eeb6e98a66154fb7fcc8bbf42e">_outline</a>;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        FT_Face ft_face = _vecFace[info.<a class="code hl_variable" href="structdl_1_1_char_info.html#a777fb04d4e1403a65905ca1af51425ac">_font</a>];</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        <span class="keywordflow">if</span> (FT_Select_Charmap(ft_face, FT_ENCODING_UNICODE))</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        {</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>            fn_debug(<span class="stringliteral">&quot;设置编码失败&quot;</span>);</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>            <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        }</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> </div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        <span class="keywordflow">if</span> (FT_Set_Char_Size(ft_face, FT_F26Dot6(size &lt;&lt; 6), FT_F26Dot6(size &lt;&lt; 6), 72, 72))</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        {</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>            fn_debug(<span class="stringliteral">&quot;设置字体大小失败&quot;</span>);</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>            <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        }</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        FT_UInt gindex = FT_Get_Char_Index(ft_face, ch);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        <span class="keywordflow">if</span> (FT_Load_Glyph(ft_face, gindex, FT_LOAD_NO_BITMAP))</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        {</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>            fn_debug(<span class="stringliteral">&quot;字形加载失败&quot;</span>);</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>            <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        }</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        <span class="keywordflow">if</span> (ft_face-&gt;glyph-&gt;format != FT_GLYPH_FORMAT_OUTLINE)</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        {</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>            fn_debug(<span class="stringliteral">&quot;不支持描边&quot;</span>);</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>            <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        }</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        <span class="comment">//渲染到 spans</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        std::vector&lt;Span&gt; spans;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        <a class="code hl_function" href="classdl_1_1_free_type.html#a84091e6a07507a33a47f03c2c3ea8242">RenderSpans</a>(_library, &amp;ft_face-&gt;glyph-&gt;outline, &amp;spans);</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        <span class="comment">//接下来渲染到 spans_outline</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>        std::vector&lt;Span&gt; spans_outline;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        <span class="comment">//设置画笔</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        FT_Stroker stroker;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        FT_Stroker_New(_library, &amp;stroker);</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        FT_Stroker_Set(stroker,</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>            (<span class="keywordtype">int</span>)(outline * 64),</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>            FT_STROKER_LINECAP_ROUND,</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>            FT_STROKER_LINEJOIN_ROUND,</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>            0);</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span> </div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        FT_Glyph glyph;</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        <span class="keywordflow">if</span> (FT_Get_Glyph(ft_face-&gt;glyph, &amp;glyph))</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        {</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>            fn_debug(<span class="stringliteral">&quot;获取字形失败&quot;</span>);</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>            <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        }</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span> </div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        FT_Glyph_StrokeBorder(&amp;glyph, stroker, 0, 1);</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>        <span class="keywordflow">if</span> (glyph-&gt;format == FT_GLYPH_FORMAT_OUTLINE)</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>        {</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>            <span class="comment">//绘制outline到 outline_spans</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>            FT_Outline* o =</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>                &amp;<span class="keyword">reinterpret_cast&lt;</span>FT_OutlineGlyph<span class="keyword">&gt;</span>(glyph)-&gt;outline;</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>            <a class="code hl_function" href="classdl_1_1_free_type.html#a84091e6a07507a33a47f03c2c3ea8242">RenderSpans</a>(_library, o, &amp;spans_outline);</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        }</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        <span class="comment">//清理后面无需用到的资源</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        FT_Stroker_Done(stroker);</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        FT_Done_Glyph(glyph);</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> </div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        <span class="keywordflow">if</span> (spans.empty())</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        {</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>            fn_debug(<span class="stringliteral">&quot;spans为空（或许打印了控制字符）&quot;</span>);</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>            <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        }</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        <span class="comment">//计算二者包围盒（描边更大）</span></div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        <a class="code hl_struct" href="structdl_1_1_free_type_1_1_char_rect.html">CharRect</a> rect(</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>            <span class="keywordtype">float</span>(spans.front()._x),</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>            <span class="keywordtype">float</span>(spans.front()._y),</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>            <span class="keywordtype">float</span>(spans.front()._x),</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>            <span class="keywordtype">float</span>(spans.front()._y));</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>        <span class="keywordflow">for</span> (<a class="code hl_struct" href="structdl_1_1_free_type_1_1_span.html">Span</a>&amp; s : spans)</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        {</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>            rect.<a class="code hl_function" href="structdl_1_1_free_type_1_1_char_rect.html#a64bdaea8d32d84eaea0025209928a345">Include</a>(s._x, s._y);</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>            rect.<a class="code hl_function" href="structdl_1_1_free_type_1_1_char_rect.html#a64bdaea8d32d84eaea0025209928a345">Include</a>(s._x + s._w - 1, s._y);</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        }</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        <span class="keywordflow">for</span> (<a class="code hl_struct" href="structdl_1_1_free_type_1_1_span.html">Span</a>&amp; s : spans_outline)</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>        {</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>            rect.<a class="code hl_function" href="structdl_1_1_free_type_1_1_char_rect.html#a64bdaea8d32d84eaea0025209928a345">Include</a>(s._x, s._y);</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>            rect.<a class="code hl_function" href="structdl_1_1_free_type_1_1_char_rect.html#a64bdaea8d32d84eaea0025209928a345">Include</a>(s._x + s._w - 1, s._y);</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        }</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        <span class="comment">//获得必要的属性</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        <span class="keywordtype">unsigned</span> img_w = (unsigned)rect.<a class="code hl_function" href="structdl_1_1_free_type_1_1_char_rect.html#a64352335cf53ee3ea3d81ef4358a2750">Width</a>();</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        <span class="keywordtype">unsigned</span> img_h = (unsigned)rect.<a class="code hl_function" href="structdl_1_1_free_type_1_1_char_rect.html#a413d2ccdd4df9e1128251e631a6ad12f">Height</a>();</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span> </div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span> </div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        <span class="comment">//分配图像内存，以0颜色</span></div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        <a class="code hl_class" href="classdl_1_1_vector2.html">Image</a>* img_outline = <a class="code hl_function" href="namespacedl.html#aae2169d4732e4c62499669b887d759bc">createImage</a>({ img_w ,img_h }, <a class="code hl_variable" href="namespacedl_1_1_color_def.html#a0c36c669f9df7a455354d33163eeaf44">ColorDef::NONE</a>);</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        <a class="code hl_class" href="classdl_1_1_vector2.html">Image</a>* img = <a class="code hl_function" href="namespacedl.html#aae2169d4732e4c62499669b887d759bc">createImage</a>({ img_w ,img_h }, <a class="code hl_variable" href="namespacedl_1_1_color_def.html#a0c36c669f9df7a455354d33163eeaf44">ColorDef::NONE</a>);</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span> </div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        <span class="comment">//这里取得image buffer指针来赋值</span></div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        uint32_t* p_lock = img_outline-&gt;<a class="code hl_function" href="classdl_1_1_vector2.html#a687b604863314d6217a3bebc64baf0ac">GetData</a>();</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span> </div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        <span class="comment">//复制到img_outline</span></div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>        <span class="keywordflow">for</span> (<a class="code hl_struct" href="structdl_1_1_free_type_1_1_span.html">Span</a>&amp; s : spans_outline)</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>        {</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> w = 0; w &lt; s._w; ++w)</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>            {</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>                <span class="keywordtype">size_t</span> y = img_h - 1 - (s._y - rect.<a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#ad1b57a24f237fef757d80483defb854f">_yMin</a>);</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>                <span class="keywordtype">size_t</span> index = y * img_w + s._x - rect.<a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#a9dc0b99ead6121b37e49df9ec487191b">_xMin</a> + w;</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>                p_lock[index] = uint32_t(s._coverage) &lt;&lt; 24 | 0x00ffffff;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>            }</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        }</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        <span class="comment">//复制到img</span></div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        p_lock = img-&gt;GetData();</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        <span class="keywordflow">for</span> (<a class="code hl_struct" href="structdl_1_1_free_type_1_1_span.html">Span</a>&amp; s : spans)</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        {</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> w = 0; w &lt; s._w; ++w)</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>            {</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>                <span class="keywordtype">size_t</span> y = img_h - 1 - (s._y - rect.<a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#ad1b57a24f237fef757d80483defb854f">_yMin</a>);</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>                <span class="keywordtype">size_t</span> index = y * img_w + s._x - rect.<a class="code hl_variable" href="structdl_1_1_free_type_1_1_char_rect.html#a9dc0b99ead6121b37e49df9ec487191b">_xMin</a> + w;</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>                p_lock[index] = uint32_t(s._coverage) &lt;&lt; 24 | 0x00ffffff;</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>            }</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>        }</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>            </div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>        <span class="keywordtype">float</span> bearingX = float(ft_face-&gt;glyph-&gt;metrics.horiBearingX &gt;&gt; 6);</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        <span class="keywordtype">float</span> bearingY = float(ft_face-&gt;glyph-&gt;metrics.horiBearingY &gt;&gt; 6);</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        <span class="keywordtype">float</span> advance = float(ft_face-&gt;glyph-&gt;advance.x &gt;&gt; 6);</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span> </div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span> </div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>        <a class="code hl_struct" href="structdl_1_1_char_image.html">CharImage</a>* ret = <span class="keyword">new</span> <a class="code hl_struct" href="structdl_1_1_char_image.html">CharImage</a>;</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span> </div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        ret-&gt;<a class="code hl_variable" href="structdl_1_1_char_image.html#afe1750b6946cae592be8746ce82ea091">_advance</a> = advance;</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        ret-&gt;<a class="code hl_variable" href="structdl_1_1_char_image.html#a23061223fa5700fe8cecdada8e996599">_bearingX</a> = bearingX;</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        ret-&gt;<a class="code hl_variable" href="structdl_1_1_char_image.html#ac7f9d75f8cb5da2d8c69dc0959d18ee0">_bearingY</a> = bearingY;</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        ret-&gt;<a class="code hl_variable" href="structdl_1_1_char_image.html#a3f388bb2bb1af8fa3da6fca9429d4190">_image</a> = img;</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        ret-&gt;<a class="code hl_variable" href="structdl_1_1_char_image.html#aa6ed3390bb10a3fe63588766d5300883">_imageOutline</a> = img_outline;</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span> </div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>        <span class="keywordflow">return</span> ret;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    }</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span> </div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span> </div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno"><a class="line" href="classdl_1_1_free_type.html#a47cdedd6b3106d447fd7c3650355366c">  273</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classdl_1_1_free_type.html#a47cdedd6b3106d447fd7c3650355366c">GetFontSize</a>()</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    {</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        <span class="keywordflow">return</span> _vecFace.size();</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    }</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span> </div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno"><a class="line" href="classdl_1_1_free_type.html#accbb4c58d5fc9677985edf1c1a8bfa49">  278</a></span>    <a class="code hl_function" href="classdl_1_1_free_type.html#accbb4c58d5fc9677985edf1c1a8bfa49">~FreeType</a>()</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    {</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _vecFace)</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>            FT_Done_Face(iter);</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        FT_Done_FreeType(_library);</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    }</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    FT_Library _library;</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    std::vector&lt;FT_Face&gt; _vecFace;</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>};</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span> </div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span><span class="keyword">extern</span> FreeType* <a class="code hl_variable" href="namespacedl.html#ab19e513041b167f711f459acba69ed9d">g_freetype</a>;</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span> </div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>}</div>
+<div class="ttc" id="aclassdl_1_1_free_type_html"><div class="ttname"><a href="classdl_1_1_free_type.html">dl::FreeType</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00029">dl_free_type.h:30</a></div></div>
+<div class="ttc" id="aclassdl_1_1_free_type_html_a23e2119f01d1c7a33f07f99b9b99fc7a"><div class="ttname"><a href="classdl_1_1_free_type.html#a23e2119f01d1c7a33f07f99b9b99fc7a">dl::FreeType::RasterCallback</a></div><div class="ttdeci">static void RasterCallback(int y, int count, const FT_Span *spans, void *user)</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00046">dl_free_type.h:46</a></div></div>
+<div class="ttc" id="aclassdl_1_1_free_type_html_a37f08d4ed14e563a1c7b22062bc89360"><div class="ttname"><a href="classdl_1_1_free_type.html#a37f08d4ed14e563a1c7b22062bc89360">dl::FreeType::FreeType</a></div><div class="ttdeci">FreeType()</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00087">dl_free_type.h:87</a></div></div>
+<div class="ttc" id="aclassdl_1_1_free_type_html_a47cdedd6b3106d447fd7c3650355366c"><div class="ttname"><a href="classdl_1_1_free_type.html#a47cdedd6b3106d447fd7c3650355366c">dl::FreeType::GetFontSize</a></div><div class="ttdeci">size_t GetFontSize()</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00273">dl_free_type.h:273</a></div></div>
+<div class="ttc" id="aclassdl_1_1_free_type_html_a791acf7cee5e15973972365e0ba49be6"><div class="ttname"><a href="classdl_1_1_free_type.html#a791acf7cee5e15973972365e0ba49be6">dl::FreeType::GetChar</a></div><div class="ttdeci">CharImage * GetChar(const CharInfo &amp;info)</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00120">dl_free_type.h:120</a></div></div>
+<div class="ttc" id="aclassdl_1_1_free_type_html_a84091e6a07507a33a47f03c2c3ea8242"><div class="ttname"><a href="classdl_1_1_free_type.html#a84091e6a07507a33a47f03c2c3ea8242">dl::FreeType::RenderSpans</a></div><div class="ttdeci">void RenderSpans(FT_Library &amp;library, FT_Outline *outline, std::vector&lt; Span &gt; *spans)</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00053">dl_free_type.h:53</a></div></div>
+<div class="ttc" id="aclassdl_1_1_free_type_html_ab00b2fb744f8a3e3f3f7690ea620ffc2"><div class="ttname"><a href="classdl_1_1_free_type.html#ab00b2fb744f8a3e3f3f7690ea620ffc2">dl::FreeType::LoadFace</a></div><div class="ttdeci">size_t LoadFace(std::string_view path_name)</div><div class="ttdoc">加载字体文件，返回编号，-1为失败</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00096">dl_free_type.h:96</a></div></div>
+<div class="ttc" id="aclassdl_1_1_free_type_html_accbb4c58d5fc9677985edf1c1a8bfa49"><div class="ttname"><a href="classdl_1_1_free_type.html#accbb4c58d5fc9677985edf1c1a8bfa49">dl::FreeType::~FreeType</a></div><div class="ttdeci">~FreeType()</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00278">dl_free_type.h:278</a></div></div>
+<div class="ttc" id="aclassdl_1_1_vector2_html"><div class="ttname"><a href="classdl_1_1_vector2.html">dl::Vector2</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__vector2_8h_source.html#l00028">dl_vector2.h:29</a></div></div>
+<div class="ttc" id="aclassdl_1_1_vector2_html_a687b604863314d6217a3bebc64baf0ac"><div class="ttname"><a href="classdl_1_1_vector2.html#a687b604863314d6217a3bebc64baf0ac">dl::Vector2::GetData</a></div><div class="ttdeci">T * GetData()</div><div class="ttdef"><b>Definition:</b> <a href="dl__vector2_8h_source.html#l00113">dl_vector2.h:113</a></div></div>
+<div class="ttc" id="adl__code__cvt_8h_html"><div class="ttname"><a href="dl__code__cvt_8h.html">dl_code_cvt.h</a></div><div class="ttdoc">编码转换</div></div>
+<div class="ttc" id="adl__color_8h_html"><div class="ttname"><a href="dl__color_8h.html">dl_color.h</a></div><div class="ttdoc">颜色</div></div>
+<div class="ttc" id="adl__font_8h_html"><div class="ttname"><a href="dl__font_8h.html">dl_font.h</a></div><div class="ttdoc">字体解析结构</div></div>
+<div class="ttc" id="adl__log_8h_html"><div class="ttname"><a href="dl__log_8h.html">dl_log.h</a></div><div class="ttdoc">日志系统</div></div>
+<div class="ttc" id="adl__log_8h_html_aaf207983271302248f97e3662ef1625e"><div class="ttname"><a href="dl__log_8h.html#aaf207983271302248f97e3662ef1625e">log_msg</a></div><div class="ttdeci">#define log_msg(str,...)</div><div class="ttdef"><b>Definition:</b> <a href="dl__log_8h_source.html#l00187">dl_log.h:187</a></div></div>
+<div class="ttc" id="adl__log_8h_html_ab17d74120c9ad2d6ccb690ae6ddc4498"><div class="ttname"><a href="dl__log_8h.html#ab17d74120c9ad2d6ccb690ae6ddc4498">log_</a></div><div class="ttdeci">#define log_(str,...)</div><div class="ttdef"><b>Definition:</b> <a href="dl__log_8h_source.html#l00183">dl_log.h:183</a></div></div>
+<div class="ttc" id="adl__log_8h_html_ac223c673947ffcfee00ba15e598e7840"><div class="ttname"><a href="dl__log_8h.html#ac223c673947ffcfee00ba15e598e7840">log_err</a></div><div class="ttdeci">#define log_err(str,...)</div><div class="ttdef"><b>Definition:</b> <a href="dl__log_8h_source.html#l00190">dl_log.h:190</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_code_cvt_html_adafbf90172e056e5fd49a60a726dc876"><div class="ttname"><a href="namespacedl_1_1_code_cvt.html#adafbf90172e056e5fd49a60a726dc876">dl::CodeCvt::Utf8ToMultiByte</a></div><div class="ttdeci">std::string Utf8ToMultiByte(std::string_view str, std::string_view code_page=&quot;&quot;)</div><div class="ttdoc">字符串转换：utf8 -&gt; 本地编码</div></div>
+<div class="ttc" id="anamespacedl_1_1_color_def_html_a0c36c669f9df7a455354d33163eeaf44"><div class="ttname"><a href="namespacedl_1_1_color_def.html#a0c36c669f9df7a455354d33163eeaf44">dl::ColorDef::NONE</a></div><div class="ttdeci">constexpr Color NONE</div><div class="ttdef"><b>Definition:</b> <a href="dl__color_8h_source.html#l00248">dl_color.h:248</a></div></div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00016">dl_array2.h:17</a></div></div>
+<div class="ttc" id="anamespacedl_html_aae2169d4732e4c62499669b887d759bc"><div class="ttname"><a href="namespacedl.html#aae2169d4732e4c62499669b887d759bc">dl::createImage</a></div><div class="ttdeci">Image * createImage(const Size &amp;size, const Color &amp;col)</div><div class="ttdoc">创建图像</div></div>
+<div class="ttc" id="anamespacedl_html_ab19e513041b167f711f459acba69ed9d"><div class="ttname"><a href="namespacedl.html#ab19e513041b167f711f459acba69ed9d">dl::g_freetype</a></div><div class="ttdeci">FreeType * g_freetype</div></div>
+<div class="ttc" id="anamespacedl_html_adece4f3bf077e2bd3f1d35a793939184"><div class="ttname"><a href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">dl::log_err0</a></div><div class="ttdeci">void log_err0(std::string_view str, const std::source_location location=std::source_location::current())</div></div>
+<div class="ttc" id="astructdl_1_1_char_image_html"><div class="ttname"><a href="structdl_1_1_char_image.html">dl::CharImage</a></div><div class="ttdoc">字符图像数据</div><div class="ttdef"><b>Definition:</b> <a href="dl__font_8h_source.html#l00048">dl_font.h:49</a></div></div>
+<div class="ttc" id="astructdl_1_1_char_image_html_a23061223fa5700fe8cecdada8e996599"><div class="ttname"><a href="structdl_1_1_char_image.html#a23061223fa5700fe8cecdada8e996599">dl::CharImage::_bearingX</a></div><div class="ttdeci">float _bearingX</div><div class="ttdef"><b>Definition:</b> <a href="dl__font_8h_source.html#l00052">dl_font.h:52</a></div></div>
+<div class="ttc" id="astructdl_1_1_char_image_html_a3f388bb2bb1af8fa3da6fca9429d4190"><div class="ttname"><a href="structdl_1_1_char_image.html#a3f388bb2bb1af8fa3da6fca9429d4190">dl::CharImage::_image</a></div><div class="ttdeci">Image * _image</div><div class="ttdef"><b>Definition:</b> <a href="dl__font_8h_source.html#l00050">dl_font.h:50</a></div></div>
+<div class="ttc" id="astructdl_1_1_char_image_html_aa6ed3390bb10a3fe63588766d5300883"><div class="ttname"><a href="structdl_1_1_char_image.html#aa6ed3390bb10a3fe63588766d5300883">dl::CharImage::_imageOutline</a></div><div class="ttdeci">Image * _imageOutline</div><div class="ttdef"><b>Definition:</b> <a href="dl__font_8h_source.html#l00051">dl_font.h:51</a></div></div>
+<div class="ttc" id="astructdl_1_1_char_image_html_ac7f9d75f8cb5da2d8c69dc0959d18ee0"><div class="ttname"><a href="structdl_1_1_char_image.html#ac7f9d75f8cb5da2d8c69dc0959d18ee0">dl::CharImage::_bearingY</a></div><div class="ttdeci">float _bearingY</div><div class="ttdoc">左侧离 对齐点的距离</div><div class="ttdef"><b>Definition:</b> <a href="dl__font_8h_source.html#l00053">dl_font.h:53</a></div></div>
+<div class="ttc" id="astructdl_1_1_char_image_html_afe1750b6946cae592be8746ce82ea091"><div class="ttname"><a href="structdl_1_1_char_image.html#afe1750b6946cae592be8746ce82ea091">dl::CharImage::_advance</a></div><div class="ttdeci">float _advance</div><div class="ttdoc">顶部到 基线的距离</div><div class="ttdef"><b>Definition:</b> <a href="dl__font_8h_source.html#l00054">dl_font.h:54</a></div></div>
+<div class="ttc" id="astructdl_1_1_char_info_html"><div class="ttname"><a href="structdl_1_1_char_info.html">dl::CharInfo</a></div><div class="ttdoc">字符信息</div><div class="ttdef"><b>Definition:</b> <a href="dl__font_8h_source.html#l00019">dl_font.h:20</a></div></div>
+<div class="ttc" id="astructdl_1_1_char_info_html_a3d83df34973e9b5465d26bd755d96ef5"><div class="ttname"><a href="structdl_1_1_char_info.html#a3d83df34973e9b5465d26bd755d96ef5">dl::CharInfo::_ch</a></div><div class="ttdeci">char32_t _ch</div><div class="ttdef"><b>Definition:</b> <a href="dl__font_8h_source.html#l00022">dl_font.h:22</a></div></div>
+<div class="ttc" id="astructdl_1_1_char_info_html_a777fb04d4e1403a65905ca1af51425ac"><div class="ttname"><a href="structdl_1_1_char_info.html#a777fb04d4e1403a65905ca1af51425ac">dl::CharInfo::_font</a></div><div class="ttdeci">std::size_t _font</div><div class="ttdef"><b>Definition:</b> <a href="dl__font_8h_source.html#l00021">dl_font.h:21</a></div></div>
+<div class="ttc" id="astructdl_1_1_char_info_html_ac4ef43eeb6e98a66154fb7fcc8bbf42e"><div class="ttname"><a href="structdl_1_1_char_info.html#ac4ef43eeb6e98a66154fb7fcc8bbf42e">dl::CharInfo::_outline</a></div><div class="ttdeci">unsigned _outline</div><div class="ttdef"><b>Definition:</b> <a href="dl__font_8h_source.html#l00024">dl_font.h:24</a></div></div>
+<div class="ttc" id="astructdl_1_1_char_info_html_afe7d1eb4c34ea4b3ad849df16b2a7220"><div class="ttname"><a href="structdl_1_1_char_info.html#afe7d1eb4c34ea4b3ad849df16b2a7220">dl::CharInfo::_size</a></div><div class="ttdeci">unsigned _size</div><div class="ttdef"><b>Definition:</b> <a href="dl__font_8h_source.html#l00023">dl_font.h:23</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_char_rect_html"><div class="ttname"><a href="structdl_1_1_free_type_1_1_char_rect.html">dl::FreeType::CharRect</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00063">dl_free_type.h:64</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_char_rect_html_a413d2ccdd4df9e1128251e631a6ad12f"><div class="ttname"><a href="structdl_1_1_free_type_1_1_char_rect.html#a413d2ccdd4df9e1128251e631a6ad12f">dl::FreeType::CharRect::Height</a></div><div class="ttdeci">float Height()</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00084">dl_free_type.h:84</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_char_rect_html_a61f5fc198af85e1f3b05c18e3de2495d"><div class="ttname"><a href="structdl_1_1_free_type_1_1_char_rect.html#a61f5fc198af85e1f3b05c18e3de2495d">dl::FreeType::CharRect::CharRect</a></div><div class="ttdeci">CharRect()</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00070">dl_free_type.h:70</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_char_rect_html_a64352335cf53ee3ea3d81ef4358a2750"><div class="ttname"><a href="structdl_1_1_free_type_1_1_char_rect.html#a64352335cf53ee3ea3d81ef4358a2750">dl::FreeType::CharRect::Width</a></div><div class="ttdeci">float Width()</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00083">dl_free_type.h:83</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_char_rect_html_a64bdaea8d32d84eaea0025209928a345"><div class="ttname"><a href="structdl_1_1_free_type_1_1_char_rect.html#a64bdaea8d32d84eaea0025209928a345">dl::FreeType::CharRect::Include</a></div><div class="ttdeci">void Include(int x, int y)</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00075">dl_free_type.h:75</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_char_rect_html_a7691a453e695474dc1750cb947e3034f"><div class="ttname"><a href="structdl_1_1_free_type_1_1_char_rect.html#a7691a453e695474dc1750cb947e3034f">dl::FreeType::CharRect::CharRect</a></div><div class="ttdeci">CharRect(float left, float top, float right, float bottom)</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00071">dl_free_type.h:71</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_char_rect_html_a78d3163cde7be1c842379102a19bf401"><div class="ttname"><a href="structdl_1_1_free_type_1_1_char_rect.html#a78d3163cde7be1c842379102a19bf401">dl::FreeType::CharRect::_yMax</a></div><div class="ttdeci">float _yMax</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00068">dl_free_type.h:68</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_char_rect_html_a9dc0b99ead6121b37e49df9ec487191b"><div class="ttname"><a href="structdl_1_1_free_type_1_1_char_rect.html#a9dc0b99ead6121b37e49df9ec487191b">dl::FreeType::CharRect::_xMin</a></div><div class="ttdeci">float _xMin</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00065">dl_free_type.h:65</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_char_rect_html_ad1b57a24f237fef757d80483defb854f"><div class="ttname"><a href="structdl_1_1_free_type_1_1_char_rect.html#ad1b57a24f237fef757d80483defb854f">dl::FreeType::CharRect::_yMin</a></div><div class="ttdeci">float _yMin</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00067">dl_free_type.h:67</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_char_rect_html_ad98b39e11e03dc0f1b18fe07918e3701"><div class="ttname"><a href="structdl_1_1_free_type_1_1_char_rect.html#ad98b39e11e03dc0f1b18fe07918e3701">dl::FreeType::CharRect::_xMax</a></div><div class="ttdeci">float _xMax</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00066">dl_free_type.h:66</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_span_html"><div class="ttname"><a href="structdl_1_1_free_type_1_1_span.html">dl::FreeType::Span</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00033">dl_free_type.h:34</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_span_html_a24aa124b594fc3a0926c58099fea0d07"><div class="ttname"><a href="structdl_1_1_free_type_1_1_span.html#a24aa124b594fc3a0926c58099fea0d07">dl::FreeType::Span::Span</a></div><div class="ttdeci">Span(int x, int y, int w, int coverage)</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00041">dl_free_type.h:41</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_span_html_a3055b229e6ed0306ecee8387213e1450"><div class="ttname"><a href="structdl_1_1_free_type_1_1_span.html#a3055b229e6ed0306ecee8387213e1450">dl::FreeType::Span::_x</a></div><div class="ttdeci">int _x</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00035">dl_free_type.h:35</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_span_html_a50576fec677bdf7d74434ae8cabb6820"><div class="ttname"><a href="structdl_1_1_free_type_1_1_span.html#a50576fec677bdf7d74434ae8cabb6820">dl::FreeType::Span::_y</a></div><div class="ttdeci">int _y</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00036">dl_free_type.h:36</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_span_html_a566e4c6ecad436de7c2cdf5026adba7b"><div class="ttname"><a href="structdl_1_1_free_type_1_1_span.html#a566e4c6ecad436de7c2cdf5026adba7b">dl::FreeType::Span::_coverage</a></div><div class="ttdeci">int _coverage</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00038">dl_free_type.h:38</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_span_html_a58234c0f145d7062fd99858f10708ebd"><div class="ttname"><a href="structdl_1_1_free_type_1_1_span.html#a58234c0f145d7062fd99858f10708ebd">dl::FreeType::Span::Span</a></div><div class="ttdeci">Span()</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00040">dl_free_type.h:40</a></div></div>
+<div class="ttc" id="astructdl_1_1_free_type_1_1_span_html_a6121587803c6d16a0543e1450cf17cbb"><div class="ttname"><a href="structdl_1_1_free_type_1_1_span.html#a6121587803c6d16a0543e1450cf17cbb">dl::FreeType::Span::_w</a></div><div class="ttdeci">int _w</div><div class="ttdef"><b>Definition:</b> <a href="dl__free__type_8h_source.html#l00037">dl_free_type.h:37</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+</small></address>
+</body>
+</html>
