@@ -1,6 +1,6 @@
 /**
-* @file		DND.UI.Button.ixx
-* @brief	基于Control的Button实例
+* @file		dl_ui_button_sprite.h
+* @brief	精灵按钮
 *
 *
 * @version	1.0

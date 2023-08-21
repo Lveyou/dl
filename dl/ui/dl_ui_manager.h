@@ -25,7 +25,8 @@
 #include "ui/dl_ui_sprite.h"
 #include "ui/dl_ui_text.h"
 #include "ui/dl_ui_msg_box.h"
-#include "ui/dl_ui_button.h"
+#include "ui/dl_ui_button_sprite.h"
+#include "ui/dl_ui_button_text_color.h"
 #include "io/dl_json.h"
 
 namespace dl::UI

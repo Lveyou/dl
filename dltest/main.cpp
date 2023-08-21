@@ -20,6 +20,7 @@ struct Base
 	gcSprite spr;
 	gcText txt;
 	gcSprite spr_logo;
+	Sprite9* spr9;
 };
 Base* base;
 
@@ -39,6 +40,8 @@ void Init()
 	base->spr_logo = g_factory->CreateSprite("vk_logo");
 	base->spr_logo->SetOrder(0.5f);
 
+	base->spr9 = Sprite9::Create("bg0");
+	
 	g_uiMain = new UIMain;
 
 	Buffer buf = File::GetBuffer("script/test.nut");
@@ -60,6 +63,7 @@ void Run()
 	g_gfx->Triangle({ 400, 10, 0 }, { 10, 500, 0 }, { 750, 550, 0 });
 	g_gfx->TriangleSolid({ 0, 0, 0 }, { 100, 0, 0 }, { 10, 250, 0 });
 
+	base->spr9->Render();
 }
 
 int main()

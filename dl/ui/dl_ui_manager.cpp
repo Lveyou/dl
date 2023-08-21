@@ -365,7 +365,7 @@ void Manager::_reg_locator(json& j, std::string_view name)
 
 	Json::Get(j, "dt", loc._dt);
 	if (Json::Get(j, "layout", layout))
-		loc._layout = Locator::String2Layout(layout);
+		loc._layout = String2Layout(layout);
 	Json::Get(j, "num", loc._num);
 	Json::Get(j, "start", loc._start);
 

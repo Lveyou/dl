@@ -1,0 +1,10 @@
+{
+	"type":	"text",
+	"name": "title",
+	"id": 0,
+	"size": 72,
+	"color": "red",
+	"string": "DNDTest",
+	"o_color": "blue",
+	"anchor": "center"
+}

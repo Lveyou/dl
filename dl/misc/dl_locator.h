@@ -13,6 +13,7 @@
 
 #include "io/dl_log.h"
 #include "math/dl_math.h"
+#include "misc/dl_layout.h"
 
 namespace dl
 {
@@ -20,26 +21,6 @@ namespace dl
 class Locator
 {
 public:
-	//! 布局方式
-	enum class Layout
-	{
-		ROW,	//!< 行
-		COLUMN,	//!< 列
-		DIAGONAL,//!< 斜着
-	};
-
-	static Layout String2Layout(std::string_view str)
-	{
-		if (String::EqualToLower(str, "row"))
-			return Layout::ROW;
-		if (String::EqualToLower(str, "col"))
-			return Layout::COLUMN;
-		if (String::EqualToLower(str, "diag"))
-			return Layout::DIAGONAL;
-		log_err("未知布局格式：{}", str);
-		return Layout::ROW;
-	}
-
 	//! 创建参数
 	struct SL
 	{
@@ -50,15 +31,15 @@ public:
 		SL() :
 			_start{},
 			_dt{ 32, 0 },
-			_layout{ Layout::ROW },
+			_layout{ Layout::X },
 			_num{ 0 }
 		{}
 
 		bool Check()
 		{
-			return (_layout == Layout::ROW && _dt[0])
-				|| (_layout == Layout::COLUMN && _dt[1])
-				|| (_layout == Layout::DIAGONAL && _dt[0] && _dt[1]);
+			return (_layout == Layout::X && _dt[0])
+				|| (_layout == Layout::Y && _dt[1])
+				|| (_layout == Layout::XY && _dt[0] && _dt[1]);
 		}
 	};
 	/**
@@ -82,7 +63,7 @@ public:
 	*/
 	Position Get(const Size& size, const Position& offset = {})
 	{
-		if (_sl._layout == Layout::ROW)
+		if (_sl._layout == Layout::X)
 		{
 			unsigned dx = (Float)size[0] / abs(_sl._dt[0]);
 			++dx;
@@ -99,7 +80,7 @@ public:
 			_x += dx;
 			return ret;
 		}
-		else if (_sl._layout == Layout::COLUMN)
+		else if (_sl._layout == Layout::Y)
 		{
 			unsigned dy = (Float)size[1] / abs(_sl._dt[1]);
 			++dy;
@@ -116,7 +97,7 @@ public:
 			_y += dy;
 			return ret;
 		}
-		else if (_sl._layout == Layout::DIAGONAL)
+		else if (_sl._layout == Layout::XY)
 		{
 			unsigned dx = (Float)size[0] / abs(_sl._dt[0]);
 			unsigned dy = (Float)size[1] / abs(_sl._dt[1]);

@@ -43,10 +43,10 @@ public:
 //大小变化回调函数（创建窗口不会调用）
 static void CallbackFrameBufferResize(GLFWwindow* window, int width, int height)
 {
-	/*g_vk->SetFrameBufferResize();
+	g_vk->SetFrameBufferResize();
 
 	Size size = Math::CastU(Point{ width, height });
-	g_ui->_resize(size);*/
+	g_ui->_resize(size);
 }
 static void CallbackKey(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
@@ -55,7 +55,7 @@ static void CallbackKey(GLFWwindow* window, int key, int scancode, int action, i
 	/*if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
 		glfwSetWindowShouldClose(window, GLFW_TRUE);*/
 	
-	//g_input->_set_key(key, action);
+	g_input->_set_key(key, action);
 }
 static void CallbackChar(GLFWwindow* window, unsigned int codepoint)
 {
@@ -67,9 +67,9 @@ static void CallbackChar(GLFWwindow* window, unsigned int codepoint)
 
 static void CallbackCursorPos(GLFWwindow* window, double xpos, double ypos)
 {
-	/*bool& clear = g_system->GetImp()->_bClearCursorDt;
+	bool& clear = g_system->GetImp()->_bClearCursorDt;
 	g_input->_set_cursor((int)xpos, (int)ypos, clear);
-	clear = false;*/
+	clear = false;
 	//debug_test(format("光标移动：{}, {}", xpos, ypos));
 }
 
@@ -77,7 +77,7 @@ static void CallbackMouseButton(GLFWwindow* window, int button, int action, int 
 {
 	/*if (button == GLFW_MOUSE_BUTTON_RIGHT && action == GLFW_PRESS)
 		popup_menu();*/
-	//g_input->_set_key_mouse(button, action);
+	g_input->_set_key_mouse(button, action);
 }
 
 System::System() :
@@ -135,7 +135,7 @@ void System::Start(const ParamWindow& param)
 	g_factory->_init_path();
 	g_factory->_init_defualt_res();
 	//g_audio->_init_path();
-	//g_ui->_resize(param._size);//初始化ui大小
+	g_ui->_resize(param._size);//初始化ui大小
 	if (_funcInit) _funcInit();//初始化函数
 	g_factory->_save_cache();
 	//-----------------游戏循环-----------------------

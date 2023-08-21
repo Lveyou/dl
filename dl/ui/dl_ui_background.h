@@ -54,7 +54,7 @@ public:
 
 	void Set(gcSprite spr)
 	{
-		assert(_ui._type == Type::NONE);
+		Clear();
 
 		if (!spr->IsOwnCoor())
 		{//为精灵添加一个独立的Coor
@@ -66,9 +66,25 @@ public:
 	}
 	void Set(Sprite9* spr9)
 	{
-		assert(_ui._type == Type::NONE);
+		Clear();
 		_ui._spr9 = spr9;
 		_ui._type = Type::SPRITE9;
+	}
+
+	void Clear()
+	{
+		switch (_ui._type)
+		{
+		case Type::SPRITE:
+			break;
+		case Type::SPRITE9:
+			delete _ui._spr9;
+			_ui._spr9 = nullptr;
+			break;
+		default:
+			break;
+		}
+		_ui._type = Type::NONE;
 	}
 
 	Size GetSize()

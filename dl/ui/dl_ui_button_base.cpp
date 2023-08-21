@@ -33,7 +33,6 @@ void ButtonBase::_update_button()
 			}
 			_state = State::NORMAL;
 		}
-
 	}
 	else
 	{
@@ -43,11 +42,10 @@ void ButtonBase::_update_button()
 			{
 				_clickControl = this;
 				_state = State::DOWN;
-
 			}
 			else
 			{
-				if (_clickControl == NULL)
+				if (_clickControl == nullptr)
 				{
 					_state = State::OVER;
 				}
@@ -56,8 +54,6 @@ void ButtonBase::_update_button()
 					_state = State::NORMAL;
 				}
 			}
-
-
 		}
 		else
 			_state = State::NORMAL;
@@ -108,7 +104,7 @@ void ButtonBase::_update_switch()
 			}
 			else
 			{
-				if (_clickControl == NULL)
+				if (_clickControl == nullptr)
 				{
 					_state = _bOpen ? State::DOWN : State::OVER;
 				}

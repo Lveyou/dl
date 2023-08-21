@@ -1,6 +1,6 @@
 {
 	"type":	"locator",
 	"name": "main",
-	"dt": [32, 0],
-	"layout": "column"
+	"dt": [0, 32],
+	"layout": "y"
 }

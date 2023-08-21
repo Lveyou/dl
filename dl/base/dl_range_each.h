@@ -123,9 +123,10 @@ bool Yes(const C0& container0, const C1& container1, F func)
 }
 
 /**
-* @brief 复制容器
+* @brief 克隆容器到另一个
 * @param[in] tar 目标容器
 * @param[in] src 源容器
+* @note tar会调整至src大小
 */
 template<typename C0, typename C1>
 void Clone(C1& tar, const C0& src)
@@ -138,4 +139,24 @@ void Clone(C1& tar, const C0& src)
 		*iter1 = *iter0;
 	}
 }
+
+/**
+* @brief 复制容器
+* @param[in] tar 目标容器
+* @param[in] src 源容器
+* @note tar不会修改大小
+*/
+template<typename C0, typename C1>
+void Copy(C1& tar, const C0& src)
+{
+	std::size_t num = std::min(tar.size(), src.size());
+	auto iter0 = src.begin();
+	auto iter1 = tar.begin();
+	while (num--)
+	{
+		*iter1 = *iter0;
+	}
+}
+
+
 }

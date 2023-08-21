@@ -20,7 +20,7 @@ public:
 	UIMain()
 	{
 		_panel = g_ui->CreatePanel();
-		_panel->SetPosScale({ 0.5f, 0.5f });
+		_panel->SetPosScale({ 0.5f, 0.1f });
 		_panel->SetLocator("main");
 
 		{
@@ -34,7 +34,7 @@ public:
 			_panel->Add(btn->GetCpt());
 		}
 
-		_btn = g_ui->CreateButtonSpriteDefault();
+		_btn = UI::ButtonTextColor::Create(g_factory->CreateText(0, 64), {}, {});
 		_btn->GetCoor()->SetPosition({ 200,200 });
 		_btn->SetString("button");
 	}
@@ -46,5 +46,5 @@ public:
 	}
 private:
 	UI::Panel* _panel;
-	UI::ButtonSprite* _btn;
+	UI::ButtonTextColor *_btn;
 };
