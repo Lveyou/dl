@@ -110,7 +110,7 @@ std::string to_string(double v)
 		return fmt::format("{:.2f}", v);
 	}
 	else
-		return to_string(v);
+		return std::to_string(v);
 }
 /**
 * @brief byte特化（转为16进制）

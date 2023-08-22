@@ -153,7 +153,7 @@ public:
 		std::vector<std::string_view> all_btn;
 		for (std::size_t i = 0; i < NUM_MSG_BOX_BTN; ++i)
 		{
-			std::string str_name = format("{}_{}", str, i);
+			std::string str_name = fmt::format("{}_{}", str, i);
 			auto str = g_lang->GetCheck("msg_box", str_name);
 			if (!str.has_value())
 			{
