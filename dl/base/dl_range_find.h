@@ -50,7 +50,7 @@ Index2 FirstIndex(const Vector2<T>& container, const V& v)
 			}
 		}
 	}
-	return { -1z, -1z };
+	return { -1_z, -1_z };
 }
 
 }
