@@ -41,6 +41,7 @@ add_subdirectory ("third/squirrel")
 message("------------------其余库以其他形式链接----------")
 message("------------------nlohmann-json json库---------")
 message("------------------stb_image 图像解析库----------")
+message("------------------vld 内存泄漏检测库----------")
 
 message("------------------解析dl-----------------------")
 add_subdirectory ("dl")

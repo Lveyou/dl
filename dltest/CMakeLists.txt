@@ -30,14 +30,25 @@ include_directories(${CMAKE_SOURCE_DIR}/third/fmt/include)
 include_directories(${CMAKE_SOURCE_DIR}/third/json)
 
 # 资源文件夹
-set(DL_RES_PATH ${CMAKE_SOURCE_DIR}/res)
+set(DL_PATH_RES ${CMAKE_SOURCE_DIR}/res)
+# vld资源文件夹
+set(DL_PATH_VLD ${CMAKE_SOURCE_DIR}/third/vld/bin/Win64)
+
 # 目标文件夹
-set(DL_TEST_PATH ${CMAKE_BINARY_DIR}/dltest/${CMAKE_CONFIGURATION_TYPES})
+set(DL_PATH_TEST ${CMAKE_BINARY_DIR}/dltest/${CMAKE_CONFIGURATION_TYPES})
 
 # 复制文件
 add_custom_command(TARGET ${PROJECT_NAME}
     POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory ${DL_RES_PATH} ${DL_TEST_PATH})
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${DL_PATH_RES} ${DL_PATH_TEST})
+if (CMAKE_BUILD_TYPE MATCHES "Debug")
+add_custom_command(TARGET ${PROJECT_NAME}
+    POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${DL_PATH_VLD} ${DL_PATH_TEST})
+add_custom_command(TARGET ${PROJECT_NAME}
+    POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/third/vld/vld.ini ${DL_PATH_TEST})
+endif()
 
     
 install(TARGETS dltest

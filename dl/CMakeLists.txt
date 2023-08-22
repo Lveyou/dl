@@ -27,6 +27,13 @@ if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD 23)
 endif()
 
+if (CMAKE_SYSTEM_NAME MATCHES "Windows")
+# vld
+	include_directories(${CMAKE_SOURCE_DIR}/third/vld/include)
+	target_link_libraries(${PROJECT_NAME} PRIVATE
+		${CMAKE_SOURCE_DIR}/third/vld/lib/Win64/vld.lib)
+endif()
+
 # lz4
 target_link_libraries(${PROJECT_NAME} PRIVATE lz4)
 # fmt
