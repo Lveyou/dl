@@ -2865,7 +2865,7 @@ void VK::_create_gfx()
 	// 顶点缓存
 	for (VertexBuffer& vb : _gfx._arrVB)
 	{
-		vb._num = 1024;
+		vb._num = 10240;
 		CreateVertexBufferCPU<VertexGfx>(vb._num,
 			vb._vertexBuffer, vb._vertexBufferMemory, vb._vertexBufferSize);
 	}
