@@ -81,10 +81,28 @@ public:
 		{
 			float y = (0.64f * sqrt(abs(x)) - 0.8f + std::pow(1.2f, abs(x)) * cos(64 * x)) * sqrt(cos(x));
 			vec.push_back({ x * 200.0f + 400.0f, (1.0f - y) * 200.0f + 400.0f });
-			Dot(vec.back());
+			//Dot(vec.back());
 		}
 
+		// 色带分为6步
+		size_t i = 0;
 		for_couple(vec, [&](const Position3& p0, const Position3& p1) {
+			float cur = (float)i / vec.size() * 6.0f;
+			Color col;
+			if (cur < 1.0f)
+				col = { 1.0f, 0.0f, cur, 1.0f };
+			else if (cur < 2.0f)
+				col = { 2.0f - cur, 0.0f, 1.0f, 1.0f };
+			else if (cur < 3.0f)
+				col = { 0.0f, cur - 2.0f, 1.0f, 1.0f };
+			else if (cur < 4.0f)
+				col = { 0.0f, 1.0f, 4.0f - cur, 1.0f };
+			else if (cur < 5.0f)
+				col = { cur - 4.0f, 1.0f, 0.0f, 1.0f };
+			else
+				col = { 1.0f, 6.0f - cur, 0.0f, 1.0f };
+			_col = col;
+			++i;
 			Line(p0, p1);
 			});
 		
