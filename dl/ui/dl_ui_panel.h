@@ -141,7 +141,7 @@ public:
 	{
 		if (index >= _ele.size())
 		{
-			log_err("越界！");
+			log_err0("越界！");
 			return false;
 		}
 		if (auto cpt = _ele[index]->Get<Cpt::IsOpen>())
@@ -149,7 +149,7 @@ public:
 			return cpt->Call();
 		}
 
-		log_err("对象没有Open组件！");
+		log_err0("对象没有Open组件！");
 		return false;
 	}
 
