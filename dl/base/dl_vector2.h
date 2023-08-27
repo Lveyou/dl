@@ -10,6 +10,7 @@
 * @note		提供行指针，避免乘法计算
 * @note		设计为深拷贝，与std::vector一致
 * @note		访问以y，x
+* @note		注意auto迭代是全部，而不是按行
 */
 #pragma once
 
