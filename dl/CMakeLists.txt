@@ -42,6 +42,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE fmt)
 include_directories(${CMAKE_SOURCE_DIR}/third/json)
 # lunasvg
 target_link_libraries(${PROJECT_NAME} PRIVATE lunasvg)
+# OpenXLSX
+target_link_libraries(${PROJECT_NAME} PRIVATE OpenXLSX::OpenXLSX)
 # glfw
 if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 target_link_libraries(${PROJECT_NAME} PRIVATE glfw)
@@ -73,8 +75,9 @@ endif()
 if (CMAKE_SYSTEM_NAME MATCHES "Windwos")
 target_link_libraries(${PROJECT_NAME} PRIVATE ODE)
 endif()
-
+# squirrel
 target_link_libraries(${PROJECT_NAME} PRIVATE squirrel_static)
+
 
 if (CMAKE_SYSTEM_NAME MATCHES "Android")
 	find_library(log-lib log)

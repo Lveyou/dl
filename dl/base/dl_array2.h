@@ -9,6 +9,7 @@
 *
 * @note		提供行指针，避免乘法计算
 * @note		设计为深拷贝，与std::array一致
+* @note		std::array<std::array<T, W>, H>这种写法，下标访问时会使用imul，所以使用行指针
 */
 #pragma once
 
@@ -20,6 +21,23 @@ template<typename T, size_t W, size_t H>
 class Array2
 {
 public:
+	/**
+	* @brief 返回第j行
+	*/
+	T* operator[](std::size_t j)
+	{
+		assert(j < _ptrLine.size());
+		return _ptrLine[j];
+	}
+	/**
+	* @brief 返回第j行
+	*/
+	const T* operator[](std::size_t j) const
+	{
+		assert(j < _ptrLine.size());
+		return _ptrLine[j];
+	}
+
 	/**
 	* @brief 填充值
 	*/
@@ -69,7 +87,7 @@ public:
 	}
 private:
     std::array<T, W * H> _data;
-    std::array<T*, H> _ptrRow;
+    std::array<T*, H> _ptrLine;
 };
 
 

@@ -79,9 +79,9 @@ constexpr void CheckPositive(const T& a, Args... args)
 }
 
 template<typename ...Args>
-std::array<Size::value_type, sizeof...(Args)> toSize(Args... args, bool check = true)
+std::array<Size::value_type, sizeof...(Args)> toSize(Args... args)//, bool check = true)
 {
-	CheckPositive(args...);
+	//CheckPositive(args...);
 	return toArray<Size::value_type>(args...);
 }
 

@@ -191,7 +191,7 @@ public:
 		log_("{:=^32}", fmt::format("Matrix: {}x{}", M, N));
 		
 		//所有元素
-		std::array<std::array<std::string, N>, M> str_wh;
+		Array2<std::string, N, M> str_wh;
 		for (size_t i = 0; i < M; ++i)
 		{
 			for (size_t j = 0; j < N; ++j)
@@ -200,7 +200,7 @@ public:
 			}
 		}
 		//合并为M行
-		std::array<std::string, M> str_fow = dl::to_string(str_wh);
+		std::array<std::string, M> str_fow = String::FormatString2(str_wh);
 		for (size_t i = 0; i < M; ++i)
 			log(str_fow[i]);
 
