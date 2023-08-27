@@ -21,6 +21,13 @@ struct Base
 	gcText txt;
 	gcSprite spr_logo;
 	Sprite9* spr9;
+	Base():
+		spr9{nullptr}
+	{}
+	~Base()
+	{
+		delete spr9;
+	}
 };
 Base* base;
 
@@ -68,6 +75,12 @@ void Run()
 	base->spr9->Render();
 }
 
+void Release()
+{
+	delete g_uiMain;
+	delete base;
+}
+
 int main()
 {
 	Engine::Init();
@@ -87,12 +100,14 @@ int main()
 	File::CreateDirectory("image/");
 	Image* img = createImageSvg("vulkan-logo.svg", { 800, 600 });
 	saveImage(img, "image/vk_logo.png");
+	delete img;
 
 	g_time->SetFPS(60);
 	g_system->SetFuncInit(Init);
 	g_system->SetFuncRun(Run);
 	g_system->Start();
 
+	Release();
 	Engine::Release();
 	return 0;
 }
