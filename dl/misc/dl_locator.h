@@ -65,7 +65,7 @@ public:
 	{
 		if (_sl._layout == Layout::X)
 		{
-			unsigned dx = (Float)size[0] / abs(_sl._dt[0]);
+			unsigned dx = (Float)size[0] / std::abs(_sl._dt[0]);
 			++dx;
 			if (_sl._num && dx + _x > _sl._num)
 			{//需要换行
@@ -82,7 +82,7 @@ public:
 		}
 		else if (_sl._layout == Layout::Y)
 		{
-			unsigned dy = (Float)size[1] / abs(_sl._dt[1]);
+			unsigned dy = (Float)size[1] / std::abs(_sl._dt[1]);
 			++dy;
 			if (_sl._num && dy + _y > _sl._num)
 			{//需要换行
@@ -99,8 +99,8 @@ public:
 		}
 		else if (_sl._layout == Layout::XY)
 		{
-			unsigned dx = (Float)size[0] / abs(_sl._dt[0]);
-			unsigned dy = (Float)size[1] / abs(_sl._dt[1]);
+			unsigned dx = (Float)size[0] / std::abs(_sl._dt[0]);
+			unsigned dy = (Float)size[1] / std::abs(_sl._dt[1]);
 			Position ret = _sl._start + (_sl._dt * toPosition(_x, _y)) + offset;
 			_x += dx;
 			_y += dy;

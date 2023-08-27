@@ -165,7 +165,7 @@ void Manager::Register(std::string_view json_path)
 	if (key._type == ElementType::UNKNOWN)
 		return;
 
-	key._json = std::string{ json_path };
+	key._json = j;
 	_allReg.push_back(key);
 }
 
@@ -379,13 +379,7 @@ void Manager::RegisterEnd()
 
 	for (RegKey& key : _allReg)
 	{
-		std::ifstream ifs = File::Get(key._json);
-		if (!ifs.is_open())
-		{
-			log_err("json文件并不存在：{}", key._json);
-			return;
-		}
-		json j = json::parse(ifs);
+		json& j = key._json;
 
 		switch (key._type)
 		{

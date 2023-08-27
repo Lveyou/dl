@@ -68,12 +68,13 @@ inline constexpr FloatTime operator""_ft(unsigned long long r)
 	return static_cast<FloatTime>(r);
 }
 
+//! 提前支持标准库写法，不过clang必须带下划线
 #pragma warning(disable:4455)
-inline constexpr std::size_t operator""z(unsigned long long i)
+inline constexpr std::size_t operator""_z(unsigned long long i)
 {
 	return static_cast<std::size_t>(i);
 }
-inline constexpr std::size_t operator""uz(unsigned long long i)
+inline constexpr std::size_t operator""_uz(unsigned long long i)
 {
 	return static_cast<std::size_t>(i);
 }
