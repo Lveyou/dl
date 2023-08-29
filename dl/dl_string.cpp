@@ -121,6 +121,36 @@ std::string GetResName(std::string_view path_root, std::string_view path_name)
 	return name;
 }
 
+std::vector<std::string> FormatString2(const Vector2<std::string>& arr)
+{
+	std::size_t W = arr.GetWidth();
+	std::size_t H = arr.GetHeight();
+
+	//每一列得到一个最大宽度
+	std::vector<size_t> mul_col;
+	mul_col.resize(W);
+	for (size_t j = 0; j < H; ++j)
+	{
+		for (size_t i = 0; i < W; ++i)
+		{
+			if (arr[j][i].size() > mul_col[i])
+				mul_col[i] = arr[j][i].size();
+		}
+	}
+	//合并每行
+	std::vector<std::string> ret;
+	ret.resize(H);
+	for (size_t i = 0; i < W; ++i)
+	{
+		std::string fmt = std::string("{:<") + std::to_string(mul_col[i] + 1) + "}";
+		for (size_t j = 0; j < H; ++j)
+		{
+			ret[j] += fmt::vformat(fmt, fmt::make_format_args(arr[j][i]));
+		}
+	}
+	return ret;
+}
+
 }
 }
 

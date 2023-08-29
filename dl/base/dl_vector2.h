@@ -10,12 +10,12 @@
 * @note		提供行指针，避免乘法计算
 * @note		设计为深拷贝，与std::vector一致
 * @note		访问以y，x
+* @note		注意auto迭代是全部，而不是按行
 */
 #pragma once
 
 #include <cstddef>
 #include <vector>
-#include <span>
 #include <cassert>
 
 #include "dl_type.h"
@@ -57,12 +57,30 @@ public:
 	}
 
 	/**
+	* @brief 调整为指定大小
+	* @note 保留原有值 todo
+	*/
+	void Resize(const Size& size)
+	{
+		assert(_w == 0);
+		_init(size);
+	}
+
+	/**
 	* @brief 返回第j行
 	*/
-	std::span<T> operator[](std::size_t j)
+	T* operator[](std::size_t j)
 	{
 		assert(j < _ptrLine.size());
-		return { _ptrLine[j], _w };
+		return _ptrLine[j];
+	}
+	/**
+	* @brief 返回第j行
+	*/
+	const T* operator[](std::size_t j) const
+	{
+		assert(j < _ptrLine.size());
+		return _ptrLine[j];
 	}
 
 	/**
@@ -94,6 +112,7 @@ public:
 
 	/**
 	* @brief 插入行
+	* @note 会使 y+1
 	*/
 	void PushBack(std::vector<T>& vec)
 	{
@@ -169,8 +188,8 @@ private:
 	void _rebuild_ptr_line(std::size_t h)
 	{
 		_ptrLine.resize(h);
-		for (size_t i = 0; i < _ptrLine.size(); ++i)
-			_ptrLine[i] = _data.data() + i;
+		for (std::size_t i = 0; i < _ptrLine.size(); ++i)
+			_ptrLine[i] = _data.data() + i * _w;
 	}
 };
 

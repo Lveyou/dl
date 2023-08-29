@@ -34,6 +34,7 @@ dl::Image* createImage(std::string_view path_name)
 	Image* ret = new Image(
 		Size{ (unsigned)texWidth, (unsigned)texHeight },
 		(uint32_t*)pixels);
+	stbi_image_free(pixels);
 	return ret;
 }
 

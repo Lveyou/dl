@@ -44,6 +44,10 @@ public:
 		_btn->Update();
 		_btn->Render();
 	}
+	~UIMain()
+	{
+		delete _btn;
+	}
 private:
 	UI::Panel* _panel;
 	UI::ButtonTextColor *_btn;

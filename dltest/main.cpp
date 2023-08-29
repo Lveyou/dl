@@ -10,6 +10,7 @@
 #include <io/dl_file.h>
 #include <script/dl_squirrel.h>
 #include <render/dl_graphics.h>
+#include <io/dl_file_xlsx.h>
 
 #include "ui_main.h"
 
@@ -21,6 +22,13 @@ struct Base
 	gcText txt;
 	gcSprite spr_logo;
 	Sprite9* spr9;
+	Base():
+		spr9{nullptr}
+	{}
+	~Base()
+	{
+		delete spr9;
+	}
 };
 Base* base;
 
@@ -34,7 +42,8 @@ void Init()
 	base->spr = g_factory->CreateSpriteDefault();
 
 	base->txt = g_factory->CreateTextDefault();
-	base->txt->SetFontSize(120);
+	base->txt->SetOutline(0);
+	base->txt->SetFontSize(24);
 	base->txt->SetString("C++ drawing libaray");
 
 	base->spr_logo = g_factory->CreateSprite("vk_logo");
@@ -42,6 +51,20 @@ void Init()
 
 	base->spr9 = Sprite9::Create("bg0");
 	
+	// xlsx
+	Vector2<std::string> vec2;
+	FileXlsx::Read("test.xlsx", vec2);
+
+	std::vector<std::string> vec_str = String::FormatString2(vec2);
+	std::string str;
+	for (auto& iter : vec_str)
+	{
+		str += iter;
+		str += '\n';
+	}
+	base->txt->SetString(str);
+
+
 	g_uiMain = new UIMain;
 
 	Buffer buf = File::GetBuffer("script/test.nut");
@@ -54,6 +77,7 @@ void Run()
 {
 	g_uiMain->Run();
 
+	base->txt->Render();
 	/*base->spr->Render();
 	base->txt->Render();
 	base->spr_logo->Render();*/
@@ -66,6 +90,12 @@ void Run()
 	g_gfx->Love();
 
 	base->spr9->Render();
+}
+
+void Release()
+{
+	delete g_uiMain;
+	delete base;
 }
 
 int main()
@@ -87,12 +117,14 @@ int main()
 	File::CreateDirectory("image/");
 	Image* img = createImageSvg("vulkan-logo.svg", { 800, 600 });
 	saveImage(img, "image/vk_logo.png");
+	delete img;
 
 	g_time->SetFPS(60);
 	g_system->SetFuncInit(Init);
 	g_system->SetFuncRun(Run);
 	g_system->Start();
 
+	Release();
 	Engine::Release();
 	return 0;
 }

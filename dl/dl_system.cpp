@@ -54,7 +54,11 @@ static void CallbackKey(GLFWwindow* window, int key, int scancode, int action, i
 	//mods GLFW_MOD_SHIFT
 	/*if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
 		glfwSetWindowShouldClose(window, GLFW_TRUE);*/
-	
+	if (key < 0)
+	{
+		log_msg0("未知按键消息");
+		return;
+	}
 	g_input->_set_key(key, action);
 }
 static void CallbackChar(GLFWwindow* window, unsigned int codepoint)
