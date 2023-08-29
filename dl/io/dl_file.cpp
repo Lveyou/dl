@@ -232,7 +232,7 @@ time_t File::GetLastWriteTime(std::string_view path_name)
 
 bool File::CheckPathFileModified(std::string_view path_name, std::string_view cache, bool update)
 {
-	log(fmt::format("尝试对文件夹进行改动检查：{}，cache：{}", path_name, cache));
+	log_info("尝试对文件夹进行改动检查：{}，cache：{}", path_name, cache);
 
 
 	constexpr uint32_t VERSION = 0;
@@ -254,7 +254,7 @@ bool File::CheckPathFileModified(std::string_view path_name, std::string_view ca
 		//遍历文件夹所有文件，记录{path_name, write_time}
 		for (auto& iter : mul_file)
 		{
-			log("开始读取文件：" + iter);
+			//log_info("开始读文件：{}", iter);
 
 			//
 			uint32_t crc32 = GetCrc32(iter);

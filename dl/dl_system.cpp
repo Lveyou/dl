@@ -185,7 +185,7 @@ void System::Start(const ParamWindow& param)
 void System::Start(std::string_view json_window, std::string_view json_path)
 {
 	auto fn_load_path = [&](){
-		if (json_window.empty())
+		if (json_path.empty())
 			return;
 		json j = Json::Parse(json_path);
 		if (j.is_null())
@@ -208,7 +208,7 @@ void System::Start(std::string_view json_window, std::string_view json_path)
 	auto fn_load_window = [&]() {
 		if (json_window.empty())
 			return;
-		json j = Json::Parse(json_path);
+		json j = Json::Parse(json_window);
 		if (j.is_null())
 			return;
 		
@@ -218,7 +218,7 @@ void System::Start(std::string_view json_window, std::string_view json_path)
 	};
 
 	fn_load_path(); 
-	fn_load_path();
+	fn_load_window();
 
 	Start(param_window);
 }
