@@ -435,7 +435,7 @@ bool File::Delete(std::string_view path_name, bool all /*= false*/)
 	return all ? remove_all(p) : remove(p);
 }
 
-bool File::SaveBuffer(const Buffer& buf, std::string_view path_name)
+bool File::SaveBuffer(BufferView buf, std::string_view path_name)
 {
 	std::ofstream ofs(CodeCvt::Utf8ToMultiByte(path_name), std::ios::binary);
 	if (!ofs.is_open())

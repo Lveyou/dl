@@ -81,7 +81,7 @@ Buffer GetBuffer(std::ifstream& ifs);
 * @param[in] buf 内存
 * @param[in] path_name 保存路径（文件夹必须存在）
 */
-bool SaveBuffer(const Buffer& buf, std::string_view path_name);
+bool SaveBuffer(BufferView buf, std::string_view path_name);
 
 ///**
 //* @brief 返回文件Blake2b值

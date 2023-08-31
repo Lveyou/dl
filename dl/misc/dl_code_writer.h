@@ -20,7 +20,7 @@ namespace dl
 class CodeWriter
 {
 public:
-	std::string Create(const Vector2<std::string>& vec2)
+	static std::string Create(const Vector2<std::string>& vec2)
 	{
 		enum Index : std::size_t
 		{
@@ -31,10 +31,10 @@ public:
 			E_MAX
 		};
 		// 单值类型
-		constexpr std::array<std::string_view> arr_type_single = {
+		constexpr std::array<std::string_view, 5> arr_type_single = {
 			"int", "unsigned", "float", "double", "string"
 		};
-		constexpr std::array<std::string_view> arr_type_multi = {
+		constexpr std::array<std::string_view, 3> arr_type_multi = {
 			"array", "vector", "map"
 		};
 		assert(vec2.GetWidth() >= E_VALUE);// value列可以没有
@@ -53,25 +53,26 @@ public:
 				ret.push_back('\n');
 			};
 
+		using namespace std::literals;
 		for (std::size_t j = 0; j < vec2.GetHeight(); ++j)
 		{
-			std::string* vec = vec2[j];
-			std::string comment = vec2[E_COMMENT];
-			if (Sub::IsBegin(name, "//"))
+			const std::string* vec = vec2[j];
+			std::string_view comment = vec[E_COMMENT];
+			if (Sub::IsBegin(comment, "//"sv))
 			{// 注释行写入注释 并跳过
 				fn_write_tab();
-				ret.push_back(comment);
+				ret += comment;
 				continue;
 			}
-			std::string type = vec2[E_TYPE];
-			std::string name = vec2[E_NAME];
+			std::string_view type = vec[E_TYPE];
+			std::string_view name = vec[E_NAME];
 
 			// 类型解析
-			if (Sub::IsBegin(type, "struct"))
+			if (Sub::IsBegin(type, "struct"sv))
 			{
 				fn_write_tab();
-				ret.push_back(type);	fn_write_endl();
-				ret.push_back('{');		fn_write_endl();
+				ret += type;	fn_write_endl();
+				ret += '{';		fn_write_endl();
 				++tab_num;
 				continue;
 			}
@@ -79,7 +80,7 @@ public:
 			bool no_value = value_num == 0;// 没有值
 			// 值类型
 			bool is_single = Any::Yes(arr_type_single, [&](std::string_view str) {
-				return Sub::IsBegin(type, str);
+				return Sub::IsBegin<std::string_view>(type, str);
 				});
 			std::string value;	// 值
 			if (no_value)
@@ -110,42 +111,19 @@ public:
 
 				}
 			}
-			= no_value ? "{}" : vec[E_VALUE];
-
-			arr_type_single
-			// 写入类型
-			fn_write_tab();
-			ret.push_back(fmt::format("{}\t{} =\t\t\t{};", type, name, value)); fn_write_endl();
-
-
-			// 基础类型
-			//std::vector<std::string> types;
-			//split(type, ',', types);
-			//if (types.size() == 1)
-			//{// 分割后为1个元素
-			//	// 单值类型
-			//	bool is_single = Any::Yes(arr_type_single, [&](std::string_view str) {
-			//		return str == type;
-			//		});
-			//	if (is_single)
-			//	{
-			//		bool no_value = value_num == 0;
-			//		std::string value = no_value ? "{}" : vec[E_VALUE];
-			//		fn_write_tab();
-			//		ret.push_back(fmt::format("{}\t{} =\t\t\t{};", type, name, value); fn_write_endl();
-			//	}
-			//	else
-			//	{
-			//		fn_write_tab();
-			//		ret.push_back(fmt::format("{}\t{} =\t\t\t{};", type, name, value); fn_write_endl();
-			//	}
-			//}
-			
-			/*for (std::size_t i = 0; i < vec2.GetWidth(); ++i)
+			// 缺省值
+			if (value.empty())
 			{
-
-			}*/
+				if (type == "bool")
+					value = "false";
+				else if(type == "int")
+					value = "0";
+			}
+			// 写入行
+			fn_write_tab();
+			ret += fmt::format("{}\t{} =\t\t\t{};", type, name, value); fn_write_endl();
 		}
+		return ret;
 	}
 };
 

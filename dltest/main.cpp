@@ -11,6 +11,7 @@
 #include <script/dl_squirrel.h>
 #include <render/dl_graphics.h>
 #include <io/dl_file_xlsx.h>
+#include <misc/dl_code_writer.h>
 
 #include "ui_main.h"
 
@@ -55,15 +56,17 @@ void Init()
 	Vector2<std::string> vec2;
 	FileXlsx::Read("test.xlsx", vec2);
 
-	std::vector<std::string> vec_str = String::FormatString2(vec2);
+	/*std::vector<std::string> vec_str = String::FormatString2(vec2);
 	std::string str;
 	for (auto& iter : vec_str)
 	{
 		str += iter;
 		str += '\n';
-	}
-	base->txt->SetString(str);
+	}*/
+	std::string str = CodeWriter::Create(vec2);
+	//base->txt->SetString(str);
 
+	File::SaveBuffer(CreateBufferView(str), "out_code.h");
 
 	g_uiMain = new UIMain;
 
