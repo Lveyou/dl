@@ -53,6 +53,7 @@ public:
 				ret.push_back('\n');
 			};
 
+		bool is_struct = false;
 		using namespace std::literals;
 		for (std::size_t j = 0; j < vec2.GetHeight(); ++j)
 		{
@@ -70,6 +71,11 @@ public:
 			// 类型解析
 			if (Sub::IsBegin(type, "struct"sv))
 			{
+				if (is_struct)
+				{// 上一个结构体
+
+				}
+				//
 				fn_write_tab();
 				ret += type;	fn_write_endl();
 				ret += '{';		fn_write_endl();
