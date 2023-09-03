@@ -36,6 +36,24 @@ constexpr auto Max(const C& container)
 	return ret;
 }
 
+/**
+* @brief 返回容器最大值
+* @param[in] container 操作的容器
+*/
+template<typename C, typename F>
+constexpr auto Max(const C& container, F func)
+{
+	using V = std::decay_t<decltype(container)>;
+	using T = typename V::value_type;
+	using T1 = decltype(func(T{}));
+	T1 ret = std::numeric_limits<T1>::min();
+	for (auto& iter : container)
+	{
+		ret = std::max(ret, func(iter));
+	}
+	return ret;
+}
+
 
 /**
 * @brief 获取容器元素，如果小了，就扩容

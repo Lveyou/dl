@@ -476,7 +476,7 @@ constexpr T Align(T x, T align)
 
 /**
 * @brief 对齐align的倍数
-* @note align必须是2的幂，否则返回0
+* @param[in] align 必须是2的幂，否则返回0
 */
 constexpr unsigned AlignPow2(unsigned x, unsigned align)
 {

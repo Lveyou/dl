@@ -34,6 +34,7 @@ struct Base
 Base* base;
 
 UIMain* g_uiMain;
+CodeWriter::Segment* s;
 
 void Init()
 {
@@ -63,10 +64,9 @@ void Init()
 		str += iter;
 		str += '\n';
 	}*/
-	std::string str = CodeWriter::Create(vec2);
+	s = CodeWriter::Create(vec2);
+	s->Output("out_code.h");
 	//base->txt->SetString(str);
-
-	File::SaveBuffer(CreateBufferView(str), "out_code.h");
 
 	g_uiMain = new UIMain;
 
@@ -97,6 +97,7 @@ void Run()
 
 void Release()
 {
+	delete s;
 	delete g_uiMain;
 	delete base;
 }
