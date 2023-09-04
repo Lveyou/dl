@@ -58,7 +58,7 @@ inline void ReplaceType(std::string& str)
 // 变量
 struct Variable
 {
-	VariableType _typeVariable;// 容器类型
+	VariableType _typeVariable;// 变量类型
 	std::string _type;// 类型 map<int, int>
 	std::string _name;// 变量名 a
 	std::string _comment;// 注释
@@ -138,8 +138,7 @@ struct Segment
 			s.FormatVariable();
 			for (Variable& v : s._allVariable)
 			{
-				for (std::size_t i = 0; i < tab_num; ++i)
-					str += '\t';
+				fn_write_tab();
 				//
 				if (v._typeVariable == VariableType::BASE)
 				{
@@ -147,6 +146,11 @@ struct Segment
 						str += fmt::format("{}{};", v._type, v._name);
 					else
 						str += fmt::format("{}{}= {};", v._type, v._name, v._value);
+					if (!v._comment.empty())
+					{
+						str += "// ";
+						str += v._comment;
+					}
 				}
 				else if (v._typeVariable == VariableType::USER
 					|| v._typeVariable == VariableType::ARRAY
