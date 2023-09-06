@@ -42,6 +42,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE fmt)
 include_directories(${CMAKE_SOURCE_DIR}/third/json)
 # lunasvg
 target_link_libraries(${PROJECT_NAME} PRIVATE lunasvg)
+# libwebp
+target_link_libraries(${PROJECT_NAME} PRIVATE webp)
 # OpenXLSX
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenXLSX::OpenXLSX)
 # glfw
@@ -98,6 +100,8 @@ install(FILES ${INCLUDE_LIST_IO} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/
 install(FILES ${INCLUDE_LIST_MATH} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/math)
 install(FILES ${INCLUDE_LIST_MEMORY} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/memory)
 install(FILES ${INCLUDE_LIST_RENDER} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/render)
+
+install(FILES ${CMAKE_SOURCE_DIR}/third/json/json.hpp DESTINATION ${CMAKE_INSTALL_PREFIX}/include/)
 
 # 复制
 install(FILES ${CMAKE_SOURCE_DIR}/third/vld/lib/Win64/vld.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)

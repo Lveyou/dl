@@ -5,10 +5,12 @@
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include <stb_image_write.h>
 #include <lunasvg.h>
+#include <webp/decode.h>
 
 #include "base/dl_color.h"
 #include "dl_align.h"
 #include "math/dl_math.h"
+#include "io/dl_file.h"
 
 namespace dl
 {
@@ -55,6 +57,56 @@ Image* createImageSvg(std::string_view path_name, const Size& size)
 	}
 	bitmap.convertToRGBA();
 	Image* ret = new Image(size, (uint32_t*)bitmap.data());
+	return ret;
+}
+
+Image* createImageWebp(std::string_view path_name)
+{
+	Buffer buf = File::GetBuffer(path_name);
+	if (buf.empty())
+		return nullptr;
+
+	WebPDecoderConfig config;
+	if (WebPInitDecoderConfig(&config) == 0)
+	{
+		log_err("webp：InitDecoderConfig失败：{}", path_name);
+		return nullptr;
+	}
+	if (WebPGetFeatures((uint8_t*)buf.data(), buf.size(), &config.input) != VP8_STATUS_OK)
+	{
+		log_err("webp：GetFeatures失败：{}", path_name);
+		return nullptr;
+	}
+	if (config.input.width == 0 || config.input.height == 0) 
+	{
+		log_err("webp：宽高某值为0：{}", path_name);
+		return nullptr;
+	}
+
+	config.output.colorspace = config.input.has_alpha ? MODE_rgbA : MODE_RGB;
+	//_renderFormat = config.input.has_alpha ? Texture2D::PixelFormat::RGBA8888 : Texture2D::PixelFormat::RGB888;
+	int w = config.input.width;
+	int h = config.input.height;
+
+	//we ask webp to give data with premultiplied alpha
+	//_hasPremultipliedAlpha = (config.input.has_alpha != 0);
+
+	//_dataLen = _width * _height * (config.input.has_alpha ? 4 : 3);
+	//_data = static_cast<unsigned char*>(malloc(_dataLen * sizeof(unsigned char)));
+
+	Image* ret = new Image(toSize(w, h));
+
+	config.output.u.RGBA.rgba = (uint8_t*)ret->GetData();
+	config.output.u.RGBA.stride = w * (config.input.has_alpha ? 4 : 3);
+	config.output.u.RGBA.size = ret->GetSizeByte();
+	config.output.is_external_memory = 1;
+
+	if (WebPDecode((uint8_t*)buf.data(), buf.size(), &config) != VP8_STATUS_OK)
+	{
+		delete ret;
+		return nullptr;
+	}
+
 	return ret;
 }
 

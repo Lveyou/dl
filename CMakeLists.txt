@@ -13,6 +13,8 @@ add_subdirectory ("third/fmt")
 
 message("------------------lunasvg svg格式库-----------")
 add_subdirectory ("third/lunasvg")
+message("------------------libwebp webp格式库-----------")
+add_subdirectory ("third/libwebp")
 message("------------------OpenXLSX xlsx格式库-----------")
 add_subdirectory ("third/OpenXLSX")
 
