@@ -65,21 +65,28 @@ Image* createImageWebp(std::string_view path_name)
 	Buffer buf = File::GetBuffer(path_name);
 	if (buf.empty())
 		return nullptr;
+	Image* ret = createImageWebp(buf);
+	if(!ret)
+		log_err("webp：解析失败：{}", path_name);
+	return ret;
+}
 
+Image* createImageWebp(BufferView buf)
+{
 	WebPDecoderConfig config;
 	if (WebPInitDecoderConfig(&config) == 0)
 	{
-		log_err("webp：InitDecoderConfig失败：{}", path_name);
+		log_err("webp：InitDecoderConfig失败！");
 		return nullptr;
 	}
 	if (WebPGetFeatures((uint8_t*)buf.data(), buf.size(), &config.input) != VP8_STATUS_OK)
 	{
-		log_err("webp：GetFeatures失败：{}", path_name);
+		log_err("webp：GetFeatures失败！");
 		return nullptr;
 	}
-	if (config.input.width == 0 || config.input.height == 0) 
+	if (config.input.width == 0 || config.input.height == 0)
 	{
-		log_err("webp：宽高某值为0：{}", path_name);
+		log_err("webp：宽高某值为0！");
 		return nullptr;
 	}
 
@@ -97,12 +104,13 @@ Image* createImageWebp(std::string_view path_name)
 	Image* ret = new Image(toSize(w, h));
 
 	config.output.u.RGBA.rgba = (uint8_t*)ret->GetData();
-	config.output.u.RGBA.stride = w * (config.input.has_alpha ? 4 : 3);
+	config.output.u.RGBA.stride = 4;// w* (config.input.has_alpha ? 4 : 3);
 	config.output.u.RGBA.size = ret->GetSizeByte();
 	config.output.is_external_memory = 1;
 
 	if (WebPDecode((uint8_t*)buf.data(), buf.size(), &config) != VP8_STATUS_OK)
 	{
+		log_err("webp：Decode失败！");
 		delete ret;
 		return nullptr;
 	}

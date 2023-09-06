@@ -41,6 +41,14 @@ namespace dl::File
 void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 	std::string_view regex = "", bool recursion = true);
 
+/**
+* @brief 遍历文件夹所有文件，按目录分组
+* @param[in] path 路径
+* @param[out] ret 返回的目录
+* @param[in] recursion 递归文件夹
+*/
+void GetPathDirectoryAll(std::string_view path, std::vector<std::string>& ret,
+	std::string_view regex = "", bool recursion = true);
 
 /**
 * @brief 打开一个文件（只读），可能从压缩包内读取
