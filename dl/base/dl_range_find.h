@@ -53,4 +53,23 @@ Index2 FirstIndex(const Vector2<T>& container, const V& v)
 	return { -1_z, -1_z };
 }
 
+/**
+* @brief find，返回指针
+* @note 失败返回nullptr
+*/
+template<typename C, typename F>
+auto FirstYes(C& container, F func)
+{
+	for (auto& iter : container)
+	{
+		if (func(iter))
+		{
+			return &iter;
+		}
+	}
+	using V = std::decay_t<decltype(container)>;
+	using T = typename V::value_type;
+	return (T*)nullptr;
+}
+
 }
