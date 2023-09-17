@@ -77,7 +77,7 @@ void Segment::Output(std::string_view path_name)
 				if (v._value.empty())
 					str += fmt::format("{}{};", v._type, v._name);
 				else
-					str += fmt::format("{}{}= {};", v._type, v._name, v._value);
+					str += fmt::format("{}{}= {}; // {}", v._type, v._name, v._value, v._comment);
 			}
 			else if (v._typeVariable == VariableType::USER
 				|| v._typeVariable == VariableType::ARRAY
@@ -88,7 +88,7 @@ void Segment::Output(std::string_view path_name)
 					init_list = "{}";
 				else
 					init_list = fmt::format("{{ {} }}", v._value);
-				str += fmt::format("{}{}= {};", v._type, v._name, init_list);
+				str += fmt::format("{}{}= {}; // {}", v._type, v._name, init_list, v._comment);
 			}
 			else if (v._typeVariable == VariableType::PAIR)
 			{
@@ -103,7 +103,7 @@ void Segment::Output(std::string_view path_name)
 					init_list += "}, ";
 				}
 				init_list += "};";
-				str += fmt::format("{}{}= {};", v._type, v._name, init_list);
+				str += fmt::format("{}{}= {}; // {}", v._type, v._name, init_list, v._comment);
 			}
 			else
 				assert(0);
@@ -157,7 +157,7 @@ void Segment::Output(std::string_view path_name)
 		// 逐变量生成解析代码
 		for (Struct& s : _allStruct)
 		{
-			tab(); str += fmt::format("//{:-^24}", s._comment);	endl();
+			tab(); str += fmt::format("//{:-^64}", s._comment);	endl();
 			if (s._name == "//")
 			{// 注释行
 				tab();	str += s._value;	endl();

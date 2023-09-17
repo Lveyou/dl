@@ -59,7 +59,7 @@ inline void ReplaceType(std::string& str)
 // 变量
 struct Variable
 {
-	VariableType _typeVariable;// 容器类型
+	VariableType _typeVariable;// 变量类型
 	std::string _type;// 类型 map<int, int>
 	std::string _name;// 变量名 a
 	std::string _comment;// 注释
@@ -107,13 +107,3 @@ struct Segment
 Segment* Create(const Vector2<std::string>& vec2);
 
 }
-
-
-//// 缺省值
-		//if (value.empty())
-		//{
-		//	if (type == "bool")
-		//		value = "false";
-		//	else if (type == "int")
-		//		value = "0";
-		//}

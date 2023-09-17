@@ -123,6 +123,10 @@ int main()
 	saveImage(img, "image/vk_logo.png");
 	delete img;
 
+	//Image* img1 = createImageWebp("man.webp");
+	//saveImage(img1, "image/man.png");
+	//delete img1;
+
 	g_time->SetFPS(60);
 	g_system->SetFuncInit(Init);
 	g_system->SetFuncRun(Run);
