@@ -104,7 +104,7 @@ Image* createImageWebp(BufferView buf)
 	Image* ret = new Image(toSize(w, h));
 
 	config.output.u.RGBA.rgba = (uint8_t*)ret->GetData();
-	config.output.u.RGBA.stride = 4;// w* (config.input.has_alpha ? 4 : 3);
+	config.output.u.RGBA.stride = w * 4;// w* (config.input.has_alpha ? 4 : 3);
 	config.output.u.RGBA.size = ret->GetSizeByte();
 	config.output.is_external_memory = 1;
 
