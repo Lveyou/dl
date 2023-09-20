@@ -11,6 +11,8 @@
 * @note		避免使用std::any，以完全掌控性能
 * @note		如果没有组件需求，直接使用vector<any>即可
 * @note		组件仅仅是{AnyType，VectorAny}的组合
+* 
+* @note		命名缩写规范：ele表示多个Components、cpt表示Components、comp表示单个组件
 */
 #pragma once
 
@@ -94,6 +96,14 @@ public:
 		}
 		else
 			return nullptr;
+	}
+
+	/**
+	* @brief 返回类型id
+	*/
+	std::type_index GetId()
+	{
+		return _id;
 	}
 
 	std::string GetName()
@@ -209,6 +219,12 @@ public:
 	template <typename T>
 	T* Get(size_t index = 0) { return _vec.Get<T>(index); }
 
+	//! 返回自身
+	AnyType GetSelf()
+	{
+		return _any;
+	}
+
 	/**
 		* @brief 添加一个任意对象
 		* @param[in] any
@@ -226,26 +242,42 @@ public:
 	VectorAny& GetVectorAny() { return _vec; }
 
 private:
-	AnyType _any;
 	VectorAny _vec;
+	AnyType _any;
+	std::string _name;
 };
 
 namespace Cpt
 {
 	/**
-	  * @brief 从vector<Components*>返回指定类型的所有元素
+	* @brief 从vector<Components*>返回指定类型的所有组件
 	*/
 	template<typename T>
-	std::vector<T*> Get(std::vector<Components*>& vec)
+	std::vector<T*> GetComp(std::vector<Components*>& vec)
 	{
 		std::vector<T*> ret;
-		for (Components* cpts : vec)
+		for (Components* cpt : vec)
 		{
-			VectorAny& vec_any = cpts->GetVectorAny();
+			VectorAny& vec_any = cpt->GetVectorAny();
 			std::vector<T*> mul = vec_any.GetMulti<T>();
 			ret.insert(ret.end(), mul.begin(), mul.end());
 		}
 		return ret;
+	}
+
+	/**
+	* @brief 从vector<Components*>返回指定类型的第一个元素
+	*/
+	template<typename T>
+	T* GetFirst(std::vector<Components*>& vec)
+	{
+		for (Components* cpt : vec)
+		{
+			T* p = cpt->GetSelf().Cast<T>();
+			if (p)
+				return p;
+		}
+		return nullptr;
 	}
 
 	

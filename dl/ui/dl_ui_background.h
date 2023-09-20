@@ -14,7 +14,7 @@
 #include "render/dl_sprite.h"
 #include "render/dl_sprite9.h"
 
-namespace dl
+namespace dl::UI
 {
 //! 绘图背景
 class Background

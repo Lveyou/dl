@@ -21,13 +21,14 @@
 #include "base/dl_tree.h"
 #include "dl_ui_background.h"
 #include "render/dl_factory.h"
+#include "io/dl_json.h"
 #include "ui/dl_ui_panel.h"
 #include "ui/dl_ui_sprite.h"
 #include "ui/dl_ui_text.h"
 #include "ui/dl_ui_msg_box.h"
 #include "ui/dl_ui_button_sprite.h"
 #include "ui/dl_ui_button_text_color.h"
-#include "io/dl_json.h"
+#include "ui/dl_ui_list_box.h"
 
 namespace dl::UI
 {
@@ -136,6 +137,21 @@ public:
 			(*node)->_refresh_lang();
 		}
 	}
+
+	/**
+	* @brief Components克隆
+	* @note 由于类型信息丢失，只能枚举克隆
+	*/
+	Components* CloneCpt(Components* cpt)
+	{
+		if (auto p = cpt->Cast<UI::Text>())
+			return p->Clone()->GetCpt();
+		if (auto p = cpt->Cast<UI::ButtonSprite>())
+			return p->Clone()->GetCpt();
+		assert(0);
+		return nullptr;
+	}
+
 	/**
 	* @brief 绘制调试信息
 	*/

@@ -94,7 +94,7 @@ bool Sprite::IsPickup()
 	{
 		return false;
 	}*/
-	//鼠标转换到自己坐标系
+	// 鼠标转换到自己坐标系
 	Position pos = _coor ? _coor->WorldToThis(toPosition(g_input->GetCursorPosition())) 
 		: toPosition(g_input->GetCursorPosition());
 	return Math::IsDotInTriangle(pos, Align::GetQuadTriangle0(_quad))

@@ -6,10 +6,10 @@
 namespace dl::UI
 {
 
-void Panel::Add(Components* cpts)
+void Panel::Add(Components* cpt)
 {
 	//ElementData组件处理
-	Cpt::ElementData* ele_data = cpts->Get<Cpt::ElementData>();
+	Cpt::ElementData* ele_data = cpt->Get<Cpt::ElementData>();
 
 	Position offset{};
 	if (ele_data)
@@ -18,11 +18,11 @@ void Panel::Add(Components* cpts)
 	}
 
 	//组件处理
-	for (AnyType& iter : cpts->GetVectorAny())
+	for (AnyType& iter : cpt->GetVectorAny())
 	{
-		if (auto cpt = iter.Cast<Cpt::GetCoor>())
+		if (auto comp = iter.Cast<Cpt::GetCoor>())
 		{
-			Coor* coor = cpt->Call();
+			Coor* coor = comp->Call();
 			coor->SetParent(_coor);
 			if (ele_data)
 			{
@@ -39,13 +39,13 @@ void Panel::Add(Components* cpts)
 			//else
 			//	coor->SetPosition(_locator.Get() + offset);
 		}
-		else if (auto cpt = iter.Cast<Cpt::SetOrder>())
+		else if (auto comp = iter.Cast<Cpt::SetOrder>())
 		{
-			cpt->Call(_order);
+			comp->Call(_order);
 		}
-		else if (auto cpt = iter.Cast<Panel*>())
+		else if (auto comp = iter.Cast<Panel*>())
 		{
-			*cpt = this;
+			*comp = this;
 		}
 	}
 
@@ -58,7 +58,7 @@ void Panel::Add(Components* cpts)
 
 
 
-	_ele.push_back(cpts);
+	_ele.push_back(cpt);
 }
 
 void Panel::Add(std::string_view json_path)
@@ -97,6 +97,29 @@ void Panel::Add(std::string_view json_path)
 	}
 }
 
+Panel* Panel::Clone()
+{
+	Panel* ret = g_ui->CreatePanel(_node->_parent->_v);
+
+	NTree<Panel*>::Node* node = ret->_node;
+
+	*ret = *this;
+
+	ret->_coor = Coor::Create();
+	ret->_node = node;
+	ret->_bg = _bg->Clone();
+
+	for (Panel* panel : _child)
+	{
+		ret->_child.push_back(panel->Clone());
+	}
+	for (Components* cpt : _ele)
+	{
+		ret->_ele.push_back(g_ui->CloneCpt(cpt));
+	}
+	return ret;
+}
+
 void Panel::SetLocator(std::string_view name)
 {
 	SetLocator(g_ui->CreateLocator(name));
@@ -111,24 +134,24 @@ void Panel::Update()
 
 		_refresh_pos((*_node->_parent)->GetSize());
 	}
-	for (Components* comps : _ele)
+	for (Components* cpt : _ele)
 	{
-		Cpt::Update* cpt = comps->Get<Cpt::Update>();
-		if(!cpt)
+		Cpt::Update* comp = cpt->Get<Cpt::Update>();
+		if(!comp)
 			continue;
-		cpt->Call();
+		comp->Call();
 
 		//如果自己是radio且打开，则将其它radio变为非open
-		if (UI::ButtonBase* c = comps->Cast<UI::ButtonBase>())
+		if (UI::ButtonBase* c = cpt->Cast<UI::ButtonBase>())
 		{
 			if (c->GetMode() == UI::ButtonBase::Mode::RADIO
 				&& c->IsOpen())
 			{
-				for (Components* comps1 : _ele)
+				for (Components* cpt1 : _ele)
 				{
-					if (comps1 != comps)
+					if (cpt1 != cpt)
 					{
-						UI::ButtonBase* c1 = comps1->Cast<UI::ButtonBase>();
+						UI::ButtonBase* c1 = cpt1->Cast<UI::ButtonBase>();
 						if (c1 && c1->GetMode() == UI::ButtonBase::Mode::RADIO)
 						{
 							c1->SetOpen(false);
@@ -148,12 +171,12 @@ void Panel::Render()
 			_bg->_spr->Render();
 		}*/
 
-	for (Components* comps : _ele)
+	for (Components* cpt : _ele)
 	{
-		Cpt::Render* cpt = comps->Get<Cpt::Render>();
-		if (!cpt)
+		Cpt::Render* comp = cpt->Get<Cpt::Render>();
+		if (!comp)
 			continue;
-		cpt->Call();
+		comp->Call();
 	}
 }
 

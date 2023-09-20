@@ -59,12 +59,17 @@ public:
 	/**
 	* @brief 添加一个Element
 	*/
-	void Add(Components* cpts);
+	void Add(Components* cpt);
 
 	/**
 	* @brief 添加多个Element，通过json文件
 	*/
 	void Add(std::string_view json_path);
+
+	/**
+	* @brief 克隆
+	*/
+	Panel* Clone();
 
 	/**
 	* @brief 设置 像素位置
@@ -96,6 +101,15 @@ public:
 		_bNeedRefreshLocator = true;
 	}
 	void SetLocator(std::string_view name);
+
+	/**
+	* @brief 设置order
+	* @note 创建panel会自动设置，也可以手动指定
+	*/
+	void SetOrder(float order)
+	{
+		_order = order;
+	}
 
 	/**
 	* @brief 执行逻辑
@@ -164,6 +178,32 @@ public:
 			return _bg->GetSize();
 		}
 		return _locator.GetSize();
+	}
+
+	Position GetPosition()
+	{
+		return _coor->GetPosition();
+	}
+
+	//! 返回第一个text
+	UI::Text* GetText()
+	{
+		//Cpt::Get(_ele)
+		return nullptr;
+	}
+
+	//! 是否被鼠标选中
+	bool IsPickup()
+	{
+		for (Components* cpt : _ele)
+		{
+			Cpt::IsPickup* comp = cpt->Get<Cpt::IsPickup>();
+			if (!comp)
+				continue;
+			if (comp->Call())
+				return true;
+		}
+		return false;
 	}
 
 	void SetBackgroundSize(const Size& size)

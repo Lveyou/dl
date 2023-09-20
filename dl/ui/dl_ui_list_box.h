@@ -9,20 +9,9 @@
 *
 * @note		
 */
+#pragma once
 
-export module DND.UI.ListBox;
-
-import DND.Std;
-import DND.Type;
-import DND.Algorithm;
-import DND.Sprite;
-import DND.Text;
-import DND.Coor;
-import DND.Component;
-import DND.Background;
-import DND.Math;
-
-export namespace dnd::UI
+namespace dl::UI
 {
 
 //! ui列表框
@@ -32,70 +21,61 @@ public:
 	/**
 	* @brief 创建列表框
 	* @param[in] bg 背景
-	* @param[in] spr_item 单项背景
-	* @param[in] txt_item 单项文本
-	* @param[in] spr_over 鼠标经过精灵
-	* @param[in] spr_select 选中精灵
-	* @note 
+	* @param[in] panel 元素模板
+	* @note 背景用于裁剪
 	*/
-	static ListBox* Create(Background* bg,
-		gcSprite spr_item, gcText txt_item,
-		gcSprite spr_over, gcSprite spr_select)
+	static ListBox* Create(Background* bg, Panel* item)
 	{
 		ListBox* ret = new ListBox;
 		ret->_bg = bg;
-		ret->_item._spr = spr_item;
-		ret->_item._txt = txt_item;
-		ret->_sprOver = spr_over;
-		ret->_sprSelect = spr_select;
-	
-		ret->_sprOver->AddCoor()->SetParent(ret->_bg->GetCoor());
-		ret->_sprSelect->AddCoor()->SetParent(ret->_bg->GetCoor());
+		ret->_item = item;
 
 		ret->SetOrder(Z_DEFAULT_UI);
 
-		ret->_cptElemData._hv = Align::HV::LT;
-		ret->_cptElemData._size = toVector2(ret->_bg->GetSize());
+		ret->_cptElemData._hv = Align::LT;
+		ret->_cptElemData._size = toPosition(ret->_bg->GetSize());
 		return ret;
 	}
 
-	void Run(const LogicType& lt)
+	void Update()
 	{
-		if (lt.IsUpdate())
+
+	}
+
+	void Render()
+	{
+		//
+		_bg->Render();
+
+		//光标选中
+		for (Panel* panel : _allItem)
 		{
-			
+			if (panel->IsPickup())
+			{
+				/*_sprOver->GetCoor()->SetPosition(panel->GetPosition());
+				_sprOver->Render();*/
+				break;
+			}
 		}
 
-		if (lt.IsRender())
+		for (Panel* panel : _allItem)
 		{
-			//
-			_bg->Render();
-
-			//光标选中
-			for (Item& item : _allItem)
-			{
-				if (item._spr->IsPickup())
-				{
-					_sprOver->GetCoor()->SetPosition(item._txt->GetCoor()->GetPosition());
-					_sprOver->Render();
-					break;
-				}
-			}
-
-			for (Item& item : _allItem)
-			{
-				item._spr->Render();
-				item._txt->Render();
-			}
-
-			//选中
-			if (_cur < _allItem.size())
-			{
-				Item& item = _allItem[_cur];
-				_sprSelect->GetCoor()->SetPosition(item._txt->GetCoor()->GetPosition());
-				_sprSelect->Render();
-			}
+			panel->Render();
 		}
+
+		//选中
+		if (_cur < _allItem.size())
+		{
+			Panel* panel = _allItem[_cur];
+			/*_sprSelect->GetCoor()->SetPosition(panel->GetPosition());
+			_sprSelect->Render();*/
+		}
+	}
+
+	Panel* PushBackItem()
+	{
+		_allItem.push_back(_item->Clone());
+		return _allItem.back();
 	}
 
 	bool IsPickup()
@@ -107,13 +87,12 @@ public:
 	void SetOrder(float order)
 	{
 		_bg->SetOrder(order);
-		_sprOver->SetOrder(Math::OffsetOrder(order, 0, 0, -2));
-		for (Item& item : _allItem)
+		//_sprOver->SetOrder(Math::OffsetOrder(order, 0, 0, -2));
+		for (Panel* panel : _allItem)
 		{
-			item._spr->SetOrder(Math::OffsetOrder(order, 0, 0, -1));
-			item._txt->SetOrder(Math::OffsetOrder(order, 0, 0, -3));
+			panel->SetOrder(Math::OffsetOrder(order, 0, 0, -1));
 		}
-		_sprSelect->SetOrder(Math::OffsetOrder(order, 0, 0, -4));
+		//_sprSelect->SetOrder(Math::OffsetOrder(order, 0, 0, -4));
 	}
 
 	Coor* GetCoor() { return _bg->GetCoor(); }
@@ -127,27 +106,23 @@ public:
 private:
 	ListBox():
 		_cpt{this},
-		_cur(-1)
+		_bg{nullptr},
+		_cur{-1_zu}
 	{
 		_init_cpt();
 	}
 
+	Coor* _coor;
+	std::vector<Panel*> _allItem;
+	Panel* _item; // 模板
 	Background* _bg;
-	struct Item
-	{
-		gcSprite _spr;
-		gcText _txt;
-	};
-	vector<Item> _allItem;
-	Item _item;
-	gcSprite _sprOver;
-	gcSprite _sprSelect;
 	size_t _cur;
 
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;
 	Cpt::SetOrder _cptSetOrder;
-	Cpt::Run _cptRun;
+	Cpt::Update _cptUpdate;
+	Cpt::Render _cptRender;
 	Cpt::GetCoor _cptGetCoor;
 	Cpt::ElementData _cptElemData;
 
@@ -157,12 +132,14 @@ private:
 	{
 		_cptDeleteThis = std::bind(&ListBox::_delete_this, this);
 		_cptSetOrder = std::bind(&ListBox::SetOrder, this, std::placeholders::_1);
-		_cptRun = std::bind(&ListBox::Run, this, std::placeholders::_1);
+		_cptUpdate = std::bind(&ListBox::Update, this);
+		_cptRender = std::bind(&ListBox::Render, this);
 		_cptGetCoor = std::bind(&ListBox::GetCoor, this);
 
 		_cpt.PushBack(&_cptDeleteThis);
 		_cpt.PushBack(&_cptSetOrder);
-		_cpt.PushBack(&_cptRun);
+		_cpt.PushBack(&_cptUpdate);
+		_cpt.PushBack(&_cptRender);
 		_cpt.PushBack(&_cptGetCoor); 
 		
 		_cpt.PushBack(&_cptElemData);
