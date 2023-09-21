@@ -123,8 +123,14 @@ private:
 	Cpt::GetCoor _cptGetCoor;
 	Cpt::Lang _cptLang;
 	Cpt::ElementData _cptElemData;
+	Cpt::Clone _cptClone;
 
 	void _delete_this() { delete this; } 
+
+	Components* _clone()
+	{
+		return Clone()->GetCpt();
+	}
 
 	void _init_cpt()
 	{
@@ -133,12 +139,15 @@ private:
 		_cptRender = std::bind(&Text::Render, this);
 		_cptGetCoor = std::bind(&Text::GetCoor, this);
 		_cptSetOrder = std::bind(&Text::SetOrder, this, std::placeholders::_1);
+		_cptClone = std::bind(&Text::_clone, this);
 
 		_cpt.PushBack(&_cptDeleteThis);
 		_cpt.PushBack(&_cptSetOrder);
 		_cpt.PushBack(&_cptRender);
 		_cpt.PushBack(&_cptGetCoor);
 		_cpt.PushBack(&_cptSetOrder);
+		_cpt.PushBack(&_cptClone);
+
 
 		_cpt.PushBack(&_cptElemData);
 	}

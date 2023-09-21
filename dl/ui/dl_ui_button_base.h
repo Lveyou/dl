@@ -210,4 +210,6 @@ private:
 	void _update_radio();
 };
 
+using ButtonMode = ButtonBase::Mode;
+
 }

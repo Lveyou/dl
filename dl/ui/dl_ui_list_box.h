@@ -88,6 +88,7 @@ public:
 	{
 		_bg->SetOrder(order);
 		//_sprOver->SetOrder(Math::OffsetOrder(order, 0, 0, -2));
+		_item->SetOrder(Math::OffsetOrder(order, 0, 0, -1));
 		for (Panel* panel : _allItem)
 		{
 			panel->SetOrder(Math::OffsetOrder(order, 0, 0, -1));

@@ -74,6 +74,11 @@ dl::Locator::SL Manager::CreateLocator(std::string_view name)
 	return iter->second;
 }
 
+dl::UI::Text* Manager::CreateTextDefault()
+{
+	return UI::Text::Create(g_factory->CreateTextDefault());
+}
+
 MsgBox* Manager::CreateMsgBoxDefault()
 {
 	Background* bg = CreateBackgroundDefault();

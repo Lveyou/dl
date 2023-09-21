@@ -98,7 +98,7 @@ public:
 		CLOSE,
 	};
 
-
+	UI::Text* CreateTextDefault();
 	MsgBox* CreateMsgBoxDefault();
 	ButtonSprite* CreateButtonSpriteDefault(ButtonStyle style = ButtonStyle::NORMAL);
 	Background* CreateBackgroundDefault();
@@ -142,7 +142,7 @@ public:
 	* @brief Components克隆
 	* @note 由于类型信息丢失，只能枚举克隆
 	*/
-	Components* CloneCpt(Components* cpt)
+	/*Components* CloneCpt(Components* cpt)
 	{
 		if (auto p = cpt->Cast<UI::Text>())
 			return p->Clone()->GetCpt();
@@ -150,7 +150,7 @@ public:
 			return p->Clone()->GetCpt();
 		assert(0);
 		return nullptr;
-	}
+	}*/
 
 	/**
 	* @brief 绘制调试信息

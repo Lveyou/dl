@@ -90,7 +90,7 @@ void Run()
 	g_gfx->Triangle({ 400, 10, 0 }, { 10, 500, 0 }, { 750, 550, 0 });
 	g_gfx->TriangleSolid({ 0, 0, 0 }, { 100, 0, 0 }, { 10, 250, 0 });
 
-	g_gfx->Love();
+	//g_gfx->Love();
 
 	base->spr9->Render();
 }

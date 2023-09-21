@@ -132,7 +132,7 @@ public:
 	* @brief 返回被点击的元素
 	* @retval 没有返回-1
 	*/
-	size_t GetIndexCilck()
+	size_t GetClickIndex()
 	{
 		size_t i = 0;
 		for (auto& iter : _ele)
@@ -145,6 +145,29 @@ public:
 			++i;
 		}
 		return -1;
+	}
+
+	/**
+	* @brief 返回被选中的元素
+	* @retval 没有返回-1
+	*/
+	Components* GetSelect()
+	{
+		for (auto& iter : _ele)
+		{
+			if (auto cpt = iter->Get<Cpt::IsOpen>())
+			{
+				if (cpt->Call())
+					return iter;
+			}
+		}
+		return nullptr;
+	}
+
+	std::string GetSelectName()
+	{
+		Components* cpt = GetSelect();
+		return cpt ? cpt->GetName() : "";
 	}
 
 	/**
@@ -188,8 +211,7 @@ public:
 	//! 返回第一个text
 	UI::Text* GetText()
 	{
-		//Cpt::Get(_ele)
-		return nullptr;
+		return Cpt::GetFirst<UI::Text>(_ele);
 	}
 
 	//! 是否被鼠标选中

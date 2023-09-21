@@ -29,8 +29,15 @@ public:
 			_panel->Add(txt->GetCpt());
 		}
 
+		std::array menu = {
+			"gfx", "sprite", "text"
+		};
+		for(auto& iter : menu)
 		{
 			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
+			btn->GetCpt()->SetName(iter);
+			btn->SetMode(UI::ButtonMode::RADIO);
+			btn->SetString(iter);
 			_panel->Add(btn->GetCpt());
 		}
 
@@ -44,22 +51,40 @@ public:
 		{
 			UI::Background* bg = g_ui->CreateBackgroundDefault();
 			UI::Panel* panel = g_ui->CreatePanel();
+			{
+				UI::Text* txt = g_ui->CreateTextDefault();
+				panel->Add(txt->GetCpt());
+			}
 			_lbx = UI::ListBox::Create(bg, panel);
-			UI::Panel* item = _lbx->PushBackItem();
-			UI::Text* txt = item->GetText();
-			if(txt)
-				txt->SetString("lbx0");
+			for (std::size_t i = 0; i < 10; ++i)
+			{
+				UI::Panel* item = _lbx->PushBackItem();
+				UI::Text* txt = item->GetText();
+				if (txt)
+					txt->SetString(fmt::format("lbx________________{}", i));
+			}
+			
 		}
 		
 	}
 
 	void Run()
 	{
-		_btn->Update();
-		_lbx->Update();
+		std::string name = _panel->GetSelectName();
+		if (name.empty())
+		{
+			_btn->Update();
+			_lbx->Update();
 
-		_btn->Render();
-		_lbx->Render();
+			_btn->Render();
+			_lbx->Render();
+		}
+		else if (name == "gfx")
+		{
+
+		}
+
+		
 	}
 	~UIMain()
 	{

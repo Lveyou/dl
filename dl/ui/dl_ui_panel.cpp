@@ -107,7 +107,8 @@ Panel* Panel::Clone()
 
 	ret->_coor = Coor::Create();
 	ret->_node = node;
-	ret->_bg = _bg->Clone();
+	if(_bg)
+		ret->_bg = _bg->Clone();
 
 	for (Panel* panel : _child)
 	{
@@ -115,7 +116,13 @@ Panel* Panel::Clone()
 	}
 	for (Components* cpt : _ele)
 	{
-		ret->_ele.push_back(g_ui->CloneCpt(cpt));
+		Cpt::Clone* comp = cpt->Get<Cpt::Clone>();
+		if (!comp)
+		{
+			log_err("可复制panel的元素必须包含Clone组件！");
+			continue;
+		}
+		ret->_ele.push_back(comp->Call());
 	}
 	return ret;
 }

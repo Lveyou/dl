@@ -241,6 +241,16 @@ public:
 
 	VectorAny& GetVectorAny() { return _vec; }
 
+	std::string GetName()
+	{
+		return _name;
+	}
+
+	//! 设置自定义名字
+	void SetName(std::string_view name)
+	{
+		_name = name;
+	}
 private:
 	VectorAny _vec;
 	AnyType _any;
@@ -291,6 +301,7 @@ namespace Cpt
 	using Render = Function<std::function<void()>, str_uid("Render")>;//!< 绘制
 	using SetOrder = Function<std::function<void(float)>, str_uid("SetOrder")>;//!< 设置order
 	using DeleteThis = Function<std::function<void()>, str_uid("DeleteThis")>;//!< 删除自身
+	using Clone = Function<std::function<Components*()>, str_uid("Clone")>;//!< 克隆
 
 	//! 语言本地化
 	class Lang
