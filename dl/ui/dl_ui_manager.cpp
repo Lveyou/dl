@@ -139,6 +139,18 @@ Background* Manager::CreateBackgroundDefault()
 	return ret;
 }
 
+ListBox* Manager::CreateListBoxDefault()
+{
+	Background* bg = g_ui->CreateBackgroundDefault();
+	Panel* panel = g_ui->CreatePanel();
+	{
+		Text* txt = g_ui->CreateTextDefault();
+		panel->Add(txt->GetCpt());
+	}
+	ListBox* ret = ListBox::Create(bg, panel);
+	return ret;
+}
+
 void Manager::Register(std::string_view json_path)
 {
 	std::ifstream ifs = File::Get(json_path);

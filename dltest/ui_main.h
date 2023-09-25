@@ -49,13 +49,7 @@ public:
 		}
 		
 		{
-			UI::Background* bg = g_ui->CreateBackgroundDefault();
-			UI::Panel* panel = g_ui->CreatePanel();
-			{
-				UI::Text* txt = g_ui->CreateTextDefault();
-				panel->Add(txt->GetCpt());
-			}
-			_lbx = UI::ListBox::Create(bg, panel);
+			_lbx = g_ui->CreateListBoxDefault();
 			for (std::size_t i = 0; i < 10; ++i)
 			{
 				UI::Panel* item = _lbx->PushBackItem();
