@@ -19,7 +19,7 @@ namespace dl::UI
 {
 
 //! 文本变色按钮
-class ButtonTextColor : public ButtonBase
+class ButtonTextColor : public Button
 {
 public:
 	/**

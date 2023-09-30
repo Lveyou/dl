@@ -80,19 +80,19 @@ void Run()
 {
 	g_uiMain->Run();
 
-	base->txt->Render();
+	//base->txt->Render();
 	/*base->spr->Render();
 	base->txt->Render();
 	base->spr_logo->Render();*/
 
-	g_gfx->Dot({ 400, 300, 0.5f });
-	g_gfx->Line({ 20, 20, 0 }, { 800, 600, 0 });
-	g_gfx->Triangle({ 400, 10, 0 }, { 10, 500, 0 }, { 750, 550, 0 });
-	g_gfx->TriangleSolid({ 0, 0, 0 }, { 100, 0, 0 }, { 10, 250, 0 });
+	//g_gfx->Dot({ 400, 300, 0.5f });
+	//g_gfx->Line({ 20, 20, 0 }, { 800, 600, 0 });
+	//g_gfx->Triangle({ 400, 10, 0 }, { 10, 500, 0 }, { 750, 550, 0 });
+	//g_gfx->TriangleSolid({ 0, 0, 0 }, { 100, 0, 0 }, { 10, 250, 0 });
 
 	//g_gfx->Love();
 
-	base->spr9->Render();
+	//base->spr9->Render();
 }
 
 void Release()

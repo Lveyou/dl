@@ -1,13 +1,13 @@
 /**
-* @file		dl_ui_button_normal.h
-* @brief	默认按钮
+* @file		dl_ui_button_modern.h
+* @brief	现代风格按钮
 *
 *
 * @version	1.0
 * @author	lveyou
 * @date		23-08-21
 *
-* @note		
+* @note		现代风格
 */
 #pragma once
 
@@ -18,8 +18,8 @@
 namespace dl::UI
 {
 
-//! 默认按钮
-class ButtonNormal : public ButtonBase
+//! 现代风格 按钮
+class ButtonNormal : public Button
 {
 public:
 	/**

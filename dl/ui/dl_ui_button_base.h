@@ -24,7 +24,7 @@ namespace dl::UI
 {
 
 //! 按钮(Button、Switch、Radio）
-class ButtonBase
+class Button
 {
 public:
 	enum class State
@@ -42,7 +42,7 @@ public:
 		RADIO,	//!< 收音机按钮，按下后就不能弹起，只能通过代码弹起
 	};
 
-	ButtonBase() :
+	Button() :
 		_state(State::NORMAL),
 		_statePre(State::NORMAL),
 		_mode(Mode::BUTTON),
@@ -55,7 +55,7 @@ public:
 	}
 
 	//克隆使用
-	ButtonBase(const ButtonBase& b) :
+	Button(const Button& b) :
 		_state(b._state),
 		_statePre(b._statePre),
 		_mode(b._mode),
@@ -63,7 +63,7 @@ public:
 		_bDisable(b._bDisable),
 		_cpt{ this }
 	{
-		_coor = Coor::Create(const_cast<ButtonBase&>(b).GetCoor()->GetParent());
+		_coor = Coor::Create(const_cast<Button&>(b).GetCoor()->GetParent());
 		_init_cpt();
 	}
 
@@ -125,7 +125,7 @@ public:
 
 	Mode GetMode() { return _mode; }
 
-	virtual ~ButtonBase()
+	virtual ~Button()
 	{
 		delete _coor;
 	}
@@ -171,19 +171,23 @@ private:
 	Cpt::SetOrder _cptSetOrder;
 	Cpt::GetCoor _cptGetCoor;
 	Cpt::IsClick _cptIsClick;
+	Cpt::IsOpen _cptIsOpen;
+	Cpt::SetOpen _cptSetOpen;
 	Cpt::ElementData _cptElemData;
 
 	void _delete_this() { delete this; }
 
 	void _init_cpt()
 	{
-		_cptDeleteThis = std::bind(&ButtonBase::_delete_this, this);
-		_cptUpdate = std::bind(&ButtonBase::Update, this);
-		_cptRender = std::bind(&ButtonBase::Render, this);
-		_cptIsPickup = std::bind(&ButtonBase::IsPickup, this);
-		_cptSetOrder = std::bind(&ButtonBase::SetOrder, this, std::placeholders::_1);
-		_cptGetCoor = std::bind(&ButtonBase::GetCoor, this);
-		_cptIsClick = std::bind(&ButtonBase::IsClick, this);
+		_cptDeleteThis = std::bind(&Button::_delete_this, this);
+		_cptUpdate = std::bind(&Button::Update, this);
+		_cptRender = std::bind(&Button::Render, this);
+		_cptIsPickup = std::bind(&Button::IsPickup, this);
+		_cptSetOrder = std::bind(&Button::SetOrder, this, std::placeholders::_1);
+		_cptGetCoor = std::bind(&Button::GetCoor, this);
+		_cptIsClick = std::bind(&Button::IsClick, this);
+		_cptIsOpen = std::bind(&Button::IsOpen, this);
+		_cptSetOpen = std::bind(&Button::SetOpen, this, std::placeholders::_1);
 
 		_cpt.PushBack(&_cptDeleteThis);
 		_cpt.PushBack(&_cptUpdate);
@@ -192,12 +196,14 @@ private:
 		_cpt.PushBack(&_cptSetOrder);
 		_cpt.PushBack(&_cptGetCoor);
 		_cpt.PushBack(&_cptIsClick);
+		_cpt.PushBack(&_cptIsOpen);
+		_cpt.PushBack(&_cptSetOpen);
 
 		_cpt.PushBack(&_cptElemData);
 	}
 
 
-	static ButtonBase* _clickControl;//防止在按钮外面按下左键移动到按钮内也能触发Click
+	static Button* _clickControl;//防止在按钮外面按下左键移动到按钮内也能触发Click
 
 	/**
 	* @brief 重载此函数，制定控件行为
@@ -210,6 +216,6 @@ private:
 	void _update_radio();
 };
 
-using ButtonMode = ButtonBase::Mode;
+using ButtonMode = Button::Mode;
 
 }

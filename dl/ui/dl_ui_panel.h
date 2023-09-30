@@ -112,6 +112,21 @@ public:
 	}
 
 	/**
+	* @brief 设置被选中的元素
+	*/
+	void SetSelect(std::size_t index)
+	{
+		std::size_t i = 0;
+		for (auto& iter : _ele)
+		{
+			if (auto cpt = iter->Get<Cpt::SetOpen>())
+			{
+				cpt->Call(i == index);
+			}
+		}
+	}
+
+	/**
 	* @brief 执行逻辑
 	* @node 默认情况会自动调用
 	*/

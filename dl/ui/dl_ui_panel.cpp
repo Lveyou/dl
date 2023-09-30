@@ -12,27 +12,24 @@ void Panel::Add(Components* cpt)
 	Cpt::ElementData* ele_data = cpt->Get<Cpt::ElementData>();
 
 	Position offset{};
+	Position size{};
 	if (ele_data)
 	{//计算offset
 		offset = ele_data->GetOffset();
+		size = ele_data->GetSize();
 	}
 
-	//组件处理
+	// 位置计算
+	Position pos = _locator.Get(Math::CastU(size), offset);
+
+	// 组件处理
 	for (AnyType& iter : cpt->GetVectorAny())
 	{
 		if (auto comp = iter.Cast<Cpt::GetCoor>())
 		{
 			Coor* coor = comp->Call();
 			coor->SetParent(_coor);
-			if (ele_data)
-			{
-				coor->SetPosition(_locator.Get(
-					Math::CastU(ele_data->_size), offset));
-			}
-			else
-			{
-				log_warn0("TODO：暂未处理没有ele_data情况！");
-			}
+			coor->SetPosition(pos);
 
 			//if (_bDisableLocator)//禁用定位器，允许用户手动设置位置
 			//	coor->DtPosition(offset);
@@ -149,17 +146,17 @@ void Panel::Update()
 		comp->Call();
 
 		//如果自己是radio且打开，则将其它radio变为非open
-		if (UI::ButtonBase* c = cpt->Cast<UI::ButtonBase>())
+		if (UI::Button* c = cpt->Cast<UI::Button>())
 		{
-			if (c->GetMode() == UI::ButtonBase::Mode::RADIO
+			if (c->GetMode() == UI::Button::Mode::RADIO
 				&& c->IsOpen())
 			{
 				for (Components* cpt1 : _ele)
 				{
 					if (cpt1 != cpt)
 					{
-						UI::ButtonBase* c1 = cpt1->Cast<UI::ButtonBase>();
-						if (c1 && c1->GetMode() == UI::ButtonBase::Mode::RADIO)
+						UI::Button* c1 = cpt1->Cast<UI::Button>();
+						if (c1 && c1->GetMode() == UI::Button::Mode::RADIO)
 						{
 							c1->SetOpen(false);
 						}

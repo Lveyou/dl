@@ -3,9 +3,9 @@
 namespace dl::UI
 {
 
-ButtonBase* ButtonBase::_clickControl = nullptr;
+Button* Button::_clickControl = nullptr;
 
-void ButtonBase::_update_button()
+void Button::_update_button()
 {
 	if (_clickControl == this)
 	{
@@ -60,7 +60,7 @@ void ButtonBase::_update_button()
 	}
 }
 
-void ButtonBase::_update_switch()
+void Button::_update_switch()
 {
 	_isSwitchClick = false;
 	if (_clickControl == this)
@@ -121,7 +121,7 @@ void ButtonBase::_update_switch()
 	}
 }
 
-void ButtonBase::_update_radio()
+void Button::_update_radio()
 {
 	//点击了里面，变为open（并不能撤销）
 	if (IsPickup())
@@ -149,7 +149,7 @@ void ButtonBase::_update_radio()
 
 #define snd_play
 
-void ButtonBase::Update()
+void Button::Update()
 {
 	if (_bDisable)
 	{
@@ -182,19 +182,19 @@ void ButtonBase::Update()
 	UpdateChild(_statePre, _state);
 }
 
-void ButtonBase::Render()
+void Button::Render()
 {
 	RenderChild(_statePre, _state);
 }
 
-void ButtonBase::SetOpen(bool open)
+void Button::SetOpen(bool open)
 {
 	_bOpen = open;
 	//放止Release事件
 	_state = _bOpen ? State::DOWN : (_state == State::OVER ? State::OVER : State::NORMAL);
 }
 
-bool ButtonBase::IsClick()
+bool Button::IsClick()
 {
 	switch (_mode)
 	{
@@ -209,12 +209,12 @@ bool ButtonBase::IsClick()
 	}
 }
 
-bool ButtonBase::IsThrough()
+bool Button::IsThrough()
 {
 	return (_statePre == State::NORMAL) && (_state == State::OVER);
 }
 
-void ButtonBase::SetMode(Mode mode)
+void Button::SetMode(Mode mode)
 {
 	_mode = mode;
 }

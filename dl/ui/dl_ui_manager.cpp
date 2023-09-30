@@ -319,9 +319,9 @@ void Manager::_reg_button(json& j, const std::string& name)
 		}
 		//mode
 		if (mode == "switch")
-			btn->SetMode(UI::ButtonBase::Mode::SWITCH);
+			btn->SetMode(UI::Button::Mode::SWITCH);
 		else if (mode == "radio")
-			btn->SetMode(UI::ButtonBase::Mode::RADIO);
+			btn->SetMode(UI::Button::Mode::RADIO);
 
 		_allBtnSprite[name] = btn;
 		log_msg("成功注册一个ButtonSprite：{}", name);

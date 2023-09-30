@@ -257,6 +257,13 @@ private:
 	std::string _name;
 };
 
+inline Components* createComponents(std::string_view name = {})
+{
+	Components* ret = new Components((int*)nullptr);
+	ret->SetName(name);
+	return ret;
+}
+
 namespace Cpt
 {
 	/**
@@ -300,6 +307,7 @@ namespace Cpt
 	using Update = Function<std::function<void()>, str_uid("Update")>;//!< 逻辑
 	using Render = Function<std::function<void()>, str_uid("Render")>;//!< 绘制
 	using SetOrder = Function<std::function<void(float)>, str_uid("SetOrder")>;//!< 设置order
+	using SetOpen = Function<std::function<void(bool)>, str_uid("SetOpen")>;//!< 设置是否打开
 	using DeleteThis = Function<std::function<void()>, str_uid("DeleteThis")>;//!< 删除自身
 	using Clone = Function<std::function<Components*()>, str_uid("Clone")>;//!< 克隆
 
@@ -324,6 +332,11 @@ namespace Cpt
 		Position GetOffset()
 		{
 			return -Align::Size2Anchor(_size, _hv) + _anchor;
+		}
+
+		Position GetSize()
+		{
+			return _size;
 		}
 	public:
 		Position _size;
