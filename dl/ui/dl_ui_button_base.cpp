@@ -187,7 +187,7 @@ void Button::Render()
 	RenderChild(_statePre, _state);
 }
 
-void Button::SetOpen(bool open)
+void Button::SetSelect(bool open)
 {
 	_bOpen = open;
 	//放止Release事件

@@ -300,14 +300,14 @@ namespace Cpt
 	
 	//! ------------------------------具体组件-------------------------------------
 	using IsPickup = Function<std::function<bool()>, str_uid("IsPickup")>;//!< 拾取
-	using IsOpen = Function<std::function<bool()>, str_uid("IsOpen")>;//!< 打开
+	using IsSelect = Function<std::function<bool()>, str_uid("IsSelect")>;//!< 选择
 	using IsClick = Function<std::function<bool()>, str_uid("IsClick")>;//!< 点击
 	using GetCoor = Function<std::function<dl::Coor* ()>, str_uid("GetCoor")>;//!< 返回坐标系
 	using GetOrder = Function<std::function<float()>, str_uid("GetOrder")>;//!< 返回order
 	using Update = Function<std::function<void()>, str_uid("Update")>;//!< 逻辑
 	using Render = Function<std::function<void()>, str_uid("Render")>;//!< 绘制
 	using SetOrder = Function<std::function<void(float)>, str_uid("SetOrder")>;//!< 设置order
-	using SetOpen = Function<std::function<void(bool)>, str_uid("SetOpen")>;//!< 设置是否打开
+	using SetSelect = Function<std::function<void(bool)>, str_uid("SetSelect")>;//!< 设置是否选择
 	using DeleteThis = Function<std::function<void()>, str_uid("DeleteThis")>;//!< 删除自身
 	using Clone = Function<std::function<Components*()>, str_uid("Clone")>;//!< 克隆
 

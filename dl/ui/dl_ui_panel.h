@@ -119,9 +119,9 @@ public:
 		std::size_t i = 0;
 		for (auto& iter : _ele)
 		{
-			if (auto cpt = iter->Get<Cpt::SetOpen>())
+			if (auto comp = iter->Get<Cpt::SetSelect>())
 			{
-				cpt->Call(i == index);
+				comp->Call(i == index);
 			}
 		}
 	}
@@ -152,9 +152,9 @@ public:
 		size_t i = 0;
 		for (auto& iter : _ele)
 		{
-			if (auto cpt = iter->Get<Cpt::IsClick>())
+			if (auto comp = iter->Get<Cpt::IsClick>())
 			{
-				if (cpt->Call())
+				if (comp->Call())
 					return i;
 			}
 			++i;
@@ -170,9 +170,9 @@ public:
 	{
 		for (auto& iter : _ele)
 		{
-			if (auto cpt = iter->Get<Cpt::IsOpen>())
+			if (auto comp = iter->Get<Cpt::IsSelect>())
 			{
-				if (cpt->Call())
+				if (comp->Call())
 					return iter;
 			}
 		}
@@ -196,9 +196,9 @@ public:
 			log_err0("越界！");
 			return false;
 		}
-		if (auto cpt = _ele[index]->Get<Cpt::IsOpen>())
+		if (auto comp = _ele[index]->Get<Cpt::IsSelect>())
 		{
-			return cpt->Call();
+			return comp->Call();
 		}
 
 		log_err0("对象没有Open组件！");
@@ -275,9 +275,9 @@ private:
 		//删除元素
 		for (auto& iter : _ele)
 		{
-			if (auto cpt = iter->Get<Cpt::DeleteThis>())
+			if (auto comp = iter->Get<Cpt::DeleteThis>())
 			{
-				cpt->Call();
+				comp->Call();
 			}
 		}
 		delete _bg;

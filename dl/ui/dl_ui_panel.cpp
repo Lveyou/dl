@@ -149,7 +149,7 @@ void Panel::Update()
 		if (UI::Button* c = cpt->Cast<UI::Button>())
 		{
 			if (c->GetMode() == UI::Button::Mode::RADIO
-				&& c->IsOpen())
+				&& c->IsSelect())
 			{
 				for (Components* cpt1 : _ele)
 				{
@@ -158,7 +158,7 @@ void Panel::Update()
 						UI::Button* c1 = cpt1->Cast<UI::Button>();
 						if (c1 && c1->GetMode() == UI::Button::Mode::RADIO)
 						{
-							c1->SetOpen(false);
+							c1->SetSelect(false);
 						}
 					}
 				}

@@ -84,9 +84,9 @@ public:
 
 	bool IsRadio() { return _mode == Mode::RADIO; }
 
-	bool IsOpen() { return _bOpen; }
+	bool IsSelect() { return _bOpen; }
 
-	void SetOpen(bool open);
+	void SetSelect(bool open);
 
 	void SetMode(Mode mode);
 
@@ -171,8 +171,8 @@ private:
 	Cpt::SetOrder _cptSetOrder;
 	Cpt::GetCoor _cptGetCoor;
 	Cpt::IsClick _cptIsClick;
-	Cpt::IsOpen _cptIsOpen;
-	Cpt::SetOpen _cptSetOpen;
+	Cpt::IsSelect _cptIsOpen;
+	Cpt::SetSelect _cptSetOpen;
 	Cpt::ElementData _cptElemData;
 
 	void _delete_this() { delete this; }
@@ -186,8 +186,8 @@ private:
 		_cptSetOrder = std::bind(&Button::SetOrder, this, std::placeholders::_1);
 		_cptGetCoor = std::bind(&Button::GetCoor, this);
 		_cptIsClick = std::bind(&Button::IsClick, this);
-		_cptIsOpen = std::bind(&Button::IsOpen, this);
-		_cptSetOpen = std::bind(&Button::SetOpen, this, std::placeholders::_1);
+		_cptIsOpen = std::bind(&Button::IsSelect, this);
+		_cptSetOpen = std::bind(&Button::SetSelect, this, std::placeholders::_1);
 
 		_cpt.PushBack(&_cptDeleteThis);
 		_cpt.PushBack(&_cptUpdate);
