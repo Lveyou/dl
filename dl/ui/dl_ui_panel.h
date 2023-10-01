@@ -273,12 +273,15 @@ private:
 	~Panel()
 	{
 		//删除元素
-		for (auto& iter : _ele)
+		for (Components*& cpt : _ele)
 		{
-			if (auto comp = iter->Get<Cpt::DeleteThis>())
+			if (cpt->IsPure())
+				delete cpt;
+			else if (auto comp = cpt->Get<Cpt::DeleteThis>())
 			{
 				comp->Call();
 			}
+
 		}
 		delete _bg;
 		delete _coor;

@@ -99,10 +99,11 @@ Panel* Panel::Clone()
 	Panel* ret = g_ui->CreatePanel(_node->_parent->_v);
 
 	NTree<Panel*>::Node* node = ret->_node;
+	Coor* coor = ret->_coor;
 
 	*ret = *this;
 
-	ret->_coor = Coor::Create();
+	ret->_coor = coor;
 	ret->_node = node;
 	if(_bg)
 		ret->_bg = _bg->Clone();

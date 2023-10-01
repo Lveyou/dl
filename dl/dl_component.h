@@ -106,6 +106,14 @@ public:
 		return _id;
 	}
 
+	/**
+	* @brief 是否为空
+	*/
+	bool IsNull()
+	{
+		return !_p;
+	}
+
 	std::string GetName()
 	{
 #ifndef NDEBUG
@@ -196,7 +204,8 @@ private:
 	std::vector<AnyType> _vec;
 };
 
-//! 组件容器还需表示对象自己（比如UI::Text）
+//! any表示实际的对象（比如UI::Text）
+//! any为空则为Components
 class Components
 {
 public:
@@ -226,8 +235,8 @@ public:
 	}
 
 	/**
-		* @brief 添加一个任意对象
-		* @param[in] any
+	* @brief 添加一个任意对象
+	* @param[in] any
 	*/
 	void PushBack(AnyType any)
 	{
@@ -250,6 +259,12 @@ public:
 	void SetName(std::string_view name)
 	{
 		_name = name;
+	}
+
+	//! 单纯的Componets，any为空
+	bool IsPure()
+	{
+		return _any.IsNull();
 	}
 private:
 	VectorAny _vec;

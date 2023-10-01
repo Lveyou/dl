@@ -1,18 +1,17 @@
 #pragma once
 
 #include <dl_ui.h>
+using namespace dl;
 
-class PanelGfx
+class UIGfx
 {
 public:
-	PanelGfx()
+	UIGfx()
 	{
 		_panel = g_ui->CreatePanel();
 
 		{
-			UI::Text* txt = g_ui->CreateText("title");
-			txt->SetString("图元绘图测试：\n你应该看");
-			_panel->Add(txt->GetCpts());
+			UI::Panel* panel = g_ui->CreatePanel();
 		}
 	}
 private:

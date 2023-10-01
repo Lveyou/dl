@@ -64,8 +64,10 @@ void Init()
 		str += iter;
 		str += '\n';
 	}*/
-	s = CodeWriter::Create(vec2);
-	s->Output("out_code.h");
+
+	//s = CodeWriter::Create(vec2);
+	//s->Output("out_code.h");
+
 	//base->txt->SetString(str);
 
 	g_uiMain = new UIMain;

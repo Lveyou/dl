@@ -12,6 +12,8 @@
 #pragma once
 
 #include <dl_ui.h>
+
+#include "ui_gfx.h"
 using namespace dl;
 
 class UIMain
@@ -83,13 +85,17 @@ public:
 			_uiInfo._txtTitle->SetString("Graphics 基础绘图");
 			_uiInfo._txtInfo->SetString("基本几何图形绘制");
 			_uiInfo._panelInfo->Update();
+			
+			_uiInfo._panelInfo->Render();
+		}
+
+		if (!name.empty())
+		{
 			if (_uiInfo._btnBack->IsClick())
 			{
 				_panel->SetSelect(-1);
 			}
-			_uiInfo._panelInfo->Render();
 		}
-
 		
 	}
 	~UIMain()
@@ -112,6 +118,7 @@ private:
 			_panelInfo = g_ui->CreatePanel();
 			_panelInfo->SetAutoRun(false);
 			_panelInfo->SetPosScale({ 0.0f, 0.0f });
+			_panelInfo->SetPosPixel({ 100, 0 });
 			_panelInfo->SetLocator("main_info");
 
 			_panelInfo->Add(createComponents());
@@ -130,7 +137,7 @@ private:
 		}
 	}_uiInfo;
 	
-
+	UIGfx _uiGfx;
 
 	UI::ButtonTextColor *_btn;
 
