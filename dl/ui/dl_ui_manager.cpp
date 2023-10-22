@@ -433,6 +433,59 @@ void Manager::RegisterAll(std::string_view path)
 	RegisterEnd();
 }
 
+void Manager::_resize()
+{
+	_resize_panel_root();
+	//根面板的所有子面板更新位置
+	for (auto* node : _panelRoot->_node->GetChild())
+	{
+		node->GetValue()->_refresh_pos(_panelRoot->GetSize());
+	}
+
+	//和窗口大小相关
+	auto fn = [&](Panel* p)
+		{
+			p->_refresh_size(_panelRoot->GetSize());
+		};
+	_allPanel.ForEach(fn);
+}
+
+void Manager::_pre_update()
+{
+	_allPanel.ForEach([&](Panel* p) {
+		p->_bUpdate = false;
+		p->_bRender = false;
+		// 更新coor关系
+		auto parent = p->_node->GetParent();
+		if (parent)
+			p->_coor->SetParent(parent->GetValue()->_coor);
+		else
+			p->_coor->SetParent(nullptr);
+		});
+}
+
+void Manager::_update()
+{
+	_allPanel.ForEach([&](Panel* p) {
+		if (p->_bAutoRun)
+			p->Update();
+		});
+}
+
+void Manager::_render()
+{
+	_allPanel.ForEach([&](Panel* p) {
+		if (p->_bAutoRun)
+			p->Render();
+		});
+}
+
+void Manager::_resize_panel_root()
+{
+	Size size = g_system->GetWindowSize();
+	_panelRoot->SetBackgroundSize(toSizeNeg2Zero(toPosition(size) / _uiScale));
+}
+
 }
 
 

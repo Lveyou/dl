@@ -38,6 +38,16 @@ CodeWriter::Segment* s;
 
 void Init()
 {
+	// ui动态大小
+	float s;
+	if (g_system->GetWorkArea()[0] < 1920)
+		s = 1.0f;
+	else if (g_system->GetWorkArea()[0] < 2560)
+		s = 1.5f;
+	else
+		s = 2.0f;
+	g_ui->SetScale(s);
+
 	g_ui->RegisterAll("ui/");
 
 	base = new Base;

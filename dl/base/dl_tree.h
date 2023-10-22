@@ -34,14 +34,17 @@ public:
 			_v{v}
 		{}
 
-		T& operator->()
+		T& GetValue() { return _v; }
+		Node* GetParent() { return _parent; }
+		std::vector<Node*>& GetChild() { return _child; }
+		/*T& operator->()
 		{
 			return _v;
 		}
 		T& operator*()
 		{
 			return _v;
-		}
+		}*/
 	};
 
 	NTree()

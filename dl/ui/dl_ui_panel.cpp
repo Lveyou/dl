@@ -20,7 +20,7 @@ void Panel::Add(Components* cpt)
 	}
 
 	// 位置计算
-	Position pos = _locator.Get(Math::CastU(size), offset);
+	Position pos = _locator.Get(toSizeNeg2Zero(size), offset);
 
 	// 组件处理
 	for (AnyType& iter : cpt->GetVectorAny())
@@ -137,7 +137,7 @@ void Panel::Update()
 	{
 		_bNeedRefreshPos = false;
 
-		_refresh_pos((*_node->_parent)->GetSize());
+		_refresh_pos(_node->GetParent()->GetValue()->GetSize());
 	}
 	for (Components* cpt : _ele)
 	{

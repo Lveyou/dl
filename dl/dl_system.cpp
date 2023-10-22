@@ -44,9 +44,7 @@ public:
 static void CallbackFrameBufferResize(GLFWwindow* window, int width, int height)
 {
 	g_vk->SetFrameBufferResize();
-
-	Size size = Math::CastU(Point{ width, height });
-	g_ui->_resize(size);
+	g_ui->_resize();
 }
 static void CallbackKey(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
@@ -139,7 +137,7 @@ void System::Start(const ParamWindow& param)
 	g_factory->_init_path();
 	g_factory->_init_defualt_res();
 	//g_audio->_init_path();
-	g_ui->_resize(param._size);//初始化ui大小
+	g_ui->_resize();//初始化ui大小
 	if (_funcInit) _funcInit();//初始化函数
 	g_factory->_save_cache();
 	//-----------------游戏循环-----------------------
@@ -233,7 +231,7 @@ Size System::GetWindowSize()
 {
 	int width, height;
 	glfwGetWindowSize(_imp->_window, &width, &height);
-	return Math::CastU(Point{ width, height });
+	return toSizeNeg2Zero(Point{ width, height });
 }
 
 Size System::GetWorkArea()

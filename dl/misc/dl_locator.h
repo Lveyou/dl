@@ -112,7 +112,7 @@ public:
 
 	Size GetSize()
 	{
-		return Math::CastU(toPosition(_x, _y) * _sl._dt);
+		return toSizeNeg2Zero(toPosition(_x, _y) * _sl._dt);
 	}
 
 private:

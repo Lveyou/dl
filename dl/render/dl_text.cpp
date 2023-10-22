@@ -563,7 +563,7 @@ void Text::_update_layout()
 	}
 
 	//sy即为整体高度
-	_areaSize = Math::CastU(Position{ max_w, sy });
+	_areaSize = toSizeNeg2Zero(Position{ max_w, sy });
 
 	if (_sprBg)
 		_update_spr_bg();
