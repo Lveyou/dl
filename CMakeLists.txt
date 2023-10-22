@@ -40,6 +40,8 @@ endif()
 
 message("------------------squirrel 脚本语言-----------")
 add_subdirectory ("third/squirrel")
+message("------------------angelscript 脚本语言-----------")
+add_subdirectory ("third/angelscript/projects/cmake")
 
 
 message("------------------其余库以其他形式链接----------")

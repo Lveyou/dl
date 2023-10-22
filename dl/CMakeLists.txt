@@ -79,6 +79,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE ODE)
 endif()
 # squirrel
 target_link_libraries(${PROJECT_NAME} PRIVATE squirrel_static)
+# angelscript
+target_link_libraries(${PROJECT_NAME} PRIVATE angelscript)
 
 
 if (CMAKE_SYSTEM_NAME MATCHES "Android")
