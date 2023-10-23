@@ -137,7 +137,7 @@ void File::GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 				if (fe.status().type() == std::filesystem::file_type::directory)
 				{
 					if(recursion)
-						vec_path.emplace_back(directory_iterator{ fe });
+						vec_path.push_back(directory_iterator{ fe });
 				}
 				else
 				{
@@ -145,10 +145,57 @@ void File::GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 					//String::CvtPathSlash(path_name);
 
 					if (no_reg || std::regex_search(path_name, reg))
-						ret.emplace_back(path_name);
+						ret.push_back(path_name);
 				}
 			}
 		});
+}
+
+void File::GetPathContent(std::string_view path, std::vector<std::string>& ret,
+	std::string_view regex, bool folder, bool file)
+{
+	using directory_iterator = std::filesystem::directory_iterator;
+	directory_iterator path_iter;
+
+	try
+	{
+		path_iter = directory_iterator{ CastU8StringView(path) };
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err0(e);
+		return;
+	}
+
+	bool no_reg = true;
+	std::regex reg;
+	if (!regex.empty())
+	{
+		reg = std::string{ regex };
+		no_reg = false;
+	}
+
+	for (auto& fe : path_iter)
+	{
+		if (fe.status().type() == std::filesystem::file_type::directory)
+		{
+			if (folder)
+			{
+				std::string path = fe.path().string();
+				ret.push_back(path);
+			}
+		}
+		else
+		{
+			if (file)
+			{
+				std::string path_name = fe.path().string();
+
+				if (no_reg || std::regex_search(path_name, reg))
+					ret.push_back(path_name);
+			}
+		}
+	}
 }
 
 

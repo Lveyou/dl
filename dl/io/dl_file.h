@@ -17,6 +17,9 @@
 * @note		优先使用C++文件流，为了兼容再以C文件操作实现。
 * @note		构造path后基于wstring字符串
 * @note		由于std::filesystem的字符编码，为了便于使用，所以封装一层
+* 
+* @note		命名规则：path表示路径、path_name表示路径+文件
+*			file表示文件，folder表示文件夹、content表示所有内容
 */
 #pragma once
 
@@ -25,6 +28,7 @@
 #include <vector>
 #include <fstream>
 
+#include "base/dl_tree.h"
 #include "memory/dl_buffer.h"
 
 namespace dl::File
@@ -32,9 +36,9 @@ namespace dl::File
 
 
 /**
-* @brief 遍历文件夹所有文件
+* @brief获取文件夹所有文件
 * @param[in] path 路径
-* @param[out] ret 返回的文件名
+* @param[out] ret 返回的文件名（相对于path）
 * @param[in] regex 正则表达式，例如 .(png|jpg)$
 * @param[in] recursion 递归文件夹
 */
@@ -42,13 +46,22 @@ void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 	std::string_view regex = "", bool recursion = true);
 
 /**
-* @brief 遍历文件夹所有文件，按目录分组
+* @brief 获取文件夹当前内容
 * @param[in] path 路径
 * @param[out] ret 返回的目录
-* @param[in] recursion 递归文件夹
+* @param[in] regex 正则表达式，例如 .(png|jpg)$
+* @param[in] folder 是否包含目录
+* @param[in] file 是否包含文件
 */
-void GetPathDirectoryAll(std::string_view path, std::vector<std::string>& ret,
-	std::string_view regex = "", bool recursion = true);
+void GetPathContent(std::string_view path, std::vector<std::string>& ret,
+	std::string_view regex = "", bool folder = true, bool file = true);
+
+/**
+* @brief 获取文件夹所有内容
+* @param[in] path 路径
+* @param[out] ret 返回的目录树
+*/
+void GetPathContentAll(std::string_view path, NTree<std::string>& ret);
 
 /**
 * @brief 打开一个文件（只读），可能从压缩包内读取
