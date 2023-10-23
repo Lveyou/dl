@@ -99,7 +99,7 @@ MsgBox* Manager::CreateMsgBoxDefault()
 UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
 {
 	//34/55 约等于 0.618
-	Position size{ 32, 32 };
+	Position size;
 	switch (style)
 	{
 	case ButtonStyle::SMALL:
@@ -113,6 +113,12 @@ UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
 		break;
 	case ButtonStyle::CLOSE:
 		size = { 24, 24 };
+		break;
+	case ButtonStyle::LONG:
+		size = { 120, 20 };
+		break;
+	default:
+		assert(0);
 		break;
 	}
 
@@ -149,7 +155,7 @@ ListBox* Manager::CreateListBoxDefault()
 		panel->Add(txt->GetCpt());
 	}
 	ListBox* ret = ListBox::Create(bg, panel);
-	ret->GetPanel()->SetLocator(createLocatorY(16.0f));
+	ret->SetItemLocator(createLocatorY(16.0f));
 	return ret;
 }
 
@@ -441,7 +447,9 @@ void Manager::_resize()
 	//根面板的所有子面板更新位置
 	for (auto* node : _panelRoot->_node->GetChild())
 	{
-		node->GetValue()->_refresh_pos(_panelRoot->GetSize());
+		Panel* panel = node->GetValue();
+		if(panel->_bAutoCoor)
+			panel->_refresh_pos(_panelRoot->GetSize());
 	}
 
 	//和窗口大小相关
@@ -457,29 +465,26 @@ void Manager::_pre_update()
 	_allPanel.ForEach([&](Panel* p) {
 		p->_bUpdate = false;
 		p->_bRender = false;
-		// 更新coor关系
-		auto parent = p->_node->GetParent();
-		if (parent)
-			p->_coor->SetParent(parent->GetValue()->_coor);
-		else
-			p->_coor->SetParent(nullptr);
+		// 更新coor关系（改为修改树时建立）
+		/*if (p->_bAutoCoor)
+		{
+			auto parent = p->_node->GetParent();
+			if (parent)
+				p->_coor->SetParent(parent->GetValue()->_coor);
+			else
+				p->_coor->SetParent(nullptr);
+		}*/
 		});
 }
 
 void Manager::_update()
 {
-	_allPanel.ForEach([&](Panel* p) {
-		if (p->_bAutoRun)
-			p->Update();
-		});
+	_panelRoot->Update();
 }
 
 void Manager::_render()
 {
-	_allPanel.ForEach([&](Panel* p) {
-		if (p->_bAutoRun)
-			p->Render();
-		});
+	_panelRoot->Render();
 }
 
 void Manager::_resize_panel_root()

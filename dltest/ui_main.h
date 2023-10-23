@@ -13,7 +13,9 @@
 
 #include <dl_ui.h>
 
+#include "ui_def.h"
 #include "ui_gfx.h"
+#include "ui_gui.h"
 using namespace dl;
 
 class UIMain
@@ -33,7 +35,7 @@ public:
 		}
 
 		std::array menu = {
-			"gfx", "sprite", "text"
+			"gfx", "sprite", "text", "gui"
 		};
 		for(auto& iter : menu)
 		{
@@ -43,26 +45,6 @@ public:
 			btn->SetString(iter);
 			_panel->Add(btn->GetCpt());
 		}
-
-		// 单独使用
-		{
-			_btn = UI::ButtonTextColor::Create(g_factory->CreateText(0, 64), {}, {});
-			_btn->GetCoor()->SetPosition({ 200,200 });
-			_btn->SetString("button");
-		}
-		
-		{
-			_lbx = g_ui->CreateListBoxDefault();
-			for (std::size_t i = 0; i < 10; ++i)
-			{
-				UI::Panel* item = _lbx->PushBackItem();
-				UI::Text* txt = item->GetText();
-				if (txt)
-					txt->SetString(fmt::format("lbx________________{}", i));
-			}
-			
-		}
-		
 	}
 
 	void Run()
@@ -70,21 +52,28 @@ public:
 		std::string name = _panel->GetSelectName();
 		if (name.empty())
 		{
-			_btn->Update();
-
-			_btn->Render();
-
 			_panel->Update();
 			_panel->Render();
-
 		}
 		else if (name == "gfx")
 		{
 			_uiInfo._txtTitle->SetString("Graphics 基础绘图");
 			_uiInfo._txtInfo->SetString("基本几何图形绘制");
 			_uiInfo._panelInfo->Update();
-			
 			_uiInfo._panelInfo->Render();
+
+			_uiGfx.Update();
+			_uiGfx.Render();
+		}
+		else if (name == "gui")
+		{
+			_uiInfo._txtTitle->SetString("GUI 图像用户界面");
+			_uiInfo._txtInfo->SetString("GUI展示");
+			_uiInfo._panelInfo->Update();
+			_uiInfo._panelInfo->Render();
+
+			_uiGui.Update();
+			_uiGui.Render();
 		}
 
 		if (!name.empty())
@@ -98,8 +87,6 @@ public:
 	}
 	~UIMain()
 	{
-		delete _btn;
-		delete _lbx;
 	}
 private:
 	UI::Panel* _panel;// 主菜单
@@ -136,8 +123,5 @@ private:
 	}_uiInfo;
 	
 	UIGfx _uiGfx;
-
-	UI::ButtonTextColor *_btn;
-
-	UI::ListBox* _lbx;
+	UIGui _uiGui;
 };

@@ -96,7 +96,7 @@ void Panel::Add(std::string_view json_path)
 
 Panel* Panel::Clone()
 {
-	Panel* ret = g_ui->CreatePanel(_node->_parent->_v);
+	Panel* ret = g_ui->CreatePanel(_node->GetParent()->GetValue());
 
 	NTree<Panel*>::Node* node = ret->_node;
 	Coor* coor = ret->_coor;
@@ -108,10 +108,13 @@ Panel* Panel::Clone()
 	if(_bg)
 		ret->_bg = _bg->Clone();
 
+	ret->_child.clear();
 	for (Panel* panel : _child)
 	{
-		ret->_child.push_back(panel->Clone());
+		g_ui->SetPanelParent(panel->Clone(), ret);
 	}
+
+	ret->_ele.clear();
 	for (Components* cpt : _ele)
 	{
 		Cpt::Clone* comp = cpt->Get<Cpt::Clone>();
@@ -120,7 +123,7 @@ Panel* Panel::Clone()
 			log_err("可复制panel的元素必须包含Clone组件！");
 			continue;
 		}
-		ret->_ele.push_back(comp->Call());
+		ret->Add(comp->Call());
 	}
 	return ret;
 }
@@ -136,7 +139,6 @@ void Panel::Update()
 	if (_bNeedRefreshPos)
 	{
 		_bNeedRefreshPos = false;
-
 		_refresh_pos(_node->GetParent()->GetValue()->GetSize());
 	}
 	for (Components* cpt : _ele)
@@ -166,6 +168,7 @@ void Panel::Update()
 			}
 		}
 	}
+	_update_child();
 }
 
 void Panel::Render()
@@ -183,11 +186,51 @@ void Panel::Render()
 			continue;
 		comp->Call();
 	}
+	_render_child();
 }
 
 void Panel::_refresh_pos(const Size& size)
 {
+	assert(_bAutoCoor);
 	_coor->SetPosition(_posPixel + _posScale * toPosition(size));
+}
+
+void Panel::_update_child()
+{
+	for (auto& iter : _node->GetChild())
+	{
+		Panel* child = iter->GetValue();
+		if (child->_bAutoRun)
+		{
+			child->Update();
+		}
+	}
+}
+
+void Panel::_render_child()
+{
+	for (auto& iter : _node->GetChild())
+	{
+		Panel* child = iter->GetValue();
+		if (child->_bAutoRun)
+		{
+			child->Render();
+		}
+	}
+}
+
+void Panel::_refresh_size(const Size& size)
+{
+	for (auto& iter : _ele)
+	{
+		if (UI::Sprite* spr = iter->Cast<UI::Sprite>())
+		{
+			if (Every::Zero(spr->GetSize()))
+			{
+				spr->SetMode(size, spr->GetMode());
+			}
+		}
+	}
 }
 
 }

@@ -1,0 +1,63 @@
+#pragma once
+
+#include <dl_ui.h>
+using namespace dl;
+
+class UIGui
+{
+public:
+	UIGui()
+	{
+		_coor = Coor::Create();
+		_coor->SetPosition(POS_MAIN * g_ui->GetScale());
+		_coor->SetScale(g_ui->GetScale());
+
+		// 单独使用
+		{
+			_btn = UI::ButtonTextColor::Create(
+				g_factory->CreateText(0, 64), {}, {});
+			_btn->SetString("button");
+		}
+
+		{
+			_lbx = g_ui->CreateListBoxDefault();
+			for (std::size_t i = 0; i < 10; ++i)
+			{
+				UI::Panel* item = _lbx->PushBackItem();
+				UI::Text* txt = item->GetText();
+				if (txt)
+					txt->SetString(fmt::format("lbx________________{}", i));
+			}
+
+		}
+
+		_btn->GetCoor()->SetParent(_coor);			
+		_btn->GetCoor()->SetPosition({ 0, 0 });
+		_lbx->GetCoor()->SetParent(_coor);
+		_lbx->GetCoor()->SetPosition({ 120, 0 });
+	}
+
+	void Update()
+	{
+		_btn->Update();
+		_lbx->Update();
+	}
+	void Render()
+	{
+		_btn->Render();
+		_lbx->Render();
+	}
+
+	~UIGui()
+	{
+		delete _btn;
+		delete _lbx;
+		delete _coor;
+	}
+private:
+	//! 不使用panel，单独使用
+	Coor* _coor;
+
+	UI::ButtonTextColor* _btn;
+	UI::ListBox* _lbx;
+};

@@ -34,7 +34,7 @@ public:
 	{
 		for (Panel* panel : _allItem)
 		{
-			;
+			panel->Update();
 		}
 	}
 
@@ -70,8 +70,10 @@ public:
 
 	Panel* PushBackItem()
 	{
-		_allItem.push_back(_item->Clone());
-		return _allItem.back();
+		Panel* ret = _item->Clone();
+		ret->GetCoor()->SetPosition(_locItem.Get({}));
+		_allItem.push_back(ret);
+		return ret;
 	}
 
 	bool IsPickup()
@@ -92,10 +94,17 @@ public:
 		//_sprSelect->SetOrder(Math::OffsetOrder(order, 0, 0, -4));
 	}
 
-	Coor* GetCoor() { return _bg->GetCoor(); }
+	//! 设置子元素的定位器
+	void SetItemLocator(const Locator& loc)
+	{
+		_locItem = loc;
+	}
+
+	Coor* GetCoor() { return _panel->GetCoor(); }
 
 	Components* GetCpt() { return &_cpt; }
 
+	[[deprecated]]
 	Panel* GetPanel() { return _panel; }
 
 	~ListBox()
@@ -112,10 +121,11 @@ private:
 	}
 
 	Panel* _panel;
-	std::vector<Panel*> _allItem;
 	Panel* _item; // 模板
 	Background* _bg;
+	Locator _locItem;// item布局
 	size_t _cur;
+	std::vector<Panel*> _allItem;
 
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;

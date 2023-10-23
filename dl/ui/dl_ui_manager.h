@@ -55,6 +55,7 @@ public:
 		Panel* p = new Panel;
 		p->_order = Math::OffsetOrder(parent->_order, 0, -1);
 		p->_node = _allPanel.Add(p, parent);
+		p->_coor->SetParent(parent->_coor);
 		return p;
 	}
 	/**
@@ -63,6 +64,7 @@ public:
 	void SetPanelParent(Panel* panel, Panel* parent)
 	{
 		_allPanel.SetParent(panel->_node, parent->_node);
+		panel->_coor->SetParent(parent->_coor);
 	}
 	Panel* GetPanelRoot()
 	{
@@ -95,12 +97,13 @@ public:
 	*/
 	Locator::SL CreateLocator(std::string_view name);
 
-	//-------------------------------默认（创建失败时使用）---------------------------
+	//-------------------------------默认（创建失败时会使用）---------------------------
 	enum class ButtonStyle
 	{
 		SMALL,
 		NORMAL,
 		LARGE,
+		LONG,
 		CLOSE,
 	};
 
@@ -137,7 +140,13 @@ public:
 		_uiScale = s;
 		_refresh_scale();
 	}
-
+	/**
+	* @brief 返回ui缩放
+	*/
+	float GetScale()
+	{
+		return _uiScale;
+	}
 
 	float GetOrderPickup() { return _orderPickup; }
 
@@ -203,7 +212,7 @@ public:
 	{
 		for (auto& node : _allPanel)
 		{
-			delete node->_v;
+			delete node->GetValue();
 		}
 		_release();
 	}
@@ -212,7 +221,6 @@ public:
 	void _pre_update();
 	void _update();
 	void _render();
-
 
 	//! 窗口大小变化时调用
 	void _resize();

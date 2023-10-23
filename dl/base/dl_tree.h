@@ -25,11 +25,10 @@ template<typename T>
 class NTree
 {
 public:
-	struct Node
+	class Node
 	{
-		T _v;
-		Node* _parent;
-		std::vector<Node*> _child;
+		friend class NTree<T>;
+	public:
 		Node(const T& v, Node* parent) :
 			_parent{ parent },
 			_v{v}
@@ -38,14 +37,10 @@ public:
 		T& GetValue() { return _v; }
 		Node* GetParent() { return _parent; }
 		std::vector<Node*>& GetChild() { return _child; }
-		/*T& operator->()
-		{
-			return _v;
-		}
-		T& operator*()
-		{
-			return _v;
-		}*/
+	private:
+		T _v;
+		Node* _parent;
+		std::vector<Node*> _child;
 	};
 
 	NTree()
@@ -93,6 +88,18 @@ public:
 		return nullptr;
 	}
 	/**
+	* @brief 包含节点
+	*/
+	bool Has(Node* node)
+	{
+		for (Node* iter : _allNode)
+		{
+			if (iter == node)
+				return true;
+		}
+		return false;
+	}
+	/**
 	* @brief 修改父节点
 	*/
 	void SetParent(Node* node, Node* parent)
@@ -108,25 +115,24 @@ public:
 			return;
 		}
 
-		auto iter = std::find(_allNode.begin(), _allNode.end(), node);
-		if (iter == _allNode.end())
+		if (!Has(node))
 		{
 			log_err0("节点不存在！");
 			return;
 		}
-		auto iter_parent = std::find(_allNode.begin(), _allNode.end(), parent);
-		if (iter_parent == _allNode.end())
+		if (!Has(parent))
 		{
 			log_err0("parent节点不存在！");
 			return;
 		}
-		auto iter_child = std::find(node->_parent->_child.begin(), node->_parent->_child.end(), node);
-		if (iter_child == node->_parent->_child.end())
+		auto& vec_child = node->GetParent()->GetChild();
+		auto iter_child = std::find(vec_child.begin(), vec_child.end(), node);
+		if (iter_child == vec_child.end())
 		{
 			log_err0("旧parent不包含自身！");
 			return;
 		}
-		node->_parent->_child.erase(iter_child);
+		vec_child.erase(iter_child);
 		parent->_child.push_back(node);
 		node->_parent = parent;
 	}
@@ -148,7 +154,7 @@ public:
 			s.pop();
 			func(node_this->_v);
 
-			//反向遍历
+			// 反向遍历
 			auto& c = node_this->_child;
 			for (auto iter = c.rbegin(); iter != c.rend(); ++iter)
 			{

@@ -19,7 +19,10 @@ dl::UI::ListBox* ListBox::Create(Background* bg, Panel* item)
 void ListBox::_init()
 {
 	_panel->SetAutoRun(false);
-	_item->SetAutoRun(false);
+	_panel->SetAutoCoor(false);
+	_item->SetAutoRun(false);// 不可见
+	_item->SetAutoCoor(false);
+	_item->GetCoor()->SetParent(_panel->GetCoor());
 	g_ui->SetPanelParent(_item, _panel);
 
 	SetOrder(Z_DEFAULT_UI);

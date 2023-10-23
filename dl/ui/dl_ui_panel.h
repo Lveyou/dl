@@ -76,11 +76,21 @@ public:
 	*/
 	void SetPosPixel(const Position& pos_pixel)
 	{
+		if (!_bAutoCoor)
+		{
+			log_err("关闭了自动设置位置，设置像素位置无效！");
+			return;
+		}
 		_posPixel = pos_pixel;
 		_coor->SetPosition(_posPixel);
 	}
 	void DtPosPixel(const Position& dt)
 	{
+		if (!_bAutoCoor)
+		{
+			log_err("关闭了自动设置位置，设置像素位置无效！");
+			return;
+		}
 		_posPixel += dt;
 		_coor->DtPosition(dt);
 	}
@@ -89,6 +99,11 @@ public:
 	*/
 	void SetPosScale(const Position& pos_scale)
 	{
+		if (!_bAutoCoor)
+		{
+			log_err("关闭了自动设置位置，设置比例位置无效！");
+			return;
+		}
 		_posScale = pos_scale;
 		_bNeedRefreshPos = true;
 	}
@@ -105,6 +120,16 @@ public:
 		SetLocator(Locator{ sl });
 	}
 	void SetLocator(std::string_view name);
+	/**
+	* @brief 设置是否自动调整位置
+	* @note 关闭后获得Coor控制权
+	*/
+	void SetAutoCoor(bool auto_coor) { _bAutoCoor = auto_coor; }
+	/**
+	* @brief 设置是否自动执行
+	* @note 自动执行的前提是 父节点开启自动执行
+	*/
+	void SetAutoRun(bool auto_run) { _bAutoRun = auto_run; }
 
 	/**
 	* @brief 设置order
@@ -136,16 +161,29 @@ public:
 	void Update();
 	void Render();
 
-	/**
-	* @brief 设置是否自动执行
-	*/
-	void SetAutoRun(bool auto_run) { _bAutoRun = auto_run; }
 
 	/**
 	* @brief 执行了Render
 	*/
 	bool IsRender() { return _bRender; }
-
+	/**
+	* @brief 返回坐标系
+	* @note 通过SetAutoPosition取消自动定位
+	*/
+	Coor* GetCoor()
+	{
+		assert(!_bAutoCoor);
+		return _coor;
+	}
+	/**
+	* @brief 返回父panel
+	*/
+	Panel* GetParent()
+	{
+		if(_node->GetParent())
+			return _node->GetParent()->GetValue();
+		return nullptr;
+	}
 	/**
 	* @brief 返回被点击的元素
 	* @retval 没有返回-1
@@ -265,6 +303,7 @@ private:
 		_bNeedRefreshPos{ false },
 		_bNeedRefreshLocator{ false },
 		_bDisableLocator{ false },
+		_bAutoCoor{ true },
 		_bUpdate{ false },
 		_bRender{ false },
 		_posPixel{},
@@ -289,18 +328,19 @@ private:
 		delete _bg;
 		delete _coor;
 	}
-	std::vector<Panel*> _child;//子面板
-	std::vector<Components*> _ele;//子元素
+	std::vector<Panel*> _child;// 子面板
+	std::vector<Components*> _ele;// 子元素
 
 	Coor* _coor;
 	float _order;
 
-	bool _bAutoRun;//自动运行
-	bool _bNeedRefreshPos; //更新位置
-	bool _bNeedRefreshLocator; //重新定位
-	bool _bDisableLocator;//暂未使用
-	bool _bUpdate;//此帧运行
-	bool _bRender;//此帧运行
+	bool _bAutoRun;// 自动运行
+	bool _bNeedRefreshPos; // 更新位置
+	bool _bNeedRefreshLocator; // 重新定位
+	bool _bDisableLocator;// 禁用定位器，暂未使用
+	bool _bAutoCoor;// 接手Coor后，需要设为真
+	bool _bUpdate;// 此帧是否已运行
+	bool _bRender;// 此帧是否已绘制
 
 	//树节点引用
 	NTree<Panel*>::Node* _node;
@@ -324,19 +364,10 @@ private:
 	void _refresh_pos(const Size& size);
 
 	//! 更新大小
-	void _refresh_size(const Size& size)
-	{
-		for (auto& iter : _ele)
-		{
-			if (UI::Sprite* spr = iter->Cast<UI::Sprite>())
-			{
-				if (Every::Zero(spr->GetSize()))
-				{
-					spr->SetMode(size, spr->GetMode());
-				}
-			}
-		}
-	}
+	void _refresh_size(const Size& size);
+
+	void _update_child();
+	void _render_child();
 };
 
 }
