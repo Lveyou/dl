@@ -11,6 +11,10 @@
 */
 #pragma once
 
+#include "dl_component.h"
+#include "ui/dl_ui_background.h"
+#include "ui/dl_ui_panel.h"
+
 namespace dl::UI
 {
 
@@ -24,22 +28,14 @@ public:
 	* @param[in] panel 元素模板
 	* @note 背景用于裁剪
 	*/
-	static ListBox* Create(Background* bg, Panel* item)
-	{
-		ListBox* ret = new ListBox;
-		ret->_bg = bg;
-		ret->_item = item;
-
-		ret->SetOrder(Z_DEFAULT_UI);
-
-		ret->_cptElemData._hv = Align::LT;
-		ret->_cptElemData._size = toPosition(ret->_bg->GetSize());
-		return ret;
-	}
+	static ListBox* Create(Background* bg, Panel* item);
 
 	void Update()
 	{
-
+		for (Panel* panel : _allItem)
+		{
+			;
+		}
 	}
 
 	void Render()
@@ -100,6 +96,8 @@ public:
 
 	Components* GetCpt() { return &_cpt; }
 
+	Panel* GetPanel() { return _panel; }
+
 	~ListBox()
 	{
 		delete _bg;
@@ -113,7 +111,7 @@ private:
 		_init_cpt();
 	}
 
-	Coor* _coor;
+	Panel* _panel;
 	std::vector<Panel*> _allItem;
 	Panel* _item; // 模板
 	Background* _bg;
@@ -145,6 +143,8 @@ private:
 		
 		_cpt.PushBack(&_cptElemData);
 	}
+	
+	void _init();
 
 };
 }

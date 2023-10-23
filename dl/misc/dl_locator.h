@@ -121,4 +121,12 @@ private:
 	size_t _y;//当前y
 };
 
+inline Locator createLocatorY(float dy)
+{
+	Locator::SL sl;
+	sl._dt = { 0, dy };
+	sl._layout = Layout::Y;
+	return sl;
+}
+
 }

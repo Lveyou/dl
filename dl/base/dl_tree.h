@@ -93,6 +93,44 @@ public:
 		return nullptr;
 	}
 	/**
+	* @brief 修改父节点
+	*/
+	void SetParent(Node* node, Node* parent)
+	{
+		if (!parent)
+		{
+			log_err0("parent不能为空！");
+			return;
+		}
+		if (!node->_parent)
+		{
+			log_err0("自己不能为空节点！");
+			return;
+		}
+
+		auto iter = std::find(_allNode.begin(), _allNode.end(), node);
+		if (iter == _allNode.end())
+		{
+			log_err0("节点不存在！");
+			return;
+		}
+		auto iter_parent = std::find(_allNode.begin(), _allNode.end(), parent);
+		if (iter_parent == _allNode.end())
+		{
+			log_err0("parent节点不存在！");
+			return;
+		}
+		auto iter_child = std::find(node->_parent->_child.begin(), node->_parent->_child.end(), node);
+		if (iter_child == node->_parent->_child.end())
+		{
+			log_err0("旧parent不包含自身！");
+			return;
+		}
+		node->_parent->_child.erase(iter_child);
+		parent->_child.push_back(node);
+		node->_parent = parent;
+	}
+	/**
 	* @brief 遍历，保证父节点先遍历
 	*/
 	template<typename F>

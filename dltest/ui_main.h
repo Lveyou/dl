@@ -71,10 +71,8 @@ public:
 		if (name.empty())
 		{
 			_btn->Update();
-			_lbx->Update();
 
 			_btn->Render();
-			_lbx->Render();
 
 			_panel->Update();
 			_panel->Render();

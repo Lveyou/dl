@@ -142,12 +142,14 @@ Background* Manager::CreateBackgroundDefault()
 ListBox* Manager::CreateListBoxDefault()
 {
 	Background* bg = g_ui->CreateBackgroundDefault();
+	// item
 	Panel* panel = g_ui->CreatePanel();
 	{
 		Text* txt = g_ui->CreateTextDefault();
 		panel->Add(txt->GetCpt());
 	}
 	ListBox* ret = ListBox::Create(bg, panel);
+	ret->GetPanel()->SetLocator(createLocatorY(16.0f));
 	return ret;
 }
 

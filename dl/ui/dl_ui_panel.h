@@ -95,10 +95,14 @@ public:
 	/**
 	* @brief 设置Locator
 	*/
+	void SetLocator(const Locator& loc)
+	{
+		_locator = loc;
+		_bNeedRefreshLocator = true;
+	}
 	void SetLocator(const Locator::SL& sl)
 	{
-		_locator = { sl };
-		_bNeedRefreshLocator = true;
+		SetLocator(Locator{ sl });
 	}
 	void SetLocator(std::string_view name);
 

@@ -57,7 +57,13 @@ public:
 		p->_node = _allPanel.Add(p, parent);
 		return p;
 	}
-
+	/**
+	* @brief 设置panel的父panel
+	*/
+	void SetPanelParent(Panel* panel, Panel* parent)
+	{
+		_allPanel.SetParent(panel->_node, parent->_node);
+	}
 	Panel* GetPanelRoot()
 	{
 		return _panelRoot;
