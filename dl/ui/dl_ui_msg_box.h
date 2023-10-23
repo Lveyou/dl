@@ -124,7 +124,7 @@ public:
 		_txt->SetCenter();
 		Position size{ w, h };
 		Position size_half{ size * 0.5f };
-		_bg->SetSize(Math::CastU(toPoint(size) + _bg->GetExtra()));
+		_bg->SetSize(toSizeNeg2Zero(toPoint(size) + _bg->GetExtra()));
 
 		//设置位置
 		_bg->GetCoor()->SetPosition(toPosition(_bg->GetOffset()) - size_half);

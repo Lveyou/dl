@@ -123,6 +123,15 @@ public:
 	* @brief 设置拾取ui的当前order
 	*/
 	void SetOrderPickup(float order) { _orderPickup = order; }
+	/**
+	* @brief 设置ui缩放
+	*/
+	void SetScale (float s)
+	{ 
+		_uiScale = s;
+		_refresh_scale();
+	}
+
 
 	float GetOrderPickup() { return _orderPickup; }
 
@@ -135,7 +144,7 @@ public:
 	{
 		for (auto& node : _allPanel)
 		{
-			(*node)->_refresh_lang();
+			node->GetValue()->_refresh_lang();
 		}
 	}
 
@@ -163,7 +172,7 @@ public:
 		//
 		for (auto& node : _allPanel)
 		{
-			Panel* panel = **node;
+			Panel* panel = node->GetValue();
 			if (!panel->IsRender())
 				continue;
 			//Panel Coor
@@ -194,46 +203,14 @@ public:
 	}
 
 	//! system调用
-	void _update()
-	{
-		_allPanel.ForEach([&](Panel* p){
-				if (p->_bAutoRun)
-					p->Update();
-			});
-	}
-	void _render()
-	{
-		_allPanel.ForEach([&](Panel* p){
-				if (p->_bAutoRun)
-					p->Render();
-			});
-	}
-	void _pre_update()
-	{
-		_allPanel.ForEach([&](Panel* p) {
-			p->_bUpdate = false;
-			p->_bRender = false;
-			});
-	}
+	void _pre_update();
+	void _update();
+	void _render();
 
 
 	//! 窗口大小变化时调用
-	void _resize(const Size& size)
-	{
-		_panelRoot->SetBackgroundSize(size);
-		//根面板的所有子面板更新位置
-		for (auto* node : _panelRoot->_node->_child)
-		{
-			(*node)->_refresh_pos(size);
-		}
-
-		//和窗口大小相关
-		auto fn = [&](Panel* p)
-			{
-				p->_refresh_size(size);
-			};
-		_allPanel.ForEach(fn);
-	}
+	void _resize();
+	void _resize_panel_root();
 private:
 	//! 所有面板
 	NTree<Panel*> _allPanel;
@@ -289,6 +266,12 @@ private:
 	//----------------------调试绘图------------------------
 	//MemoryBank<Primitive::Coor> _mulPriCoor;
 	//MemoryBank<Primitive::QuadLine> _mulPriQuad;
+
+	void _refresh_scale()
+	{
+		_panelRoot->_coor->SetScale(_uiScale);
+		_resize_panel_root();
+	}
 };
 
 

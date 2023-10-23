@@ -19,7 +19,7 @@ namespace dl::UI
 {
 
 //! 精灵按钮（注意精灵没有Coor）
-class ButtonSprite : public ButtonBase
+class ButtonSprite : public Button
 {
 public:
 	/**
@@ -74,7 +74,7 @@ private:
 
 	void _create(const std::vector<gcSprite>& mul_spr);
 
-	ArrayEnum<gcSprite, ButtonBase::State::MAX_NUM> _spr;
+	ArrayEnum<gcSprite, Button::State::MAX_NUM> _spr;
 	std::array<gcSprite, 2> _sprDisable;
 	
 	struct TextData

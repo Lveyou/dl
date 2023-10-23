@@ -1,0 +1,10 @@
+{
+	"comment": "用于一般标题的文字",
+	"type":	"text",
+	"name": "t_normal",
+	"id": 0,
+	"size": 32,
+	"color": "white",
+	"string": "标题",
+	"anchor": "center"
+}

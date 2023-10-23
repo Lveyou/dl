@@ -258,7 +258,7 @@ Size Factory::GetSpriteTexSize(gcSprite& spr)
 	if (!spr_info)
 	{
 		log_err0("返回精灵信息失败！");
-		return Math::CastU(SIZE_DEFAULT_SPRITE);
+		return toSizeNeg2Zero(SIZE_DEFAULT_SPRITE);
 	}
 	return Align::GetSize(spr_info->_rect);
 }

@@ -88,7 +88,7 @@ public:
 	*/
 	void SetRect(const Rect& rect)
 	{
-		_sizePut = Math::CastU(Align::GetSize(rect));
+		_sizePut = toSizeNeg2Zero(Align::GetSize(rect));
 
 		//最小值限定
 		if (limit_bigger(_sizePut, _sizeMin))

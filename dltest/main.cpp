@@ -38,6 +38,16 @@ CodeWriter::Segment* s;
 
 void Init()
 {
+	// ui动态大小
+	float s;
+	if (g_system->GetWorkArea()[0] < 1920)
+		s = 1.0f;
+	else if (g_system->GetWorkArea()[0] < 2560)
+		s = 1.5f;
+	else
+		s = 2.0f;
+	g_ui->SetScale(s);
+
 	g_ui->RegisterAll("ui/");
 
 	base = new Base;
@@ -64,8 +74,10 @@ void Init()
 		str += iter;
 		str += '\n';
 	}*/
-	s = CodeWriter::Create(vec2);
-	s->Output("out_code.h");
+
+	//s = CodeWriter::Create(vec2);
+	//s->Output("out_code.h");
+
 	//base->txt->SetString(str);
 
 	g_uiMain = new UIMain;
@@ -80,19 +92,19 @@ void Run()
 {
 	g_uiMain->Run();
 
-	base->txt->Render();
+	//base->txt->Render();
 	/*base->spr->Render();
 	base->txt->Render();
 	base->spr_logo->Render();*/
 
-	g_gfx->Dot({ 400, 300, 0.5f });
-	g_gfx->Line({ 20, 20, 0 }, { 800, 600, 0 });
-	g_gfx->Triangle({ 400, 10, 0 }, { 10, 500, 0 }, { 750, 550, 0 });
-	g_gfx->TriangleSolid({ 0, 0, 0 }, { 100, 0, 0 }, { 10, 250, 0 });
+	//g_gfx->Dot({ 400, 300, 0.5f });
+	//g_gfx->Line({ 20, 20, 0 }, { 800, 600, 0 });
+	//g_gfx->Triangle({ 400, 10, 0 }, { 10, 500, 0 }, { 750, 550, 0 });
+	//g_gfx->TriangleSolid({ 0, 0, 0 }, { 100, 0, 0 }, { 10, 250, 0 });
 
 	//g_gfx->Love();
 
-	base->spr9->Render();
+	//base->spr9->Render();
 }
 
 void Release()

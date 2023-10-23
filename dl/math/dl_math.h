@@ -81,42 +81,6 @@ constexpr T Limit(const T& v, const T& v_min, const T& v_max)
 }
 
 /**
-* @brief 有符号转无符号，并且判断负数
-* @note 当出现负数时转为0，且输出日志（log为真时才输出日志）
-*/
-template<typename T, size_t N>
-[[deprecated]]
-std::array<unsigned, N> CastU(const std::array<T, N>& a, bool show_log = true)
-{
-	std::array<unsigned, N> ret;
-	for (int i = 0; i != N; ++i)
-	{
-		if (a[i] < 0)
-		{
-			if(show_log)
-				log_warn0("有符号转无符号出现负数！");
-			ret[i] = 0;
-		}
-		else
-			ret[i] = unsigned(a[i]);
-	}
-	return ret;
-}
-
-/**
-* @brief 有符号转无符号，直接转换，负数会直接转为大正数
-*/
-template<typename T, size_t N>
-[[deprecated]]
-std::array<unsigned, N> CastUDefault(const std::array<T, N>& a)
-{
-	std::array<unsigned, N> ret;
-	for (int i = 0; i != N; ++i)
-		ret[i] = unsigned(a[i]);
-	return ret;
-}
-
-/**
 * @brief 判断数值是否越界（前闭后开）
 */
 template<typename T>

@@ -12,6 +12,8 @@
 #pragma once
 
 #include <dl_ui.h>
+
+#include "ui_gfx.h"
 using namespace dl;
 
 class UIMain
@@ -20,6 +22,7 @@ public:
 	UIMain()
 	{
 		_panel = g_ui->CreatePanel();
+		_panel->SetAutoRun(false);
 		_panel->SetPosScale({ 0.5f, 0.1f });
 		_panel->SetLocator("main");
 
@@ -72,12 +75,27 @@ public:
 
 			_btn->Render();
 			_lbx->Render();
+
+			_panel->Update();
+			_panel->Render();
+
 		}
 		else if (name == "gfx")
 		{
-
+			_uiInfo._txtTitle->SetString("Graphics 基础绘图");
+			_uiInfo._txtInfo->SetString("基本几何图形绘制");
+			_uiInfo._panelInfo->Update();
+			
+			_uiInfo._panelInfo->Render();
 		}
 
+		if (!name.empty())
+		{
+			if (_uiInfo._btnBack->IsClick())
+			{
+				_panel->SetSelect(-1);
+			}
+		}
 		
 	}
 	~UIMain()
@@ -86,7 +104,41 @@ public:
 		delete _lbx;
 	}
 private:
-	UI::Panel* _panel;
+	UI::Panel* _panel;// 主菜单
+
+	struct UIInfo
+	{
+		UI::Panel* _panelInfo;// 界面介绍
+		UI::Text* _txtTitle;
+		UI::Text* _txtInfo;
+		UI::ButtonSprite* _btnBack;
+
+		UIInfo()
+		{
+			_panelInfo = g_ui->CreatePanel();
+			_panelInfo->SetAutoRun(false);
+			_panelInfo->SetPosScale({ 0.0f, 0.0f });
+			_panelInfo->SetPosPixel({ 100, 0 });
+			_panelInfo->SetLocator("main_info");
+
+			_panelInfo->Add(createComponents());
+
+			_txtTitle = g_ui->CreateText("t_normal");
+			_panelInfo->Add(_txtTitle->GetCpt());
+
+			_txtInfo = g_ui->CreateText("c_normal");
+			_panelInfo->Add(_txtInfo->GetCpt());
+
+			_panelInfo->Add(createComponents());
+
+			_btnBack = g_ui->CreateButtonSpriteDefault();
+			_btnBack->SetString("返回");
+			_panelInfo->Add(_btnBack->GetCpt());
+		}
+	}_uiInfo;
+	
+	UIGfx _uiGfx;
+
 	UI::ButtonTextColor *_btn;
 
 	UI::ListBox* _lbx;

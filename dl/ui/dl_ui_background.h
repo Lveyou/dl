@@ -93,7 +93,7 @@ public:
 		switch (_ui._type)
 		{
 		case Type::SPRITE:
-			size = Math::CastU(_ui._spr->GetSize());
+			size = toSizeNeg2Zero(_ui._spr->GetSize());
 			break;
 		case Type::SPRITE9:
 			size = _ui._spr9->GetSize();
@@ -101,7 +101,7 @@ public:
 		default:
 			break;
 		}
-		return Math::CastU(toPoint(size) + _extraSize);
+		return toSizeNeg2Zero(toPoint(size) + _extraSize);
 	}
 
 	void SetSize(const Size& size)

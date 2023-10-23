@@ -1,0 +1,10 @@
+{
+	"comment": "用于一般内容的文字",
+	"type":	"text",
+	"name": "c_normal",
+	"id": 0,
+	"size": 24,
+	"color": "white",
+	"string": "内容",
+	"anchor": "center"
+}
