@@ -155,6 +155,19 @@ public:
 		}
 	}
 	/**
+	* @brief 设置所有子元素为选中
+	*/
+	void SetSelectAll()
+	{
+		for (auto& iter : _ele)
+		{
+			if (auto comp = iter->Get<Cpt::SetSelect>())
+			{
+				comp->Call(true);
+			}
+		}
+	}
+	/**
 	* @brief 执行逻辑
 	* @node 默认情况会自动调用
 	*/
@@ -273,6 +286,8 @@ public:
 	//! 是否被鼠标选中
 	bool IsPickup()
 	{
+		if (_bg && _bg->IsPickup())
+			return true;
 		for (Components* cpt : _ele)
 		{
 			Cpt::IsPickup* comp = cpt->Get<Cpt::IsPickup>();

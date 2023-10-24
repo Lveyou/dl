@@ -221,7 +221,7 @@ public:
 
 	gcText CreateTextDefault()
 	{
-		gcText ret = CreateText(0, 16, ColorDef::RED, 1, ColorDef::GREEN);
+		gcText ret = CreateText(0, 16, ColorDef::WHITE);
 		ret->SetString("Default");
 		return ret;
 	}

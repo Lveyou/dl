@@ -7,7 +7,7 @@
 * @author	lveyou
 * @date		22-12-17
 *
-* @note		
+* @note		出于多选支持，不使用over
 */
 #pragma once
 
@@ -24,11 +24,10 @@ class ListBox
 public:
 	/**
 	* @brief 创建列表框
-	* @param[in] bg 背景
 	* @param[in] panel 元素模板
 	* @note 背景用于裁剪
 	*/
-	static ListBox* Create(Background* bg, Panel* item);
+	static ListBox* Create(Panel* item);
 
 	void Update()
 	{
@@ -41,17 +40,21 @@ public:
 	void Render()
 	{
 		//
-		_bg->Render();
+		//_bg->Render();
 
 		//光标选中
+		size_t i = 0;
 		for (Panel* panel : _allItem)
 		{
 			if (panel->IsPickup())
 			{
+				panel->SetSelectAll();
+				_cur = i;
 				/*_sprOver->GetCoor()->SetPosition(panel->GetPosition());
 				_sprOver->Render();*/
 				break;
 			}
+			++i;
 		}
 
 		for (Panel* panel : _allItem)
@@ -78,13 +81,13 @@ public:
 
 	bool IsPickup()
 	{
-		return _bg->IsPickup();
+		return _panel->IsPickup();
 	}
 
 	//! 设置绘制顺序
 	void SetOrder(float order)
 	{
-		_bg->SetOrder(order);
+		//_bg->SetOrder(order);
 		//_sprOver->SetOrder(Math::OffsetOrder(order, 0, 0, -2));
 		_item->SetOrder(Math::OffsetOrder(order, 0, 0, -1));
 		for (Panel* panel : _allItem)
@@ -100,6 +103,13 @@ public:
 		_locItem = loc;
 	}
 
+	//! 设置大小
+	void SetSize(const Size& size)
+	{
+		_panel->SetBackgroundSize(size);
+		_cptElemData._size = toPosition(size);
+	}
+
 	Coor* GetCoor() { return _panel->GetCoor(); }
 
 	Components* GetCpt() { return &_cpt; }
@@ -109,12 +119,10 @@ public:
 
 	~ListBox()
 	{
-		delete _bg;
 	}
 private:
 	ListBox():
 		_cpt{this},
-		_bg{nullptr},
 		_cur{-1_zu}
 	{
 		_init_cpt();
@@ -122,7 +130,6 @@ private:
 
 	Panel* _panel;
 	Panel* _item; // 模板
-	Background* _bg;
 	Locator _locItem;// item布局
 	size_t _cur;
 	std::vector<Panel*> _allItem;

@@ -147,14 +147,19 @@ Background* Manager::CreateBackgroundDefault()
 
 ListBox* Manager::CreateListBoxDefault()
 {
-	Background* bg = g_ui->CreateBackgroundDefault();
 	// item
 	Panel* panel = g_ui->CreatePanel();
 	{
 		Text* txt = g_ui->CreateTextDefault();
 		panel->Add(txt->GetCpt());
 	}
-	ListBox* ret = ListBox::Create(bg, panel);
+	{
+		ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
+		btn->SetMode(ButtonMode::SWITCH);
+		panel->Add(btn->GetCpt());
+	}
+	ListBox* ret = ListBox::Create(panel);
+	ret->SetSize({200, 600});
 	ret->SetItemLocator(createLocatorY(16.0f));
 	return ret;
 }

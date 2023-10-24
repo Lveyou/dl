@@ -109,6 +109,7 @@ public:
 
 	Coor* GetCoor() { return _coor; }
 
+	virtual Button* Clone() = 0;
 	virtual bool IsPickup() = 0;
 	virtual void SetOrder(float order) = 0;
 	virtual Position GetSize() = 0;
@@ -174,8 +175,14 @@ private:
 	Cpt::IsSelect _cptIsOpen;
 	Cpt::SetSelect _cptSetOpen;
 	Cpt::ElementData _cptElemData;
+	Cpt::Clone _cptClone;
 
 	void _delete_this() { delete this; }
+
+	Components* _clone()
+	{
+		return Clone()->GetCpt();
+	}
 
 	void _init_cpt()
 	{
@@ -188,6 +195,7 @@ private:
 		_cptIsClick = std::bind(&Button::IsClick, this);
 		_cptIsOpen = std::bind(&Button::IsSelect, this);
 		_cptSetOpen = std::bind(&Button::SetSelect, this, std::placeholders::_1);
+		_cptClone = std::bind(&Button::_clone, this);
 
 		_cpt.PushBack(&_cptDeleteThis);
 		_cpt.PushBack(&_cptUpdate);
@@ -198,6 +206,7 @@ private:
 		_cpt.PushBack(&_cptIsClick);
 		_cpt.PushBack(&_cptIsOpen);
 		_cpt.PushBack(&_cptSetOpen);
+		_cpt.PushBack(&_cptClone);
 
 		_cpt.PushBack(&_cptElemData);
 	}

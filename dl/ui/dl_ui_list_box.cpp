@@ -5,11 +5,10 @@
 namespace dl::UI
 {
 
-dl::UI::ListBox* ListBox::Create(Background* bg, Panel* item)
+dl::UI::ListBox* ListBox::Create(Panel* item)
 {
 	ListBox* ret = new ListBox;
 	ret->_panel = g_ui->CreatePanel(nullptr);
-	ret->_bg = bg;
 	ret->_item = item;
 	ret->_init();
 	
@@ -28,7 +27,7 @@ void ListBox::_init()
 	SetOrder(Z_DEFAULT_UI);
 
 	_cptElemData._hv = Align::LT;
-	_cptElemData._size = toPosition(_bg->GetSize());
+	_cptElemData._size = toPosition(_panel->GetSize());// 初始为0
 }
 
 }
