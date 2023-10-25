@@ -155,15 +155,15 @@ public:
 		}
 	}
 	/**
-	* @brief 设置所有子元素为选中
+	* @brief 设置所有子元素的选中状态
 	*/
-	void SetSelectAll()
+	void SetSelectAll(bool select)
 	{
 		for (auto& iter : _ele)
 		{
 			if (auto comp = iter->Get<Cpt::SetSelect>())
 			{
-				comp->Call(true);
+				comp->Call(select);
 			}
 		}
 	}
@@ -218,7 +218,7 @@ public:
 
 	/**
 	* @brief 返回被选中的元素
-	* @retval 没有返回-1
+	* @retval 没有返回空指针
 	*/
 	Components* GetSelect()
 	{

@@ -31,43 +31,25 @@ public:
 
 	void Update()
 	{
+		std::size_t num = _selectLimit;
 		for (Panel* panel : _allItem)
 		{
 			panel->Update();
+			if (panel->GetSelect())
+			{
+				if (num)
+					--num;
+				else
+					panel->SetSelectAll(false);
+			}
 		}
 	}
 
 	void Render()
 	{
-		//
-		//_bg->Render();
-
-		//光标选中
-		size_t i = 0;
-		for (Panel* panel : _allItem)
-		{
-			if (panel->IsPickup())
-			{
-				panel->SetSelectAll();
-				_cur = i;
-				/*_sprOver->GetCoor()->SetPosition(panel->GetPosition());
-				_sprOver->Render();*/
-				break;
-			}
-			++i;
-		}
-
 		for (Panel* panel : _allItem)
 		{
 			panel->Render();
-		}
-
-		//选中
-		if (_cur < _allItem.size())
-		{
-			Panel* panel = _allItem[_cur];
-			/*_sprSelect->GetCoor()->SetPosition(panel->GetPosition());
-			_sprSelect->Render();*/
 		}
 	}
 
@@ -121,18 +103,20 @@ public:
 	{
 	}
 private:
-	ListBox():
-		_cpt{this},
-		_cur{-1_zu}
+	ListBox() :
+		_cpt{ this },
+		_cur{ -1_zu },
+		_selectLimit{ 1 }
 	{
 		_init_cpt();
 	}
 
 	Panel* _panel;
 	Panel* _item; // 模板
+	std::vector<Panel*> _allItem;
 	Locator _locItem;// item布局
 	size_t _cur;
-	std::vector<Panel*> _allItem;
+	size_t _selectLimit;// 选中数量限制
 
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;
