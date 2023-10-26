@@ -126,4 +126,26 @@ void ButtonSprite::_create(const std::vector<gcSprite>& mul_spr)
 	_update_coor();
 }
 
+void ButtonSprite::SetSpriteQuad(Button::State state, const Quad& quad)
+{
+	if (state < Button::State::MAX_NUM)
+		_spr[state]->SetQuad(quad);
+	else
+	{
+		for (auto& spr : _spr)
+			spr->SetQuad(quad);
+	}
+}
+
+void ButtonSprite::SetSpriteColor(Button::State state, const Color& color)
+{
+	if (state < Button::State::MAX_NUM)
+		_spr[state]->SetColor(color);
+	else
+	{
+		for (auto& spr : _spr)
+			spr->SetColor(color);
+	}
+}
+
 }

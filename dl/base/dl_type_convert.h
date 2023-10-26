@@ -129,4 +129,29 @@ constexpr std::array<PointU::value_type, N> toSizeDefault(const std::array<T, N>
 	return ret;
 }
 
+/**
+* @brief 长度+1
+*/
+template<typename T, size_t N>
+constexpr std::array<T, N + 1> toLonger(const std::array<T, N>& a, const T& v = {})
+{
+	std::array<T, N + 1> ret;
+	for (int i = 0; i != N; ++i)
+		ret[i] = a[i];
+	ret[N] = v;
+	return ret;
+}
+/**
+* @brief 长度-1
+*/
+template<typename T, size_t N>
+constexpr std::array<T, N - 1> toShorter(const std::array<T, N>& a)
+{
+	std::array<T, N - 1> ret;
+	for (int i = 0; i != N - 1; ++i)
+		ret[i] = a[i];
+	return ret;
+}
+
+
 }

@@ -48,6 +48,20 @@ public:
 
 	void SetString(std::string_view str);
 
+	/**
+	* @brief 设置精灵quad
+	* @param[in] state 状态，传入MAX_NUM表示所有
+	* @param[in] quad 大小
+	* @note 会拉伸图像
+	*/
+	void SetSpriteQuad(Button::State state, const Quad& quad);
+	/**
+	* @brief 设置精灵颜色
+	* @param[in] state 状态，传入MAX_NUM表示所有
+	* @param[in] quad 大小
+	* @note 会拉伸图像
+	*/
+	void SetSpriteColor(Button::State state, const Color& color);
 
 	virtual bool IsPickup() override
 	{

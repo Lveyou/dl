@@ -180,33 +180,7 @@ public:
 	/**
 	* @brief 绘制调试信息
 	*/
-	void RenderDebug()
-	{
-		//_mulPriCoor.Clear();
-		//_mulPriQuad.Clear();
-		//
-		for (auto& node : _allPanel)
-		{
-			Panel* panel = node->GetValue();
-			if (!panel->IsRender())
-				continue;
-			//Panel Coor
-			//Primitive::Coor* pri_coor = _mulPriCoor.Get(panel->_coor);
-			//pri_coor->Render();
-			////组件处理
-			//for (Components* cpts : panel->_ele)
-			//{
-			//	if (Cpt::ElementData* cpt = cpts->Get<Cpt::ElementData>())
-			//	{
-			//		Primitive::QuadLine* pri_quad = _mulPriQuad.Get();
-			//		pri_quad->GetCoor()->SetParent(panel->_coor);
-			//		pri_quad->Set(createQuad(cpt->_size, false) + cpt->GetOffset());
-			//		pri_quad->SetColor(ColorDef::PURPLE);
-			//		pri_quad->Render();
-			//	}
-			//}
-		}
-	}
+	void RenderDebug();
 
 	~Manager()
 	{

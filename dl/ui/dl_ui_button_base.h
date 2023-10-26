@@ -226,5 +226,6 @@ private:
 };
 
 using ButtonMode = Button::Mode;
+using ButtonState = Button::State;
 
 }

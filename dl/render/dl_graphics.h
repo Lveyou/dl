@@ -16,12 +16,18 @@
 
 namespace dl
 {
+class Coor;
+
 class Graphics
 {
 public:
-	Graphics():
-		_col{ColorDef::RED}
-	{}
+	Graphics()
+	{
+		for (auto& iter : _col)
+		{
+			iter = ColorDef::RED;
+		}
+	}
 	//-----------------------------基础------------------------------
 	void Dot(const Position3& p);
 	void Line(const Position3& p0, const Position3& p1);
@@ -101,15 +107,29 @@ public:
 				col = { cur - 4.0f, 1.0f, 0.0f, 1.0f };
 			else
 				col = { 1.0f, 6.0f - cur, 0.0f, 1.0f };
-			_col = col;
+			SetColor(col);
 			++i;
 			Line(p0, p1);
 			});
 		
 	}
+	//! 绘制Coor
+	void RenderCoor(Coor* coor);
+
+	//------------------------------参数设置--------------------------------
+	//! 设置变换矩阵
+	void SetMatrix(const Matrix4 mat) { _mat = mat; }
+	void SetMatrix(Coor* coor);
+
+	//! 设置颜色
+	void SetColor(const Color& col)
+	{
+		for (auto& iter : _col)
+			iter = col;
+	}
 private:
 	Matrix4 _mat;
-	Color _col;
+	std::array<Color, 3> _col;
 };
 
 extern Graphics* g_gfx;

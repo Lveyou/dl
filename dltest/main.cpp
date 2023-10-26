@@ -103,6 +103,11 @@ void Run()
 	//g_gfx->Love();
 
 	//base->spr9->Render();
+
+	if (g_input->KeyState(KeyCode::F1))
+	{
+		g_ui->RenderDebug();
+	}
 }
 
 void Release()

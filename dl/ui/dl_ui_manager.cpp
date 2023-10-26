@@ -2,6 +2,7 @@
 
 #include "io/dl_file.h"
 #include "dl_string.h"
+#include "render/dl_graphics.h"
 
 namespace dl::UI
 {
@@ -156,6 +157,11 @@ ListBox* Manager::CreateListBoxDefault()
 	{
 		ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
 		btn->SetMode(ButtonMode::SWITCH);
+		btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 200, 16 }, false));
+		btn->SetSpriteColor(ButtonState::NORMAL, ColorDef::GRAY);
+		btn->SetSpriteColor(ButtonState::OVER, ColorDef::GREEN);
+		btn->SetSpriteColor(ButtonState::DOWN, ColorDef::BLUE);
+			
 		panel->Add(btn->GetCpt());
 	}
 	ListBox* ret = ListBox::Create(panel);
@@ -496,6 +502,32 @@ void Manager::_resize_panel_root()
 {
 	Size size = g_system->GetWindowSize();
 	_panelRoot->SetBackgroundSize(toSizeNeg2Zero(toPosition(size) / _uiScale));
+}
+
+void Manager::RenderDebug()
+{
+	//_mulPriCoor.Clear();
+	//_mulPriQuad.Clear();
+	//
+	for (auto& node : _allPanel)
+	{
+		Panel* panel = node->GetValue();
+		if (!panel->IsRender())
+			continue;
+		g_gfx->RenderCoor(panel->_coor);
+		
+		//组件处理
+		for (Components* cpts : panel->_ele)
+		{
+			if (Cpt::ElementData* comp = cpts->Get<Cpt::ElementData>())
+			{
+				g_gfx->SetMatrix(panel->_coor);
+				g_gfx->Rectangle(
+					toLonger(comp->GetOffset()),
+					toLonger(comp->GetOffset() + comp->GetSize()));
+			}
+		}
+	}
 }
 
 }
