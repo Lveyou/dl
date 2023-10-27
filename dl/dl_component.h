@@ -79,7 +79,7 @@ public:
 	{
 		_p = p;
 #ifndef NDEBUG
-		_name = typeid(T).name();
+		_nameDebug = typeid(T).name();
 #endif
 	}
 
@@ -114,10 +114,10 @@ public:
 		return !_p;
 	}
 
-	std::string GetName()
+	std::string GetNameDebug()
 	{
 #ifndef NDEBUG
-		return _name;
+		return _nameDebug;
 #else
 		return "Debug版本才有此字段！";
 #endif
@@ -127,7 +127,7 @@ private:
 	void* _p;
 	std::type_index _id;
 #ifndef NDEBUG
-	std::string _name;
+	std::string _nameDebug;
 #endif
 };
 
@@ -210,7 +210,12 @@ class Components
 {
 public:
 	template <typename T>
-	Components(T* p) : _any(p){}
+	Components(T* p) : _any(p)
+	{
+#ifndef NDEBUG
+		_nameDebug = _any.GetNameDebug();
+#endif
+	}
 
 	bool operator==(const Components& b) { return _any == b._any; }
 	bool operator!=(const Components& b) { return _any != b._any; }
@@ -270,6 +275,9 @@ private:
 	VectorAny _vec;
 	AnyType _any;
 	std::string _name;
+#ifndef NDEBUG
+	std::string _nameDebug;
+#endif
 };
 
 inline Components* createComponents(std::string_view name = {})
@@ -334,14 +342,14 @@ namespace Cpt
 		std::function<void(std::string_view, std::string_view)> _func;
 	};
 
-	//! 元素通用属性（默认左中对齐，具体看类型）
+	//! 元素通用属性（强制左上对齐）
 	class ElementData
 	{
 	public:
 		ElementData() :
 			_size{},
 			_anchor{},
-			_hv{ { Align::Direction::BACK, Align::Direction::ZERO } }
+			_hv{ Align::LT }
 		{}
 
 		Position GetOffset()

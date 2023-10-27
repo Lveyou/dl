@@ -117,9 +117,8 @@ public:
 
 	void SetElementData(const Align::Direction2& hv)
 	{
-		_cptElemData._size = GetSize();
-		_cptElemData._anchor = GetAnchor();
 		_cptElemData._hv = hv;
+		_refresh_element_data();
 	}
 
 	Components* GetCpt() { return &_cpt; }
@@ -161,6 +160,12 @@ protected:
 		}
 	}
 
+	//
+	void _refresh_element_data()
+	{
+		_cptElemData._size = GetSize();
+		_cptElemData._anchor = GetAnchor();
+	}
 
 private:
 	//--------------------------组件------------------------

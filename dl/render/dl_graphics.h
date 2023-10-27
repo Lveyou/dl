@@ -11,8 +11,9 @@
 #pragma once
 
 #include "dl_type.h"
-#include "math/dl_matrix.h"
 #include "base/dl_color.h"
+#include "math/dl_coor.h"
+#include "math/dl_transform.h"
 
 namespace dl
 {
@@ -21,7 +22,8 @@ class Coor;
 class Graphics
 {
 public:
-	Graphics()
+	Graphics() :
+		_bUseCoor{ true }
 	{
 		for (auto& iter : _col)
 		{
@@ -53,12 +55,12 @@ public:
 	//! 矩形
 	void Rectangle(const Position3& p0, const Position3& p1)
 	{
-		Quad(p0, { p1[0], p0[0] }, p1, { p0[0], p1[1] });
+		Quad(p0, { p1[0], p0[1] }, p1, { p0[0], p1[1] });
 	}
 	//! 矩形填充
 	void RectangleSolid(const Position3& p0, const Position3& p1)
 	{
-		QuadSolid(p0, { p1[0], p0[0] }, p1, { p0[0], p1[1] });
+		QuadSolid(p0, { p1[0], p0[1] }, p1, { p0[0], p1[1] });
 	}
 
 	//! 多边形
@@ -117,9 +119,8 @@ public:
 	void RenderCoor(Coor* coor);
 
 	//------------------------------参数设置--------------------------------
-	//! 设置变换矩阵
-	void SetMatrix(const Matrix4 mat) { _mat = mat; }
-	void SetMatrix(Coor* coor);
+	//! 设置变换
+	void SetCoor(Coor* coor) { _coor = coor; }
 
 	//! 设置颜色
 	void SetColor(const Color& col)
@@ -128,7 +129,9 @@ public:
 			iter = col;
 	}
 private:
-	Matrix4 _mat;
+	bool _bUseCoor;// 进行2d变换 
+	Transform* _tsf;
+	Coor* _coor;
 	std::array<Color, 3> _col;
 };
 

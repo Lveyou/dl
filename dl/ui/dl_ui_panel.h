@@ -277,10 +277,20 @@ public:
 		return _coor->GetPosition();
 	}
 
+	/**
+	* @brief 返回第一个元素
+	* @param 注意按钮均为Button
+	*/
+	template<typename T>
+	T* GetElement()
+	{
+		return Cpt::GetFirst<T>(_ele);
+	}
+
 	//! 返回第一个text
 	UI::Text* GetText()
 	{
-		return Cpt::GetFirst<UI::Text>(_ele);
+		return GetElement<UI::Text>();
 	}
 
 	//! 是否被鼠标选中

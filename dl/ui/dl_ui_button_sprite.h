@@ -34,6 +34,7 @@ public:
 		ButtonSprite* ret = new ButtonSprite;
 		ret->_create(mul_spr);
 		ret->SetOrder(Z_DEFAULT_UI);
+		ret->_refresh_element_data();
 		return ret;
 	}
 

@@ -622,32 +622,4 @@ consteval uint64_t str_uid(const char(&str)[N])
 	}
 	return ret;
 }
-
-/**
-* @brief 尾部增加1一个元素
-*/
-template<typename T, size_t N>
-constexpr std::array<T, N + 1> append(const std::array<T, N>& arr, const T& v)
-{
-	std::array<T, N + 1> ret;
-	for (size_t i = 0; i < N; ++i)
-		ret[i] = arr[i];
-	ret[N] = v;
-	return ret;
-}
-
-/**
-* @brief 尾部舍弃M个元素
-*/
-template<size_t M = 1, typename T, size_t N>
-constexpr std::array<T, N - M> subtract(const std::array<T, N>& arr)
-{
-	static_assert(M <= N);
-	std::array<T, N - M> ret;
-	for (size_t i = 0; i < N - M; ++i)
-		ret[i] = arr[i];
-	return ret;
-}
-
-
 }

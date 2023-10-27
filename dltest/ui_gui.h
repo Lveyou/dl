@@ -24,9 +24,10 @@ public:
 			for (std::size_t i = 0; i < 10; ++i)
 			{
 				UI::Panel* item = _lbx->PushBackItem();
-				UI::Text* txt = item->GetText();
-				if (txt)
-					txt->SetString(fmt::format("lbx________________{}", i));
+				UI::Button* btn = item->GetElement<UI::Button>();
+				UI::ButtonSprite* btn_spr = dynamic_cast<UI::ButtonSprite*>(btn);
+				if (btn_spr)
+					btn_spr->SetString(fmt::format("lbx________________{}", i));
 			}
 
 		}

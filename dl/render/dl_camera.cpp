@@ -36,9 +36,9 @@ void Camera::RunControllerFPS()
 		pos_dt[0] += speed_position;
 	}
 	//偏移从自身到世界
-	Position4 pos_world = mat_self_inv * append(pos_dt, 1.0f);
+	Position4 pos_world = mat_self_inv * toLonger(pos_dt, 1.0f);
 
-	_position = subtract(pos_world);
+	_position = toShorter(pos_world);
 
 	//---------------------------------------------旋转视角--------------------------------------
 	Point mouse_dt = g_input->GetCursorPositionDelta();
@@ -53,7 +53,7 @@ void Camera::RunControllerFPS()
 		//y移动 绕right轴旋转 看得方向
 		Matrix4 mat_right = Mat::CreateRotation(v_right, mouse_dt[1] * speed_rotation);
 
-		_lookDirection = subtract(mat_up * mat_right * append(_lookDirection, 1.0f));
+		_lookDirection = toShorter(mat_up * mat_right * toLonger(_lookDirection, 1.0f));
 	}
 	//设置禁用鼠标
 	if (!g_input->KeyState(KeyCode::LEFT_CONTROL))

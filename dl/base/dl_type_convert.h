@@ -142,13 +142,14 @@ constexpr std::array<T, N + 1> toLonger(const std::array<T, N>& a, const T& v = 
 	return ret;
 }
 /**
-* @brief 长度-1
+* @brief 长度-M
 */
-template<typename T, size_t N>
-constexpr std::array<T, N - 1> toShorter(const std::array<T, N>& a)
+template<size_t M = 1, typename T, size_t N>
+constexpr std::array<T, N - M> toShorter(const std::array<T, N>& a)
 {
-	std::array<T, N - 1> ret;
-	for (int i = 0; i != N - 1; ++i)
+	static_assert(M <= N);
+	std::array<T, N - M> ret;
+	for (size_t i = 0; i < N - M; ++i)
 		ret[i] = a[i];
 	return ret;
 }

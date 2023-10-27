@@ -150,10 +150,10 @@ ListBox* Manager::CreateListBoxDefault()
 {
 	// item
 	Panel* panel = g_ui->CreatePanel();
-	{
+	/*{
 		Text* txt = g_ui->CreateTextDefault();
 		panel->Add(txt->GetCpt());
-	}
+	}*/
 	{
 		ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
 		btn->SetMode(ButtonMode::SWITCH);
@@ -519,13 +519,33 @@ void Manager::RenderDebug()
 		//组件处理
 		for (Components* cpts : panel->_ele)
 		{
+			Cpt::GetCoor* comp_coor = cpts->Get<Cpt::GetCoor>();
+			Coor* coor = comp_coor ? comp_coor->Call() : nullptr;
+			if (coor)
+			{
+				if (Cpt::IsPickup* comp = cpts->Get<Cpt::IsPickup>())
+				{
+					if (comp->Call())
+					{
+						g_gfx->RenderCoor(coor);
+					}
+				}
+			}
+			
 			if (Cpt::ElementData* comp = cpts->Get<Cpt::ElementData>())
 			{
-				g_gfx->SetMatrix(panel->_coor);
-				g_gfx->Rectangle(
-					toLonger(comp->GetOffset()),
-					toLonger(comp->GetOffset() + comp->GetSize()));
+				Position p0 = {};
+				Position p1 = comp->GetSize();
+				if (coor)
+				{// coor坐标就是元素坐标 包含了comp->GetOffset
+					p0 += coor->GetPosition();
+					p1 += coor->GetPosition();
+				}
+				g_gfx->SetCoor(panel->_coor);
+				g_gfx->SetColor(ColorDef::PURPLE);
+				g_gfx->Rectangle(toLonger(p0), toLonger(p1));
 			}
+			
 		}
 	}
 }

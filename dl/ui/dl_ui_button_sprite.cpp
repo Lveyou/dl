@@ -135,6 +135,7 @@ void ButtonSprite::SetSpriteQuad(Button::State state, const Quad& quad)
 		for (auto& spr : _spr)
 			spr->SetQuad(quad);
 	}
+	_refresh_element_data();
 }
 
 void ButtonSprite::SetSpriteColor(Button::State state, const Color& color)
