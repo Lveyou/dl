@@ -74,7 +74,7 @@ enum class LTRB
 	LEFT = 0,
 	TOP = 1,
 	RIGHT = 2,
-	BUTTOM = 3
+	BOTTOM = 3
 };
 
 //! 水平位置
@@ -193,12 +193,12 @@ constexpr std::array<T, 2> GetRT(const std::array<T, 4>& rect)
 template<typename T>
 constexpr std::array<T, 2> GetRB(const std::array<T, 4>& rect)
 {
-	return { rect[(size_t)LTRB::RIGHT], rect[(size_t)LTRB::BUTTOM] };
+	return { rect[(size_t)LTRB::RIGHT], rect[(size_t)LTRB::BOTTOM] };
 }
 template<typename T>
 constexpr std::array<T, 2> GetLB(const std::array<T, 4>& rect)
 {
-	return { rect[(size_t)LTRB::LEFT], rect[(size_t)LTRB::BUTTOM] };
+	return { rect[(size_t)LTRB::LEFT], rect[(size_t)LTRB::BOTTOM] };
 }
 //-----------------------获取Rect水平垂直方位-----------------------------
 template<typename T>
@@ -219,7 +219,7 @@ constexpr T& GetRight(std::array<T, 4>& rect)
 template<typename T>
 constexpr T& GetButtom(std::array<T, 4>& rect)
 {
-	return rect[(size_t)LTRB::BUTTOM];
+	return rect[(size_t)LTRB::BOTTOM];
 }
 
 //-------------------------------隐藏含义获取--------------------------------

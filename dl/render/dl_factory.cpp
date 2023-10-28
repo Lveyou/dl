@@ -320,6 +320,7 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 
 	if (info._font >= g_freetype->GetFontSize())
 	{
+		log_err("字体id不存在：{}", info._font);
 		fn_failed();
 		return 0;
 	}

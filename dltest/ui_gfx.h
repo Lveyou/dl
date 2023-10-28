@@ -10,7 +10,7 @@ public:
 	{
 		_panel = g_ui->CreatePanel();
 		_panel->SetPosScale({ 0.0f, 0.0f });
-		_panel->SetPosPixel(POS_MAIN);
+		_panel->SetPosPixel(POS_CONTENT);
 		_panel->SetAutoRun(false);
 
 		UI::Panel* panel_menu = g_ui->CreatePanel();

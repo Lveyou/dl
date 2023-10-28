@@ -116,7 +116,7 @@ public:
 		
 	}
 	//! 绘制Coor
-	void RenderCoor(Coor* coor);
+	void RenderCoor(Coor* coor, bool to_parent = true);
 
 	//------------------------------参数设置--------------------------------
 	//! 设置变换

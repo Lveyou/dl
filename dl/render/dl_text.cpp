@@ -311,17 +311,23 @@ void Text::_set_string(const std::string* str, const std::u32string* p_str_utf)
 						{
 							if (str_flag[0] == L'f')
 							{
-								std::vector<std::wstring> vec;//f、id、大小、描边、阴影
+								std::vector<std::wstring> vec;//f、id
 								split_no_empty(str_flag, L'_', vec);
 
 								if (vec.size() > 1)
 									cur_font_id = stoi(vec[1]);
+							}
+							if (str_flag[0] == L's')
+							{
+								std::vector<std::wstring> vec;//s、大小、描边、阴影
+								split_no_empty(str_flag, L'_', vec);
+
+								if (vec.size() > 1)
+									cur_font_size = stoi(vec[1]);
 								if (vec.size() > 2)
-									cur_font_size = stoi(vec[2]);
+									cur_font_ouline = stoi(vec[2]);
 								if (vec.size() > 3)
-									cur_font_ouline = stoi(vec[3]);
-								if (vec.size() > 4)
-									cur_font_shadow = stoi(vec[4]);
+									cur_font_shadow = stoi(vec[3]);
 							}
 							else if (str_flag[0] == L'c')
 							{
@@ -562,7 +568,7 @@ void Text::_update_layout()
 		sy += (iter._h * _layout._lineSpacing);
 	}
 
-	//sy即为整体高度
+	// sy为实际整体高度
 	_areaSize = toSizeNeg2Zero(Position{ max_w, sy });
 
 	if (_sprBg)

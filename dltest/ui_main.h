@@ -16,6 +16,7 @@
 #include "ui_def.h"
 #include "ui_gfx.h"
 #include "ui_gui.h"
+#include "ui_text.h"
 using namespace dl;
 
 class UIMain
@@ -65,6 +66,16 @@ public:
 
 			_uiGfx.Update();
 			_uiGfx.Render();
+		}
+		else if (name == "text")
+		{
+			_uiInfo._txtTitle->SetString("Text 文本绘制");
+			_uiInfo._txtInfo->SetString("文本绘制");
+			_uiInfo._panelInfo->Update();
+			_uiInfo._panelInfo->Render();
+
+			_uiText.Update();
+			_uiText.Render();
 		}
 		else if (name == "gui")
 		{
@@ -122,7 +133,8 @@ private:
 			_panelInfo->Add(_btnBack->GetCpt());
 		}
 	}_uiInfo;
-	
+
 	UIGfx _uiGfx;
+	UIText _uiText;
 	UIGui _uiGui;
 };

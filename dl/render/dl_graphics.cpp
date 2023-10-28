@@ -79,7 +79,7 @@ void Graphics::TriangleSolid(const Position3& p0, const Position3& p1, const Pos
 	g_vk->GfxPushTriangleSolid(v[0], v[1], v[2]);
 }
 
-void Graphics::RenderCoor(Coor* coor)
+void Graphics::RenderCoor(Coor* coor, bool to_parent)
 {
 	SetCoor(coor);
 
@@ -89,13 +89,17 @@ void Graphics::RenderCoor(Coor* coor)
 	Line({}, { 0, 32, 0 });
 
 	// 指向父节点
-	Coor* parent = coor->GetParent();
-	if (parent)
+	if (to_parent)
 	{
-		SetCoor(parent);
-		SetColor(ColorDef::GREEN);
-		Line(toLonger(coor->GetPosition()), {});
+		Coor* parent = coor->GetParent();
+		if (parent)
+		{
+			SetCoor(parent);
+			SetColor(ColorDef::GREEN);
+			Line(toLonger(coor->GetPosition()), {});
+		}
 	}
+	
 }
 
 //void Graphics::SetMatrix(Coor* coor)

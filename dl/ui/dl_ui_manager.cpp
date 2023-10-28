@@ -514,7 +514,8 @@ void Manager::RenderDebug()
 		Panel* panel = node->GetValue();
 		if (!panel->IsRender())
 			continue;
-		g_gfx->RenderCoor(panel->_coor);
+		g_gfx->RenderCoor(panel->_coor,
+			panel->GetParent() != _panelRoot);
 		
 		//组件处理
 		for (Components* cpts : panel->_ele)

@@ -30,7 +30,7 @@ public:
 		size_t _num;//!<  换行，0为不换行
 		SL() :
 			_start{},
-			_dt{ 32, 0 },
+			_dt{ 32, 32 },// 换行需求，不为0
 			_layout{ Layout::X },
 			_num{ 0 }
 		{}
@@ -120,19 +120,27 @@ private:
 	size_t _x;//当前x
 	size_t _y;//当前y
 };
-
-inline Locator createLocatorX(float dx)
+/**
+* @brief 创建定位器，横向布局
+* @param[in] dx x轴偏移
+* @param[in] num 每行多少个
+* @param[in] dy y轴偏移
+*/
+inline Locator createLocatorX(float dx, std::size_t num = 0, float dy = 32.0f)
 {
 	Locator::SL sl;
-	sl._dt = { dx, 0 };
+	sl._dt = { dx, dy };
 	sl._layout = Layout::X;
+	sl._num = num;
 	return sl;
 }
-inline Locator createLocatorY(float dy)
+
+inline Locator createLocatorY(float dy, std::size_t num = 0, float dx = 32.0f)
 {
 	Locator::SL sl;
-	sl._dt = { 0, dy };
+	sl._dt = { dx, dy };
 	sl._layout = Layout::Y;
+	sl._num = num;
 	return sl;
 }
 

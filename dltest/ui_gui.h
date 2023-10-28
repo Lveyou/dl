@@ -9,7 +9,7 @@ public:
 	UIGui()
 	{
 		_coor = Coor::Create();
-		_coor->SetPosition(POS_MAIN * g_ui->GetScale());
+		_coor->SetPosition(POS_CONTENT * g_ui->GetScale());
 		_coor->SetScale(g_ui->GetScale());
 
 		// 单独使用

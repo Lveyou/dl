@@ -185,13 +185,14 @@ public:
 	* 
 	* @remarks 格式化标签如下
 	* @remarks [c_red]			颜色		红色，可以有3个，额外指定描边和阴影的颜色
-	* @remarks [f_0_24_2_1]		字体		id为0的字体，24大小，2描边大小，1阴影偏移
-	* @remarks [s_test_0_1]		精灵		test, [0, 1]
-	* @remarks [v_money]			变量		money
-	* @remarks [t_8]				对齐		tab对齐到8个字体大小，默认为2个（即4个英文字母宽度）
+	* @remarks [f_0]			字体		id为0的字体
+	* @remarks [s_24_2_1]		字体大小	24大小，2描边大小，1阴影偏移
+	* @remarks [spr_test_0_1]	精灵		test, [0, 1]
+	* @remarks [v_money]		变量		money
+	* @remarks [t_8]			对齐		tab对齐到8个字体大小，默认为2个（即4个英文字母宽度）
 	* @remarks [l]				左中括号
 	* @remarks [r]				右中括号
-	* @remarks [n_2]				换行		换行2次，默认为1次
+	* @remarks [n_2]			换行		换行2次，默认为1次
 	* @remarks 特殊的 [c]、[f] 还原到字体本身颜色和字体
 	*/
 	void SetString(std::string_view str);
@@ -247,8 +248,9 @@ public:
 	}
 
 	/**
-		* @brief 返回区域大小
-		* @note 字体本身一定是左上角为0
+	* @brief 返回区域大小
+	* @note 字体本身一定是左上角为0
+	* @note 高度与字体大小相关，例如"a"与"q"的高度一样
 	*/
 	Size GetSize() { return _areaSize; }
 
