@@ -40,6 +40,7 @@ public:
 		for(auto& iter : menu)
 		{
 			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
+			btn->SetElementData(Align::CC);
 			btn->GetCpt()->SetName(iter);
 			btn->SetMode(UI::ButtonMode::RADIO);
 			btn->SetString(iter);

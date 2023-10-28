@@ -43,7 +43,7 @@ void Graphics::Line(const Position3& p0, const Position3& p1)
 
 void Graphics::Triangle(const Position3& p0, const Position3& p1, const Position3& p2)
 {
-	std::array<VertexGfx, 2> v;
+	std::array<VertexGfx, 3> v;
 	v[0]._color = _col[0];
 	v[1]._color = _col[1];
 	v[2]._color = _col[2];
@@ -62,7 +62,7 @@ void Graphics::Triangle(const Position3& p0, const Position3& p1, const Position
 
 void Graphics::TriangleSolid(const Position3& p0, const Position3& p1, const Position3& p2)
 {
-	std::array<VertexGfx, 2> v;
+	std::array<VertexGfx, 3> v;
 	v[0]._color = _col[0];
 	v[1]._color = _col[1];
 	v[2]._color = _col[2];

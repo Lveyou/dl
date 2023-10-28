@@ -32,6 +32,7 @@ using Direction2 = std::array<Direction, 2>;
 
 constexpr Direction2 LC = { Direction::BACK, Direction::ZERO };
 constexpr Direction2 LT = { Direction::BACK, Direction::BACK };
+constexpr Direction2 CC = { Direction::ZERO, Direction::ZERO };
 
 enum class Dir4
 {

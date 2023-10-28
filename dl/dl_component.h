@@ -342,7 +342,7 @@ namespace Cpt
 		std::function<void(std::string_view, std::string_view)> _func;
 	};
 
-	//! 元素通用属性（强制左上对齐）
+	//! 元素通用属性（默认左上对齐，便于理解）
 	class ElementData
 	{
 	public:
@@ -351,15 +351,21 @@ namespace Cpt
 			_anchor{},
 			_hv{ Align::LT }
 		{}
-
+		//! 位置偏移（实际coor位置）
 		Position GetOffset()
 		{
 			return -Align::Size2Anchor(_size, _hv) + _anchor;
 		}
 
+		//! 自身大小
 		Position GetSize()
 		{
 			return _size;
+		}
+		//! 锚点位置
+		Position GetAnchor()
+		{
+			return _anchor;
 		}
 	public:
 		Position _size;
