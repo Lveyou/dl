@@ -151,7 +151,7 @@ void log_imp(std::string_view str, const std::source_location location /*= std::
 	}
 	// 长字符串单独输出到一行
 	if (!short_str)
-		s += fmt::format("\n\n\t{:<48}\n", str);
+		s += fmt::format("\n\n{:<48}\n", str);
 	Output(s);
 	SetColorBlank();
 	OutputEndl();

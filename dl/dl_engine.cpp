@@ -14,6 +14,7 @@
 #include "ui/dl_ui_manager.h"
 #include "script/dl_squirrel.h"
 #include "render/dl_graphics.h"
+#include "io/dl_net.h"
 
 
 namespace dl
@@ -31,13 +32,17 @@ void Engine::Init()
 	system("chcp 65001");
 	system("cls");
 #endif
-	LogLimit l;
-	log_msg0("C++ drawing libaray");
-	log_msg0("基于vulkan图形接口");
-	log_msg0("最新C++标准，高性能2d绘图库");
-	log_msg0("支持windows、linux平台");
-	log_msg0("源码地址：https://gitee.com/lveyou/dl");
-	log_msg0("by略游，交流Q群 512001256");
+
+	{
+		//LogLimit l;
+		log_msg0("C++ drawing libaray");
+		log_msg0("基于vulkan图形接口");
+		log_msg0("最新C++标准，高性能2d绘图库");
+		log_msg0("支持windows、linux平台");
+		log_msg0("源码地址：https://gitee.com/lveyou/dl");
+		log_msg0("by略游，交流Q群 512001256");
+	}
+	
 
 	//g_modelLoader = new ModelLoader;
 	g_freetype = new FreeType;
@@ -54,10 +59,12 @@ void Engine::Init()
 	g_ui = new UI::Manager;
 	g_squirrel = new Squirrel;
 	g_gfx = new Graphics;
+	g_net = new Network;
 }
 
 void Engine::Release()
 {
+	delete g_net;
 	delete g_gfx;
 	delete g_squirrel;
 	delete g_ui;

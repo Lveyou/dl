@@ -118,6 +118,7 @@ extern LogSystem* g_log;
 class LogLimit
 {
 public:
+	//! 默认为最高等级，用于屏蔽消息输出
 	LogLimit(LogSystem::Level level = LogSystem::Level::DAMAGE)
 	{
 		_levelPre = g_log->GetLevelLimit();
