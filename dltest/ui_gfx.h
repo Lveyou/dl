@@ -39,6 +39,10 @@ public:
 	void Render()
 	{
 		_panel->Render();
+
+		//todo coor为空时
+		g_gfx->SetCoor(nullptr);
+		g_gfx->Dot({100, 100});
 	}
 private:
 	UI::Panel* _panel;

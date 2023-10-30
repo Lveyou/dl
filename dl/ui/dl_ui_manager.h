@@ -35,7 +35,8 @@ namespace dl::UI
 class Manager
 {
 public:
-	Manager()
+	Manager() :
+		_bHide{ false }
 	{
 		//根面板
 		_panelRoot = new Panel;
@@ -177,6 +178,18 @@ public:
 		return nullptr;
 	}*/
 
+	//! 设置是否隐藏ui
+	void SetHide(bool hide)
+	{
+		_bHide = hide;
+	}
+
+	//! 是否隐藏ui
+	bool IsHide()
+	{
+		return _bHide;
+	}
+
 	/**
 	* @brief 绘制调试信息
 	*/
@@ -199,6 +212,7 @@ public:
 	//! 窗口大小变化时调用
 	void _resize();
 	void _resize_panel_root();
+
 private:
 	//! 所有面板
 	NTree<Panel*> _allPanel;
@@ -209,6 +223,9 @@ private:
 	Float _uiScale;
 
 	float _orderPickup;
+
+	bool _bDebug;// 调试绘图
+	bool _bHide;// 隐藏ui界面
 
 	//-------------------------模板--------------------------
 	//! 直接保存实例，通过Clone复制，这样效率最高
@@ -251,15 +268,13 @@ private:
 			delete iter.second;
 	}
 
-	//----------------------调试绘图------------------------
-	//MemoryBank<Primitive::Coor> _mulPriCoor;
-	//MemoryBank<Primitive::QuadLine> _mulPriQuad;
-
 	void _refresh_scale()
 	{
 		_panelRoot->_coor->SetScale(_uiScale);
 		_resize_panel_root();
 	}
+
+	void _debug_render();
 };
 
 

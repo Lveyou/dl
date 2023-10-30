@@ -150,6 +150,7 @@ ListBox* Manager::CreateListBoxDefault()
 {
 	// item
 	Panel* panel = g_ui->CreatePanel();
+	panel->SetLocator(createLocatorZero());
 	/*{
 		Text* txt = g_ui->CreateTextDefault();
 		panel->Add(txt->GetCpt());
@@ -473,6 +474,9 @@ void Manager::_resize()
 
 void Manager::_pre_update()
 {
+	_bDebug = false;
+	_bHide = false;
+
 	_allPanel.ForEach([&](Panel* p) {
 		p->_bUpdate = false;
 		p->_bRender = false;
@@ -496,6 +500,8 @@ void Manager::_update()
 void Manager::_render()
 {
 	_panelRoot->Render();
+	if (_bDebug)
+		_debug_render();
 }
 
 void Manager::_resize_panel_root()
@@ -506,17 +512,22 @@ void Manager::_resize_panel_root()
 
 void Manager::RenderDebug()
 {
-	//_mulPriCoor.Clear();
-	//_mulPriQuad.Clear();
-	//
+	_bDebug = true;
+}
+
+void Manager::_debug_render()
+{
+	if (!_bDebug)
+		return;
+
 	for (auto& node : _allPanel)
 	{
 		Panel* panel = node->GetValue();
-		if (!panel->IsRender())
+		if (!panel->IsUpdate())
 			continue;
 		g_gfx->RenderCoor(panel->_coor,
 			panel->GetParent() != _panelRoot);
-		
+
 		//组件处理
 		for (Components* cpts : panel->_ele)
 		{

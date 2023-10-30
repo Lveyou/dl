@@ -174,7 +174,10 @@ public:
 	void Update();
 	void Render();
 
-
+	/**
+	* @brief 执行了Update
+	*/
+	bool IsUpdate() { return _bUpdate; }
 	/**
 	* @brief 执行了Render
 	*/

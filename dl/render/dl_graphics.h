@@ -23,7 +23,9 @@ class Graphics
 {
 public:
 	Graphics() :
-		_bUseCoor{ true }
+		_bUseCoor{ true },
+		_tsf{ nullptr },
+		_coor{ nullptr }
 	{
 		for (auto& iter : _col)
 		{

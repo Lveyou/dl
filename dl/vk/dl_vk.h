@@ -110,7 +110,7 @@ constexpr bool ENABLE_VALIDATION_LAYERS = false;
 #else
 // linux开启验证层有问题
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
-constexpr bool ENABLE_VALIDATION_LAYERS = false;// obs注入时有问题
+constexpr bool ENABLE_VALIDATION_LAYERS = true;// obs注入时有问题
 #else
 constexpr bool ENABLE_VALIDATION_LAYERS = false;
 #endif

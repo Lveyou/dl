@@ -16,7 +16,10 @@ void Graphics::Dot(const Position3& p)
 
 	if (_bUseCoor)
 	{
-		v[0]._pos = toLonger(_coor->ThisToWorld(toShorter(p)));
+		if (_coor)
+			v[0]._pos = toLonger(_coor->ThisToWorld(toShorter(p)));
+		else
+			v[0]._pos = p;
 	}
 	else
 		assert(0);

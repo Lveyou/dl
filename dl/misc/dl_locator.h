@@ -30,16 +30,18 @@ public:
 		size_t _num;//!<  换行，0为不换行
 		SL() :
 			_start{},
-			_dt{ 32, 32 },// 换行需求，不为0
+			_dt{ 32, 0 },
 			_layout{ Layout::X },
 			_num{ 0 }
 		{}
 
 		bool Check()
 		{
+			// 由于需要计算大小，必须dt合法
 			return (_layout == Layout::X && _dt[0])
 				|| (_layout == Layout::Y && _dt[1])
-				|| (_layout == Layout::XY && _dt[0] && _dt[1]);
+				|| (_layout == Layout::XY && _dt[0] && _dt[1])
+				|| (_layout == Layout::ORIGIN && _dt[0] == 0 && _dt[1] == 0);
 		}
 	};
 	/**
@@ -106,6 +108,10 @@ public:
 			_y += dy;
 			return ret;
 		}
+		else if (_sl._layout == Layout::ORIGIN)
+		{
+			return _sl._start;
+		}
 		else
 			assert(0);
 	}
@@ -143,5 +149,14 @@ inline Locator createLocatorY(float dy, std::size_t num = 0, float dx = 32.0f)
 	sl._num = num;
 	return sl;
 }
+inline Locator createLocatorZero()
+{
+	Locator::SL sl;
+	sl._dt = {};
+	sl._layout = Layout::ORIGIN;
+	sl._num = 0;
+	return sl;
+}
+
 
 }

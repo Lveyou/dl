@@ -178,7 +178,8 @@ bool VK::_is_device_suitable(VkPhysicalDevice device)
 	return indices.IsComplete()
 		&& extensionsSupported
 		&& swapChainAdequate
-		&& supportedFeatures.samplerAnisotropy;
+		&& supportedFeatures.samplerAnisotropy
+		&& supportedFeatures.fillModeNonSolid;// 非填充模式支持
 }
 
 QueueFamilyIndices VK::_find_queue_families(VkPhysicalDevice device)
@@ -232,6 +233,7 @@ void VK::_create_logical_device()
 	deviceFeatures.samplerAnisotropy = VK_TRUE;
 	if (B_OPEN_SAMPLE_SHADING)
 		deviceFeatures.sampleRateShading = VK_TRUE;
+	deviceFeatures.fillModeNonSolid = VK_TRUE;
 
 	VkDeviceCreateInfo createInfo{};
 	createInfo.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
@@ -1038,12 +1040,12 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	//}
 	_curPushConstant = 1;
 	//--------------------------------2d---------------------------------------
-	//单个dc
+	// 单个dc
 	auto fn_render_dc = [&](const std::vector<DrawCall>& list_dc)
 		{
 			for (const DrawCall& dc : list_dc)
 			{
-				//设置视口
+				// 设置视口
 				if (dc._viewport)
 				{
 					VkViewport viewport{};
@@ -1058,7 +1060,7 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 				else
 					vkCmdSetViewport(command_buffer, 0, 1, &viewport);
 
-				//设置裁剪
+				// 设置裁剪
 				if (dc._scissorRect)
 				{
 					VkRect2D scissor{};
@@ -1069,23 +1071,23 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 				else
 					vkCmdSetScissor(command_buffer, 0, 1, &scissor);
 
-				//设置贴图
+				// 设置贴图
 				uint32_t offset_tex = (uint32_t)(dc._canvas->_id * NUM_MAX_FRAME_IN_FLIGHT
 					+ _currentFrame);
 				vkCmdBindDescriptorSets(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS,
 					_2d._pipelineLayout, 0, 1, &_2d._descriptorSets[offset_tex], 0, nullptr);
 
-				//推送常量（变换）
+				// 推送常量（变换）
 				size_t id_coor = dc._rootCoor ? dc._rootCoor->GetRootIndex() : 0;
 				vkCmdPushConstants(command_buffer, _2d._pipelineLayout, VK_SHADER_STAGE_VERTEX_BIT,
 					0, sizeof(VK2D::CBO), &_2d._allCBO[id_coor]);
 
-				//绑定顶点缓冲区
+				// 绑定顶点缓冲区
 				VkBuffer vertexBuffers[] = { dc._canvas->_vertexBuffer };
 				VkDeviceSize offsets[] = { 0 };
 				vkCmdBindVertexBuffers(command_buffer, 0, 1, vertexBuffers, offsets);
 
-				//绘制（注意与3d不同）
+				// 绘制（注意与3d不同）
 				vkCmdDrawIndexed(command_buffer,
 					(uint32_t)((dc._end - dc._beg) / 2 * 3), 1,
 					0, (int32_t)dc._beg, 0);
@@ -1094,36 +1096,48 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 
 
 	//------------------2d 不透明----------------
-	//绑定管线
-	vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _2d._graphicsPipeline);
-	//绑定索引缓冲
-	vkCmdBindIndexBuffer(command_buffer, _2d._indexBuffer, 0, VK_INDEX_TYPE_UINT32);
-	fn_render_dc(list_dc);
-
-
+	if (!list_dc.empty())
+	{
+		// 绑定管线
+		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _2d._graphicsPipeline);
+		// 绑定索引缓冲
+		vkCmdBindIndexBuffer(command_buffer, _2d._indexBuffer, 0, VK_INDEX_TYPE_UINT32);
+		fn_render_dc(list_dc);
+	}
 	//--------------------gfx 不透明----------------
 	// 设置视口
 	vkCmdSetViewport(command_buffer, 0, 1, &viewport);
 	// 设置裁剪
 	vkCmdSetScissor(command_buffer, 0, 1, &scissor);
 	
-	//绑定顶点缓冲区
+	// 绑定顶点缓冲区
 	for (std::size_t i = 0; i < 4; ++i)
 	{
-		//绑定管线
+		// 绑定管线
 		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _gfx._vecGraphicsPipeline[i]);
+		vkCmdBindDescriptorSets(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS,
+			_gfx._pipelineLayout, 0, 1, &_gfx._descriptorSets[0], 0, nullptr);
 		VertexBuffer& vb = _gfx._arrVB[i];
 		VkBuffer vertexBuffers[] = { vb._vertexBuffer };
 		VkDeviceSize offsets[] = { 0 };
 		vkCmdBindVertexBuffers(command_buffer, 0, 1, vertexBuffers, offsets);
 
 		//绘制
+		// 绘制
 		vkCmdDraw(command_buffer, vb._index, 1, 0, 0);
 	}
 	//--------------------2d 透明----------------------
-	//绑定管线
-	vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _2d._graphicsPipelineTrans);
-	fn_render_dc(list_dc_translucent);
+	if (!list_dc_translucent.empty())
+	{
+		// 绑定管线
+		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _2d._graphicsPipelineTrans);
+		if (list_dc.empty())
+		{// 前面被绑，这里绑一次
+			// 绑定索引缓冲
+			vkCmdBindIndexBuffer(command_buffer, _2d._indexBuffer, 0, VK_INDEX_TYPE_UINT32);
+		}
+		fn_render_dc(list_dc_translucent);
+	}
 
 	//--------------------gfx 透明----------------
 	// 设置视口
@@ -1136,6 +1150,8 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	{
 		//绑定管线
 		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _gfx._vecGraphicsPipeline[i]);
+		vkCmdBindDescriptorSets(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS,
+			_gfx._pipelineLayout, 0, 1, &_gfx._descriptorSets[0], 0, nullptr);
 		VertexBuffer& vb = _gfx._arrVB[i];
 		VkBuffer vertexBuffers[] = { vb._vertexBuffer };
 		VkDeviceSize offsets[] = { 0 };
@@ -2570,7 +2586,7 @@ void VK::_create_gfx()
 	if (vkCreateDescriptorSetLayout(_device, &layoutInfo, nullptr,
 		&_gfx._descriptorSetLayout) != VK_SUCCESS)
 	{
-		log_damage0("创建描述符集合失败！");
+		log_damage0("创建gfx描述符集合失败！");
 		return;
 	}
 	//1.管线
@@ -2691,23 +2707,15 @@ void VK::_create_gfx()
 	colorBlending.blendConstants[2] = 0.0f; // Optional
 	colorBlending.blendConstants[3] = 0.0f; // Optional
 
-	//推送常量区
-	VkPushConstantRange pushConstantRange{};
-	pushConstantRange.stageFlags = VK_SHADER_STAGE_VERTEX_BIT;
-	pushConstantRange.offset = 0;
-	pushConstantRange.size = sizeof(VK2D::CBO);
-
 	//管线布局
 	VkPipelineLayoutCreateInfo pipelineLayoutInfo{};
 	pipelineLayoutInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
 	pipelineLayoutInfo.setLayoutCount = 1; // Optional
 	pipelineLayoutInfo.pSetLayouts = &_gfx._descriptorSetLayout; // Optional
-	pipelineLayoutInfo.pushConstantRangeCount = 1;
-	pipelineLayoutInfo.pPushConstantRanges = &pushConstantRange;
 
 	if (vkCreatePipelineLayout(_device, &pipelineLayoutInfo, nullptr, &_gfx._pipelineLayout) != VK_SUCCESS)
 	{
-		log_damage0("创建2d管线布局失败！");
+		log_damage0("创建gfx管线布局失败！");
 		return;
 	}
 
@@ -2742,6 +2750,10 @@ void VK::_create_gfx()
 	pipelineInfo.subpass = 0;
 	pipelineInfo.basePipelineHandle = VK_NULL_HANDLE; // Optional
 	pipelineInfo.basePipelineIndex = -1; // Optional
+
+
+	// 点图元 顶点着色器需要设置 gl_PointSize
+	// https://github.com/KhronosGroup/Vulkan-Samples/issues/539
 
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
 		&_gfx._vecGraphicsPipeline[0]) != VK_SUCCESS)
@@ -2831,13 +2843,13 @@ void VK::_create_gfx()
 	//5.描述符池
 	std::array<VkDescriptorPoolSize, 1> poolSizes{};
 	poolSizes[0].type = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
-	poolSizes[0].descriptorCount = (uint32_t)NUM_MAX_DESCRIPTOR_POOL_2D;
+	poolSizes[0].descriptorCount = (uint32_t)NUM_MAX_FRAME_IN_FLIGHT;
 
 	VkDescriptorPoolCreateInfo poolInfo{};
 	poolInfo.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO;
 	poolInfo.poolSizeCount = (uint32_t)poolSizes.size();
 	poolInfo.pPoolSizes = poolSizes.data();
-	poolInfo.maxSets = (uint32_t)(poolSizes.size() * NUM_MAX_DESCRIPTOR_POOL_2D);
+	poolInfo.maxSets = (uint32_t)(poolSizes.size() * NUM_MAX_FRAME_IN_FLIGHT);
 
 	if (vkCreateDescriptorPool(_device, &poolInfo, nullptr, &_gfx._descriptorPool) != VK_SUCCESS)
 	{
@@ -2845,7 +2857,7 @@ void VK::_create_gfx()
 		return;
 	}
 	//6.分配描述符
-	size_t num = NUM_MAX_DRAW_CALL_2D * NUM_MAX_FRAME_IN_FLIGHT;
+	size_t num = NUM_MAX_FRAME_IN_FLIGHT;
 
 	std::vector<VkDescriptorSetLayout> layouts(num, _gfx._descriptorSetLayout);
 	VkDescriptorSetAllocateInfo allocInfo{};
@@ -2861,6 +2873,29 @@ void VK::_create_gfx()
 		return;
 	}
 
+	//填充描述符
+	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; i++)
+	{
+		size_t index = 0 * NUM_MAX_FRAME_IN_FLIGHT + i;
+		//ubo
+		VkDescriptorBufferInfo bufferInfo{};
+		bufferInfo.buffer = _gfx._uniformBuffers[i];
+		bufferInfo.offset = 0;
+		bufferInfo.range = sizeof(VK2D::UBO);
+
+		std::array<VkWriteDescriptorSet, 1> descriptorWrites{};
+		descriptorWrites[0].sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
+		descriptorWrites[0].dstSet = _gfx._descriptorSets[index];
+		descriptorWrites[0].dstBinding = 0;
+		descriptorWrites[0].dstArrayElement = 0;
+		descriptorWrites[0].descriptorType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
+		descriptorWrites[0].descriptorCount = 1;
+		descriptorWrites[0].pBufferInfo = &bufferInfo;
+
+		vkUpdateDescriptorSets(_device,
+			(uint32_t)descriptorWrites.size(), descriptorWrites.data(),
+			0, nullptr);
+	}
 
 	// 顶点缓存
 	for (VertexBuffer& vb : _gfx._arrVB)
@@ -2873,6 +2908,11 @@ void VK::_create_gfx()
 
 void VK::_delete_gfx()
 {
+	for (auto& iter : _gfx._arrVB)
+	{
+		iter.Delete(_device);
+	}
+	
 	//ub
 	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; i++)
 	{

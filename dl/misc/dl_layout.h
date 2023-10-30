@@ -20,7 +20,7 @@ enum class Layout
 	X,		//!< x轴移动
 	Y,		//!< y轴移动
 	XY,		//!< xy同时移动
-		
+	ORIGIN,	//!< 不变位置
 };
 
 inline Layout String2Layout(std::string_view str)
@@ -30,7 +30,9 @@ inline Layout String2Layout(std::string_view str)
 	if (String::EqualToLower(str, "y"))
 		return Layout::Y;
 	if (String::EqualToLower(str, "xy"))
-		return Layout::XY;
+		return Layout::XY; 
+	if (String::EqualToLower(str, "origin"))
+		return Layout::ORIGIN;
 	log_err("未知布局格式：{}", str);
 	return Layout::X;
 }

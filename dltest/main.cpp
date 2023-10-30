@@ -88,7 +88,14 @@ void Init()
 
 void Run()
 {
+	g_ui->SetHide(g_input->KeyState(KeyCode::F2));
+
 	g_uiMain->Run();
+
+	if (g_input->KeyState(KeyCode::F1))
+	{
+		g_ui->RenderDebug();
+	}
 
 	//base->txt->Render();
 	/*base->spr->Render();
@@ -103,11 +110,6 @@ void Run()
 	//g_gfx->Love();
 
 	//base->spr9->Render();
-
-	if (g_input->KeyState(KeyCode::F1))
-	{
-		g_ui->RenderDebug();
-	}
 }
 
 void Release()

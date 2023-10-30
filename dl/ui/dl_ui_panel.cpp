@@ -173,6 +173,9 @@ void Panel::Update()
 
 void Panel::Render()
 {
+	if (g_ui->IsHide())
+		return;
+
 	_bRender = true;
 	/*if (_bg)
 		{
