@@ -77,6 +77,9 @@ endif()
 if (CMAKE_SYSTEM_NAME MATCHES "Windwos")
 target_link_libraries(${PROJECT_NAME} PRIVATE ODE)
 endif()
+# asio
+include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)
+
 # squirrel
 target_link_libraries(${PROJECT_NAME} PRIVATE squirrel_static)
 # angelscript
