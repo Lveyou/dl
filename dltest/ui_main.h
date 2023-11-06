@@ -115,12 +115,13 @@ private:
 			_panelInfo = g_ui->CreatePanel();
 			_panelInfo->SetAutoRun(false);
 			_panelInfo->SetPosScale({ 0.0f, 0.0f });
-			_panelInfo->SetPosPixel({ 100, 0 });
+			_panelInfo->SetPosPixel({ 100, 50 });
 			_panelInfo->SetLocator("main_info");
 
 			_panelInfo->Add(createComponents());
 
 			_txtTitle = g_ui->CreateText("t_normal");
+			_txtTitle->SetElementData(Align::CC);
 			_panelInfo->Add(_txtTitle->GetCpt());
 
 			_txtInfo = g_ui->CreateText("c_normal");

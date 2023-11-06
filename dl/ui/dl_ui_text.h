@@ -83,7 +83,7 @@ public:
 	void SetString(std::string_view str)
 	{
 		_txt->SetString(str);
-		RefreshElementData();
+		_refresh_element_data();
 	}
 	/**
 	* @brief 返回文本对象，注意在大小变化后，不会更新ui的元素数据
@@ -101,7 +101,7 @@ public:
 			//_panel->OnChangeElementData(&_cpt);
 	}
 
-	void RefreshElementData()
+	void _refresh_element_data()
 	{
 		SetElementData(_cptElemData._hv);
 	}

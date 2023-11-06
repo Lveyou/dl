@@ -157,7 +157,7 @@ ListBox* Manager::CreateListBoxDefault()
 	}*/
 	{
 		ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
-		btn->SetMode(ButtonMode::SWITCH);
+		btn->SetMode(ButtonMode::RADIO);
 		btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 200, 16 }, false));
 		btn->SetSpriteColor(ButtonState::NORMAL, ColorDef::GRAY);
 		btn->SetSpriteColor(ButtonState::OVER, ColorDef::GREEN);
