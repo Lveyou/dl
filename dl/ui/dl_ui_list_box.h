@@ -31,18 +31,20 @@ public:
 
 	void Update()
 	{
-		std::size_t num = _selectLimit;
-		for (Panel* panel : _allItem)
+		_bSelectChange = false;
+		
+		std::size_t i_select = -1;
+		for (std::size_t i = 0; i < _allItem.size(); ++i)
 		{
+			Panel* panel = _allItem[i];
 			panel->Update();
-			if (panel->GetSelect())
-			{
-				if (num)
-					--num;
-				else
-					panel->SetSelectAll(false);
+			if (g_input->KeyUp(MouseCode::LEFT) && panel->IsPickup())
+			{// 选中
+				i_select = i;
 			}
 		}
+		// 合法性处理（保证选中数量不超出设置）
+		_limit_select(i_select);
 	}
 
 	void Render()
@@ -115,8 +117,10 @@ private:
 	Panel* _item; // 模板
 	std::vector<Panel*> _allItem;
 	Locator _locItem;// item布局
-	size_t _cur;
+	std::vector<std::size_t> _vecSelect;// 选中
+	size_t _cur;// 当前选中，单选使用（性能考虑）
 	size_t _selectLimit;// 选中数量限制
+	bool _bSelectChange;// 选中此帧被修改
 
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;
@@ -147,5 +151,7 @@ private:
 	
 	void _init();
 
+
+	void _limit_select(std::size_t i_select);
 };
 }
