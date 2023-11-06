@@ -6,16 +6,17 @@ C++ drawing library
 #### 软件架构
 基于vulkan的绘图框架
 支持win32、linux
+预期支持android、ios
 
 
 #### 安装教程
 
 win32
-1.  安装 vs2022（包含C++环境、cmake工具）
-2.  安装 VulkanSDK（https://vulkan.lunarg.com/sdk/home）
-3.  使用 vs打开项目文件夹，选中根目录CMakeLists.txt
+1.      安装 vs2022（包含C++环境、cmake工具）
+2.      安装 VulkanSDK：https://vulkan.lunarg.com/sdk/home
+3.      使用 vs打开项目文件夹，选中根目录CMakeLists.txt
 4.	上方选中 A.Windows x64 Debug，然后选择dltest.exe编译执行
-5.	或 用vs打开build/windows/dl.sln 编译执行
+5.	或 用vs打开build/windows/dl.sln 编译执行（未完善）
 
 linux
 1.	安装 vscode
@@ -25,7 +26,9 @@ linux
 5.	下方选中 B.Linux Clang 编译执行dltest
 
 android
-1.	暂不支持
+1.    安装 Android Studio
+2.    安装 VulkanSDK：https://vulkan.lunarg.com/sdk/home
+3.    使用 Android Studio打开build/android目录编译执行（未完善）
 
 #### 使用说明
 
