@@ -36,7 +36,7 @@ public:
 		return ret;
 	}
 
-	ButtonTextColor* Clone();
+    virtual ButtonTextColor* Clone() override;
 
 	void SetString(std::string_view str)
 	{
@@ -71,13 +71,13 @@ private:
 	std::array<Color, 5> _col;
 	std::array<Position, 5> _offset;
 
-	void UpdateChild(State state_pre, State state)
+    virtual void UpdateChild(State state_pre, State state) override
 	{
 		size_t index = GetIndex(state);
 		_txt->SetColor(_col[index]);
 		_txt->SetCenter(_offset[index]);
 	}
-	void RenderChild(State state_pre, State state)
+    virtual void RenderChild(State state_pre, State state) override
 	{
 		_txt->Render();
 	}

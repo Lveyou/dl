@@ -1,6 +1,7 @@
 #include "dl_language.h"
 
 #include "io/dl_file_csv.h"
+#include "dl_platform.h"
 
 namespace dl
 {
@@ -110,7 +111,11 @@ std::string_view lang(std::string_view tag_name)
 	if (tag_name.size() > 1
 		&& tag_name[1] == '@')
 	{//前面两个@@转义为@
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+		return std::string_view(tag_name.begin() + 1, tag_name.size() - 1);
+#else
 		return std::string_view(tag_name.begin() + 1, tag_name.end());
+#endif
 	}
 	std::string ret = std::string(tag_name.begin() + 1, tag_name.end());
 	std::vector<std::string> vec = String::Split(ret, '.');

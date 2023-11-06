@@ -78,7 +78,7 @@ public:
 	{
 		if (!_bAutoCoor)
 		{
-			log_err("关闭了自动设置位置，设置像素位置无效！");
+			log_err0("关闭了自动设置位置，设置像素位置无效！");
 			return;
 		}
 		_posPixel = pos_pixel;
@@ -88,7 +88,7 @@ public:
 	{
 		if (!_bAutoCoor)
 		{
-			log_err("关闭了自动设置位置，设置像素位置无效！");
+			log_err0("关闭了自动设置位置，设置像素位置无效！");
 			return;
 		}
 		_posPixel += dt;
@@ -101,7 +101,7 @@ public:
 	{
 		if (!_bAutoCoor)
 		{
-			log_err("关闭了自动设置位置，设置比例位置无效！");
+			log_err0("关闭了自动设置位置，设置比例位置无效！");
 			return;
 		}
 		_posScale = pos_scale;

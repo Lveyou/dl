@@ -5,7 +5,9 @@
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include <stb_image_write.h>
 #include <lunasvg.h>
+#if DL_PLATFORM != DL_PLATFORM_ANDROID
 #include <webp/decode.h>
+#endif
 
 #include "base/dl_color.h"
 #include "dl_align.h"
@@ -60,6 +62,7 @@ Image* createImageSvg(std::string_view path_name, const Size& size)
 	return ret;
 }
 
+#if DL_PLATFORM != DL_PLATFORM_ANDROID
 Image* createImageWebp(std::string_view path_name)
 {
 	Buffer buf = File::GetBuffer(path_name);
@@ -70,7 +73,6 @@ Image* createImageWebp(std::string_view path_name)
 		log_err("webp：解析失败：{}", path_name);
 	return ret;
 }
-
 Image* createImageWebp(BufferView buf)
 {
 	WebPDecoderConfig config;
@@ -117,6 +119,7 @@ Image* createImageWebp(BufferView buf)
 
 	return ret;
 }
+#endif
 
 bool saveImage(const Image* img, std::string_view path_name)
 {

@@ -42,8 +42,10 @@ target_link_libraries(${PROJECT_NAME} PRIVATE fmt)
 include_directories(${CMAKE_SOURCE_DIR}/third/json)
 # lunasvg
 target_link_libraries(${PROJECT_NAME} PRIVATE lunasvg)
+if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 # libwebp
 target_link_libraries(${PROJECT_NAME} PRIVATE webp)
+endif()
 # OpenXLSX
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenXLSX::OpenXLSX)
 # glfw

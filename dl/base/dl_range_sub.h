@@ -23,7 +23,7 @@ namespace dl::Sub
 template<typename T>
 bool IsSub(const T& a, const T& b)
 {
-	return search(a.begin(), a.end(), b.begin(), b.end()) != a.end();
+	return std::search(a.begin(), a.end(), b.begin(), b.end()) != a.end();
 }
 
 /**

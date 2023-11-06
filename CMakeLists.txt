@@ -13,8 +13,10 @@ add_subdirectory ("third/fmt")
 
 message("------------------lunasvg svg格式库-----------")
 add_subdirectory ("third/lunasvg")
+if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 message("------------------libwebp webp格式库-----------")
 add_subdirectory ("third/libwebp")
+endif()
 message("------------------OpenXLSX xlsx格式库-----------")
 add_subdirectory ("third/OpenXLSX")
 

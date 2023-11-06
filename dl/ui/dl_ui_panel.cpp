@@ -120,7 +120,7 @@ Panel* Panel::Clone()
 		Cpt::Clone* comp = cpt->Get<Cpt::Clone>();
 		if (!comp)
 		{
-			log_err("可复制panel的元素必须包含Clone组件！");
+			log_err0("可复制panel的元素必须包含Clone组件！");
 			continue;
 		}
 		ret->Add(comp->Call());

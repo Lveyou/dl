@@ -38,7 +38,7 @@ public:
 		return ret;
 	}
 
-	ButtonSprite* Clone();
+    virtual ButtonSprite* Clone() override;
 	/**
 	* @brief 添加文本属性
 	* @param[in] txt 文本
@@ -100,7 +100,7 @@ private:
 	};
 	TextData* _txtData;
 
-	void UpdateChild(State state_pre, State state)
+	virtual void UpdateChild(State state_pre, State state) override
 	{
 		if (_txtData)
 		{
@@ -109,7 +109,7 @@ private:
 			_txtData->_txt->SetCenter(_txtData->_offset[index]);
 		}
 	}
-	void RenderChild(State state_pre, State state)
+	virtual void RenderChild(State state_pre, State state) override
 	{
 		_spr[state]->Render();
 		if (_txtData)

@@ -151,7 +151,7 @@ protected:
 		{
 			if (state == State::NORMAL || state == State::OVER)
 				return 3;
-			else if (state == State::DOWN)
+			else
 				return 4;
 		}
 		else

@@ -243,7 +243,7 @@ private:
 		std::string _name;
 		json _json;
 
-		bool operator<(const RegKey& b)
+		bool operator<(const RegKey& b) const
 		{
 			return _type < b._type;
 		}
