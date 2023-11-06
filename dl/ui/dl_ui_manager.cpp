@@ -153,7 +153,7 @@ ListBox* Manager::CreateListBoxDefault()
 	panel->SetLocator(createLocatorZero());
 	/*{
 		Text* txt = g_ui->CreateTextDefault();
-		panel->Add(txt->GetCpt());
+		panel->Add(txt);
 	}*/
 	{
 		ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
@@ -163,7 +163,7 @@ ListBox* Manager::CreateListBoxDefault()
 		btn->SetSpriteColor(ButtonState::OVER, ColorDef::GREEN);
 		btn->SetSpriteColor(ButtonState::DOWN, ColorDef::BLUE);
 			
-		panel->Add(btn->GetCpt());
+		panel->Add(btn);
 	}
 	ListBox* ret = ListBox::Create(panel);
 	ret->SetSize({200, 600});

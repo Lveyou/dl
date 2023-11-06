@@ -7,7 +7,6 @@
 * @author	lveyou
 * @date		22-10-06
 *
-* @note		如果元素过大，可以占2行或更多
 */
 #pragma once
 
@@ -21,6 +20,12 @@ namespace dl
 class Locator
 {
 public:
+	//! 模式
+	enum class Mode
+	{
+		DIRECT, // 直接定位，按i计算偏移
+		ADAPT,	// 自适应，一个元素可能占多个位置
+	};
 	//! 创建参数
 	struct SL
 	{
@@ -28,11 +33,13 @@ public:
 		Position _dt;//!< 每项偏移
 		Layout _layout;//!< 布局方向
 		size_t _num;//!<  换行，0为不换行
+		Mode _mode;
 		SL() :
 			_start{},
 			_dt{ 32, 0 },
 			_layout{ Layout::X },
-			_num{ 0 }
+			_num{ 0 },
+			_mode{ Mode::DIRECT }
 		{}
 
 		bool Check()
@@ -61,70 +68,27 @@ public:
 	/**
 	* @brief 添加一个元素，并返回位置
 	* @param[in] size 元素大小
-	* @param[in] offset 额外偏移
 	*/
-	Position Get(const Size& size, const Position& offset = {})
-	{
-		if (_sl._layout == Layout::X)
-		{
-			unsigned dx = (Float)size[0] / std::abs(_sl._dt[0]);
-			++dx;
-			if (_sl._num && dx + _x > _sl._num)
-			{//需要换行
-				++_y;
-				_x = 0;
-				if (dx > _sl._num)
-				{
-					log_warn0("元素过宽！");
-				}
-			}
-			Position ret = _sl._start + (_sl._dt * toPosition(_x, _y)) + offset;
-			_x += dx;
-			return ret;
-		}
-		else if (_sl._layout == Layout::Y)
-		{
-			unsigned dy = (Float)size[1] / std::abs(_sl._dt[1]);
-			++dy;
-			if (_sl._num && dy + _y > _sl._num)
-			{//需要换行
-				++_x;
-				_y = 0;
-				if (dy > _sl._num)
-				{
-					log_warn0("元素过高！");
-				}
-			}
-			Position ret = _sl._start + (_sl._dt * toPosition(_x, _y)) + offset;
-			_y += dy;
-			return ret;
-		}
-		else if (_sl._layout == Layout::XY)
-		{
-			unsigned dx = (Float)size[0] / std::abs(_sl._dt[0]);
-			unsigned dy = (Float)size[1] / std::abs(_sl._dt[1]);
-			Position ret = _sl._start + (_sl._dt * toPosition(_x, _y)) + offset;
-			_x += dx;
-			_y += dy;
-			return ret;
-		}
-		else if (_sl._layout == Layout::ORIGIN)
-		{
-			return _sl._start;
-		}
-		else
-			assert(0);
-	}
+	Position Get(const Size& size);
+	/**
+	* @brief 添加一个元素，并返回位置
+	* @param[in] i 元素索引
+	*/
+	Position Get(std::size_t i);
 
 	Size GetSize()
 	{
 		return toSizeNeg2Zero(toPosition(_x, _y) * _sl._dt);
 	}
 
+	Mode GetMode() { return _sl._mode; }
 private:
 	SL _sl;
 	size_t _x;//当前x
 	size_t _y;//当前y
+
+	Position _get_direct(std::size_t i);
+	Position _get_adapt(const Size& size);
 };
 /**
 * @brief 创建定位器，横向布局

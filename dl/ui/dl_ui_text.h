@@ -18,7 +18,7 @@
 
 namespace dl::UI
 {
-
+class Panel;
 //! ui文本
 class Text
 {
@@ -97,19 +97,14 @@ public:
 		_cptElemData._anchor = {};
 		_cptElemData._hv = hv;
 
-		//if (_panel)//在组内则更新位置
-			//_panel->OnChangeElementData(&_cpt);
+		//在组内则更新位置
+		/*if(_cptPanel.Get())
+			_cptPanel.Get()->OnChangeElementData(&_cpt);*/
 	}
-
-	void _refresh_element_data()
-	{
-		SetElementData(_cptElemData._hv);
-	}
-
 	Components* GetCpt() { return &_cpt; }
 private:
-	Text():
-		_cpt{this}
+	Text() :
+		_cpt{ this }
 	{
 		_init_cpt();
 	}
@@ -124,6 +119,7 @@ private:
 	Cpt::Lang _cptLang;
 	Cpt::ElementData _cptElemData;
 	Cpt::Clone _cptClone;
+	Cpt::Panel _cptPanel;
 
 	void _delete_this() { delete this; } 
 
@@ -147,6 +143,7 @@ private:
 		_cpt.PushBack(&_cptGetCoor);
 		_cpt.PushBack(&_cptSetOrder);
 		_cpt.PushBack(&_cptClone);
+		_cpt.PushBack(&_cptPanel);
 
 
 		_cpt.PushBack(&_cptElemData);
@@ -156,5 +153,11 @@ private:
 	{
 		SetString(lang(tag, name));
 	}
+
+	void _refresh_element_data()
+	{
+		SetElementData(_cptElemData._hv);
+	}
+
 };
 }

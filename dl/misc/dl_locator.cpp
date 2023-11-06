@@ -1,0 +1,105 @@
+#include "dl_locator.h"
+
+namespace dl
+{
+
+dl::Position Locator::Get(const Size& size)
+{
+	return _get_adapt(size);
+}
+
+dl::Position Locator::Get(std::size_t i)
+{
+	return _get_direct(i);
+}
+
+dl::Position Locator::_get_direct(std::size_t i)
+{
+	assert(_sl._mode == Mode::DIRECT);
+	if (_sl._layout == Layout::X)
+	{
+		if (_sl._num == 0)
+			return { i * _sl._dt[0], 0 };
+		else
+		{
+			std::ldiv_t d = std::ldiv(i, _sl._num);
+			return { d.rem * _sl._dt[0], d.quot * _sl._dt[1] };
+		}
+	}
+	else if (_sl._layout == Layout::Y)
+	{
+		if (_sl._num == 0)
+			return { 0, i * _sl._dt[1] };
+		else
+		{
+			std::ldiv_t d = std::ldiv(i, _sl._num);
+			return { d.quot * _sl._dt[0], d.rem * _sl._dt[1] };
+		}
+	}
+	else if (_sl._layout == Layout::XY)
+	{
+		return _sl._dt * (Float)i;
+	}
+	else if (_sl._layout == Layout::ORIGIN)
+	{
+		return _sl._start;
+	}
+	else
+		assert(0);
+}
+
+dl::Position Locator::_get_adapt(const Size& size)
+{
+	assert(_sl._mode == Mode::ADAPT);
+	if (_sl._layout == Layout::X)
+	{
+		unsigned dx = (Float)size[0] / std::abs(_sl._dt[0]);
+		++dx;
+		if (_sl._num && dx + _x > _sl._num)
+		{//需要换行
+			++_y;
+			_x = 0;
+			if (dx > _sl._num)
+			{
+				log_warn0("元素过宽！");
+			}
+		}
+		Position ret = _sl._start + (_sl._dt * toPosition(_x, _y));
+		_x += dx;
+		return ret;
+	}
+	else if (_sl._layout == Layout::Y)
+	{
+		unsigned dy = (Float)size[1] / std::abs(_sl._dt[1]);
+		++dy;
+		if (_sl._num && dy + _y > _sl._num)
+		{//需要换行
+			++_x;
+			_y = 0;
+			if (dy > _sl._num)
+			{
+				log_warn0("元素过高！");
+			}
+		}
+		Position ret = _sl._start + (_sl._dt * toPosition(_x, _y));
+		_y += dy;
+		return ret;
+	}
+	else if (_sl._layout == Layout::XY)
+	{
+		unsigned dx = (Float)size[0] / std::abs(_sl._dt[0]);
+		unsigned dy = (Float)size[1] / std::abs(_sl._dt[1]);
+		Position ret = _sl._start + (_sl._dt * toPosition(_x, _y));
+		_x += dx;
+		_y += dy;
+		return ret;
+	}
+	else if (_sl._layout == Layout::ORIGIN)
+	{
+		return _sl._start;
+	}
+	else
+		assert(0);
+}
+
+}

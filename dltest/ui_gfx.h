@@ -21,14 +21,14 @@ public:
 				UI::Manager::ButtonStyle::LONG);
 			btn->SetMode(UI::ButtonMode::RADIO);
 			btn->SetString("点（dot）");
-			panel_menu->Add(btn->GetCpt());
+			panel_menu->Add(btn);
 		}
 		{
 			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
 				UI::Manager::ButtonStyle::LONG);
 			btn->SetMode(UI::ButtonMode::RADIO);
 			btn->SetString("线（line）");
-			panel_menu->Add(btn->GetCpt());
+			panel_menu->Add(btn);
 		}
 	}
 

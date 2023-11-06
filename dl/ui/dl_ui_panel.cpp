@@ -6,7 +6,7 @@
 namespace dl::UI
 {
 
-void Panel::Add(Components* cpt)
+void Panel::AddCpt(Components* cpt)
 {
 	//ElementData组件处理
 	Cpt::ElementData* ele_data = cpt->Get<Cpt::ElementData>();
@@ -20,7 +20,13 @@ void Panel::Add(Components* cpt)
 	}
 
 	// 位置计算
-	Position pos = _locator.Get(toSizeNeg2Zero(size), offset);
+	Position pos = offset;
+	if (_locator.GetMode() == Locator::Mode::DIRECT)
+		pos += _locator.Get(_ele.size());
+	else if (_locator.GetMode() == Locator::Mode::ADAPT)
+		pos += _locator.Get(toSizeNeg2Zero(size));
+	else
+		assert(0);
 
 	// 组件处理
 	for (AnyType& iter : cpt->GetVectorAny())
@@ -87,7 +93,7 @@ void Panel::Add(std::string_view json_path)
 		{
 			ButtonSprite* btn = g_ui->CreateButtonSprite(vec_type[1]);
 			btn->SetString(lang(str));
-			Add(btn->GetCpt());
+			Add(btn);
 		}
 
 		//debug(type + str);
@@ -123,7 +129,7 @@ Panel* Panel::Clone()
 			log_err0("可复制panel的元素必须包含Clone组件！");
 			continue;
 		}
-		ret->Add(comp->Call());
+		ret->AddCpt(comp->Call());
 	}
 	return ret;
 }

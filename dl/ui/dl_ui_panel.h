@@ -59,8 +59,15 @@ public:
 	/**
 	* @brief 添加一个Element
 	*/
-	void Add(Components* cpt);
-
+	template<typename T>
+	void Add(T* p)
+	{
+		AddCpt(p->GetCpt());
+	}
+	/**
+	* @brief 添加一个Element
+	*/
+	void AddCpt(Components* cpt);
 	/**
 	* @brief 添加多个Element，通过json文件
 	*/

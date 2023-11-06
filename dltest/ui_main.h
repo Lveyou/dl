@@ -32,7 +32,7 @@ public:
 		{
 			UI::Text* txt = g_ui->CreateText("title");
 			txt->SetString("dl库测试程序v0.1");
-			_panel->Add(txt->GetCpt());
+			_panel->Add(txt);
 		}
 
 		std::array menu = {
@@ -45,7 +45,7 @@ public:
 			btn->GetCpt()->SetName(iter);
 			btn->SetMode(UI::ButtonMode::RADIO);
 			btn->SetString(iter);
-			_panel->Add(btn->GetCpt());
+			_panel->Add(btn);
 		}
 	}
 
@@ -118,20 +118,20 @@ private:
 			_panelInfo->SetPosPixel({ 100, 50 });
 			_panelInfo->SetLocator("main_info");
 
-			_panelInfo->Add(createComponents());
+			_panelInfo->AddCpt(createComponents());
 
 			_txtTitle = g_ui->CreateText("t_normal");
 			_txtTitle->SetElementData(Align::CC);
-			_panelInfo->Add(_txtTitle->GetCpt());
+			_panelInfo->Add(_txtTitle);
 
 			_txtInfo = g_ui->CreateText("c_normal");
-			_panelInfo->Add(_txtInfo->GetCpt());
+			_panelInfo->Add(_txtInfo);
 
-			_panelInfo->Add(createComponents());
+			_panelInfo->AddCpt(createComponents());
 
 			_btnBack = g_ui->CreateButtonSpriteDefault();
 			_btnBack->SetString("返回");
-			_panelInfo->Add(_btnBack->GetCpt());
+			_panelInfo->Add(_btnBack);
 		}
 	}_uiInfo;
 
