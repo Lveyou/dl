@@ -149,8 +149,8 @@ Background* Manager::CreateBackgroundDefault()
 ListBox* Manager::CreateListBoxDefault()
 {
 	// item
-	Panel* panel = g_ui->CreatePanel();
-	panel->SetLocator(createLocatorZero());
+	Panel* item = g_ui->CreatePanel();
+	item->SetLocator(createLocatorZero());
 	/*{
 		Text* txt = g_ui->CreateTextDefault();
 		panel->Add(txt);
@@ -162,10 +162,9 @@ ListBox* Manager::CreateListBoxDefault()
 		btn->SetSpriteColor(ButtonState::NORMAL, ColorDef::GRAY);
 		btn->SetSpriteColor(ButtonState::OVER, ColorDef::GREEN);
 		btn->SetSpriteColor(ButtonState::DOWN, ColorDef::BLUE);
-			
-		panel->Add(btn);
+		item->Add(btn);
 	}
-	ListBox* ret = ListBox::Create(panel);
+	ListBox* ret = ListBox::Create(item);
 	ret->SetSize({200, 600});
 	ret->SetItemLocator(createLocatorY(16.0f));
 	return ret;

@@ -85,7 +85,7 @@ void ButtonSprite::SetString(std::string_view str)
 {
 	if (!_txtData)
 	{
-		log_warn0("按钮并没有添加文本，将自动添加文本！");
+		log_notice0("按钮并没有添加文本，将自动添加文本！");
 		gcText txt = g_factory->CreateText();
 		AddText(txt,
 			{ ColorDef::RED, ColorDef::RED, ColorDef::WHITE },

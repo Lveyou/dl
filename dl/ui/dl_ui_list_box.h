@@ -58,7 +58,7 @@ public:
 	Panel* PushBackItem()
 	{
 		Panel* ret = _item->Clone();
-		ret->GetCoor()->SetPosition(_locItem.Get({}));
+		ret->GetCoor()->SetPosition(_locItem.Get(_allItem.size()));
 		_allItem.push_back(ret);
 		return ret;
 	}
