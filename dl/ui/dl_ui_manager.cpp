@@ -134,6 +134,7 @@ UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
 	mul_spr[1]->SetColor(ColorDef::GREEN);
 	mul_spr[2]->SetColor(ColorDef::BLUE);
 	ButtonSprite* ret = ButtonSprite::Create(mul_spr);
+	ret->AddTextDefault();
 	return ret;
 }
 

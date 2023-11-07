@@ -30,6 +30,7 @@ public:
 			btn->SetString("线（line）");
 			panel_menu->Add(btn);
 		}
+		_panelMenu = panel_menu;
 	}
 
 	void Update()
@@ -40,10 +41,18 @@ public:
 	{
 		_panel->Render();
 
-		//todo coor为空时
-		g_gfx->SetCoor(nullptr);
-		g_gfx->Dot({100, 100});
+		std::size_t i = _panelMenu->GetSelectIndex();
+		if (i == 0)
+		{
+			g_gfx->Dot({ 100, 100 });
+		}
+		else if (i == 1)
+		{
+			g_gfx->Line({ 100, 100 }, { 200, 200 });
+		}
+		
 	}
 private:
 	UI::Panel* _panel;
+	UI::Panel* _panelMenu;
 };

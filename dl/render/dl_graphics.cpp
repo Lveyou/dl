@@ -6,9 +6,6 @@
 namespace dl
 {
 
-
-
-// 汉
 void Graphics::Dot(const Position3& p)
 {
 	std::array<VertexGfx, 1> v;
@@ -35,8 +32,16 @@ void Graphics::Line(const Position3& p0, const Position3& p1)
 
 	if (_bUseCoor)
 	{
-		v[0]._pos = toLonger(_coor->ThisToWorld(toShorter(p0)));
-		v[1]._pos = toLonger(_coor->ThisToWorld(toShorter(p1)));
+		if (_coor)
+		{
+			v[0]._pos = toLonger(_coor->ThisToWorld(toShorter(p0)));
+			v[1]._pos = toLonger(_coor->ThisToWorld(toShorter(p1)));
+		}
+		else
+		{
+			v[0]._pos = p0;
+			v[1]._pos = p1;
+		}
 	}
 	else
 		assert(0);
@@ -53,9 +58,18 @@ void Graphics::Triangle(const Position3& p0, const Position3& p1, const Position
 
 	if (_bUseCoor)
 	{
-		v[0]._pos = toLonger(_coor->ThisToWorld(toShorter(p0)));
-		v[1]._pos = toLonger(_coor->ThisToWorld(toShorter(p1)));
-		v[2]._pos = toLonger(_coor->ThisToWorld(toShorter(p2)));
+		if (_coor)
+		{
+			v[0]._pos = toLonger(_coor->ThisToWorld(toShorter(p0)));
+			v[1]._pos = toLonger(_coor->ThisToWorld(toShorter(p1)));
+			v[2]._pos = toLonger(_coor->ThisToWorld(toShorter(p2)));
+		}
+		else
+		{
+			v[0]._pos = p0;
+			v[1]._pos = p1; 
+			v[2]._pos = p2;
+		}
 	}
 	else
 		assert(0);
@@ -72,9 +86,18 @@ void Graphics::TriangleSolid(const Position3& p0, const Position3& p1, const Pos
 
 	if (_bUseCoor)
 	{
-		v[0]._pos = toLonger(_coor->ThisToWorld(toShorter(p0)));
-		v[1]._pos = toLonger(_coor->ThisToWorld(toShorter(p1)));
-		v[2]._pos = toLonger(_coor->ThisToWorld(toShorter(p2)));
+		if (_coor)
+		{
+			v[0]._pos = toLonger(_coor->ThisToWorld(toShorter(p0)));
+			v[1]._pos = toLonger(_coor->ThisToWorld(toShorter(p1)));
+			v[2]._pos = toLonger(_coor->ThisToWorld(toShorter(p2)));
+		}
+		else
+		{
+			v[0]._pos = p0;
+			v[1]._pos = p1;
+			v[2]._pos = p2;
+		}
 	}
 	else
 		assert(0);

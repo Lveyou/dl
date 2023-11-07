@@ -87,10 +87,7 @@ void ButtonSprite::SetString(std::string_view str)
 	if (!_txtData)
 	{
 		log_notice0("按钮并没有添加文本，将自动添加文本！");
-		gcText txt = g_factory->CreateText();
-		AddText(txt,
-			{ ColorDef::RED, ColorDef::RED, ColorDef::WHITE },
-			{ {}, {0, -1}, {0, 1} });
+		AddTextDefault();
 	}
 	_txtData->_txt->SetString(str);
 }
@@ -148,6 +145,13 @@ void ButtonSprite::SetSpriteColor(Button::State state, const Color& color)
 		for (auto& spr : _spr)
 			spr->SetColor(color);
 	}
+}
+
+void ButtonSprite::AddTextDefault()
+{
+	AddText(g_factory->CreateText(),
+		{ ColorDef::RED, ColorDef::RED, ColorDef::WHITE },
+		{ {}, {0, -1}, {0, 1} });
 }
 
 }

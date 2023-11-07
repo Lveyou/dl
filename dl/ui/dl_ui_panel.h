@@ -207,16 +207,15 @@ public:
 			return _node->GetParent()->GetValue();
 		return nullptr;
 	}
-	/**
-	* @brief 返回被点击的元素
-	* @retval 没有返回-1
-	*/
-	size_t GetClickIndex()
+
+	//! 返回第一个满足条件的组件下标
+	template<typename T>
+	std::size_t GetIndex()
 	{
 		size_t i = 0;
 		for (auto& iter : _ele)
 		{
-			if (auto comp = iter->Get<Cpt::IsClick>())
+			if (auto comp = iter->Get<T>())
 			{
 				if (comp->Call())
 					return i;
@@ -225,6 +224,38 @@ public:
 		}
 		return -1;
 	}
+	//! 返回第一个满足条件的组件
+	template<typename T>
+	Components* Get()
+	{
+		for (auto& iter : _ele)
+		{
+			if (auto comp = iter->Get<T>())
+			{
+				if (comp->Call())
+					return iter;
+			}
+		}
+		return nullptr;
+	}
+
+	/**
+	* @brief 返回被点击的元素
+	* @retval 没有返回-1
+	*/
+	size_t GetClickIndex()
+	{
+		return GetIndex<Cpt::IsClick>();
+	}
+
+	/**
+	* @brief 返回被选中的元素下标
+	* @retval 没有返回-1
+	*/
+	size_t GetSelectIndex()
+	{
+		return GetIndex<Cpt::IsSelect>();
+	}
 
 	/**
 	* @brief 返回被选中的元素
@@ -232,15 +263,7 @@ public:
 	*/
 	Components* GetSelect()
 	{
-		for (auto& iter : _ele)
-		{
-			if (auto comp = iter->Get<Cpt::IsSelect>())
-			{
-				if (comp->Call())
-					return iter;
-			}
-		}
-		return nullptr;
+		return Get<Cpt::IsSelect>();
 	}
 
 	std::string GetSelectName()

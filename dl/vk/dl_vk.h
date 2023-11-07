@@ -332,7 +332,7 @@ public:
 		void* pUserData)
 	{
 		if (messageSeverity == VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT)
-			log_test0(pCallbackData->pMessage);
+			;// log_test0(pCallbackData->pMessage);
 		else if (messageSeverity == VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT)
 			log_info0(pCallbackData->pMessage);//提高了一个等级，方便断点
 

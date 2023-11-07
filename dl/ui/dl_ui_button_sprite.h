@@ -46,6 +46,7 @@ public:
 	* @param[in] mul_offset 5种状态的文本偏移
 	*/
 	void AddText(gcText txt, const std::vector<Color>& mul_col, const std::vector<Position>& mul_offset);
+	void AddTextDefault();
 
 	void SetString(std::string_view str);
 
