@@ -95,6 +95,7 @@ private:
 	struct TextData
 	{
 		gcText _txt;
+		Align::Direction2 _hv;// 在按钮的位置
 		std::array<Color, 5> _col;
 		std::array<Position, 5> _offset;
 	};
@@ -106,7 +107,8 @@ private:
 		{
 			size_t index = GetIndex(state);
 			_txtData->_txt->SetColor(_txtData->_col[index]);
-			_txtData->_txt->SetCenter(_txtData->_offset[index]);
+			_txtData->_txt->GetCoor()->SetPosition(Size2Anchor(_spr[index]->GetSize(),
+					toPosition(_txtData->_txt->GetSize()), _txtData->_hv));
 		}
 	}
 	virtual void RenderChild(State state_pre, State state) override

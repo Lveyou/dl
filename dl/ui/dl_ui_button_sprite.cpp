@@ -33,6 +33,7 @@ void ButtonSprite::AddText(gcText txt, const std::vector<Color>& mul_col, const 
 	_txtData = new TextData;
 
 	_txtData->_txt = txt;
+	_txtData->_hv = Align::CC;
 	_txtData->_col[0] = txt->GetColor();
 	_txtData->_col[1] = txt->GetColor();
 	_txtData->_col[2] = txt->GetColor();

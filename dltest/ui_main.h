@@ -34,6 +34,8 @@ public:
 			txt->SetString("dl库测试程序v0.1");
 			_panel->Add(txt);
 		}
+		_panel->AddCpt(createComponents());
+		_panel->AddCpt(createComponents());
 
 		std::array menu = {
 			"gfx", "sprite", "text", "gui"

@@ -12,6 +12,7 @@
 *			2、状态变化为瞬间，动画效果为渐变
 *			3、Manager拥有Panel树、Panel拥有Element列表
 * @note		Z_DEFAULT_UI 作为UI的Panel、元素的默认order
+*			单个控件均为左上角为锚点
 */
 #pragma once
 

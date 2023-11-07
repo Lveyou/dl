@@ -166,6 +166,24 @@ constexpr std::array<T, N> Size2Anchor(const std::array<T, N>& size, const std::
 }
 
 /**
+* @brief 根据大小和对齐，计算锚点
+* @note 例如{32, 24}居中对齐返回的是{16, 12}
+*/
+template<IsSigned T, std::size_t N>
+constexpr std::array<T, N> Size2Anchor(
+	const std::array<T, N>& size,
+	const std::array<T, N>& size_self,
+	const std::array<Direction, N>& dir)
+{
+	std::array<T, N> ret;
+	for (std::size_t i = 0; i < N; ++i)
+	{
+		ret[i] = ((size[i] - size_self[i]) / static_cast<T>(2)) * ((int)dir[i] + 1);
+	}
+	return ret;
+}
+
+/**
 * @brief 锚点（字符串）返回 对齐
 * @param[in] anchor 九个方位center、lt、rt、rb、lb、left、right、top、buttom
 * @note 为空时返回左上角

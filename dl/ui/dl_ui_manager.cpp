@@ -128,7 +128,7 @@ UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
 	for (size_t i = 0; i < 3; ++i)
 	{
 		mul_spr[i] = g_factory->CreateSpriteDefault();
-		mul_spr[i]->SetQuad(createQuad(size, true));
+		mul_spr[i]->SetQuad(createQuad(size, false));
 	}
 	mul_spr[0]->SetColor(ColorDef::WHITE);
 	mul_spr[1]->SetColor(ColorDef::GREEN);
