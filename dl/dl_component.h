@@ -287,11 +287,6 @@ inline Components* createComponents(std::string_view name = {})
 	return ret;
 }
 
-namespace UI
-{
-	class Panel;
-}
-
 namespace Cpt
 {
 	/**
@@ -338,7 +333,6 @@ namespace Cpt
 	using SetSelect = Function<std::function<void(bool)>, str_uid("SetSelect")>;//!< 设置是否选择
 	using DeleteThis = Function<std::function<void()>, str_uid("DeleteThis")>;//!< 删除自身
 	using Clone = Function<std::function<Components* ()>, str_uid("Clone")>;//!< 克隆
-	using Panel = Variable<UI::Panel*, str_uid("Panel")>;//!< 父Panel
 
 	//! 语言本地化
 	class Lang

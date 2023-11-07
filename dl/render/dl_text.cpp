@@ -19,10 +19,14 @@ Text::Text() :
 
 
 
-void Text::SetString(std::string_view str)
+bool Text::SetString(std::string_view str)
 {
 	if (_str != str)
+	{
 		_set_string(pointer(std::string{ str }));
+		return true;
+	}
+	return false;
 }
 
 

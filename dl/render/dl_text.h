@@ -181,7 +181,7 @@ public:
 	/**
 	* @brief 设置内容
 	* @param[in] str 要设置的内容
-	*
+	* @retval 未修改返回false
 	* 
 	* @remarks 格式化标签如下
 	* @remarks [c_red]			颜色		红色，可以有3个，额外指定描边和阴影的颜色
@@ -195,7 +195,7 @@ public:
 	* @remarks [n_2]			换行		换行2次，默认为1次
 	* @remarks 特殊的 [c]、[f] 还原到字体本身颜色和字体
 	*/
-	void SetString(std::string_view str);
+	bool SetString(std::string_view str);
 
 	/**
 	* @brief 设置字体id

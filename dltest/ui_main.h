@@ -118,10 +118,10 @@ private:
 			_panelInfo->SetPosPixel({ 100, 50 });
 			_panelInfo->SetLocator("main_info");
 
-			_panelInfo->AddCpt(createComponents());
+			//_panelInfo->AddCpt(createComponents());
 
 			_txtTitle = g_ui->CreateText("t_normal");
-			_txtTitle->SetElementData(Align::CC);
+			//_txtTitle->SetElementData(Align::LT);
 			_panelInfo->Add(_txtTitle);
 
 			_txtInfo = g_ui->CreateText("c_normal");

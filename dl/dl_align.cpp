@@ -9,7 +9,7 @@ namespace dl::Align
 dl::Align::Direction2 Anchor2Direction(std::string_view anchor)
 {
 	if (anchor.empty())
-		return { Direction::BACK, Direction::FRONT };
+		return { Direction::BACK, Direction::BACK };
 	if (anchor == "center")
 		return { Direction::ZERO, Direction::ZERO };
 	if (anchor == "right")

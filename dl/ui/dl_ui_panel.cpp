@@ -2,6 +2,7 @@
 
 #include "io/dl_file.h"
 #include "ui/dl_ui_manager.h"
+#include "base/dl_range_find.h"
 
 namespace dl::UI
 {
@@ -238,6 +239,48 @@ void Panel::_refresh_size(const Size& size)
 			{
 				spr->SetMode(size, spr->GetMode());
 			}
+		}
+	}
+}
+
+void Panel::OnChangeElementData(Components* cpt)
+{
+	std::size_t i = Find::FirstIndex(_ele, cpt);
+	if (i == -1)
+	{
+		log_err0("不属于Panel的成员！");
+		return;
+	}
+	//ElementData组件处理
+	Cpt::ElementData* ele_data = cpt->Get<Cpt::ElementData>();
+	if (!ele_data)
+	{
+		log_err0("ElementData不存在！");
+		return;
+	}
+	Position offset = ele_data->GetOffset();
+	Position size = ele_data->GetSize();
+
+	// 位置计算
+	Position pos = offset;
+	if (_locator.GetMode() == Locator::Mode::DIRECT)
+		pos += _locator.Get(i);
+	else
+		assert(0);
+
+	// 组件处理
+	for (AnyType& iter : cpt->GetVectorAny())
+	{
+		if (auto comp = iter.Cast<Cpt::GetCoor>())
+		{
+			Coor* coor = comp->Call();
+			coor->SetParent(_coor);
+			coor->SetPosition(pos);
+
+			//if (_bDisableLocator)//禁用定位器，允许用户手动设置位置
+			//	coor->DtPosition(offset);
+			//else
+			//	coor->SetPosition(_locator.Get() + offset);
 		}
 	}
 }

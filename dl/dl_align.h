@@ -168,6 +168,7 @@ constexpr std::array<T, N> Size2Anchor(const std::array<T, N>& size, const std::
 /**
 * @brief 锚点（字符串）返回 对齐
 * @param[in] anchor 九个方位center、lt、rt、rb、lb、left、right、top、buttom
+* @note 为空时返回左上角
 */
 Direction2 Anchor2Direction(std::string_view anchor);
 

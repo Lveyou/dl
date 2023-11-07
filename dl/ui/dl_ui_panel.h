@@ -330,7 +330,7 @@ public:
 		_bg->GetCoor()->SetParent(_coor);
 	}
 
-
+	void OnChangeElementData(Components* cpt);
 private:
 	Panel() :
 		_order{ Z_DEFAULT_UI },
