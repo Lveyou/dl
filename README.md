@@ -7,9 +7,9 @@ C++ drawing library
 基于vulkan的绘图框架
 #### 支持平台
 
-| Windows | Ubuntu | 树莓派4B | Android | IOS  |
-|---------|--------|-------|---------|------|
-|OK  | OK     | TODO  | TODO    | TODO |
+| Windows 10 | Ubuntu 22.04 | Android | IOS  |
+|---------|------|---------|------|
+|OK  | OK     | TODO    | TODO |
 
 #### 安装教程
 
@@ -21,12 +21,14 @@ win32
 5. 或 用vs打开build/windows/dl.sln 编译执行（未完善）
 
 linux
-1. 安装 vscode
-2. 安装 VulkanSDK、X11等依赖库
+1. 下载 vscode：https://code.visualstudio.com/#alt-downloads
+2. 安装 vscode、git、VulkanSDK、X11等环境
 
 ```
 sudo apt update
-sudo apt install vulkan-sdk
+sudo dpkg -i *.deb    // 切换到vscode安装包目录安装
+sudo apt install git    // 安装git
+sudo apt install vulkan-sdk // 安装vulkan-sdk，注意目前Ubuntu 23不能支持
 ```
 
 3. 打开 项目文件夹，选中根目录CMakeLists.txt生成
