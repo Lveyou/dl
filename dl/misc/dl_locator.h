@@ -82,6 +82,15 @@ public:
 	}
 
 	Mode GetMode() { return _sl._mode; }
+
+	Float GetDx()
+	{
+		return _sl._dt[0];
+	}
+	Float GetDy()
+	{
+		return _sl._dt[1];
+	}
 private:
 	SL _sl;
 	size_t _x;//当前x

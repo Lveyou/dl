@@ -113,7 +113,7 @@ public:
 	MsgBox* CreateMsgBoxDefault();
 	ButtonSprite* CreateButtonSpriteDefault(ButtonStyle style = ButtonStyle::NORMAL);
 	Background* CreateBackgroundDefault();
-	ListBox* CreateListBoxDefault();
+	ListBox* CreateListBoxDefault(bool add_text = false);
 
 
 	/**

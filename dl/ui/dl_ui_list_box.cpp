@@ -19,10 +19,10 @@ void ListBox::_init()
 {
 	_panel->SetAutoRun(false);
 	_panel->SetAutoCoor(false);
+	_coorItem->SetParent(_panel->GetCoor());
 	_item->SetAutoRun(false);// 不可见
 	_item->SetAutoCoor(false);
-	_item->GetCoor()->SetParent(_panel->GetCoor());
-	g_ui->SetPanelParent(_item, _panel);
+	_item->GetCoor()->SetParent(_coorItem);
 
 	SetOrder(Z_DEFAULT_UI);
 
@@ -38,9 +38,9 @@ void ListBox::_limit_select(std::size_t i_select)
 		{
 			panel->SetSelectAll(false);
 		}
-		if (_cur != -1)
+		if (_curSelect != -1)
 		{
-			_cur = -1;
+			_curSelect = -1;
 			_bSelectChange = true;
 		}
 	}
@@ -48,9 +48,9 @@ void ListBox::_limit_select(std::size_t i_select)
 	std::size_t num = _selectLimit;
 	if (i_select != -1)
 		--num;
-	if (_cur != i_select)
+	if (_curSelect != i_select)
 	{
-		_cur = i_select;
+		_curSelect = i_select;
 		_bSelectChange = true;
 	}
 

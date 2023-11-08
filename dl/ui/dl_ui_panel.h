@@ -354,6 +354,13 @@ public:
 	}
 
 	void OnChangeElementData(Components* cpt);
+
+	//----------------------------------辅助函数-----------------------------
+	UI::ButtonSprite* HelpGetButtonSprite()
+	{
+		UI::Button* btn = GetElement<UI::Button>();
+		return dynamic_cast<UI::ButtonSprite*>(btn);
+	}
 private:
 	Panel() :
 		_order{ Z_DEFAULT_UI },

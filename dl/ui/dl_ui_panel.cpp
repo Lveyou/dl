@@ -111,6 +111,7 @@ Panel* Panel::Clone()
 	*ret = *this;
 
 	ret->_coor = coor;
+	ret->_coor->SetParent(_coor->GetParent());
 	ret->_node = node;
 	if(_bg)
 		ret->_bg = _bg->Clone();

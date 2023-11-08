@@ -39,6 +39,16 @@ public:
 	}
 
     virtual ButtonSprite* Clone() override;
+
+	std::string GetString()
+	{
+		if (!_txtData)
+		{
+			return {};
+		}
+		return _txtData->_txt->GetString();
+	}
+
 	/**
 	* @brief 添加文本属性
 	* @param[in] txt 文本

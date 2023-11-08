@@ -33,8 +33,19 @@ public:
 	{
 		_bSelectChange = false;
 		
+		// 滚轮处理
+		Position wheel = g_input->GetScrollDelta();
+		if (wheel[1] && _panel->IsPickup())
+		{
+			_scroll += wheel[1] * _locItem.GetDy();
+			_limit_scroll();
+			_refresh_scroll();
+		}
+
 		std::size_t i_select = -1;
-		for (std::size_t i = 0; i < _allItem.size(); ++i)
+		size_t cur = _calc_scroll();
+		size_t num = std::min(_allItem.size(), cur + _num);
+		for (std::size_t i = cur; i < num; ++i)
 		{
 			Panel* panel = _allItem[i];
 			panel->Update();
@@ -49,8 +60,11 @@ public:
 
 	void Render()
 	{
-		for (Panel* panel : _allItem)
+		size_t cur = _calc_scroll();
+		size_t num = std::min(_allItem.size(), cur + _num);
+		for (std::size_t i = cur; i < num; ++i)
 		{
+			Panel* panel = _allItem[i];
 			panel->Render();
 		}
 	}
@@ -66,6 +80,26 @@ public:
 	bool IsPickup()
 	{
 		return _panel->IsPickup();
+	}
+	/**
+	* @brief 选中状态变更
+	* @retval -1表示未变更
+	*/
+	std::size_t IsSelectChange()
+	{
+		if (_bSelectChange)
+			return _curSelect;
+		return -1;
+	}
+
+	Panel* GetSelect(std::size_t i)
+	{
+		if (i >= _allItem.size())
+		{
+			log_err("越界！");
+			return nullptr;
+		}
+		return _allItem[i];
 	}
 
 	//! 设置绘制顺序
@@ -98,29 +132,45 @@ public:
 
 	Components* GetCpt() { return &_cpt; }
 
+	/**
+	* @brief 设置显示多少个
+	* @retval -1表示所有
+	*/
+	void SetNum(std::size_t i)
+	{
+		_num = i;
+	}
+
 	[[deprecated]]
 	Panel* GetPanel() { return _panel; }
 
 	~ListBox()
 	{
+		delete _coorItem;
 	}
 private:
 	ListBox() :
 		_cpt{ this },
-		_cur{ -1_zu },
-		_selectLimit{ 1 }
+		_curSelect{ -1_zu },
+		_selectLimit{ 1 },
+		_scroll{ 0 },
+		_num{ -1_zu }
 	{
 		_init_cpt();
+		_coorItem = Coor::Create();
 	}
 
 	Panel* _panel;
+	Coor* _coorItem;
 	Panel* _item; // 模板
-	std::vector<Panel*> _allItem;
 	Locator _locItem;// item布局
-	std::vector<std::size_t> _vecSelect;// 选中
-	size_t _cur;// 当前选中，单选使用（性能考虑）
+	size_t _curSelect;// 当前选中，单选使用（性能考虑）
 	size_t _selectLimit;// 选中数量限制
+	Float _scroll;// 滚轮位置（正值）
+	size_t _num;// 显示数量
 	bool _bSelectChange;// 选中此帧被修改
+	std::vector<Panel*> _allItem;
+	std::vector<std::size_t> _vecSelect;// 选中
 
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;
@@ -153,5 +203,28 @@ private:
 
 
 	void _limit_select(std::size_t i_select);
+
+	// 计算滚轮位置
+	std::size_t _calc_scroll()
+	{
+		return (_scroll + 1.0_f) / _locItem.GetDy();
+	}
+	void _limit_scroll()
+	{
+		if (_scroll < 0)
+			_scroll = 0;
+		if (_allItem.size() <= _num)
+			_scroll = 0;
+		else
+		{
+			Float max = (_allItem.size() - _num) * _locItem.GetDy();
+			if (_scroll > max)
+				_scroll = max;
+		}
+	}
+	void _refresh_scroll()
+	{
+		_coorItem->SetPosition({ 0, -_scroll });
+	}
 };
 }

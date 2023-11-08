@@ -82,6 +82,13 @@ static void CallbackMouseButton(GLFWwindow* window, int button, int action, int 
 	g_input->_set_key_mouse(button, action);
 }
 
+static void CallbackScroll(GLFWwindow* window, double dx, double dy)
+{
+	g_input->_set_scroll(dx, -dy);
+	//log_test("滚动操作：{}, {}", dx, -dy);
+}
+
+
 System::System() :
 	_funcInit{ nullptr },
 	_funcRun{ nullptr }
@@ -120,16 +127,18 @@ void System::Start(const ParamWindow& param)
 	}
 	//SetWindowCenter();
 
-	//设置大小变化回调
+	// 设置大小变化回调
 	glfwSetFramebufferSizeCallback(_imp->_window, CallbackFrameBufferResize);
-	//设置按键回调
+	// 设置按键回调
 	glfwSetKeyCallback(_imp->_window, CallbackKey);
-	//设置输入回调
+	// 设置输入回调
 	glfwSetCharCallback(_imp->_window, CallbackChar);
-	//设置光标位置回调
+	// 设置光标位置回调
 	glfwSetCursorPosCallback(_imp->_window, CallbackCursorPos);
-	//设置鼠标按键回调
+	// 设置鼠标按键回调
 	glfwSetMouseButtonCallback(_imp->_window, CallbackMouseButton);
+	// 设置滚动回调
+	glfwSetScrollCallback(_imp->_window, CallbackScroll);
 #endif
 
 	//------------------创建VK------------------------

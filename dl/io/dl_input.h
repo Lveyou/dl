@@ -316,9 +316,13 @@ public:
 		return _cursorPos - _cursorPosPre;
 	}
 	/**
-	* @brief 获取鼠标滚轮变化。
+	* @brief 获取滚动变化
+	* @note 向下滚动为正数，在windows一般会返回1、2等等
 	*/
-	int GetMouseWheelDelta();
+	Position GetScrollDelta()
+	{
+		return _scrollDelta;
+	}
 	/**
 	* @brief 设置是否允许后台检测按键。
 	*/
@@ -378,6 +382,14 @@ public:
 		if(b_clear_cursor_dt)
 			_clear_cursor_dt();
 	}
+	/**
+	* @brief 设置滚轮
+	* @note 请勿调用，在轮询事件时会自动调用
+	*/
+	void _set_scroll(double dx, double dy)
+	{
+		_scrollDelta = toPosition(dx, dy);
+	}
 	
 private:
 	//轮询事件之前调用，覆盖pre状态
@@ -392,6 +404,7 @@ private:
 			_keyMousePre[(MouseCode)i] = _keyMouse[(MouseCode)i];
 		}
 		_clear_cursor_dt();
+		_scrollDelta = {};
 	}
 	//覆盖光标旧值
 	void _clear_cursor_dt()
@@ -418,7 +431,7 @@ private:
 
 	bool _bNoWriteLast;
 
-	int _mouseWheelDelta;
+	Position _scrollDelta;
 	bool _runBackground;
 	bool _runOutWindow;
 

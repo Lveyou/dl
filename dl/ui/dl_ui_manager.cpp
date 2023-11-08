@@ -147,15 +147,12 @@ Background* Manager::CreateBackgroundDefault()
 	return ret;
 }
 
-ListBox* Manager::CreateListBoxDefault()
+ListBox* Manager::CreateListBoxDefault(bool add_text)
 {
 	// item
 	Panel* item = g_ui->CreatePanel();
 	item->SetLocator(createLocatorZero());
-	/*{
-		Text* txt = g_ui->CreateTextDefault();
-		panel->Add(txt);
-	}*/
+
 	{
 		ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
 		btn->SetMode(ButtonMode::RADIO);
@@ -163,6 +160,8 @@ ListBox* Manager::CreateListBoxDefault()
 		btn->SetSpriteColor(ButtonState::NORMAL, ColorDef::GRAY);
 		btn->SetSpriteColor(ButtonState::OVER, ColorDef::GREEN);
 		btn->SetSpriteColor(ButtonState::DOWN, ColorDef::BLUE);
+		if (add_text)
+			btn->AddTextDefault();
 		item->Add(btn);
 	}
 	ListBox* ret = ListBox::Create(item);
