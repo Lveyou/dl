@@ -5,11 +5,11 @@ C++ drawing library
 
 #### 软件架构
 基于vulkan的绘图框架
+#### 支持平台
 
-支持win32、linux
-
-预期支持android、ios
-
+| Windows | Ubuntu | 树莓派4B | Android | IOS  |
+|---------|--------|-------|---------|------|
+|OK  | OK     | TODO  | TODO    | TODO |
 
 #### 安装教程
 
@@ -23,6 +23,12 @@ win32
 linux
 1. 安装 vscode
 2. 安装 VulkanSDK、X11等依赖库
+
+```
+sudo apt update
+sudo apt install vulkan-sdk
+```
+
 3. 打开 项目文件夹，选中根目录CMakeLists.txt生成
 4. 安装 vscode相关插件，cmake、C++等
 5. 下方选中 B.Linux Clang 编译执行dltest
