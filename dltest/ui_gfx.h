@@ -31,6 +31,9 @@ public:
 			panel_menu->Add(btn);
 		}
 		_panelMenu = panel_menu;
+
+		_coorRender = Coor::Create(_panelMenu->GetCoorRef());
+		_coorRender->SetPosition({ 200, 150 });
 	}
 
 	void Update()
@@ -40,19 +43,35 @@ public:
 	void Render()
 	{
 		_panel->Render();
-
+		g_gfx->RenderCoor(_coorRender, false);
+		g_gfx->SetCoor(_coorRender);
 		std::size_t i = _panelMenu->GetSelectIndex();
 		if (i == 0)
 		{
-			g_gfx->Dot({ 100, 100 });
+			for (int j = -10; j < 10; ++j)
+			{
+				for (int i = -10; i < 10; ++i)
+				{
+					g_gfx->SetColor(createColorRandom());
+					g_gfx->Dot({ 10.0f * i, 10.0f * j });
+				}
+			}
 		}
 		else if (i == 1)
 		{
-			g_gfx->Line({ 100, 100 }, { 200, 200 });
+			g_gfx->SetColor({ ColorDef::RED, ColorDef::GREEN });
+			g_gfx->Line({ -100, -100 }, { 100, 100 });
+			g_gfx->SetColor({ ColorDef::WHITE, ColorDef::WHITE });
+			g_gfx->Line({ 100, -100 }, { -100, 100 });
 		}
 		
+	}
+	~UIGfx()
+	{
+		delete _coorRender;
 	}
 private:
 	UI::Panel* _panel;
 	UI::Panel* _panelMenu;
+	Coor* _coorRender;
 };

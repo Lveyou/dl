@@ -198,6 +198,10 @@ public:
 		assert(!_bAutoCoor);
 		return _coor;
 	}
+	Coor* GetCoorRef()
+	{
+		return _coor;
+	}
 	/**
 	* @brief 返回父panel
 	*/

@@ -454,8 +454,11 @@ void Manager::RegisterAll(std::string_view path)
 
 void Manager::_resize()
 {
+	// 更新ui缩放
+	_refresh_standard_size();
+
 	_resize_panel_root();
-	//根面板的所有子面板更新位置
+	// 根面板的所有子面板更新位置
 	for (auto* node : _panelRoot->_node->GetChild())
 	{
 		Panel* panel = node->GetValue();
@@ -463,7 +466,7 @@ void Manager::_resize()
 			panel->_refresh_pos(_panelRoot->GetSize());
 	}
 
-	//和窗口大小相关
+	// 和窗口大小相关
 	auto fn = [&](Panel* p)
 		{
 			p->_refresh_size(_panelRoot->GetSize());
@@ -507,6 +510,14 @@ void Manager::_resize_panel_root()
 {
 	Size size = g_system->GetWindowSize();
 	_panelRoot->SetBackgroundSize(toSizeNeg2Zero(toPosition(size) / _uiScale));
+}
+
+void Manager::_refresh_standard_size()
+{
+	if (Any::Zero(_sizeStandard))
+		return;
+	Position k = toPosition(g_system->GetWindowSize()) / toPosition(_sizeStandard);
+	SetScale(Select::Min(k));
 }
 
 void Manager::RenderDebug()

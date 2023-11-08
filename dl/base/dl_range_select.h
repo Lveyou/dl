@@ -28,14 +28,30 @@ constexpr auto Max(const C& container)
 {
 	using V = std::decay_t<decltype(container)>;
 	using T = typename V::value_type;
-	T ret = std::numeric_limits<T>::min();
+	T ret = std::numeric_limits<T>::lowest();
 	for (auto& iter : container)
 	{
 		ret = std::max(ret, iter);
 	}
 	return ret;
 }
-
+/**
+* @brief 返回容器最小值
+* @param[in] container 操作的容器
+* @retval 为空时，返回类型的最大值
+*/
+template<typename C>
+constexpr auto Min(const C& container)
+{
+	using V = std::decay_t<decltype(container)>;
+	using T = typename V::value_type;
+	T ret = std::numeric_limits<T>::max();
+	for (auto& iter : container)
+	{
+		ret = std::min(ret, iter);
+	}
+	return ret;
+}
 /**
 * @brief 返回容器最大值
 * @param[in] container 操作的容器
@@ -50,6 +66,23 @@ constexpr auto Max(const C& container, F func)
 	for (auto& iter : container)
 	{
 		ret = std::max(ret, func(iter));
+	}
+	return ret;
+}
+/**
+* @brief 返回容器最小值
+* @param[in] container 操作的容器
+*/
+template<typename C, typename F>
+constexpr auto Min(const C& container, F func)
+{
+	using V = std::decay_t<decltype(container)>;
+	using T = typename V::value_type;
+	using T1 = decltype(func(T{}));
+	T1 ret = std::numeric_limits<T1>::max();
+	for (auto& iter : container)
+	{
+		ret = std::min(ret, func(iter));
 	}
 	return ret;
 }

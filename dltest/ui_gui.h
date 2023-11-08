@@ -9,8 +9,6 @@ public:
 	UIGui()
 	{
 		_coor = Coor::Create();
-		_coor->SetPosition(POS_CONTENT * g_ui->GetScale());
-		_coor->SetScale(g_ui->GetScale());
 
 		// 单独使用
 		{
@@ -40,6 +38,9 @@ public:
 
 	void Update()
 	{
+		_coor->SetPosition(POS_CONTENT * g_ui->GetScale());
+		_coor->SetScale(g_ui->GetScale());
+
 		_btn->Update();
 		_lbx->Update();
 	}

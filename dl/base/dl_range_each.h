@@ -136,7 +136,7 @@ void Clone(C1& tar, const C0& src)
 	auto iter1 = tar.begin();
 	while (iter0 != src.end())
 	{
-		*iter1 = *iter0;
+		*iter1++ = *iter0++;
 	}
 }
 
@@ -154,7 +154,7 @@ void Copy(C1& tar, const C0& src)
 	auto iter1 = tar.begin();
 	while (num--)
 	{
-		*iter1 = *iter0;
+		*iter1++ = *iter0++;
 	}
 }
 

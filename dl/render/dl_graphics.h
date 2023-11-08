@@ -130,6 +130,11 @@ public:
 		for (auto& iter : _col)
 			iter = col;
 	}
+	void SetColor(const std::vector<Color>& col)
+	{
+		assert(col.size() <= _col.size());
+		Each::Copy(_col, col);
+	}
 private:
 	bool _bUseCoor;// 进行2d变换 
 	Transform* _tsf;

@@ -37,7 +37,8 @@ class Manager
 {
 public:
 	Manager() :
-		_bHide{ false }
+		_bHide{ false },
+		_sizeStandard{}
 	{
 		//根面板
 		_panelRoot = new Panel;
@@ -143,6 +144,14 @@ public:
 		_refresh_scale();
 	}
 	/**
+	* @brief 设置ui标准大小，窗口缩放后，ui会自动缩放
+	*/
+	void SetStandardSize(const Size& size)
+	{
+		_sizeStandard = size;
+		_refresh_standard_size();
+	}
+	/**
 	* @brief 返回ui缩放
 	*/
 	float GetScale()
@@ -222,6 +231,7 @@ private:
 
 	//! 当前ui缩放
 	Float _uiScale;
+	Size _sizeStandard;// 标准大小
 
 	float _orderPickup;
 
@@ -274,6 +284,7 @@ private:
 		_panelRoot->_coor->SetScale(_uiScale);
 		_resize_panel_root();
 	}
+	void _refresh_standard_size();
 
 	void _debug_render();
 };

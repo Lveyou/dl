@@ -38,14 +38,7 @@ CodeWriter::Segment* s;
 
 void Init()
 {
-	// ui动态大小
-	float s;
-	if (g_system->GetWorkArea()[0] < 3000)
-		s = 1.0f;
-	else
-		s = 2.0f;
-	g_ui->SetScale(s);
-
+	g_ui->SetStandardSize({ 800, 600 });
 	g_ui->RegisterAll("ui/");
 
 	base = new Base;
@@ -147,7 +140,9 @@ int main()
 	g_time->SetFPS(60);
 	g_system->SetFuncInit(Init);
 	g_system->SetFuncRun(Run);
-	g_system->Start();
+	ParamWindow p;
+	p._size = { 1920, 1080 };
+	g_system->Start(p);
 
 	Release();
 	Engine::Release();
