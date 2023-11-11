@@ -97,22 +97,33 @@ constexpr std::array<Size::value_type, sizeof...(Args)> toSize(Args... args)
 	CheckPositive(args...);
 	return toArray<Size::value_type>(args...);
 }
+template<typename T, size_t N>
+constexpr std::array<Size::value_type, N> toSize(const std::array<T, N>& a)
+{
+	std::array<Size::value_type, N> ret;
+	for (int i = 0; i < N; ++i)
+	{
+		assert(a[i] >= 0);
+		ret[i] = static_cast<Size::value_type>(a[i]);
+	}
+	return ret;
+}
 
 /**
 * @brief 转换到Size，出现负数时转为0
 */
 template<typename T, size_t N>
-constexpr std::array<PointU::value_type, N> toSizeNeg2Zero(const std::array<T, N>& a)
+constexpr std::array<Size::value_type, N> toSizeNeg2Zero(const std::array<T, N>& a)
 {
-	std::array<PointU::value_type, N> ret;
-	for (int i = 0; i != N; ++i)
+	std::array<Size::value_type, N> ret;
+	for (int i = 0; i < N; ++i)
 	{
 		if (a[i] < 0)
 		{
 			ret[i] = 0;
 		}
 		else
-			ret[i] = static_cast<PointU::value_type>(a[i]);
+			ret[i] = static_cast<Size::value_type>(a[i]);
 	}
 	return ret;
 }
@@ -124,7 +135,7 @@ template<typename T, size_t N>
 constexpr std::array<PointU::value_type, N> toSizeDefault(const std::array<T, N>& a)
 {
 	std::array<PointU::value_type, N> ret;
-	for (int i = 0; i != N; ++i)
+	for (int i = 0; i < N; ++i)
 		ret[i] = static_cast<PointU::value_type>(a[i]);
 	return ret;
 }
@@ -136,7 +147,7 @@ template<typename T, size_t N>
 constexpr std::array<T, N + 1> toLonger(const std::array<T, N>& a, const T& v = {})
 {
 	std::array<T, N + 1> ret;
-	for (int i = 0; i != N; ++i)
+	for (int i = 0; i < N; ++i)
 		ret[i] = a[i];
 	ret[N] = v;
 	return ret;

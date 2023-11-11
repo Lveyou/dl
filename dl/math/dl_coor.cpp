@@ -53,6 +53,7 @@ void Coor::SetPosition(const Position& pos)
 
 void Coor::SetScale(const Position& scale)
 {
+	assert(scale[0] && scale[1]);
 	_scale = scale;
 }
 

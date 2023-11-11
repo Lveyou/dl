@@ -293,6 +293,7 @@ gcText Factory::CreateText(size_t font_id /*= 0*/,
 	txt->_fontSize[TextParam::NORMAL] = font_size;
 	txt->_fontSize[TextParam::OUTLINE] = font_outline;
 	txt->_fontSize[TextParam::SHADOW] = font_shadow;
+	txt->_fontSizeReal = txt->_fontSize;
 	txt->_col[TextParam::NORMAL] = col;
 	txt->_col[TextParam::OUTLINE] = col_outline;
 	txt->_col[TextParam::SHADOW] = col_shadow;

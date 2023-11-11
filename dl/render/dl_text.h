@@ -107,7 +107,7 @@ public:
 		if (open != _bFormat)
 		{
 			_bFormat = open;
-			_set_string(&_str);//更新设置一下
+			_refresh_string();
 		}
 	}
 
@@ -161,6 +161,23 @@ public:
 	{
 		_layout._lineSpacing = k;
 		_update_layout();
+	}
+	/**
+	* @brief 自适应缩放，调整底层字体大小，防止模糊
+	*/
+	void ApplyAutoScale()
+	{
+		// 计算缩放
+		Float s = 1.0f;
+		Coor* coor = _coor;
+		while (coor)
+		{
+			s *= coor->GetScale()[0];
+			coor = coor->GetParent();
+		}
+		_fontSizeReal[TextParam::NORMAL] = _fontSize[TextParam::NORMAL] * s;
+		_fontSizeReal[TextParam::OUTLINE] = _fontSize[TextParam::OUTLINE] * s;
+		_fontSizeReal[TextParam::SHADOW] = _fontSize[TextParam::SHADOW] * s;
 	}
 
 	const Layout& GetLayout()
@@ -218,6 +235,11 @@ public:
 	void SetShadow(unsigned shadow, const Color& color = ColorDef::BLACK);
 
 	/**
+	* @brief 应用属性修改
+	*/
+	void Refresh();
+
+	/**
 	* @brief	设置背景精灵
 	* @note	自动设定为文本大小，但可以设定颜色
 	*/
@@ -235,6 +257,7 @@ public:
 	/**
 	* @brief	返回坐标系
 	* @note	注意，直接调整位置是以左上角对齐，请优先使用SetPositionAlign
+	* @note 缩放会自动控制，请勿设置
 	*/
 	Coor* GetCoor() { return _coor; }
 
@@ -252,7 +275,7 @@ public:
 	* @note 字体本身一定是左上角为0
 	* @note 高度与字体大小相关，例如"a"与"q"的高度一样
 	*/
-	Size GetSize() { return _areaSize; }
+	Size GetSize();
 
 	/**
 		* @brief 返回字体大小
@@ -272,20 +295,22 @@ public:
 private:
 	Text();
 
-	size_t _fontId;//字体id
-	ArrayEnum<unsigned, TextParam::MAX_NUM> _fontSize;//字体大小
-	ArrayEnum<Color, TextParam::MAX_NUM> _col;//字体颜色
-	float _order;//绘制顺序
+	size_t _fontId;// 字体id
+	ArrayEnum<unsigned, TextParam::MAX_NUM> _fontSize;// 设置字体大小
+	ArrayEnum<unsigned, TextParam::MAX_NUM> _fontSizeReal;// 实际字体大小
+	ArrayEnum<Color, TextParam::MAX_NUM> _col;// 字体颜色
+	float _order;// 绘制顺序
 
-	Layout _layout;//布局
-	Coor* _coor;//坐标系
-	std::vector<TextNode> _allNode;//所有节点
-	bool _bFormat;//格式化
+	Layout _layout;// 布局
+	Coor* _coor;// 坐标系
+	std::vector<TextNode> _allNode;// 所有节点
+	bool _bFormat;// 格式化
 
-	Size _areaSize;//占地大小
-	gcSprite _sprBg;//背景精灵
 
-	//缓存参数
+	Size _areaSize;// 占地大小
+	gcSprite _sprBg;// 背景精灵
+
+	// 缓存参数
 	std::string _str;
 
 
@@ -293,8 +318,7 @@ private:
 
 	void _update_spr_bg();
 
-	//传入第2个参数时，可以不传入第1个参数
-	void _set_string(const std::string* str, const std::u32string* str_utf = nullptr);
+	void _refresh_string();
 
 
 	//! 更新布局，并计算占地大小
@@ -302,6 +326,9 @@ private:
 
 	//! 能在行首的字符
 	bool _is_char_can_first(char ch);
+
+	// 计算scale
+	bool _update_scale();
 };
 
 using gcText = GC<Text>;

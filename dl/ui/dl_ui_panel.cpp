@@ -29,6 +29,14 @@ void Panel::AddCpt(Components* cpt)
 	else
 		assert(0);
 
+	//元素是 spr
+	//if (Text* txt = cpt->Cast<Text>())
+	//{
+	//	txt->GetCoor()->SetParent(_coor);
+	//	txt->GetText()->_update_dirty_scale();
+	//	txt->GetText()->Refresh();
+	//}
+
 	// 组件处理
 	for (AnyType& iter : cpt->GetVectorAny())
 	{

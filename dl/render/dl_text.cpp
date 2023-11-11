@@ -9,11 +9,11 @@ namespace dl
 constexpr float Z_TEXT = Math::OffsetOrder(Z_DEFAULT, 0, 1);
 
 Text::Text() :
-	_coor(nullptr),
-	_bFormat(false),
-	_fontId(0),
+	_coor{ nullptr },
+	_bFormat{ false },
+	_fontId{ 0 },
 	_areaSize{},
-	_order(Z_TEXT)
+	_order{ Z_TEXT }
 {
 }
 
@@ -23,7 +23,8 @@ bool Text::SetString(std::string_view str)
 {
 	if (_str != str)
 	{
-		_set_string(pointer(std::string{ str }));
+		_str = str;
+		_refresh_string();
 		return true;
 	}
 	return false;
@@ -33,7 +34,7 @@ bool Text::SetString(std::string_view str)
 void Text::SetFontId(size_t id)
 {
 	_fontId = id;
-	_set_string(&_str);
+	_refresh_string();
 }
 
 
@@ -42,25 +43,29 @@ void Text::SetFontSize(unsigned size)
 	if (_fontSize[TextParam::NORMAL] == size)
 		return;
 	_fontSize[TextParam::NORMAL] = size;
-	_set_string(&_str);
+	_fontSizeReal[TextParam::NORMAL] = size / _coor->GetScale()[0];
+
+	_refresh_string();
 }
 
 
 void Text::SetOutline(unsigned outline, const Color& color)
 {
 	_fontSize[TextParam::OUTLINE] = outline;
+	_fontSizeReal[TextParam::OUTLINE] = outline / _coor->GetScale()[0];
 	_col[TextParam::OUTLINE] = color;
 
-	_set_string(&_str);
+	_refresh_string();
 }
 
 
 void Text::SetShadow(unsigned shadow, const Color& color /*= ColorDef::BLACK*/)
 {
 	_fontSize[TextParam::SHADOW] = shadow;
+	_fontSizeReal[TextParam::SHADOW] = shadow / _coor->GetScale()[0];
 	_col[TextParam::SHADOW] = color;
 
-	_set_string(&_str);
+	_refresh_string();
 }
 
 void Text::SetBackground(bool open, const Color& col /*= ColorDef::TEXT_BG*/)
@@ -87,6 +92,11 @@ void Text::SetBackground(bool open, const Color& col /*= ColorDef::TEXT_BG*/)
 std::string Text::GetString()
 {
 	return _str;
+}
+
+dl::Size Text::GetSize()
+{
+	return _areaSize;
 }
 
 bool Text::IsPickup()
@@ -127,20 +137,13 @@ void Text::_update_spr_bg()
 	_sprBg->SetQuad(createQuad(_areaSize, false));
 }
 
-void Text::_set_string(const std::string* str, const std::u32string* p_str_utf)
+void Text::_refresh_string()
 {
 	//由于标签保留使用中文的可能性，这里要保证单个字符比较的正确性
 	//而且标签转换数值，所以使用utf_string
 
-	//str_utf存在时避免多余转换
-	if (str == nullptr
-		&& p_str_utf == nullptr)
-	{
-		log_err0("参数不能同时为空！");
-		return;
-	}
-
-	_str = str ? *str : CodeCvt::Utf32ToUtf8(*p_str_utf);
+	/*if(p_str_utf)
+		_str = CodeCvt::Utf32ToUtf8(*p_str_utf);*/
 
 	_allNode.clear();
 
@@ -204,9 +207,9 @@ void Text::_set_string(const std::string* str, const std::u32string* p_str_utf)
 
 
 	std::u32string str_utf;
-	if (p_str_utf)
+	/*if (p_str_utf)
 		str_utf = *p_str_utf;
-	else
+	else*/
 	{
 		if (CodeCvt::Utf8::Check(_str.c_str()) == 0)
 		{
@@ -236,9 +239,11 @@ void Text::_set_string(const std::string* str, const std::u32string* p_str_utf)
 		Color cur_color_shadow = _col[TextParam::SHADOW];//当前颜色
 
 		size_t cur_font_id = _fontId;//当前字体
-		unsigned cur_font_size = _fontSize[TextParam::NORMAL];
-		unsigned cur_font_ouline = _fontSize[TextParam::OUTLINE];//当前描边大小
-		unsigned cur_font_shadow = _fontSize[TextParam::SHADOW];//当前阴影偏移
+		unsigned cur_font_size = _fontSizeReal[TextParam::NORMAL];
+		unsigned cur_font_ouline = _fontSizeReal[TextParam::OUTLINE];//当前描边大小
+		unsigned cur_font_shadow = _fontSizeReal[TextParam::SHADOW];//当前阴影偏移
+
+		Float s = 1.0f / _coor->GetScale()[0];
 
 		//标签使用wchar_t
 		std::wstring str_flag;
@@ -327,11 +332,11 @@ void Text::_set_string(const std::string* str, const std::u32string* p_str_utf)
 								split_no_empty(str_flag, L'_', vec);
 
 								if (vec.size() > 1)
-									cur_font_size = stoi(vec[1]);
+									cur_font_size = stoi(vec[1]) * s;
 								if (vec.size() > 2)
-									cur_font_ouline = stoi(vec[2]);
+									cur_font_ouline = stoi(vec[2]) * s;
 								if (vec.size() > 3)
-									cur_font_shadow = stoi(vec[3]);
+									cur_font_shadow = stoi(vec[3]) * s;
 							}
 							else if (str_flag[0] == L'c')
 							{
@@ -398,7 +403,7 @@ void Text::_set_string(const std::string* str, const std::u32string* p_str_utf)
 			const char32_t& ch = iter;
 
 			fn_write_char(_fontId,
-				_fontSize[TextParam::NORMAL], _fontSize[TextParam::OUTLINE], _fontSize[TextParam::SHADOW], ch,
+				_fontSizeReal[TextParam::NORMAL], _fontSizeReal[TextParam::OUTLINE], _fontSizeReal[TextParam::SHADOW], ch,
 				_col[TextParam::NORMAL], _col[TextParam::OUTLINE], _col[TextParam::SHADOW]);
 		}
 	}
@@ -423,7 +428,7 @@ void Text::_update_layout()
 	size_t j = 0;//单行下标
 	size_t beg = 0;
 	Float sx = 0;
-	Float max_h = (Float)_fontSize[TextParam::NORMAL];
+	Float max_h = (Float)_fontSizeReal[TextParam::NORMAL];
 	Float max_base = 0;
 	for (size_t cur = 0; cur < _allNode.size(); ++cur)
 	{
@@ -434,12 +439,12 @@ void Text::_update_layout()
 			vec_line.push_back({ beg, cur, sx, max_h, max_base });
 			beg = cur;
 			sx = 0;
-			max_h = (Float)_fontSize[TextParam::NORMAL];
+			max_h = (Float)_fontSizeReal[TextParam::NORMAL];
 			max_base = 0;
 		}
 		else if (node._ch == '\t')
 		{
-			unsigned advance = (unsigned)(_fontSize[TextParam::NORMAL] * node._advance);
+			unsigned advance = (unsigned)(_fontSizeReal[TextParam::NORMAL] * node._advance);
 			Float x = (Float)Math::Align((unsigned)sx, advance);
 			//对齐后任在原地，则步进advance
 			if (x == sx)
@@ -483,7 +488,7 @@ void Text::_update_layout()
 									vec_line.push_back({ beg, i, sx, max_h, max_base });
 									beg = i;
 									sx = 0;
-									max_h = (Float)_fontSize[TextParam::NORMAL];
+									max_h = (Float)_fontSizeReal[TextParam::NORMAL];
 									max_base = 0;
 									break;
 								}
@@ -497,7 +502,7 @@ void Text::_update_layout()
 							vec_line.push_back({ beg, cur, sx, max_h, max_base });
 							beg = cur;
 							sx = 0;
-							max_h = (Float)_fontSize[TextParam::NORMAL];
+							max_h = (Float)_fontSizeReal[TextParam::NORMAL];
 							max_base = 0;
 						}
 					}
@@ -574,6 +579,7 @@ void Text::_update_layout()
 
 	// sy为实际整体高度
 	_areaSize = toSizeNeg2Zero(Position{ max_w, sy });
+	_areaSize = toSize(toPosition(_areaSize) * _coor->GetScale());
 
 	if (_sprBg)
 		_update_spr_bg();
@@ -592,8 +598,37 @@ bool Text::_is_char_can_first(char ch)
 			&& ch != '?');
 }
 
+bool Text::_update_scale()
+{
+	// 计算缩放
+	Float s = 1.0f;
+	Coor* coor = _coor->GetParent();
+	while (coor)
+	{
+		s *= coor->GetScale()[0];
+		coor = coor->GetParent();
+	}
+	assert(s);
+
+	Float s_cur = _coor->GetScale()[0];
+	Float s_inv = 1.0f / s;
+	if (std::abs(s_inv - s_cur) > 0.01f)
+	{
+		_fontSizeReal[TextParam::NORMAL] = _fontSize[TextParam::NORMAL] * s;
+		_fontSizeReal[TextParam::OUTLINE] = _fontSize[TextParam::OUTLINE] * s;
+		_fontSizeReal[TextParam::SHADOW] = _fontSize[TextParam::SHADOW] * s;
+		_coor->SetScale(s_inv);
+		return true;
+	}
+}
+
 void Text::Render()
 {
+	if (_update_scale())
+	{
+		_refresh_string();
+	}
+
 	if (_sprBg)
 		_sprBg->Render();
 	for (auto& iter : _allNode)
@@ -628,7 +663,7 @@ void Text::SetColor(const Color& col, TextParam type)
 	if (_col[type] != col)
 	{
 		_col[type] = col;
-		_set_string(&_str, nullptr);
+		_refresh_string();
 	}
 }
 

@@ -454,6 +454,9 @@ void Manager::RegisterAll(std::string_view path)
 
 void Manager::_resize()
 {
+	// 窗口大小为0，可能是最小化
+	if (Any::Zero(g_system->GetWindowSize()))
+		return;
 	// 更新ui缩放
 	_refresh_standard_size();
 
@@ -517,7 +520,10 @@ void Manager::_refresh_standard_size()
 	if (Any::Zero(_sizeStandard))
 		return;
 	Position k = toPosition(g_system->GetWindowSize()) / toPosition(_sizeStandard);
-	SetScale(Select::Min(k));
+	Float s = Select::Min(k);
+	if (s < 0.1f)
+		s = 0.1f;
+	SetScale(s);
 }
 
 void Manager::RenderDebug()
