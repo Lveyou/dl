@@ -96,7 +96,7 @@ std::string Text::GetString()
 
 dl::Size Text::GetSize()
 {
-	return _areaSize;
+	return toSize(toPosition(_areaSize) * _coor->GetScale());
 }
 
 bool Text::IsPickup()
@@ -579,7 +579,6 @@ void Text::_update_layout()
 
 	// sy为实际整体高度
 	_areaSize = toSizeNeg2Zero(Position{ max_w, sy });
-	_areaSize = toSize(toPosition(_areaSize) * _coor->GetScale());
 
 	if (_sprBg)
 		_update_spr_bg();

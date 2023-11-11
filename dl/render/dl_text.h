@@ -307,7 +307,7 @@ private:
 	bool _bFormat;// 格式化
 
 
-	Size _areaSize;// 占地大小
+	Size _areaSize;// 占地大小（自己坐标系）
 	gcSprite _sprBg;// 背景精灵
 
 	// 缓存参数
