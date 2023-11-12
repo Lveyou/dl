@@ -3,34 +3,22 @@ package com.lveyou.dltest;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
-import android.widget.TextView;
-
-import com.lveyou.dltest.databinding.ActivityMainBinding;
+import android.util.Log;
 
 public class MainActivity extends AppCompatActivity {
 
     // Used to load the 'dltest' library on application startup.
     static {
         System.loadLibrary("dltest");
+        Log.i("dl", "加载dl库完成！");
     }
-
-    private ActivityMainBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        binding = ActivityMainBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
-
-        // Example of a call to a native method
-        TextView tv = binding.sampleText;
-        tv.setText(stringFromJNI());
+        setContentView(R.layout.activity_main);
+        dl_android_main();
     }
 
-    /**
-     * A native method that is implemented by the 'dltest' native library,
-     * which is packaged with this application.
-     */
-    public native String stringFromJNI();
+    public native void dl_android_main();
 }

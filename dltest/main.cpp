@@ -148,3 +148,12 @@ int main()
 	Engine::Release();
 	return 0;
 }
+
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+#include <jni.h>
+extern "C"
+JNIEXPORT void JNICALL
+Java_com_lveyou_dltest_MainActivity_dl_1android_1main(JNIEnv *env, jobject thiz)
+{ main(); }
+#endif
+

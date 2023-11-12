@@ -247,4 +247,3 @@ void MergePath(std::list<Point>& list_pos)
 }
 
 }
-

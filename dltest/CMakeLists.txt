@@ -12,11 +12,13 @@ message(${PROJECT_SOURCE_DIR})
 
 # 添加源、设置可执行文件
 aux_source_directory(${PROJECT_SOURCE_DIR} SRC_LIST_TEST)
-add_executable (${PROJECT_NAME} ${SRC_LIST_TEST})
 
-# 自头文件
-#include_directories(${PROJECT_SOURCE_DIR}/dl)
-#link_directories(${PROJECT_BINARY_DIR}/dl)
+# 安卓为动态链接库
+if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
+add_executable (${PROJECT_NAME} ${SRC_LIST_TEST})
+else()
+add_library (${PROJECT_NAME} SHARED ${SRC_LIST_TEST})
+endif()
 
 if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD 23)

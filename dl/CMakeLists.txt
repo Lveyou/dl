@@ -17,6 +17,7 @@ aux_source_directory(${CMAKE_SOURCE_DIR}/dl/vk SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/ui SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/misc SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/script SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl/tool SRC_LIST)
 add_library (${PROJECT_NAME} ${SRC_LIST})
 
 # 自包含头文件
@@ -102,6 +103,7 @@ FILE(GLOB INCLUDE_LIST_MEMORY "memory/*.h")
 FILE(GLOB INCLUDE_LIST_RENDER "render/*.h")
 FILE(GLOB INCLUDE_LIST_UI "ui/*.h")
 FILE(GLOB INCLUDE_LIST_MISC "misc/*.h")
+FILE(GLOB INCLUDE_LIST_TOOL "tool/*.h")
 
 install(FILES ${INCLUDE_LIST} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl)
 install(FILES ${INCLUDE_LIST_BASE} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/base)
@@ -111,6 +113,7 @@ install(FILES ${INCLUDE_LIST_MEMORY} DESTINATION ${CMAKE_INSTALL_PREFIX}/include
 install(FILES ${INCLUDE_LIST_RENDER} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/render)
 install(FILES ${INCLUDE_LIST_UI} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/ui)
 install(FILES ${INCLUDE_LIST_MISC} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/misc)
+install(FILES ${INCLUDE_LIST_TOOL} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/tool)
 
 install(FILES ${CMAKE_SOURCE_DIR}/third/json/json.hpp DESTINATION ${CMAKE_INSTALL_PREFIX}/include/)
 

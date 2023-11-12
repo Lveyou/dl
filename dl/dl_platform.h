@@ -33,7 +33,6 @@
 #define	DL_PLATFORM DL_PLATFORM_ANDROID
 #endif
 
-
 //! 是否64位
 consteval bool is_x64()
 {
