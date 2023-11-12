@@ -15,20 +15,31 @@ C++ drawing library
 
 win32
 1. 安装 vs2022（包含C++环境、cmake工具）
-2. 安装 VulkanSDK：https://vulkan.lunarg.com/sdk/home
+2. 安装 vulkan-sdk：https://vulkan.lunarg.com/sdk/home
 3. 使用 vs打开项目文件夹，选中根目录CMakeLists.txt
 4. 上方选中 A.Windows x64 Debug，然后选择dltest.exe编译执行
 5. 或 用vs打开build/windows/dl.sln 编译执行（未完善）
 
 linux
 1. 下载 vscode：https://code.visualstudio.com/#alt-downloads
-2. 安装 vscode、git、VulkanSDK、X11等环境
+2. 安装 vscode、git、vulkan-sdk、glfw等环境
 
 ```
+// 为了提高下载速度，请先在“软件和更新”中设置国内镜像
 sudo apt update
+//---------------------安装 vscode-----------------------
+//1.官网下载安装
 sudo dpkg -i *.deb    // 切换到vscode安装包目录安装
-sudo apt install git    // 安装git
-sudo apt install vulkan-sdk // 安装vulkan-sdk，注意目前Ubuntu 23不能支持
+//2.商店搜索安装
+//---------------------安装 cmake、clang等--------------------------
+sudo apt install cmake
+sudo apt install clang
+sudo apt install xorg-dev
+//---------------------安装 vulkan-sdk-------------------
+wget -qO- https://packages.lunarg.com/lunarg-signing-key-pub.asc | sudo tee /etc/apt/trusted.gpg.d/lunarg.asc
+sudo wget -qO /etc/apt/sources.list.d/lunarg-vulkan-1.3.268-jammy.list https://packages.lunarg.com/vulkan/1.3.268/lunarg-vulkan-1.3.268-jammy.list
+sudo apt update
+sudo apt install vulkan-sdk
 ```
 
 3. 打开 项目文件夹，选中根目录CMakeLists.txt生成
@@ -37,7 +48,7 @@ sudo apt install vulkan-sdk // 安装vulkan-sdk，注意目前Ubuntu 23不能支
 
 android
 1. 安装 Android Studio
-2. 安装 VulkanSDK：https://vulkan.lunarg.com/sdk/home
+2. 安装 vulkan-sdk：https://vulkan.lunarg.com/sdk/home
 3. 使用 Android Studio打开build/android目录编译执行（未完善）
 
 #### 使用说明
