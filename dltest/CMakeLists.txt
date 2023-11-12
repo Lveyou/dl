@@ -3,6 +3,8 @@ project ("dltest")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/source-charset:utf-8>")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:utf-8>")
 
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
+
 # dl目录
 message(${CMAKE_SOURCE_DIR})
 # dltest 目录
