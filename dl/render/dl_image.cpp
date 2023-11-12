@@ -78,17 +78,17 @@ Image* createImageWebp(BufferView buf)
 	WebPDecoderConfig config;
 	if (WebPInitDecoderConfig(&config) == 0)
 	{
-		log_err("webp：InitDecoderConfig失败！");
+		log_err0("webp：InitDecoderConfig失败！");
 		return nullptr;
 	}
 	if (WebPGetFeatures((uint8_t*)buf.data(), buf.size(), &config.input) != VP8_STATUS_OK)
 	{
-		log_err("webp：GetFeatures失败！");
+		log_err0("webp：GetFeatures失败！");
 		return nullptr;
 	}
 	if (config.input.width == 0 || config.input.height == 0)
 	{
-		log_err("webp：宽高某值为0！");
+		log_err0("webp：宽高某值为0！");
 		return nullptr;
 	}
 
@@ -112,7 +112,7 @@ Image* createImageWebp(BufferView buf)
 
 	if (WebPDecode((uint8_t*)buf.data(), buf.size(), &config) != VP8_STATUS_OK)
 	{
-		log_err("webp：Decode失败！");
+		log_err0("webp：Decode失败！");
 		delete ret;
 		return nullptr;
 	}

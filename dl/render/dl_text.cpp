@@ -611,7 +611,11 @@ bool Text::_update_scale()
 
 	Float s_cur = _coor->GetScale()[0];
 	Float s_inv = 1.0f / s;
+#if DL_PLATFORM != DL_PLATFORM_LINUX
 	if (std::abs(s_inv - s_cur) > 0.01f)
+#else
+	if (true)
+#endif
 	{
 		_fontSizeReal[TextParam::NORMAL] = _fontSize[TextParam::NORMAL] * s;
 		_fontSizeReal[TextParam::OUTLINE] = _fontSize[TextParam::OUTLINE] * s;

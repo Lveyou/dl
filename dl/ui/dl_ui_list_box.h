@@ -96,7 +96,7 @@ public:
 	{
 		if (i >= _allItem.size())
 		{
-			log_err("越界！");
+			log_err0("越界！");
 			return nullptr;
 		}
 		return _allItem[i];
