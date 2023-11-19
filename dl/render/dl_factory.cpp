@@ -115,7 +115,7 @@ void Factory::LoadModel(std::string_view path_name, std::string_view name)
 			{//存在贴图则转存
 				//tex文件路径
 				std::string path_tex = PATH_CACHE + "texture/" + file_name + "/";
-				File::CreateDirectory(path_tex);
+				File::CreateFolder(path_tex);
 				//复制贴图文件，并转换路径
 				model_object->ConvertTexturePath(path_tex);
 			}
@@ -508,13 +508,15 @@ void Factory::_init_path()
 {
 	if (!_bSetPath)
 	{
-		SetPath();
-		/*_strPathBinary = "binary/";
-		_bSetPath = true;*/
+		SetPath(
+			File::PathCurrent() + "image/",
+			File::PathCurrent() + "model/",
+			File::PathStorage() + "binary/", 
+			File::PathTemp() + "temp/");
 	}
 
-	File::CreateDirectory(GetPathTemp());
-	File::CreateDirectory(GetPathBinary3D());
+	File::CreateFolder(GetPathTemp());
+	File::CreateFolder(GetPathBinary3D());
 
 	//因为每个模型单独存放，不会合并，所以算法不一样
 	//针对每一个模型文件，缓存 效验值、中间文件路径
@@ -701,7 +703,7 @@ void Factory::_load_sprite()
 	assert(_bSetPath);
 	//cache目录创建
 	const std::string PATH_CACHE = GetPathBinary2D();
-	File::CreateDirectory(PATH_CACHE);
+	File::CreateFolder(PATH_CACHE);
 
 
 	//如果文件没有修改，则尝试从out目录加载纹理

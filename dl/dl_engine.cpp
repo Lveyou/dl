@@ -15,6 +15,7 @@
 #include "script/dl_squirrel.h"
 #include "render/dl_graphics.h"
 #include "io/dl_net.h"
+#include "io/dl_file.h"
 
 
 namespace dl
@@ -27,6 +28,7 @@ Graphics* g_gfx;
 void Engine::Init()
 {
 	g_log = new LogSystem;
+	File::InitFileSystem();
 
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 	system("chcp 65001");

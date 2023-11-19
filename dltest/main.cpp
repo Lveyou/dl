@@ -128,9 +128,9 @@ int main()
 	//log(to_string(d));
 
 	//
-	File::CreateDirectory("image/");
+	File::CreateFolder(File::PathStorage() + "image/");
 	Image* img = createImageSvg("vulkan-logo.svg", { 800, 600 });
-	saveImage(img, "image/vk_logo.png");
+	saveImage(img, File::PathStorage() + "image/vk_logo.png");
 	delete img;
 
 	//Image* img1 = createImageWebp("man.webp");

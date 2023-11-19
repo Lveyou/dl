@@ -47,10 +47,10 @@ public:
 	* @note	请在System::Start之前设置。如果不调用，会使用默认值
 	*/
 	void SetPath(
-		std::string_view path_image = "image/",
-		std::string_view path_model = "model/",
-		std::string_view path_binary = "binary/",
-		std::string_view path_temp = "temp/")
+		std::string_view path_image,
+		std::string_view path_model,
+		std::string_view path_binary,
+		std::string_view path_temp)
 	{ 
 		if (_bSetPath)
 		{

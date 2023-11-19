@@ -7,18 +7,17 @@
 * @author	lveyou
 * @date		21-08-09
 *
-* @note		封装简化一些操作系统的文件操作。
+* @note		统一操作系统的文件操作
 *
-* @note		原则0：使用/表示路径
+* @note		原则0：使用/表示路径分隔符
 * @note		原则1：路径的结尾规定带有/，因为cd到盘根路径必须加/，还因为相对路径不以/开头
 * @note		原则2：优先使用相对路径，相对路径开头不带有/
 * @note		原则3：/表示根路径、./表示当前目录、../表示上一目录
 *
 * @note		优先使用C++文件流，为了兼容再以C文件操作实现。
-* @note		构造path后基于wstring字符串
 * @note		由于std::filesystem的字符编码，为了便于使用，所以封装一层
 * 
-* @note		命名规则：path表示路径、path_name表示路径+文件
+* @note		命名规则：path表示路径、path_name表示路径的文件
 *			file表示文件，folder表示文件夹、content表示所有内容
 */
 #pragma once
@@ -36,7 +35,7 @@ namespace dl::File
 
 
 /**
-* @brief获取文件夹所有文件
+* @brief 获取文件夹所有文件
 * @param[in] path 路径
 * @param[out] ret 返回的文件名（相对于path）
 * @param[in] regex 正则表达式，例如 .(png|jpg)$
@@ -178,7 +177,7 @@ std::string GetStem(std::string_view path_name);
 * @brief 创建目录
 * @param[in] path 路径
 */
-bool CreateDirectory(std::string_view path);
+bool CreateFolder(std::string_view path);
 
 /**
 * @brief 返回文件最后修改时间
@@ -201,16 +200,41 @@ time_t GetLastWriteTime(std::string_view path_name);
 */
 bool CheckPathFileModified(std::string_view path_name, std::string_view cache, bool update);
 
+//----------------------------常见路径----------------------------
 /**
-* @brief 返回工作目录
+* @brief 返回资源路径
+* @note	windows rw	exe	
+* 		linux	rw
+* 		android	r	assets
 */
-std::string GetPathCurrent();
-
+std::string PathCurrent();
 /**
-* @brief 返回临时目录
+* @brief 返回临时路径 rw
 * @note 这个位置进行文件写入，容易引起误杀，请改用g_factory的接口
 */
-std::string GetPathTemp();
+std::string PathTemp();
+/**
+* @brief 返回存储路径 rw
+* @note windows AppData/Local/
+* 		linux
+* 		android /storage/emulated/0/Android/data/org.dl.test/files
+*/
+std::string PathStorage();
+/**
+* @brief 返回私有路径 rw
+* @note windows AppData/LocalLow/
+* 		linux
+* 		android /data/data/org.dl.test/files/
+* 安卓容量有限
+*/
+std::string PathPrivate();
+/**
+* @brief 返回公共路径 rw
+* @note windows ProgramData/
+* 		linux
+* 		android /storage/emulated/0/
+*/
+std::string PathPublic();
 
 
 ////! C++20才有标准化的转换方式s
@@ -221,5 +245,7 @@ std::string GetPathTemp();
 //	std::time_t cftime = std::chrono::system_clock::to_time_t();
 //	return std::asctime(std::localtime(&cftime));
 //}
-	
+
+void InitFileSystem();
+
 }

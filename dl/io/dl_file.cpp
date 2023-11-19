@@ -3,6 +3,10 @@
 #include <filesystem>
 #include <regex>
 
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+#include <Shlobj_core.h>
+#endif
+
 #include "io/dl_log.h"
 #include "dl_algorithm.h"
 #include "memory/dl_code_cvt.h"
@@ -10,7 +14,7 @@
 #include "memory/dl_stream_output.h"
 #include "dl_string.h"
 
-namespace dl
+namespace dl::File
 {
 
 
@@ -142,7 +146,7 @@ void File::GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 				else
 				{
 					std::string path_name = fe.path().string();
-					//String::CvtPathSlash(path_name);
+					//String::CvtPathSeparator(path_name);
 
 					if (no_reg || std::regex_search(path_name, reg))
 						ret.push_back(path_name);
@@ -446,28 +450,94 @@ std::string File::GetStem(std::string_view path_name)
 	return ToString(p.stem().u8string());
 }
 
-bool File::CreateDirectory(std::string_view path)
+bool File::CreateFolder(std::string_view path)
 {
 	//create_directory要求父目录存在？？
 	std::filesystem::path p{ CastU8StringView(path) };
 	return create_directories(p);
 }
 
-std::string File::GetPathCurrent()
+std::string File::PathCurrent()
 {
 	std::filesystem::path p = std::filesystem::current_path();
 	std::string ret = ToString(p.u8string());
 	ret += '/';
-	String::CvtPathSlash(ret);
+	String::CvtPathSeparator(ret);
 	return ret;
 }
 
-std::string File::GetPathTemp()
+std::string File::PathTemp()
 {
 	std::filesystem::path p = std::filesystem::temp_directory_path();
 	std::string ret = ToString(p.u8string());
-	String::CvtPathSlash(ret);
+	String::CvtPathSeparator(ret);
 	return ret;
+}
+
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+struct FileImp
+{
+	std::string _pathAppDataLocal;
+	std::string _pathAppDataLocalLow;
+	std::string _pathAppDataRoaming;
+	std::string _pathProgramData;
+
+	void Build()
+	{
+		{
+			wchar_t str[MAX_PATH] = {};
+			SHGetFolderPathW(NULL, CSIDL_LOCAL_APPDATA, NULL, 0, str);
+
+			_pathAppDataLocal = CodeCvt::WideCharToUtf8(str);
+			String::CvtPathSeparator(_pathAppDataLocal);
+			_pathAppDataLocalLow = _pathAppDataLocal + "Low/";
+			_pathAppDataLocal += "/";
+		}
+		{
+			wchar_t str[MAX_PATH] = {};
+			SHGetFolderPathW(NULL, CSIDL_APPDATA, NULL, 0, str);
+
+			_pathAppDataRoaming = CodeCvt::WideCharToUtf8(str);
+			String::CvtPathSeparator(_pathAppDataRoaming);
+			_pathAppDataRoaming += "/";
+		}
+		{
+			wchar_t str[MAX_PATH] = {};
+			SHGetFolderPathW(NULL, CSIDL_COMMON_APPDATA, NULL, 0, str);
+			
+			_pathProgramData = CodeCvt::WideCharToUtf8(str);
+			String::CvtPathSeparator(_pathProgramData);
+			_pathProgramData += "/";
+		}
+	}
+};
+FileImp g_fileImp;
+#endif
+
+void InitFileSystem()
+{
+	g_fileImp.Build();
+}
+
+std::string File::PathStorage() 
+{
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+	return g_fileImp._pathAppDataLocal + "dltest/";
+#endif
+}
+
+std::string File::PathPrivate()
+{
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+	return g_fileImp._pathAppDataLocal + "dltest/";
+#endif
+}
+
+std::string File::PathPublic()
+{
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+	return g_fileImp._pathProgramData + "dltest/";
+#endif
 }
 
 bool File::IsExist(std::string_view path_name)
