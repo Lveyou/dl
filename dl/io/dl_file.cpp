@@ -511,18 +511,38 @@ struct FileImp
 		}
 	}
 };
-FileImp g_fileImp;
+#elif DL_PLATFORM == DL_PLATFORM_ANDROID
+struct FileImp
+{
+    std::string _pathFilesDir;
+    std::string _pathExternalFilesDir;
+    std::string _pathExternalStorageDirectory;
+    void Build()
+    {
+		// TODO
+		_pathFilesDir = "/data/data/com.lveyou.dltest/files/";
+		_pathExternalFilesDir = "/storage/emulated/0/Android/data/com.lveyou.dltest/files/";
+		_pathExternalStorageDirectory = "/storage/emulated/0/";
+
+        _pathExternalFilesDir = _pathFilesDir;
+        _pathExternalStorageDirectory = _pathFilesDir;
+    }
+};
 #endif
+FileImp g_fileImp;
 
 void InitFileSystem()
 {
 	g_fileImp.Build();
 }
 
+
 std::string File::PathStorage() 
 {
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 	return g_fileImp._pathAppDataLocal + "dltest/";
+#elif DL_PLATFORM == DL_PLATFORM_ANDROID
+	return g_fileImp._pathExternalFilesDir;
 #endif
 }
 
@@ -530,6 +550,8 @@ std::string File::PathPrivate()
 {
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 	return g_fileImp._pathAppDataLocal + "dltest/";
+#elif DL_PLATFORM == DL_PLATFORM_ANDROID
+	return g_fileImp._pathFilesDir;
 #endif
 }
 
@@ -537,6 +559,8 @@ std::string File::PathPublic()
 {
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 	return g_fileImp._pathProgramData + "dltest/";
+#elif DL_PLATFORM == DL_PLATFORM_ANDROID
+	return g_fileImp._pathExternalStorageDirectory;
 #endif
 }
 

@@ -304,12 +304,20 @@ bool VK::_check_device_extension(VkPhysicalDevice device)
 	return requiredExtensions.empty();
 }
 
+
 void VK::_create_surface(GLFWwindow* window)
 {
 #if (DL_PLATFORM == DL_PLATFORM_ANDROID)
     VkAndroidSurfaceCreateInfoKHR surfaceCreateInfo;
     surfaceCreateInfo.sType = VK_STRUCTURE_TYPE_ANDROID_SURFACE_CREATE_INFO_KHR;
-    surfaceCreateInfo.window = window->_window;
+
+    //创建新的窗口用于视频显示
+    ANativeWindow*& native_window = window->_window;
+    native_window = ANativeWindow_fromSurface(env, surface);
+    //设置窗口属性
+    ANativeWindow_setBuffersGeometry(native_window, 800, 600,  WINDOW_FORMAT_RGBA_8888);
+
+    surfaceCreateInfo.window = native_window;
     if(vkCreateAndroidSurfaceKHR(_instance, &surfaceCreateInfo, nullptr, &_surface) != VK_SUCCESS)
     {
         log_err0("创建窗口表面失败！");
@@ -399,6 +407,8 @@ SwapChainSupportDetails VK::_query_swap_chain_support(VkPhysicalDevice device)
 	uint32_t presentModeCount;
 	vkGetPhysicalDeviceSurfacePresentModesKHR(device, _surface, &presentModeCount, nullptr);
 
+	// 安卓模拟器不会返回有效值
+	assert(presentModeCount < 1024);
 	if (presentModeCount != 0)
 	{
 		details._presentModes.resize(presentModeCount);

@@ -11,12 +11,19 @@
 */
 #pragma once
 
+#if (DL_PLATFORM == DL_PLATFORM_ANDROID)
+#include <android/native_window_jni.h>
+#endif
+
 namespace dl
 {
 class GLFWwindow
 {
 public:
     ANativeWindow* _window;
+    GLFWwindow():
+        _window{nullptr}
+    {}
 };
 
 class GLFWmonitor

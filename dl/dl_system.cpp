@@ -30,6 +30,7 @@ class SystemImp
 public:
 	SystemImp() :
 		_window{ nullptr },
+		_monitor{ nullptr },
 		_bClearCursorDt{ false }
 	{}
 
@@ -139,6 +140,9 @@ void System::Start(const ParamWindow& param)
 	glfwSetMouseButtonCallback(_imp->_window, CallbackMouseButton);
 	// 设置滚动回调
 	glfwSetScrollCallback(_imp->_window, CallbackScroll);
+#elif DL_PLATFORM == DL_PLATFORM_ANDROID
+	_imp->_window = new GLFWwindow;
+	_imp->_monitor = new GLFWmonitor;
 #endif
 
 	//------------------创建VK------------------------

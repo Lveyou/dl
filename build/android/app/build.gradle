@@ -29,6 +29,17 @@ android {
                 targets "dltest"
             }
         }
+        ndk {
+            abiFilters = []
+            abiFilters.addAll(PROP_APP_ABI.split(':').collect{it as String})
+        }
+    }
+    sourceSets.main {
+        //java.srcDir "src"
+        //res.srcDir "res"
+        //manifest.srcFile "AndroidManifest.xml"
+        //assets.srcDir "../../Resources"
+        assets.srcDir ASSETS_DIR
     }
     buildTypes {
         release {
