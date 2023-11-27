@@ -12,7 +12,7 @@
 #include "io/dl_input.h"
 #include "dl_system.h"
 #include "ui/dl_ui_manager.h"
-#include "script/dl_squirrel.h"
+#include "script/dl_lve.h"
 #include "render/dl_graphics.h"
 #include "io/dl_net.h"
 #include "io/dl_file.h"
@@ -24,6 +24,7 @@ namespace dl
 FreeType* g_freetype; 
 UI::Manager* g_ui;
 Graphics* g_gfx;
+Lve* g_lve;
 
 void Engine::Init()
 {
@@ -59,7 +60,7 @@ void Engine::Init()
 	//g_lang = new Language;
 	g_physics = new Physics;
 	g_ui = new UI::Manager;
-	g_squirrel = new Squirrel;
+	g_lve = new Lve;
 	g_gfx = new Graphics;
 	g_net = new Network;
 }
@@ -68,7 +69,7 @@ void Engine::Release()
 {
 	delete g_net;
 	delete g_gfx;
-	delete g_squirrel;
+	delete g_lve;
 	delete g_ui;
 	delete g_physics;
 	//delete g_lang;

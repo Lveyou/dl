@@ -8,11 +8,10 @@
 #include <render/dl_factory.h>
 #include <dl_engine.h>
 #include <io/dl_file.h>
-#include <script/dl_squirrel.h>
 #include <render/dl_graphics.h>
 #include <io/dl_file_xlsx.h>
 #include <misc/dl_code_writer.h>
-
+#include <script/dl_lve.h>
 #include "ui_main.h"
 
 using namespace dl;
@@ -73,10 +72,9 @@ void Init()
 
 	g_uiMain = new UIMain;
 
-	Buffer buf = File::GetBuffer("script/test.nut");
-	//g_squirrel->Compile(buf);
 
-	g_squirrel->Call();
+
+	g_lve->Test();
 }
 
 void Run()

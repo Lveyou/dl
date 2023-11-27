@@ -83,12 +83,6 @@ endif()
 # asio
 include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)
 
-# squirrel
-target_link_libraries(${PROJECT_NAME} PRIVATE squirrel_static)
-# angelscript
-target_link_libraries(${PROJECT_NAME} PRIVATE angelscript)
-
-
 if (CMAKE_SYSTEM_NAME MATCHES "Android")
 	find_library(log-lib log)
 	target_link_libraries(${PROJECT_NAME} PRIVATE ${log-lib})
@@ -113,6 +107,7 @@ install(FILES ${INCLUDE_LIST_MEMORY} DESTINATION ${CMAKE_INSTALL_PREFIX}/include
 install(FILES ${INCLUDE_LIST_RENDER} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/render)
 install(FILES ${INCLUDE_LIST_UI} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/ui)
 install(FILES ${INCLUDE_LIST_MISC} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/misc)
+install(FILES ${INCLUDE_LIST_TOOL} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/script)
 install(FILES ${INCLUDE_LIST_TOOL} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/tool)
 
 install(FILES ${CMAKE_SOURCE_DIR}/third/json/json.hpp DESTINATION ${CMAKE_INSTALL_PREFIX}/include/)
