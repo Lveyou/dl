@@ -12,6 +12,8 @@
 #pragma once
 
 #include <dl_ui.h>
+#include <tool/dl_tool_debug_info.h>
+#include <tool/dl_tool_ruler.h>
 
 #include "ui_def.h"
 #include "ui_gfx.h"
@@ -49,6 +51,10 @@ public:
 			btn->SetString(iter);
 			_panel->Add(btn);
 		}
+
+		//
+		_debugInfo = Tool::DebugInfo::Create();
+		_ruler = Tool::Ruler::Create();
 	}
 
 	void Run()
@@ -97,10 +103,15 @@ public:
 				_panel->SetSelect(-1);
 			}
 		}
-		
+
+		_debugInfo->Render("按ctrl使用尺子工具");
+		_ruler->Update();
+		_ruler->Render();
 	}
 	~UIMain()
 	{
+		delete _ruler;
+		delete _debugInfo;
 	}
 private:
 	UI::Panel* _panel;// 主菜单
@@ -140,4 +151,7 @@ private:
 	UIGfx _uiGfx;
 	UIText _uiText;
 	UIGui _uiGui;
+
+	Tool::DebugInfo* _debugInfo;
+	Tool::Ruler* _ruler;
 };

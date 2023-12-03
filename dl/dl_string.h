@@ -47,7 +47,20 @@ inline std::string operator+(const std::string& a, std::string_view b)
 	std::string ret = a;
 	return ret += b;
 }
-
+/**
+* @brief to_string包装
+* @note	小数默认两位
+*/
+template<typename T>
+std::string to_string(const T& v)
+{
+	if constexpr (std::is_floating_point_v<T>)
+	{
+		return fmt::format("{:.2f}", v);
+	}
+	else
+		return std::to_string(v);
+}
 
 /**
 * @brief array通用to_string
@@ -59,31 +72,18 @@ std::string to_string(const std::array<T, N>& arr, std::string_view delimiter = 
 	std::string ret;
 	for (size_t i = 0; i < N - 1; ++i)
 	{
-		ret += std::to_string(arr[i]);
+		ret += dl::to_string(arr[i]);
 		ret += delimiter;
 	}
-	ret += std::to_string(arr[N - 1]);
+	ret += dl::to_string(arr[N - 1]);
 	return ret;
 }
 
 //! 错误码信息
 std::string to_string(std::error_code code);
 
-/**
-	* @brief 浮点转字符串，设置小数位数
-*/
-template<size_t N = 2>
-std::string to_string(double v)
-{
-	//  std::string f = "{:." + to_string(N) + "f}";
-	// return fmt::format(f, v);
-	if constexpr (N == 2)
-	{
-		return fmt::format("{:.2f}", v);
-	}
-	else
-		return std::to_string(v);
-}
+
+
 /**
 * @brief byte特化（转为16进制）
 */

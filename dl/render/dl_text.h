@@ -8,11 +8,14 @@
 * @date		22-09-12
 *
 * @note		本质上也是精灵的组合
-* @note		换行规则：某些标点符号不得出现在行首、英文单词整个在同一行、不得超出设置的最大宽度（简单起见，允许超出一点点）
-* @note		简单起见，不再考虑对齐问题。均以左上对齐排版，外部通过GetAreaSize返回占地大小，进行整体偏移
-* @note		空格不是标点符号
+*			换行规则：某些标点符号不得出现在行首、英文单词整个在同一行、不得超出设置的最大宽度（简单起见，允许超出一点点）
+*			简单起见，不再考虑对齐问题。均以左上对齐排版，外部通过GetAreaSize返回占地大小，进行整体偏移
+*			空格不是标点符号
 *
 * @note		第一步生成TextNode，第二步再对TextNode排版
+* 
+* @note		字体大小自适应ui缩放逻辑：
+*			通过扩大字体；计算父节点缩放，设置自身缩放，最终变换为1
 */
 #pragma once
 
@@ -127,16 +130,10 @@ public:
 	* @note 字体大小变化后，需要重新设置
 	*/
 	void SetPositionAlign(const Position& pos = {},
-		const Align::Direction2& dir = { Align::Direction::BACK, Align::Direction::BACK })
+		const Align::Direction2& dir = Align::LT)
 	{
 		Position offset = -Align::Size2Anchor(toPosition(GetSize()), dir);
 		_coor->SetPosition(pos + offset);
-	}
-
-	void SetPositionAlign(const Position& pos, Align::Direction dir_v)
-	{
-		Position offset = -Align::Size2Anchor(toPosition(GetSize()), { Align::Direction::BACK, dir_v });
-		_coor->SetPosition(pos + offset );
 	}
 
 	/**
@@ -161,23 +158,6 @@ public:
 	{
 		_layout._lineSpacing = k;
 		_update_layout();
-	}
-	/**
-	* @brief 自适应缩放，调整底层字体大小，防止模糊
-	*/
-	void ApplyAutoScale()
-	{
-		// 计算缩放
-		Float s = 1.0f;
-		Coor* coor = _coor;
-		while (coor)
-		{
-			s *= coor->GetScale()[0];
-			coor = coor->GetParent();
-		}
-		_fontSizeReal[TextParam::NORMAL] = _fontSize[TextParam::NORMAL] * s;
-		_fontSizeReal[TextParam::OUTLINE] = _fontSize[TextParam::OUTLINE] * s;
-		_fontSizeReal[TextParam::SHADOW] = _fontSize[TextParam::SHADOW] * s;
 	}
 
 	const Layout& GetLayout()
@@ -233,11 +213,6 @@ public:
 	* @brief 设置阴影属性
 	*/
 	void SetShadow(unsigned shadow, const Color& color = ColorDef::BLACK);
-
-	/**
-	* @brief 应用属性修改
-	*/
-	void Refresh();
 
 	/**
 	* @brief	设置背景精灵

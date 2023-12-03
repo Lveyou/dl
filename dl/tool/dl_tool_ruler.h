@@ -11,6 +11,8 @@
 */
 #pragma once
 
+#include "render/dl_factory.h"
+
 namespace dl::Tool
 {
 //! 尺子工具，用于测量像素长度
@@ -27,81 +29,84 @@ public:
 		return ret;
 	}
 	
-	void Update(const LogicType& lt)
+	void Update()
 	{
-		if (lt.IsUpdate())
+		_bRender = false;
+		if (g_input->KeyState(KeyCode::LEFT_CONTROL))
 		{
-			_bRender = false;
-			if (g_input->KeyState(KeyCode::LEFT_CONTROL))
+			Point xy_mouse = g_input->GetCursorPosition();
+			_xy1 = toPoint(_coor->WorldToThis(toPosition(xy_mouse)));
+			if (_xy0[0] < 0)
 			{
-				Point xy_mouse = g_input->GetCursorPosition();
-				if (_xy0[0] < 0)
-				{
-					_xy0 = xy_mouse;
-				}
-				else
-				{
-					_bRender = true;
-
-					_txt[0]->SetString(format("({})", toString(_xy0)));
-					_txt[1]->SetString(format("({})", toString(xy_mouse)));
-
-					Point xy_dt = xy_mouse - _xy0;
-					_txt[2]->SetString(format("dx: {} dy: {}", xy_dt[0], xy_dt[1]));
-					_txt[3]->SetString(format("dis: {}", (unsigned)sqrt(Math::DisPow2(xy_dt))));
-
-					Vector2 size0 = toVector2(_txt[0]->GetSize());
-					Vector2 size1 = toVector2(_txt[1]->GetSize());
-					Vector2 size3 = toVector2(_txt[3]->GetSize());
-
-					Point xy_center = (_xy0 + xy_mouse) / 2;
-					_txt[0]->SetPositionAlign(toVector2(_xy0), Align::Horizontal::RIGHT, Align::Vertical::BUTTOM);
-					_txt[1]->SetPositionAlign(toVector2(xy_mouse));
-					_txt[2]->SetPositionAlign(toVector2(xy_center), Align::Vertical::BUTTOM);
-					_txt[3]->SetPositionAlign(toVector2(xy_center), Align::Horizontal::RIGHT);
-						
-					_spr->SetQuad(createQuad(toVector2(_xy0), toVector2(xy_mouse), 2));
-						
-				}
+				_xy0 = _xy1;
 			}
 			else
 			{
-				_xy0 = { -1, -1 };
+				_bRender = true;
+
+				_txt[0]->SetString(fmt::format("({})", to_string(_xy0)));
+				_txt[1]->SetString(fmt::format("({})", to_string(_xy1)));
+
+				Point xy_dt = _xy1 - _xy0;
+				_txt[2]->SetString(fmt::format("dx: {} dy: {}", xy_dt[0], xy_dt[1]));
+				_txt[3]->SetString(fmt::format("dis: {}", (unsigned)sqrt(Math::DisPow2(xy_dt))));
+
+				Position size0 = toPosition(_txt[0]->GetSize());
+				Position size1 = toPosition(_txt[1]->GetSize());
+				Position size3 = toPosition(_txt[3]->GetSize());
+
+				Point xy_center = (_xy0 + _xy1) / 2;
+				_txt[0]->SetPositionAlign(toPosition(_xy0), Align::RB);
+				_txt[1]->SetPositionAlign(toPosition(_xy1), Align::LT);
+				_txt[2]->SetPositionAlign(toPosition(xy_center), Align::LB);
+				_txt[3]->SetPositionAlign(toPosition(xy_center), Align::RT);
 			}
 		}
-
-		if (_bRender && lt.IsRender())
+		else
 		{
-			_spr->Render();
+			_xy0 = { -1, -1 };
+		}	
+	}
+	
+	void Render()
+	{
+		if (_bRender)
+		{
+			_coor->SetScale(g_ui->GetScale());
+			g_gfx->SetCoor(_coor);
+			g_gfx->Line(toLonger(toPosition(_xy0)), toLonger(toPosition(_xy1)));
 			for (auto& iter : _txt)
 			{
 				iter->Render();
 			}
 		}
-			
 	}
 
 	~Ruler()
 	{
+		delete _coor;
 	}
 private:
 	Ruler() :
 		_xy0{ -1, -1 },
 		_bRender{ false }
 	{
-		_spr = g_factory->CreateSpriteDefault(ColorDef::RED);
+		_coor = Coor::Create();
+		_coor->SetScale(g_ui->GetScale());
 
 		for (auto& iter : _txt)
 		{
 			iter = g_factory->CreateText(0, 16, ColorDef::GREEN);
+			iter->GetCoor()->SetParent(_coor);
 			iter->SetBackground(true);
 		}
 	}
 
 
-	gcSprite _spr;
-	array<gcText, 4> _txt;//2为dx,dy 3为dis
+	Coor* _coor;
+	std::array<gcText, 4> _txt;//2为dx,dy 3为dis
 	Point _xy0;
+	Point _xy1;
 	bool _bRender;
 };
 

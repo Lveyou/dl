@@ -8,37 +8,24 @@
 * @date		21-12-24
 *
 */
+#pragma once
 
-export module DND.Tool.ShowFps;
+#include <render/dl_factory.h>
+#include <render/dl_camera.h>]
 
-import DND.Std;
-import DND.Type;
-import DND.Text;
-import DND.Time;
-import DND.System;
-import DND.Color;
-import DND.Factory;
-import DND.Input;
-import DND.UI;
-import DND.String;
-import DND.Camera;
-
-export namespace dnd::Tool
+namespace dl::Tool
 {
-class ShowFps
+class DebugInfo
 {
 public:
 	/**
-		* @brief 构造
-		* @note 使用0号字体
+	* @brief 构造
+	* @note 使用0号字体
 	*/
-	static ShowFps* Create()
+	static DebugInfo* Create()
 	{
-		ShowFps* ret = new ShowFps;
-		ret->_txt = g_factory->CreateText(0, 16, ColorDef::GREEN);
-		ret->_txt->SetBackground(true);
-		ret->_txt->SetFormat(true);
-
+		DebugInfo* ret = new DebugInfo;
+		ret->_init();
 		return ret;
 	}
 
@@ -47,12 +34,12 @@ public:
 		return _txt;
 	}
 
-	void Render(string_view str = "")
+	void Render(std::string_view str = "")
 	{
 		const RenderInfo2D ri_2d = g_system->GetRenderInfo2D();
 		const RenderInfo3D ri_3d = g_system->GetRenderInfo3D();
 
-		string str_all = format(
+		std::string str_all = fmt::format(
 			"fps:[t_4][c_yellow]{}[c]\n"
 			"dc2d:[t_4][c_yellow]{}+{}[c]\n"
 			"spr:[t_4][c_yellow]{}+{}[c]\n"
@@ -70,21 +57,35 @@ public:
 			ri_3d._numDrawCall,
 			ri_3d._numActor,
 			ri_3d._numLightDir, ri_3d._numLightDot, ri_3d._numLightSpot,
-			toString(g_system->GetWindowSize()),
-			toString(g_input->GetCursorPosition()),
-			toString(g_factory->GetCamera()->GetPosition()));
+			to_string(g_system->GetWindowSize()),
+			to_string(g_input->GetCursorPosition()),
+			to_string(g_factory->GetCamera()->GetPosition()));
 
 		if (!str.empty())
 		{
 			str_all += "\n";
 			str_all += str;
 		}
-
+		_coor->SetScale(g_ui->GetScale());
 		_txt->SetString(str_all);
 		_txt->Render();
 	}
+	~DebugInfo()
+	{
+		delete _coor;
+	}
 private:
+	Coor* _coor;
 	gcText _txt;
+
+	void _init()
+	{
+		_coor = Coor::Create();
+		_txt = g_factory->CreateText(0, 16, ColorDef::GREEN);
+		_txt->GetCoor()->SetParent(_coor);
+		_txt->SetBackground(true);
+		_txt->SetFormat(true);
+	}
 };
 
 }
