@@ -11,7 +11,7 @@
 #include <render/dl_graphics.h>
 #include <io/dl_file_xlsx.h>
 #include <misc/dl_code_writer.h>
-#include <script/dl_lve.h>
+#include <script/dl_tss.h>
 #include "ui_main.h"
 
 using namespace dl;
@@ -74,7 +74,7 @@ void Init()
 
 
 
-	g_lve->Test();
+	g_tss->Test();
 }
 
 void Run()

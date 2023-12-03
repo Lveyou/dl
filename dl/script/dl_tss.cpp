@@ -1,12 +1,28 @@
-#include "dl_lve.h"
+#include "dl_tss.h"
 
-#include "io/dl_log.h"
 
 
 namespace dl
 {
+void log_script(std::string_view str)
+{
+	log_msg0(str);
+}
 
-void Lve::Call(std::string_view str)
+int Tss_print(const std::vector<std::string_view>& param)
+{
+	if (param.size() < 2)
+		return -1;
+	log_script(param[1]);
+	return 0;
+}
+
+Tss::Tss()
+{
+	RegisterFuntion("print", Tss_print);
+}
+
+void Tss::Call(std::string_view str)
 {
 	constexpr bool SHOW_LOG = true;
 	if (SHOW_LOG)
@@ -40,6 +56,7 @@ void Lve::Call(std::string_view str)
 			{
 				log_test("{}", iter);
 			}
+			_call_function(vec_word[0], vec_word);
 		}
 		++end;
 		};
@@ -127,7 +144,7 @@ void Lve::Call(std::string_view str)
 	}
 }
 
-void Lve::Test()
+void Tss::Test()
 {
 	Call(R"(
 	print "hello lve!")"
