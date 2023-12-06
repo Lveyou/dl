@@ -170,6 +170,16 @@ ListBox* Manager::CreateListBoxDefault(bool add_text)
 	return ret;
 }
 
+dl::UI::EditBox* Manager::CreateEditBoxDefault()
+{
+	// item
+	Panel* panel = g_ui->CreatePanel();
+	panel->SetLocator(createLocatorZero());
+	panel->SetBackgroundSize({ 200, 400 });
+	EditBox* ret = EditBox::Create(panel);
+	return ret;
+}
+
 void Manager::Register(std::string_view json_path)
 {
 	std::ifstream ifs = File::Get(json_path);

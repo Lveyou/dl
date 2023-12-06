@@ -104,7 +104,7 @@ public:
 			}
 		}
 
-		_debugInfo->Render("按ctrl使用尺子工具");
+		_debugInfo->Render("[c_yellow]ctrl使用尺子工具\nf1显示ui框架\nf2隐藏ui");
 		_ruler->Update();
 		_ruler->Render();
 	}

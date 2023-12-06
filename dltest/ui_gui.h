@@ -29,11 +29,16 @@ public:
 			}
 
 		}
+		{
+			_edt = g_ui->CreateEditBoxDefault();
+		}
 
 		_btn->GetCoor()->SetParent(_coor);			
 		_btn->GetCoor()->SetPosition({ 0, 0 });
 		_lbx->GetCoor()->SetParent(_coor);
 		_lbx->GetCoor()->SetPosition({ 120, 0 });
+		_edt->GetCoor()->SetParent(_coor);
+		_edt->GetCoor()->SetPosition({ 340, 0 });
 	}
 
 	void Update()
@@ -43,11 +48,13 @@ public:
 
 		_btn->Update();
 		_lbx->Update();
+		_edt->Update();
 	}
 	void Render()
 	{
 		_btn->Render();
 		_lbx->Render();
+		_edt->Render();
 	}
 
 	~UIGui()
@@ -62,4 +69,5 @@ private:
 
 	UI::ButtonTextColor* _btn;
 	UI::ListBox* _lbx;
+	UI::EditBox* _edt;
 };

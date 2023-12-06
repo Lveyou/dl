@@ -8,7 +8,7 @@ namespace dl::UI
 dl::UI::ListBox* ListBox::Create(Panel* item)
 {
 	ListBox* ret = new ListBox;
-	ret->_panel = g_ui->CreatePanel(nullptr);
+	ret->_panel = g_ui->CreatePanel();
 	ret->_item = item;
 	ret->_init();
 	
