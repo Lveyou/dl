@@ -260,7 +260,11 @@ namespace ColorDef
 	constexpr Color TEXT_BG = { 0.0f, 0.0f, 0.0f, 0.5f }; //!< 文本背景，半透明黑色
 
 	constexpr Color FACTOR_GRAY = { 0.299f, 0.587f, 0.114f, 1.0f };//!< 转灰色因子（TODO: 有待检验）
+	
 	constexpr Color GRAY = { 0.5f, 0.5f, 0.5f, 1.0f };
+	constexpr Color GRAY_LIGHT = { 0.75f, 0.75f, 0.75f, 1.0f };
+	constexpr Color GRAY_DARK = { 0.25f, 0.25f, 0.25f, 1.0f };
+
 	constexpr Color CLEAR_SCREEN = { 0.0f, 0.2f, 0.4f, 1.0f };//!< 清屏颜色
 };
 

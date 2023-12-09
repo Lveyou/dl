@@ -59,9 +59,16 @@ static void CallbackKey(GLFWwindow* window, int key, int scancode, int action, i
 		return;
 	}
 	g_input->_set_key(key, action);
+
+	if (action == GLFW_REPEAT
+		|| action == GLFW_PRESS)
+	{
+		g_ui->_on_key(key, mods & GLFW_MOD_CONTROL);
+	}
 }
 static void CallbackChar(GLFWwindow* window, unsigned int codepoint)
 {
+	g_ui->_on_char((char32_t)codepoint);
 	//string str = CodeCvt::cvt_wc_u8(std::wstring_view((wchar_t*)&codepoint, 1));
 	//debug_test(format("打字：{}", str));
 }

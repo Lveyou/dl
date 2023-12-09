@@ -14,6 +14,7 @@
 #include "dl_component.h"
 #include "ui/dl_ui_background.h"
 #include "ui/dl_ui_panel.h"
+#include "ui/dl_ui_color.h"
 
 namespace dl::UI
 {
@@ -21,6 +22,19 @@ namespace dl::UI
 class EditBox
 {
 public:
+	//! 过滤字符
+	class Filter
+	{
+	public:
+		bool _number = true;
+		bool _letter = true;
+		bool _symbol = true;
+		bool _endl = false;
+		bool _space = true;
+		bool _tab = false;
+		bool _other = true;
+	};
+
 	/**
 	* @brief 创建列表框
 	*/
@@ -33,13 +47,23 @@ public:
 		return ret;
 	}
 
+	void SetFocus(bool focus);
+
+	bool IsFocus();
+
 	void Update()
 	{
-			
+		_panel->Update();
+		if (g_input->KeyDown(MouseCode::LEFT))
+		{// 输入框都是按下就响应
+			bool focus = IsPickup();
+			SetFocus(focus);
+		}
 	}
 
 	void Render()
 	{
+		_panel->Render();
 		_txt->Render();
 	}
 
@@ -54,32 +78,38 @@ public:
 		_panel->SetOrder(Math::OffsetOrder(order, 0, 0, -1));
 	}
 
+	void SetSingleLine(bool single_line);
 
-	//! 设置大小
-	void SetSize(const Size& size)
+	void SetColor(const std::vector<Color>& mul_col)
 	{
-		_panel->SetBackgroundSize(size);
-		_cptElemData._size = toPosition(size);
+		_col.Set(mul_col);
+		_refresh_txt();
 	}
-
 	Coor* GetCoor() { return _panel->GetCoor(); }
 
 	Components* GetCpt() { return &_cpt; }
+
+	void _on_char(char32_t ch);
+	void _on_backspace();// 退格
 
 	~EditBox()
 	{
 	}
 private:
 	EditBox() :
-		_cpt{ this }
+		_cpt{ this },
+		_bSingleLine{ true }
 	{
 		_init_cpt();
 	}
+
 	Panel* _panel;
 	gcText _txt;
-	std::string _str;
+
+	std::u32string _str;
 	std::string _strTip;// 为空时显示的文本
-	Color _col;
+	bool _bSingleLine;
+	ColorSet _col;
 	Color _colTip;
 
 	Components _cpt;
@@ -113,15 +143,15 @@ private:
 
 	void _refresh_txt()
 	{
-		if (_str.empty())
+		bool focus = IsFocus();
+		if (_str.empty() && !focus)
 		{
 			_txt->SetColor(_colTip);
 			_txt->SetString(_strTip);
 			return;
 		}
-
-		_txt->SetColor(_col);
-		_txt->SetString(_str);
+		_txt->SetColor(focus ? _col[2] : _col[0]);
+		_txt->SetString(CodeCvt::Utf32ToUtf8(_str));
 	}
 };
 }

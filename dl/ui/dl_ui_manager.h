@@ -34,6 +34,7 @@
 
 namespace dl::UI
 {
+
 class Manager
 {
 public:
@@ -116,8 +117,7 @@ public:
 	ButtonSprite* CreateButtonSpriteDefault(ButtonStyle style = ButtonStyle::NORMAL);
 	Background* CreateBackgroundDefault();
 	ListBox* CreateListBoxDefault(bool add_text = false);
-	EditBox* CreateEditBoxDefault();
-
+	EditBox* CreateEditBoxDefault(bool single_line = true);
 
 	/**
 	* @brief 注册一个东西
@@ -202,6 +202,9 @@ public:
 		return _bHide;
 	}
 
+	EditBox* GetFocusEditBox() { return _edtFocus; }
+	void SetFocusEditBox(EditBox* edt) { _edtFocus = edt; }
+
 	/**
 	* @brief 绘制调试信息
 	*/
@@ -225,6 +228,10 @@ public:
 	void _resize();
 	void _resize_panel_root();
 
+	//! 输入时调用
+	void _on_char(char32_t ch);
+	//! 按键操作
+	void _on_key(int action, bool ctrl);
 private:
 	//! 所有面板
 	NTree<Panel*> _allPanel;
@@ -239,6 +246,8 @@ private:
 
 	bool _bDebug;// 调试绘图
 	bool _bHide;// 隐藏ui界面
+
+	EditBox* _edtFocus;// 焦点输入框
 
 	//-------------------------模板--------------------------
 	//! 直接保存实例，通过Clone复制，这样效率最高

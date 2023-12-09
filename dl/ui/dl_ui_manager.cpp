@@ -157,7 +157,7 @@ ListBox* Manager::CreateListBoxDefault(bool add_text)
 		ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
 		btn->SetMode(ButtonMode::RADIO);
 		btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 200, 16 }, false));
-		btn->SetSpriteColor(ButtonState::NORMAL, ColorDef::GRAY);
+		btn->SetSpriteColor(ButtonState::NORMAL, ColorDef::WHITE);
 		btn->SetSpriteColor(ButtonState::OVER, ColorDef::GREEN);
 		btn->SetSpriteColor(ButtonState::DOWN, ColorDef::BLUE);
 		if (add_text)
@@ -170,13 +170,26 @@ ListBox* Manager::CreateListBoxDefault(bool add_text)
 	return ret;
 }
 
-dl::UI::EditBox* Manager::CreateEditBoxDefault()
+dl::UI::EditBox* Manager::CreateEditBoxDefault(bool single_line)
 {
 	// item
 	Panel* panel = g_ui->CreatePanel();
 	panel->SetLocator(createLocatorZero());
-	panel->SetBackgroundSize({ 200, 400 });
+	{
+		ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
+		btn->SetMode(ButtonMode::RADIO);
+		if(single_line)
+			btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 200, 16 }, false));
+		else
+			btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 200, 400 }, false));
+		btn->SetSpriteColor(ButtonState::NORMAL, ColorDef::WHITE);
+		btn->SetSpriteColor(ButtonState::OVER, ColorDef::GREEN);
+		btn->SetSpriteColor(ButtonState::DOWN, ColorDef::BLUE);
+		panel->Add(btn);
+	}
 	EditBox* ret = EditBox::Create(panel);
+	ret->SetSingleLine(single_line);
+	ret->SetColor({ ColorDef::RED, ColorDef::RED, ColorDef::WHITE });
 	return ret;
 }
 
@@ -586,6 +599,28 @@ void Manager::_debug_render()
 				g_gfx->Line(toLonger(p0), toLonger(p1));*/
 			}
 		}
+	}
+}
+
+void Manager::_on_char(char32_t ch)
+{
+	if (!_edtFocus)
+		return;
+	_edtFocus->_on_char(ch);
+}
+
+void Manager::_on_key(int action, bool ctrl)
+{
+	if (!_edtFocus)
+		return;
+	if (ctrl)
+	{
+
+	}
+	else
+	{
+		if ((KeyCode)action == KeyCode::BACKSPACE)
+			_edtFocus->_on_backspace();
 	}
 }
 
