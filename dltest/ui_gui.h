@@ -59,6 +59,7 @@ public:
 
 	~UIGui()
 	{
+		delete _edt;
 		delete _btn;
 		delete _lbx;
 		delete _coor;

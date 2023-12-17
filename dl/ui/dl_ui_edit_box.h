@@ -65,7 +65,28 @@ public:
 	{
 		_panel->Render();
 		_txt->Render();
+		_sprCursor->Render();
 	}
+
+	//-----------------------光标位置转换----------------------------
+	/**
+	* @brief 本地坐标 -> 选中下标
+	* @note 未选中返回-1
+	*/
+	size_t Pos2Cursor(const Position& pos)
+	{
+		return _txt->Pos2Index(pos);
+	}
+	/**
+	* @brief 下标 -> 本地坐标
+	* @note 下标无返回0
+	*/
+	Position Cursor2Pos(size_t i)
+	{
+		return _txt->Index2Pos(i);
+	}
+
+
 
 	bool IsPickup()
 	{
@@ -75,7 +96,9 @@ public:
 	//! 设置绘制顺序
 	void SetOrder(float order)
 	{
-		_panel->SetOrder(Math::OffsetOrder(order, 0, 0, -1));
+		_panel->SetOrder(Math::OffsetOrder(order, 0, 0, 0));
+		_txt->SetOrder(Math::OffsetOrder(order, 0, -1,  0));
+		_sprCursor->SetOrder(Math::OffsetOrder(order, 0, -1, -1));
 	}
 
 	void SetSingleLine(bool single_line);
@@ -98,19 +121,31 @@ public:
 private:
 	EditBox() :
 		_cpt{ this },
-		_bSingleLine{ true }
+		_bSingleLine{ true },
+		_bPassword{ false },
+		_maxSize{ 0 }
 	{
 		_init_cpt();
 	}
+	std::u32string _str;
+	std::string _strTip;// 提示文本（为空时显示）
+	bool _bSingleLine;	// 单行/多行
+	ColorSet _col;		// 文本颜色
+	Color _colTip;		// 提示文本颜色
+	Color _colCursor;	// 光标颜色
+	Color _colSelect;	// 提示文本颜色
+	bool _bClickLoseFocus;
+	bool _bPassword;	// 密码模式
+
+	std::size_t _maxSize;// 最大字符数（0表示不限制）
+	std::size_t _iCursor;// 选中位置（0表示起始或第一个精灵，size表示end）
+	std::size_t _iBeg;// 选中起始位置
+	std::size_t _iEnd;// 选中结束位置
 
 	Panel* _panel;
 	gcText _txt;
-
-	std::u32string _str;
-	std::string _strTip;// 为空时显示的文本
-	bool _bSingleLine;
-	ColorSet _col;
-	Color _colTip;
+	gcSprite _sprCursor;
+	std::vector<gcSprite> _vecSprSelect;
 
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;
@@ -141,17 +176,21 @@ private:
 
 	void _init();
 
-	void _refresh_txt()
+	void _refresh_txt();
+
+	void _refresh_cursor();
+	void _refresh_select();
+
+	void _limit_range();   // 限制光标、选中为合法范围
+
+	bool _check_size(std::size_t add)
 	{
-		bool focus = IsFocus();
-		if (_str.empty() && !focus)
-		{
-			_txt->SetColor(_colTip);
-			_txt->SetString(_strTip);
-			return;
-		}
-		_txt->SetColor(focus ? _col[2] : _col[0]);
-		_txt->SetString(CodeCvt::Utf32ToUtf8(_str));
+		if (!_maxSize)
+			return true;
+		if (_str.size() + add <= _maxSize)
+			return true;
+		return false;
 	}
+
 };
 }

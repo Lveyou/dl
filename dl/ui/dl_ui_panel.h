@@ -145,6 +145,7 @@ public:
 	void SetOrder(float order)
 	{
 		_order = order;
+		_refresh_order();
 	}
 
 	/**
@@ -421,7 +422,7 @@ private:
 	//locator
 	Locator _locator;
 
-	//背景
+	//背景（修改为组件）panel添加默认指针缓存组件
 	Background* _bg;
 
 
@@ -434,6 +435,8 @@ private:
 
 	//! 更新大小
 	void _refresh_size(const Size& size);
+	//! 更新order
+	void _refresh_order();
 
 	void _update_child();
 	void _render_child();

@@ -253,7 +253,7 @@ public:
 	Size GetSize();
 
 	/**
-		* @brief 返回字体大小
+	* @brief 返回字体大小
 	*/
 	unsigned GetFontSize(TextParam type = TextParam::NORMAL)
 	{
@@ -262,9 +262,19 @@ public:
 
 
 	/**
-		* @brief 是否被光标选中
+	* @brief 是否被光标选中
 	*/
 	bool IsPickup();
+
+	/**
+	* @brief 返回所在位置的字符
+	* @param[in] pos 自己坐标系
+	*/
+	size_t Pos2Index(const Position& pos);
+	/**
+	* @brief 下标转到 字符坐标
+	*/
+	Position Index2Pos(size_t i);
 
 	~Text();
 private:

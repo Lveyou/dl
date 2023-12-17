@@ -109,6 +109,25 @@ bool Text::IsPickup()
 	return Math::IsXyInSize(toPoint(pos), _areaSize);
 }
 
+std::size_t Text::Pos2Index(const Position& pos)
+{
+	for (size_t i = 0; i < _allNode.size(); ++i)
+	{
+		TextNode& node = _allNode[i];
+		Position p = node._spr->GetCoor()->ParentToThis(pos);
+		if (Math::IsDotInQuad(pos, node._spr->GetQuad()))
+			return i;
+	}
+	return -1;
+}
+
+dl::Position Text::Index2Pos(size_t i)
+{
+	if (i >= _allNode.size())
+		return {};
+	return _allNode[i]._spr->GetCoor()->ThisToParent({});
+}
+
 Text::~Text()
 {
 	delete _coor;

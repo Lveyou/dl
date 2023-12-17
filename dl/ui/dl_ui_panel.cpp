@@ -294,6 +294,19 @@ void Panel::OnChangeElementData(Components* cpt)
 	}
 }
 
+void Panel::_refresh_order()
+{
+	if (_bg)
+		_bg->SetOrder(Math::OffsetOrder(_order, 0, 0, 0));
+	for (Components*& cpt : _ele)
+	{
+		if (auto comp = cpt->Cast<Cpt::SetOrder>())
+		{
+			comp->Call(Math::OffsetOrder(_order, 0, 0, -1));
+		}
+	}
+}
+
 }
 
 

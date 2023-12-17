@@ -73,10 +73,11 @@ public:
 	Coor* GetCoor() const { return _coor; }
 
 	/**
-		* @brief 设置绘制顺序，默认为 Constant::Z_DEFAULT
-		* @order 要设置的order，越小越靠近屏幕，范围[0, 1)
-		*
-		* @note 如果order相同，则后调用Render的靠近屏幕（前提是它们属于一个DrawCall，即所在纹理、裁剪、视口、根坐标都相同）
+	* @brief 设置绘制顺序，默认为 Constant::Z_DEFAULT
+	* @order 要设置的order，越小越靠近屏幕，范围[0, 1)
+	*
+	* @note 如果order相同，则后调用Render的靠近屏幕
+	* （前提是它们属于一个DrawCall，即所在纹理、裁剪、视口、根坐标都相同）
 	*/
 	void SetOrder(float order);
 

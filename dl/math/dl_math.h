@@ -19,6 +19,7 @@
 #include "dl_algorithm.h"
 #include "dl_range.h"
 
+
 #include "dl_platform.h"
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 #include <numbers>
@@ -722,6 +723,17 @@ constexpr bool IsDotInTriangle(const Position& dot, const Triangle& triangle)
 	return t1 * t2 >= 0 &&
 		t1 * t3 >= 0 &&
 		t2 * t3 >= 0;
+}
+
+/**
+* @brief 判断点是否在凸四边形内
+* @param[in] dot 点
+* @param[in] quad 四边形（凸）
+*/
+constexpr bool IsDotInQuad(const Position& dot, const Quad& quad)
+{
+	return Math::IsDotInTriangle(dot, { quad[0], quad[1], quad[2] })
+		|| Math::IsDotInTriangle(dot, { quad[0], quad[2], quad[3] });
 }
 
 
