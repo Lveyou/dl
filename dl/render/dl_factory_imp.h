@@ -78,18 +78,20 @@ public:
 	SpriteID _idSolidTrans;//半透明纯色 id
 	std::size_t _numTexStatic;//静态纹理数量
 
-	//{SpriteID} -> {SpriteInfo}
+	// 动态注册的精灵也放这里面，但是保存只保存静态的
+	// {SpriteID} -> {SpriteInfo}
 	std::vector<std::vector<SpriteInfo>> _allSpriteInfo;
-	//{精灵图像名字，精灵下标} -> {SpriteID}
+	// {精灵图像名字，精灵下标} -> {SpriteID}
 	std::unordered_map<std::string, std::vector<SpriteID>> _mapName2SpriteID;
-	//计算uv
+
+	// 计算uv
 	void _rect_to_uv(const RectU& rect, UV* uv);
 
-	//保存2d信息
+	// 保存2d信息
 	void _save_sprite_info(std::string_view path_name);
 	bool _load_sprite_info(std::string_view path_name);
 
-	//返回精灵信息，失败返回nullptr
+	// 返回精灵信息，失败返回nullptr
 	SpriteInfo* _get_sprite_info(const SpriteID& spr_id)
 	{
 		if (spr_id._tex < _allSpriteInfo.size())
@@ -101,14 +103,14 @@ public:
 		return nullptr;
 	}
 
-	//----------------------------text--------------------------
+	//----------------------------Text--------------------------
 	//字符精灵
 	struct CharSprite
 	{
-		struct
+		struct Data
 		{
 			size_t _idTex;
-			RectU _rect;//在大图区域
+			size_t _idRect;
 			Position _uv[4];//计算出的uv
 		}_data[2];//非描边 和 描边
 		Position _anchor;//锚点（相对于基线）
@@ -120,11 +122,22 @@ public:
 	using TexPack = TexturePack::Dynamic<2>;
 	//动态纹理使用区域
 	std::vector<TexPack> _allTexPack;
+	std::vector<std::vector<RectU>> _allTexRect;
 
-	//注册一个图像（内部使用）
-	//返回tex_id和纹理区域，不存在rect_id
-	//绘制之前批量提交
-	bool _reg_image(Image* image, std::size_t& id_tex, RectU& rect);
+	// 注册一个图像（内部使用）
+	// 返回 id_tex和 id_rect
+	// 绘制之前批量提交
+	bool _reg_image(Image* image, size_t& id_tex, size_t& id_rect);
+
+	// 返回纹理rect
+	RectU _get_rect(size_t id_tex, size_t id_rect)
+	{
+		if (id_tex < _numTexStatic)
+		{
+			return _allSpriteInfo[id_tex][id_rect]._rect;
+		}
+		return _allTexRect[id_tex - _numTexStatic][id_rect];
+	}
 };
 
 }

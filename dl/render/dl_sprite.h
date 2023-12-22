@@ -164,7 +164,6 @@ private:
 
 	Quad _quad; //64byte
 	std::array<Color, 4> _col;//64byte
-
 	std::array<Position, 4> _uv;//32byte
 
 	//默认没有，可以直接指向rootCoor，不拥有资源

@@ -216,6 +216,42 @@ gcSprite Factory::CreateSprite(std::string_view name, std::size_t index /*= 0*/)
 	return CreateSprite(spr_id);
 }
 
+bool Factory::RegisterSprite(std::string_view name, Image* img)
+{
+	//--------------------记录Rect到Factory的_vecRectInfo----------------
+	auto iter = _imp->_mapName2SpriteID.find(std::string{ name });
+	if (iter != _imp->_mapName2SpriteID.end())
+	{
+		log_err("精灵名字已存在：", name);
+		return false;
+	}
+
+	//
+	size_t id_tex;
+	size_t id_rect;
+	if (!_imp->_reg_image(img, id_tex, id_rect))
+	{
+		log_err0("注册图像失败！");
+		return false;
+	}
+
+	// 创建 sprite_id
+	std::vector<SpriteID>& vec_spr_id = _imp->_mapName2SpriteID[std::string{ name }];
+	SpriteID& spr_id = Select::CreateIfEmpty(vec_spr_id, 0);
+	spr_id._tex = id_tex;
+	spr_id._rect = -1;
+
+	//{纹理id，区域id} -> { SpriteInfo }
+	FactoryImp::SpriteInfo& info = Select::CreateIfEmpty(
+		_imp->_allSpriteInfo, id_tex, -1);
+
+	info._rect = createRectU({}, Align::GetSize(_imp->_get_rect(id_tex, id_rect)));
+	_imp->_rect_to_uv(info._rect, info._uv);
+	info._anchor = {};
+	info._color = ColorDef::WHITE;
+
+	return true;
+}
 
 std::vector<gcSprite> Factory::CreateSpriteMulti(std::string_view name, size_t num /*= 0*/, size_t index /*= 0*/)
 {
@@ -304,7 +340,8 @@ gcText Factory::CreateText(size_t font_id /*= 0*/,
 
 
 CharImage* Factory::GetChar(const CharInfo& info)
-{//缓存工作由CreateSpriteChar完成
+{
+	// 缓存工作由CreateSpriteChar完成
 	return g_freetype->GetChar(info);
 }
 
@@ -334,7 +371,12 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 	}
 
 	FactoryImp::CharSprite& char_spr = _imp->_hashCharImage[info];
-	if (char_spr._data[0]._idTex == 0)
+	FactoryImp::CharSprite::Data& d0 = char_spr._data[0];
+	FactoryImp::CharSprite::Data& d1 = char_spr._data[1];
+	RectU rect0;
+	RectU rect1;
+
+	if (d0._idTex == 0)
 	{//还没有注册
 		CharImage* char_img = g_freetype->GetChar(info);
 		if (char_img == nullptr)
@@ -348,26 +390,28 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 		char_spr._anchor = { -char_img->_bearingX, char_img->_bearingY };
 
 		//0
-		if (!_imp->_reg_image(char_img->_image, char_spr._data[0]._idTex, char_spr._data[0]._rect))
+		if (!_imp->_reg_image(char_img->_image, d0._idTex, d0._idRect))
 		{
 			delete char_img;
 			log_err0("注册图像失败！");
 			fn_failed();
 			return 0;
 		}
-		_imp->_rect_to_uv(char_spr._data[0]._rect, char_spr._data[0]._uv);
+		rect0 = _imp->_get_rect(d0._idTex, d0._idRect);
+		_imp->_rect_to_uv(rect0, d0._uv);
 
 		//1
 		if (info._outline > 0)
 		{
-			if (!_imp->_reg_image(char_img->_imageOutline, char_spr._data[1]._idTex, char_spr._data[1]._rect))
+			if (!_imp->_reg_image(char_img->_imageOutline, d1._idTex, d1._idRect))
 			{
 				delete char_img;
 				log_err0("注册图像（描边）失败！");
 				fn_failed();
 				return 0;
 			}
-			_imp->_rect_to_uv(char_spr._data[1]._rect, char_spr._data[1]._uv);
+			rect1 = _imp->_get_rect(d1._idTex, d1._idRect);
+			_imp->_rect_to_uv(rect1, d1._uv);
 		}
 
 		delete char_img;
@@ -377,12 +421,12 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 	spr = MemoryPool::GetGC<Sprite>();
 
 	spr->SetColor(ColorDef::WHITE);
-	spr->_id = { char_spr._data[0]._idTex, (size_t)-1};
-	spr->_quad = createQuad(Align::GetSize(char_spr._data[0]._rect), false)
+	spr->_id = { d0._idTex, d0._idRect};
+	spr->_quad = createQuad(Align::GetSize(rect0), false)
 		- char_spr._anchor;//偏移锚点
 	spr->_z = Z_DEFAULT;
 	for (int i = 0; i != 4; ++i)
-		spr->_uv[i] = char_spr._data[0]._uv[i];
+		spr->_uv[i] = d0._uv[i];
 
 	//1
 	if (info._outline > 0)
@@ -390,12 +434,12 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 		spr_outline = MemoryPool::GetGC<Sprite>();
 
 		spr_outline->SetColor(ColorDef::WHITE);
-		spr_outline->_id = { char_spr._data[1]._idTex, (size_t)-1 };
-		spr_outline->_quad = createQuad(Align::GetSize(char_spr._data[1]._rect), false)
+		spr_outline->_id = { d1._idTex, d1._idRect };
+		spr_outline->_quad = createQuad(Align::GetSize(rect1), false)
 			- char_spr._anchor;//偏移锚点
 		spr_outline->_z = Z_DEFAULT;
 		for (int i = 0; i != 4; ++i)
-			spr_outline->_uv[i] = char_spr._data[1]._uv[i];
+			spr_outline->_uv[i] = d1._uv[i];
 	}
 
 	return char_spr._advance;
@@ -654,8 +698,9 @@ BoneAnimation* FactoryImp::_create_model_bone_animation(std::string_view name)
 	return ret;
 }
 
-bool FactoryImp::_reg_image(Image* image, size_t& id_tex, RectU& rect)
+bool FactoryImp::_reg_image(Image* image, size_t& id_tex, size_t& id_rect)
 {
+	RectU rect;
 	bool b_add = false;
 	for (size_t i = 0; i < _allTexPack.size(); ++i)
 	{
@@ -663,6 +708,8 @@ bool FactoryImp::_reg_image(Image* image, size_t& id_tex, RectU& rect)
 		{
 			b_add = true;
 			id_tex = _numTexStatic + i;
+			id_rect = _allTexRect[i].size();
+			_allTexRect[i].push_back(rect);
 			break;
 		}
 	}
@@ -677,7 +724,9 @@ bool FactoryImp::_reg_image(Image* image, size_t& id_tex, RectU& rect)
 			return false;
 		}
 		id_tex = _numTexStatic + _allTexPack.size();
-		_allTexPack.emplace_back(tex_pack);
+		id_rect = 0;
+		_allTexPack.push_back(tex_pack);
+		_allTexRect.push_back({ rect });
 
 		Image* image_big = createImage(SIZE_TEXTURE_2D_SIZE, ColorDef::BLUE);
 		g_vk->CreateCanvas(id_tex, image_big);

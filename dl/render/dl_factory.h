@@ -138,12 +138,18 @@ public:
 	* @brief 创建一个精灵
 	* @param[in] name 名字，例如“ui.btn0”
 	* @param[in] index 下标
-	* @retval 失败返回默认精灵，错误写入日志。
+	* @retval 失败返回默认精灵，错误产生日志。
 	*/
 	gcSprite CreateSprite(
 		std::string_view name,
 		std::size_t index = 0);
-
+	/**
+	* @brief 注册一个精灵（动态）
+	* @param[in] name 命名
+	* @param[in] img 图像
+	* @note 注意，此操作是非常慢的
+	*/
+	bool RegisterSprite(std::string_view name, Image* img);
 
 	/**
 	* @brief 创建多个精灵，从已加载的精灵表复制
