@@ -375,9 +375,9 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 	FactoryImp::CharSprite::Data& d1 = char_spr._data[1];
 	RectU rect0;
 	RectU rect1;
-
+	// 注册图像（普通和描边一起注册）
 	if (d0._idTex == 0)
-	{//还没有注册
+	{
 		CharImage* char_img = g_freetype->GetChar(info);
 		if (char_img == nullptr)
 		{
@@ -415,6 +415,14 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 		}
 
 		delete char_img;
+	}
+	else
+	{
+		rect0 = _imp->_get_rect(d0._idTex, d0._idRect);
+		if (info._outline > 0)
+		{
+			rect1 = _imp->_get_rect(d1._idTex, d1._idRect);
+		}
 	}
 
 	//0
