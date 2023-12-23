@@ -41,7 +41,7 @@ public:
 		_panel->AddCpt(createComponents());
 
 		std::array menu = {
-			"gfx", "sprite", "text", "gui"
+			"gfx", "sprite", "text", "gui", "audio"
 		};
 		for(auto& iter : menu)
 		{
@@ -105,6 +105,15 @@ public:
 
 			_uiGui.Update();
 			_uiGui.Render();
+		}
+		else if (name == "audio")
+		{
+			_uiInfo._txtTitle->SetString("Audio 音频系统");
+			_uiInfo._txtInfo->SetString("音频系统 点左键播放");
+			_uiInfo._panelInfo->Update();
+			_uiInfo._panelInfo->Render();
+			if(g_input->KeyDown(MouseCode::LEFT))
+				snd_play("swt_over");
 		}
 
 		if (!name.empty())

@@ -19,6 +19,7 @@
 #include "io/dl_input.h"
 #include "render/dl_physics.h"
 #include "ui/dl_ui_manager.h"
+#include "system/dl_audio.h"
 
 namespace dl
 {
@@ -156,9 +157,9 @@ void System::Start(const ParamWindow& param)
 	g_vk = new VK(_imp->_window);
 	g_factory->_init_path();
 	g_factory->_init_defualt_res();
-	//g_audio->_init_path();
-	g_ui->_resize();//初始化ui大小
-	if (_funcInit) _funcInit();//初始化函数
+	g_audio->_load();
+	g_ui->_resize();			// 初始化ui大小
+	if (_funcInit) _funcInit();	// 初始化函数
 	g_factory->_save_cache();
 	//-----------------游戏循环-----------------------
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)

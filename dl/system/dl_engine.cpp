@@ -16,6 +16,7 @@
 #include "render/dl_graphics.h"
 #include "io/dl_net.h"
 #include "io/dl_file.h"
+#include "system/dl_audio.h"
 
 
 namespace dl
@@ -25,6 +26,7 @@ FreeType* g_freetype;
 UI::Manager* g_ui;
 Graphics* g_gfx;
 Script* g_script;
+Audio* g_audio;
 
 void Engine::Init()
 {
@@ -49,9 +51,6 @@ void Engine::Init()
 
 	//g_modelLoader = new ModelLoader;
 	g_freetype = new FreeType;
-
-	//g_audio = new Audio;
-
 	g_time = new Time;
 	g_system = new System;
 	g_input = new Input;
@@ -62,12 +61,14 @@ void Engine::Init()
 	g_ui = new UI::Manager;
 	g_script = new Script;
 	g_gfx = new Graphics;
+	g_audio = new Audio;
 	g_net = new Network;
 }
 
 void Engine::Release()
 {
 	delete g_net;
+	delete g_audio;
 	delete g_gfx;
 	delete g_script;
 	delete g_ui;
@@ -77,7 +78,6 @@ void Engine::Release()
 	delete g_factory;//先于delete g_vk
 	delete g_input;
 	delete g_time;
-	//delete g_audio;
 	//delete g_modelLoader;
 	delete g_freetype;
 	delete g_system;

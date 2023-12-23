@@ -20,12 +20,14 @@
 #include <system/dl_time.h>
 #include <system/dl_engine.h>
 #include <system/dl_system.h>
+#include <system/dl_audio.h>
 
 #include <dl_render.h>
 
 #include <misc/dl_code_writer.h>
 
 #include <io/dl_file_xlsx.h>
+#include <io/dl_file.h>
 
 #include <script/dl_script.h>
 

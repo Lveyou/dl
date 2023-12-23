@@ -122,6 +122,7 @@ int main()
 	//saveImage(img1, "image/man.png");
 	//delete img1;
 
+	g_audio->SetPath(File::PathCurrent() + "sound/");
 	g_time->SetFPS(60);
 	g_system->SetFuncInit(Init);
 	g_system->SetFuncRun(Run);

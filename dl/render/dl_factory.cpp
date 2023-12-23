@@ -6,6 +6,7 @@
 #include "vk/dl_vk.h"
 #include "dl_free_type.h"
 #include "io/dl_json.h"
+#include "system/dl_audio.h"
 
 namespace dl
 {
@@ -570,12 +571,12 @@ void Factory::_init_path()
 	File::CreateFolder(GetPathTemp());
 	File::CreateFolder(GetPathBinary3D());
 
-	//因为每个模型单独存放，不会合并，所以算法不一样
-	//针对每一个模型文件，缓存 效验值、中间文件路径
-	//如果效验值不同，则生成中间文件，并更新效验值
+	// 因为每个模型单独存放，不会合并，所以算法不一样
+	// 针对每一个模型文件，缓存 效验值、中间文件路径
+	// 如果效验值不同，则生成中间文件，并更新效验值
 	_imp->_modelCache.Load(GetPathBinary3D() + NAME_CACHE_MODEL);
 
-	//合并大图纹理，生成Canvas
+	// 合并大图纹理，生成Canvas
 	_load_sprite();
 }
 
@@ -789,7 +790,7 @@ void Factory::_load_sprite()
 		}
 	}
 
-	//遍历所有图像
+	// 遍历所有图像
 	std::vector<std::string> mul_file;
 	File::GetPathFileAll(_strPathImage, mul_file, ".(png|jpg|jpeg|bmp)$");
 

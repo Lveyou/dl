@@ -39,18 +39,4 @@ consteval bool is_x64()
 	return sizeof(void*) == 8;
 }
 
-//! 字节序是否小端
-consteval bool is_little_endian()
-{
-#if (DL_PLATFORM == DL_PLATFORM_LINUX || DL_PLATFORM == DL_PLATFORM_ANDROID)
-	return true;
-#else
-	union
-	{
-		int a;
-		char b;
-	}num;
-	num.a = 1;
-	return !num.b;
-#endif
-}
+#define DL_ENDIAN_LITTLE can-not-use
