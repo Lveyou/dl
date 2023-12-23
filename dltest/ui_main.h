@@ -19,6 +19,7 @@
 #include "ui_gfx.h"
 #include "ui_gui.h"
 #include "ui_text.h"
+#include "ui_sprite.h"
 using namespace dl;
 
 class UIMain
@@ -74,6 +75,16 @@ public:
 
 			_uiGfx.Update();
 			_uiGfx.Render();
+		}
+		else if (name == "sprite")
+		{
+			_uiInfo._txtTitle->SetString("Sprite 2d绘图");
+			_uiInfo._txtInfo->SetString("2d图形绘制");
+			_uiInfo._panelInfo->Update();
+			_uiInfo._panelInfo->Render();
+
+			_uiSprite.Update();
+			_uiSprite.Render();
 		}
 		else if (name == "text")
 		{
@@ -151,6 +162,7 @@ private:
 	UIGfx _uiGfx;
 	UIText _uiText;
 	UIGui _uiGui;
+	UISprite _uiSprite;
 
 	Tool::DebugInfo* _debugInfo;
 	Tool::Ruler* _ruler;

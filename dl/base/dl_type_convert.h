@@ -13,6 +13,7 @@
 
 #include <array>
 #include <initializer_list>
+#include <cassert>
 
 #include "dl_type_def.h"
 
