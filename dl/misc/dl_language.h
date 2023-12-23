@@ -19,7 +19,7 @@
 #include "dl_range.h"
 #include "base/dl_unordered_map2.h"
 #include "io/dl_log.h"
-#include "dl_string.h"
+#include "base/dl_string.h"
 
 namespace dl
 {

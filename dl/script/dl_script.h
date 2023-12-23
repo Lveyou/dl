@@ -1,6 +1,6 @@
 /**
-* @file		dl_tss.h
-* @brief	tss脚本语言 The simplest script
+* @file		dl_script.h
+* @brief	dl脚本语言
 *
 *
 * @version	1.0
@@ -32,7 +32,7 @@ namespace dl
 	void log_script(std::string_view str);
 
 
-class Tss
+class Script
 {
 public:
 	using Function = std::function<int(std::vector<std::string_view>)>;
@@ -77,7 +77,7 @@ public:
 	};
 
 
-	Tss();
+	Script();
 
 	void Call(std::string_view str);
 
@@ -121,6 +121,6 @@ private:
 	}
 };
 
-extern Tss* g_tss;
+extern Script* g_script;
 
 }

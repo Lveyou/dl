@@ -24,7 +24,7 @@
 #include <functional>
 
 #include "dl_type.h"
-#include "dl_align.h"
+#include "math/dl_align.h"
 #include "math/dl_coor.h"
 
 namespace dl

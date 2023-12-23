@@ -17,8 +17,8 @@
 #include "math/dl_coor.h"
 #include "dl_type.h"
 #include "io/dl_input.h"
-#include "dl_align.h"
-#include "dl_component.h"
+#include "math/dl_align.h"
+#include "misc/dl_component.h"
 
 namespace dl::UI
 {

@@ -16,7 +16,7 @@
 #include "dl_type_def.h"
 #include "dl_type_convert.h"
 #include "dl_type_op.h"
-#include "../dl_concept.h"
+#include "base/dl_concept.h"
 
 namespace dl
 {

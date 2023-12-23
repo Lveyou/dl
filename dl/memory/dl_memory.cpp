@@ -4,7 +4,7 @@
 
 #include <lz4.h>
 
-#include "dl_algorithm.h"
+#include "math/dl_algorithm.h"
 
 
 namespace dl::Memory

@@ -17,8 +17,8 @@
 #include <unordered_map>
 #include <string>
 
-#include "dl_concept.h"
-#include "dl_algorithm.h"
+#include "base/dl_concept.h"
+#include "math/dl_algorithm.h"
 #include "memory/dl_buffer.h"
 
 namespace dl

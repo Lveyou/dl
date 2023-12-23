@@ -15,12 +15,12 @@
 
 #include "dl_type.h"
 #include "io/dl_log.h"
-#include "dl_concept.h"
+#include "base/dl_concept.h"
 #include "dl_algorithm.h"
 #include "dl_range.h"
 
 
-#include "dl_platform.h"
+#include "system/dl_platform.h"
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 #include <numbers>
 #endif

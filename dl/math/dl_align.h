@@ -14,9 +14,9 @@
 #include <array>
 #include <string_view>
 
-#include "dl_concept.h"
+#include "base/dl_concept.h"
 #include "io/dl_log.h"
-#include "dl_string.h"
+#include "base/dl_string.h"
 
 namespace dl::Align
 {

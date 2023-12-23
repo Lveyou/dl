@@ -12,7 +12,7 @@
 #pragma once
 
 #include "render/dl_sprite.h"
-#include "dl_component.h"
+#include "misc/dl_component.h"
 
 namespace dl::UI
 {

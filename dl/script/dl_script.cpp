@@ -1,4 +1,4 @@
-#include "dl_tss.h"
+#include "dl_script.h"
 
 
 
@@ -17,12 +17,12 @@ int Tss_print(const std::vector<std::string_view>& param)
 	return 0;
 }
 
-Tss::Tss()
+Script::Script()
 {
 	RegisterFuntion("print", Tss_print);
 }
 
-void Tss::Call(std::string_view str)
+void Script::Call(std::string_view str)
 {
 	constexpr bool SHOW_LOG = true;
 	if (SHOW_LOG)
@@ -144,7 +144,7 @@ void Tss::Call(std::string_view str)
 	}
 }
 
-void Tss::Test()
+void Script::Test()
 {
 	Call(R"(
 	print "hello lve!")"

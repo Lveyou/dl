@@ -1,6 +1,6 @@
 #pragma once
 
-#include <dl_ui.h>
+#include <dl.h>
 using namespace dl;
 
 class UIGfx

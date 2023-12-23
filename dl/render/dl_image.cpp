@@ -10,7 +10,7 @@
 #endif
 
 #include "base/dl_color.h"
-#include "dl_align.h"
+#include "math/dl_align.h"
 #include "math/dl_math.h"
 #include "io/dl_file.h"
 

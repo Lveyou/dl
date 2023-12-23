@@ -11,7 +11,7 @@
 */
 #pragma once
 
-#include "dl_component.h"
+#include "misc/dl_component.h"
 #include "ui/dl_ui_background.h"
 #include "ui/dl_ui_panel.h"
 #include "ui/dl_ui_color.h"

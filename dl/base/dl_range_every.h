@@ -14,7 +14,7 @@
 #include <algorithm>
 #include <cmath>
 
-#include "dl_algorithm.h"
+#include "math/dl_algorithm.h"
 
 namespace dl::Every
 {

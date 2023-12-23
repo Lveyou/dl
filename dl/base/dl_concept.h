@@ -11,12 +11,12 @@
 */
 #pragma once
 
-#include "dl_platform.h"
+#include "system/dl_platform.h"
 #if (DL_PLATFORM != DL_PLATFORM_ANDROID)
 #include <concepts>
 #endif
 
-#include "dl_platform.h"
+#include "system/dl_platform.h"
 
 namespace dl
 {

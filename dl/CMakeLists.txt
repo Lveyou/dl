@@ -17,6 +17,7 @@ aux_source_directory(${CMAKE_SOURCE_DIR}/dl/vk SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/ui SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/misc SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/script SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl/system SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/tool SRC_LIST)
 add_library (${PROJECT_NAME} ${SRC_LIST})
 
@@ -108,6 +109,7 @@ install(FILES ${INCLUDE_LIST_RENDER} DESTINATION ${CMAKE_INSTALL_PREFIX}/include
 install(FILES ${INCLUDE_LIST_UI} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/ui)
 install(FILES ${INCLUDE_LIST_MISC} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/misc)
 install(FILES ${INCLUDE_LIST_TOOL} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/script)
+install(FILES ${INCLUDE_LIST_TOOL} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/system)
 install(FILES ${INCLUDE_LIST_TOOL} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/tool)
 
 install(FILES ${CMAKE_SOURCE_DIR}/third/json/json.hpp DESTINATION ${CMAKE_INSTALL_PREFIX}/include/)

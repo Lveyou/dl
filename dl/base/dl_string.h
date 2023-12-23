@@ -26,7 +26,7 @@
 
 #include "memory/dl_code_cvt.h"
 #include "dl_range.h"
-#include "dl_algorithm.h"
+#include "math/dl_algorithm.h"
 #include "io/dl_log.h"
 #include "base/dl_type_def.h"
 #include "base/dl_vector2.h"
