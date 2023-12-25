@@ -115,8 +115,7 @@ public:
 			if (g_input->KeyDown(MouseCode::LEFT))
 			{
 				snd_play("music_0");
-				snd_play("swt_click");
-				//snd_play("swt_over");
+				snd_play("swt_over");
 			}
 		}
 
