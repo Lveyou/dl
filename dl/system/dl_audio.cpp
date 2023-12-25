@@ -126,9 +126,17 @@ void Audio::Load(std::string_view name, std::string_view path_name)
 	AudioLoader::PCM pcm;
 	if (str_extension == "wav")
 	{
-		if (!AudioLoader::ReadWAV(path_name, pcm))
+		if (!AudioLoader::ReadWav(path_name, pcm))
 		{
 			log_err("解析wav文件失败：{}", path_name);
+			return;
+		}
+	}
+	else if (str_extension == "ogg")
+	{
+		if (!AudioLoader::ReadOgg(path_name, pcm))
+		{
+			log_err("解析ogg文件失败：{}", path_name);
 			return;
 		}
 	}
@@ -137,11 +145,6 @@ void Audio::Load(std::string_view name, std::string_view path_name)
 		log_err("解析格式暂未实现：{}", path_name);
 		return;
 	}
-	//资源释放
-	finally f = [&]()
-	{
-		pcm.Delete();
-	};
 	//寻找空位
 	size_t index = Find::FirstIndex(_imp->_allFlag, false);
 	if (index == -1)
@@ -170,7 +173,8 @@ void Audio::Load(std::string_view name, std::string_view path_name)
 	}
 	assert(format);
 	//填充buff
-	alBufferData(_imp->_allBuffer[index], format, pcm._data, (ALsizei)pcm._size, (ALsizei)pcm._freq);
+	alBufferData(_imp->_allBuffer[index], format,
+		pcm._buf.data(), (ALsizei)pcm._buf.size(), (ALsizei)pcm._freq);
 	if (alGetError() != AL_NO_ERROR)
 	{
 		log_err0("填充缓冲区失败！");

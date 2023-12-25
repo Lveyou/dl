@@ -240,11 +240,11 @@ bool Factory::RegisterSprite(std::string_view name, Image* img)
 	std::vector<SpriteID>& vec_spr_id = _imp->_mapName2SpriteID[std::string{ name }];
 	SpriteID& spr_id = Select::CreateIfEmpty(vec_spr_id, 0);
 	spr_id._tex = id_tex;
-	spr_id._rect = -1;
+	spr_id._rect = id_rect;
 
 	//{纹理id，区域id} -> { SpriteInfo }
 	FactoryImp::SpriteInfo& info = Select::CreateIfEmpty(
-		_imp->_allSpriteInfo, id_tex, -1);
+		_imp->_allSpriteInfo, id_tex, id_rect);
 
 	info._rect = createRectU({}, Align::GetSize(_imp->_get_rect(id_tex, id_rect)));
 	_imp->_rect_to_uv(info._rect, info._uv);

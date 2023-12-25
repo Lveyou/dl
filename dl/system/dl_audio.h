@@ -115,17 +115,18 @@ extern Audio* g_audio;
 * @param[in] group_id 分组id
 * @param[in] volume 音量
 */
-inline void snd_play(std::string_view name, size_t group_id = 0, float volume = 1.0f)
+inline gcSound snd_play(std::string_view name, size_t group_id = 0, float volume = 1.0f)
 {
 	gcSound voc = g_audio->Create(name);
 	if (!voc)
 	{
 		log_err("音效创建失败：{}", name);
-		return;
+		return g_audio->CreateDefault();
 	}
 
 	voc->SetVolume(volume);
 	voc->Play();
+	return voc;
 }
 
 }

@@ -112,8 +112,12 @@ public:
 			_uiInfo._txtInfo->SetString("音频系统 点左键播放");
 			_uiInfo._panelInfo->Update();
 			_uiInfo._panelInfo->Render();
-			if(g_input->KeyDown(MouseCode::LEFT))
-				snd_play("swt_over");
+			if (g_input->KeyDown(MouseCode::LEFT))
+			{
+				snd_play("music_0");
+				snd_play("swt_click");
+				//snd_play("swt_over");
+			}
 		}
 
 		if (!name.empty())

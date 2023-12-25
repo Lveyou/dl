@@ -12,6 +12,7 @@
 #pragma once
 
 #include <string>
+#include "memory/dl_buffer.h"
 
 namespace dl
 {
@@ -23,12 +24,11 @@ public:
 	{
 		int _numChannel;//通道数 1,2 AL_FORMAT_MONO8,AL_FORMAT_STEREO8
 		int _bitPerSample;//采样数 8,16 
-		std::byte* _data;
-		size_t _size;
+		Buffer _buf;
 		size_t _freq;//采样率
-		void Delete() { delete[] _data; }
 	}; 
-	static bool ReadWAV(std::string_view path_name, PCM& pcm);
+	static bool ReadWav(std::string_view path_name, PCM& pcm);
+	static bool ReadOgg(std::string_view path_name, PCM& pcm);
 };
 
 //16字节

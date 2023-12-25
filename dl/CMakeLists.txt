@@ -71,6 +71,10 @@ endif()
 
 # freetype
 target_link_libraries(${PROJECT_NAME} PRIVATE freetype)
+# ogg
+target_link_libraries(${PROJECT_NAME} PRIVATE ogg)
+target_link_libraries(${PROJECT_NAME} PRIVATE vorbis)
+target_link_libraries(${PROJECT_NAME} PRIVATE vorbisfile)
 # openal
 if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 add_definitions(-DLIBTYPE=STATIC)
