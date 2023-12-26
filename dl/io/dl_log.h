@@ -16,7 +16,7 @@
 #include <stack>
 #include <array>
 
-#include "dl_platform.h"
+#include "system/dl_platform.h"
 
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 #include <stacktrace>

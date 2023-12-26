@@ -8,11 +8,11 @@
 #endif
 
 #include "io/dl_log.h"
-#include "dl_algorithm.h"
+#include "math/dl_algorithm.h"
 #include "memory/dl_code_cvt.h"
 #include "memory/dl_stream_input.h"
 #include "memory/dl_stream_output.h"
-#include "dl_string.h"
+#include "base/dl_string.h"
 
 namespace dl::File
 {

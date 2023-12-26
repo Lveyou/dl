@@ -2,10 +2,11 @@
 
 #include "dl_factory_imp.h"
 #include "io/dl_file.h"
-#include "dl_time.h"
+#include "system/dl_time.h"
 #include "vk/dl_vk.h"
 #include "dl_free_type.h"
 #include "io/dl_json.h"
+#include "system/dl_audio.h"
 
 namespace dl
 {
@@ -239,11 +240,11 @@ bool Factory::RegisterSprite(std::string_view name, Image* img)
 	std::vector<SpriteID>& vec_spr_id = _imp->_mapName2SpriteID[std::string{ name }];
 	SpriteID& spr_id = Select::CreateIfEmpty(vec_spr_id, 0);
 	spr_id._tex = id_tex;
-	spr_id._rect = -1;
+	spr_id._rect = id_rect;
 
 	//{纹理id，区域id} -> { SpriteInfo }
 	FactoryImp::SpriteInfo& info = Select::CreateIfEmpty(
-		_imp->_allSpriteInfo, id_tex, -1);
+		_imp->_allSpriteInfo, id_tex, id_rect);
 
 	info._rect = createRectU({}, Align::GetSize(_imp->_get_rect(id_tex, id_rect)));
 	_imp->_rect_to_uv(info._rect, info._uv);
@@ -375,9 +376,9 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 	FactoryImp::CharSprite::Data& d1 = char_spr._data[1];
 	RectU rect0;
 	RectU rect1;
-
+	// 注册图像（普通和描边一起注册）
 	if (d0._idTex == 0)
-	{//还没有注册
+	{
 		CharImage* char_img = g_freetype->GetChar(info);
 		if (char_img == nullptr)
 		{
@@ -415,6 +416,14 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 		}
 
 		delete char_img;
+	}
+	else
+	{
+		rect0 = _imp->_get_rect(d0._idTex, d0._idRect);
+		if (info._outline > 0)
+		{
+			rect1 = _imp->_get_rect(d1._idTex, d1._idRect);
+		}
 	}
 
 	//0
@@ -562,12 +571,12 @@ void Factory::_init_path()
 	File::CreateFolder(GetPathTemp());
 	File::CreateFolder(GetPathBinary3D());
 
-	//因为每个模型单独存放，不会合并，所以算法不一样
-	//针对每一个模型文件，缓存 效验值、中间文件路径
-	//如果效验值不同，则生成中间文件，并更新效验值
+	// 因为每个模型单独存放，不会合并，所以算法不一样
+	// 针对每一个模型文件，缓存 效验值、中间文件路径
+	// 如果效验值不同，则生成中间文件，并更新效验值
 	_imp->_modelCache.Load(GetPathBinary3D() + NAME_CACHE_MODEL);
 
-	//合并大图纹理，生成Canvas
+	// 合并大图纹理，生成Canvas
 	_load_sprite();
 }
 
@@ -781,7 +790,7 @@ void Factory::_load_sprite()
 		}
 	}
 
-	//遍历所有图像
+	// 遍历所有图像
 	std::vector<std::string> mul_file;
 	File::GetPathFileAll(_strPathImage, mul_file, ".(png|jpg|jpeg|bmp)$");
 

@@ -17,6 +17,7 @@ aux_source_directory(${CMAKE_SOURCE_DIR}/dl/vk SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/ui SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/misc SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/script SRC_LIST)
+aux_source_directory(${CMAKE_SOURCE_DIR}/dl/system SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/tool SRC_LIST)
 add_library (${PROJECT_NAME} ${SRC_LIST})
 
@@ -70,14 +71,19 @@ endif()
 
 # freetype
 target_link_libraries(${PROJECT_NAME} PRIVATE freetype)
+# ogg
+target_link_libraries(${PROJECT_NAME} PRIVATE ogg)
+target_link_libraries(${PROJECT_NAME} PRIVATE vorbis)
+target_link_libraries(${PROJECT_NAME} PRIVATE vorbisfile)
 # openal
-if (CMAKE_SYSTEM_NAME MATCHES "Windwos")
+if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 add_definitions(-DLIBTYPE=STATIC)
 add_definitions(-DAL_LIBTYPE_STATIC)
+include_directories(${CMAKE_SOURCE_DIR}/third/openal-soft/include)
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenAL)
 endif()
 # ode
-if (CMAKE_SYSTEM_NAME MATCHES "Windwos")
+if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 target_link_libraries(${PROJECT_NAME} PRIVATE ODE)
 endif()
 # asio
@@ -97,6 +103,8 @@ FILE(GLOB INCLUDE_LIST_MEMORY "memory/*.h")
 FILE(GLOB INCLUDE_LIST_RENDER "render/*.h")
 FILE(GLOB INCLUDE_LIST_UI "ui/*.h")
 FILE(GLOB INCLUDE_LIST_MISC "misc/*.h")
+FILE(GLOB INCLUDE_LIST_SCRIPT "script/*.h")
+FILE(GLOB INCLUDE_LIST_SYSTEM "system/*.h")
 FILE(GLOB INCLUDE_LIST_TOOL "tool/*.h")
 
 install(FILES ${INCLUDE_LIST} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl)
@@ -107,7 +115,8 @@ install(FILES ${INCLUDE_LIST_MEMORY} DESTINATION ${CMAKE_INSTALL_PREFIX}/include
 install(FILES ${INCLUDE_LIST_RENDER} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/render)
 install(FILES ${INCLUDE_LIST_UI} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/ui)
 install(FILES ${INCLUDE_LIST_MISC} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/misc)
-install(FILES ${INCLUDE_LIST_TOOL} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/script)
+install(FILES ${INCLUDE_LIST_SCRIPT} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/script)
+install(FILES ${INCLUDE_LIST_SYSTEM} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/system)
 install(FILES ${INCLUDE_LIST_TOOL} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/tool)
 
 install(FILES ${CMAKE_SOURCE_DIR}/third/json/json.hpp DESTINATION ${CMAKE_INSTALL_PREFIX}/include/)

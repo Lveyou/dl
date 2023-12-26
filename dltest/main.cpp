@@ -1,17 +1,4 @@
-#include <dl_type.h>
-#include <dl_range.h>
-#include <dl_io.h>
-#include <dl_string.h>
-#include <dl_system.h>
-#include <dl_time.h>
-#include <render/dl_sprite.h>
-#include <render/dl_factory.h>
-#include <dl_engine.h>
-#include <io/dl_file.h>
-#include <render/dl_graphics.h>
-#include <io/dl_file_xlsx.h>
-#include <misc/dl_code_writer.h>
-#include <script/dl_tss.h>
+#include <dl.h>
 #include "ui_main.h"
 
 using namespace dl;
@@ -37,10 +24,17 @@ CodeWriter::Segment* s;
 
 void Init()
 {
+	//
+	/*File::CreateFolder(File::PathStorage() + "image/");
+	Image* img = createImageSvg("vulkan-logo.svg", { 400, 200 });
+	saveImage(img, File::PathStorage() + "image/vk_logo.png");
+	g_factory->RegisterSprite("vk_logo", img);
+	delete img;*/
+
 	g_ui->SetStandardSize({ 800, 600 });
 	g_ui->RegisterAll("ui/");
 
-	base = new Base;
+	/*base = new Base;
 	base->spr = g_factory->CreateSpriteDefault();
 
 	base->txt = g_factory->CreateTextDefault();
@@ -51,7 +45,7 @@ void Init()
 	base->spr_logo = g_factory->CreateSprite("vk_logo");
 	base->spr_logo->SetOrder(0.5f);
 
-	base->spr9 = Sprite9::Create("bg0");
+	base->spr9 = Sprite9::Create("bg0");*/
 	
 	// xlsx
 	Vector2<std::string> vec2;
@@ -74,7 +68,7 @@ void Init()
 
 
 
-	g_tss->Test();
+	g_script->Test();
 }
 
 void Run()
@@ -125,16 +119,12 @@ int main()
 
 	//log(to_string(d));
 
-	//
-//	File::CreateFolder(File::PathStorage() + "image/");
-//	Image* img = createImageSvg("vulkan-logo.svg", { 800, 600 });
-//	saveImage(img, File::PathStorage() + "image/vk_logo.png");
-//	delete img;
 
 	//Image* img1 = createImageWebp("man.webp");
 	//saveImage(img1, "image/man.png");
 	//delete img1;
 
+	g_audio->SetPath(File::PathCurrent() + "sound/");
 	g_time->SetFPS(60);
 	g_system->SetFuncInit(Init);
 	g_system->SetFuncRun(Run);

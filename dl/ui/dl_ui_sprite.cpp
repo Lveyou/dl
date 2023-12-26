@@ -1,6 +1,6 @@
 #include "dl_ui_sprite.h"
 
-#include "dl_system.h"
+#include "system/dl_system.h"
 
 namespace dl::UI
 {
@@ -15,16 +15,19 @@ void Sprite::SetMode(const Size& size, Mode mode)
 
 	switch (_mode)
 	{
-	case STATIC:
+	case Mode::STATIC:
 		_spr->SetQuad(createQuad(real_size, false));
 		break;
-	case FILL:
+	case Mode::RATIO_W:
 		_spr->SetQuad(createQuad(real_size, false));
 		break;
-	case MOVIE:
+	case Mode::RATIO_H:
 		_spr->SetQuad(createQuad(real_size, false));
 		break;
-	case CUT:
+	case Mode::RATIO_ALL:
+		_spr->SetQuad(createQuad(real_size, false));
+		break;
+	case Mode::RATIO_FULL:
 		_spr->SetQuad(createQuad(real_size, false));
 		break;
 	default:

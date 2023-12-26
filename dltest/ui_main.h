@@ -19,6 +19,7 @@
 #include "ui_gfx.h"
 #include "ui_gui.h"
 #include "ui_text.h"
+#include "ui_sprite.h"
 using namespace dl;
 
 class UIMain
@@ -40,7 +41,7 @@ public:
 		_panel->AddCpt(createComponents());
 
 		std::array menu = {
-			"gfx", "sprite", "text", "gui"
+			"gfx", "sprite", "text", "gui", "audio"
 		};
 		for(auto& iter : menu)
 		{
@@ -75,6 +76,16 @@ public:
 			_uiGfx.Update();
 			_uiGfx.Render();
 		}
+		else if (name == "sprite")
+		{
+			_uiInfo._txtTitle->SetString("Sprite 2d绘图");
+			_uiInfo._txtInfo->SetString("2d图形绘制");
+			_uiInfo._panelInfo->Update();
+			_uiInfo._panelInfo->Render();
+
+			_uiSprite.Update();
+			_uiSprite.Render();
+		}
 		else if (name == "text")
 		{
 			_uiInfo._txtTitle->SetString("Text 文本绘制");
@@ -94,6 +105,18 @@ public:
 
 			_uiGui.Update();
 			_uiGui.Render();
+		}
+		else if (name == "audio")
+		{
+			_uiInfo._txtTitle->SetString("Audio 音频系统");
+			_uiInfo._txtInfo->SetString("音频系统 点左键播放");
+			_uiInfo._panelInfo->Update();
+			_uiInfo._panelInfo->Render();
+			if (g_input->KeyDown(MouseCode::LEFT))
+			{
+				snd_play("music_0");
+				snd_play("swt_over");
+			}
 		}
 
 		if (!name.empty())
@@ -151,6 +174,7 @@ private:
 	UIGfx _uiGfx;
 	UIText _uiText;
 	UIGui _uiGui;
+	UISprite _uiSprite;
 
 	Tool::DebugInfo* _debugInfo;
 	Tool::Ruler* _ruler;

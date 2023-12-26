@@ -70,6 +70,15 @@ public:
 	* @param[in] name 自定义名称
 	*/
 	void LoadModel(std::string_view path_name, std::string_view name = "");
+
+	/**
+	* @brief 返回音效目录
+	*/
+	std::string GetPathVoice()
+	{
+		return _strPathVoice;
+	}
+	
 	/**
 	* @brief 返回资源缓存目录，例如"binary/"
 	*/
@@ -297,10 +306,11 @@ private:
 	~Factory();
 
 	FactoryImp* _imp;
-	std::string _strPathImage;//图像 根目录
-	std::string _strPathModel;//模型 根目录
-	std::string _strPathBinary;//输出 根目录
-	std::string _strPathTemp;//临时 根目录
+	std::string _strPathImage;	//图像 根目录
+	std::string _strPathModel;	//模型 根目录
+	std::string _strPathVoice;	//音频 根目录
+	std::string _strPathBinary;	//输出 根目录
+	std::string _strPathTemp;	//临时 根目录
 	bool _bSetPath;
 	std::size_t _idTemp;//临时文件使用id
 

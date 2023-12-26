@@ -14,10 +14,27 @@
 #include <algorithm>
 #include <cmath>
 
-#include "dl_algorithm.h"
+#include "math/dl_algorithm.h"
 
 namespace dl::Every
 {
+/**
+* @brief 乘
+*/
+template<typename C, typename T>
+void Mul(C& c, const T& v)
+{
+	for (auto& iter : c)
+		iter *= v;
+}
+template<typename C, typename T>
+[[nodiscard]]
+C Mul(const C& c, const T& v)
+{
+	C ret = c;
+	Mul(ret, v);
+	return ret;
+}
 /**
 * @brief 四舍五入
 */

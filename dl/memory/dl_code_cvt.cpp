@@ -6,7 +6,7 @@
 
 #include "io/dl_log.h"
 #include "memory/dl_memory.h"
-#include "dl_platform.h"
+#include "system/dl_platform.h"
 
 
 namespace dl::CodeCvt

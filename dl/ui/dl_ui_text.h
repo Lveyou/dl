@@ -15,7 +15,7 @@
 
 #include "render/dl_text.h"
 #include "misc/dl_language.h"
-#include "dl_component.h"
+#include "misc/dl_component.h"
 
 namespace dl::UI
 {

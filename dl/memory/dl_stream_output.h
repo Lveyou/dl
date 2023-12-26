@@ -17,8 +17,8 @@
 #include <unordered_map>
 #include <string>
 
-#include "dl_concept.h"
-#include "dl_algorithm.h"
+#include "base/dl_concept.h"
+#include "math/dl_algorithm.h"
 #include "memory/dl_buffer.h"
 
 namespace dl
@@ -46,7 +46,7 @@ public:
 
 	//---------------------------------------------特殊内容写入---------------------------
 	/**
-		* @brief 写入一个类型以64位，对于在64位平台的大小不一致，所以特殊处理
+	* @brief 写入一个类型以64位，对于在64位平台的大小不一致，所以特殊处理
 	*/
 	template <typename T>
 	void Write64(const T* data)
@@ -107,39 +107,39 @@ public:
 	}
 	//----------------------------------------------------------------------------
 	/**
-		* @brief 写入一段数据，最基础操作
+	* @brief 写入一段数据，最基础操作
 	*/
 	void Write(const void* data, size_t byte_count);
 
 
 	/**
-		* @brief 填充一段数据，本质调用memset
+	* @brief 填充一段数据，本质调用memset
 	*/
 	void Fill(int val, size_t byte_count);
 
 	/**
-		* @brief 保存到文件
+	* @brief 保存到文件
 	*/
 	bool Save(std::string_view path_name, bool compress = false);
 
 	/**
-		* @brief 清除数据（移动head标记到内存最开始）
+	* @brief 清除数据（移动head标记到内存最开始）
 	*/
 	void Clear();
 
 	/**
-		* @brief 返回 流位置
+	* @brief 返回 流位置
 	*/
 	size_t GetPos() { return _head; }
 
 	/**
-		* @brief 设置 流位置，如果内存不够会扩大
+	* @brief 设置 流位置，如果内存不够会扩大
 	*/
 	void SetPos(size_t pos);
 
 
 	/**
-		* @brief 标记内存已经被移走所有权，析构函数不再释放
+	* @brief 标记内存已经被移走所有权，析构函数不再释放
 	*/
 	void SetDelete(bool d)
 	{

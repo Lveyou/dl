@@ -17,7 +17,7 @@
 #include "memory/dl_memory_pool.h"
 #include "math/dl_coor.h"
 #include "math/dl_math.h"
-#include "dl_align.h"
+#include "math/dl_align.h"
 
 namespace dl
 {

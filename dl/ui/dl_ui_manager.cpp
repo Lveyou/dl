@@ -1,7 +1,7 @@
 #include "ui/dl_ui_manager.h"
 
 #include "io/dl_file.h"
-#include "dl_string.h"
+#include "base/dl_string.h"
 #include "render/dl_graphics.h"
 
 namespace dl::UI

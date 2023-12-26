@@ -11,7 +11,7 @@
 */
 #pragma once
 
-#include "dl_component.h"
+#include "misc/dl_component.h"
 #include "base/dl_type_def.h"
 #include "misc/dl_locator.h"
 #include "base/dl_tree.h"

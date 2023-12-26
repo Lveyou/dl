@@ -12,7 +12,7 @@
 #pragma once
 
 #include "render/dl_sprite.h"
-#include "dl_component.h"
+#include "misc/dl_component.h"
 
 namespace dl::UI
 {
@@ -21,16 +21,21 @@ namespace dl::UI
 class Sprite
 {
 public:
-	enum Mode
+	enum class Mode
 	{
-		STATIC,//静止不变
-		FILL,//拉伸填充
-		MOVIE,//电影宽对齐
-		CUT,//超出屏幕
+		STATIC,		//!< 静止不变
+		FILL,		//!< 拉伸填充 
+		RATIO_W,	//!< 比例填充 宽优先
+		RATIO_H,	//!< 比例填充 高优先
+		RATIO_ALL,	//!< 比例填充 全显示
+		RATIO_FULL, //!< 比例填充 不留空白
 	};
 
 	/**
-	* @brief 设置额外大小
+	* @brief 创建ui精灵
+	* @param[in] spr 精灵
+	* @param[in] size 显示大小
+	* @param[in] mode 模式
 	* @note size为0表示窗口大小
 	*/
 	static Sprite* Create(gcSprite spr, const Size& size, Mode mode)
@@ -45,6 +50,10 @@ public:
 		ret->SetMode(size, mode);
 		ret->SetOrder(Z_DEFAULT_UI);
 		return ret;
+	}
+	static Sprite* Create(gcSprite spr)
+	{
+		return Create(spr, toSize(spr->GetSize()), Mode::STATIC);
 	}
 
 	void Render()

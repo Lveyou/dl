@@ -1,7 +1,7 @@
 #include "render/dl_camera.h"
 
-#include "dl_time.h"
-#include "dl_system.h"
+#include "system/dl_time.h"
+#include "system/dl_system.h"
 #include "io/dl_input.h"
 
 namespace dl

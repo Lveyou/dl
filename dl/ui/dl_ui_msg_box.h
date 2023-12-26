@@ -12,7 +12,7 @@
 #pragma once
 
 #include "ui/dl_ui_button_sprite.h"
-#include "dl_system.h"
+#include "system/dl_system.h"
 
 namespace dl::UI
 {
