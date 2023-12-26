@@ -275,6 +275,11 @@ void System::SetWindowCenter()
 	SetWindowPoint(xy);
 }
 
+void System::SetWindowTitle(std::string_view str)
+{
+	glfwSetWindowTitle(_imp->_window, str.data());
+}
+
 void System::SetCursorMode(CursorMode mode)
 {
 #if (DL_PLATFORM == DL_PLATFORM_ANDROID)

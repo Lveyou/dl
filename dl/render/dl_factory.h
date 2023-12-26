@@ -17,6 +17,7 @@
 
 #include "dl_type.h"
 #include "io/dl_log.h"
+#include "io/dl_file.h"
 #include "render/dl_sprite.h"
 #include "render/dl_actor.h"
 #include "render/dl_font.h"
@@ -62,6 +63,11 @@ public:
 		_strPathModel = path_model;
 		_strPathBinary = path_binary;
 		_strPathTemp = path_temp;
+
+		File::CreateFolder(path_image);
+		File::CreateFolder(path_model);
+		File::CreateFolder(path_binary);
+		File::CreateFolder(path_temp);
 	}
 
 	/**
