@@ -1,6 +1,6 @@
 /**
 * @file		dl_render.h
-* @brief	»æÍ¼
+* @brief	ç»˜å›¾
 *
 *
 * @version	1.0

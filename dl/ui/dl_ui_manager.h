@@ -64,6 +64,14 @@ public:
 		return p;
 	}
 	/**
+	* @brief 删除一个Panel
+	*/
+	void DeletePanel(Panel* panel)
+	{
+		_allPanel.Del(panel->_node);
+		delete panel;
+	}
+	/**
 	* @brief 设置panel的父panel
 	*/
 	void SetPanelParent(Panel* panel, Panel* parent)

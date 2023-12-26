@@ -154,7 +154,7 @@ public:
 	void SetSelect(std::size_t index)
 	{
 		std::size_t i = 0;
-		for (auto& iter : _ele)
+		for (auto& iter : _allEle)
 		{
 			if (auto comp = iter->Get<Cpt::SetSelect>())
 			{
@@ -167,7 +167,7 @@ public:
 	*/
 	void SetSelectAll(bool select)
 	{
-		for (auto& iter : _ele)
+		for (auto& iter : _allEle)
 		{
 			if (auto comp = iter->Get<Cpt::SetSelect>())
 			{
@@ -218,7 +218,7 @@ public:
 	std::size_t GetIndex()
 	{
 		size_t i = 0;
-		for (auto& iter : _ele)
+		for (auto& iter : _allEle)
 		{
 			if (auto comp = iter->Get<T>())
 			{
@@ -233,7 +233,7 @@ public:
 	template<typename T>
 	Components* Get()
 	{
-		for (auto& iter : _ele)
+		for (auto& iter : _allEle)
 		{
 			if (auto comp = iter->Get<T>())
 			{
@@ -283,12 +283,12 @@ public:
 	*/
 	bool IsIndexOpen(size_t index)
 	{
-		if (index >= _ele.size())
+		if (index >= _allEle.size())
 		{
 			log_err0("越界！");
 			return false;
 		}
-		if (auto comp = _ele[index]->Get<Cpt::IsSelect>())
+		if (auto comp = _allEle[index]->Get<Cpt::IsSelect>())
 		{
 			return comp->Call();
 		}
@@ -322,7 +322,21 @@ public:
 	template<typename T>
 	T* GetElement()
 	{
-		return Cpt::GetFirst<T>(_ele);
+		return Cpt::GetFirst<T>(_allEle);
+	}
+
+	//! 返回所有类型的元素
+	template<typename T>
+	std::vector<T*> GetElementVector()
+	{
+		std::vector<T*> ret;
+		for (auto& iter : _allEle)
+		{
+			T* cpt = iter->Cast<T>();
+			if (cpt)
+				ret.push_back(cpt);
+		}
+		return ret;
 	}
 
 	//! 返回第一个text
@@ -336,7 +350,7 @@ public:
 	{
 		if (_bg && _bg->IsPickup())
 			return true;
-		for (Components* cpt : _ele)
+		for (Components* cpt : _allEle)
 		{
 			Cpt::IsPickup* comp = cpt->Get<Cpt::IsPickup>();
 			if (!comp)
@@ -385,7 +399,7 @@ private:
 	~Panel()
 	{
 		//删除元素
-		for (Components*& cpt : _ele)
+		for (Components*& cpt : _allEle)
 		{
 			if (cpt->IsPure())
 				delete cpt;
@@ -398,8 +412,8 @@ private:
 		delete _bg;
 		delete _coor;
 	}
-	std::vector<Panel*> _child;// 子面板
-	std::vector<Components*> _ele;// 子元素
+	std::vector<Panel*> _child;// 子面板（TODO）
+	std::vector<Components*> _allEle;// 子元素
 
 	Coor* _coor;
 	float _order;

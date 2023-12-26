@@ -77,6 +77,8 @@ public:
 		return ret;
 	}
 
+	void Clear();
+
 	bool IsPickup()
 	{
 		return _panel->IsPickup();
@@ -91,8 +93,10 @@ public:
 			return _curSelect;
 		return -1;
 	}
-
-	Panel* GetSelect(std::size_t i)
+	/**
+	* @brief 返回第i个
+	*/
+	Panel* Get(std::size_t i)
 	{
 		if (i >= _allItem.size())
 		{
@@ -100,6 +104,22 @@ public:
 			return nullptr;
 		}
 		return _allItem[i];
+	}
+	/**
+	* @brief 返回选中下标
+	*/
+	std::size_t GetSelectIndex()
+	{
+		return _curSelect;
+	}
+	/**
+	* @brief 返回选中元素
+	*/
+	Panel* GetSelect()
+	{
+		if (_curSelect >= _allItem.size())
+			return nullptr;
+		return Get(_curSelect);
 	}
 
 	//! 设置绘制顺序

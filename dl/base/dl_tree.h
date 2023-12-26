@@ -75,6 +75,35 @@ public:
 		return node;
 	}
 	/**
+	* @brief 删除节点
+	*/
+	bool Del(Node* node)
+	{
+		auto iter = std::find(_allNode.begin(), _allNode.end(), node);
+		if (iter == _allNode.end())
+		{
+			log_err0("节点不存在！");
+			return false;
+		}
+		// 从父节点移除
+		auto iter1 = std::find(node->_parent->_child.begin(), node->_parent->_child.end(), node);
+		if (iter1 == node->_parent->_child.end())
+		{
+			log_err0("父节点引用错误！");
+			return false;
+		}
+		node->_parent->_child.erase(iter1);
+
+		// 子节点移除引用
+		for (Node* node_child : node->_child)
+			node_child->_parent = nullptr;
+
+		// 从主列表移除
+		delete node;
+		_allNode.erase(iter);
+		return true;
+	}
+	/**
 	* @brief 查找，失败返回nullptr
 	*/
 	Node* Get(T v)
