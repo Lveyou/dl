@@ -37,7 +37,7 @@ public:
 		Position wheel = g_input->GetScrollDelta();
 		if (wheel[1] && _panel->IsPickup())
 		{
-			_scroll += wheel[1] * _locItem.GetDy();
+			_scroll += wheel[1] * _locItem.GetDy() * _scrollK;
 			_limit_scroll();
 			_refresh_scroll();
 		}
@@ -160,6 +160,14 @@ public:
 	{
 		_num = i;
 	}
+	/**
+	* @brief 设置滚轮操作倍数
+	* @retval 越大就翻页越快
+	*/
+	void SetScrollK(Float k)
+	{
+		_scrollK = k;
+	}
 
 	[[deprecated]]
 	Panel* GetPanel() { return _panel; }
@@ -174,6 +182,7 @@ private:
 		_curSelect{ -1_zu },
 		_selectLimit{ 1 },
 		_scroll{ 0 },
+		_scrollK{ 1.0f }, 
 		_num{ -1_zu }
 	{
 		_init_cpt();
@@ -187,6 +196,7 @@ private:
 	size_t _curSelect;// 当前选中，单选使用（性能考虑）
 	size_t _selectLimit;// 选中数量限制
 	Float _scroll;// 滚轮位置（正值）
+	Float _scrollK;// 滚轮操作倍数
 	size_t _num;// 显示数量
 	bool _bSelectChange;// 选中此帧被修改
 	std::vector<Panel*> _allItem;
