@@ -574,13 +574,17 @@ void Factory::_init_path()
 	if (!_bSetPath)
 	{
 		SetPath(
-			File::PathCurrent() + "image/",
-			File::PathCurrent() + "model/",
-			File::PathStorage() + "binary/", 
-			File::PathTemp() + "temp/");
+			File::PathCurrent(),
+			File::PathCurrent(),
+			File::PathStorage(), 
+			File::PathTemp());
 	}
-
-	File::CreateFolder(GetPathTemp());
+	File::CreateFolder(_strPathImage);
+	File::CreateFolder(_strPathModel);
+	File::CreateFolder(_strPathVoice);
+	File::CreateFolder(_strPathBinary);
+	File::CreateFolder(_strPathTemp);
+	File::CreateFolder(GetPathBinary2D());
 	File::CreateFolder(GetPathBinary3D());
 
 	// 因为每个模型单独存放，不会合并，所以算法不一样

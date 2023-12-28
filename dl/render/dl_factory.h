@@ -63,11 +63,6 @@ public:
 		_strPathModel = path_model;
 		_strPathBinary = path_binary;
 		_strPathTemp = path_temp;
-
-		File::CreateFolder(path_image);
-		File::CreateFolder(path_model);
-		File::CreateFolder(path_binary);
-		File::CreateFolder(path_temp);
 	}
 
 	/**
