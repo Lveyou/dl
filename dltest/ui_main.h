@@ -20,6 +20,7 @@
 #include "ui_gui.h"
 #include "ui_text.h"
 #include "ui_sprite.h"
+#include "ui_audio.h"
 using namespace dl;
 
 class UIMain
@@ -112,11 +113,14 @@ public:
 			_uiInfo._txtInfo->SetString("音频系统 点左键播放");
 			_uiInfo._panelInfo->Update();
 			_uiInfo._panelInfo->Render();
-			if (g_input->KeyDown(MouseCode::LEFT))
-			{
-				snd_play("music_0");
-				snd_play("swt_over");
-			}
+
+			_uiAudio.Update();
+			_uiAudio.Render();
+// 			if (g_input->KeyDown(MouseCode::LEFT))
+// 			{
+// 				snd_play("wanwu");
+// 				snd_play("swt_over");
+// 			}
 		}
 
 		if (!name.empty())
@@ -175,6 +179,7 @@ private:
 	UIText _uiText;
 	UIGui _uiGui;
 	UISprite _uiSprite;
+	UIAudio _uiAudio;
 
 	Tool::DebugInfo* _debugInfo;
 	Tool::Ruler* _ruler;

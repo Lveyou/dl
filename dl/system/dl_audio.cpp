@@ -45,6 +45,15 @@ void Sound::Play()
 	}
 }
 
+void Sound::Stop()
+{
+	alSourceStop(_imp->_source);
+	if (alGetError() != AL_NO_ERROR)
+	{
+		log_err0("alSourceStop失败！");
+	}
+}
+
 void Sound::SetLoop(bool loop)
 {
 	alSourcei(_imp->_source, AL_LOOPING, loop);
@@ -55,6 +64,17 @@ void Sound::SetVolume(float volume)
 	alSourcef(_imp->_source, AL_GAIN, volume);
 }
 
+
+bool Sound::IsPlaying()
+{
+	ALint isplaying;
+	alGetSourcei(_imp->_source, AL_SOURCE_STATE, &isplaying);
+	if (isplaying == AL_PLAYING)
+	{
+		return true;
+	}
+	return false;
+}
 
 Sound::~Sound()
 {

@@ -29,6 +29,7 @@ public:
 	}; 
 	static bool ReadWav(std::string_view path_name, PCM& pcm);
 	static bool ReadOgg(std::string_view path_name, PCM& pcm);
+	static bool ReadFlac(std::string_view path_name, PCM& pcm);
 };
 
 //16字节

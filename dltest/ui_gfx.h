@@ -30,6 +30,13 @@ public:
 			btn->SetString("线（line）");
 			panel_menu->Add(btn);
 		}
+		{
+			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
+				UI::Manager::ButtonStyle::LONG);
+			btn->SetMode(UI::ButtonMode::RADIO);
+			btn->SetString("三角形（line）");
+			panel_menu->Add(btn);
+		}
 		_panelMenu = panel_menu;
 
 		_coorRender = Coor::Create(_panelMenu->GetCoorRef());
@@ -63,6 +70,11 @@ public:
 			g_gfx->Line({ -100, -100 }, { 100, 100 });
 			g_gfx->SetColor({ ColorDef::WHITE, ColorDef::WHITE });
 			g_gfx->Line({ 100, -100 }, { -100, 100 });
+		}
+		else if (i == 2)
+		{
+			g_gfx->SetColor({ ColorDef::RED, ColorDef::GREEN });
+			g_gfx->Love();
 		}
 		
 	}

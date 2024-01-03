@@ -40,6 +40,11 @@ public:
 	*/
 	void Play();
 	/**
+	* @brief 停止
+	* @note 调用后马上停止
+	*/
+	void Stop();
+	/**
 	* @brief 设置循环
 	* @note 调用后马上从开头播放
 	*/
@@ -51,6 +56,11 @@ public:
 	* @note 每变化2倍数值，相当于6dB
 	*/
 	void SetVolume(float volume);
+	/**
+	* @brief 查询是否正在播放
+	* @note 调用后检测是否播放
+	*/
+	bool IsPlaying();
 
 	~Sound();
 

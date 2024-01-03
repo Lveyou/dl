@@ -9,6 +9,8 @@
 #include "io/dl_file.h"
 #include "memory/dl_stream_output.h"
 
+#include "flags.h"
+
 namespace dl
 {
 	
@@ -165,6 +167,64 @@ bool AudioLoader::ReadOgg(std::string_view path_name, PCM& pcm)
 	if (ov_ret < 0)
 	{
 		log_err("不是ogg文件：{}", path_name );
+		fclose(file);
+		return false;
+	}
+
+	//写入wfx
+	{
+		vorbis_info* vi = ov_info(&vf, -1);
+
+		//只需要填充Foramt这一个结构，其他被截断了
+		pcm._numChannel = vi->channels;
+		pcm._freq = vi->rate;
+		pcm._bitPerSample = 16;
+	}
+
+
+	//写入buffer
+	std::byte pcmout[4096];
+	Buffer& buf = pcm._buf;
+
+	while (!eof) {
+		long ret = ov_read(&vf, (char*)pcmout, sizeof(pcmout), 0, 2, 1, &current_section);
+		if (ret == 0) {
+			/* EOF */
+			eof = 1;
+		}
+		else if (ret < 0) {
+			/* error in the stream.  Not a problem, just reporting it in
+			case we (the app) cares.  In this case, we don't. */
+		}
+		else {
+			/* we don't bother dealing with sample rate changes, etc, but
+			you'll have to*/
+			buf.insert(buf.end(), pcmout, pcmout + ret);
+		}
+	}
+
+	ov_clear(&vf);
+	fclose(file);
+	return true;
+}
+
+bool AudioLoader::ReadFlac(std::string_view path_name, PCM& pcm)
+{
+	FILE* file = File::GetFile(path_name);
+	if (!file)
+	{
+		log_err("打开文件失败：{}", path_name);
+		return false;
+	}
+
+	OggVorbis_File vf;
+	int eof = 0;
+	int current_section;
+
+	int ov_ret = ov_open_callbacks(file, &vf, NULL, 0, OV_CALLBACKS_NOCLOSE);
+	if (ov_ret < 0)
+	{
+		log_err("不是ogg文件：{}", path_name);
 		fclose(file);
 		return false;
 	}

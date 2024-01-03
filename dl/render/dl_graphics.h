@@ -90,7 +90,7 @@ public:
 		for (float x = -pi_2; x < pi_2; x += 0.001f)
 		{
 			float y = (0.64f * sqrtf(std::abs(x)) - 0.8f + std::pow(1.2f, std::abs(x)) * cosf(64 * x)) * sqrtf(cosf(x));
-			vec.push_back({ x * 100.0f + 400.0f, (1.0f - y) * 100.0f + 300.0f });
+			vec.push_back({ x * 100.0f, (1.0f - y) * 100.0f});
 			//Dot(vec.back());
 		}
 
