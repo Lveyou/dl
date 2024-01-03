@@ -76,7 +76,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE ogg)
 target_link_libraries(${PROJECT_NAME} PRIVATE vorbis)
 target_link_libraries(${PROJECT_NAME} PRIVATE vorbisfile)
 # flac
-target_link_libraries(${PROJECT_NAME} PRIVATE flac)
+target_link_libraries(${PROJECT_NAME} PRIVATE FLAC++)
 # openal
 if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 add_definitions(-DLIBTYPE=STATIC)

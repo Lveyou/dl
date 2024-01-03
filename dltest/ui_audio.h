@@ -29,7 +29,7 @@ public:
 			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
 				UI::Manager::ButtonStyle::LONG);
 			btn->SetMode(UI::ButtonMode::RADIO);
-			btn->SetString("swt_over");
+			btn->SetString("qimeidi");
 			panel_menu->Add(btn);
 		}
 
@@ -78,7 +78,7 @@ public:
 			}
 			else if (i == 1)
 			{
-				_play_by_name("swt_over");
+				_play_by_name("qimeidi");
 			}
 		}
 		_selectidx = i;

@@ -132,7 +132,7 @@ void Audio::Load(std::string_view name, std::string_view path_name)
 	
 	//格式检查
 	std::string str_extension = File::GetExtension(path_name);
-	constexpr std::string_view SUPPORT_FORMAT[] = { "wav", "ogg" };
+	constexpr std::string_view SUPPORT_FORMAT[] = { "wav", "ogg", "flac"};
 
 	if (!Any::Equal(SUPPORT_FORMAT, str_extension))
 	{
@@ -155,6 +155,15 @@ void Audio::Load(std::string_view name, std::string_view path_name)
 	else if (str_extension == "ogg")
 	{
 		if (!AudioLoader::ReadOgg(path_name, pcm))
+		{
+			log_err("解析ogg文件失败：{}", path_name);
+			return;
+		}
+
+	}
+	else if (str_extension == "flac")
+	{
+		if (!AudioLoader::ReadFlac(path_name, pcm))
 		{
 			log_err("解析ogg文件失败：{}", path_name);
 			return;
@@ -242,7 +251,7 @@ void Audio::_load()
 		return;
 	// 加载音效文件
 	std::vector<std::string> mul_file;
-	File::GetPathFileAll(_strPath, mul_file, ".(wav|ogg)$");
+	File::GetPathFileAll(_strPath, mul_file, ".(wav|ogg|flac)$");
 
 	for (std::string& path_name : mul_file)
 	{
