@@ -209,40 +209,13 @@ bool AudioLoader::ReadOgg(std::string_view path_name, PCM& pcm)
 	return true;
 }
 
-static FLAC__StreamDecoderWriteStatus write_callback(const FLAC__StreamDecoder* decoder, const FLAC__Frame* frame, const FLAC__int32* const buffer[], void* client_data);
-static void metadata_callback(const FLAC__StreamDecoder* decoder, const FLAC__StreamMetadata* metadata, void* client_data);
-static void error_callback(const FLAC__StreamDecoder* decoder, FLAC__StreamDecoderErrorStatus status, void* client_data);
-
-static FLAC__bool write_little_endian_uint16(FILE* f, FLAC__uint16 x)
-{
-	return
-		fputc(x, f) != EOF &&
-		fputc(x >> 8, f) != EOF
-		;
-}
-
-static FLAC__bool write_little_endian_int16(FILE* f, FLAC__int16 x)
-{
-	return write_little_endian_uint16(f, (FLAC__uint16)x);
-}
-
-static FLAC__bool write_little_endian_uint32(FILE* f, FLAC__uint32 x)
-{
-	return
-		fputc(x, f) != EOF &&
-		fputc(x >> 8, f) != EOF &&
-		fputc(x >> 16, f) != EOF &&
-		fputc(x >> 24, f) != EOF
-		;
-}
-
 FLAC__StreamDecoderWriteStatus write_callback(const FLAC__StreamDecoder* decoder, const FLAC__Frame* frame, const FLAC__int32* const buffer[], void* client_data)
 {
 	AudioLoader::PCM* pcm = (AudioLoader::PCM*)client_data;
 	const FLAC__uint32 total_size = (FLAC__uint32)(pcm->_freq * pcm->_numChannel * (pcm->_bitPerSample / 8));
 	
 	Buffer& buf = pcm->_buf;
-	buf.resize(total_size * 10);
+	buf.resize(total_size);
 	(void)decoder;
 
 	if (pcm->_freq == 0)
@@ -271,28 +244,6 @@ FLAC__StreamDecoderWriteStatus write_callback(const FLAC__StreamDecoder* decoder
 		return FLAC__STREAM_DECODER_WRITE_STATUS_ABORT;
 	}
 
-	/* write WAVE header before we write the first frame */
-	if (frame->header.number.sample_number == 0) 
-	{
-// 		if (
-// 			fwrite("RIFF", 1, 4, f) < 4 ||
-// 			!write_little_endian_uint32(f, total_size + 36) ||
-// 			fwrite("WAVEfmt ", 1, 8, f) < 8 ||
-// 			!write_little_endian_uint32(f, 16) ||
-// 			!write_little_endian_uint16(f, 1) ||
-// 			!write_little_endian_uint16(f, (FLAC__uint16)channels) ||
-// 			!write_little_endian_uint32(f, sample_rate) ||
-// 			!write_little_endian_uint32(f, sample_rate * channels * (bps / 8)) ||
-// 			!write_little_endian_uint16(f, (FLAC__uint16)(channels * (bps / 8))) || /* block align */
-// 			!write_little_endian_uint16(f, (FLAC__uint16)bps) ||
-// 			fwrite("data", 1, 4, f) < 4 ||
-// 			!write_little_endian_uint32(f, total_size)
-// 			) {
-// 			fprintf(stderr, "ERROR: write error\n");
-// 			return FLAC__STREAM_DECODER_WRITE_STATUS_ABORT;
-// 		}
-	}
-	/* write decoded PCM samples */
 	for (size_t i = 0; i < frame->header.blocksize; ++i)
 	{
 // 		if (
@@ -327,52 +278,38 @@ void metadata_callback(const FLAC__StreamDecoder* decoder, const FLAC__StreamMet
 
 void error_callback(const FLAC__StreamDecoder* decoder, FLAC__StreamDecoderErrorStatus status, void* client_data)
 {
-	(void)decoder, (void)client_data;
-
-	fprintf(stderr, "Got error callback: %s\n", FLAC__StreamDecoderErrorStatusString[status]);
+	log_err("出现错误：{}", FLAC__StreamDecoderErrorStatusString[status]);
 }
 
 bool AudioLoader::ReadFlac(std::string_view path_name, PCM& pcm)
 {
-	FLAC__bool ok = true;
-	FLAC__StreamDecoder* decoder = 0;
-	FLAC__StreamDecoderInitStatus init_status;
-
-	FILE* file = File::GetFile(path_name);
-	if (!file)
-	{
-		log_err("打开文件失败：{}", path_name);
-		return false;
-	}
-
-	if ((decoder = FLAC__stream_decoder_new()) == NULL) 
+	FLAC__StreamDecoder* decoder = FLAC__stream_decoder_new();
+	if (!decoder)
 	{
 		log_err("创建decoder失败！");
-		fclose(file);
 		return false;
 	}
 
 	(void)FLAC__stream_decoder_set_md5_checking(decoder, true);
 
-	init_status = FLAC__stream_decoder_init_file(decoder, path_name.data(),
+	FLAC__StreamDecoderInitStatus init_status = FLAC__stream_decoder_init_file(
+		decoder, path_name.data(),
 		write_callback, metadata_callback, error_callback, &pcm);
 	if (init_status != FLAC__STREAM_DECODER_INIT_STATUS_OK) 
 	{
 		log_err("初始化decoder失败: %s\n", FLAC__StreamDecoderInitStatusString[init_status]);
-		ok = false;
 	}
-
-	if (ok) 
+	else
 	{
-		ok = FLAC__stream_decoder_process_until_end_of_stream(decoder);
+		FLAC__bool ok = FLAC__stream_decoder_process_until_end_of_stream(decoder);
 		if (!ok)
 		{
-			log_msg("解码失败！{}", FLAC__StreamDecoderStateString[FLAC__stream_decoder_get_state(decoder)]);
+			log_msg("解码失败！{}",
+				FLAC__StreamDecoderStateString[FLAC__stream_decoder_get_state(decoder)]);
 		}
 	}
 
 	FLAC__stream_decoder_delete(decoder);
-	fclose(file);
 	return true;
 }
 
