@@ -219,11 +219,16 @@ gcSprite Factory::CreateSprite(std::string_view name, std::size_t index /*= 0*/)
 
 bool Factory::RegisterSprite(std::string_view name, Image* img)
 {
+	if (!img)
+	{
+		log_err("传入图像为空：{}", name);
+		return false;
+	}
 	//--------------------记录Rect到Factory的_vecRectInfo----------------
 	auto iter = _imp->_mapName2SpriteID.find(std::string{ name });
 	if (iter != _imp->_mapName2SpriteID.end())
 	{
-		log_err("精灵名字已存在：", name);
+		log_err("精灵名字已存在：{}", name);
 		return false;
 	}
 
@@ -246,12 +251,19 @@ bool Factory::RegisterSprite(std::string_view name, Image* img)
 	FactoryImp::SpriteInfo& info = Select::CreateIfEmpty(
 		_imp->_allSpriteInfo, id_tex, id_rect);
 
-	info._rect = createRectU({}, Align::GetSize(_imp->_get_rect(id_tex, id_rect)));
-	_imp->_rect_to_uv(info._rect, info._uv);
+	RectU rect = _imp->_get_rect(id_tex, id_rect);
+	info._rect = createRectU({}, Align::GetSize(rect));
+	_imp->_rect_to_uv(rect, info._uv);
 	info._anchor = {};
 	info._color = ColorDef::WHITE;
 
 	return true;
+}
+
+bool Factory::HasSprite(std::string_view name)
+{
+	auto iter = _imp->_mapName2SpriteID.find(std::string{ name });
+	return iter != _imp->_mapName2SpriteID.end();
 }
 
 std::vector<gcSprite> Factory::CreateSpriteMulti(std::string_view name, size_t num /*= 0*/, size_t index /*= 0*/)
@@ -562,13 +574,17 @@ void Factory::_init_path()
 	if (!_bSetPath)
 	{
 		SetPath(
-			File::PathCurrent() + "image/",
-			File::PathCurrent() + "model/",
-			File::PathStorage() + "binary/", 
-			File::PathTemp() + "temp/");
+			File::PathCurrent(),
+			File::PathCurrent(),
+			File::PathStorage(), 
+			File::PathTemp());
 	}
-
-	File::CreateFolder(GetPathTemp());
+	File::CreateFolder(_strPathImage);
+	File::CreateFolder(_strPathModel);
+	File::CreateFolder(_strPathVoice);
+	File::CreateFolder(_strPathBinary);
+	File::CreateFolder(_strPathTemp);
+	File::CreateFolder(GetPathBinary2D());
 	File::CreateFolder(GetPathBinary3D());
 
 	// 因为每个模型单独存放，不会合并，所以算法不一样

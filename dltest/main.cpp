@@ -123,7 +123,7 @@ int main()
 	//Image* img1 = createImageWebp("man.webp");
 	//saveImage(img1, "image/man.png");
 	//delete img1;
-
+	g_factory->SetPath("image/", "", "binary/", "temp/");
 	g_audio->SetPath(File::PathCurrent() + "sound/");
 	g_time->SetFPS(60);
 	g_system->SetFuncInit(Init);

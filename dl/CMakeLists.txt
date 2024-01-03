@@ -126,6 +126,7 @@ install(FILES ${CMAKE_SOURCE_DIR}/third/json/json.hpp DESTINATION ${CMAKE_INSTAL
 # 复制
 install(FILES ${CMAKE_SOURCE_DIR}/third/vld/lib/Win64/vld.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
 install(FILES ${CMAKE_SOURCE_DIR}/third/libiconv/libiconvStaticD.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
+install(FILES ${CMAKE_SOURCE_DIR}/third/libiconv/libiconvStatic.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
 
 install(TARGETS dl
 	ARCHIVE DESTINATION ${CMAKE_INSTALL_PREFIX}/lib)

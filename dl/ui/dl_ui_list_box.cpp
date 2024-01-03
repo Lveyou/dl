@@ -44,16 +44,19 @@ void ListBox::_limit_select(std::size_t i_select)
 			_bSelectChange = true;
 		}
 	}
-	// 剩余可选中数量
+	// 剩余可选中数量（当前设为选中）
 	std::size_t num = _selectLimit;
 	if (i_select != -1)
-		--num;
-	if (_curSelect != i_select)
 	{
-		_curSelect = i_select;
-		_bSelectChange = true;
+		--num;
+		if (_curSelect != i_select)
+		{
+			_curSelect = i_select;
+			_bSelectChange = true;
+		}
 	}
 
+	// 其余设为选中
 	for (std::size_t i = 0; i < _allItem.size(); ++i)
 	{
 		if (i == i_select)
@@ -72,6 +75,13 @@ void ListBox::_limit_select(std::size_t i_select)
 			}
 		}
 	}
+}
+
+void ListBox::Clear()
+{
+	for (Panel* item : _allItem)
+		g_ui->DeletePanel(item);
+	_allItem.clear();
 }
 
 }

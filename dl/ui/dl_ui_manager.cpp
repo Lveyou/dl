@@ -568,7 +568,7 @@ void Manager::_debug_render()
 			panel->GetParent() != _panelRoot);
 
 		//组件处理
-		for (Components* cpts : panel->_ele)
+		for (Components* cpts : panel->_allEle)
 		{
 			Cpt::GetCoor* comp_coor = cpts->Get<Cpt::GetCoor>();
 			Coor* coor = comp_coor ? comp_coor->Call() : nullptr;

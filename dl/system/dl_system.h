@@ -83,6 +83,10 @@ public:
 	* @brief 设置窗口居中（以工作区大小）
 	*/
 	void SetWindowCenter();
+	/**
+	* @brief 设置窗口标题
+	*/
+	void SetWindowTitle(std::string_view str);
 
 	//! 返回上一帧绘图信息
 	const RenderInfo2D& GetRenderInfo2D();

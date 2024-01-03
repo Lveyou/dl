@@ -452,7 +452,8 @@ std::string File::GetStem(std::string_view path_name)
 
 bool File::CreateFolder(std::string_view path)
 {
-	//create_directory要求父目录存在？？
+	if (path.empty())
+		return false;
 	std::filesystem::path p{ CastU8StringView(path) };
 	return create_directories(p);
 }

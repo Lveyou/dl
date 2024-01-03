@@ -23,7 +23,7 @@ void Panel::AddCpt(Components* cpt)
 	// 位置计算
 	Position pos = offset;
 	if (_locator.GetMode() == Locator::Mode::DIRECT)
-		pos += _locator.Get(_ele.size());
+		pos += _locator.Get(_allEle.size());
 	else if (_locator.GetMode() == Locator::Mode::ADAPT)
 		pos += _locator.Get(toSizeNeg2Zero(size));
 	else
@@ -70,7 +70,7 @@ void Panel::AddCpt(Components* cpt)
 
 
 
-	_ele.push_back(cpt);
+	_allEle.push_back(cpt);
 }
 
 void Panel::Add(std::string_view json_path)
@@ -130,8 +130,8 @@ Panel* Panel::Clone()
 		g_ui->SetPanelParent(panel->Clone(), ret);
 	}
 
-	ret->_ele.clear();
-	for (Components* cpt : _ele)
+	ret->_allEle.clear();
+	for (Components* cpt : _allEle)
 	{
 		Cpt::Clone* comp = cpt->Get<Cpt::Clone>();
 		if (!comp)
@@ -157,7 +157,7 @@ void Panel::Update()
 		_bNeedRefreshPos = false;
 		_refresh_pos(_node->GetParent()->GetValue()->GetSize());
 	}
-	for (Components* cpt : _ele)
+	for (Components* cpt : _allEle)
 	{
 		Cpt::Update* comp = cpt->Get<Cpt::Update>();
 		if(!comp)
@@ -170,7 +170,7 @@ void Panel::Update()
 			if (c->GetMode() == UI::Button::Mode::RADIO
 				&& c->IsSelect())
 			{
-				for (Components* cpt1 : _ele)
+				for (Components* cpt1 : _allEle)
 				{
 					if (cpt1 != cpt)
 					{
@@ -198,7 +198,7 @@ void Panel::Render()
 			_bg->_spr->Render();
 		}*/
 
-	for (Components* cpt : _ele)
+	for (Components* cpt : _allEle)
 	{
 		Cpt::Render* comp = cpt->Get<Cpt::Render>();
 		if (!comp)
@@ -240,7 +240,7 @@ void Panel::_render_child()
 
 void Panel::_refresh_size(const Size& size)
 {
-	for (auto& iter : _ele)
+	for (auto& iter : _allEle)
 	{
 		if (UI::Sprite* spr = iter->Cast<UI::Sprite>())
 		{
@@ -254,7 +254,7 @@ void Panel::_refresh_size(const Size& size)
 
 void Panel::OnChangeElementData(Components* cpt)
 {
-	std::size_t i = Find::FirstIndex(_ele, cpt);
+	std::size_t i = Find::FirstIndex(_allEle, cpt);
 	if (i == -1)
 	{
 		log_err0("不属于Panel的成员！");
@@ -298,7 +298,7 @@ void Panel::_refresh_order()
 {
 	if (_bg)
 		_bg->SetOrder(Math::OffsetOrder(_order, 0, 0, 0));
-	for (Components*& cpt : _ele)
+	for (Components*& cpt : _allEle)
 	{
 		if (auto comp = cpt->Cast<Cpt::SetOrder>())
 		{

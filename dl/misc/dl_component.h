@@ -12,7 +12,7 @@
 * @note		如果没有组件需求，直接使用vector<any>即可
 * @note		组件仅仅是{AnyType，VectorAny}的组合
 * 
-* @note		命名缩写规范：ele表示多个Components、cpt表示Components、comp表示单个组件
+* @note		命名缩写规范：ele表示多个Components（单个元素）、cpt表示Components、comp表示单个组件
 */
 #pragma once
 

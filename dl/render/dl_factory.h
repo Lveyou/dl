@@ -17,6 +17,7 @@
 
 #include "dl_type.h"
 #include "io/dl_log.h"
+#include "io/dl_file.h"
 #include "render/dl_sprite.h"
 #include "render/dl_actor.h"
 #include "render/dl_font.h"
@@ -159,7 +160,10 @@ public:
 	* @note 注意，此操作是非常慢的
 	*/
 	bool RegisterSprite(std::string_view name, Image* img);
-
+	/**
+	* @brief 检测精灵是否存在
+	*/
+	bool HasSprite(std::string_view name);
 	/**
 	* @brief 创建多个精灵，从已加载的精灵表复制
 	* @param[in] name 名字，例如“ui.btn0”
