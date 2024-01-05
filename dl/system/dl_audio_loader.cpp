@@ -304,7 +304,7 @@ bool AudioLoader::ReadFlac(std::string_view path_name, PCM& pcm)
 			FLAC__StreamDecoderStateString[FLAC__stream_decoder_get_state(decoder)]);
 		return false;
 	}
-
+	FLAC__stream_decoder_delete(decoder);
 	return true;
 }
 
