@@ -12,9 +12,11 @@
 #pragma once
 
 #include "misc/dl_component.h"
+#include "misc/dl_timer.h"
 #include "ui/dl_ui_background.h"
 #include "ui/dl_ui_panel.h"
 #include "ui/dl_ui_color.h"
+#include "system/dl_time.h"
 
 namespace dl::UI
 {
@@ -54,6 +56,7 @@ public:
 	void Update()
 	{
 		_panel->Update();
+
 		if (g_input->KeyDown(MouseCode::LEFT))
 		{// 输入框都是按下就响应
 			bool focus = IsPickup();
@@ -65,7 +68,10 @@ public:
 	{
 		_panel->Render();
 		_txt->Render();
-		_sprCursor->Render();
+
+		if(IsFocus()
+			&& _timerCursor.Run(g_time->GetDelta()))
+			_sprCursor->Render();
 	}
 
 	//-----------------------光标位置转换----------------------------
@@ -123,7 +129,10 @@ private:
 		_cpt{ this },
 		_bSingleLine{ true },
 		_bPassword{ false },
-		_maxSize{ 0 }
+		_maxSize{ 0 },
+		_iCursor{ 0 },
+		_iBeg{ 0 },
+		_iEnd{ 0 }
 	{
 		_init_cpt();
 	}
@@ -138,9 +147,11 @@ private:
 	bool _bPassword;	// 密码模式
 
 	std::size_t _maxSize;// 最大字符数（0表示不限制）
-	std::size_t _iCursor;// 选中位置（0表示起始或第一个精灵，size表示end）
+	std::size_t _iCursor;// 光标位置（0表示起始或第一个精灵，size表示end）
 	std::size_t _iBeg;// 选中起始位置
 	std::size_t _iEnd;// 选中结束位置
+
+	TimerReverse _timerCursor;
 
 	Panel* _panel;
 	gcText _txt;
@@ -177,11 +188,11 @@ private:
 	void _init();
 
 	void _refresh_txt();
-
 	void _refresh_cursor();
 	void _refresh_select();
 
 	void _limit_range();   // 限制光标、选中为合法范围
+	void _delete_select();
 
 	bool _check_size(std::size_t add)
 	{

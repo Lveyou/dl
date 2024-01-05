@@ -2,6 +2,7 @@
 #include "math/dl_math.h"
 #include "dl_factory.h"
 #include "../io/dl_input.h"
+#include "dl_free_type.h"
 
 namespace dl
 {
@@ -94,9 +95,9 @@ std::string Text::GetString()
 	return _str;
 }
 
-dl::Size Text::GetSize()
+Position Text::GetSize()
 {
-	return toSize(toPosition(_areaSize) * _coor->GetScale());
+	return _areaSize * _coor->GetScale();
 }
 
 bool Text::IsPickup()
@@ -106,7 +107,8 @@ bool Text::IsPickup()
 
 	Position pos = _coor->WorldToThis(toPosition(g_input->GetCursorPosition()));
 
-	return Math::IsXyInSize(toPoint(pos), _areaSize);
+	return Each::Less({}, pos)
+		&& Each::Less(pos, _areaSize);
 }
 
 std::size_t Text::Pos2Index(const Position& pos)
@@ -123,9 +125,11 @@ std::size_t Text::Pos2Index(const Position& pos)
 
 dl::Position Text::Index2Pos(size_t i)
 {
+	if (_allNode.empty())
+		return _coor->ThisToParent({});
 	if (i >= _allNode.size())
-		return {};
-	return _allNode[i]._spr->GetCoor()->ThisToParent({});
+		return _coor->ThisToParent(_allNode.back().GetRightTop());
+	return _coor->ThisToParent(_allNode[i].GetLeftTop());
 }
 
 Text::~Text()
@@ -180,17 +184,32 @@ void Text::_refresh_string()
 		//特殊字符处理
 		if (ch == U' ')
 		{
-			_allNode.push_back(TextNode(ch, (Float)(size / 2), (Float)size, 0, 0));
+			TextNode node;
+			node._ch = ch;
+			node._lineH = size;
+			node._ascent = size;
+			node._advance = (Float)(size / 2);
+			_allNode.push_back(node);
 			return;
 		}
 		if (ch == U'\t')
 		{//此处advance为几个字体宽度
-			_allNode.push_back(TextNode(ch, 2, (Float)size, 0, 0));
+			TextNode node;
+			node._ch = ch;
+			node._lineH = size;
+			node._ascent = size;
+			node._advance = 2;
+			_allNode.push_back(node);
 			return;
 		}
 		if (ch == U'\n')
 		{
-			_allNode.push_back(TextNode(ch, 0, (Float)size, 0, 0));
+			TextNode node;
+			node._ch = ch;
+			node._lineH = size;
+			node._ascent = size;
+			node._advance = 0;
+			_allNode.push_back(node);
 			return;
 		}
 
@@ -215,7 +234,14 @@ void Text::_refresh_string()
 			spr_shadow->SetColor(col_shadow);
 		}
 
-		TextNode node = TextNode(ch, advance, (Float)size, -spr->GetQuad()[0][1], shadow);
+
+		const FreeType::Property& prop = g_freetype->GetProperty(id, size);
+		TextNode node;
+		node._ch = ch;
+		node._lineH = prop.GetLinespace();
+		node._ascent = prop._ascent;
+		node._advance = advance;
+		node._shadow = shadow;
 		node._spr = spr;
 		node._sprOutline = spr_outline;
 		node._sprShadow = spr_shadow;
@@ -390,7 +416,11 @@ void Text::_refresh_string()
 								split_no_empty(str_flag, L'_', vec);
 
 								//指定宽度 写入\t
-								_allNode.push_back(TextNode(U'\t', stoi(vec[1]), (Float)cur_font_size, 0, 0));
+								TextNode node;
+								node._ch = U'\t';
+								node._advance = stoi(vec[1]);
+								node._lineH = g_freetype->GetProperty(cur_font_id, cur_font_size).GetLinespace();
+								_allNode.push_back(node);
 							}
 						}
 					}
@@ -440,8 +470,8 @@ void Text::_update_layout()
 		size_t _beg;
 		size_t _end;
 		Float _w;//宽度
-		Float _h;//字体高度
-		Float _base;//基线之上的最大高度
+		Float _lineH;// 行间距
+		Float _ascent;// 基线上方高度
 	};
 	std::vector<Line> vec_line;
 	size_t j = 0;//单行下标
@@ -491,8 +521,8 @@ void Text::_update_layout()
 						//&& !_is_char_can_first(node._ch))//不能在行首
 					{
 						sx += node._advance;
-						if (node._h > max_h)
-							max_h = node._h;
+						if (node._lineH > max_h)
+							max_h = node._lineH;
 					}
 					else
 					{
@@ -529,31 +559,28 @@ void Text::_update_layout()
 				else
 				{
 					sx += node._advance;
-					if (node._base > max_base)
-						max_base = node._base;
+					if (node._ascent > max_base)
+						max_base = node._ascent;
 
-					if (node._h > max_h)
-						max_h = node._h;
+					if (node._lineH > max_h)
+						max_h = node._lineH;
 				}
 			}
 			else
 			{
 				sx += node._advance;
-				if (node._base > max_base)
-					max_base = node._base;
+				if (node._ascent > max_base)
+					max_base = node._ascent;
 
-				if (node._h > max_h)
-					max_h = node._h;
+				if (node._lineH > max_h)
+					max_h = node._lineH;
 			}
 		}
 	}
 
-	//计算尾行下方需要额外增加像素
-	Float extra_h = 0;
-
 	if (beg != _allNode.size())
 	{//尾行
-		vec_line.push_back({ beg, _allNode.size(), sx, max_h + extra_h, max_base });
+		vec_line.push_back({ beg, _allNode.size(), sx, max_h, max_base });
 	}
 
 
@@ -585,7 +612,7 @@ void Text::_update_layout()
 
 			//垂直对齐，本行内
 			//底对齐，往下偏移本行最大基线大小
-			Float y = iter._base;
+			Float y = node._ascent;
 
 			node.Set(sx + x, sy + y);
 			if (node._ch == '\t')
@@ -593,11 +620,11 @@ void Text::_update_layout()
 			else
 				sx += node._advance;
 		}
-		sy += (iter._h * _layout._lineSpacing);
+		sy += (iter._lineH * _layout._lineSpacing);
 	}
 
 	// sy为实际整体高度
-	_areaSize = toSizeNeg2Zero(Position{ max_w, sy });
+	_areaSize = { max_w, sy };
 
 	if (_sprBg)
 		_update_spr_bg();

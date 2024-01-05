@@ -12,6 +12,7 @@
 
 #include <vector>
 #include <string>
+#include <unordered_map>
 #include <cassert>
 
 #include <ft2build.h>
@@ -29,20 +30,33 @@ namespace dl
 class FreeType
 {
 public:
-	//表示水平的一段连续数据
+	// 某字体某大小的属性
+	struct Property
+	{
+		float _ascent; // 基线上方
+		float _descent;// 基线下方
+		float _linegap;// 行空白
+		//! 返回标准行间距
+		float GetLinespace() const
+		{
+			return _ascent - _descent + _linegap;
+		}
+	};
+
+	// 表示水平的一段连续数据
 	struct Span
 	{
 		int _x;
 		int _y;
 		int _w;
-		int _coverage;//为uint8_t透明度
+		int _coverage;// 为uint8_t透明度
 
 		Span(){}
 		Span(int x, int y, int w, int coverage): 
 			_x(x), _y(y), _w(w), _coverage(coverage)
 		{}
 	};
-	//渲染器回调，写入Span
+	// 渲染器回调，写入Span
 	static void RasterCallback(int y, int count, const FT_Span* spans, void* user)
 	{
 		std::vector<Span>* sptr = (std::vector<Span>*)user;
@@ -114,6 +128,7 @@ public:
 		//	face->bbox.yMin, face->bbox.yMax));
 		
 		_vecFace.push_back(face);
+		_vecProperty.push_back({});
 		return _vecFace.size() - 1;
 	}
 
@@ -148,7 +163,6 @@ public:
 			fn_debug("设置字体大小失败");
 			return nullptr;
 		}
-		
 
 		FT_UInt gindex = FT_Get_Char_Index(ft_face, ch);
 		if (FT_Load_Glyph(ft_face, gindex, FT_LOAD_NO_BITMAP))
@@ -257,14 +271,19 @@ public:
 		float bearingY = float(ft_face->glyph->metrics.horiBearingY >> 6);
 		float advance = float(ft_face->glyph->advance.x >> 6);
 
-
 		CharImage* ret = new CharImage;
-
+		
 		ret->_advance = advance;
 		ret->_bearingX = bearingX;
 		ret->_bearingY = bearingY;
 		ret->_image = img;
 		ret->_imageOutline = img_outline;
+
+		Property& prop = _vecProperty[info._font][info._size];
+		prop._ascent = float(ft_face->size->metrics.ascender >> 6);
+		prop._descent = float(ft_face->size->metrics.descender >> 6);
+		prop._linegap = 0;
+		//prop._linegap = float(ft_face->size->metrics.y_ppem >> 6);
 
 		return ret;
 	}
@@ -273,6 +292,18 @@ public:
 	size_t GetFontSize()
 	{
 		return _vecFace.size();
+	}
+
+	const Property& GetProperty(size_t font, unsigned size)
+	{
+		std::unordered_map<int, Property>& vec = _vecProperty[font];
+		auto iter = vec.find(size);
+		if (iter == vec.end())
+		{
+			log_err("不应该出现的情况！");
+			return _vecProperty[font][size];
+		}
+		return iter->second;
 	}
 
 	~FreeType()
@@ -284,6 +315,7 @@ public:
 private:
 	FT_Library _library;
 	std::vector<FT_Face> _vecFace;
+	std::vector<std::unordered_map<int, Property>> _vecProperty;
 };
 
 extern FreeType* g_freetype;

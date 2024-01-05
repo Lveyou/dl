@@ -302,6 +302,7 @@ bool AudioLoader::ReadFlac(std::string_view path_name, PCM& pcm)
 	{
 		log_msg("解码失败！{}",
 			FLAC__StreamDecoderStateString[FLAC__stream_decoder_get_state(decoder)]);
+		FLAC__stream_decoder_delete(decoder);
 		return false;
 	}
 	FLAC__stream_decoder_delete(decoder);

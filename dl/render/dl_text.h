@@ -42,14 +42,17 @@ struct TextNode
 	gcSprite _sprShadow;
 	Float _advance;
 	Float _advance1;//现在\t使用它作为真正长度，而advance为设置的宽度比如2.0
-	Float _h;//字体高度
-	Float _base;//基线之上的高度
+	
+	Float _lineH;// 单行高度
+	Float _ascent;// 基线之上的高度
 	unsigned _shadow;
 
 	Quad _quad[3];
+	Position _xy;
 
-	TextNode(char32_t ch, Float advance, Float h, Float base, unsigned shadow) :
-		_ch(ch), _advance(advance), _advance1{ 0 }, _h(h), _base(base), _shadow(shadow)
+	TextNode() :
+		_advance1{ 0 },
+		_shadow{ 0 }
 	{
 	}
 
@@ -65,12 +68,22 @@ struct TextNode
 
 	void Set(Float x, Float y)
 	{
+		_xy = { x, y };
 		if (_spr)
 			_spr->SetQuad(_quad[0] + Position{ x, y });
 		if (_sprOutline)
 			_sprOutline->SetQuad(_quad[1] + Position{ x, y });
 		if (_sprShadow)
 			_sprShadow->SetQuad(_quad[2] + Position{ x + _shadow, y + _shadow });
+	}
+
+	Position GetLeftTop()
+	{
+		return _xy + Position{ 0, -_ascent };
+	}
+	Position GetRightTop()
+	{
+		return _xy + Position{ _advance, -_ascent };
 	}
 };
 
@@ -250,7 +263,7 @@ public:
 	* @note 字体本身一定是左上角为0
 	* @note 高度与字体大小相关，例如"a"与"q"的高度一样
 	*/
-	Size GetSize();
+	Position GetSize();
 
 	/**
 	* @brief 返回字体大小
@@ -267,12 +280,12 @@ public:
 	bool IsPickup();
 
 	/**
-	* @brief 返回所在位置的字符
+	* @brief 返回所在位置（在父坐标系）的字符下标
 	* @param[in] pos 自己坐标系
 	*/
 	size_t Pos2Index(const Position& pos);
 	/**
-	* @brief 下标转到 字符坐标
+	* @brief 下标转到 字符位置（在父坐标系）
 	*/
 	Position Index2Pos(size_t i);
 
@@ -292,7 +305,7 @@ private:
 	bool _bFormat;// 格式化
 
 
-	Size _areaSize;// 占地大小（自己坐标系）
+	Position _areaSize;// 占地大小（自己坐标系）
 	gcSprite _sprBg;// 背景精灵
 
 	// 缓存参数
