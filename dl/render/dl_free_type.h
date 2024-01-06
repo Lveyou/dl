@@ -300,7 +300,7 @@ public:
 		auto iter = vec.find(size);
 		if (iter == vec.end())
 		{
-			log_err("不应该出现的情况！");
+			log_err0("不应该出现的情况！");
 			return _vecProperty[font][size];
 		}
 		return iter->second;

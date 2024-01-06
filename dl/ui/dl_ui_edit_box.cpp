@@ -99,7 +99,7 @@ void EditBox::SetSingleLine(bool single_line)
 	{
 		if (Any::Equal(_str, '\n'))
 		{
-			log_warn("多行输入框变为单行，存在换行符！");
+			log_warn0("多行输入框变为单行，存在换行符！");
 		}
 	}
 	else

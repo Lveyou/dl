@@ -529,6 +529,19 @@ struct FileImp
         _pathExternalStorageDirectory = _pathFilesDir;
     }
 };
+#elif DL_PLATFORM == DL_PLATFORM_LINUX
+struct FileImp
+{
+    std::string _pathFilesDir;
+    std::string _pathExternalFilesDir;
+    std::string _pathExternalStorageDirectory;
+    void Build()
+    {
+		_pathFilesDir = "/home/lveyou/dltest/";
+        _pathExternalFilesDir = _pathFilesDir;
+        _pathExternalStorageDirectory = _pathFilesDir;
+    }
+};
 #endif
 FileImp g_fileImp;
 

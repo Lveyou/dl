@@ -3,6 +3,7 @@
 project ("dl")
 
 
+set(LIBTYPE STATIC)
 message("生成目标平台：${CMAKE_SYSTEM}")
 
 message("------------------解析第三方库------------------")
@@ -35,9 +36,7 @@ message("------------------flac 音频格式库-----------")
 set (INSTALL_MANPAGES false)
 add_subdirectory ("third/flac")
 message("------------------openal-soft 音频库-----------")
-if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 add_subdirectory ("third/openal-soft")
-endif()
 if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 message("------------------ode 物理引擎库-----------")
 add_subdirectory ("third/ode")
