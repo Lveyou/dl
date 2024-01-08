@@ -25,7 +25,7 @@ namespace dl
 FreeType* g_freetype; 
 UI::Manager* g_ui;
 Graphics* g_gfx;
-Script* g_script;
+Script::Manager* g_script;
 Audio* g_audio;
 
 void Engine::Init()
@@ -59,7 +59,7 @@ void Engine::Init()
 	//g_lang = new Language;
 	g_physics = new Physics;
 	g_ui = new UI::Manager;
-	g_script = new Script;
+	g_script = new Script::Manager;
 	g_gfx = new Graphics;
 	g_audio = new Audio;
 	g_net = new Network;

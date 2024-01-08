@@ -14,8 +14,11 @@
 #include <string>
 #include <unordered_map>
 #include <functional>
+#include <cassert>
 
 #include "io/dl_log.h"
+#include "script/dl_script_variable.h"
+#include "script/dl_script_segment.h"
 
 struct string_hash
 {
@@ -27,46 +30,14 @@ struct string_hash
 	std::size_t operator()(std::string const& str) const { return hash_type{}(str); }
 };
 
-namespace dl
+namespace dl::Script
 {
 	void log_script(std::string_view str);
 
 
-class Script
+class Manager
 {
 public:
-	using Function = std::function<int(std::vector<std::string_view>)>;
-	class Variable
-	{
-	public:
-		enum class Type
-		{
-			NIL,
-			NUMBER,
-			STRING,
-			FUNCTION,
-			TABLE
-		};
-		Variable() :
-			_type{ Type::NIL },
-			_func{nullptr}
-		{}
-		~Variable(){}
-		Variable& operator=(const Variable& b)
-		{
-			_type = b._type;
-			_func = b._func;
-			return *this;
-		}
-
-		union
-		{
-			Function _func;
-		};
-		Type _type;
-	};
-	
-
 	class FunctionInfo
 	{
 	public:
@@ -76,8 +47,7 @@ public:
 		std::vector<Variable::Type> _param;
 	};
 
-
-	Script();
+	Manager();
 
 	void Call(std::string_view str);
 
@@ -85,9 +55,7 @@ public:
 
 	void RegisterFuntion(std::string_view name, Function func)
 	{
-		Variable var;
-		var._type = Variable::Type::FUNCTION;
-		var._func = func;
+		Variable var{ func };
 		_add_var(name, var);
 	}
 private:
@@ -103,7 +71,11 @@ private:
 		}
 		_allGlobalVar[std::string{ name }] = var;
 	}
-	void _call_function(std::string_view name, std::vector<std::string_view>& param)
+	void _set_var(std::string_view name, const Variable& var)
+	{
+		_allGlobalVar[std::string{ name }] = var;
+	}
+	void _call_function(std::string_view name, std::vector<Variable>& param)
 	{
 		auto iter = _allGlobalVar.find(name);
 		if (iter == _allGlobalVar.end())
@@ -112,15 +84,31 @@ private:
 			return;
 		}
 		Variable& var = iter->second;
-		if (var._type != Variable::Type::FUNCTION)
+		Function func{ var };
+		func(param);
+	}
+
+	// 执行代码库
+	void Execute(ScriptSegment& seg)
+	{
+		switch (seg._type)
 		{
-			log_err("变量不是函数：{}", name);
-			return;
+		case ScriptSegment::Type::SET_VARIABLE:
+			_set_var(seg._varName, seg._vecParam[0]);
+			break;
+		case ScriptSegment::Type::CALL_FUNCTION:
+			_call_function(seg._varName, seg._vecParam);
+			break;
+		default:
+			assert(0);
+			break;
 		}
-		var._func(param);
 	}
 };
 
-extern Script* g_script;
+}
 
+namespace dl
+{
+	extern Script::Manager* g_script;
 }

@@ -2,14 +2,14 @@
 
 
 
-namespace dl
+namespace dl::Script
 {
 void log_script(std::string_view str)
 {
 	log_msg0(str);
 }
 
-int Tss_print(const std::vector<std::string_view>& param)
+int Script_print(const std::vector<Variable>& param)
 {
 	if (param.size() < 2)
 		return -1;
@@ -17,12 +17,12 @@ int Tss_print(const std::vector<std::string_view>& param)
 	return 0;
 }
 
-Script::Script()
+Manager::Manager()
 {
-	RegisterFuntion("print", Tss_print);
+	RegisterFuntion("print", Script_print);
 }
 
-void Script::Call(std::string_view str)
+void Manager::Call(std::string_view str)
 {
 	constexpr bool SHOW_LOG = true;
 	if (SHOW_LOG)
@@ -52,12 +52,17 @@ void Script::Call(std::string_view str)
 		if (SHOW_LOG)
 		{
 			log_test("单行完成，词数量 {}", vec_word.size());
-			for (auto& iter : vec_word)
+		}
+		std::vector<Variable> vec_var;
+		for (auto& iter : vec_word)
+		{
+			if (SHOW_LOG)
 			{
 				log_test("{}", iter);
 			}
-			_call_function(vec_word[0], vec_word);
+			vec_var.push_back(iter);
 		}
+		_call_function(vec_word[0], vec_var);
 		++end;
 		};
 
@@ -144,10 +149,13 @@ void Script::Call(std::string_view str)
 	}
 }
 
-void Script::Test()
+void Manager::Test()
 {
 	Call(R"(
-	print "hello lve!")"
+	print "hello lve!"
+	x = 1
+	print x
+)"
 	);
 }
 
