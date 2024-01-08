@@ -1,7 +1,8 @@
 #include "dl_audio.h"
 
-#include <al/al.h>
-#include <al/alc.h>
+#define AL_LIBTYPE_STATIC
+#include <AL/al.h>
+#include <AL/alc.h>
 
 #include "dl_range.h"
 #include "base/dl_string.h"

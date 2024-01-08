@@ -52,7 +52,6 @@ struct CharImage
 	float _bearingX;		//! 左侧离 对齐点的距离
 	float _bearingY;		//! 顶部到 基线的距离
 	float _advance;			//! 水平步进
-	//float _lineSpacing;		//! 行间距（和face全局相关）
 	~CharImage()
 	{
 		delete _image;

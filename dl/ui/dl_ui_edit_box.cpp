@@ -13,6 +13,8 @@ void EditBox::_init()
 	_colCursor = ColorDef::RED;
 	_colSelect = ColorDef::BLUE;
 
+	_timerCursor.Set(0.5, true);
+
 	_panel->SetAutoRun(false);
 	_panel->SetAutoCoor(false);
 
@@ -20,8 +22,8 @@ void EditBox::_init()
 	_txt->GetCoor()->SetParent(_panel->GetCoor());
 
 	_sprCursor = g_factory->CreateSpriteDefault(_colCursor);
-	_sprCursor->SetQuad(createQuad(toPosition( 1.0f, _txt->GetFontSize()), false));
-	_sprCursor->SetCoor(_panel->GetCoor());
+	_sprCursor->SetQuad(createQuad(toPosition(1.0f, _txt->GetFontSize()), false));
+	_sprCursor->AddCoor()->SetParent(_panel->GetCoor());
 
 		
 	SetOrder(Z_DEFAULT_UI);
@@ -30,8 +32,35 @@ void EditBox::_init()
 void EditBox::_on_char(char32_t ch)
 {
 	log_test0(CodeCvt::Utf32ToUtf8(std::u32string{ ch }));
-	_str.push_back(ch);
+
+	_str.insert(_iCursor, 1, ch);
+	++_iCursor;
+
 	_refresh_txt();
+	_refresh_cursor();
+	_refresh_select();
+}
+
+void EditBox::_on_backspace()
+{
+	if (_str.empty())
+		return;
+	if (_iBeg == _iEnd)
+	{
+		if (_iCursor > 0)
+		{
+			_str.erase(_iCursor - 1, 1);
+			--_iCursor;
+		}
+	}
+	else
+	{
+		_delete_select();
+	}
+
+	_refresh_txt();
+	_refresh_cursor();
+	_refresh_select();
 }
 
 void EditBox::SetFocus(bool focus)
@@ -62,14 +91,6 @@ bool EditBox::IsFocus()
 	return g_ui->GetFocusEditBox() == this;
 }
 
-void EditBox::_on_backspace()
-{
-	if (_str.empty())
-		return;
-	_str.pop_back();
-	_refresh_txt();
-}
-
 void EditBox::SetSingleLine(bool single_line)
 {
 	if (_bSingleLine == single_line)
@@ -78,7 +99,7 @@ void EditBox::SetSingleLine(bool single_line)
 	{
 		if (Any::Equal(_str, '\n'))
 		{
-			log_warn("多行输入框变为单行，存在换行符！");
+			log_warn0("多行输入框变为单行，存在换行符！");
 		}
 	}
 	else
@@ -155,6 +176,18 @@ void EditBox::_limit_range()
 		_iBeg = _str.size();
 	if (_iEnd > _str.size())
 		_iEnd = _str.size();
+}
+
+void EditBox::_delete_select()
+{
+	if (_iBeg == _iEnd)
+		return;
+	size_t i_min = std::min(_iBeg, _iEnd);
+	size_t i_max = std::max(_iBeg, _iEnd);
+	_str.erase(_str.begin() + i_min, _str.begin() + i_max);
+	_iCursor = i_min;
+	_iBeg = _iCursor;
+	_iEnd = _iCursor;
 }
 
 }

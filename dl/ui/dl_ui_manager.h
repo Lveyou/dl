@@ -40,7 +40,8 @@ class Manager
 public:
 	Manager() :
 		_bHide{ false },
-		_sizeStandard{}
+		_sizeStandard{},
+		_edtFocus{ nullptr }
 	{
 		//根面板
 		_panelRoot = new Panel;

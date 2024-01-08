@@ -6,18 +6,20 @@
 * @version	1.0
 * @author	lveyou
 * @date		24-01-03
+* 
+* @note		默认值：1s，false
 */
 #pragma once
 
 namespace dl
 {
 //! 计时器，t秒触发一次
-class TimerT
+class TimerRegular
 {
 public:
-	Timer() : _cur(0), _max(1.0) {};
-	Timer(FloatTime max) : _cur(0), _max(max) {};
-	~Timer() {};
+	TimerRegular() : _cur(0), _max(1.0) {};
+	TimerRegular(FloatTime max) : _cur(0), _max(max) {};
+	~TimerRegular() {};
 
 	/**
 	* @brief 计时，如果到了时间则返回true，且重新计时。
@@ -46,13 +48,16 @@ private:
 class TimerReverse
 {
 public:
+	TimerReverse()
+	{
+		Set(1.0, false);
+	}
 	TimerReverse(float t, bool yes = false)
 	{
-		_t = t;
-		Set(yes);
+		Set(t, yes);
 	}
 
-	bool Run(real dt)
+	bool Run(FloatTime dt)
 	{
 		_cur += dt;
 		if (_cur < _t)
@@ -64,8 +69,9 @@ public:
 		return false;
 	}
 
-	void Set(bool yes = false)
+	void Set(FloatTime t, bool yes = false)
 	{
+		_t = t;
 		_cur = yes ? _t : 0;
 	}
 private:

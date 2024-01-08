@@ -181,15 +181,15 @@ inline void log_damage0(std::string_view str)  { log(str); }
 
 void log_err0(const std::exception& e);
 
-#define log_(str, ...) log(fmt::format(str, __VA_ARGS__))
-#define log_pause(str, ...) log_pause0(fmt::format(str, __VA_ARGS__))
-#define log_test(str, ...) log_test0(fmt::format(str, __VA_ARGS__))
-#define log_info(str, ...) log_info0(fmt::format(str, __VA_ARGS__))
-#define log_msg(str, ...) log_msg0(fmt::format(str, __VA_ARGS__))
-#define log_notice(str, ...) log_notice0(fmt::format(str, __VA_ARGS__))
-#define log_warn(str, ...) log_warn0(fmt::format(str, __VA_ARGS__))
-#define log_err(str, ...) log_err0(fmt::format(str, __VA_ARGS__))
-#define log_damage(str, ...) log_damage0(fmt::format(str, __VA_ARGS__))
+#define log_(...) log(fmt::format(__VA_ARGS__))
+#define log_pause(...) log_pause0(fmt::format(__VA_ARGS__))
+#define log_test(...) log_test0(fmt::format(__VA_ARGS__))
+#define log_info(...) log_info0(fmt::format(__VA_ARGS__))
+#define log_msg(...) log_msg0(fmt::format(__VA_ARGS__))
+#define log_notice(...) log_notice0(fmt::format(__VA_ARGS__))
+#define log_warn(...) log_warn0(fmt::format(__VA_ARGS__))
+#define log_err(...) log_err0(fmt::format(__VA_ARGS__))
+#define log_damage(...) log_damage0(fmt::format(__VA_ARGS__))
 #endif
 
 
