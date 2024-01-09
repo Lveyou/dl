@@ -143,7 +143,7 @@ void Manager::Call(std::string_view str)
 		}
 	}
 
-	if (SHOW_LOG)
+1	if (SHOW_LOG)
 	{
 		log_test("{:=^32}", "词法分析完成");
 	}

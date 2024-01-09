@@ -11,6 +11,8 @@
 */
 #pragma once
 
+#include <variant>
+
 #include "io/dl_log.h"
 
 namespace dl::Script
@@ -48,7 +50,7 @@ public:
 
 	Variable() :
 		_type{ Type::NIL },
-		_func{ nullptr }
+		_val{ 0 }
 	{}
 	~Variable() {}
 	Variable& operator=(const Variable& b)
@@ -62,11 +64,11 @@ public:
 	}
 	Variable(std::string_view str) :
 		_type{ Type::STRING },
-		_str{ str }
+		_val{ std::string{str} }
 	{}
 	Variable(Function func) :
 		_type{ Type::FUNCTION },
-		_func{ func }
+		_val{ func }
 	{}
 
 	operator std::string_view() const
@@ -76,7 +78,7 @@ public:
 			log_err("类型不是字符串，当前为{}！", to_string(_type));
 			return {};
 		}
-		return _str;
+		return std::get<std::string>(_val);
 	}
 	operator Function() const
 	{
@@ -85,14 +87,10 @@ public:
 			log_err("类型不是函数，当前为{}！", to_string(_type));
 			return {};
 		}
-		return _func;
+		return std::get<Function>(_val);
 	}
 private:
-	union
-	{
-		Function _func;
-		std::string _str;
-	};
+	std::variant<int, std::string, Function> _val;
 	Type _type;
 
 	void _copy(const Variable& b)
@@ -105,10 +103,10 @@ private:
 		case dl::Script::Variable::Type::NUMBER:
 			break;
 		case dl::Script::Variable::Type::STRING:
-			_str = b._str;
+			_val = b._val;
 			break;
 		case dl::Script::Variable::Type::FUNCTION:
-			_func = b._func;
+			_val = b._val;
 			break;
 		case dl::Script::Variable::Type::TABLE:
 			break;
