@@ -12,3 +12,4 @@
 #pragma once
 
 #include "io/dl_log.h"
+#include "io/dl_qr.h"

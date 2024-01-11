@@ -6,7 +6,7 @@ add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:utf-8>")
 # 禁用windows min max宏
 add_definitions(-DNOMINMAX)
 
-# 将源代码添加到此项目的可执行文件。
+# dl源文件
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/base SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/io SRC_LIST)
@@ -19,6 +19,12 @@ aux_source_directory(${CMAKE_SOURCE_DIR}/dl/misc SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/script SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/system SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/tool SRC_LIST)
+# 第三方库源文件
+list(APPEND SRC_LIST ${CMAKE_SOURCE_DIR}/third/qrcodegen/qrcodegen.cpp)
+
+foreach(var ${SRC_LIST})
+    message("${var}")
+endforeach()
 add_library (${PROJECT_NAME} ${SRC_LIST})
 
 # 自包含头文件
@@ -60,6 +66,8 @@ include_directories(${Vulkan_INCLUDE_DIRS})
 target_link_libraries(${PROJECT_NAME} PRIVATE ${Vulkan_LIBRARIES})
 # stb_image
 include_directories(${CMAKE_SOURCE_DIR}/third/stb_image)
+# qrcodegen
+include_directories(${CMAKE_SOURCE_DIR}/third/qrcodegen)
 # iconv
 if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 include_directories(${CMAKE_SOURCE_DIR}/third/libiconv/include)

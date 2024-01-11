@@ -64,6 +64,8 @@ void Init()
 
 	//base->txt->SetString(str);
 
+	QR::Encode("hhhhhhhhhhh");
+
 	g_uiMain = new UIMain;
 
 
