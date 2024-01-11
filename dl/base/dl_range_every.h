@@ -19,6 +19,40 @@
 namespace dl::Every
 {
 /**
+* @brief 加
+*/
+template<typename C, typename T>
+void Add(C& c, const T& v)
+{
+	for (auto& iter : c)
+		iter += v;
+}
+template<typename C, typename T>
+[[nodiscard]]
+C Add(const C& c, const T& v)
+{
+	C ret = c;
+	Add(ret, v);
+	return ret;
+}
+/**
+* @brief 减
+*/
+template<typename C, typename T>
+void Sub(C& c, const T& v)
+{
+	for (auto& iter : c)
+		iter -= v;
+}
+template<typename C, typename T>
+[[nodiscard]]
+C Sub(const C& c, const T& v)
+{
+	C ret = c;
+	Sub(ret, v);
+	return ret;
+}
+/**
 * @brief 乘
 */
 template<typename C, typename T>

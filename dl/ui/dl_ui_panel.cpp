@@ -246,7 +246,7 @@ void Panel::_refresh_size(const Size& size)
 		{
 			if (Every::Zero(spr->GetSize()))
 			{
-				spr->SetMode(size, spr->GetMode());
+				spr->SetMode(toPosition(size), spr->GetMode());
 			}
 		}
 	}

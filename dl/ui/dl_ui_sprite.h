@@ -38,7 +38,7 @@ public:
 	* @param[in] mode 模式
 	* @note size为0表示窗口大小
 	*/
-	static Sprite* Create(gcSprite spr, const Size& size, Mode mode)
+	static Sprite* Create(gcSprite spr, const Position& size, Mode mode)
 	{
 		Sprite* ret = new Sprite; 
 		if (!spr->IsOwnCoor())
@@ -53,7 +53,7 @@ public:
 	}
 	static Sprite* Create(gcSprite spr)
 	{
-		return Create(spr, toSize(spr->GetSize()), Mode::STATIC);
+		return Create(spr, spr->GetSize(), Mode::STATIC);
 	}
 
 	void Render()
@@ -74,11 +74,12 @@ public:
 
 	Coor* GetCoor() { return _spr->GetCoor(); }
 
-	void SetMode(const Size& size, Mode mode);
+	void SetMode(const Position& size, Mode mode);
 
 	Mode GetMode() { return _mode; }
-	Size GetSize() { return _size; }
+	Position GetSize() { return _size; }
 
+	void SetElementData(const Align::Direction2& hv);
 	Components* GetCpt() { return &_cpt; }
 private:
 	Sprite():
@@ -88,7 +89,7 @@ private:
 	}
 
 	gcSprite _spr;
-	Size _size;
+	Position _size;
 	Mode _mode;
 
 

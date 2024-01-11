@@ -21,6 +21,7 @@
 #include "ui_text.h"
 #include "ui_sprite.h"
 #include "ui_audio.h"
+#include "math/dl_align.h"
 using namespace dl;
 
 class UIMain
@@ -54,6 +55,19 @@ public:
 			_panel->Add(btn);
 		}
 
+		{
+			// 二维码
+			Image* img = QR::EncodeString("https://gitee.com/lveyou/dl");
+			g_factory->RegisterSprite("qr", img);
+			delete img;
+
+			gcSprite spr = g_factory->CreateSprite("qr");
+			UI::Sprite* ui_spr = UI::Sprite::Create(spr,
+				spr->GetSize() * 2.0f,
+				UI::Sprite::Mode::STATIC);
+			ui_spr->SetElementData(Align::CC);
+			_panel->Add(ui_spr);
+		}
 		//
 		_debugInfo = Tool::DebugInfo::Create();
 		_ruler = Tool::Ruler::Create();

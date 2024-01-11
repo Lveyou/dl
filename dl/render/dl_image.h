@@ -30,7 +30,7 @@ using Image = Vector2<uint32_t>;
 * @brief 创建图像
 * @param[in] size 大小
 * @param[in] color 颜色
-* @retval 用户需要使用delete释放获得的指针，除非失败返回了nullptr
+* @retval 用户需要使用delete释放获得的指针，不会返回失败
 */
 Image* createImage(const Size& size, const Color& col);
 /**

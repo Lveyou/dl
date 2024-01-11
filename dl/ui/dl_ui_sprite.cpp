@@ -5,12 +5,12 @@
 namespace dl::UI
 {
 
-void Sprite::SetMode(const Size& size, Mode mode)
+void Sprite::SetMode(const Position& size, Mode mode)
 {
 	_size = size;
 	_mode = mode;
 
-	Size real_size = Every::Zero(_size) ? g_system->GetWindowSize() : _size;
+	Position real_size = Every::Zero(_size) ? toPosition(g_system->GetWindowSize()) : _size;
 
 
 	switch (_mode)
@@ -34,7 +34,18 @@ void Sprite::SetMode(const Size& size, Mode mode)
 		break;
 	}
 	_cptElemData._hv = Align::LT;
-	_cptElemData._size = toPosition(real_size);
+	_cptElemData._size = real_size;
+}
+
+void Sprite::SetElementData(const Align::Direction2& hv)
+{
+	_cptElemData._size = _size;
+	_cptElemData._anchor = {};
+	_cptElemData._hv = hv;
+
+	//在组内则更新位置
+	//if (_panel)
+	//	_panel->OnChangeElementData(&_cpt);
 }
 
 }

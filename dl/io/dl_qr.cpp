@@ -3,28 +3,29 @@
 #include <qrcodegen.hpp>
 
 #include <iostream>
+#include "base/dl_color.h"
 
 namespace dl::QR
 {
 	using namespace qrcodegen;
-	// Prints the given QrCode object to the console.
-	void printQr(const QrCode& qr) {
-		int border = 4;
-		for (int y = -border; y < qr.getSize() + border; y++) {
-			for (int x = -border; x < qr.getSize() + border; x++) {
-				std::cout << (qr.getModule(x, y) ? "##" : "  ");
-			}
-			std::cout << std::endl;
-		}
-		std::cout << std::endl;
-	}
 
-	void Encode(std::string_view str)
+	Image* EncodeString(std::string_view str, dl::QR::Ecc ecc)
 	{
-		const QrCode& qr = QrCode::encodeText("314159265358979323846264338327950288419716939937510",
-			QrCode::Ecc::MEDIUM);
+		const QrCode& qr = QrCode::encodeText(str.data(), (QrCode::Ecc)ecc);
 
-		printQr(qr);
+		Image* ret = createImage(fillSize<2>(qr.getSize()), ColorDef::WHITE);
+		
+		for (size_t y = 0; y < qr.getSize(); ++y)
+		{
+			for (size_t x = 0; x < qr.getSize(); ++x)
+			{
+				if (qr.getModule(x, y))
+					ret->Set(y, x, 0xff000000);
+				else
+					ret->Set(y, x, 0xffffffff);
+			}
+		}
+		return ret;
 	}
 	
 }

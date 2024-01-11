@@ -94,11 +94,18 @@ public:
 		return _ptrLine[j][i];
 	}*/
 
-	const T& Get(std::size_t j, std::size_t i) const
+	const T& Get(size_t j, size_t i) const
 	{
 		assert(j < _ptrLine.size());
 		assert(i < _w);
 		return _ptrLine[j][i];
+	}
+
+	void Set(size_t j, size_t i, const T& v)
+	{
+		assert(j < _ptrLine.size());
+		assert(i < _w);
+		_ptrLine[j][i] = v;
 	}
 
 	/**

@@ -1,20 +1,30 @@
 /**
 * @file		dl_qr.h
-* @brief	¶şÎ¬ÂëÏà¹Ø
+* @brief	äºŒç»´ç ç›¸å…³
 *
 *
 * @version	1.0
 * @author	lveyou
 * @date		24-01-11
 *
-* @note		Ö»Ö§³ÖÉú³É
+* @note		åªæ”¯æŒç”Ÿæˆ
 */
 #pragma once
 
 #include <string_view>
 
+#include "render/dl_image.h"
+
 namespace dl::QR
 {
-	void Encode(std::string_view str);
+	//! çº é”™ç­‰çº§
+	enum class Ecc
+	{
+		LOW = 0,  // The QR Code can tolerate about  7% erroneous codewords
+		MEDIUM,  // The QR Code can tolerate about 15% erroneous codewords
+		QUARTILE,  // The QR Code can tolerate about 25% erroneous codewords
+		HIGH,  // The QR Code can tolerate about 30% erroneous codewords
+	};
+	Image* EncodeString(std::string_view str, Ecc ecc = Ecc::LOW);
 }
 
