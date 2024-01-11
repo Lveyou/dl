@@ -34,8 +34,15 @@ bool Get(const json& j, const std::string& name, T& t)
 	auto iter = j.find(name);
 	if (iter == j.end())
 		return false;
-	t = *iter;
-	return true;
+	try
+	{
+		t = *iter;
+		return true;
+	}
+	catch (nlohmann::detail::exception& e)
+	{
+	}
+	return false;
 }
 
 
