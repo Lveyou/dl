@@ -153,15 +153,15 @@ void log(std::string_view str, const std::source_location location = std::source
 
 void log_err0(const std::exception& e, const std::source_location location = std::source_location::current());
 
-#define log_(str, ...) log(fmt::format(str, __VA_ARGS__), std::source_location::current())
-#define log_pause(str, ...) log_pause0(fmt::format(str, __VA_ARGS__), std::source_location::current())
-#define log_test(str, ...) log_test0(fmt::format(str, __VA_ARGS__), std::source_location::current())
-#define log_info(str, ...) log_info0(fmt::format(str, __VA_ARGS__), std::source_location::current())
-#define log_msg(str, ...) log_msg0(fmt::format(str, __VA_ARGS__), std::source_location::current())
-#define log_notice(str, ...) log_notice0(fmt::format(str, __VA_ARGS__), std::source_location::current())
-#define log_warn(str, ...) log_warn0(fmt::format(str, __VA_ARGS__), std::source_location::current())
-#define log_err(str, ...) log_err0(fmt::format(str, __VA_ARGS__), std::source_location::current())
-#define log_damage(str, ...) log_damage0(fmt::format(str, __VA_ARGS__), std::source_location::current())
+#define log_(...) log(fmt::format(__VA_ARGS__), std::source_location::current())
+#define log_pause(...) log_pause0(fmt::format(__VA_ARGS__), std::source_location::current())
+#define log_test(...) log_test0(fmt::format(__VA_ARGS__), std::source_location::current())
+#define log_info(...) log_info0(fmt::format(__VA_ARGS__), std::source_location::current())
+#define log_msg(...) log_msg0(fmt::format(__VA_ARGS__), std::source_location::current())
+#define log_notice(...) log_notice0(fmt::format(__VA_ARGS__), std::source_location::current())
+#define log_warn(...) log_warn0(fmt::format(__VA_ARGS__), std::source_location::current())
+#define log_err(...) log_err0(fmt::format(__VA_ARGS__), std::source_location::current())
+#define log_damage(...) log_damage0(fmt::format(__VA_ARGS__), std::source_location::current())
 
 #endif
 

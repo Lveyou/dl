@@ -78,11 +78,6 @@ target_link_libraries(${PROJECT_NAME} PRIVATE vorbisfile)
 # flac
 target_link_libraries(${PROJECT_NAME} PRIVATE FLAC++)
 # openal
-
-#set(LIBTYPE STATIC)
-#add_definitions(-DLIBTYPE=STATIC)
-#add_definitions(-DAL_LIBTYPE_STATIC)
-#include_directories(${CMAKE_SOURCE_DIR}/third/openal-soft/include)
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenAL)
 # ode
 if (CMAKE_SYSTEM_NAME MATCHES "Windows")
