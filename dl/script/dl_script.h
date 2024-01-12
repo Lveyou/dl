@@ -89,15 +89,37 @@ private:
 	}
 
 	// 执行代码库
-	void Execute(ScriptSegment& seg)
+	void Execute(Segment& seg)
 	{
 		switch (seg._type)
 		{
-		case ScriptSegment::Type::SET_VARIABLE:
+		case Segment::Type::SET_VARIABLE:
 			_set_var(seg._varName, seg._vecParam[0]);
 			break;
-		case ScriptSegment::Type::CALL_FUNCTION:
-			_call_function(seg._varName, seg._vecParam);
+		case Segment::Type::CALL_FUNCTION:
+		{
+			// 变量转换
+			std::vector<Variable> vec_param;
+			for (Variable& var : seg._vecParam)
+			{
+				if (var.GetType() == Variable::Type::VAR_LOCAL)
+				{
+					auto iter = _allGlobalVar.find(var.GetString());
+					if (iter != _allGlobalVar.end())
+					{
+						vec_param.push_back(iter->second);
+					}
+					else
+					{
+						log_err("不存在的局部变量：{}", var.GetString());
+						vec_param.push_back({});
+					}
+				}
+				else
+					vec_param.push_back(var);
+			}
+			_call_function(seg._varName, vec_param);
+		}
 			break;
 		default:
 			assert(0);

@@ -28,7 +28,8 @@ public:
 		NUMBER,
 		STRING,
 		FUNCTION,
-		TABLE
+		TABLE,
+		VAR_LOCAL
 	};
 	std::string_view to_string(Type type) const
 	{
@@ -45,6 +46,7 @@ public:
 		case Type::TABLE:
 			return "table";
 		}
+		assert(0);
 		return "error";
 	}
 
@@ -70,6 +72,10 @@ public:
 		_type{ Type::FUNCTION },
 		_val{ func }
 	{}
+	Variable(int tag, std::string_view str) :
+		_type{ Type::VAR_LOCAL },
+		_val{ std::string{str} }
+	{}
 
 	operator std::string_view() const
 	{
@@ -89,6 +95,34 @@ public:
 		}
 		return std::get<Function>(_val);
 	}
+
+	Type GetType() const
+	{
+		return _type;
+	}
+
+	std::string GetString() const
+	{
+		switch (_type)
+		{
+		case dl::Script::Variable::Type::NIL:
+			return "nil";
+		case dl::Script::Variable::Type::NUMBER:
+			return "12345";
+		case dl::Script::Variable::Type::STRING:
+		case dl::Script::Variable::Type::VAR_LOCAL:
+			return std::get<std::string>(_val);
+		case dl::Script::Variable::Type::FUNCTION:
+			//Function func = std::get<Function>(_val);
+			return "function_xx";
+		case dl::Script::Variable::Type::TABLE:
+			return "table_xx";
+		default:
+			break;
+		}
+		assert(0);
+		return "error";
+	}
 private:
 	std::variant<int, std::string, Function> _val;
 	Type _type;
@@ -96,23 +130,7 @@ private:
 	void _copy(const Variable& b)
 	{
 		_type = b._type;
-		switch (_type)
-		{
-		case dl::Script::Variable::Type::NIL:
-			break;
-		case dl::Script::Variable::Type::NUMBER:
-			break;
-		case dl::Script::Variable::Type::STRING:
-			_val = b._val;
-			break;
-		case dl::Script::Variable::Type::FUNCTION:
-			_val = b._val;
-			break;
-		case dl::Script::Variable::Type::TABLE:
-			break;
-		default:
-			break;
-		}
+		_val = b._val;
 	}
 };
 

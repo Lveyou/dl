@@ -16,7 +16,7 @@
 namespace dl::Script
 {
 
-struct ScriptSegment
+struct Segment
 {
 	enum class Type
 	{

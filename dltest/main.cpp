@@ -68,7 +68,9 @@ void Init()
 
 
 
-	g_script->Test();
+	//g_script->Test();
+	std::string str = File::GetString("script/test.txt");
+	g_script->Call(str);
 }
 
 void Run()

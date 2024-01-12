@@ -83,6 +83,12 @@ std::ifstream Get(std::string_view path_name, bool is_binary = true);
 bool ConvertMb2U8(std::string_view path_name, std::string_view out);
 
 /**
+* @brief 按文本读文件
+* @param[in] path_name 路径名称
+*/
+std::string GetString(std::string_view path_name);
+
+/**
 * @brief 返回文件内存
 * @param[in] path_name 路径名称
 * @retval 需要手动释放内存

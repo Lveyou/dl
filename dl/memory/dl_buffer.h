@@ -21,9 +21,6 @@ namespace dl
 using Buffer = std::vector<std::byte>;
 using BufferView = std::span<std::byte>;
 
-//! Buffer构造string，不一定是合法的字符串
-std::string CreateString(BufferView buf);
-
 //! 创建buffer
 inline BufferView CreateBufferView(std::string_view str)
 {

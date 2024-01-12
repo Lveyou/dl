@@ -604,4 +604,16 @@ uint32_t File::GetCrc32(std::string_view path_name)
 	return 0;
 }
 
+std::string GetString(std::string_view path_name)
+{
+	std::ifstream ifs = Get(path_name, false);
+	if (!ifs.is_open())
+	{
+		return {};
+	}
+	std::stringstream buffer;
+	buffer << ifs.rdbuf();
+	return buffer.str();
+}
+
 }

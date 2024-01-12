@@ -11,9 +11,9 @@ void log_script(std::string_view str)
 
 int Script_print(const std::vector<Variable>& param)
 {
-	if (param.size() < 2)
+	if (param.size() < 1)
 		return -1;
-	log_script(param[1]);
+	log_script(param[0].GetString());
 	return 0;
 }
 
@@ -21,6 +21,24 @@ Manager::Manager()
 {
 	RegisterFuntion("print", Script_print);
 }
+
+struct Word
+{
+	enum Flag
+	{
+		NORMAL,
+		STRING,
+	};
+	Word():
+		_flag{Flag::NORMAL}
+	{}
+	Word(Flag flag, std::string_view str) :
+		_flag{ flag },
+		_str{ std::string{str} }
+	{}
+	Flag _flag;
+	std::string _str;
+};
 
 void Manager::Call(std::string_view str)
 {
@@ -30,10 +48,12 @@ void Manager::Call(std::string_view str)
 		log_test("{:=^32}", "开始执行脚本");
 		log_test("源：\n{}", str);
 	}
+	std::vector<Segment> vec_seg;
+	
 
 	std::size_t beg = 0;
 	std::size_t end = 0;
-	std::vector<std::string_view> vec_word;
+	std::vector<Word> vec_word;
 
 	enum class State
 	{
@@ -43,9 +63,21 @@ void Manager::Call(std::string_view str)
 	};
 	State state = State::FREE;
 
-	// 构造word
+	// 构造当前
 	auto fn_string = [&]() {
 		return std::string_view{ str.begin() + beg, str.begin() + end };
+		};
+	// 构造word
+	auto fn_make_word = [&](Word::Flag flag) {
+		std::string_view word = fn_string();
+		if (!word.empty())
+		{
+			if (SHOW_LOG)
+			{
+				log_test("匹配到flag{}：[{}]", (int)flag, word);
+			}
+			vec_word.push_back({ flag, word });
+		}
 		};
 	// 单行完成
 	auto fn_line = [&]() {
@@ -53,17 +85,58 @@ void Manager::Call(std::string_view str)
 		{
 			log_test("单行完成，词数量 {}", vec_word.size());
 		}
+		if (vec_word.empty())
+		{
+			log_warn("空行！");
+			return;
+		}
 		std::vector<Variable> vec_var;
-		for (auto& iter : vec_word)
+		for (Word& word : vec_word)
 		{
 			if (SHOW_LOG)
 			{
-				log_test("{}", iter);
+				log_test("{}: {}", (int)word._flag, word._str);
 			}
-			vec_var.push_back(iter);
+			if (word._flag == Word::STRING)
+				vec_var.push_back({ word._str });
+			else
+			{
+				vec_var.push_back({ 0, word._str });
+			}
 		}
-		_call_function(vec_word[0], vec_var);
-		++end;
+		vec_seg.push_back({});
+		Segment& seg = vec_seg.back();
+
+		// 首字
+		std::string_view word0 = vec_word[0]._str;
+		if (word0.empty())
+		{
+			log_warn("首字为空！");
+			return;
+		}
+		//
+		if (word0[0] == '_')
+		{// 局部变量
+			seg._type = Segment::Type::SET_VARIABLE;
+			seg._varName = vec_word[0]._str;
+			seg._vecParam = { vec_var.begin() + 1, vec_var.end() };
+		}
+		else
+		{
+			auto iter = _allGlobalVar.find(word0);
+			if (iter == _allGlobalVar.end())
+			{
+
+			}
+			else
+			{
+				Variable& var = iter->second;
+				seg._type = Segment::Type::CALL_FUNCTION;
+				seg._varName = vec_word[0]._str;
+				seg._vecParam = { vec_var.begin() + 1, vec_var.end() };
+			}
+		}
+		vec_word.clear();
 		};
 
 	while (true)
@@ -87,21 +160,13 @@ void Manager::Call(std::string_view str)
 		break;
 		case State::NORMAL:
 		{
-			if (ch == ' ' || ch == '\t')
+			if (ch == ' ' || ch == '\t' || ch == '\n')
 			{
-				std::string_view word = fn_string();
-				if (SHOW_LOG)
-				{
-					log_test("匹配到word：[{}]", word);
-				}
-				vec_word.push_back(word);
-				
+				fn_make_word(Word::Flag::NORMAL);
+				if(ch == '\n')
+					fn_line(); // 解析单行
 				++end;
 				beg = end;
-			}
-			else if (ch == '\n')
-			{
-				fn_line();
 			}
 			else if (ch == '\'' || ch == '\"')
 			{
@@ -117,12 +182,7 @@ void Manager::Call(std::string_view str)
 		{
 			if (ch == '\'' || ch == '\"')
 			{
-				std::string_view word = fn_string();
-				if (SHOW_LOG)
-				{
-					log_test("匹配到string：\"{}\"", word);
-				}
-				vec_word.push_back(word);
+				fn_make_word(Word::Flag::STRING);
 
 				++end;
 				beg = end; 
@@ -138,6 +198,7 @@ void Manager::Call(std::string_view str)
 
 		if (end >= str.size())
 		{
+			fn_make_word(Word::Flag::NORMAL);
 			fn_line();
 			break;
 		}
@@ -147,14 +208,18 @@ void Manager::Call(std::string_view str)
 	{
 		log_test("{:=^32}", "词法分析完成");
 	}
+	for (auto& iter : vec_seg)
+	{
+		Execute(iter);
+	}
 }
 
 void Manager::Test()
 {
 	Call(R"(
 	print "hello lve!"
-	x = 1
-	print x
+	_x = 1
+	print _x
 )"
 	);
 }

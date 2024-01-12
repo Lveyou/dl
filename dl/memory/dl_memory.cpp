@@ -5,6 +5,7 @@
 #include <lz4.h>
 
 #include "math/dl_algorithm.h"
+#include "base/dl_string.h"
 
 
 namespace dl::Memory
@@ -80,7 +81,7 @@ void TestLz4()
 	Buffer unzip = Memory::DecompressLz4(zip);
 	zip.clear();
 	zip.shrink_to_fit();
-	std::string str1 = CreateString(unzip);
+	std::string str1 = to_string(unzip);
 	unzip.clear();
 	unzip.shrink_to_fit();
 	assert(str == str1);

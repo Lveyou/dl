@@ -1,0 +1,9 @@
+print "hello dl!"
+_x = 1
+print _x
+print "xxxxx"
+print "ccccc"
+print "ssdadasdasd!"
+print "vvvvvvvvvvvvvvv"
+print "xxxxxxxxxxx"
+print "dl脚本语言"

@@ -14,6 +14,15 @@ std::string to_string(std::error_code code)
 		CodeCvt::MultiByteToUtf8(code.message()));
 }
 
+template<>
+std::string to_string<BufferView>(BufferView buf)
+{
+	std::string ret = { (char*)buf.data(), buf.size() };
+	assert(CodeCvt::Utf8::Check(ret));
+	return ret;
+}
+
+
 namespace String
 {
 std::string Sprintf(const char* format, ...)

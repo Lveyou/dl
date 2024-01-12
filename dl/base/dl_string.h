@@ -31,6 +31,7 @@
 #include "base/dl_type_def.h"
 #include "base/dl_vector2.h"
 #include "base/dl_array2.h"
+#include "memory/dl_buffer.h"
 
 namespace dl
 {
@@ -52,7 +53,7 @@ inline std::string operator+(const std::string& a, std::string_view b)
 * @note	小数默认两位
 */
 template<typename T>
-std::string to_string(const T& v)
+std::string to_string(T v)
 {
 	if constexpr (std::is_floating_point_v<T>)
 	{
@@ -82,6 +83,15 @@ std::string to_string(const std::array<T, N>& arr, std::string_view delimiter = 
 //! 错误码信息
 std::string to_string(std::error_code code);
 
+
+//! Buffer构造string，不一定是合法的字符串
+template<>
+std::string to_string<BufferView>(BufferView buf);
+template<>
+inline std::string to_string<Buffer>(Buffer buf)
+{
+	return to_string(BufferView{ buf });
+}
 
 
 /**

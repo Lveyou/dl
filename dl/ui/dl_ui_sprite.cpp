@@ -43,7 +43,7 @@ void Sprite::SetElementData(const Align::Direction2& hv)
 	_cptElemData._anchor = {};
 	_cptElemData._hv = hv;
 
-	//在组内则更新位置
+	//鍦ㄧ粍鍐呭垯鏇存柊浣嶇疆
 	//if (_panel)
 	//	_panel->OnChangeElementData(&_cpt);
 }
