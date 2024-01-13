@@ -1,0 +1,7 @@
+{
+	"path": "sound/",
+	"whitelist": [
+		"music_0",
+		"music_1"
+	]
+}

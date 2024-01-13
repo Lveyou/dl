@@ -22,14 +22,14 @@ public:
 			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
 				UI::Manager::ButtonStyle::LONG);
 			btn->SetMode(UI::ButtonMode::RADIO);
-			btn->SetString("wanwu");
+			btn->SetString("music_0");
 			panel_menu->Add(btn);
 		}
 		{
 			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
 				UI::Manager::ButtonStyle::LONG);
 			btn->SetMode(UI::ButtonMode::RADIO);
-			btn->SetString("qimeidi");
+			btn->SetString("music_1");
 			panel_menu->Add(btn);
 		}
 
@@ -38,10 +38,10 @@ public:
 		_coorRender = Coor::Create(_panelMenu->GetCoorRef());
 		_coorRender->SetPosition({ 200, 150 });
 
-		_snd = g_audio->Create("wanwu");
+		_snd = g_audio->Create("music_0");
 		if (!_snd)
 		{
-			log_err("音效创建失败：{}", "wanwu");
+			log_err("音效创建失败：{}", "music_0");
 			_snd = g_audio->CreateDefault();
 		}
 	}
@@ -74,11 +74,11 @@ public:
 			_snd->Stop();
 			if (i == 0)
 			{
-				_play_by_name("wanwu");
+				_play_by_name("music_0");
 			}
 			else if (i == 1)
 			{
-				_play_by_name("qimeidi");
+				_play_by_name("music_1");
 			}
 		}
 		_selectidx = i;

@@ -20,6 +20,7 @@
 #include <unordered_map>
 
 #include "memory/dl_memory_pool.h"
+#include "io/dl_json.h"
 
 namespace dl
 {
@@ -78,6 +79,22 @@ class Audio
 public:
 	Audio();
 	/**
+	* @brief 初始化配置
+	* @param[in] path_name json文件路径
+	*/
+	void Init(std::string_view path_name)
+	{
+		json j = Json::Parse(path_name);
+		if (j.is_null())
+			return;
+
+		std::string path;
+		if (Json::Get(j, "path", path))
+			SetPath(path);
+
+		Json::Get(j, "whitelist", _vecWhitelist);
+	}
+	/**
 	* @brief 设置资源路径（不设置则不会加载）
 	* @param[in] path 路径
 	*/
@@ -85,6 +102,15 @@ public:
 	{
 		_bSetPath = true;
 		_strPath = path;
+	}
+	/**
+	* @brief 设置加载白名单
+	* @param[in] vec_load 资源名，例如 music.intro
+	* @note 白名单为空时，加载所有
+	*/
+	void SetWhitelist(const std::vector<std::string>& vec_load)
+	{
+		_vecWhitelist = vec_load;
 	}
 	/**
 	* @brief 加载一个音效
@@ -113,6 +139,7 @@ private:
 	AudioImp* _imp;
 	bool _bSetPath;
 	std::string _strPath;
+	std::vector<std::string> _vecWhitelist;
 	//name -> buffer下标
 	std::unordered_map<std::string, size_t> _mapName2Buffer;
 };

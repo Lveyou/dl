@@ -254,10 +254,14 @@ void Audio::_load()
 	std::vector<std::string> mul_file;
 	File::GetPathFileAll(_strPath, mul_file, ".(wav|ogg|flac)$");
 
+	bool load_all = _vecWhitelist.empty();
 	for (std::string& path_name : mul_file)
 	{
 		std::string name = String::GetResName(_strPath, path_name);
-		g_audio->Load(name, path_name);
+		if (load_all || Any::Equal(_vecWhitelist, name))
+			g_audio->Load(name, path_name);
+		else
+			log_msg("跳过加载一个音效（未在白名单内）：{}", name);
 	}
 }
 
