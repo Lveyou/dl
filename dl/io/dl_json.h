@@ -39,7 +39,7 @@ bool Get(const json& j, const std::string& name, T& t)
 		t = *iter;
 		return true;
 	}
-	catch (nlohmann::detail::exception& e)
+	catch (nlohmann::detail::exception&)
 	{
 	}
 	return false;

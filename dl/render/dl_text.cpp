@@ -44,7 +44,7 @@ void Text::SetFontSize(unsigned size)
 	if (_fontSize[TextParam::NORMAL] == size)
 		return;
 	_fontSize[TextParam::NORMAL] = size;
-	_fontSizeReal[TextParam::NORMAL] = size / _coor->GetScale()[0];
+	_fontSizeReal[TextParam::NORMAL] = (unsigned)(size / _coor->GetScale()[0]);
 
 	_refresh_string();
 }
@@ -53,7 +53,7 @@ void Text::SetFontSize(unsigned size)
 void Text::SetOutline(unsigned outline, const Color& color)
 {
 	_fontSize[TextParam::OUTLINE] = outline;
-	_fontSizeReal[TextParam::OUTLINE] = outline / _coor->GetScale()[0];
+	_fontSizeReal[TextParam::OUTLINE] = (unsigned)(outline / _coor->GetScale()[0]);
 	_col[TextParam::OUTLINE] = color;
 
 	_refresh_string();
@@ -63,7 +63,7 @@ void Text::SetOutline(unsigned outline, const Color& color)
 void Text::SetShadow(unsigned shadow, const Color& color /*= ColorDef::BLACK*/)
 {
 	_fontSize[TextParam::SHADOW] = shadow;
-	_fontSizeReal[TextParam::SHADOW] = shadow / _coor->GetScale()[0];
+	_fontSizeReal[TextParam::SHADOW] = (unsigned)(shadow / _coor->GetScale()[0]);
 	_col[TextParam::SHADOW] = color;
 
 	_refresh_string();
@@ -186,8 +186,8 @@ void Text::_refresh_string()
 		{
 			TextNode node;
 			node._ch = ch;
-			node._lineH = size;
-			node._ascent = size;
+			node._lineH = (Float)size;
+			node._ascent = (Float)size;
 			node._advance = (Float)(size / 2);
 			_allNode.push_back(node);
 			return;
@@ -196,8 +196,8 @@ void Text::_refresh_string()
 		{//此处advance为几个字体宽度
 			TextNode node;
 			node._ch = ch;
-			node._lineH = size;
-			node._ascent = size;
+			node._lineH = (Float)size;
+			node._ascent = (Float)size;
 			node._advance = 2;
 			_allNode.push_back(node);
 			return;
@@ -206,8 +206,8 @@ void Text::_refresh_string()
 		{
 			TextNode node;
 			node._ch = ch;
-			node._lineH = size;
-			node._ascent = size;
+			node._lineH = (Float)size;
+			node._ascent = (Float)size;
 			node._advance = 0;
 			_allNode.push_back(node);
 			return;
@@ -326,9 +326,9 @@ void Text::_refresh_string()
 						if (str_flag[0] == L'f')
 						{
 							cur_font_id = _fontId;
-							cur_font_size = _fontId;
-							cur_font_ouline = _fontId;
-							cur_font_shadow = _fontId;
+							cur_font_size = _fontSizeReal[TextParam::NORMAL];
+							cur_font_ouline = _fontSizeReal[TextParam::OUTLINE];
+							cur_font_shadow = _fontSizeReal[TextParam::SHADOW];
 						}
 						else if (str_flag[0] == L'c')
 						{
@@ -377,11 +377,11 @@ void Text::_refresh_string()
 								split_no_empty(str_flag, L'_', vec);
 
 								if (vec.size() > 1)
-									cur_font_size = stoi(vec[1]) * s;
+									cur_font_size = (unsigned)(stoi(vec[1]) * s);
 								if (vec.size() > 2)
-									cur_font_ouline = stoi(vec[2]) * s;
+									cur_font_ouline = (unsigned)(stoi(vec[2]) * s);
 								if (vec.size() > 3)
-									cur_font_shadow = stoi(vec[3]) * s;
+									cur_font_shadow = (unsigned)(stoi(vec[3]) * s);
 							}
 							else if (str_flag[0] == L'c')
 							{
@@ -418,7 +418,7 @@ void Text::_refresh_string()
 								//指定宽度 写入\t
 								TextNode node;
 								node._ch = U'\t';
-								node._advance = stoi(vec[1]);
+								node._advance = (Float)(stoi(vec[1]));
 								node._lineH = g_freetype->GetProperty(cur_font_id, cur_font_size).GetLinespace();
 								_allNode.push_back(node);
 							}
@@ -429,7 +429,10 @@ void Text::_refresh_string()
 					str_flag.clear();
 				}
 				else
-					str_flag.push_back(ch);//TODO utf_char转wchar_t
+				{
+					assert(ch < 65536);//TODO utf_char转wchar_t
+					str_flag.push_back((wchar_t)ch);
+				}
 				break;
 			default:
 				log_err0("错误的标签！");
@@ -498,7 +501,7 @@ void Text::_update_layout()
 			//对齐后任在原地，则步进advance
 			if (x == sx)
 			{
-				node._advance1 = advance;
+				node._advance1 = (Float)advance;
 				sx += advance;
 			}
 			else
@@ -660,9 +663,9 @@ bool Text::_update_scale()
 
 	if (std::abs(s_inv - s_cur) > 0.01f)
 	{
-		_fontSizeReal[TextParam::NORMAL] = _fontSize[TextParam::NORMAL] * s;
-		_fontSizeReal[TextParam::OUTLINE] = _fontSize[TextParam::OUTLINE] * s;
-		_fontSizeReal[TextParam::SHADOW] = _fontSize[TextParam::SHADOW] * s;
+		_fontSizeReal[TextParam::NORMAL] = (unsigned)(_fontSize[TextParam::NORMAL] * s);
+		_fontSizeReal[TextParam::OUTLINE] = (unsigned)(_fontSize[TextParam::OUTLINE] * s);
+		_fontSizeReal[TextParam::SHADOW] = (unsigned)(_fontSize[TextParam::SHADOW] * s);
 		_coor->SetScale(s_inv);
 		return true;
 	}

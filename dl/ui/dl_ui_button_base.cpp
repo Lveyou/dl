@@ -1,5 +1,7 @@
 #include "dl_ui_button_base.h"
 
+#include "system/dl_audio.h"
+
 namespace dl::UI
 {
 
@@ -147,8 +149,6 @@ void Button::_update_radio()
 	}
 }
 
-#define snd_play
-
 void Button::Update()
 {
 	if (_bDisable)
@@ -174,10 +174,10 @@ void Button::Update()
 	}
 
 	if (!_strSndClick.empty() && IsClick())
-		snd_play(_strSndClick.c_str());
+		snd_play(_strSndClick);
 
 	if (!_strSndOver.empty() && IsThrough())
-		snd_play(_strSndOver.c_str());
+		snd_play(_strSndOver);
 
 	UpdateChild(_statePre, _state);
 }

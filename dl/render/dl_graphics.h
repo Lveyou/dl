@@ -86,7 +86,7 @@ public:
 	{
 		//f(x)=(0.64*sqrt(abs(x))-0.8+1.2^abs(x)*cos(200*x))*sqrt(cos(x))
 		std::vector<Position3> vec;
-		constexpr float pi_2 = Math::PI(1, 2);
+		constexpr float pi_2 = (float)Math::PI(1, 2);
 		for (float x = -pi_2; x < pi_2; x += 0.001f)
 		{
 			float y = (0.64f * sqrtf(std::abs(x)) - 0.8f + std::pow(1.2f, std::abs(x)) * cosf(64 * x)) * sqrtf(cosf(x));

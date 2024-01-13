@@ -22,7 +22,7 @@ dl::Position Locator::_get_direct(std::size_t i)
 			return { i * _sl._dt[0], 0 };
 		else
 		{
-			std::ldiv_t d = std::ldiv(i, _sl._num);
+			std::ldiv_t d = std::ldiv((long)i, (long)_sl._num);
 			return { d.rem * _sl._dt[0], d.quot * _sl._dt[1] };
 		}
 	}
@@ -32,7 +32,7 @@ dl::Position Locator::_get_direct(std::size_t i)
 			return { 0, i * _sl._dt[1] };
 		else
 		{
-			std::ldiv_t d = std::ldiv(i, _sl._num);
+			std::ldiv_t d = std::ldiv((long)i, (long)_sl._num);
 			return { d.quot * _sl._dt[0], d.rem * _sl._dt[1] };
 		}
 	}
@@ -46,6 +46,7 @@ dl::Position Locator::_get_direct(std::size_t i)
 	}
 	else
 		assert(0);
+	return {};
 }
 
 dl::Position Locator::_get_adapt(const Size& size)
@@ -53,7 +54,7 @@ dl::Position Locator::_get_adapt(const Size& size)
 	assert(_sl._mode == Mode::ADAPT);
 	if (_sl._layout == Layout::X)
 	{
-		unsigned dx = (Float)size[0] / std::abs(_sl._dt[0]);
+		unsigned dx = (unsigned)(size[0] / std::abs(_sl._dt[0]));
 		++dx;
 		if (_sl._num && dx + _x > _sl._num)
 		{//需要换行
@@ -70,7 +71,7 @@ dl::Position Locator::_get_adapt(const Size& size)
 	}
 	else if (_sl._layout == Layout::Y)
 	{
-		unsigned dy = (Float)size[1] / std::abs(_sl._dt[1]);
+		unsigned dy = (unsigned)(size[1] / std::abs(_sl._dt[1]));
 		++dy;
 		if (_sl._num && dy + _y > _sl._num)
 		{//需要换行
@@ -87,8 +88,8 @@ dl::Position Locator::_get_adapt(const Size& size)
 	}
 	else if (_sl._layout == Layout::XY)
 	{
-		unsigned dx = (Float)size[0] / std::abs(_sl._dt[0]);
-		unsigned dy = (Float)size[1] / std::abs(_sl._dt[1]);
+		unsigned dx = (unsigned)(size[0] / std::abs(_sl._dt[0]));
+		unsigned dy = (unsigned)(size[1] / std::abs(_sl._dt[1]));
 		Position ret = _sl._start + (_sl._dt * toPosition(_x, _y));
 		_x += dx;
 		_y += dy;
@@ -100,6 +101,7 @@ dl::Position Locator::_get_adapt(const Size& size)
 	}
 	else
 		assert(0);
+	return {};
 }
 
 }

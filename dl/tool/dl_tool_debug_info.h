@@ -11,7 +11,7 @@
 #pragma once
 
 #include <render/dl_factory.h>
-#include <render/dl_camera.h>]
+#include <render/dl_camera.h>
 
 namespace dl::Tool
 {

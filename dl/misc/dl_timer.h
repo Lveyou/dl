@@ -62,10 +62,10 @@ public:
 		_cur += dt;
 		if (_cur < _t)
 			return false;
-		if (_cur < _t * 2.0)
+		if (_cur < _t * 2.0_f)
 			return true;
 
-		_cur -= _t * 2.0;
+		_cur -= _t * 2.0_f;
 		return false;
 	}
 

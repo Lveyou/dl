@@ -92,5 +92,5 @@ private:
 	UI::Panel* _panelMenu;
 	Coor* _coorRender;
 	gcSound _snd;
-	int _selectidx = -1;
+	size_t _selectidx = -1;
 };

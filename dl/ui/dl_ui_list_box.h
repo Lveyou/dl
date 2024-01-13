@@ -179,11 +179,11 @@ public:
 private:
 	ListBox() :
 		_cpt{ this },
-		_curSelect{ -1_zu },
+		_curSelect{ std::string::npos },
 		_selectLimit{ 1 },
 		_scroll{ 0 },
 		_scrollK{ 1.0f }, 
-		_num{ -1_zu }
+		_num{ std::string::npos }
 	{
 		_init_cpt();
 		_coorItem = Coor::Create();
@@ -235,9 +235,9 @@ private:
 	void _limit_select(std::size_t i_select);
 
 	// 计算滚轮位置
-	std::size_t _calc_scroll()
+	size_t _calc_scroll()
 	{
-		return (_scroll + 1.0_f) / _locItem.GetDy();
+		return (size_t)((_scroll + 1.0_f) / _locItem.GetDy());
 	}
 	void _limit_scroll()
 	{

@@ -64,6 +64,10 @@ public:
 	{
 		_copy(b);
 	}
+	Variable(const std::string& str) :
+		_type{ Type::STRING },
+		_val{ str }
+	{}
 	Variable(std::string_view str) :
 		_type{ Type::STRING },
 		_val{ std::string{str} }

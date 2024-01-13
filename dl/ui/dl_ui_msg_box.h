@@ -115,7 +115,7 @@ public:
 		//整体宽度为 按钮宽度 + 间隔（多一个）
 		Float w = w_btn * _numBtn + _dxBtn * (1 + _numBtn);
 
-		_txt->SetMaxW(w);//设置文本宽度
+		_txt->SetMaxW((unsigned)w);//设置文本宽度
 
 		Float h_txt = _txt->GetSize()[1];	//文本高度
 		Float h_title = _txtTitle->GetSize()[1];//标题高度
@@ -134,7 +134,7 @@ public:
 		if (_numBtn > 0)
 		{
 			//偏移为 负的 按钮总宽度的一半（间隔少一个） + 半个按钮
-			Float sx_btn = (w_btn * _numBtn + _dxBtn * (_numBtn - 1)) * -0.5 + w_btn * 0.5;
+			Float sx_btn = (w_btn * _numBtn + _dxBtn * (_numBtn - 1)) * -0.5_f + w_btn * 0.5_f;
 			for (std::size_t i = 0; i < _numBtn; ++i)
 			{
 				_allBtn[i]->GetCoor()->SetPosition({ sx_btn + i * (w_btn + _dxBtn), size_half[1] });

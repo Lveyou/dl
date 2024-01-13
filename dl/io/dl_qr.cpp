@@ -19,7 +19,7 @@ namespace dl::QR
 		{
 			for (size_t x = 0; x < qr.getSize(); ++x)
 			{
-				if (qr.getModule(x, y))
+				if (qr.getModule((int)x, (int)y))
 					ret->Set(y, x, 0xff000000);
 				else
 					ret->Set(y, x, 0xffffffff);

@@ -250,8 +250,8 @@ public:
 		{
 			for (int w = 0; w < s._w; ++w)
 			{
-				size_t y = img_h - 1 - (s._y - rect._yMin);
-				size_t index = y * img_w + s._x - rect._xMin + w;
+				size_t y = (size_t)(img_h - 1 - (s._y - rect._yMin));
+				size_t index = (size_t)(y * img_w + s._x - rect._xMin + w);
 				p_lock[index] = uint32_t(s._coverage) << 24 | 0x00ffffff;
 			}
 		}
@@ -261,8 +261,8 @@ public:
 		{
 			for (int w = 0; w < s._w; ++w)
 			{
-				size_t y = img_h - 1 - (s._y - rect._yMin);
-				size_t index = y * img_w + s._x - rect._xMin + w;
+				size_t y = (size_t)(img_h - 1 - (s._y - rect._yMin));
+				size_t index = (size_t)(y * img_w + s._x - rect._xMin + w);
 				p_lock[index] = uint32_t(s._coverage) << 24 | 0x00ffffff;
 			}
 		}

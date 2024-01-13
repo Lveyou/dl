@@ -1134,7 +1134,7 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 
 		//绘制
 		// 绘制
-		vkCmdDraw(command_buffer, vb._index, 1, 0, 0);
+		vkCmdDraw(command_buffer, (uint32_t)vb._index, 1, 0, 0);
 	}
 	//--------------------2d 透明----------------------
 	if (!list_dc_translucent.empty())
@@ -1168,7 +1168,7 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 		vkCmdBindVertexBuffers(command_buffer, 0, 1, vertexBuffers, offsets);
 
 		//绘制
-		vkCmdDraw(command_buffer, vb._index, 1, 0, 0);
+		vkCmdDraw(command_buffer, (uint32_t)vb._index, 1, 0, 0);
 	}
 
 	//结束

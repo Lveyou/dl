@@ -5,6 +5,10 @@ add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:utf-8>")
 
 # 禁用windows min max宏
 add_definitions(-DNOMINMAX)
+# 关闭windows相关警告
+add_definitions(-D_CRT_SECURE_NO_WARNINGS)
+# windows
+add_definitions(-D_WIN32_WINNT=0x0601)
 
 # dl源文件
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl SRC_LIST)
