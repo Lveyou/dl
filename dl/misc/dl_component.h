@@ -349,7 +349,8 @@ namespace Cpt
 		ElementData() :
 			_size{},
 			_anchor{},
-			_hv{ Align::LT }
+			_hv{ Align::LT },
+			_orderOffset{ 0 }
 		{}
 		//! 位置偏移（实际coor位置）
 		Position GetOffset()
@@ -367,10 +368,16 @@ namespace Cpt
 		{
 			return _anchor;
 		}
+		//! order偏移
+		int GetOrderOffset()
+		{
+			return _orderOffset;
+		}
 	public:
 		Position _size;
 		Position _anchor;
 		Align::Direction2 _hv;
+		int _orderOffset;
 	};
 }
 

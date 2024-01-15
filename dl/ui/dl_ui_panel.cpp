@@ -14,10 +14,12 @@ void Panel::AddCpt(Components* cpt)
 
 	Position offset{};
 	Position size{};
+	int order_offset{};
 	if (ele_data)
 	{//计算offset
 		offset = ele_data->GetOffset();
 		size = ele_data->GetSize();
+		order_offset = ele_data->GetOrderOffset();
 	}
 
 	// 位置计算
@@ -53,7 +55,7 @@ void Panel::AddCpt(Components* cpt)
 		}
 		else if (auto comp = iter.Cast<Cpt::SetOrder>())
 		{
-			comp->Call(_order);
+			comp->Call(Math::OffsetOrder(_order, 0, order_offset));
 		}
 		else if (auto comp = iter.Cast<Panel*>())
 		{

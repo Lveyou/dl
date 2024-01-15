@@ -66,6 +66,7 @@ public:
 				spr->GetSize() * 2.0f,
 				UI::Sprite::Mode::STATIC);
 			ui_spr->SetElementData(Align::CC);
+			ui_spr->SetEDOrderOffset(-1);
 			_panel->Add(ui_spr);
 		}
 		//

@@ -48,4 +48,9 @@ void Sprite::SetElementData(const Align::Direction2& hv)
 	//	_panel->OnChangeElementData(&_cpt);
 }
 
+void Sprite::SetEDOrderOffset(int order_offset)
+{
+	_cptElemData._orderOffset = order_offset;
+}
+
 }

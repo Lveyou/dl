@@ -80,6 +80,8 @@ public:
 	Position GetSize() { return _size; }
 
 	void SetElementData(const Align::Direction2& hv);
+	void SetEDOrderOffset(int order_offset);
+
 	Components* GetCpt() { return &_cpt; }
 private:
 	Sprite():
