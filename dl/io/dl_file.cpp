@@ -2,6 +2,7 @@
 
 #include <filesystem>
 #include <regex>
+#include <sstream>
 
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 #include <Shlobj_core.h>

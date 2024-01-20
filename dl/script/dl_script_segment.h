@@ -11,6 +11,8 @@
 */
 #pragma once
 
+#include <vector>
+
 #include "io/dl_log.h"
 
 namespace dl::Script
