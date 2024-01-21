@@ -134,6 +134,7 @@ install(FILES ${CMAKE_SOURCE_DIR}/third/json/json.hpp DESTINATION ${CMAKE_INSTAL
 install(FILES ${CMAKE_SOURCE_DIR}/third/vld/lib/Win64/vld.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
 install(FILES ${CMAKE_SOURCE_DIR}/third/libiconv/libiconvStaticD.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
 install(FILES ${CMAKE_SOURCE_DIR}/third/libiconv/libiconvStatic.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
+install(FILES ${CMAKE_SOURCE_DIR}/out/build/x64-debug/third/glfw/src/glfw3.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
 
 install(TARGETS dl
 	ARCHIVE DESTINATION ${CMAKE_INSTALL_PREFIX}/lib)
