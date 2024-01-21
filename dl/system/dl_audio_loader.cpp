@@ -274,7 +274,7 @@ void metadata_callback(const FLAC__StreamDecoder* decoder, const FLAC__StreamMet
 
 void error_callback(const FLAC__StreamDecoder* decoder, FLAC__StreamDecoderErrorStatus status, void* client_data)
 {
-	log_err("出现错误：{}", FLAC__StreamDecoderErrorStatusString[status]);
+	log_warn("出现错误：{}", FLAC__StreamDecoderErrorStatusString[status]);
 }
 
 bool AudioLoader::ReadFlac(std::string_view path_name, PCM& pcm)

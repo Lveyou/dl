@@ -121,7 +121,7 @@ public:
 
 		//打印一些属性
 		log_msg("成功加载一个字体：{}，{}", _vecFace.size(), path_name);
-		log_("名称：{}", face->family_name);
+		log_("名称：{}", face->family_name);// 不是utf8
 		log_("字形数：{}", face->num_glyphs);
 		//debug(format("包围盒：({}, {})，({}, {})",
 		//	face->bbox.xMin, face->bbox.xMax,

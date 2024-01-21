@@ -87,6 +87,10 @@ public:
 	* @brief 设置窗口标题
 	*/
 	void SetWindowTitle(std::string_view str);
+	/**
+	* @brief 窗口是否存在
+	*/
+	bool IsWindowExist();
 
 	//! 返回上一帧绘图信息
 	const RenderInfo2D& GetRenderInfo2D();

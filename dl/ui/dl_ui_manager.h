@@ -156,9 +156,15 @@ public:
 	}
 	/**
 	* @brief 设置ui标准大小，窗口缩放后，ui会自动缩放
+	* @note 必须创建窗口之后调用
 	*/
 	void SetStandardSize(const Size& size)
 	{
+		if (!g_system->IsWindowExist())
+		{
+			log_err("必须创建窗口之后调用！");
+			return;
+		}
 		_sizeStandard = size;
 		_refresh_standard_size();
 	}
