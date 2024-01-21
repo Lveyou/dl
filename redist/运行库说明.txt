@@ -1,0 +1,6 @@
+你可以执行以下程序安装：
+VulkanRT.exe	vulkan运行时
+oalinst.exe		openal运行时
+或拷贝dll到exe目录：
+vulkan-1.dll
+OpenAL32.dll
