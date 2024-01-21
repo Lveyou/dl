@@ -2,6 +2,11 @@
 
 project ("dl")
 
+if(DEFINED BUILD_DOCS)
+        unset(BUILD_DOCS CACHE)
+endif()
+option(BUILD_DOCS "关闭第三方库的文档生成" OFF)
+
 
 set(LIBTYPE STATIC)
 message("生成目标平台：${CMAKE_SYSTEM}")
