@@ -1,0 +1,521 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>dl: dl::Script::Variable类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">dl
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.5 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>首页</span></a></li>
+      <li><a href="pages.html"><span>相关页面</span></a></li>
+      <li><a href="namespaces.html"><span>命名空间</span></a></li>
+      <li class="current"><a href="annotated.html"><span>类</span></a></li>
+      <li><a href="files.html"><span>文件</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="annotated.html"><span>类列表</span></a></li>
+      <li><a href="classes.html"><span>类索引</span></a></li>
+      <li><a href="hierarchy.html"><span>类继承关系</span></a></li>
+      <li><a href="functions.html"><span>类成员</span></a></li>
+    </ul>
+  </div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespacedl.html">dl</a></li><li class="navelem"><a class="el" href="namespacedl_1_1_script.html">Script</a></li><li class="navelem"><a class="el" href="classdl_1_1_script_1_1_variable.html">Variable</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public 类型</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="classdl_1_1_script_1_1_variable-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">dl::Script::Variable类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;<a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:ab87f24d2546c397d9ecf3641a34a5271"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_script_1_1_variable.html#ab87f24d2546c397d9ecf3641a34a5271">Type</a> { <br />
+&#160;&#160;<a class="el" href="classdl_1_1_script_1_1_variable.html#ab87f24d2546c397d9ecf3641a34a5271abc0b1e8b63f3f00318eee5aeabc14255">NIL</a>
+, <a class="el" href="classdl_1_1_script_1_1_variable.html#ab87f24d2546c397d9ecf3641a34a5271a34f55eca38e0605a84f169ff61a2a396">NUMBER</a>
+, <a class="el" href="classdl_1_1_script_1_1_variable.html#ab87f24d2546c397d9ecf3641a34a5271a63b588d5559f64f89a416e656880b949">STRING</a>
+, <a class="el" href="classdl_1_1_script_1_1_variable.html#ab87f24d2546c397d9ecf3641a34a5271a6a72a6a776662a244f82d31e9274a07b">FUNCTION</a>
+, <br />
+&#160;&#160;<a class="el" href="classdl_1_1_script_1_1_variable.html#ab87f24d2546c397d9ecf3641a34a5271a34bbae0aee41ddd6a73697584a20afc6">TABLE</a>
+, <a class="el" href="classdl_1_1_script_1_1_variable.html#ab87f24d2546c397d9ecf3641a34a5271a5c823efbd9fb10df52009409a21fcc7f">VAR_LOCAL</a>
+<br />
+ }</td></tr>
+<tr class="separator:ab87f24d2546c397d9ecf3641a34a5271"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a57be3c612b232097c0aae754693a7f90"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_script_1_1_variable.html#a57be3c612b232097c0aae754693a7f90">to_string</a> (<a class="el" href="classdl_1_1_script_1_1_variable.html#ab87f24d2546c397d9ecf3641a34a5271">Type</a> type) const</td></tr>
+<tr class="separator:a57be3c612b232097c0aae754693a7f90"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1eb1084689201ec292dc6728b17bee5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_script_1_1_variable.html#aa1eb1084689201ec292dc6728b17bee5">Variable</a> ()</td></tr>
+<tr class="separator:aa1eb1084689201ec292dc6728b17bee5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91c4343db47e1834c645b29a29dba5a2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_script_1_1_variable.html#a91c4343db47e1834c645b29a29dba5a2">~Variable</a> ()</td></tr>
+<tr class="separator:a91c4343db47e1834c645b29a29dba5a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a740d4024068e315ac9d29ae0597c42ae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_script_1_1_variable.html">Variable</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_script_1_1_variable.html#a740d4024068e315ac9d29ae0597c42ae">operator=</a> (const <a class="el" href="classdl_1_1_script_1_1_variable.html">Variable</a> &amp;b)</td></tr>
+<tr class="separator:a740d4024068e315ac9d29ae0597c42ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a3c3d8bc36eb769d5601e9a07787a7d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_script_1_1_variable.html#a8a3c3d8bc36eb769d5601e9a07787a7d">Variable</a> (const <a class="el" href="classdl_1_1_script_1_1_variable.html">Variable</a> &amp;b)</td></tr>
+<tr class="separator:a8a3c3d8bc36eb769d5601e9a07787a7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8a693d32dbcffaeba900db6832912a4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_script_1_1_variable.html#ab8a693d32dbcffaeba900db6832912a4">Variable</a> (const std::string &amp;str)</td></tr>
+<tr class="separator:ab8a693d32dbcffaeba900db6832912a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a50b6de3c839e70039c67fc56c45e8c02"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_script_1_1_variable.html#a50b6de3c839e70039c67fc56c45e8c02">Variable</a> (std::string_view str)</td></tr>
+<tr class="separator:a50b6de3c839e70039c67fc56c45e8c02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26f0781ef3eca4d99adcfba669cf7a13"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_script_1_1_variable.html#a26f0781ef3eca4d99adcfba669cf7a13">Variable</a> (<a class="el" href="namespacedl_1_1_script.html#a79eade19ffef76c06dd0a81df3cc6846">Function</a> func)</td></tr>
+<tr class="separator:a26f0781ef3eca4d99adcfba669cf7a13"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5046bb2580354156ea081e4da042368c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_script_1_1_variable.html#a5046bb2580354156ea081e4da042368c">Variable</a> (int tag, std::string_view str)</td></tr>
+<tr class="separator:a5046bb2580354156ea081e4da042368c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af3b0cd4a98ee516fc7fd865c2c02dd20"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_script_1_1_variable.html#af3b0cd4a98ee516fc7fd865c2c02dd20">operator std::string_view</a> () const</td></tr>
+<tr class="separator:af3b0cd4a98ee516fc7fd865c2c02dd20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a075b79523eac1578525fe10d9a074d4d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_script_1_1_variable.html#a075b79523eac1578525fe10d9a074d4d">operator Function</a> () const</td></tr>
+<tr class="separator:a075b79523eac1578525fe10d9a074d4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12ce31fd29bcb6a70975249e4bf1d0e0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_script_1_1_variable.html#ab87f24d2546c397d9ecf3641a34a5271">Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_script_1_1_variable.html#a12ce31fd29bcb6a70975249e4bf1d0e0">GetType</a> () const</td></tr>
+<tr class="separator:a12ce31fd29bcb6a70975249e4bf1d0e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a333da67d5811a4dde6e0a0bf78b50789"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_script_1_1_variable.html#a333da67d5811a4dde6e0a0bf78b50789">GetString</a> () const</td></tr>
+<tr class="separator:a333da67d5811a4dde6e0a0bf78b50789"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock">
+<p class="definition">在文件 <a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a> 第 <a class="el" href="dl__script__variable_8h_source.html#l00022">22</a> 行定义.</p>
+</div><h2 class="groupheader">成员枚举类型说明</h2>
+<a id="ab87f24d2546c397d9ecf3641a34a5271" name="ab87f24d2546c397d9ecf3641a34a5271"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab87f24d2546c397d9ecf3641a34a5271">&#9670;&#160;</a></span>Type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="classdl_1_1_script_1_1_variable.html#ab87f24d2546c397d9ecf3641a34a5271">dl::Script::Variable::Type</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ab87f24d2546c397d9ecf3641a34a5271abc0b1e8b63f3f00318eee5aeabc14255" name="ab87f24d2546c397d9ecf3641a34a5271abc0b1e8b63f3f00318eee5aeabc14255"></a>NIL&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ab87f24d2546c397d9ecf3641a34a5271a34f55eca38e0605a84f169ff61a2a396" name="ab87f24d2546c397d9ecf3641a34a5271a34f55eca38e0605a84f169ff61a2a396"></a>NUMBER&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ab87f24d2546c397d9ecf3641a34a5271a63b588d5559f64f89a416e656880b949" name="ab87f24d2546c397d9ecf3641a34a5271a63b588d5559f64f89a416e656880b949"></a>STRING&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ab87f24d2546c397d9ecf3641a34a5271a6a72a6a776662a244f82d31e9274a07b" name="ab87f24d2546c397d9ecf3641a34a5271a6a72a6a776662a244f82d31e9274a07b"></a>FUNCTION&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ab87f24d2546c397d9ecf3641a34a5271a34bbae0aee41ddd6a73697584a20afc6" name="ab87f24d2546c397d9ecf3641a34a5271a34bbae0aee41ddd6a73697584a20afc6"></a>TABLE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ab87f24d2546c397d9ecf3641a34a5271a5c823efbd9fb10df52009409a21fcc7f" name="ab87f24d2546c397d9ecf3641a34a5271a5c823efbd9fb10df52009409a21fcc7f"></a>VAR_LOCAL&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a> 第 <a class="el" href="dl__script__variable_8h_source.html#l00025">25</a> 行定义.</p>
+
+</div>
+</div>
+<h2 class="groupheader">构造及析构函数说明</h2>
+<a id="aa1eb1084689201ec292dc6728b17bee5" name="aa1eb1084689201ec292dc6728b17bee5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1eb1084689201ec292dc6728b17bee5">&#9670;&#160;</a></span>Variable() <span class="overload">[1/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">dl::Script::Variable::Variable </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a> 第 <a class="el" href="dl__script__variable_8h_source.html#l00053">53</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a91c4343db47e1834c645b29a29dba5a2" name="a91c4343db47e1834c645b29a29dba5a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91c4343db47e1834c645b29a29dba5a2">&#9670;&#160;</a></span>~Variable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">dl::Script::Variable::~Variable </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a> 第 <a class="el" href="dl__script__variable_8h_source.html#l00057">57</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a8a3c3d8bc36eb769d5601e9a07787a7d" name="a8a3c3d8bc36eb769d5601e9a07787a7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a3c3d8bc36eb769d5601e9a07787a7d">&#9670;&#160;</a></span>Variable() <span class="overload">[2/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">dl::Script::Variable::Variable </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_script_1_1_variable.html">Variable</a> &amp;&#160;</td>
+          <td class="paramname"><em>b</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a> 第 <a class="el" href="dl__script__variable_8h_source.html#l00063">63</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab8a693d32dbcffaeba900db6832912a4" name="ab8a693d32dbcffaeba900db6832912a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8a693d32dbcffaeba900db6832912a4">&#9670;&#160;</a></span>Variable() <span class="overload">[3/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">dl::Script::Variable::Variable </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>str</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a> 第 <a class="el" href="dl__script__variable_8h_source.html#l00067">67</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a50b6de3c839e70039c67fc56c45e8c02" name="a50b6de3c839e70039c67fc56c45e8c02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50b6de3c839e70039c67fc56c45e8c02">&#9670;&#160;</a></span>Variable() <span class="overload">[4/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">dl::Script::Variable::Variable </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>str</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a> 第 <a class="el" href="dl__script__variable_8h_source.html#l00071">71</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a26f0781ef3eca4d99adcfba669cf7a13" name="a26f0781ef3eca4d99adcfba669cf7a13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26f0781ef3eca4d99adcfba669cf7a13">&#9670;&#160;</a></span>Variable() <span class="overload">[5/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">dl::Script::Variable::Variable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacedl_1_1_script.html#a79eade19ffef76c06dd0a81df3cc6846">Function</a>&#160;</td>
+          <td class="paramname"><em>func</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a> 第 <a class="el" href="dl__script__variable_8h_source.html#l00075">75</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a5046bb2580354156ea081e4da042368c" name="a5046bb2580354156ea081e4da042368c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5046bb2580354156ea081e4da042368c">&#9670;&#160;</a></span>Variable() <span class="overload">[6/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">dl::Script::Variable::Variable </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>tag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>str</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a> 第 <a class="el" href="dl__script__variable_8h_source.html#l00079">79</a> 行定义.</p>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a333da67d5811a4dde6e0a0bf78b50789" name="a333da67d5811a4dde6e0a0bf78b50789"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a333da67d5811a4dde6e0a0bf78b50789">&#9670;&#160;</a></span>GetString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string dl::Script::Variable::GetString </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a> 第 <a class="el" href="dl__script__variable_8h_source.html#l00108">108</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a12ce31fd29bcb6a70975249e4bf1d0e0" name="a12ce31fd29bcb6a70975249e4bf1d0e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12ce31fd29bcb6a70975249e4bf1d0e0">&#9670;&#160;</a></span>GetType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdl_1_1_script_1_1_variable.html#ab87f24d2546c397d9ecf3641a34a5271">Type</a> dl::Script::Variable::GetType </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a> 第 <a class="el" href="dl__script__variable_8h_source.html#l00103">103</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a075b79523eac1578525fe10d9a074d4d" name="a075b79523eac1578525fe10d9a074d4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a075b79523eac1578525fe10d9a074d4d">&#9670;&#160;</a></span>operator Function()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">dl::Script::Variable::operator <a class="el" href="namespacedl_1_1_script.html#a79eade19ffef76c06dd0a81df3cc6846">Function</a> </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a> 第 <a class="el" href="dl__script__variable_8h_source.html#l00093">93</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af3b0cd4a98ee516fc7fd865c2c02dd20" name="af3b0cd4a98ee516fc7fd865c2c02dd20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3b0cd4a98ee516fc7fd865c2c02dd20">&#9670;&#160;</a></span>operator std::string_view()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">dl::Script::Variable::operator std::string_view </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a> 第 <a class="el" href="dl__script__variable_8h_source.html#l00084">84</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a740d4024068e315ac9d29ae0597c42ae" name="a740d4024068e315ac9d29ae0597c42ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a740d4024068e315ac9d29ae0597c42ae">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdl_1_1_script_1_1_variable.html">Variable</a> &amp; dl::Script::Variable::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_script_1_1_variable.html">Variable</a> &amp;&#160;</td>
+          <td class="paramname"><em>b</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a> 第 <a class="el" href="dl__script__variable_8h_source.html#l00058">58</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a57be3c612b232097c0aae754693a7f90" name="a57be3c612b232097c0aae754693a7f90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57be3c612b232097c0aae754693a7f90">&#9670;&#160;</a></span>to_string()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string_view dl::Script::Variable::to_string </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_script_1_1_variable.html#ab87f24d2546c397d9ecf3641a34a5271">Type</a>&#160;</td>
+          <td class="paramname"><em>type</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a> 第 <a class="el" href="dl__script__variable_8h_source.html#l00034">34</a> 行定义.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>dl/script/<a class="el" href="dl__script__variable_8h_source.html">dl_script_variable.h</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+</small></address>
+</body>
+</html>

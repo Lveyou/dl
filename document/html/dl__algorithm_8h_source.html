@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.5"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>dl: dl/dl_algorithm.h 源文件</title>
+<title>dl: dl/math/dl_algorithm.h 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -32,7 +32,6 @@
       <li><a href="index.html"><span>首页</span></a></li>
       <li><a href="pages.html"><span>相关页面</span></a></li>
       <li><a href="namespaces.html"><span>命名空间</span></a></li>
-      <li><a href="concepts.html"><span>概念</span></a></li>
       <li><a href="annotated.html"><span>类</span></a></li>
       <li class="current"><a href="files.html"><span>文件</span></a></li>
     </ul>
@@ -45,7 +44,7 @@
   </div>
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_d483d22d183a78db490f3ff6a4a958eb.html">math</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
@@ -60,7 +59,7 @@
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;stack&gt;</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="dl__concept_8h.html">dl_concept.h</a>&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="dl__concept_8h.html">base/dl_concept.h</a>&quot;</span></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>{</div>
@@ -542,34 +541,11 @@
 <div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>    }</div>
 <div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>    <span class="keywordflow">return</span> ret;</div>
 <div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>}</div>
-<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span> </div>
-<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keywordtype">size_t</span> N&gt;</div>
-<div class="line"><a id="l00630" name="l00630"></a><span class="lineno"><a class="line" href="namespacedl.html#a046c7d0ac0ab2c040e46fa609faf2c01">  630</a></span><span class="keyword">constexpr</span> std::array&lt;T, N + 1&gt; <a class="code hl_function" href="namespacedl.html#a046c7d0ac0ab2c040e46fa609faf2c01">append</a>(<span class="keyword">const</span> std::array&lt;T, N&gt;&amp; arr, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; v)</div>
-<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>{</div>
-<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span>    std::array&lt;T, N + 1&gt; ret;</div>
-<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a>; ++i)</div>
-<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span>        ret[i] = arr[i];</div>
-<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span>    ret[<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a>] = v;</div>
-<div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span>    <span class="keywordflow">return</span> ret;</div>
-<div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span>}</div>
-<div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span> </div>
-<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span><span class="keyword">template</span>&lt;<span class="keywordtype">size_t</span> M = 1, <span class="keyword">typename</span> T, <span class="keywordtype">size_t</span> N&gt;</div>
-<div class="line"><a id="l00643" name="l00643"></a><span class="lineno"><a class="line" href="namespacedl.html#a7a9407d4c2751e87dd85d3f8a056eafb">  643</a></span><span class="keyword">constexpr</span> std::array&lt;<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> - <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>&gt; <a class="code hl_function" href="namespacedl.html#a7a9407d4c2751e87dd85d3f8a056eafb">subtract</a>(<span class="keyword">const</span> std::array&lt;T, N&gt;&amp; arr)</div>
-<div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span>{</div>
-<div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span>    <span class="keyword">static_assert</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a> &lt;= <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a>);</div>
-<div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>    std::array&lt;<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> - <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>&gt; ret;</div>
-<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> - <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>; ++i)</div>
-<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>        ret[i] = arr[i];</div>
-<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>    <span class="keywordflow">return</span> ret;</div>
-<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>}</div>
-<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span> </div>
-<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span> </div>
-<div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>}</div>
+<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>}</div>
 <div class="ttc" id="aclassdl_1_1finally_html"><div class="ttname"><a href="classdl_1_1finally.html">dl::finally</a></div><div class="ttdoc">RAII清理操作</div><div class="ttdef"><b>Definition:</b> <a href="dl__algorithm_8h_source.html#l00546">dl_algorithm.h:547</a></div></div>
 <div class="ttc" id="aclassdl_1_1finally_html_a182c67d7a991d8fce82e156044a388cb"><div class="ttname"><a href="classdl_1_1finally.html#a182c67d7a991d8fce82e156044a388cb">dl::finally::~finally</a></div><div class="ttdeci">~finally()</div><div class="ttdef"><b>Definition:</b> <a href="dl__algorithm_8h_source.html#l00550">dl_algorithm.h:550</a></div></div>
 <div class="ttc" id="adl__concept_8h_html"><div class="ttname"><a href="dl__concept_8h.html">dl_concept.h</a></div><div class="ttdoc">用于模板限定，更好的报错信息</div></div>
-<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00016">dl_array2.h:17</a></div></div>
-<div class="ttc" id="anamespacedl_html_a046c7d0ac0ab2c040e46fa609faf2c01"><div class="ttname"><a href="namespacedl.html#a046c7d0ac0ab2c040e46fa609faf2c01">dl::append</a></div><div class="ttdeci">constexpr std::array&lt; T, N+1 &gt; append(const std::array&lt; T, N &gt; &amp;arr, const T &amp;v)</div><div class="ttdoc">尾部增加1一个元素</div><div class="ttdef"><b>Definition:</b> <a href="dl__algorithm_8h_source.html#l00630">dl_algorithm.h:630</a></div></div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00017">dl_array2.h:18</a></div></div>
 <div class="ttc" id="anamespacedl_html_a0a2fd0b740f2a0fc5ae5f80ee49118fd"><div class="ttname"><a href="namespacedl.html#a0a2fd0b740f2a0fc5ae5f80ee49118fd">dl::r_insert_per_num</a></div><div class="ttdeci">T r_insert_per_num(const T &amp;container, V v, size_t per_num)</div><div class="ttdoc">从后面往前，隔n个元素就插入1个值，首尾不会出现分割符</div><div class="ttdef"><b>Definition:</b> <a href="dl__algorithm_8h_source.html#l00261">dl_algorithm.h:261</a></div></div>
 <div class="ttc" id="anamespacedl_html_a0e5b1c6bc62b38c656703d937bf34ec2"><div class="ttname"><a href="namespacedl.html#a0e5b1c6bc62b38c656703d937bf34ec2">dl::pointer</a></div><div class="ttdeci">T * pointer(T &amp;&amp;x)</div><div class="ttdoc">查找算法</div><div class="ttdef"><b>Definition:</b> <a href="dl__algorithm_8h_source.html#l00177">dl_algorithm.h:177</a></div></div>
 <div class="ttc" id="anamespacedl_html_a166a9ec405e539466b83048000ff3d0e"><div class="ttname"><a href="namespacedl.html#a166a9ec405e539466b83048000ff3d0e">dl::split_no_empty</a></div><div class="ttdeci">void split_no_empty(const T &amp;container, V delimiter, std::vector&lt; T &gt; &amp;ret)</div><div class="ttdoc">以 元素 分割 容器</div><div class="ttdef"><b>Definition:</b> <a href="dl__algorithm_8h_source.html#l00350">dl_algorithm.h:350</a></div></div>
@@ -579,7 +555,6 @@
 <div class="ttc" id="anamespacedl_html_a34c0bc4c736824da551378ef79a12af3"><div class="ttname"><a href="namespacedl.html#a34c0bc4c736824da551378ef79a12af3">dl::cast_dynamic</a></div><div class="ttdeci">T cast_dynamic(void *p)</div><div class="ttdoc">动态类型强转</div><div class="ttdef"><b>Definition:</b> <a href="dl__algorithm_8h_source.html#l00061">dl_algorithm.h:61</a></div></div>
 <div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">dl::KeyCode::C</a></div><div class="ttdeci">@ C</div></div>
 <div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce">dl::KeyCode::V</a></div><div class="ttdeci">@ V</div></div>
-<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">dl::KeyCode::M</a></div><div class="ttdeci">@ M</div></div>
 <div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a800618943025315f869e4e1f09471012"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a800618943025315f869e4e1f09471012">dl::KeyCode::F</a></div><div class="ttdeci">@ F</div></div>
 <div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">dl::KeyCode::N</a></div><div class="ttdeci">@ N</div></div>
 <div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::KeyCode::T</a></div><div class="ttdeci">@ T</div></div>
@@ -587,7 +562,6 @@
 <div class="ttc" id="anamespacedl_html_a52d151a5836974d062fad33e4d6dad3f"><div class="ttname"><a href="namespacedl.html#a52d151a5836974d062fad33e4d6dad3f">dl::is_saturate</a></div><div class="ttdeci">constexpr T is_saturate(const T &amp;x)</div><div class="ttdoc">是否数值在[0, 1]</div><div class="ttdef"><b>Definition:</b> <a href="dl__algorithm_8h_source.html#l00036">dl_algorithm.h:36</a></div></div>
 <div class="ttc" id="anamespacedl_html_a773c1fc65bc8cb8a5b9a6d32ec67f68e"><div class="ttname"><a href="namespacedl.html#a773c1fc65bc8cb8a5b9a6d32ec67f68e">dl::make_sequence</a></div><div class="ttdeci">void make_sequence(T &amp;c, const std::initializer_list&lt; std::initializer_list&lt; V &gt; &gt; &amp;vec)</div><div class="ttdoc">生成序列</div><div class="ttdef"><b>Definition:</b> <a href="dl__algorithm_8h_source.html#l00467">dl_algorithm.h:467</a></div></div>
 <div class="ttc" id="anamespacedl_html_a7a206c524991d626ec57b3a5e447b1df"><div class="ttname"><a href="namespacedl.html#a7a206c524991d626ec57b3a5e447b1df">dl::split</a></div><div class="ttdeci">void split(const T &amp;container, V delimiter, std::vector&lt; T &gt; &amp;ret)</div><div class="ttdoc">以 元素 分割 容器</div><div class="ttdef"><b>Definition:</b> <a href="dl__algorithm_8h_source.html#l00299">dl_algorithm.h:299</a></div></div>
-<div class="ttc" id="anamespacedl_html_a7a9407d4c2751e87dd85d3f8a056eafb"><div class="ttname"><a href="namespacedl.html#a7a9407d4c2751e87dd85d3f8a056eafb">dl::subtract</a></div><div class="ttdeci">constexpr std::array&lt; T, N - M &gt; subtract(const std::array&lt; T, N &gt; &amp;arr)</div><div class="ttdoc">尾部舍弃M个元素</div><div class="ttdef"><b>Definition:</b> <a href="dl__algorithm_8h_source.html#l00643">dl_algorithm.h:643</a></div></div>
 <div class="ttc" id="anamespacedl_html_a8b564312a9b0c343d280251d34d657c5"><div class="ttname"><a href="namespacedl.html#a8b564312a9b0c343d280251d34d657c5">dl::operate_front</a></div><div class="ttdeci">void operate_front(C &amp;container, F func)</div><div class="ttdoc">从容器container不断取出第一个元素，执行操作</div><div class="ttdef"><b>Definition:</b> <a href="dl__algorithm_8h_source.html#l00112">dl_algorithm.h:112</a></div></div>
 <div class="ttc" id="anamespacedl_html_a95c240df3f9d27c78d881ddd586f4baf"><div class="ttname"><a href="namespacedl.html#a95c240df3f9d27c78d881ddd586f4baf">dl::limit_bigger</a></div><div class="ttdeci">bool limit_bigger(std::array&lt; T, N &gt; &amp;a, const std::array&lt; T, N &gt; &amp;limit)</div><div class="ttdoc">限制到大于某个值，如果修改了原值则返回true</div><div class="ttdef"><b>Definition:</b> <a href="dl__algorithm_8h_source.html#l00071">dl_algorithm.h:71</a></div></div>
 <div class="ttc" id="anamespacedl_html_a989b0b168d45d0b96befa5d4673687b4"><div class="ttname"><a href="namespacedl.html#a989b0b168d45d0b96befa5d4673687b4">dl::constant</a></div><div class="ttdeci">const T &amp; constant(T &amp;v)</div><div class="ttdoc">加上const修饰</div><div class="ttdef"><b>Definition:</b> <a href="dl__algorithm_8h_source.html#l00186">dl_algorithm.h:186</a></div></div>

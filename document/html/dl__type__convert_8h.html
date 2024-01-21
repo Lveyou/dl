@@ -32,7 +32,6 @@
       <li><a href="index.html"><span>首页</span></a></li>
       <li><a href="pages.html"><span>相关页面</span></a></li>
       <li><a href="namespaces.html"><span>命名空间</span></a></li>
-      <li><a href="concepts.html"><span>概念</span></a></li>
       <li><a href="annotated.html"><span>类</span></a></li>
       <li class="current"><a href="files.html"><span>文件</span></a></li>
     </ul>
@@ -60,6 +59,7 @@
 <a href="#details">更多...</a></p>
 <div class="textblock"><code>#include &lt;array&gt;</code><br />
 <code>#include &lt;initializer_list&gt;</code><br />
+<code>#include &lt;cassert&gt;</code><br />
 <code>#include &quot;<a class="el" href="dl__type__def_8h_source.html">dl_type_def.h</a>&quot;</code><br />
 </div>
 <p><a href="dl__type__convert_8h_source.html">浏览源代码.</a></p>
@@ -76,9 +76,11 @@
 <tr class="separator:a54922d68bacd95f72bc85f85d9dfd68b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac7ec82fe38568ce5550f0973f48e24ee"><td class="memTemplParams" colspan="2">template&lt;typename T , std::size_t N&gt; </td></tr>
 <tr class="memitem:ac7ec82fe38568ce5550f0973f48e24ee"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; Position::value_type, N &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#ac7ec82fe38568ce5550f0973f48e24ee">dl::toPosition</a> (const std::array&lt; T, N &gt; &amp;a)</td></tr>
+<tr class="memdesc:ac7ec82fe38568ce5550f0973f48e24ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换到Position，已知长度  <a href="namespacedl.html#ac7ec82fe38568ce5550f0973f48e24ee">更多...</a><br /></td></tr>
 <tr class="separator:ac7ec82fe38568ce5550f0973f48e24ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a758f9800243034b1f20fe4ec908bacc7"><td class="memTemplParams" colspan="2">template&lt;typename T , std::size_t N&gt; </td></tr>
 <tr class="memitem:a758f9800243034b1f20fe4ec908bacc7"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; Point::value_type, N &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a758f9800243034b1f20fe4ec908bacc7">dl::toPoint</a> (const std::array&lt; T, N &gt; &amp;a)</td></tr>
+<tr class="memdesc:a758f9800243034b1f20fe4ec908bacc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换到Point，已知长度  <a href="namespacedl.html#a758f9800243034b1f20fe4ec908bacc7">更多...</a><br /></td></tr>
 <tr class="separator:a758f9800243034b1f20fe4ec908bacc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aada5a221fc559beb7865e5fc10113c1d"><td class="memTemplParams" colspan="2">template&lt;typename T , std::size_t N, typename T1 , typename ... Args&gt; </td></tr>
 <tr class="memitem:aada5a221fc559beb7865e5fc10113c1d"><td class="memTemplItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#aada5a221fc559beb7865e5fc10113c1d">dl::toArrayImp</a> (std::array&lt; T, N &gt; &amp;arr, const T1 &amp;a, Args... args)</td></tr>
@@ -86,18 +88,48 @@
 <tr class="memitem:a630805e61862ff2b4bbc55f9a7042642"><td class="memTemplParams" colspan="2">template&lt;typename T , typename T1 , typename ... Args&gt; </td></tr>
 <tr class="memitem:a630805e61862ff2b4bbc55f9a7042642"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; T, sizeof...(Args)+1 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a630805e61862ff2b4bbc55f9a7042642">dl::toArray</a> (const T1 &amp;a, Args... args)</td></tr>
 <tr class="separator:a630805e61862ff2b4bbc55f9a7042642"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a971f08d6911344a6ce421a2f4b59d19f"><td class="memTemplParams" colspan="2">template&lt;typename ... Args&gt; </td></tr>
-<tr class="memitem:a971f08d6911344a6ce421a2f4b59d19f"><td class="memTemplItemLeft" align="right" valign="top">std::array&lt; Position::value_type, sizeof...(Args)&gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a971f08d6911344a6ce421a2f4b59d19f">dl::toPosition</a> (Args... args)</td></tr>
-<tr class="separator:a971f08d6911344a6ce421a2f4b59d19f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4c22d202315608ab084f12f555dc3aa4"><td class="memTemplParams" colspan="2">template&lt;typename ... Args&gt; </td></tr>
-<tr class="memitem:a4c22d202315608ab084f12f555dc3aa4"><td class="memTemplItemLeft" align="right" valign="top">std::array&lt; Point::value_type, sizeof...(Args)&gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a4c22d202315608ab084f12f555dc3aa4">dl::toPoint</a> (Args... args)</td></tr>
-<tr class="separator:a4c22d202315608ab084f12f555dc3aa4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f87328ebeec0844512d4d46684145ec"><td class="memTemplParams" colspan="2">template&lt;typename ... Args&gt; </td></tr>
+<tr class="memitem:a3f87328ebeec0844512d4d46684145ec"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; Position::value_type, sizeof...(Args)&gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a3f87328ebeec0844512d4d46684145ec">dl::toPosition</a> (Args... args)</td></tr>
+<tr class="memdesc:a3f87328ebeec0844512d4d46684145ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换到Position，变长参数  <a href="namespacedl.html#a3f87328ebeec0844512d4d46684145ec">更多...</a><br /></td></tr>
+<tr class="separator:a3f87328ebeec0844512d4d46684145ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa516f0523f7e1be8ed13381a65e386a0"><td class="memTemplParams" colspan="2">template&lt;typename ... Args&gt; </td></tr>
+<tr class="memitem:aa516f0523f7e1be8ed13381a65e386a0"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; Point::value_type, sizeof...(Args)&gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#aa516f0523f7e1be8ed13381a65e386a0">dl::toPoint</a> (Args... args)</td></tr>
+<tr class="memdesc:aa516f0523f7e1be8ed13381a65e386a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换到Point，变长参数  <a href="namespacedl.html#aa516f0523f7e1be8ed13381a65e386a0">更多...</a><br /></td></tr>
+<tr class="separator:aa516f0523f7e1be8ed13381a65e386a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a229840ffb16eb5d7e4226d19a5927f5e"><td class="memTemplParams" colspan="2">template&lt;typename T , typename ... Args&gt; </td></tr>
 <tr class="memitem:a229840ffb16eb5d7e4226d19a5927f5e"><td class="memTemplItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a229840ffb16eb5d7e4226d19a5927f5e">dl::CheckPositive</a> (const T &amp;a, Args... args)</td></tr>
 <tr class="separator:a229840ffb16eb5d7e4226d19a5927f5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a38f2cc55c3aa98c9e9bde8c4def5e0af"><td class="memTemplParams" colspan="2">template&lt;typename ... Args&gt; </td></tr>
-<tr class="memitem:a38f2cc55c3aa98c9e9bde8c4def5e0af"><td class="memTemplItemLeft" align="right" valign="top">std::array&lt; Size::value_type, sizeof...(Args)&gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a38f2cc55c3aa98c9e9bde8c4def5e0af">dl::toSize</a> (Args... args, bool check=true)</td></tr>
-<tr class="separator:a38f2cc55c3aa98c9e9bde8c4def5e0af"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f330fdd340674339ba6091d7265b7cf"><td class="memTemplParams" colspan="2">template&lt;typename ... Args&gt; </td></tr>
+<tr class="memitem:a1f330fdd340674339ba6091d7265b7cf"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; Size::value_type, sizeof...(Args)&gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a1f330fdd340674339ba6091d7265b7cf">dl::toSize</a> (Args... args)</td></tr>
+<tr class="memdesc:a1f330fdd340674339ba6091d7265b7cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换到Size，变长参数  <a href="namespacedl.html#a1f330fdd340674339ba6091d7265b7cf">更多...</a><br /></td></tr>
+<tr class="separator:a1f330fdd340674339ba6091d7265b7cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3db7da8c32896d4e7909e5e58733d59"><td class="memTemplParams" colspan="2">template&lt;typename T , size_t N&gt; </td></tr>
+<tr class="memitem:ac3db7da8c32896d4e7909e5e58733d59"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; Size::value_type, N &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#ac3db7da8c32896d4e7909e5e58733d59">dl::toSize</a> (const std::array&lt; T, N &gt; &amp;a)</td></tr>
+<tr class="separator:ac3db7da8c32896d4e7909e5e58733d59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ec55fa831ee79e35c3b804daa771482"><td class="memTemplParams" colspan="2">template&lt;typename T , size_t N&gt; </td></tr>
+<tr class="memitem:a4ec55fa831ee79e35c3b804daa771482"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; Size::value_type, N &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a4ec55fa831ee79e35c3b804daa771482">dl::toSizeNeg2Zero</a> (const std::array&lt; T, N &gt; &amp;a)</td></tr>
+<tr class="memdesc:a4ec55fa831ee79e35c3b804daa771482"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换到Size，出现负数时转为0  <a href="namespacedl.html#a4ec55fa831ee79e35c3b804daa771482">更多...</a><br /></td></tr>
+<tr class="separator:a4ec55fa831ee79e35c3b804daa771482"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a483ec5a738cba4e847d2fb24e8d42b26"><td class="memTemplParams" colspan="2">template&lt;typename T , size_t N&gt; </td></tr>
+<tr class="memitem:a483ec5a738cba4e847d2fb24e8d42b26"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; PointU::value_type, N &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a483ec5a738cba4e847d2fb24e8d42b26">dl::toSizeDefault</a> (const std::array&lt; T, N &gt; &amp;a)</td></tr>
+<tr class="memdesc:a483ec5a738cba4e847d2fb24e8d42b26"><td class="mdescLeft">&#160;</td><td class="mdescRight">有符号转无符号，直接转换，负数会直接转为大正数  <a href="namespacedl.html#a483ec5a738cba4e847d2fb24e8d42b26">更多...</a><br /></td></tr>
+<tr class="separator:a483ec5a738cba4e847d2fb24e8d42b26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e2d779b60148b9ce161aa102e7e57b4"><td class="memTemplParams" colspan="2">template&lt;typename T , size_t N&gt; </td></tr>
+<tr class="memitem:a8e2d779b60148b9ce161aa102e7e57b4"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; T, N+1 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a8e2d779b60148b9ce161aa102e7e57b4">dl::toLonger</a> (const std::array&lt; T, N &gt; &amp;a, const T &amp;v={})</td></tr>
+<tr class="memdesc:a8e2d779b60148b9ce161aa102e7e57b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">长度+1  <a href="namespacedl.html#a8e2d779b60148b9ce161aa102e7e57b4">更多...</a><br /></td></tr>
+<tr class="separator:a8e2d779b60148b9ce161aa102e7e57b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a990dc06d1d65293e0b09e9bac38dc7b6"><td class="memTemplParams" colspan="2">template&lt;size_t M = 1, typename T , size_t N&gt; </td></tr>
+<tr class="memitem:a990dc06d1d65293e0b09e9bac38dc7b6"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; T, N - M &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a990dc06d1d65293e0b09e9bac38dc7b6">dl::toShorter</a> (const std::array&lt; T, N &gt; &amp;a)</td></tr>
+<tr class="memdesc:a990dc06d1d65293e0b09e9bac38dc7b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">长度-M  <a href="namespacedl.html#a990dc06d1d65293e0b09e9bac38dc7b6">更多...</a><br /></td></tr>
+<tr class="separator:a990dc06d1d65293e0b09e9bac38dc7b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a74f1981317812698006ed3e1251c6a9e"><td class="memTemplParams" colspan="2">template&lt;typename T , size_t N&gt; </td></tr>
+<tr class="memitem:a74f1981317812698006ed3e1251c6a9e"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; T, N &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a74f1981317812698006ed3e1251c6a9e">dl::fillArray</a> (const T &amp;v)</td></tr>
+<tr class="memdesc:a74f1981317812698006ed3e1251c6a9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">填充N  <a href="namespacedl.html#a74f1981317812698006ed3e1251c6a9e">更多...</a><br /></td></tr>
+<tr class="separator:a74f1981317812698006ed3e1251c6a9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e67ea55ece5acaa77efd69914047047"><td class="memTemplParams" colspan="2">template&lt;std::size_t N, typename T &gt; </td></tr>
+<tr class="memitem:a0e67ea55ece5acaa77efd69914047047"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; Size::value_type, N &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a0e67ea55ece5acaa77efd69914047047">dl::fillSize</a> (const T &amp;v)</td></tr>
+<tr class="memdesc:a0e67ea55ece5acaa77efd69914047047"><td class="mdescLeft">&#160;</td><td class="mdescRight">填充size  <a href="namespacedl.html#a0e67ea55ece5acaa77efd69914047047">更多...</a><br /></td></tr>
+<tr class="separator:a0e67ea55ece5acaa77efd69914047047"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock"><p >类型转换 </p>

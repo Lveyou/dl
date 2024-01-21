@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.5"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>dl: dl/dl_platform.h 文件参考</title>
+<title>dl: dl/system/dl_platform.h 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -32,7 +32,6 @@
       <li><a href="index.html"><span>首页</span></a></li>
       <li><a href="pages.html"><span>相关页面</span></a></li>
       <li><a href="namespaces.html"><span>命名空间</span></a></li>
-      <li><a href="concepts.html"><span>概念</span></a></li>
       <li><a href="annotated.html"><span>类</span></a></li>
       <li class="current"><a href="files.html"><span>文件</span></a></li>
     </ul>
@@ -45,7 +44,7 @@
   </div>
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_b2bcec82b594d980efe59d1a11da2bcc.html">system</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
@@ -73,15 +72,14 @@
 <tr class="separator:aa6a9d9c02aecd387cbe9f7cec9225aa8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6e12077a6a97f8df7dfa1a031a91c9d9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dl__platform_8h.html#a6e12077a6a97f8df7dfa1a031a91c9d9">DL_PLATFORM</a>&#160;&#160;&#160;<a class="el" href="dl__platform_8h.html#a7e46d46cdb7fc8f473e31ff8ba07c590">DL_PLATFORM_ERROR</a></td></tr>
 <tr class="separator:a6e12077a6a97f8df7dfa1a031a91c9d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2350ed48ab12f4e3ea7b8cf667ae259a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dl__platform_8h.html#a2350ed48ab12f4e3ea7b8cf667ae259a">DL_ENDIAN_LITTLE</a>&#160;&#160;&#160;can-not-use</td></tr>
+<tr class="separator:a2350ed48ab12f4e3ea7b8cf667ae259a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
 <tr class="memitem:a26c7bc6cccbb4046833d115939065bf1"><td class="memItemLeft" align="right" valign="top">consteval bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dl__platform_8h.html#a26c7bc6cccbb4046833d115939065bf1">is_x64</a> ()</td></tr>
 <tr class="memdesc:a26c7bc6cccbb4046833d115939065bf1"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否64位  <a href="dl__platform_8h.html#a26c7bc6cccbb4046833d115939065bf1">更多...</a><br /></td></tr>
 <tr class="separator:a26c7bc6cccbb4046833d115939065bf1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a51cdf35797e3dec6957fe5d204499774"><td class="memItemLeft" align="right" valign="top">consteval bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dl__platform_8h.html#a51cdf35797e3dec6957fe5d204499774">is_little_endian</a> ()</td></tr>
-<tr class="memdesc:a51cdf35797e3dec6957fe5d204499774"><td class="mdescLeft">&#160;</td><td class="mdescRight">字节序是否小端  <a href="dl__platform_8h.html#a51cdf35797e3dec6957fe5d204499774">更多...</a><br /></td></tr>
-<tr class="separator:a51cdf35797e3dec6957fe5d204499774"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock"><p >平台宏 </p>
@@ -92,6 +90,22 @@
 
 <p class="definition">在文件 <a class="el" href="dl__platform_8h_source.html">dl_platform.h</a> 中定义.</p>
 </div><h2 class="groupheader">宏定义说明</h2>
+<a id="a2350ed48ab12f4e3ea7b8cf667ae259a" name="a2350ed48ab12f4e3ea7b8cf667ae259a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2350ed48ab12f4e3ea7b8cf667ae259a">&#9670;&#160;</a></span>DL_ENDIAN_LITTLE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DL_ENDIAN_LITTLE&#160;&#160;&#160;can-not-use</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__platform_8h_source.html">dl_platform.h</a> 第 <a class="el" href="dl__platform_8h_source.html#l00042">42</a> 行定义.</p>
+
+</div>
+</div>
 <a id="a6e12077a6a97f8df7dfa1a031a91c9d9" name="a6e12077a6a97f8df7dfa1a031a91c9d9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6e12077a6a97f8df7dfa1a031a91c9d9">&#9670;&#160;</a></span>DL_PLATFORM</h2>
 
@@ -173,27 +187,6 @@
 </div>
 </div>
 <h2 class="groupheader">函数说明</h2>
-<a id="a51cdf35797e3dec6957fe5d204499774" name="a51cdf35797e3dec6957fe5d204499774"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a51cdf35797e3dec6957fe5d204499774">&#9670;&#160;</a></span>is_little_endian()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">consteval bool is_little_endian </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>字节序是否小端 </p>
-
-<p class="definition">在文件 <a class="el" href="dl__platform_8h_source.html">dl_platform.h</a> 第 <a class="el" href="dl__platform_8h_source.html#l00044">44</a> 行定义.</p>
-
-</div>
-</div>
 <a id="a26c7bc6cccbb4046833d115939065bf1" name="a26c7bc6cccbb4046833d115939065bf1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a26c7bc6cccbb4046833d115939065bf1">&#9670;&#160;</a></span>is_x64()</h2>
 
@@ -211,7 +204,7 @@
 
 <p>是否64位 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__platform_8h_source.html">dl_platform.h</a> 第 <a class="el" href="dl__platform_8h_source.html#l00038">38</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__platform_8h_source.html">dl_platform.h</a> 第 <a class="el" href="dl__platform_8h_source.html#l00037">37</a> 行定义.</p>
 
 </div>
 </div>

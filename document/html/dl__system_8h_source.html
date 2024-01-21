@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.5"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>dl: dl/dl_system.h 源文件</title>
+<title>dl: dl/system/dl_system.h 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -32,7 +32,6 @@
       <li><a href="index.html"><span>首页</span></a></li>
       <li><a href="pages.html"><span>相关页面</span></a></li>
       <li><a href="namespaces.html"><span>命名空间</span></a></li>
-      <li><a href="concepts.html"><span>概念</span></a></li>
       <li><a href="annotated.html"><span>类</span></a></li>
       <li class="current"><a href="files.html"><span>文件</span></a></li>
     </ul>
@@ -45,7 +44,7 @@
   </div>
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_b2bcec82b594d980efe59d1a11da2bcc.html">system</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
@@ -57,7 +56,7 @@
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;string_view&gt;</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="vk_2dl__type_8h.html">dl_type.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;dl_type.h&quot;</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="dl__type__user_8h.html">base/dl_type_user.h</a>&quot;</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
@@ -96,46 +95,48 @@
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classdl_1_1_system.html#a438383cd0fafb04796c79960a5b6bb58">   80</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_system.html#a438383cd0fafb04796c79960a5b6bb58">SetWindowPoint</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="namespacedl.html#ac74c37b6d4bb43d550c7ab4030640f23">Point</a>&amp; xy);</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classdl_1_1_system.html#a87f40b8f8f12ca703a177c74c32d7389">   85</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_system.html#a87f40b8f8f12ca703a177c74c32d7389">SetWindowCenter</a>();</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classdl_1_1_system.html#a6f81af471ac2b550bef2fcd66c4d828b">   88</a></span>    <span class="keyword">const</span> <a class="code hl_struct" href="structdl_1_1_render_info2_d.html">RenderInfo2D</a>&amp; <a class="code hl_function" href="classdl_1_1_system.html#a6f81af471ac2b550bef2fcd66c4d828b">GetRenderInfo2D</a>();</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classdl_1_1_system.html#ac66dae8132cd640e5fa54eae8b4c2b83">   89</a></span>    <span class="keyword">const</span> <a class="code hl_struct" href="structdl_1_1_render_info3_d.html">RenderInfo3D</a>&amp; <a class="code hl_function" href="classdl_1_1_system.html#ac66dae8132cd640e5fa54eae8b4c2b83">GetRenderInfo3D</a>();</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classdl_1_1_system.html#a2d49eb9a85acda6d6a8523ad98ecae22">   89</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_system.html#a2d49eb9a85acda6d6a8523ad98ecae22">SetWindowTitle</a>(std::string_view str);</div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classdl_1_1_system.html#a36ade444880a02fad0e718524199d7b3">   94</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_system.html#a36ade444880a02fad0e718524199d7b3">ScreenShot</a>(std::string_view path_name);</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1">   96</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1">CursorMode</a></div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    {</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <a class="code hl_enumvalue" href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1a1e23852820b9154316c7c06e2b7ba051">NORMAL</a>,</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <a class="code hl_enumvalue" href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1a1e50e487f8672658546e3609404b53df">HIDE</a>,</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        <a class="code hl_enumvalue" href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1afc93ea58f6d27ffed2b6518ffecf3e4e">DISABLE</a></div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    };</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="classdl_1_1_system.html#ac1dab2d5bcbc45dd7c45337282a68e19">  106</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_system.html#ac1dab2d5bcbc45dd7c45337282a68e19">SetCursorMode</a>(<a class="code hl_enumeration" href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1">CursorMode</a> mode);</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="classdl_1_1_system.html#a8936af3f5fe7cd12654d9ed26a0d9d38">  108</a></span>    SystemImp* <a class="code hl_function" href="classdl_1_1_system.html#a8936af3f5fe7cd12654d9ed26a0d9d38">GetImp</a>() { <span class="keywordflow">return</span> _imp; }</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    SystemImp* _imp;</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <a class="code hl_typedef" href="classdl_1_1_system.html#afb64a4c7b4d27c85eae1a4b100dcd532">Func</a> _funcInit;</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <a class="code hl_typedef" href="classdl_1_1_system.html#afb64a4c7b4d27c85eae1a4b100dcd532">Func</a> _funcRun;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <a class="code hl_enumeration" href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1">CursorMode</a> _cursorMode;</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <span class="keywordtype">bool</span> _bCursorModeChange;</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>};</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="keyword">extern</span> System* <a class="code hl_variable" href="namespacedl.html#ab7afa4571bbf2c18a00e8359c8000bff">g_system</a>;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>}</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="classdl_1_1_system.html#a6f81af471ac2b550bef2fcd66c4d828b">   92</a></span>    <span class="keyword">const</span> <a class="code hl_struct" href="structdl_1_1_render_info2_d.html">RenderInfo2D</a>&amp; <a class="code hl_function" href="classdl_1_1_system.html#a6f81af471ac2b550bef2fcd66c4d828b">GetRenderInfo2D</a>();</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classdl_1_1_system.html#ac66dae8132cd640e5fa54eae8b4c2b83">   93</a></span>    <span class="keyword">const</span> <a class="code hl_struct" href="structdl_1_1_render_info3_d.html">RenderInfo3D</a>&amp; <a class="code hl_function" href="classdl_1_1_system.html#ac66dae8132cd640e5fa54eae8b4c2b83">GetRenderInfo3D</a>();</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classdl_1_1_system.html#a36ade444880a02fad0e718524199d7b3">   98</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_system.html#a36ade444880a02fad0e718524199d7b3">ScreenShot</a>(std::string_view path_name);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1">  100</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1">CursorMode</a></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    {</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        <a class="code hl_enumvalue" href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1a1e23852820b9154316c7c06e2b7ba051">NORMAL</a>,</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <a class="code hl_enumvalue" href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1a1e50e487f8672658546e3609404b53df">HIDE</a>,</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <a class="code hl_enumvalue" href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1afc93ea58f6d27ffed2b6518ffecf3e4e">DISABLE</a></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    };</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="classdl_1_1_system.html#ac1dab2d5bcbc45dd7c45337282a68e19">  110</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_system.html#ac1dab2d5bcbc45dd7c45337282a68e19">SetCursorMode</a>(<a class="code hl_enumeration" href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1">CursorMode</a> mode);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="classdl_1_1_system.html#a8936af3f5fe7cd12654d9ed26a0d9d38">  112</a></span>    SystemImp* <a class="code hl_function" href="classdl_1_1_system.html#a8936af3f5fe7cd12654d9ed26a0d9d38">GetImp</a>() { <span class="keywordflow">return</span> _imp; }</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    SystemImp* _imp;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <a class="code hl_typedef" href="classdl_1_1_system.html#afb64a4c7b4d27c85eae1a4b100dcd532">Func</a> _funcInit;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <a class="code hl_typedef" href="classdl_1_1_system.html#afb64a4c7b4d27c85eae1a4b100dcd532">Func</a> _funcRun;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <a class="code hl_enumeration" href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1">CursorMode</a> _cursorMode;</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keywordtype">bool</span> _bCursorModeChange;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>};</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span><span class="keyword">extern</span> System* <a class="code hl_variable" href="namespacedl.html#ab7afa4571bbf2c18a00e8359c8000bff">g_system</a>;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>}</div>
 <div class="ttc" id="aclassdl_1_1_system_html"><div class="ttname"><a href="classdl_1_1_system.html">dl::System</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__system_8h_source.html#l00034">dl_system.h:35</a></div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_a136a8e40f4cf622a8e404971d1a8ff69"><div class="ttname"><a href="classdl_1_1_system.html#a136a8e40f4cf622a8e404971d1a8ff69">dl::System::SetFuncInit</a></div><div class="ttdeci">void SetFuncInit(Func func)</div><div class="ttdoc">设置 初始化函数</div><div class="ttdef"><b>Definition:</b> <a href="dl__system_8h_source.html#l00056">dl_system.h:56</a></div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_a24a710cb3455ce54e300d165adfbc93c"><div class="ttname"><a href="classdl_1_1_system.html#a24a710cb3455ce54e300d165adfbc93c">dl::System::Start</a></div><div class="ttdeci">void Start(const ParamWindow &amp;param={})</div><div class="ttdoc">创建窗口 并进入 游戏循环</div></div>
+<div class="ttc" id="aclassdl_1_1_system_html_a2d49eb9a85acda6d6a8523ad98ecae22"><div class="ttname"><a href="classdl_1_1_system.html#a2d49eb9a85acda6d6a8523ad98ecae22">dl::System::SetWindowTitle</a></div><div class="ttdeci">void SetWindowTitle(std::string_view str)</div><div class="ttdoc">设置窗口标题</div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_a2e66b58c56340aecceba81751e8268fa"><div class="ttname"><a href="classdl_1_1_system.html#a2e66b58c56340aecceba81751e8268fa">dl::System::SetFuncRun</a></div><div class="ttdeci">void SetFuncRun(Func func)</div><div class="ttdoc">设置 帧函数</div><div class="ttdef"><b>Definition:</b> <a href="dl__system_8h_source.html#l00060">dl_system.h:60</a></div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_a36ade444880a02fad0e718524199d7b3"><div class="ttname"><a href="classdl_1_1_system.html#a36ade444880a02fad0e718524199d7b3">dl::System::ScreenShot</a></div><div class="ttdeci">void ScreenShot(std::string_view path_name)</div><div class="ttdoc">截屏</div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_a3fcc92ba98056be5d824d941d537511f"><div class="ttname"><a href="classdl_1_1_system.html#a3fcc92ba98056be5d824d941d537511f">dl::System::GetWindowSize</a></div><div class="ttdeci">Size GetWindowSize()</div><div class="ttdoc">返回窗口大小</div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_a438383cd0fafb04796c79960a5b6bb58"><div class="ttname"><a href="classdl_1_1_system.html#a438383cd0fafb04796c79960a5b6bb58">dl::System::SetWindowPoint</a></div><div class="ttdeci">void SetWindowPoint(const Point &amp;xy)</div><div class="ttdoc">设置窗口位置</div></div>
-<div class="ttc" id="aclassdl_1_1_system_html_a59b29ac5094174fb09897c75f2e96dc1"><div class="ttname"><a href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1">dl::System::CursorMode</a></div><div class="ttdeci">CursorMode</div><div class="ttdef"><b>Definition:</b> <a href="dl__system_8h_source.html#l00096">dl_system.h:97</a></div></div>
+<div class="ttc" id="aclassdl_1_1_system_html_a59b29ac5094174fb09897c75f2e96dc1"><div class="ttname"><a href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1">dl::System::CursorMode</a></div><div class="ttdeci">CursorMode</div><div class="ttdef"><b>Definition:</b> <a href="dl__system_8h_source.html#l00100">dl_system.h:101</a></div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_a59b29ac5094174fb09897c75f2e96dc1a1e23852820b9154316c7c06e2b7ba051"><div class="ttname"><a href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1a1e23852820b9154316c7c06e2b7ba051">dl::System::CursorMode::NORMAL</a></div><div class="ttdeci">@ NORMAL</div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_a59b29ac5094174fb09897c75f2e96dc1a1e50e487f8672658546e3609404b53df"><div class="ttname"><a href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1a1e50e487f8672658546e3609404b53df">dl::System::CursorMode::HIDE</a></div><div class="ttdeci">@ HIDE</div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_a59b29ac5094174fb09897c75f2e96dc1afc93ea58f6d27ffed2b6518ffecf3e4e"><div class="ttname"><a href="classdl_1_1_system.html#a59b29ac5094174fb09897c75f2e96dc1afc93ea58f6d27ffed2b6518ffecf3e4e">dl::System::CursorMode::DISABLE</a></div><div class="ttdeci">@ DISABLE</div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_a6f81af471ac2b550bef2fcd66c4d828b"><div class="ttname"><a href="classdl_1_1_system.html#a6f81af471ac2b550bef2fcd66c4d828b">dl::System::GetRenderInfo2D</a></div><div class="ttdeci">const RenderInfo2D &amp; GetRenderInfo2D()</div><div class="ttdoc">返回上一帧绘图信息</div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_a7ae34d0cbe827e4b7ed724967bbe3721"><div class="ttname"><a href="classdl_1_1_system.html#a7ae34d0cbe827e4b7ed724967bbe3721">dl::System::System</a></div><div class="ttdeci">System()</div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_a87f40b8f8f12ca703a177c74c32d7389"><div class="ttname"><a href="classdl_1_1_system.html#a87f40b8f8f12ca703a177c74c32d7389">dl::System::SetWindowCenter</a></div><div class="ttdeci">void SetWindowCenter()</div><div class="ttdoc">设置窗口居中（以工作区大小）</div></div>
-<div class="ttc" id="aclassdl_1_1_system_html_a8936af3f5fe7cd12654d9ed26a0d9d38"><div class="ttname"><a href="classdl_1_1_system.html#a8936af3f5fe7cd12654d9ed26a0d9d38">dl::System::GetImp</a></div><div class="ttdeci">SystemImp * GetImp()</div><div class="ttdef"><b>Definition:</b> <a href="dl__system_8h_source.html#l00108">dl_system.h:108</a></div></div>
+<div class="ttc" id="aclassdl_1_1_system_html_a8936af3f5fe7cd12654d9ed26a0d9d38"><div class="ttname"><a href="classdl_1_1_system.html#a8936af3f5fe7cd12654d9ed26a0d9d38">dl::System::GetImp</a></div><div class="ttdeci">SystemImp * GetImp()</div><div class="ttdef"><b>Definition:</b> <a href="dl__system_8h_source.html#l00112">dl_system.h:112</a></div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_a90d396e2106f332d86be691488054662"><div class="ttname"><a href="classdl_1_1_system.html#a90d396e2106f332d86be691488054662">dl::System::~System</a></div><div class="ttdeci">~System()</div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_ac1dab2d5bcbc45dd7c45337282a68e19"><div class="ttname"><a href="classdl_1_1_system.html#ac1dab2d5bcbc45dd7c45337282a68e19">dl::System::SetCursorMode</a></div><div class="ttdeci">void SetCursorMode(CursorMode mode)</div><div class="ttdoc">设置光标模式</div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_ac4ef41aaeb7e4ee4d2d75d8194849824"><div class="ttname"><a href="classdl_1_1_system.html#ac4ef41aaeb7e4ee4d2d75d8194849824">dl::System::SetCursorPosition</a></div><div class="ttdeci">void SetCursorPosition(Point xy)</div><div class="ttdoc">设置鼠标位置，不用此来实现摄像机</div></div>
@@ -144,7 +145,7 @@
 <div class="ttc" id="aclassdl_1_1_system_html_af3c763c08b59913c18c2ecea96950f26"><div class="ttname"><a href="classdl_1_1_system.html#af3c763c08b59913c18c2ecea96950f26">dl::System::GetWorkArea</a></div><div class="ttdeci">Size GetWorkArea()</div><div class="ttdoc">获取桌面大小，不包含任务栏</div></div>
 <div class="ttc" id="aclassdl_1_1_system_html_afb64a4c7b4d27c85eae1a4b100dcd532"><div class="ttname"><a href="classdl_1_1_system.html#afb64a4c7b4d27c85eae1a4b100dcd532">dl::System::Func</a></div><div class="ttdeci">void(*)(void) Func</div><div class="ttdef"><b>Definition:</b> <a href="dl__system_8h_source.html#l00037">dl_system.h:37</a></div></div>
 <div class="ttc" id="adl__type__user_8h_html"><div class="ttname"><a href="dl__type__user_8h.html">dl_type_user.h</a></div><div class="ttdoc">常用类型</div></div>
-<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00016">dl_array2.h:17</a></div></div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00017">dl_array2.h:18</a></div></div>
 <div class="ttc" id="anamespacedl_html_a08d600d694b7c8c76d0e32ff8f2db5fc"><div class="ttname"><a href="namespacedl.html#a08d600d694b7c8c76d0e32ff8f2db5fc">dl::Size</a></div><div class="ttdeci">PointU Size</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__def_8h_source.html#l00034">dl_type_def.h:34</a></div></div>
 <div class="ttc" id="anamespacedl_html_ab7afa4571bbf2c18a00e8359c8000bff"><div class="ttname"><a href="namespacedl.html#ab7afa4571bbf2c18a00e8359c8000bff">dl::g_system</a></div><div class="ttdeci">System * g_system</div></div>
 <div class="ttc" id="anamespacedl_html_ac74c37b6d4bb43d550c7ab4030640f23"><div class="ttname"><a href="namespacedl.html#ac74c37b6d4bb43d550c7ab4030640f23">dl::Point</a></div><div class="ttdeci">Point2 Point</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__def_8h_source.html#l00023">dl_type_def.h:23</a></div></div>
@@ -154,7 +155,6 @@
 <div class="ttc" id="astructdl_1_1_param_window_html_a7f35283ad3dfab7c2d3a4f64141994f2"><div class="ttname"><a href="structdl_1_1_param_window.html#a7f35283ad3dfab7c2d3a4f64141994f2">dl::ParamWindow::_size</a></div><div class="ttdeci">Size _size</div><div class="ttdef"><b>Definition:</b> <a href="dl__system_8h_source.html#l00025">dl_system.h:25</a></div></div>
 <div class="ttc" id="astructdl_1_1_render_info2_d_html"><div class="ttname"><a href="structdl_1_1_render_info2_d.html">dl::RenderInfo2D</a></div><div class="ttdoc">绘图信息2d</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00019">dl_type_user.h:20</a></div></div>
 <div class="ttc" id="astructdl_1_1_render_info3_d_html"><div class="ttname"><a href="structdl_1_1_render_info3_d.html">dl::RenderInfo3D</a></div><div class="ttdoc">绘图信息3d</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__user_8h_source.html#l00033">dl_type_user.h:34</a></div></div>
-<div class="ttc" id="avk_2dl__type_8h_html"><div class="ttname"><a href="vk_2dl__type_8h.html">dl_type.h</a></div><div class="ttdoc">通用类型</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

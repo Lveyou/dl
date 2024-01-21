@@ -1,0 +1,190 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>dl: dl/misc/dl_code_writer.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">dl
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.5 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>首页</span></a></li>
+      <li><a href="pages.html"><span>相关页面</span></a></li>
+      <li><a href="namespaces.html"><span>命名空间</span></a></li>
+      <li><a href="annotated.html"><span>类</span></a></li>
+      <li class="current"><a href="files.html"><span>文件</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>文件列表</span></a></li>
+      <li><a href="globals.html"><span>文件成员</span></a></li>
+    </ul>
+  </div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_f0dc580f54d1d7c03c105e5f92f5d3a8.html">misc</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">dl_code_writer.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="dl__code__writer_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="dl__log_8h.html">io/dl_log.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="dl__vector2_8h.html">base/dl_vector2.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="dl__range__find_8h.html">base/dl_range_find.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="namespacedl_1_1_code_writer.html">   18</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl_1_1_code_writer.html">dl::CodeWriter</a></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>{</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">// 变量类型</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="namespacedl_1_1_code_writer.html#a8169576ca937a1cf43524fbdb01d13d8">   21</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespacedl_1_1_code_writer.html#a8169576ca937a1cf43524fbdb01d13d8">VariableType</a></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>{</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <a class="code hl_enumvalue" href="namespacedl_1_1_code_writer.html#a8169576ca937a1cf43524fbdb01d13d8ae7b1a5c82772e0e055096008cb9883ef">BASE</a>,   <span class="comment">// 基础</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <a class="code hl_enumvalue" href="namespacedl_1_1_code_writer.html#a8169576ca937a1cf43524fbdb01d13d8a2e40ad879e955201df4dedbf8d479a12">USER</a>,   <span class="comment">// 自定义</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <a class="code hl_enumvalue" href="namespacedl_1_1_code_writer.html#a8169576ca937a1cf43524fbdb01d13d8acb4fb1757fb37c43cded35d3eb857c43">ARRAY</a>,  <span class="comment">// array</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <a class="code hl_enumvalue" href="namespacedl_1_1_code_writer.html#a8169576ca937a1cf43524fbdb01d13d8a0679273e201afd0bf57af3961f8a23b8">SINGLE</a>, <span class="comment">// 单值容器</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <a class="code hl_enumvalue" href="namespacedl_1_1_code_writer.html#a8169576ca937a1cf43524fbdb01d13d8a553baa5a5ca7bf9fbbd9344220355374">PAIR</a>,   <span class="comment">// 键值对</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>};</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">//</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">// int a = 3;</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">// Student a = {a,a};</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment">// std::array&lt;int, 3&gt; a = {};</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">// std::vector&lt;int&gt; a = {};</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">// std::map&lt;int, int&gt; a = {};</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="namespacedl_1_1_code_writer.html#aa2abbe31f9845d20584957e082c81682">   37</a></span><span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="namespacedl_1_1_code_writer.html#aa2abbe31f9845d20584957e082c81682">IsStdType</a>(std::string_view str)</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>{</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">return</span> str == <span class="stringliteral">&quot;string&quot;</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        || str == <span class="stringliteral">&quot;size_t&quot;</span>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>}</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="namespacedl_1_1_code_writer.html#a7deddde7a54898bc185b24457aff7894">   44</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacedl_1_1_code_writer.html#a7deddde7a54898bc185b24457aff7894">AddStdNamespace</a>(std::string&amp; str)</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>{</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="namespacedl_1_1_code_writer.html#aa2abbe31f9845d20584957e082c81682">IsStdType</a>(str))</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        str = <span class="stringliteral">&quot;std::&quot;</span> + str;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>}</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="namespacedl_1_1_code_writer.html#a7418d9dcf4569eb59872380f68422b39">   51</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacedl_1_1_code_writer.html#a7418d9dcf4569eb59872380f68422b39">ReplaceType</a>(std::string&amp; str)</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>{</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordflow">if</span> (str == <span class="stringliteral">&quot;uchar&quot;</span>)</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        str = <span class="stringliteral">&quot;unsigned char&quot;</span>;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    }</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>}</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="comment">// 变量</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_variable.html">   60</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structdl_1_1_code_writer_1_1_variable.html">Variable</a></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>{</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_variable.html#af4ed51430233e2b04a4e020b7b8a8372">   62</a></span>    <a class="code hl_enumeration" href="namespacedl_1_1_code_writer.html#a8169576ca937a1cf43524fbdb01d13d8">VariableType</a> <a class="code hl_variable" href="structdl_1_1_code_writer_1_1_variable.html#af4ed51430233e2b04a4e020b7b8a8372">_typeVariable</a>;<span class="comment">// 变量类型</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_variable.html#ab37cb32596a32cadfb54a29f58c490c0">   63</a></span>    std::string <a class="code hl_variable" href="structdl_1_1_code_writer_1_1_variable.html#ab37cb32596a32cadfb54a29f58c490c0">_type</a>;<span class="comment">// 类型 map&lt;int, int&gt;</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_variable.html#a8f9a961128c36845f7883e2752b83551">   64</a></span>    std::string <a class="code hl_variable" href="structdl_1_1_code_writer_1_1_variable.html#a8f9a961128c36845f7883e2752b83551">_name</a>;<span class="comment">// 变量名 a</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_variable.html#abc86e706a31c613202cf57ae31bb898f">   65</a></span>    std::string <a class="code hl_variable" href="structdl_1_1_code_writer_1_1_variable.html#abc86e706a31c613202cf57ae31bb898f">_comment</a>;<span class="comment">// 注释</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_variable.html#a4aa6f4ef64dbe5c906dca5c8c5ec8a55">   66</a></span>    std::string <a class="code hl_variable" href="structdl_1_1_code_writer_1_1_variable.html#a4aa6f4ef64dbe5c906dca5c8c5ec8a55">_value</a>;<span class="comment">// 缺省值  1,2  3,4</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>};</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment">// 结构体</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_struct.html">   69</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structdl_1_1_code_writer_1_1_struct.html">Struct</a></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>{</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_struct.html#ac2e6f947c46f95c3c817b5ceea81e9d3">   71</a></span>    std::string <a class="code hl_variable" href="structdl_1_1_code_writer_1_1_struct.html#ac2e6f947c46f95c3c817b5ceea81e9d3">_comment</a>;<span class="comment">// 注释</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_struct.html#ae266f301779a56f18b6734a5c7234ac8">   72</a></span>    std::string <a class="code hl_variable" href="structdl_1_1_code_writer_1_1_struct.html#ae266f301779a56f18b6734a5c7234ac8">_name</a>;<span class="comment">// 类名</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_struct.html#a9c1c5c62879292e163ba00718d9e0588">   73</a></span>    std::string <a class="code hl_variable" href="structdl_1_1_code_writer_1_1_struct.html#a9c1c5c62879292e163ba00718d9e0588">_value</a>;<span class="comment">// 变量名</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_struct.html#a256e0d9ee056d7e1631bdeb5c9e68acb">   74</a></span>    std::vector&lt;Variable&gt; <a class="code hl_variable" href="structdl_1_1_code_writer_1_1_struct.html#a256e0d9ee056d7e1631bdeb5c9e68acb">_allVariable</a>;<span class="comment">// 所有成员</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="comment">// 使所有变量对齐</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_struct.html#a5409ba907f5fad7ec81a854a5272e97d">   77</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structdl_1_1_code_writer_1_1_struct.html#a5409ba907f5fad7ec81a854a5272e97d">FormatVariable</a>();</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_struct.html#ab65b3d97a26957fbb77082caf6e85008">   79</a></span>    <a class="code hl_struct" href="structdl_1_1_code_writer_1_1_variable.html">Variable</a>* <a class="code hl_function" href="structdl_1_1_code_writer_1_1_struct.html#ab65b3d97a26957fbb77082caf6e85008">GetVariable</a>(std::string_view name)</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespacedl_1_1_find.html#a883cceb9e275c9f790a084e743d0f58f">Find::FirstYes</a>(<a class="code hl_variable" href="structdl_1_1_code_writer_1_1_struct.html#a256e0d9ee056d7e1631bdeb5c9e68acb">_allVariable</a>, [name](<span class="keyword">const</span> <a class="code hl_struct" href="structdl_1_1_code_writer_1_1_variable.html">Variable</a>&amp; v) {</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>            <span class="keywordflow">return</span> v.<a class="code hl_variable" href="structdl_1_1_code_writer_1_1_variable.html#a8f9a961128c36845f7883e2752b83551">_name</a> == name;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>            });</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    }</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>};</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="comment">// 一段代码</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_segment.html">   87</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structdl_1_1_code_writer_1_1_segment.html">Segment</a></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>{</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_segment.html#a085d940ec10ab69e21aebdec3b454bf2">   89</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structdl_1_1_code_writer_1_1_segment.html#a085d940ec10ab69e21aebdec3b454bf2">Output</a>(std::string_view path_name);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_segment.html#aea198dfe6df264d3aa809857604857f0">   90</a></span>    <a class="code hl_struct" href="structdl_1_1_code_writer_1_1_struct.html">Struct</a>* <a class="code hl_function" href="structdl_1_1_code_writer_1_1_segment.html#aea198dfe6df264d3aa809857604857f0">GetStruct</a>(std::string_view name)</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespacedl_1_1_find.html#a883cceb9e275c9f790a084e743d0f58f">Find::FirstYes</a>(<a class="code hl_variable" href="structdl_1_1_code_writer_1_1_segment.html#a4de5bcbfb513e920ff1ba496e1676bee">_allStruct</a>, [name](<span class="keyword">const</span> <a class="code hl_struct" href="structdl_1_1_code_writer_1_1_struct.html">Struct</a>&amp; s) {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            <span class="keywordflow">return</span> s.<a class="code hl_variable" href="structdl_1_1_code_writer_1_1_struct.html#ae266f301779a56f18b6734a5c7234ac8">_name</a> == name;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            });</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_segment.html#abfeb85318eb298d0b12b24ff449a936e">   96</a></span>    <a class="code hl_struct" href="structdl_1_1_code_writer_1_1_variable.html">Variable</a>* <a class="code hl_function" href="structdl_1_1_code_writer_1_1_segment.html#abfeb85318eb298d0b12b24ff449a936e">GetVariable</a>(std::string_view name0, std::string_view name1)</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    {</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <a class="code hl_struct" href="structdl_1_1_code_writer_1_1_struct.html">Struct</a>* s = <a class="code hl_function" href="structdl_1_1_code_writer_1_1_segment.html#aea198dfe6df264d3aa809857604857f0">GetStruct</a>(name0);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keywordflow">if</span> (!s)</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        <span class="keywordflow">return</span> s-&gt;<a class="code hl_function" href="structdl_1_1_code_writer_1_1_struct.html#ab65b3d97a26957fbb77082caf6e85008">GetVariable</a>(name1);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    }</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="structdl_1_1_code_writer_1_1_segment.html#a4de5bcbfb513e920ff1ba496e1676bee">  104</a></span>    std::vector&lt;Struct&gt; <a class="code hl_variable" href="structdl_1_1_code_writer_1_1_segment.html#a4de5bcbfb513e920ff1ba496e1676bee">_allStruct</a>;<span class="comment">// 所有成员</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>};</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="namespacedl_1_1_code_writer.html#a825ee2fd5c28f54efa9e44fa554ea70d">  107</a></span><a class="code hl_struct" href="structdl_1_1_code_writer_1_1_segment.html">Segment</a>* <a class="code hl_function" href="namespacedl_1_1_code_writer.html#a825ee2fd5c28f54efa9e44fa554ea70d">Create</a>(<span class="keyword">const</span> <a class="code hl_class" href="classdl_1_1_vector2.html">Vector2&lt;std::string&gt;</a>&amp; vec2);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>}</div>
+<div class="ttc" id="aclassdl_1_1_vector2_html"><div class="ttname"><a href="classdl_1_1_vector2.html">dl::Vector2</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__vector2_8h_source.html#l00028">dl_vector2.h:29</a></div></div>
+<div class="ttc" id="adl__log_8h_html"><div class="ttname"><a href="dl__log_8h.html">dl_log.h</a></div><div class="ttdoc">日志系统</div></div>
+<div class="ttc" id="adl__range__find_8h_html"><div class="ttname"><a href="dl__range__find_8h.html">dl_range_find.h</a></div><div class="ttdoc">查找</div></div>
+<div class="ttc" id="adl__vector2_8h_html"><div class="ttname"><a href="dl__vector2_8h.html">dl_vector2.h</a></div><div class="ttdoc">2维vector</div></div>
+<div class="ttc" id="anamespacedl_1_1_code_writer_html"><div class="ttname"><a href="namespacedl_1_1_code_writer.html">dl::CodeWriter</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00018">dl_code_writer.h:19</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_code_writer_html_a7418d9dcf4569eb59872380f68422b39"><div class="ttname"><a href="namespacedl_1_1_code_writer.html#a7418d9dcf4569eb59872380f68422b39">dl::CodeWriter::ReplaceType</a></div><div class="ttdeci">void ReplaceType(std::string &amp;str)</div><div class="ttdoc">类型转写</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00051">dl_code_writer.h:51</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_code_writer_html_a7deddde7a54898bc185b24457aff7894"><div class="ttname"><a href="namespacedl_1_1_code_writer.html#a7deddde7a54898bc185b24457aff7894">dl::CodeWriter::AddStdNamespace</a></div><div class="ttdeci">void AddStdNamespace(std::string &amp;str)</div><div class="ttdoc">如果是标准库类型，则添加std前缀</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00044">dl_code_writer.h:44</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_code_writer_html_a8169576ca937a1cf43524fbdb01d13d8"><div class="ttname"><a href="namespacedl_1_1_code_writer.html#a8169576ca937a1cf43524fbdb01d13d8">dl::CodeWriter::VariableType</a></div><div class="ttdeci">VariableType</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00021">dl_code_writer.h:22</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_code_writer_html_a8169576ca937a1cf43524fbdb01d13d8a0679273e201afd0bf57af3961f8a23b8"><div class="ttname"><a href="namespacedl_1_1_code_writer.html#a8169576ca937a1cf43524fbdb01d13d8a0679273e201afd0bf57af3961f8a23b8">dl::CodeWriter::VariableType::SINGLE</a></div><div class="ttdeci">@ SINGLE</div></div>
+<div class="ttc" id="anamespacedl_1_1_code_writer_html_a8169576ca937a1cf43524fbdb01d13d8a2e40ad879e955201df4dedbf8d479a12"><div class="ttname"><a href="namespacedl_1_1_code_writer.html#a8169576ca937a1cf43524fbdb01d13d8a2e40ad879e955201df4dedbf8d479a12">dl::CodeWriter::VariableType::USER</a></div><div class="ttdeci">@ USER</div></div>
+<div class="ttc" id="anamespacedl_1_1_code_writer_html_a8169576ca937a1cf43524fbdb01d13d8a553baa5a5ca7bf9fbbd9344220355374"><div class="ttname"><a href="namespacedl_1_1_code_writer.html#a8169576ca937a1cf43524fbdb01d13d8a553baa5a5ca7bf9fbbd9344220355374">dl::CodeWriter::VariableType::PAIR</a></div><div class="ttdeci">@ PAIR</div></div>
+<div class="ttc" id="anamespacedl_1_1_code_writer_html_a8169576ca937a1cf43524fbdb01d13d8acb4fb1757fb37c43cded35d3eb857c43"><div class="ttname"><a href="namespacedl_1_1_code_writer.html#a8169576ca937a1cf43524fbdb01d13d8acb4fb1757fb37c43cded35d3eb857c43">dl::CodeWriter::VariableType::ARRAY</a></div><div class="ttdeci">@ ARRAY</div></div>
+<div class="ttc" id="anamespacedl_1_1_code_writer_html_a8169576ca937a1cf43524fbdb01d13d8ae7b1a5c82772e0e055096008cb9883ef"><div class="ttname"><a href="namespacedl_1_1_code_writer.html#a8169576ca937a1cf43524fbdb01d13d8ae7b1a5c82772e0e055096008cb9883ef">dl::CodeWriter::VariableType::BASE</a></div><div class="ttdeci">@ BASE</div></div>
+<div class="ttc" id="anamespacedl_1_1_code_writer_html_a825ee2fd5c28f54efa9e44fa554ea70d"><div class="ttname"><a href="namespacedl_1_1_code_writer.html#a825ee2fd5c28f54efa9e44fa554ea70d">dl::CodeWriter::Create</a></div><div class="ttdeci">Segment * Create(const Vector2&lt; std::string &gt; &amp;vec2)</div></div>
+<div class="ttc" id="anamespacedl_1_1_code_writer_html_aa2abbe31f9845d20584957e082c81682"><div class="ttname"><a href="namespacedl_1_1_code_writer.html#aa2abbe31f9845d20584957e082c81682">dl::CodeWriter::IsStdType</a></div><div class="ttdeci">constexpr bool IsStdType(std::string_view str)</div><div class="ttdoc">是标准库类型</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00037">dl_code_writer.h:37</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_find_html_a883cceb9e275c9f790a084e743d0f58f"><div class="ttname"><a href="namespacedl_1_1_find.html#a883cceb9e275c9f790a084e743d0f58f">dl::Find::FirstYes</a></div><div class="ttdeci">auto FirstYes(C &amp;container, F func)</div><div class="ttdoc">find，返回指针</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__find_8h_source.html#l00061">dl_range_find.h:61</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_segment_html"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_segment.html">dl::CodeWriter::Segment</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00087">dl_code_writer.h:88</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_segment_html_a085d940ec10ab69e21aebdec3b454bf2"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_segment.html#a085d940ec10ab69e21aebdec3b454bf2">dl::CodeWriter::Segment::Output</a></div><div class="ttdeci">void Output(std::string_view path_name)</div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_segment_html_a4de5bcbfb513e920ff1ba496e1676bee"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_segment.html#a4de5bcbfb513e920ff1ba496e1676bee">dl::CodeWriter::Segment::_allStruct</a></div><div class="ttdeci">std::vector&lt; Struct &gt; _allStruct</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00104">dl_code_writer.h:104</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_segment_html_abfeb85318eb298d0b12b24ff449a936e"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_segment.html#abfeb85318eb298d0b12b24ff449a936e">dl::CodeWriter::Segment::GetVariable</a></div><div class="ttdeci">Variable * GetVariable(std::string_view name0, std::string_view name1)</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00096">dl_code_writer.h:96</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_segment_html_aea198dfe6df264d3aa809857604857f0"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_segment.html#aea198dfe6df264d3aa809857604857f0">dl::CodeWriter::Segment::GetStruct</a></div><div class="ttdeci">Struct * GetStruct(std::string_view name)</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00090">dl_code_writer.h:90</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_struct_html"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_struct.html">dl::CodeWriter::Struct</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00069">dl_code_writer.h:70</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_struct_html_a256e0d9ee056d7e1631bdeb5c9e68acb"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_struct.html#a256e0d9ee056d7e1631bdeb5c9e68acb">dl::CodeWriter::Struct::_allVariable</a></div><div class="ttdeci">std::vector&lt; Variable &gt; _allVariable</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00074">dl_code_writer.h:74</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_struct_html_a5409ba907f5fad7ec81a854a5272e97d"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_struct.html#a5409ba907f5fad7ec81a854a5272e97d">dl::CodeWriter::Struct::FormatVariable</a></div><div class="ttdeci">void FormatVariable()</div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_struct_html_a9c1c5c62879292e163ba00718d9e0588"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_struct.html#a9c1c5c62879292e163ba00718d9e0588">dl::CodeWriter::Struct::_value</a></div><div class="ttdeci">std::string _value</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00073">dl_code_writer.h:73</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_struct_html_ab65b3d97a26957fbb77082caf6e85008"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_struct.html#ab65b3d97a26957fbb77082caf6e85008">dl::CodeWriter::Struct::GetVariable</a></div><div class="ttdeci">Variable * GetVariable(std::string_view name)</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00079">dl_code_writer.h:79</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_struct_html_ac2e6f947c46f95c3c817b5ceea81e9d3"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_struct.html#ac2e6f947c46f95c3c817b5ceea81e9d3">dl::CodeWriter::Struct::_comment</a></div><div class="ttdeci">std::string _comment</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00071">dl_code_writer.h:71</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_struct_html_ae266f301779a56f18b6734a5c7234ac8"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_struct.html#ae266f301779a56f18b6734a5c7234ac8">dl::CodeWriter::Struct::_name</a></div><div class="ttdeci">std::string _name</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00072">dl_code_writer.h:72</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_variable_html"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_variable.html">dl::CodeWriter::Variable</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00060">dl_code_writer.h:61</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_variable_html_a4aa6f4ef64dbe5c906dca5c8c5ec8a55"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_variable.html#a4aa6f4ef64dbe5c906dca5c8c5ec8a55">dl::CodeWriter::Variable::_value</a></div><div class="ttdeci">std::string _value</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00066">dl_code_writer.h:66</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_variable_html_a8f9a961128c36845f7883e2752b83551"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_variable.html#a8f9a961128c36845f7883e2752b83551">dl::CodeWriter::Variable::_name</a></div><div class="ttdeci">std::string _name</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00064">dl_code_writer.h:64</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_variable_html_ab37cb32596a32cadfb54a29f58c490c0"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_variable.html#ab37cb32596a32cadfb54a29f58c490c0">dl::CodeWriter::Variable::_type</a></div><div class="ttdeci">std::string _type</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00063">dl_code_writer.h:63</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_variable_html_abc86e706a31c613202cf57ae31bb898f"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_variable.html#abc86e706a31c613202cf57ae31bb898f">dl::CodeWriter::Variable::_comment</a></div><div class="ttdeci">std::string _comment</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00065">dl_code_writer.h:65</a></div></div>
+<div class="ttc" id="astructdl_1_1_code_writer_1_1_variable_html_af4ed51430233e2b04a4e020b7b8a8372"><div class="ttname"><a href="structdl_1_1_code_writer_1_1_variable.html#af4ed51430233e2b04a4e020b7b8a8372">dl::CodeWriter::Variable::_typeVariable</a></div><div class="ttdeci">VariableType _typeVariable</div><div class="ttdef"><b>Definition:</b> <a href="dl__code__writer_8h_source.html#l00062">dl_code_writer.h:62</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+</small></address>
+</body>
+</html>

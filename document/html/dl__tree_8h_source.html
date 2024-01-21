@@ -32,7 +32,6 @@
       <li><a href="index.html"><span>首页</span></a></li>
       <li><a href="pages.html"><span>相关页面</span></a></li>
       <li><a href="namespaces.html"><span>命名空间</span></a></li>
-      <li><a href="concepts.html"><span>概念</span></a></li>
       <li><a href="annotated.html"><span>类</span></a></li>
       <li class="current"><a href="files.html"><span>文件</span></a></li>
     </ul>
@@ -53,9 +52,10 @@
 </div><!--header-->
 <div class="contents">
 <a href="dl__tree_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#pragma once</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;list&gt;</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="dl__log_8h.html">io/dl_log.h</a>&quot;</span></div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
@@ -66,123 +66,191 @@
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html">   24</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_n_tree.html">NTree</a></div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>{</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structdl_1_1_n_tree_1_1_node.html">   27</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structdl_1_1_n_tree_1_1_node.html">Node</a></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree_1_1_node.html">   27</a></span>    <span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a></div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    {</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structdl_1_1_n_tree_1_1_node.html#ad5f216e2d9749f36c2546404e54917de">   29</a></span>        <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> <a class="code hl_variable" href="structdl_1_1_n_tree_1_1_node.html#ad5f216e2d9749f36c2546404e54917de">_v</a>;</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structdl_1_1_n_tree_1_1_node.html#a3467fd2d97a11e946bc6b64ab93161e9">   30</a></span>        <a class="code hl_struct" href="structdl_1_1_n_tree_1_1_node.html">Node</a>* <a class="code hl_variable" href="structdl_1_1_n_tree_1_1_node.html#a3467fd2d97a11e946bc6b64ab93161e9">_parent</a>;</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structdl_1_1_n_tree_1_1_node.html#a00c3cc594414ea7ae9dc963b7f053264">   31</a></span>        std::vector&lt;Node*&gt; <a class="code hl_variable" href="structdl_1_1_n_tree_1_1_node.html#a00c3cc594414ea7ae9dc963b7f053264">_child</a>;</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structdl_1_1_n_tree_1_1_node.html#aa70b9a735bfab541862bffcfec334029">   32</a></span>        <a class="code hl_function" href="structdl_1_1_n_tree_1_1_node.html#aa70b9a735bfab541862bffcfec334029">Node</a>(<span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; v, <a class="code hl_struct" href="structdl_1_1_n_tree_1_1_node.html">Node</a>* parent) :</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>            <a class="code hl_variable" href="structdl_1_1_n_tree_1_1_node.html#a3467fd2d97a11e946bc6b64ab93161e9">_parent</a>{ parent },</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>            <a class="code hl_variable" href="structdl_1_1_n_tree_1_1_node.html#ad5f216e2d9749f36c2546404e54917de">_v</a>{v}</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        {}</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structdl_1_1_n_tree_1_1_node.html#a64f440120450394c703d766fa6fcbe88">   37</a></span>        <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; <a class="code hl_function" href="structdl_1_1_n_tree_1_1_node.html#a64f440120450394c703d766fa6fcbe88">operator-&gt;</a>()</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        {</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="structdl_1_1_n_tree_1_1_node.html#ad5f216e2d9749f36c2546404e54917de">_v</a>;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        }</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structdl_1_1_n_tree_1_1_node.html#a32f3a444e03aab49dc612e782baed333">   41</a></span>        <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; <a class="code hl_function" href="structdl_1_1_n_tree_1_1_node.html#a32f3a444e03aab49dc612e782baed333">operator*</a>()</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        {</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="structdl_1_1_n_tree_1_1_node.html#ad5f216e2d9749f36c2546404e54917de">_v</a>;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        }</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    };</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#a03cab3302b9feab0c635f8c1a144874a">   47</a></span>    <a class="code hl_function" href="classdl_1_1_n_tree.html#a03cab3302b9feab0c635f8c1a144874a">NTree</a>()</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    {}</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#ac2352560fe96122f65c37b2982c89219">   54</a></span>    <a class="code hl_struct" href="structdl_1_1_n_tree_1_1_node.html">Node</a>* <a class="code hl_function" href="classdl_1_1_n_tree.html#ac2352560fe96122f65c37b2982c89219">Add</a>(<span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; v, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; parent)</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    {</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keywordflow">if</span> (!parent)</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        {</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>            <span class="keywordflow">if</span> (!_allNode.empty())</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            {</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                <a class="code hl_function" href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">log_err0</a>(<span class="stringliteral">&quot;根节点已经存在，不能重复添加！&quot;</span>);</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            }</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            <a class="code hl_struct" href="structdl_1_1_n_tree_1_1_node.html">Node</a>* node = <span class="keyword">new</span> <a class="code hl_struct" href="structdl_1_1_n_tree_1_1_node.html">Node</a>(v, <span class="keyword">nullptr</span>);</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            _allNode.push_back(node);</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            <span class="keywordflow">return</span> node;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        }</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <a class="code hl_struct" href="structdl_1_1_n_tree_1_1_node.html">Node</a>* node_parent = <a class="code hl_function" href="classdl_1_1_n_tree.html#a515b6e9bd588598f3960cb60f82a0e60">Get</a>(parent);</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keywordflow">if</span> (!node_parent)</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        {</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            <a class="code hl_function" href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">log_err0</a>(<span class="stringliteral">&quot;父节点不存在！&quot;</span>);</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        }</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <a class="code hl_struct" href="structdl_1_1_n_tree_1_1_node.html">Node</a>* node = <span class="keyword">new</span> <a class="code hl_struct" href="structdl_1_1_n_tree_1_1_node.html">Node</a>(v, node_parent);</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        _allNode.push_back(node);</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        node_parent-&gt;<a class="code hl_variable" href="structdl_1_1_n_tree_1_1_node.html#a00c3cc594414ea7ae9dc963b7f053264">_child</a>.push_back(node);</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordflow">return</span> node;</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    }</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#a515b6e9bd588598f3960cb60f82a0e60">   82</a></span>    <a class="code hl_struct" href="structdl_1_1_n_tree_1_1_node.html">Node</a>* <a class="code hl_function" href="classdl_1_1_n_tree.html#a515b6e9bd588598f3960cb60f82a0e60">Get</a>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> v)</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    {</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keywordflow">for</span> (<a class="code hl_struct" href="structdl_1_1_n_tree_1_1_node.html">Node</a>* node : _allNode)</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        {</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            <span class="keywordflow">if</span> (v == node-&gt;_v)</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>                <span class="keywordflow">return</span> node;</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        }</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    }</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> F&gt;</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#a0e85cfd877259d7c24c2a6ee02ab6435">   95</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_n_tree.html#a0e85cfd877259d7c24c2a6ee02ab6435">ForEach</a>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a800618943025315f869e4e1f09471012">F</a> func)</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    {</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keywordflow">if</span> (_allNode.empty())</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        std::stack&lt;Node*&gt; s;</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        s.push(_allNode.front());</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <span class="keywordflow">while</span> (!s.empty())</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        {</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>            <a class="code hl_struct" href="structdl_1_1_n_tree_1_1_node.html">Node</a>* node_this = s.top();</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            s.pop();</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>            func(node_this-&gt;<a class="code hl_variable" href="structdl_1_1_n_tree_1_1_node.html#ad5f216e2d9749f36c2546404e54917de">_v</a>);</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>            <span class="comment">//反向遍历</span></div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>            <span class="keyword">auto</span>&amp; c = node_this-&gt;<a class="code hl_variable" href="structdl_1_1_n_tree_1_1_node.html#a00c3cc594414ea7ae9dc963b7f053264">_child</a>;</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>            <span class="keywordflow">for</span> (<span class="keyword">auto</span> iter = c.rbegin(); iter != c.rend(); ++iter)</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            {</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>                <a class="code hl_struct" href="structdl_1_1_n_tree_1_1_node.html">Node</a>* node = *iter;</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>                s.push(node);</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>            }</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        }</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_n_tree.html">NTree</a>&lt;<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt;;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree_1_1_node.html#aa70b9a735bfab541862bffcfec334029">   31</a></span>        <a class="code hl_function" href="classdl_1_1_n_tree_1_1_node.html#aa70b9a735bfab541862bffcfec334029">Node</a>(<span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; v, <a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* parent) :</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>            _parent{ parent },</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>            _v{v}</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        {}</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree_1_1_node.html#ab3ddced796c322cc7242d6f95a9457fd">   36</a></span>        <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; <a class="code hl_function" href="classdl_1_1_n_tree_1_1_node.html#ab3ddced796c322cc7242d6f95a9457fd">GetValue</a>() { <span class="keywordflow">return</span> _v; }</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree_1_1_node.html#a8dc088f83fe5f36a5a8b3e43be5f9f4d">   37</a></span>        <a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* <a class="code hl_function" href="classdl_1_1_n_tree_1_1_node.html#a8dc088f83fe5f36a5a8b3e43be5f9f4d">GetParent</a>() { <span class="keywordflow">return</span> _parent; }</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree_1_1_node.html#af4bdc8ee33a1644d1d553453c1a54132">   38</a></span>        std::vector&lt;Node*&gt;&amp; <a class="code hl_function" href="classdl_1_1_n_tree_1_1_node.html#af4bdc8ee33a1644d1d553453c1a54132">GetChild</a>() { <span class="keywordflow">return</span> _child; }</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> _v;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        <a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* _parent;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        std::vector&lt;Node*&gt; _child;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    };</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#a03cab3302b9feab0c635f8c1a144874a">   45</a></span>    <a class="code hl_function" href="classdl_1_1_n_tree.html#a03cab3302b9feab0c635f8c1a144874a">NTree</a>()</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    {}</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#ac2352560fe96122f65c37b2982c89219">   52</a></span>    <a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* <a class="code hl_function" href="classdl_1_1_n_tree.html#ac2352560fe96122f65c37b2982c89219">Add</a>(<span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; v, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; parent)</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    {</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keywordflow">if</span> (!parent)</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>            <span class="keywordflow">if</span> (!_allNode.empty())</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>            {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                <a class="code hl_function" href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">log_err0</a>(<span class="stringliteral">&quot;根节点已经存在，不能重复添加！&quot;</span>);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>            }</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            <a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* node = <span class="keyword">new</span> <a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>(v, <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            _allNode.push_back(node);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            <span class="keywordflow">return</span> node;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        }</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* node_parent = <a class="code hl_function" href="classdl_1_1_n_tree.html#a515b6e9bd588598f3960cb60f82a0e60">Get</a>(parent);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">if</span> (!node_parent)</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            <a class="code hl_function" href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">log_err0</a>(<span class="stringliteral">&quot;父节点不存在！&quot;</span>);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        }</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* node = <span class="keyword">new</span> <a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>(v, node_parent);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        _allNode.push_back(node);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        node_parent-&gt;_child.push_back(node);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <span class="keywordflow">return</span> node;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    }</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#ac5b454b02dfc485bb951c34b92e1dfb7">   80</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classdl_1_1_n_tree.html#ac5b454b02dfc485bb951c34b92e1dfb7">Del</a>(<a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* node)</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    {</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        <span class="keyword">auto</span> iter = std::find(_allNode.begin(), _allNode.end(), node);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keywordflow">if</span> (iter == _allNode.end())</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        {</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>            <a class="code hl_function" href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">log_err0</a>(<span class="stringliteral">&quot;节点不存在！&quot;</span>);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        }</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <span class="comment">// 从父节点移除</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keyword">auto</span> iter1 = std::find(node-&gt;_parent-&gt;_child.begin(), node-&gt;_parent-&gt;_child.end(), node);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <span class="keywordflow">if</span> (iter1 == node-&gt;_parent-&gt;_child.end())</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            <a class="code hl_function" href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">log_err0</a>(<span class="stringliteral">&quot;父节点引用错误！&quot;</span>);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        }</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        node-&gt;_parent-&gt;_child.erase(iter1);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="comment">// 子节点移除引用</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">for</span> (<a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* node_child : node-&gt;_child)</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            node_child-&gt;_parent = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        <span class="comment">// 从主列表移除</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        <span class="keyword">delete</span> node;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        _allNode.erase(iter);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    }</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#a515b6e9bd588598f3960cb60f82a0e60">  109</a></span>    <a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* <a class="code hl_function" href="classdl_1_1_n_tree.html#a515b6e9bd588598f3960cb60f82a0e60">Get</a>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> v)</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    {</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <span class="keywordflow">for</span> (<a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* node : _allNode)</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>            <span class="keywordflow">if</span> (v == node-&gt;_v)</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>                <span class="keywordflow">return</span> node;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        }</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    }</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#a824d9865f4d470ac02e77516a49a20c0">  120</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classdl_1_1_n_tree.html#a824d9865f4d470ac02e77516a49a20c0">begin</a>() { <span class="keywordflow">return</span> _allNode.begin(); }</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#a2e721dd6735ac47917f88beb70b25f08">  121</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classdl_1_1_n_tree.html#a2e721dd6735ac47917f88beb70b25f08">end</a>() { <span class="keywordflow">return</span> _allNode.end(); }</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#aa7e865f0fa619bf747d643f913921eb9">  123</a></span>    <a class="code hl_function" href="classdl_1_1_n_tree.html#aa7e865f0fa619bf747d643f913921eb9">~NTree</a>()</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    {</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <span class="keywordflow">for</span> (<a class="code hl_struct" href="structdl_1_1_n_tree_1_1_node.html">Node</a>* node : _allNode)</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        {</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>            <span class="keyword">delete</span> node;</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        }</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#ad2d117e65449fc7b3697268790a0e453">  121</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classdl_1_1_n_tree.html#ad2d117e65449fc7b3697268790a0e453">Has</a>(<a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* node)</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <span class="keywordflow">for</span> (<a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* iter : _allNode)</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        {</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>            <span class="keywordflow">if</span> (iter == node)</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        }</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    }</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    std::list&lt;Node*&gt; _allNode;<span class="comment">//所有节点，第一个为根节点</span></div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>};</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>}</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#a9e01b73a29c7cd747b837f0bf5c8455a">  133</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_n_tree.html#a9e01b73a29c7cd747b837f0bf5c8455a">SetParent</a>(<a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* node, <a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* parent)</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    {</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        <span class="keywordflow">if</span> (!parent)</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        {</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>            <a class="code hl_function" href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">log_err0</a>(<span class="stringliteral">&quot;parent不能为空！&quot;</span>);</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        }</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        <span class="keywordflow">if</span> (!node-&gt;_parent)</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        {</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>            <a class="code hl_function" href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">log_err0</a>(<span class="stringliteral">&quot;自己不能为空节点！&quot;</span>);</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        }</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> </div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        <span class="keywordflow">if</span> (!<a class="code hl_function" href="classdl_1_1_n_tree.html#ad2d117e65449fc7b3697268790a0e453">Has</a>(node))</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        {</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>            <a class="code hl_function" href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">log_err0</a>(<span class="stringliteral">&quot;节点不存在！&quot;</span>);</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        }</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        <span class="keywordflow">if</span> (!<a class="code hl_function" href="classdl_1_1_n_tree.html#ad2d117e65449fc7b3697268790a0e453">Has</a>(parent))</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        {</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>            <a class="code hl_function" href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">log_err0</a>(<span class="stringliteral">&quot;parent节点不存在！&quot;</span>);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        }</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keyword">auto</span>&amp; vec_child = node-&gt;<a class="code hl_function" href="classdl_1_1_n_tree_1_1_node.html#a8dc088f83fe5f36a5a8b3e43be5f9f4d">GetParent</a>()-&gt;<a class="code hl_function" href="classdl_1_1_n_tree_1_1_node.html#af4bdc8ee33a1644d1d553453c1a54132">GetChild</a>();</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        <span class="keyword">auto</span> iter_child = std::find(vec_child.begin(), vec_child.end(), node);</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <span class="keywordflow">if</span> (iter_child == vec_child.end())</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        {</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>            <a class="code hl_function" href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">log_err0</a>(<span class="stringliteral">&quot;旧parent不包含自身！&quot;</span>);</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        }</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        vec_child.erase(iter_child);</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        parent-&gt;_child.push_back(node);</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        node-&gt;_parent = parent;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    }</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> F&gt;</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#a0e85cfd877259d7c24c2a6ee02ab6435">  171</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_n_tree.html#a0e85cfd877259d7c24c2a6ee02ab6435">ForEach</a>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a800618943025315f869e4e1f09471012">F</a> func)</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    {</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        <span class="keywordflow">if</span> (_allNode.empty())</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span> </div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        std::stack&lt;Node*&gt; s;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>        s.push(_allNode.front());</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>        <span class="keywordflow">while</span> (!s.empty())</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        {</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>            <a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* node_this = s.top();</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>            s.pop();</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>            func(node_this-&gt;_v);</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> </div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>            <span class="comment">// 反向遍历</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>            <span class="keyword">auto</span>&amp; c = node_this-&gt;_child;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>            <span class="keywordflow">for</span> (<span class="keyword">auto</span> iter = c.rbegin(); iter != c.rend(); ++iter)</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>            {</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>                <a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* node = *iter;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>                s.push(node);</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>            }</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        }</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    }</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span> </div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#a824d9865f4d470ac02e77516a49a20c0">  196</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classdl_1_1_n_tree.html#a824d9865f4d470ac02e77516a49a20c0">begin</a>() { <span class="keywordflow">return</span> _allNode.begin(); }</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#a2e721dd6735ac47917f88beb70b25f08">  197</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classdl_1_1_n_tree.html#a2e721dd6735ac47917f88beb70b25f08">end</a>() { <span class="keywordflow">return</span> _allNode.end(); }</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span> </div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree.html#aa7e865f0fa619bf747d643f913921eb9">  199</a></span>    <a class="code hl_function" href="classdl_1_1_n_tree.html#aa7e865f0fa619bf747d643f913921eb9">~NTree</a>()</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    {</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        <span class="keywordflow">for</span> (<a class="code hl_class" href="classdl_1_1_n_tree_1_1_node.html">Node</a>* node : _allNode)</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        {</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>            <span class="keyword">delete</span> node;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        }</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    }</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno"><a class="line" href="classdl_1_1_n_tree_1_1_node.html#ac0f5716edb14b167c551ea29c23b38d7">  207</a></span>    std::list&lt;Node*&gt; _allNode;<span class="comment">//所有节点，第一个为根节点</span></div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>};</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span> </div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>}</div>
+<div class="ttc" id="aclassdl_1_1_n_tree_1_1_node_html"><div class="ttname"><a href="classdl_1_1_n_tree_1_1_node.html">dl::NTree::Node</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00027">dl_tree.h:28</a></div></div>
+<div class="ttc" id="aclassdl_1_1_n_tree_1_1_node_html_a8dc088f83fe5f36a5a8b3e43be5f9f4d"><div class="ttname"><a href="classdl_1_1_n_tree_1_1_node.html#a8dc088f83fe5f36a5a8b3e43be5f9f4d">dl::NTree::Node::GetParent</a></div><div class="ttdeci">Node * GetParent()</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00037">dl_tree.h:37</a></div></div>
+<div class="ttc" id="aclassdl_1_1_n_tree_1_1_node_html_aa70b9a735bfab541862bffcfec334029"><div class="ttname"><a href="classdl_1_1_n_tree_1_1_node.html#aa70b9a735bfab541862bffcfec334029">dl::NTree::Node::Node</a></div><div class="ttdeci">Node(const T &amp;v, Node *parent)</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00031">dl_tree.h:31</a></div></div>
+<div class="ttc" id="aclassdl_1_1_n_tree_1_1_node_html_ab3ddced796c322cc7242d6f95a9457fd"><div class="ttname"><a href="classdl_1_1_n_tree_1_1_node.html#ab3ddced796c322cc7242d6f95a9457fd">dl::NTree::Node::GetValue</a></div><div class="ttdeci">T &amp; GetValue()</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00036">dl_tree.h:36</a></div></div>
+<div class="ttc" id="aclassdl_1_1_n_tree_1_1_node_html_af4bdc8ee33a1644d1d553453c1a54132"><div class="ttname"><a href="classdl_1_1_n_tree_1_1_node.html#af4bdc8ee33a1644d1d553453c1a54132">dl::NTree::Node::GetChild</a></div><div class="ttdeci">std::vector&lt; Node * &gt; &amp; GetChild()</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00038">dl_tree.h:38</a></div></div>
 <div class="ttc" id="aclassdl_1_1_n_tree_html"><div class="ttname"><a href="classdl_1_1_n_tree.html">dl::NTree</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00024">dl_tree.h:25</a></div></div>
-<div class="ttc" id="aclassdl_1_1_n_tree_html_a03cab3302b9feab0c635f8c1a144874a"><div class="ttname"><a href="classdl_1_1_n_tree.html#a03cab3302b9feab0c635f8c1a144874a">dl::NTree::NTree</a></div><div class="ttdeci">NTree()</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00047">dl_tree.h:47</a></div></div>
-<div class="ttc" id="aclassdl_1_1_n_tree_html_a0e85cfd877259d7c24c2a6ee02ab6435"><div class="ttname"><a href="classdl_1_1_n_tree.html#a0e85cfd877259d7c24c2a6ee02ab6435">dl::NTree::ForEach</a></div><div class="ttdeci">void ForEach(F func)</div><div class="ttdoc">遍历，保证父节点先遍历</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00095">dl_tree.h:95</a></div></div>
-<div class="ttc" id="aclassdl_1_1_n_tree_html_a2e721dd6735ac47917f88beb70b25f08"><div class="ttname"><a href="classdl_1_1_n_tree.html#a2e721dd6735ac47917f88beb70b25f08">dl::NTree::end</a></div><div class="ttdeci">auto end()</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00121">dl_tree.h:121</a></div></div>
-<div class="ttc" id="aclassdl_1_1_n_tree_html_a515b6e9bd588598f3960cb60f82a0e60"><div class="ttname"><a href="classdl_1_1_n_tree.html#a515b6e9bd588598f3960cb60f82a0e60">dl::NTree::Get</a></div><div class="ttdeci">Node * Get(T v)</div><div class="ttdoc">查找，失败返回nullptr</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00082">dl_tree.h:82</a></div></div>
-<div class="ttc" id="aclassdl_1_1_n_tree_html_a824d9865f4d470ac02e77516a49a20c0"><div class="ttname"><a href="classdl_1_1_n_tree.html#a824d9865f4d470ac02e77516a49a20c0">dl::NTree::begin</a></div><div class="ttdeci">auto begin()</div><div class="ttdoc">标准库迭代方法不保证父节点先遍历</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00120">dl_tree.h:120</a></div></div>
-<div class="ttc" id="aclassdl_1_1_n_tree_html_aa7e865f0fa619bf747d643f913921eb9"><div class="ttname"><a href="classdl_1_1_n_tree.html#aa7e865f0fa619bf747d643f913921eb9">dl::NTree::~NTree</a></div><div class="ttdeci">~NTree()</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00123">dl_tree.h:123</a></div></div>
-<div class="ttc" id="aclassdl_1_1_n_tree_html_ac2352560fe96122f65c37b2982c89219"><div class="ttname"><a href="classdl_1_1_n_tree.html#ac2352560fe96122f65c37b2982c89219">dl::NTree::Add</a></div><div class="ttdeci">Node * Add(const T &amp;v, const T &amp;parent)</div><div class="ttdoc">添加，parent为nullptr时，为添加根节点</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00054">dl_tree.h:54</a></div></div>
+<div class="ttc" id="aclassdl_1_1_n_tree_html_a03cab3302b9feab0c635f8c1a144874a"><div class="ttname"><a href="classdl_1_1_n_tree.html#a03cab3302b9feab0c635f8c1a144874a">dl::NTree::NTree</a></div><div class="ttdeci">NTree()</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00045">dl_tree.h:45</a></div></div>
+<div class="ttc" id="aclassdl_1_1_n_tree_html_a0e85cfd877259d7c24c2a6ee02ab6435"><div class="ttname"><a href="classdl_1_1_n_tree.html#a0e85cfd877259d7c24c2a6ee02ab6435">dl::NTree::ForEach</a></div><div class="ttdeci">void ForEach(F func)</div><div class="ttdoc">遍历，保证父节点先遍历</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00171">dl_tree.h:171</a></div></div>
+<div class="ttc" id="aclassdl_1_1_n_tree_html_a2e721dd6735ac47917f88beb70b25f08"><div class="ttname"><a href="classdl_1_1_n_tree.html#a2e721dd6735ac47917f88beb70b25f08">dl::NTree::end</a></div><div class="ttdeci">auto end()</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00197">dl_tree.h:197</a></div></div>
+<div class="ttc" id="aclassdl_1_1_n_tree_html_a515b6e9bd588598f3960cb60f82a0e60"><div class="ttname"><a href="classdl_1_1_n_tree.html#a515b6e9bd588598f3960cb60f82a0e60">dl::NTree::Get</a></div><div class="ttdeci">Node * Get(T v)</div><div class="ttdoc">查找，失败返回nullptr</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00109">dl_tree.h:109</a></div></div>
+<div class="ttc" id="aclassdl_1_1_n_tree_html_a824d9865f4d470ac02e77516a49a20c0"><div class="ttname"><a href="classdl_1_1_n_tree.html#a824d9865f4d470ac02e77516a49a20c0">dl::NTree::begin</a></div><div class="ttdeci">auto begin()</div><div class="ttdoc">标准库迭代方法不保证父节点先遍历</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00196">dl_tree.h:196</a></div></div>
+<div class="ttc" id="aclassdl_1_1_n_tree_html_a9e01b73a29c7cd747b837f0bf5c8455a"><div class="ttname"><a href="classdl_1_1_n_tree.html#a9e01b73a29c7cd747b837f0bf5c8455a">dl::NTree::SetParent</a></div><div class="ttdeci">void SetParent(Node *node, Node *parent)</div><div class="ttdoc">修改父节点</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00133">dl_tree.h:133</a></div></div>
+<div class="ttc" id="aclassdl_1_1_n_tree_html_aa7e865f0fa619bf747d643f913921eb9"><div class="ttname"><a href="classdl_1_1_n_tree.html#aa7e865f0fa619bf747d643f913921eb9">dl::NTree::~NTree</a></div><div class="ttdeci">~NTree()</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00199">dl_tree.h:199</a></div></div>
+<div class="ttc" id="aclassdl_1_1_n_tree_html_ac2352560fe96122f65c37b2982c89219"><div class="ttname"><a href="classdl_1_1_n_tree.html#ac2352560fe96122f65c37b2982c89219">dl::NTree::Add</a></div><div class="ttdeci">Node * Add(const T &amp;v, const T &amp;parent)</div><div class="ttdoc">添加，parent为nullptr时，为添加根节点</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00052">dl_tree.h:52</a></div></div>
+<div class="ttc" id="aclassdl_1_1_n_tree_html_ac5b454b02dfc485bb951c34b92e1dfb7"><div class="ttname"><a href="classdl_1_1_n_tree.html#ac5b454b02dfc485bb951c34b92e1dfb7">dl::NTree::Del</a></div><div class="ttdeci">bool Del(Node *node)</div><div class="ttdoc">删除节点</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00080">dl_tree.h:80</a></div></div>
+<div class="ttc" id="aclassdl_1_1_n_tree_html_ad2d117e65449fc7b3697268790a0e453"><div class="ttname"><a href="classdl_1_1_n_tree.html#ad2d117e65449fc7b3697268790a0e453">dl::NTree::Has</a></div><div class="ttdeci">bool Has(Node *node)</div><div class="ttdoc">包含节点</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00121">dl_tree.h:121</a></div></div>
 <div class="ttc" id="adl__log_8h_html"><div class="ttname"><a href="dl__log_8h.html">dl_log.h</a></div><div class="ttdoc">日志系统</div></div>
-<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00016">dl_array2.h:17</a></div></div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00017">dl_array2.h:18</a></div></div>
 <div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a800618943025315f869e4e1f09471012"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a800618943025315f869e4e1f09471012">dl::KeyCode::F</a></div><div class="ttdeci">@ F</div></div>
 <div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::KeyCode::T</a></div><div class="ttdeci">@ T</div></div>
 <div class="ttc" id="anamespacedl_html_adece4f3bf077e2bd3f1d35a793939184"><div class="ttname"><a href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">dl::log_err0</a></div><div class="ttdeci">void log_err0(std::string_view str, const std::source_location location=std::source_location::current())</div></div>
-<div class="ttc" id="astructdl_1_1_n_tree_1_1_node_html"><div class="ttname"><a href="structdl_1_1_n_tree_1_1_node.html">dl::NTree::Node</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00027">dl_tree.h:28</a></div></div>
-<div class="ttc" id="astructdl_1_1_n_tree_1_1_node_html_a00c3cc594414ea7ae9dc963b7f053264"><div class="ttname"><a href="structdl_1_1_n_tree_1_1_node.html#a00c3cc594414ea7ae9dc963b7f053264">dl::NTree::Node::_child</a></div><div class="ttdeci">std::vector&lt; Node * &gt; _child</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00031">dl_tree.h:31</a></div></div>
-<div class="ttc" id="astructdl_1_1_n_tree_1_1_node_html_a32f3a444e03aab49dc612e782baed333"><div class="ttname"><a href="structdl_1_1_n_tree_1_1_node.html#a32f3a444e03aab49dc612e782baed333">dl::NTree::Node::operator*</a></div><div class="ttdeci">T &amp; operator*()</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00041">dl_tree.h:41</a></div></div>
-<div class="ttc" id="astructdl_1_1_n_tree_1_1_node_html_a3467fd2d97a11e946bc6b64ab93161e9"><div class="ttname"><a href="structdl_1_1_n_tree_1_1_node.html#a3467fd2d97a11e946bc6b64ab93161e9">dl::NTree::Node::_parent</a></div><div class="ttdeci">Node * _parent</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00030">dl_tree.h:30</a></div></div>
-<div class="ttc" id="astructdl_1_1_n_tree_1_1_node_html_a64f440120450394c703d766fa6fcbe88"><div class="ttname"><a href="structdl_1_1_n_tree_1_1_node.html#a64f440120450394c703d766fa6fcbe88">dl::NTree::Node::operator-&gt;</a></div><div class="ttdeci">T &amp; operator-&gt;()</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00037">dl_tree.h:37</a></div></div>
-<div class="ttc" id="astructdl_1_1_n_tree_1_1_node_html_aa70b9a735bfab541862bffcfec334029"><div class="ttname"><a href="structdl_1_1_n_tree_1_1_node.html#aa70b9a735bfab541862bffcfec334029">dl::NTree::Node::Node</a></div><div class="ttdeci">Node(const T &amp;v, Node *parent)</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00032">dl_tree.h:32</a></div></div>
-<div class="ttc" id="astructdl_1_1_n_tree_1_1_node_html_ad5f216e2d9749f36c2546404e54917de"><div class="ttname"><a href="structdl_1_1_n_tree_1_1_node.html#ad5f216e2d9749f36c2546404e54917de">dl::NTree::Node::_v</a></div><div class="ttdeci">T _v</div><div class="ttdef"><b>Definition:</b> <a href="dl__tree_8h_source.html#l00029">dl_tree.h:29</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.5"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>dl: dl/dl_align.h 文件参考</title>
+<title>dl: dl/math/dl_align.h 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -32,7 +32,6 @@
       <li><a href="index.html"><span>首页</span></a></li>
       <li><a href="pages.html"><span>相关页面</span></a></li>
       <li><a href="namespaces.html"><span>命名空间</span></a></li>
-      <li><a href="concepts.html"><span>概念</span></a></li>
       <li><a href="annotated.html"><span>类</span></a></li>
       <li class="current"><a href="files.html"><span>文件</span></a></li>
     </ul>
@@ -45,7 +44,7 @@
   </div>
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_d483d22d183a78db490f3ff6a4a958eb.html">math</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
@@ -63,9 +62,9 @@
 <a href="#details">更多...</a></p>
 <div class="textblock"><code>#include &lt;array&gt;</code><br />
 <code>#include &lt;string_view&gt;</code><br />
-<code>#include &quot;<a class="el" href="dl__concept_8h_source.html">dl_concept.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="dl__concept_8h_source.html">base/dl_concept.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__log_8h_source.html">io/dl_log.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="dl__string_8h_source.html">dl_string.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="dl__string_8h_source.html">base/dl_string.h</a>&quot;</code><br />
 </div>
 <p><a href="dl__align_8h_source.html">浏览源代码.</a></p>
 <table class="memberdecls">
@@ -111,7 +110,7 @@
 <tr class="memitem:a2a32f7b0906c35f1afb7d5496cbdaf00"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_align.html#a2a32f7b0906c35f1afb7d5496cbdaf00">dl::Align::LTRB</a> { <a class="el" href="namespacedl_1_1_align.html#a2a32f7b0906c35f1afb7d5496cbdaf00a684d325a7303f52e64011467ff5c5758">dl::Align::LEFT</a> = 0
 , <a class="el" href="namespacedl_1_1_align.html#a2a32f7b0906c35f1afb7d5496cbdaf00a6705777b712ee811e76fb07162081d63">dl::Align::TOP</a> = 1
 , <a class="el" href="namespacedl_1_1_align.html#a2a32f7b0906c35f1afb7d5496cbdaf00a21507b40c80068eda19865706fdc2403">dl::Align::RIGHT</a> = 2
-, <a class="el" href="namespacedl_1_1_align.html#a2a32f7b0906c35f1afb7d5496cbdaf00af1df6c4863689a559e9e9eb8e6625fc0">dl::Align::BUTTOM</a> = 3
+, <a class="el" href="namespacedl_1_1_align.html#a2a32f7b0906c35f1afb7d5496cbdaf00a1fabf63de5c96c78e2a40805bcdeb73b">dl::Align::BOTTOM</a> = 3
  }</td></tr>
 <tr class="memdesc:a2a32f7b0906c35f1afb7d5496cbdaf00"><td class="mdescLeft">&#160;</td><td class="mdescRight">9方向定义（包含0为中心），以x正轴，朝y轴旋转  <a href="namespacedl_1_1_align.html#a2a32f7b0906c35f1afb7d5496cbdaf00">更多...</a><br /></td></tr>
 <tr class="separator:a2a32f7b0906c35f1afb7d5496cbdaf00"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -125,10 +124,14 @@
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:a1a321cfe6ccec3fa21d370532631122d"><td class="memTemplParams" colspan="2">template&lt;IsSigned T, std::size_t N&gt; </td></tr>
+<tr class="memitem:a1a321cfe6ccec3fa21d370532631122d"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T, std::size_t N&gt; </td></tr>
 <tr class="memitem:a1a321cfe6ccec3fa21d370532631122d"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; T, N &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_align.html#a1a321cfe6ccec3fa21d370532631122d">dl::Align::Size2Anchor</a> (const std::array&lt; T, N &gt; &amp;size, const std::array&lt; Direction, N &gt; &amp;dir)</td></tr>
 <tr class="memdesc:a1a321cfe6ccec3fa21d370532631122d"><td class="mdescLeft">&#160;</td><td class="mdescRight">垂直位置  <a href="namespacedl_1_1_align.html#a1a321cfe6ccec3fa21d370532631122d">更多...</a><br /></td></tr>
 <tr class="separator:a1a321cfe6ccec3fa21d370532631122d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb4621da64344f9803cbd9d92ff3d058"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T, std::size_t N&gt; </td></tr>
+<tr class="memitem:aeb4621da64344f9803cbd9d92ff3d058"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; T, N &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_align.html#aeb4621da64344f9803cbd9d92ff3d058">dl::Align::Size2Anchor</a> (const std::array&lt; T, N &gt; &amp;size, const std::array&lt; T, N &gt; &amp;size_self, const std::array&lt; Direction, N &gt; &amp;dir)</td></tr>
+<tr class="memdesc:aeb4621da64344f9803cbd9d92ff3d058"><td class="mdescLeft">&#160;</td><td class="mdescRight">根据大小和对齐，计算锚点  <a href="namespacedl_1_1_align.html#aeb4621da64344f9803cbd9d92ff3d058">更多...</a><br /></td></tr>
+<tr class="separator:aeb4621da64344f9803cbd9d92ff3d058"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a79009de32340c0a32fd5f4f4f65756cd"><td class="memItemLeft" align="right" valign="top">Direction2&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_align.html#a79009de32340c0a32fd5f4f4f65756cd">dl::Align::Anchor2Direction</a> (std::string_view anchor)</td></tr>
 <tr class="memdesc:a79009de32340c0a32fd5f4f4f65756cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">锚点（字符串）返回 对齐  <a href="namespacedl_1_1_align.html#a79009de32340c0a32fd5f4f4f65756cd">更多...</a><br /></td></tr>
 <tr class="separator:a79009de32340c0a32fd5f4f4f65756cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -185,10 +188,24 @@
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 变量</h2></td></tr>
-<tr class="memitem:af1e5f722e9c33dc1909dd059929db7c9"><td class="memItemLeft" align="right" valign="top">constexpr Direction2&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_align.html#af1e5f722e9c33dc1909dd059929db7c9">dl::Align::LC</a> = { Direction::BACK, Direction::ZERO }</td></tr>
-<tr class="separator:af1e5f722e9c33dc1909dd059929db7c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad84b240b963cebbd1b30aa69916dee5b"><td class="memItemLeft" align="right" valign="top">constexpr Direction2&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_align.html#ad84b240b963cebbd1b30aa69916dee5b">dl::Align::LT</a> = { Direction::BACK, Direction::BACK }</td></tr>
 <tr class="separator:ad84b240b963cebbd1b30aa69916dee5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1e5f722e9c33dc1909dd059929db7c9"><td class="memItemLeft" align="right" valign="top">constexpr Direction2&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_align.html#af1e5f722e9c33dc1909dd059929db7c9">dl::Align::LC</a> = { Direction::BACK, Direction::ZERO }</td></tr>
+<tr class="separator:af1e5f722e9c33dc1909dd059929db7c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3753f75e15f331c3f99065d512a195c0"><td class="memItemLeft" align="right" valign="top">constexpr Direction2&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_align.html#a3753f75e15f331c3f99065d512a195c0">dl::Align::LB</a> = { Direction::BACK, Direction::FRONT }</td></tr>
+<tr class="separator:a3753f75e15f331c3f99065d512a195c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a908a97eff5085ef24d7a7f38071b7ec5"><td class="memItemLeft" align="right" valign="top">constexpr Direction2&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_align.html#a908a97eff5085ef24d7a7f38071b7ec5">dl::Align::CT</a> = { Direction::ZERO, Direction::BACK }</td></tr>
+<tr class="separator:a908a97eff5085ef24d7a7f38071b7ec5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac209a03bf892bbcc2b5d1f0227126ffe"><td class="memItemLeft" align="right" valign="top">constexpr Direction2&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_align.html#ac209a03bf892bbcc2b5d1f0227126ffe">dl::Align::CC</a> = { Direction::ZERO, Direction::ZERO }</td></tr>
+<tr class="separator:ac209a03bf892bbcc2b5d1f0227126ffe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a55deda4e85c43f11caf78360cd0655e8"><td class="memItemLeft" align="right" valign="top">constexpr Direction2&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_align.html#a55deda4e85c43f11caf78360cd0655e8">dl::Align::CB</a> = { Direction::ZERO, Direction::FRONT }</td></tr>
+<tr class="separator:a55deda4e85c43f11caf78360cd0655e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa12b82d91d5bf75ecf092f3b3dafdbbd"><td class="memItemLeft" align="right" valign="top">constexpr Direction2&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_align.html#aa12b82d91d5bf75ecf092f3b3dafdbbd">dl::Align::RT</a> = { Direction::FRONT, Direction::BACK }</td></tr>
+<tr class="separator:aa12b82d91d5bf75ecf092f3b3dafdbbd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a693337a9158a3e3a5e59c468f664a275"><td class="memItemLeft" align="right" valign="top">constexpr Direction2&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_align.html#a693337a9158a3e3a5e59c468f664a275">dl::Align::RC</a> = { Direction::FRONT, Direction::ZERO }</td></tr>
+<tr class="separator:a693337a9158a3e3a5e59c468f664a275"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add8862386c1ad39f756e12912764a584"><td class="memItemLeft" align="right" valign="top">constexpr Direction2&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_align.html#add8862386c1ad39f756e12912764a584">dl::Align::RB</a> = { Direction::FRONT, Direction::FRONT }</td></tr>
+<tr class="separator:add8862386c1ad39f756e12912764a584"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock"><p >方向和对齐定义 </p>

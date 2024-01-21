@@ -32,7 +32,6 @@
       <li><a href="index.html"><span>首页</span></a></li>
       <li><a href="pages.html"><span>相关页面</span></a></li>
       <li><a href="namespaces.html"><span>命名空间</span></a></li>
-      <li><a href="concepts.html"><span>概念</span></a></li>
       <li><a href="annotated.html"><span>类</span></a></li>
       <li class="current"><a href="files.html"><span>文件</span></a></li>
     </ul>
@@ -84,7 +83,7 @@
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 类型定义</h2></td></tr>
-<tr class="memitem:a045343ee0f96b75d95e9620a654466ad"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a045343ee0f96b75d95e9620a654466ad">dl::gcText</a> = GC&lt; <a class="el" href="dl__ui__list__box_8h.html#ab1b49bab285d73207401d10565248071">Text</a> &gt;</td></tr>
+<tr class="memitem:a045343ee0f96b75d95e9620a654466ad"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a045343ee0f96b75d95e9620a654466ad">dl::gcText</a> = GC&lt; Text &gt;</td></tr>
 <tr class="separator:a045343ee0f96b75d95e9620a654466ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
@@ -102,15 +101,11 @@
 <dl class="section version"><dt>版本</dt><dd>1.1 </dd></dl>
 <dl class="section author"><dt>作者</dt><dd>lveyou </dd></dl>
 <dl class="section date"><dt>日期</dt><dd>22-09-12</dd></dl>
-<dl class="section note"><dt>注解</dt><dd>本质上也是精灵的组合 </dd>
+<dl class="section note"><dt>注解</dt><dd>本质上也是精灵的组合 换行规则：某些标点符号不得出现在行首、英文单词整个在同一行、不得超出设置的最大宽度（简单起见，允许超出一点点） 简单起见，不再考虑对齐问题。均以左上对齐排版，外部通过GetAreaSize返回占地大小，进行整体偏移 空格不是标点符号</dd>
 <dd>
-换行规则：某些标点符号不得出现在行首、英文单词整个在同一行、不得超出设置的最大宽度（简单起见，允许超出一点点） </dd>
+第一步生成TextNode，第二步再对TextNode排版</dd>
 <dd>
-简单起见，不再考虑对齐问题。均以左上对齐排版，外部通过GetAreaSize返回占地大小，进行整体偏移 </dd>
-<dd>
-空格不是标点符号</dd>
-<dd>
-第一步生成TextNode，第二步再对TextNode排版 </dd></dl>
+字体大小自适应ui缩放逻辑： 通过扩大字体；计算父节点缩放，设置自身缩放，最终变换为1 </dd></dl>
 
 <p class="definition">在文件 <a class="el" href="dl__text_8h_source.html">dl_text.h</a> 中定义.</p>
 </div></div><!-- contents -->

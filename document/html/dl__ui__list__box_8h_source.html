@@ -32,7 +32,6 @@
       <li><a href="index.html"><span>首页</span></a></li>
       <li><a href="pages.html"><span>相关页面</span></a></li>
       <li><a href="namespaces.html"><span>命名空间</span></a></li>
-      <li><a href="concepts.html"><span>概念</span></a></li>
       <li><a href="annotated.html"><span>类</span></a></li>
       <li class="current"><a href="files.html"><span>文件</span></a></li>
     </ul>
@@ -53,166 +52,278 @@
 </div><!--header-->
 <div class="contents">
 <a href="dl__ui__list__box_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="dl__ui__list__box_8h.html#ab32489f9c961b4853fdc79bd313f5ff7">   13</a></span>export module DND.UI.ListBox;</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="dl__ui__list__box_8h.html#a9022d7ff29b2b4acd260932eb4131bef">   15</a></span><span class="keyword">import</span> DND.Std;</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="dl__ui__list__box_8h.html#adb85bcfb5d2cc733985091c7769d22df">   16</a></span><span class="keyword">import</span> DND.Type;</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="dl__ui__list__box_8h.html#a011e74794e1389fccd60d94a1c748b06">   17</a></span><span class="keyword">import</span> DND.Algorithm;</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="dl__ui__list__box_8h.html#a167b77a9e95c311f405d263d657e4338">   18</a></span><span class="keyword">import</span> DND.Sprite;</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="dl__ui__list__box_8h.html#ab1b49bab285d73207401d10565248071">   19</a></span><span class="keyword">import</span> DND.Text;</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="dl__ui__list__box_8h.html#a3d61e863cad13f8cfe339ae2910759a8">   20</a></span><span class="keyword">import</span> DND.Coor;</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="dl__ui__list__box_8h.html#a23bf67205b47a31265cf1716d8f8375b">   21</a></span><span class="keyword">import</span> DND.Component;</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="dl__ui__list__box_8h.html#abd27017d315cd7feeed42a3cf21d6bab">   22</a></span><span class="keyword">import</span> DND.Background;</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="dl__ui__list__box_8h.html#ade62e2d26efbdaea498dc640e1f674f7">   23</a></span><span class="keyword">import</span> DND.Math;</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="namespacednd.html">   25</a></span>export <span class="keyword">namespace </span><a class="code hl_namespace" href="namespacednd_1_1_u_i.html">dnd::UI</a></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>{</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classdnd_1_1_u_i_1_1_list_box.html">   29</a></span><span class="keyword">class </span><a class="code hl_class" href="classdnd_1_1_u_i_1_1_list_box.html">ListBox</a></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>{</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classdnd_1_1_u_i_1_1_list_box.html#aea91eb78cbc05960fc12de161ff106b6">   41</a></span>    <span class="keyword">static</span> <a class="code hl_class" href="classdnd_1_1_u_i_1_1_list_box.html">ListBox</a>* <a class="code hl_function" href="classdnd_1_1_u_i_1_1_list_box.html#aea91eb78cbc05960fc12de161ff106b6">Create</a>(<a class="code hl_variable" href="dl__ui__list__box_8h.html#abd27017d315cd7feeed42a3cf21d6bab">Background</a>* bg,</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        gcSprite spr_item, gcText txt_item,</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        gcSprite spr_over, gcSprite spr_select)</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    {</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <a class="code hl_class" href="classdnd_1_1_u_i_1_1_list_box.html">ListBox</a>* ret = <span class="keyword">new</span> <a class="code hl_class" href="classdnd_1_1_u_i_1_1_list_box.html">ListBox</a>;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        ret-&gt;_bg = bg;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        ret-&gt;_item._spr = spr_item;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        ret-&gt;_item._txt = txt_item;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        ret-&gt;_sprOver = spr_over;</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        ret-&gt;_sprSelect = spr_select;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        ret-&gt;_sprOver-&gt;AddCoor()-&gt;SetParent(ret-&gt;_bg-&gt;GetCoor());</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        ret-&gt;_sprSelect-&gt;AddCoor()-&gt;SetParent(ret-&gt;_bg-&gt;GetCoor());</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        ret-&gt;<a class="code hl_function" href="classdnd_1_1_u_i_1_1_list_box.html#a19b75c58507831477408ba96458c0267">SetOrder</a>(Z_DEFAULT_UI);</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        ret-&gt;_cptElemData._hv = Align::HV::LT;</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        ret-&gt;_cptElemData._size = toVector2(ret-&gt;_bg-&gt;GetSize());</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordflow">return</span> ret;</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    }</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classdnd_1_1_u_i_1_1_list_box.html#a03e670b02cf3763824893f5197e997e7">   62</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdnd_1_1_u_i_1_1_list_box.html#a03e670b02cf3763824893f5197e997e7">Run</a>(<span class="keyword">const</span> LogicType&amp; lt)</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    {</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keywordflow">if</span> (lt.IsUpdate())</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        {</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        }</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keywordflow">if</span> (lt.IsRender())</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        {</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            <span class="comment">//</span></div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            _bg-&gt;Render();</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            <span class="comment">//光标选中</span></div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            <span class="keywordflow">for</span> (Item&amp; item : _allItem)</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            {</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>                <span class="keywordflow">if</span> (item._spr-&gt;IsPickup())</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>                {</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>                    _sprOver-&gt;GetCoor()-&gt;SetPosition(item._txt-&gt;GetCoor()-&gt;GetPosition());</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                    _sprOver-&gt;Render();</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>                }</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>            }</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>            <span class="keywordflow">for</span> (Item&amp; item : _allItem)</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            {</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>                item._spr-&gt;Render();</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                item._txt-&gt;Render();</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>            }</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            <span class="comment">//选中</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            <span class="keywordflow">if</span> (_cur &lt; _allItem.size())</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            {</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>                Item&amp; item = _allItem[_cur];</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>                _sprSelect-&gt;GetCoor()-&gt;SetPosition(item._txt-&gt;GetCoor()-&gt;GetPosition());</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>                _sprSelect-&gt;Render();</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            }</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        }</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    }</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classdnd_1_1_u_i_1_1_list_box.html#a5b0c2177ce547d945196bbd81c3167b4">  101</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classdnd_1_1_u_i_1_1_list_box.html#a5b0c2177ce547d945196bbd81c3167b4">IsPickup</a>()</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    {</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <span class="keywordflow">return</span> _bg-&gt;IsPickup();</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    }</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="classdnd_1_1_u_i_1_1_list_box.html#a19b75c58507831477408ba96458c0267">  107</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdnd_1_1_u_i_1_1_list_box.html#a19b75c58507831477408ba96458c0267">SetOrder</a>(<span class="keywordtype">float</span> order)</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    {</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        _bg-&gt;SetOrder(order);</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        _sprOver-&gt;SetOrder(Math::OffsetOrder(order, 0, 0, -2));</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <span class="keywordflow">for</span> (Item&amp; item : _allItem)</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        {</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>            item._spr-&gt;SetOrder(Math::OffsetOrder(order, 0, 0, -1));</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>            item._txt-&gt;SetOrder(Math::OffsetOrder(order, 0, 0, -3));</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        }</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        _sprSelect-&gt;SetOrder(Math::OffsetOrder(order, 0, 0, -4));</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    }</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="classdnd_1_1_u_i_1_1_list_box.html#a41b8b16f569d133e2e0086785f149b6b">  119</a></span>    <a class="code hl_variable" href="dl__ui__list__box_8h.html#a3d61e863cad13f8cfe339ae2910759a8">Coor</a>* <a class="code hl_function" href="classdnd_1_1_u_i_1_1_list_box.html#a41b8b16f569d133e2e0086785f149b6b">GetCoor</a>() { <span class="keywordflow">return</span> _bg-&gt;GetCoor(); }</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="classdnd_1_1_u_i_1_1_list_box.html#a2aabcf45771baafc9f5c4f5604567067">  121</a></span>    Components* <a class="code hl_function" href="classdnd_1_1_u_i_1_1_list_box.html#a2aabcf45771baafc9f5c4f5604567067">GetCpt</a>() { <span class="keywordflow">return</span> &amp;_cpt; }</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="classdnd_1_1_u_i_1_1_list_box.html#adb6793285e1a62c0d7988224696daacf">  123</a></span>    <a class="code hl_function" href="classdnd_1_1_u_i_1_1_list_box.html#adb6793285e1a62c0d7988224696daacf">~ListBox</a>()</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    {</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <span class="keyword">delete</span> _bg;</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    }</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <a class="code hl_class" href="classdnd_1_1_u_i_1_1_list_box.html">ListBox</a>():</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        _cpt{this},</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        _cur(-1)</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    {</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        _init_cpt();</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    }</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <a class="code hl_variable" href="dl__ui__list__box_8h.html#abd27017d315cd7feeed42a3cf21d6bab">Background</a>* _bg;</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keyword">struct </span>Item</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    {</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>        gcSprite _spr;</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        gcText _txt;</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    };</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    vector&lt;Item&gt; _allItem;</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    Item _item;</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    gcSprite _sprOver;</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    gcSprite _sprSelect;</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="keywordtype">size_t</span> _cur;</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    Components _cpt;</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    Cpt::DeleteThis _cptDeleteThis;</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    Cpt::SetOrder _cptSetOrder;</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    Cpt::Run _cptRun;</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    Cpt::GetCoor _cptGetCoor;</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    Cpt::ElementData _cptElemData;</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keywordtype">void</span> _delete_this() { <span class="keyword">delete</span> <span class="keyword">this</span>; } </div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keywordtype">void</span> _init_cpt()</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    {</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        _cptDeleteThis = std::bind(&amp;ListBox::_delete_this, <span class="keyword">this</span>);</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        _cptSetOrder = std::bind(&amp;<a class="code hl_function" href="classdnd_1_1_u_i_1_1_list_box.html#a19b75c58507831477408ba96458c0267">ListBox::SetOrder</a>, <span class="keyword">this</span>, std::placeholders::_1);</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        _cptRun = std::bind(&amp;<a class="code hl_function" href="classdnd_1_1_u_i_1_1_list_box.html#a03e670b02cf3763824893f5197e997e7">ListBox::Run</a>, <span class="keyword">this</span>, std::placeholders::_1);</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        _cptGetCoor = std::bind(&amp;<a class="code hl_function" href="classdnd_1_1_u_i_1_1_list_box.html#a41b8b16f569d133e2e0086785f149b6b">ListBox::GetCoor</a>, <span class="keyword">this</span>);</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        _cpt.PushBack(&amp;_cptDeleteThis);</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        _cpt.PushBack(&amp;_cptSetOrder);</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        _cpt.PushBack(&amp;_cptRun);</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        _cpt.PushBack(&amp;_cptGetCoor); </div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>        </div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        _cpt.PushBack(&amp;_cptElemData);</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    }</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>};</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>}</div>
-<div class="ttc" id="aclassdnd_1_1_u_i_1_1_list_box_html"><div class="ttname"><a href="classdnd_1_1_u_i_1_1_list_box.html">dnd::UI::ListBox</a></div><div class="ttdoc">ui列表框</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00029">dl_ui_list_box.h:30</a></div></div>
-<div class="ttc" id="aclassdnd_1_1_u_i_1_1_list_box_html_a03e670b02cf3763824893f5197e997e7"><div class="ttname"><a href="classdnd_1_1_u_i_1_1_list_box.html#a03e670b02cf3763824893f5197e997e7">dnd::UI::ListBox::Run</a></div><div class="ttdeci">void Run(const LogicType &amp;lt)</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00062">dl_ui_list_box.h:62</a></div></div>
-<div class="ttc" id="aclassdnd_1_1_u_i_1_1_list_box_html_a19b75c58507831477408ba96458c0267"><div class="ttname"><a href="classdnd_1_1_u_i_1_1_list_box.html#a19b75c58507831477408ba96458c0267">dnd::UI::ListBox::SetOrder</a></div><div class="ttdeci">void SetOrder(float order)</div><div class="ttdoc">设置绘制顺序</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00107">dl_ui_list_box.h:107</a></div></div>
-<div class="ttc" id="aclassdnd_1_1_u_i_1_1_list_box_html_a2aabcf45771baafc9f5c4f5604567067"><div class="ttname"><a href="classdnd_1_1_u_i_1_1_list_box.html#a2aabcf45771baafc9f5c4f5604567067">dnd::UI::ListBox::GetCpt</a></div><div class="ttdeci">Components * GetCpt()</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00121">dl_ui_list_box.h:121</a></div></div>
-<div class="ttc" id="aclassdnd_1_1_u_i_1_1_list_box_html_a41b8b16f569d133e2e0086785f149b6b"><div class="ttname"><a href="classdnd_1_1_u_i_1_1_list_box.html#a41b8b16f569d133e2e0086785f149b6b">dnd::UI::ListBox::GetCoor</a></div><div class="ttdeci">Coor * GetCoor()</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00119">dl_ui_list_box.h:119</a></div></div>
-<div class="ttc" id="aclassdnd_1_1_u_i_1_1_list_box_html_a5b0c2177ce547d945196bbd81c3167b4"><div class="ttname"><a href="classdnd_1_1_u_i_1_1_list_box.html#a5b0c2177ce547d945196bbd81c3167b4">dnd::UI::ListBox::IsPickup</a></div><div class="ttdeci">bool IsPickup()</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00101">dl_ui_list_box.h:101</a></div></div>
-<div class="ttc" id="aclassdnd_1_1_u_i_1_1_list_box_html_adb6793285e1a62c0d7988224696daacf"><div class="ttname"><a href="classdnd_1_1_u_i_1_1_list_box.html#adb6793285e1a62c0d7988224696daacf">dnd::UI::ListBox::~ListBox</a></div><div class="ttdeci">~ListBox()</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00123">dl_ui_list_box.h:123</a></div></div>
-<div class="ttc" id="aclassdnd_1_1_u_i_1_1_list_box_html_aea91eb78cbc05960fc12de161ff106b6"><div class="ttname"><a href="classdnd_1_1_u_i_1_1_list_box.html#aea91eb78cbc05960fc12de161ff106b6">dnd::UI::ListBox::Create</a></div><div class="ttdeci">static ListBox * Create(Background *bg, gcSprite spr_item, gcText txt_item, gcSprite spr_over, gcSprite spr_select)</div><div class="ttdoc">创建列表框</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00041">dl_ui_list_box.h:41</a></div></div>
-<div class="ttc" id="adl__ui__list__box_8h_html_a3d61e863cad13f8cfe339ae2910759a8"><div class="ttname"><a href="dl__ui__list__box_8h.html#a3d61e863cad13f8cfe339ae2910759a8">Coor</a></div><div class="ttdeci">import DND Coor</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00020">dl_ui_list_box.h:20</a></div></div>
-<div class="ttc" id="adl__ui__list__box_8h_html_abd27017d315cd7feeed42a3cf21d6bab"><div class="ttname"><a href="dl__ui__list__box_8h.html#abd27017d315cd7feeed42a3cf21d6bab">Background</a></div><div class="ttdeci">import DND Background</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00022">dl_ui_list_box.h:22</a></div></div>
-<div class="ttc" id="anamespacednd_1_1_u_i_html"><div class="ttname"><a href="namespacednd_1_1_u_i.html">dnd::UI</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00025">dl_ui_list_box.h:26</a></div></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="dl__component_8h.html">misc/dl_component.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="dl__ui__background_8h.html">ui/dl_ui_background.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="dl__ui__panel_8h.html">ui/dl_ui_panel.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl_1_1_u_i.html">dl::UI</a></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>{</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html">   22</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_u_i_1_1_list_box.html">ListBox</a></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>{</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#a0e2b7376691ec6f16be2e6ca3a320655">   30</a></span>    <span class="keyword">static</span> <a class="code hl_class" href="classdl_1_1_u_i_1_1_list_box.html">ListBox</a>* <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a0e2b7376691ec6f16be2e6ca3a320655">Create</a>(<a class="code hl_class" href="classdl_1_1_u_i_1_1_panel.html">Panel</a>* item);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#adf3a6a37cf29884b229adcbc47eab412">   32</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#adf3a6a37cf29884b229adcbc47eab412">Update</a>()</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        _bSelectChange = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="comment">// 滚轮处理</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> wheel = <a class="code hl_variable" href="namespacedl.html#a1447cf8f17a1e656643df1b48f2e33f9">g_input</a>-&gt;<a class="code hl_function" href="classdl_1_1_input.html#aace7adc5f6359060fb58614a4e547de6">GetScrollDelta</a>();</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="keywordflow">if</span> (wheel[1] &amp;&amp; _panel-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#ae779d0e5bdebba3a96a20b2519d3e482">IsPickup</a>())</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            _scroll += wheel[1] * _locItem.<a class="code hl_function" href="classdl_1_1_locator.html#a419d77a39168996475a3a01843870d6f">GetDy</a>() * _scrollK;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>            _limit_scroll();</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>            _refresh_scroll();</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        }</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        std::size_t i_select = -1;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keywordtype">size_t</span> cur = _calc_scroll();</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keywordtype">size_t</span> num = std::min(_allItem.size(), cur + _num);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <span class="keywordflow">for</span> (std::size_t i = cur; i &lt; num; ++i)</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            <a class="code hl_class" href="classdl_1_1_u_i_1_1_panel.html">Panel</a>* panel = _allItem[i];</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>            panel-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#a19dc67978bede9d56abb9ed71e38ccb0">Update</a>();</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="namespacedl.html#a1447cf8f17a1e656643df1b48f2e33f9">g_input</a>-&gt;<a class="code hl_function" href="classdl_1_1_input.html#a0cf7fc07022f3a453ea0f252740a6b74">KeyUp</a>(<a class="code hl_enumvalue" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451a684d325a7303f52e64011467ff5c5758">MouseCode::LEFT</a>) &amp;&amp; panel-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#ae779d0e5bdebba3a96a20b2519d3e482">IsPickup</a>())</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>            {<span class="comment">// 选中</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                i_select = i;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            }</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        }</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <span class="comment">// 合法性处理（保证选中数量不超出设置）</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        _limit_select(i_select);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    }</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#a18036498f5d0569b4f108f433217ca67">   61</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a18036498f5d0569b4f108f433217ca67">Render</a>()</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    {</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keywordtype">size_t</span> cur = _calc_scroll();</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keywordtype">size_t</span> num = std::min(_allItem.size(), cur + _num);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">for</span> (std::size_t i = cur; i &lt; num; ++i)</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            <a class="code hl_class" href="classdl_1_1_u_i_1_1_panel.html">Panel</a>* panel = _allItem[i];</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>            panel-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#a5ed08e509c4ef952ef341bdae7f1e84b">Render</a>();</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        }</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#aae4c40b5f58cb1985a0c36ac9d3e9d2b">   72</a></span>    <a class="code hl_class" href="classdl_1_1_u_i_1_1_panel.html">Panel</a>* <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#aae4c40b5f58cb1985a0c36ac9d3e9d2b">PushBackItem</a>()</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    {</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <a class="code hl_class" href="classdl_1_1_u_i_1_1_panel.html">Panel</a>* ret = _item-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#aa439c5e6d4878ba6cdd1ec01c0f91057">Clone</a>();</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        ret-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#aec5f078c92569ff4855585e1f5bded75">GetCoor</a>()-&gt;<a class="code hl_function" href="classdl_1_1_coor.html#ac842ba1357161275d79fcffa72d49316">SetPosition</a>(_locItem.<a class="code hl_function" href="classdl_1_1_locator.html#a980d773bf6bdabeed4d5114dc2dfd8d0">Get</a>(_allItem.size()));</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        _allItem.push_back(ret);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordflow">return</span> ret;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#a79ba97a3913ca5368b1b3e87b240da74">   80</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a79ba97a3913ca5368b1b3e87b240da74">Clear</a>();</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#a9a31068eb261a3148f4595b03f5e62a9">   82</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a9a31068eb261a3148f4595b03f5e62a9">IsPickup</a>()</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keywordflow">return</span> _panel-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#ae779d0e5bdebba3a96a20b2519d3e482">IsPickup</a>();</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    }</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#a5f4c1a162ce8e23e0d4ba668d1bfe893">   90</a></span>    std::size_t <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a5f4c1a162ce8e23e0d4ba668d1bfe893">IsSelectChange</a>()</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keywordflow">if</span> (_bSelectChange)</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            <span class="keywordflow">return</span> _curSelect;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keywordflow">return</span> -1;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#ae8d1b7b4ca8ae79617f0c73bee6c2588">   99</a></span>    <a class="code hl_class" href="classdl_1_1_u_i_1_1_panel.html">Panel</a>* <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#ae8d1b7b4ca8ae79617f0c73bee6c2588">Get</a>(std::size_t i)</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    {</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        <span class="keywordflow">if</span> (i &gt;= _allItem.size())</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        {</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>            <a class="code hl_function" href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">log_err0</a>(<span class="stringliteral">&quot;越界！&quot;</span>);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>            <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        }</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        <span class="keywordflow">return</span> _allItem[i];</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    }</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#aac47d4e2a83e93fe34686e27575892d6">  111</a></span>    std::size_t <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#aac47d4e2a83e93fe34686e27575892d6">GetSelectIndex</a>()</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="keywordflow">return</span> _curSelect;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    }</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#a287deadbd9b9beab3ffd71d0a550c042">  118</a></span>    <a class="code hl_class" href="classdl_1_1_u_i_1_1_panel.html">Panel</a>* <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a287deadbd9b9beab3ffd71d0a550c042">GetSelect</a>()</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    {</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <span class="keywordflow">if</span> (_curSelect &gt;= _allItem.size())</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#ae8d1b7b4ca8ae79617f0c73bee6c2588">Get</a>(_curSelect);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    }</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#a504c0db6d47c223ed26f3d7b5acdb48d">  126</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a504c0db6d47c223ed26f3d7b5acdb48d">SetOrder</a>(<span class="keywordtype">float</span> order)</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    {</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="comment">//_bg-&gt;SetOrder(order);</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        <span class="comment">//_sprOver-&gt;SetOrder(Math::OffsetOrder(order, 0, 0, -2));</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        _item-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#a39ca07bc3bf2c60f1c899dd3ba5d610c">SetOrder</a>(<a class="code hl_function" href="namespacedl_1_1_math.html#a2bae19c3ef6fe4dd56cbbcf6e5017011">Math::OffsetOrder</a>(order, 0, 0, -1));</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        <span class="keywordflow">for</span> (<a class="code hl_class" href="classdl_1_1_u_i_1_1_panel.html">Panel</a>* panel : _allItem)</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        {</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>            panel-&gt;SetOrder(<a class="code hl_function" href="namespacedl_1_1_math.html#a2bae19c3ef6fe4dd56cbbcf6e5017011">Math::OffsetOrder</a>(order, 0, 0, -1));</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        }</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        <span class="comment">//_sprSelect-&gt;SetOrder(Math::OffsetOrder(order, 0, 0, -4));</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    }</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#adb27e5a68d63f1f099a2b9418fef3afc">  139</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#adb27e5a68d63f1f099a2b9418fef3afc">SetItemLocator</a>(<span class="keyword">const</span> <a class="code hl_class" href="classdl_1_1_locator.html">Locator</a>&amp; loc)</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    {</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        _locItem = loc;</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    }</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#a369b5c246f1439709d8d81fd2f9cb9f0">  145</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a369b5c246f1439709d8d81fd2f9cb9f0">SetSize</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="namespacedl.html#a08d600d694b7c8c76d0e32ff8f2db5fc">Size</a>&amp; size)</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    {</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        _panel-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#a98e7245e8650e0102e361c7f54105dba">SetBackgroundSize</a>(size);</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        _cptElemData.<a class="code hl_variable" href="classdl_1_1_cpt_1_1_element_data.html#a825d10fcd9bcb10bbbdc8cfe108cd75e">_size</a> = <a class="code hl_function" href="namespacedl.html#ac7ec82fe38568ce5550f0973f48e24ee">toPosition</a>(size);</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    }</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#a981c398990426a6ce63c7e53a99032c5">  151</a></span>    <a class="code hl_class" href="classdl_1_1_coor.html">Coor</a>* <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a981c398990426a6ce63c7e53a99032c5">GetCoor</a>() { <span class="keywordflow">return</span> _panel-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#aec5f078c92569ff4855585e1f5bded75">GetCoor</a>(); }</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#a4e2acde60d970a629ab425eaa19a2c4c">  153</a></span>    <a class="code hl_class" href="classdl_1_1_components.html">Components</a>* <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a4e2acde60d970a629ab425eaa19a2c4c">GetCpt</a>() { <span class="keywordflow">return</span> &amp;_cpt; }</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#ad7e4ea080e7244db054876b519174fd8">  159</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#ad7e4ea080e7244db054876b519174fd8">SetNum</a>(std::size_t i)</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    {</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        _num = i;</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    }</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#a1a1afaacec0473892f9c6ef7f6be6491">  167</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a1a1afaacec0473892f9c6ef7f6be6491">SetScrollK</a>(<a class="code hl_typedef" href="namespacedl.html#a2d3bde4324b38bd8a938aacb5752fd53">Float</a> k)</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    {</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>        _scrollK = k;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    }</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    [[deprecated]]</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#a95e6c0759e863a7973f3a780d05c4fd5">  173</a></span>    <a class="code hl_class" href="classdl_1_1_u_i_1_1_panel.html">Panel</a>* <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a95e6c0759e863a7973f3a780d05c4fd5">GetPanel</a>() { <span class="keywordflow">return</span> _panel; }</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_list_box.html#a01b7d0e33549824d74cbe1b79f325f21">  175</a></span>    <a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a01b7d0e33549824d74cbe1b79f325f21">~ListBox</a>()</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    {</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>        <span class="keyword">delete</span> _coorItem;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    }</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <a class="code hl_class" href="classdl_1_1_u_i_1_1_list_box.html">ListBox</a>() :</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        _cpt{ this },</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        _curSelect{ std::string::npos },</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>        _selectLimit{ 1 },</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>        _scroll{ 0 },</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        _scrollK{ 1.0f }, </div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        _num{ std::string::npos }</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    {</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>        _init_cpt();</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>        _coorItem = <a class="code hl_function" href="classdl_1_1_coor.html#a8c487b78f637f869c1c7678abc9ab348">Coor::Create</a>();</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    }</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span> </div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    Panel* _panel;</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    <a class="code hl_class" href="classdl_1_1_coor.html">Coor</a>* _coorItem;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    Panel* _item; <span class="comment">// 模板</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <a class="code hl_class" href="classdl_1_1_locator.html">Locator</a> _locItem;<span class="comment">// item布局</span></div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keywordtype">size_t</span> _curSelect;<span class="comment">// 当前选中，单选使用（性能考虑）</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="keywordtype">size_t</span> _selectLimit;<span class="comment">// 选中数量限制</span></div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    <a class="code hl_typedef" href="namespacedl.html#a2d3bde4324b38bd8a938aacb5752fd53">Float</a> _scroll;<span class="comment">// 滚轮位置（正值）</span></div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    <a class="code hl_typedef" href="namespacedl.html#a2d3bde4324b38bd8a938aacb5752fd53">Float</a> _scrollK;<span class="comment">// 滚轮操作倍数</span></div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <span class="keywordtype">size_t</span> _num;<span class="comment">// 显示数量</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="keywordtype">bool</span> _bSelectChange;<span class="comment">// 选中此帧被修改</span></div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    std::vector&lt;Panel*&gt; _allItem;</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    std::vector&lt;std::size_t&gt; _vecSelect;<span class="comment">// 选中</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span> </div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <a class="code hl_class" href="classdl_1_1_components.html">Components</a> _cpt;</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <a class="code hl_class" href="classdl_1_1_cpt_1_1_function.html">Cpt::DeleteThis</a> _cptDeleteThis;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    <a class="code hl_class" href="classdl_1_1_cpt_1_1_function.html">Cpt::SetOrder</a> _cptSetOrder;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    <a class="code hl_class" href="classdl_1_1_cpt_1_1_function.html">Cpt::Update</a> _cptUpdate;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <a class="code hl_class" href="classdl_1_1_cpt_1_1_function.html">Cpt::Render</a> _cptRender;</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <a class="code hl_class" href="classdl_1_1_cpt_1_1_function.html">Cpt::GetCoor</a> _cptGetCoor;</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    <a class="code hl_class" href="classdl_1_1_cpt_1_1_element_data.html">Cpt::ElementData</a> _cptElemData;</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span> </div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <span class="keywordtype">void</span> _delete_this() { <span class="keyword">delete</span> <span class="keyword">this</span>; } </div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span> </div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <span class="keywordtype">void</span> _init_cpt()</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    {</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>        _cptDeleteThis = std::bind(&amp;ListBox::_delete_this, <span class="keyword">this</span>);</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        _cptSetOrder = std::bind(&amp;<a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a504c0db6d47c223ed26f3d7b5acdb48d">ListBox::SetOrder</a>, <span class="keyword">this</span>, std::placeholders::_1);</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        _cptUpdate = std::bind(&amp;<a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#adf3a6a37cf29884b229adcbc47eab412">ListBox::Update</a>, <span class="keyword">this</span>);</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        _cptRender = std::bind(&amp;<a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a18036498f5d0569b4f108f433217ca67">ListBox::Render</a>, <span class="keyword">this</span>);</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        _cptGetCoor = std::bind(&amp;<a class="code hl_function" href="classdl_1_1_u_i_1_1_list_box.html#a981c398990426a6ce63c7e53a99032c5">ListBox::GetCoor</a>, <span class="keyword">this</span>);</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span> </div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        _cpt.<a class="code hl_function" href="classdl_1_1_components.html#adbb389ac9695b28edaa973cca8aa0798">PushBack</a>(&amp;_cptDeleteThis);</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        _cpt.<a class="code hl_function" href="classdl_1_1_components.html#adbb389ac9695b28edaa973cca8aa0798">PushBack</a>(&amp;_cptSetOrder);</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        _cpt.<a class="code hl_function" href="classdl_1_1_components.html#adbb389ac9695b28edaa973cca8aa0798">PushBack</a>(&amp;_cptUpdate);</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        _cpt.<a class="code hl_function" href="classdl_1_1_components.html#adbb389ac9695b28edaa973cca8aa0798">PushBack</a>(&amp;_cptRender);</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        _cpt.<a class="code hl_function" href="classdl_1_1_components.html#adbb389ac9695b28edaa973cca8aa0798">PushBack</a>(&amp;_cptGetCoor); </div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        </div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        _cpt.<a class="code hl_function" href="classdl_1_1_components.html#adbb389ac9695b28edaa973cca8aa0798">PushBack</a>(&amp;_cptElemData);</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    }</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    </div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    <span class="keywordtype">void</span> _init();</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span> </div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span> </div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <span class="keywordtype">void</span> _limit_select(std::size_t i_select);</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span> </div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <span class="comment">// 计算滚轮位置</span></div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="keywordtype">size_t</span> _calc_scroll()</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    {</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        <span class="keywordflow">return</span> (<span class="keywordtype">size_t</span>)((_scroll + 1.0_f) / _locItem.<a class="code hl_function" href="classdl_1_1_locator.html#a419d77a39168996475a3a01843870d6f">GetDy</a>());</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    }</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    <span class="keywordtype">void</span> _limit_scroll()</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    {</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        <span class="keywordflow">if</span> (_scroll &lt; 0)</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>            _scroll = 0;</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        <span class="keywordflow">if</span> (_allItem.size() &lt;= _num)</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>            _scroll = 0;</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>        {</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>            <a class="code hl_typedef" href="namespacedl.html#a2d3bde4324b38bd8a938aacb5752fd53">Float</a> max = (_allItem.size() - _num) * _locItem.<a class="code hl_function" href="classdl_1_1_locator.html#a419d77a39168996475a3a01843870d6f">GetDy</a>();</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>            <span class="keywordflow">if</span> (_scroll &gt; max)</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>                _scroll = max;</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>        }</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    }</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    <span class="keywordtype">void</span> _refresh_scroll()</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    {</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        _coorItem-&gt;<a class="code hl_function" href="classdl_1_1_coor.html#ac842ba1357161275d79fcffa72d49316">SetPosition</a>({ 0, -_scroll });</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    }</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>};</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>}</div>
+<div class="ttc" id="aclassdl_1_1_components_html"><div class="ttname"><a href="classdl_1_1_components.html">dl::Components</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__component_8h_source.html#l00209">dl_component.h:210</a></div></div>
+<div class="ttc" id="aclassdl_1_1_components_html_adbb389ac9695b28edaa973cca8aa0798"><div class="ttname"><a href="classdl_1_1_components.html#adbb389ac9695b28edaa973cca8aa0798">dl::Components::PushBack</a></div><div class="ttdeci">void PushBack(AnyType any)</div><div class="ttdoc">添加一个任意对象</div><div class="ttdef"><b>Definition:</b> <a href="dl__component_8h_source.html#l00246">dl_component.h:246</a></div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html"><div class="ttname"><a href="classdl_1_1_coor.html">dl::Coor</a></div><div class="ttdoc">2d坐标系</div><div class="ttdef"><b>Definition:</b> <a href="dl__coor_8h_source.html#l00026">dl_coor.h:27</a></div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a8c487b78f637f869c1c7678abc9ab348"><div class="ttname"><a href="classdl_1_1_coor.html#a8c487b78f637f869c1c7678abc9ab348">dl::Coor::Create</a></div><div class="ttdeci">static Coor * Create(Coor *parent=nullptr)</div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_ac842ba1357161275d79fcffa72d49316"><div class="ttname"><a href="classdl_1_1_coor.html#ac842ba1357161275d79fcffa72d49316">dl::Coor::SetPosition</a></div><div class="ttdeci">void SetPosition(const Position &amp;pos)</div></div>
+<div class="ttc" id="aclassdl_1_1_cpt_1_1_element_data_html"><div class="ttname"><a href="classdl_1_1_cpt_1_1_element_data.html">dl::Cpt::ElementData</a></div><div class="ttdoc">元素通用属性（默认左上对齐，便于理解）</div><div class="ttdef"><b>Definition:</b> <a href="dl__component_8h_source.html#l00346">dl_component.h:347</a></div></div>
+<div class="ttc" id="aclassdl_1_1_cpt_1_1_element_data_html_a825d10fcd9bcb10bbbdc8cfe108cd75e"><div class="ttname"><a href="classdl_1_1_cpt_1_1_element_data.html#a825d10fcd9bcb10bbbdc8cfe108cd75e">dl::Cpt::ElementData::_size</a></div><div class="ttdeci">Position _size</div><div class="ttdef"><b>Definition:</b> <a href="dl__component_8h_source.html#l00377">dl_component.h:377</a></div></div>
+<div class="ttc" id="aclassdl_1_1_cpt_1_1_function_html"><div class="ttname"><a href="classdl_1_1_cpt_1_1_function.html">dl::Cpt::Function</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__component_8h_source.html#l00053">dl_component.h:54</a></div></div>
+<div class="ttc" id="aclassdl_1_1_input_html_a0cf7fc07022f3a453ea0f252740a6b74"><div class="ttname"><a href="classdl_1_1_input.html#a0cf7fc07022f3a453ea0f252740a6b74">dl::Input::KeyUp</a></div><div class="ttdeci">bool KeyUp(KeyCode key_code)</div><div class="ttdoc">检测一个按键按下并释放，只1帧有效。</div><div class="ttdef"><b>Definition:</b> <a href="dl__input_8h_source.html#l00242">dl_input.h:242</a></div></div>
+<div class="ttc" id="aclassdl_1_1_input_html_aace7adc5f6359060fb58614a4e547de6"><div class="ttname"><a href="classdl_1_1_input.html#aace7adc5f6359060fb58614a4e547de6">dl::Input::GetScrollDelta</a></div><div class="ttdeci">Position GetScrollDelta()</div><div class="ttdoc">获取滚动变化</div><div class="ttdef"><b>Definition:</b> <a href="dl__input_8h_source.html#l00323">dl_input.h:323</a></div></div>
+<div class="ttc" id="aclassdl_1_1_locator_html"><div class="ttname"><a href="classdl_1_1_locator.html">dl::Locator</a></div><div class="ttdoc">定位器</div><div class="ttdef"><b>Definition:</b> <a href="dl__locator_8h_source.html#l00020">dl_locator.h:21</a></div></div>
+<div class="ttc" id="aclassdl_1_1_locator_html_a419d77a39168996475a3a01843870d6f"><div class="ttname"><a href="classdl_1_1_locator.html#a419d77a39168996475a3a01843870d6f">dl::Locator::GetDy</a></div><div class="ttdeci">Float GetDy()</div><div class="ttdef"><b>Definition:</b> <a href="dl__locator_8h_source.html#l00090">dl_locator.h:90</a></div></div>
+<div class="ttc" id="aclassdl_1_1_locator_html_a980d773bf6bdabeed4d5114dc2dfd8d0"><div class="ttname"><a href="classdl_1_1_locator.html#a980d773bf6bdabeed4d5114dc2dfd8d0">dl::Locator::Get</a></div><div class="ttdeci">Position Get(const Size &amp;size)</div><div class="ttdoc">添加一个元素，并返回位置</div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html">dl::UI::ListBox</a></div><div class="ttdoc">ui列表框</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00022">dl_ui_list_box.h:23</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_a01b7d0e33549824d74cbe1b79f325f21"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#a01b7d0e33549824d74cbe1b79f325f21">dl::UI::ListBox::~ListBox</a></div><div class="ttdeci">~ListBox()</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00175">dl_ui_list_box.h:175</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_a0e2b7376691ec6f16be2e6ca3a320655"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#a0e2b7376691ec6f16be2e6ca3a320655">dl::UI::ListBox::Create</a></div><div class="ttdeci">static ListBox * Create(Panel *item)</div><div class="ttdoc">创建列表框</div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_a18036498f5d0569b4f108f433217ca67"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#a18036498f5d0569b4f108f433217ca67">dl::UI::ListBox::Render</a></div><div class="ttdeci">void Render()</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00061">dl_ui_list_box.h:61</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_a1a1afaacec0473892f9c6ef7f6be6491"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#a1a1afaacec0473892f9c6ef7f6be6491">dl::UI::ListBox::SetScrollK</a></div><div class="ttdeci">void SetScrollK(Float k)</div><div class="ttdoc">设置滚轮操作倍数</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00167">dl_ui_list_box.h:167</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_a287deadbd9b9beab3ffd71d0a550c042"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#a287deadbd9b9beab3ffd71d0a550c042">dl::UI::ListBox::GetSelect</a></div><div class="ttdeci">Panel * GetSelect()</div><div class="ttdoc">返回选中元素</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00118">dl_ui_list_box.h:118</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_a369b5c246f1439709d8d81fd2f9cb9f0"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#a369b5c246f1439709d8d81fd2f9cb9f0">dl::UI::ListBox::SetSize</a></div><div class="ttdeci">void SetSize(const Size &amp;size)</div><div class="ttdoc">设置大小</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00145">dl_ui_list_box.h:145</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_a4e2acde60d970a629ab425eaa19a2c4c"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#a4e2acde60d970a629ab425eaa19a2c4c">dl::UI::ListBox::GetCpt</a></div><div class="ttdeci">Components * GetCpt()</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00153">dl_ui_list_box.h:153</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_a504c0db6d47c223ed26f3d7b5acdb48d"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#a504c0db6d47c223ed26f3d7b5acdb48d">dl::UI::ListBox::SetOrder</a></div><div class="ttdeci">void SetOrder(float order)</div><div class="ttdoc">设置绘制顺序</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00126">dl_ui_list_box.h:126</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_a5f4c1a162ce8e23e0d4ba668d1bfe893"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#a5f4c1a162ce8e23e0d4ba668d1bfe893">dl::UI::ListBox::IsSelectChange</a></div><div class="ttdeci">std::size_t IsSelectChange()</div><div class="ttdoc">选中状态变更</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00090">dl_ui_list_box.h:90</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_a79ba97a3913ca5368b1b3e87b240da74"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#a79ba97a3913ca5368b1b3e87b240da74">dl::UI::ListBox::Clear</a></div><div class="ttdeci">void Clear()</div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_a95e6c0759e863a7973f3a780d05c4fd5"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#a95e6c0759e863a7973f3a780d05c4fd5">dl::UI::ListBox::GetPanel</a></div><div class="ttdeci">Panel * GetPanel()</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00173">dl_ui_list_box.h:173</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_a981c398990426a6ce63c7e53a99032c5"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#a981c398990426a6ce63c7e53a99032c5">dl::UI::ListBox::GetCoor</a></div><div class="ttdeci">Coor * GetCoor()</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00151">dl_ui_list_box.h:151</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_a9a31068eb261a3148f4595b03f5e62a9"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#a9a31068eb261a3148f4595b03f5e62a9">dl::UI::ListBox::IsPickup</a></div><div class="ttdeci">bool IsPickup()</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00082">dl_ui_list_box.h:82</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_aac47d4e2a83e93fe34686e27575892d6"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#aac47d4e2a83e93fe34686e27575892d6">dl::UI::ListBox::GetSelectIndex</a></div><div class="ttdeci">std::size_t GetSelectIndex()</div><div class="ttdoc">返回选中下标</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00111">dl_ui_list_box.h:111</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_aae4c40b5f58cb1985a0c36ac9d3e9d2b"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#aae4c40b5f58cb1985a0c36ac9d3e9d2b">dl::UI::ListBox::PushBackItem</a></div><div class="ttdeci">Panel * PushBackItem()</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00072">dl_ui_list_box.h:72</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_ad7e4ea080e7244db054876b519174fd8"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#ad7e4ea080e7244db054876b519174fd8">dl::UI::ListBox::SetNum</a></div><div class="ttdeci">void SetNum(std::size_t i)</div><div class="ttdoc">设置显示多少个</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00159">dl_ui_list_box.h:159</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_adb27e5a68d63f1f099a2b9418fef3afc"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#adb27e5a68d63f1f099a2b9418fef3afc">dl::UI::ListBox::SetItemLocator</a></div><div class="ttdeci">void SetItemLocator(const Locator &amp;loc)</div><div class="ttdoc">设置子元素的定位器</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00139">dl_ui_list_box.h:139</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_adf3a6a37cf29884b229adcbc47eab412"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#adf3a6a37cf29884b229adcbc47eab412">dl::UI::ListBox::Update</a></div><div class="ttdeci">void Update()</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00032">dl_ui_list_box.h:32</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_list_box_html_ae8d1b7b4ca8ae79617f0c73bee6c2588"><div class="ttname"><a href="classdl_1_1_u_i_1_1_list_box.html#ae8d1b7b4ca8ae79617f0c73bee6c2588">dl::UI::ListBox::Get</a></div><div class="ttdeci">Panel * Get(std::size_t i)</div><div class="ttdoc">返回第i个</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__list__box_8h_source.html#l00099">dl_ui_list_box.h:99</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html">dl::UI::Panel</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__panel_8h_source.html#l00055">dl_ui_panel.h:56</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html_a19dc67978bede9d56abb9ed71e38ccb0"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html#a19dc67978bede9d56abb9ed71e38ccb0">dl::UI::Panel::Update</a></div><div class="ttdeci">void Update()</div><div class="ttdoc">执行逻辑 @node 默认情况会自动调用</div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html_a39ca07bc3bf2c60f1c899dd3ba5d610c"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html#a39ca07bc3bf2c60f1c899dd3ba5d610c">dl::UI::Panel::SetOrder</a></div><div class="ttdeci">void SetOrder(float order)</div><div class="ttdoc">设置order</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__panel_8h_source.html#l00145">dl_ui_panel.h:145</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html_a5ed08e509c4ef952ef341bdae7f1e84b"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html#a5ed08e509c4ef952ef341bdae7f1e84b">dl::UI::Panel::Render</a></div><div class="ttdeci">void Render()</div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html_a98e7245e8650e0102e361c7f54105dba"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html#a98e7245e8650e0102e361c7f54105dba">dl::UI::Panel::SetBackgroundSize</a></div><div class="ttdeci">void SetBackgroundSize(const Size &amp;size)</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__panel_8h_source.html#l00364">dl_ui_panel.h:364</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html_aa439c5e6d4878ba6cdd1ec01c0f91057"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html#aa439c5e6d4878ba6cdd1ec01c0f91057">dl::UI::Panel::Clone</a></div><div class="ttdeci">Panel * Clone()</div><div class="ttdoc">克隆</div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html_ae779d0e5bdebba3a96a20b2519d3e482"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html#ae779d0e5bdebba3a96a20b2519d3e482">dl::UI::Panel::IsPickup</a></div><div class="ttdeci">bool IsPickup()</div><div class="ttdoc">是否被鼠标选中</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__panel_8h_source.html#l00349">dl_ui_panel.h:349</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html_aec5f078c92569ff4855585e1f5bded75"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html#aec5f078c92569ff4855585e1f5bded75">dl::UI::Panel::GetCoor</a></div><div class="ttdeci">Coor * GetCoor()</div><div class="ttdoc">返回坐标系</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__panel_8h_source.html#l00197">dl_ui_panel.h:197</a></div></div>
+<div class="ttc" id="adl__component_8h_html"><div class="ttname"><a href="dl__component_8h.html">dl_component.h</a></div><div class="ttdoc">组件系统</div></div>
+<div class="ttc" id="adl__ui__background_8h_html"><div class="ttname"><a href="dl__ui__background_8h.html">dl_ui_background.h</a></div><div class="ttdoc">作为绘图背景</div></div>
+<div class="ttc" id="adl__ui__panel_8h_html"><div class="ttname"><a href="dl__ui__panel_8h.html">dl_ui_panel.h</a></div><div class="ttdoc">ui之panel</div></div>
+<div class="ttc" id="anamespacedl_1_1_math_html_a2bae19c3ef6fe4dd56cbbcf6e5017011"><div class="ttname"><a href="namespacedl_1_1_math.html#a2bae19c3ef6fe4dd56cbbcf6e5017011">dl::Math::OffsetOrder</a></div><div class="ttdeci">constexpr float OffsetOrder(float order, int u=1, int v=0, int w=0)</div><div class="ttdoc">偏移order</div><div class="ttdef"><b>Definition:</b> <a href="dl__math_8h_source.html#l00490">dl_math.h:490</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_u_i_html"><div class="ttname"><a href="namespacedl_1_1_u_i.html">dl::UI</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__background_8h_source.html#l00017">dl_ui_background.h:18</a></div></div>
+<div class="ttc" id="anamespacedl_html_a08d600d694b7c8c76d0e32ff8f2db5fc"><div class="ttname"><a href="namespacedl.html#a08d600d694b7c8c76d0e32ff8f2db5fc">dl::Size</a></div><div class="ttdeci">PointU Size</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__def_8h_source.html#l00034">dl_type_def.h:34</a></div></div>
+<div class="ttc" id="anamespacedl_html_a1447cf8f17a1e656643df1b48f2e33f9"><div class="ttname"><a href="namespacedl.html#a1447cf8f17a1e656643df1b48f2e33f9">dl::g_input</a></div><div class="ttdeci">Input * g_input</div></div>
+<div class="ttc" id="anamespacedl_html_a2d3bde4324b38bd8a938aacb5752fd53"><div class="ttname"><a href="namespacedl.html#a2d3bde4324b38bd8a938aacb5752fd53">dl::Float</a></div><div class="ttdeci">float Float</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__def_8h_source.html#l00037">dl_type_def.h:37</a></div></div>
+<div class="ttc" id="anamespacedl_html_ac7ec82fe38568ce5550f0973f48e24ee"><div class="ttname"><a href="namespacedl.html#ac7ec82fe38568ce5550f0973f48e24ee">dl::toPosition</a></div><div class="ttdeci">constexpr std::array&lt; Position::value_type, N &gt; toPosition(const std::array&lt; T, N &gt; &amp;a)</div><div class="ttdoc">转换到Position，已知长度</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__convert_8h_source.html#l00036">dl_type_convert.h:36</a></div></div>
+<div class="ttc" id="anamespacedl_html_ad409f6c31bd4012baedfc1a1b40ff3e8"><div class="ttname"><a href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">dl::Position</a></div><div class="ttdeci">Position2 Position</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__def_8h_source.html#l00043">dl_type_def.h:43</a></div></div>
+<div class="ttc" id="anamespacedl_html_ad5deb33d72803411d8e683df50ce8451a684d325a7303f52e64011467ff5c5758"><div class="ttname"><a href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451a684d325a7303f52e64011467ff5c5758">dl::MouseCode::LEFT</a></div><div class="ttdeci">@ LEFT</div></div>
+<div class="ttc" id="anamespacedl_html_adece4f3bf077e2bd3f1d35a793939184"><div class="ttname"><a href="namespacedl.html#adece4f3bf077e2bd3f1d35a793939184">dl::log_err0</a></div><div class="ttdeci">void log_err0(std::string_view str, const std::source_location location=std::source_location::current())</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
