@@ -14,6 +14,7 @@
 #include "ui/dl_ui_manager.h"
 #include "script/dl_script.h"
 #include "render/dl_graphics.h"
+#include "render/dl_action.h"
 #include "io/dl_net.h"
 #include "io/dl_file.h"
 #include "system/dl_audio.h"
@@ -27,6 +28,7 @@ UI::Manager* g_ui;
 Graphics* g_gfx;
 Script::Manager* g_script;
 Audio* g_audio;
+ActionManager* g_action;
 
 void Engine::Init()
 {
@@ -63,10 +65,12 @@ void Engine::Init()
 	g_gfx = new Graphics;
 	g_audio = new Audio;
 	g_net = new Network;
+	g_action = new ActionManager;
 }
 
 void Engine::Release()
 {
+	delete g_action;
 	delete g_net;
 	delete g_audio;
 	delete g_gfx;

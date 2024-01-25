@@ -73,6 +73,13 @@ public:
 	void LoadModel(std::string_view path_name, std::string_view name = "");
 
 	/**
+	* @brief 返回图像目录
+	*/
+	std::string GetPathImage()
+	{
+		return _strPathImage;
+	}
+	/**
 	* @brief 返回音效目录
 	*/
 	std::string GetPathVoice()

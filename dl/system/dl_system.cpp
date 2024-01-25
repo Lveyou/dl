@@ -18,6 +18,7 @@
 #include "render/dl_factory.h"
 #include "io/dl_input.h"
 #include "render/dl_physics.h"
+#include "render/dl_action.h"
 #include "ui/dl_ui_manager.h"
 #include "system/dl_audio.h"
 
@@ -165,6 +166,7 @@ void System::Start(const ParamWindow& param)
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 	timeBeginPeriod(1);
 #endif
+	g_action->ExCreateCurtain(5);
 	while (!glfwWindowShouldClose(_imp->_window))
 	{
 		g_input->_update();//覆盖旧状态
@@ -174,6 +176,7 @@ void System::Start(const ParamWindow& param)
 
 		g_ui->_pre_update();
 		g_ui->_update();
+		g_action->_update();
 
 		g_vk->GfxLock();
 		if (_funcRun) _funcRun();//帧函数

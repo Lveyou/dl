@@ -103,8 +103,8 @@ if (CMAKE_SYSTEM_NAME MATCHES "Android")
 	target_link_libraries(${PROJECT_NAME} PRIVATE ${log-lib})
 endif()
 
-# 安装
-FILE(GLOB INCLUDE_LIST "*.h")
+# 安装（方便修改，暂时直接使用头文件）
+#[[FILE(GLOB INCLUDE_LIST "*.h")
 FILE(GLOB INCLUDE_LIST_BASE "base/*.h")
 FILE(GLOB INCLUDE_LIST_IO "io/*.h")
 FILE(GLOB INCLUDE_LIST_MATH "math/*.h")
@@ -127,6 +127,7 @@ install(FILES ${INCLUDE_LIST_MISC} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/d
 install(FILES ${INCLUDE_LIST_SCRIPT} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/script)
 install(FILES ${INCLUDE_LIST_SYSTEM} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/system)
 install(FILES ${INCLUDE_LIST_TOOL} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/tool)
+]]
 
 install(FILES ${CMAKE_SOURCE_DIR}/third/json/json.hpp DESTINATION ${CMAKE_INSTALL_PREFIX}/include/)
 

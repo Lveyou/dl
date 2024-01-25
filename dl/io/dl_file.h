@@ -13,6 +13,12 @@
 * @note		原则1：路径的结尾规定带有/，因为cd到盘根路径必须加/，还因为相对路径不以/开头
 * @note		原则2：优先使用相对路径，相对路径开头不带有/
 * @note		原则3：/表示根路径、./表示当前目录、../表示上一目录
+* 
+* @note		a表示当前目录下的文件
+* @note		a/表示a文件夹
+* @ntoe		a/b表示a文件夹中的b文件
+* @ntoe		a/b/表示a文件夹中的b文件夹
+* 
 *
 * @note		优先使用C++文件流，为了兼容再以C文件操作实现。
 * @note		由于std::filesystem的字符编码，为了便于使用，所以封装一层
@@ -171,14 +177,22 @@ std::string GetExtension(std::string_view path_name, bool has_dot = false);
 /**
 * @brief 返回文件名
 * @param[in] path_name
+* @note a/b返回b，a/b/返回空
 */
 std::string GetFilename(std::string_view path_name);
-
 /**
 * @brief 返回文件名不含后缀
 * @param[in] path_name
+* @note a/b返回b，a/b/返回空
 */
 std::string GetStem(std::string_view path_name);
+/**
+* @brief 返回文件夹名
+* @param[in] path_name
+* @note a/b返回a，a/b/返回空
+*/
+std::string GetFolderName(std::string_view path_name);
+
 /**
 * @brief 创建目录
 * @param[in] path 路径

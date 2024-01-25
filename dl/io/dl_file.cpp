@@ -187,7 +187,7 @@ void File::GetPathContent(std::string_view path, std::vector<std::string>& ret,
 			if (folder)
 			{
 				std::string path = fe.path().string();
-				ret.push_back(path);
+				ret.push_back(path + "/");
 			}
 		}
 		else
@@ -615,6 +615,17 @@ std::string GetString(std::string_view path_name)
 	std::stringstream buffer;
 	buffer << ifs.rdbuf();
 	return buffer.str();
+}
+
+std::string GetFolderName(std::string_view path_name)
+{
+	std::string ret{ path_name };
+	if (Erase::TailFromLast(ret, '/'))
+	{
+		ret.pop_back();
+		return GetStem(ret);
+	}
+	return {};
 }
 
 }
