@@ -14,6 +14,8 @@
 #if DL_PLATFORM == DL_PLATFORM_ANDROID
 
 //#include <android/native_window_jni.h>
+#include <android/asset_manager_jni.h>
+#include <android/asset_manager.h>
 namespace dl
 {
 
@@ -21,9 +23,11 @@ struct AndroidData
 {
     JNIEnv* _env;
     jobject _surface;
+    AAssetManager* _assetManager;
     AndroidData():
     _env{nullptr},
-    _surface{nullptr}
+    _surface{nullptr},
+    _assetManager{nullptr}
     {}
 };
 extern AndroidData* g_android;

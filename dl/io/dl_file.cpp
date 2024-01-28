@@ -14,6 +14,7 @@
 #include "memory/dl_stream_input.h"
 #include "memory/dl_stream_output.h"
 #include "base/dl_string.h"
+#include "system/dl_android.h"
 
 namespace dl::File
 {
@@ -225,10 +226,44 @@ FILE* File::GetFile(std::string_view path_name, bool is_binary /*= true*/)
 
 std::ifstream File::Get(std::string_view path_name, bool is_binary /*= true*/)
 {
-	//CodeCvt::cvt_u8_mb(path_name)
-	//ifs.open(, is_binary ? (ifstream::binary | ifstream::in) : ifstream::in);
+	if(path_name.empty())
+		return {};
+	std::string str {path_name};
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+	if(str[0] != '/')
+	{// 不是绝对路径，则读assets
+		AAsset* asset = AAssetManager_open(g_android->_assetManager, str.data(), AASSET_MODE_BUFFER);
+		if (!asset)
+		{
+			return {};
+		}
+
+		Buffer buf;
+		auto size = AAsset_getLength(asset);
+		buf.resize(size);
+
+		int size_read = AAsset_read(asset, buf.data(), size);
+		AAsset_close(asset);
+
+		if (size_read < size)
+			return {};
+
+		//
+        std::string str_temp = PathStorage() + str;
+        File::CreateFolder(File::GetFilePath(str_temp));
+        std::ofstream ofs;
+		ofs.open(str_temp);
+		ofs.write((char*)buf.data(), buf.size());
+		ofs.close();
+
+		std::ifstream ret;
+		ret.open(str_temp, is_binary ? (std::ifstream::binary | std::ifstream::in) : std::ifstream::in);
+		return ret;
+	}
+#endif
+
 	std::ifstream ret;
-	ret.open(DL_FILE_MAKE_STRING(path_name), is_binary ? (std::ifstream::binary | std::ifstream::in) : std::ifstream::in);
+	ret.open(str, is_binary ? (std::ifstream::binary | std::ifstream::in) : std::ifstream::in);
 	return ret;
 }
 
@@ -455,25 +490,15 @@ bool File::CreateFolder(std::string_view path)
 {
 	if (path.empty())
 		return false;
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+	if(path[0] != '/')
+	{// 非绝对路径，则创建到Storage目录
+		std::filesystem::path p{ PathStorage() };
+		return create_directories(p);
+	}
+#endif
 	std::filesystem::path p{ CastU8StringView(path) };
 	return create_directories(p);
-}
-
-std::string File::PathCurrent()
-{
-	std::filesystem::path p = std::filesystem::current_path();
-	std::string ret = ToString(p.u8string());
-	ret += '/';
-	String::CvtPathSeparator(ret);
-	return ret;
-}
-
-std::string File::PathTemp()
-{
-	std::filesystem::path p = std::filesystem::temp_directory_path();
-	std::string ret = ToString(p.u8string());
-	String::CvtPathSeparator(ret);
-	return ret;
 }
 
 #if DL_PLATFORM == DL_PLATFORM_WIN32
@@ -522,12 +547,9 @@ struct FileImp
     void Build()
     {
 		// TODO
-		_pathFilesDir = "/data/data/com.lveyou.dltest/files/";
+		_pathFilesDir = "/data/user/0/com.lveyou.dltest/files/";
 		_pathExternalFilesDir = "/storage/emulated/0/Android/data/com.lveyou.dltest/files/";
 		_pathExternalStorageDirectory = "/storage/emulated/0/";
-
-        _pathExternalFilesDir = _pathFilesDir;
-        _pathExternalStorageDirectory = _pathFilesDir;
     }
 };
 #elif DL_PLATFORM == DL_PLATFORM_LINUX
@@ -551,6 +573,27 @@ void InitFileSystem()
 	g_fileImp.Build();
 }
 
+
+std::string File::PathCurrent()
+{
+#if DL_PLATFORM != DL_PLATFORM_ANDROID
+	// current_path 在安卓返回的是右斜杠
+    std::filesystem::path p = std::filesystem::current_path();
+	std::string ret = ToString(p.u8string());
+	ret += '/';
+	String::CvtPathSeparator(ret);
+#else
+	return {};
+#endif
+}
+
+std::string File::PathTemp()
+{
+    std::filesystem::path p = std::filesystem::temp_directory_path();
+    std::string ret = ToString(p.u8string());
+    String::CvtPathSeparator(ret);
+    return ret;
+}
 
 std::string File::PathStorage() 
 {
@@ -624,6 +667,20 @@ std::string GetFolderName(std::string_view path_name)
 	{
 		ret.pop_back();
 		return GetStem(ret);
+	}
+	return {};
+}
+
+std::string GetFilePath(std::string_view path_name)
+{
+	if(path_name.empty())
+		return {};
+	std::string ret{ path_name };
+	if (ret.back() == '/')
+		return ret;
+	if (Erase::TailFromLast(ret, '/'))
+	{
+		return ret;
 	}
 	return {};
 }

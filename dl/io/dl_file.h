@@ -187,11 +187,17 @@ std::string GetFilename(std::string_view path_name);
 */
 std::string GetStem(std::string_view path_name);
 /**
-* @brief 返回文件夹名
+* @brief 返回路径所在文件夹名
 * @param[in] path_name
 * @note a/b返回a，a/b/返回空
 */
 std::string GetFolderName(std::string_view path_name);
+/**
+* @brief 返回文件所在路径
+* @param[in] path_name
+* @note a/b返回a/，a/b/返回a/b/，a/b/c.txt返回a/b/
+*/
+std::string GetFilePath(std::string_view path_name);
 
 /**
 * @brief 创建目录
@@ -225,16 +231,17 @@ bool CheckPathFileModified(std::string_view path_name, std::string_view cache, b
 * @brief 返回资源路径
 * @note	windows rw	exe	
 * 		linux	rw
-* 		android	r	assets
+* 		android	r	空（assets通过特殊方式读取，没有路径）
 */
 std::string PathCurrent();
 /**
 * @brief 返回临时路径 rw
 * @note 这个位置进行文件写入，容易引起误杀，请改用g_factory的接口
+ *      安卓无法使用
 */
 std::string PathTemp();
 /**
-* @brief 返回存储路径 rw
+* @brief 返回存储路径 rw（安卓只读）
 * @note windows AppData/Local/
 * 		linux
 * 		android /storage/emulated/0/Android/data/org.dl.test/files

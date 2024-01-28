@@ -102,7 +102,9 @@ constexpr size_t NUM_START_2D_VERTEX = 4 * 1024;
 constexpr size_t NUM_MAX_ROOT_COOR = 32;
 
 //样本着色
-constexpr bool B_OPEN_SAMPLE_SHADING = false;
+constexpr bool OPEN_SAMPLE_SHADING = false;
+// 线框模式
+constexpr bool OPEN_FILL_MODE_NON_SOLID = false;
 
 //验证层
 #ifdef NDEBUG

@@ -579,6 +579,10 @@ void Factory::_init_path()
 			File::PathStorage(), 
 			File::PathTemp());
 	}
+//	File::CreateFolder(File::PathCurrent());
+//	File::CreateFolder(File::PathStorage());
+//	File::CreateFolder(File::PathTemp());
+//	File::CreateFolder(File::PathPrivate());
 	File::CreateFolder(_strPathImage);
 	File::CreateFolder(_strPathModel);
 	File::CreateFolder(_strPathVoice);

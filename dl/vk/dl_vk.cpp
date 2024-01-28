@@ -177,11 +177,13 @@ bool VK::_is_device_suitable(VkPhysicalDevice device)
 
 	uint32_t cb_size = properties.limits.maxPushConstantsSize;
 
+	if (OPEN_FILL_MODE_NON_SOLID && !supportedFeatures.fillModeNonSolid)
+		return false;// 非填充模式支持（安卓有的不支持）
+
 	return indices.IsComplete()
 		&& extensionsSupported
 		&& swapChainAdequate
-		&& supportedFeatures.samplerAnisotropy
-		&& supportedFeatures.fillModeNonSolid;// 非填充模式支持
+		&& supportedFeatures.samplerAnisotropy;
 }
 
 QueueFamilyIndices VK::_find_queue_families(VkPhysicalDevice device)
@@ -233,9 +235,10 @@ void VK::_create_logical_device()
 	//物理设备特性
 	VkPhysicalDeviceFeatures deviceFeatures{};
 	deviceFeatures.samplerAnisotropy = VK_TRUE;
-	if (B_OPEN_SAMPLE_SHADING)
+	if (OPEN_SAMPLE_SHADING)
 		deviceFeatures.sampleRateShading = VK_TRUE;
-	deviceFeatures.fillModeNonSolid = VK_TRUE;
+	if (OPEN_FILL_MODE_NON_SOLID)
+		deviceFeatures.fillModeNonSolid = VK_TRUE;
 
 	VkDeviceCreateInfo createInfo{};
 	createInfo.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
@@ -660,7 +663,7 @@ void VK::_create_graphics_pipeline()
 	multisampling.pSampleMask = nullptr; // Optional
 	multisampling.alphaToCoverageEnable = VK_FALSE; // Optional
 	multisampling.alphaToOneEnable = VK_FALSE; // Optional
-	if (B_OPEN_SAMPLE_SHADING)
+	if (OPEN_SAMPLE_SHADING)
 	{
 		multisampling.sampleShadingEnable = VK_TRUE;
 		// min fraction for sample shading; closer to one is smooth
@@ -832,7 +835,7 @@ void VK::_create_graphics_pipeline_bone()
 	multisampling.pSampleMask = nullptr; // Optional
 	multisampling.alphaToCoverageEnable = VK_FALSE; // Optional
 	multisampling.alphaToOneEnable = VK_FALSE; // Optional
-	if (B_OPEN_SAMPLE_SHADING)
+	if (OPEN_SAMPLE_SHADING)
 	{
 		multisampling.sampleShadingEnable = VK_TRUE;
 		// min fraction for sample shading; closer to one is smooth
@@ -2342,7 +2345,7 @@ void VK::_create_2d()
 	multisampling.pSampleMask = nullptr; // Optional
 	multisampling.alphaToCoverageEnable = VK_FALSE; // Optional
 	multisampling.alphaToOneEnable = VK_FALSE; // Optional
-	if (B_OPEN_SAMPLE_SHADING)
+	if (OPEN_SAMPLE_SHADING)
 	{
 		multisampling.sampleShadingEnable = VK_TRUE;
 		// min fraction for sample shading; closer to one is smooth
@@ -2690,7 +2693,7 @@ void VK::_create_gfx()
 	multisampling.pSampleMask = nullptr; // Optional
 	multisampling.alphaToCoverageEnable = VK_FALSE; // Optional
 	multisampling.alphaToOneEnable = VK_FALSE; // Optional
-	if (B_OPEN_SAMPLE_SHADING)
+	if (OPEN_SAMPLE_SHADING)
 	{
 		multisampling.sampleShadingEnable = VK_TRUE;
 		// min fraction for sample shading; closer to one is smooth
