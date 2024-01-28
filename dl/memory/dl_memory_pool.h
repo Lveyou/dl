@@ -2,7 +2,6 @@
 * @file		dl_memory_pool.h
 * @brief	基于引用计数的内存池
 *
-*
 * @version	1.0
 * @author	lveyou
 * @date		21-08-30
@@ -17,6 +16,7 @@
 
 #include <list>
 #include <cassert>
+#include <functional>
 
 #include "io/dl_log.h"
 
@@ -111,7 +111,7 @@ public:
 		// 如果退出时崩溃到这里，说明有GC<T>后于PoolList析构，需要使其退出主函数之前析构
 		// 简单说就是 不要使用gc全局变量，因为可能晚于GC系统析构
 
-		// Text包含Sprite，如果Sprite先全局析构，再全局析构Text也会出问题（
+		// Text包含Sprite，如果Sprite先全局析构，再全局析构Text也会出问题
 		// 此问题已解决，先使用一下gcSprite，PoolList<Sprite>就会先于PoolList<Text>析构
 		if (_p)
 		{
@@ -129,14 +129,20 @@ template<typename T>
 class PoolList
 {
 	friend class MemoryPool;
+public:
+	//! 设置删除回调
+	void SetCallbackDelete(std::function<void()> func)
+	{
+		_cbDelete = func;
+	}
 private:
 	PoolList() {}
-	//取一个位置
+	// 取一个位置
 	template<typename... Args>
 	GC<T> GetGC(Args&& ...args)
 	{
 		void* p = nullptr;
-		//如果没有就新建内存
+		// 如果没有就新建内存
 		if (_listFree.empty())
 			_add_free();
 
@@ -151,23 +157,20 @@ private:
 		_listFree.pop_front();
 		_listUsed.push_back(p);
 
-
-
 		GC<T> ret;
 		ret._ref = new (p) GcRefInfo;
 		ret._ref->_count = 1;
 		ret._p = new ((GcRefInfo*)p + 1) T(args...);
 
-
 		return ret;
 	}
 
+
 	~PoolList()
 	{
-		//旧注释： 此处无法控制析构顺序（GC<T>可能之后析构），所以暂时不释放
-		//由于需要使用vld内存泄漏检测，这里必须释放（但不能使用全局的GC变量）
+		// 不能使用全局的GC变量
 			
-		//Used列表的内存强行回收
+		// Used列表的内存强行回收
 		for (auto& iter : _listUsed)
 		{
 			//显式析构
@@ -186,14 +189,18 @@ private:
 			log_test("释放 {}({}byte)({}/{})内存。",
 				typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), _listUsed.size(), _listFree.size());
 		}
-			
+
+		if(_cbDelete)
+			_cbDelete();
 	}
 private:
-	//可使用的节点内存
+	// 可使用的节点内存
 	std::list<void*> _listFree;
 	std::list<void*> _listUsed;
+	// 回调
+	std::function<void()> _cbDelete;
 
-	//批量new
+	// 批量new
 	void _add_free()
 	{
 		//先检查used转移到free
@@ -261,19 +268,17 @@ public:
 	template<typename T, typename... Args>
 	static GC<T> GetGC(Args&& ...args)
 	{
-		return FindPoolList<T>().GetGC(args...);
+		return GetPoolList<T>().GetGC(args...);
 	}
 
-
-private:
-	MemoryPool() = delete;
-
 	template<typename T>
-	static PoolList<T>& FindPoolList()
+	static PoolList<T>& GetPoolList()
 	{
 		static PoolList<T> pool_list;
 		return pool_list;
 	}
+private:
+	MemoryPool() = delete;
 };
 
 /**

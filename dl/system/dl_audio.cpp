@@ -22,7 +22,7 @@ public:
 class AudioImp
 {
 public:
-	ALuint _allBuffer[NUM_MAX_FILE];
+	std::array<ALuint, NUM_MAX_FILE> _allBuffer;
 	std::array<bool, NUM_MAX_FILE> _allFlag;//使用标记
 	AudioImp()
 	{
@@ -32,14 +32,14 @@ public:
 	}
 };
 
-Sound::Sound()
+Sound::Sound() :
+	_deleteWaitStop{ true }
 {
-	_imp = new SoundImp;
 }
 
 void Sound::Play()
 {
-	alSourcePlay(_imp->_source);
+	alSourcePlay(_source);
 	if (alGetError() != AL_NO_ERROR)
 	{
 		log_err0("alSourcePlay失败！");
@@ -48,7 +48,7 @@ void Sound::Play()
 
 void Sound::Stop()
 {
-	alSourceStop(_imp->_source);
+	alSourceStop(_source);
 	if (alGetError() != AL_NO_ERROR)
 	{
 		log_err0("alSourceStop失败！");
@@ -57,19 +57,19 @@ void Sound::Stop()
 
 void Sound::SetLoop(bool loop)
 {
-	alSourcei(_imp->_source, AL_LOOPING, loop);
+	alSourcei(_source, AL_LOOPING, loop);
 }
 
 void Sound::SetVolume(float volume)
 {
-	alSourcef(_imp->_source, AL_GAIN, volume);
+	alSourcef(_source, AL_GAIN, volume);
 }
 
 
 bool Sound::IsPlaying()
 {
 	ALint isplaying;
-	alGetSourcei(_imp->_source, AL_SOURCE_STATE, &isplaying);
+	alGetSourcei(_source, AL_SOURCE_STATE, &isplaying);
 	if (isplaying == AL_PLAYING)
 	{
 		return true;
@@ -79,7 +79,7 @@ bool Sound::IsPlaying()
 
 Sound::~Sound()
 {
-	delete _imp;
+	g_audio->_delete_sound(this);
 }
 
 Audio::Audio() :
@@ -100,7 +100,7 @@ Audio::Audio() :
 	alGetError(); //清除错误码
 
 	//生成缓冲区
-	alGenBuffers(NUM_MAX_FILE, _imp->_allBuffer);
+	alGenBuffers(NUM_MAX_FILE, _imp->_allBuffer.data());
 	if (alGetError() != AL_NO_ERROR)
 	{
 		log_err0("生成缓冲区失败！");
@@ -241,7 +241,7 @@ gcSound Audio::Create(std::string_view name)
 		return CreateDefault();
 	}
 	gcSound ret = get_gc<Sound>();
-	ret->_imp->_source = source;
+	ret->_source = source;
 	return ret;
 }
 
@@ -265,9 +265,23 @@ void Audio::_load()
 	}
 }
 
+void Audio::_delete_sound(Sound* snd)
+{
+	if (!snd->_deleteWaitStop)
+	{
+		alDeleteSources(1, &snd->_source);
+	}
+	else
+		_listDelete.push_back(snd->_source);
+}
+
 Audio::~Audio()
 {
-	alDeleteBuffers(NUM_MAX_FILE, _imp->_allBuffer);
+	for (auto& iter : _listDelete)
+	{
+		alDeleteSources(1, &iter);
+	}
+	alDeleteBuffers(NUM_MAX_FILE, _imp->_allBuffer.data());
 	ALCcontext* context = alcGetCurrentContext();
 	ALCdevice* device = alcGetContextsDevice(context);
 	alcMakeContextCurrent(nullptr);

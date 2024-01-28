@@ -47,4 +47,12 @@ void ActionManager::_update()
 	}
 }
 
+ActionManager::~ActionManager()
+{
+	for (auto& iter : _allAction)
+	{
+		delete iter;
+	}
+}
+
 }

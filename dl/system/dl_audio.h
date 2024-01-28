@@ -34,6 +34,7 @@ class Sound
 {
 	friend class Audio;
 	friend class PoolList<Sound>;
+	using ID = unsigned;
 public:
 	/**
 	* @brief 播放
@@ -67,7 +68,8 @@ public:
 
 private:
 	Sound();
-	SoundImp* _imp;
+	ID _source;
+	bool _deleteWaitStop;// 删除时，等待播完
 };
 using gcSound = GC<Sound>;
 
@@ -134,14 +136,18 @@ public:
 	//! 由system调用
 	void _load();
 
+	void _delete_sound(Sound* snd);
+
 	~Audio();
 private:
 	AudioImp* _imp;
 	bool _bSetPath;
 	std::string _strPath;
 	std::vector<std::string> _vecWhitelist;
-	//name -> buffer下标
+	// name -> buffer下标
 	std::unordered_map<std::string, size_t> _mapName2Buffer;
+	// 删除列表（延迟删除）
+	std::list<Sound::ID> _listDelete;
 };
 
 extern Audio* g_audio;

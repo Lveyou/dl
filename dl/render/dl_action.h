@@ -31,6 +31,8 @@ public:
 
 	//! 由system调用
 	void _update();
+
+	~ActionManager();
 private:
 	std::list<Action*> _allAction;
 };

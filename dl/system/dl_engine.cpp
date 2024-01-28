@@ -68,11 +68,16 @@ void Engine::Init()
 	g_action = new ActionManager;
 }
 
+void ReleaseAudio()
+{
+	delete g_audio;
+}
+
 void Engine::Release()
 {
+	MemoryPool::GetPoolList<Sound>().SetCallbackDelete(ReleaseAudio);
 	delete g_action;
 	delete g_net;
-	delete g_audio;
 	delete g_gfx;
 	delete g_script;
 	delete g_ui;
