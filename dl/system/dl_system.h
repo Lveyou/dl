@@ -13,6 +13,8 @@
 
 #include <string_view>
 
+#include <jni.h>
+
 #include "dl_type.h"
 #include "base/dl_type_user.h"
 
@@ -112,6 +114,7 @@ public:
 	* @note 调用后，会触发光标移动事件，会强制鼠标两帧间隔归0s
 	*/
 	void SetCursorMode(CursorMode mode);
+
 
 	SystemImp* GetImp() { return _imp; }
 private:

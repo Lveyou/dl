@@ -16,6 +16,11 @@ if(DEFINED INSTALL_MANPAGES)
         unset(INSTALL_MANPAGES CACHE)
 endif()
 option(INSTALL_MANPAGES "解决flac报错" OFF)
+if(DEFINED ALSOFT_INSTALL)
+        unset(ALSOFT_INSTALL CACHE)
+endif()
+option(ALSOFT_INSTALL "解决安卓openal报错" OFF)
+
 
 message("------------------解析第三方库------------------")
 message("------------------lz4 压缩库-------------------")

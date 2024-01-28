@@ -2,6 +2,8 @@
 
 #include <set>
 
+#include "system/dl_android.h"
+
 namespace dl
 {
 VK* g_vk = nullptr;
@@ -308,14 +310,14 @@ bool VK::_check_device_extension(VkPhysicalDevice device)
 void VK::_create_surface(GLFWwindow* window)
 {
 #if (DL_PLATFORM == DL_PLATFORM_ANDROID)
-    VkAndroidSurfaceCreateInfoKHR surfaceCreateInfo;
+    VkAndroidSurfaceCreateInfoKHR surfaceCreateInfo{};
     surfaceCreateInfo.sType = VK_STRUCTURE_TYPE_ANDROID_SURFACE_CREATE_INFO_KHR;
 
-    //创建新的窗口用于视频显示
+    // 创建新的窗口用于视频显示
     ANativeWindow*& native_window = window->_window;
-    native_window = ANativeWindow_fromSurface(env, surface);
-    //设置窗口属性
-    ANativeWindow_setBuffersGeometry(native_window, 800, 600,  WINDOW_FORMAT_RGBA_8888);
+    native_window = ANativeWindow_fromSurface(g_android->_env, g_android->_surface);
+    // 设置窗口属性
+    // ANativeWindow_setBuffersGeometry(native_window, 1080, 2340,  WINDOW_FORMAT_RGBA_8888);
 
     surfaceCreateInfo.window = native_window;
     if(vkCreateAndroidSurfaceKHR(_instance, &surfaceCreateInfo, nullptr, &_surface) != VK_SUCCESS)
@@ -328,6 +330,8 @@ void VK::_create_surface(GLFWwindow* window)
 		log_err0("创建窗口表面失败！");
 	}
 #endif
+	// 安卓模拟器返回真，但有_surface为空的情况
+	assert(_surface);
 }
 
 void VK::_create_swap_chain(GLFWwindow* window)
@@ -404,7 +408,7 @@ SwapChainSupportDetails VK::_query_swap_chain_support(VkPhysicalDevice device)
 		vkGetPhysicalDeviceSurfaceFormatsKHR(device, _surface, &formatCount, details._formats.data());
 	}
 	//返回表面支持的呈现模式
-	uint32_t presentModeCount;
+	uint32_t presentModeCount = 0;
 	vkGetPhysicalDeviceSurfacePresentModesKHR(device, _surface, &presentModeCount, nullptr);
 
 	// 安卓模拟器不会返回有效值

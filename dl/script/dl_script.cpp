@@ -65,7 +65,8 @@ void Manager::Call(std::string_view str)
 
 	// 构造当前
 	auto fn_string = [&]() {
-		return std::string_view{ str.begin() + beg, str.begin() + end };
+		//return std::string_view{ str.begin() + beg, str.begin() + end };
+		return std::string_view{ str.begin(), end - beg };
 		};
 	// 构造word
 	auto fn_make_word = [&](Word::Flag flag) {
@@ -123,7 +124,7 @@ void Manager::Call(std::string_view str)
 		}
 		else
 		{
-			auto iter = _allGlobalVar.find(word0);
+			auto iter = _allGlobalVar.find(std::string{word0});
 			if (iter == _allGlobalVar.end())
 			{
 

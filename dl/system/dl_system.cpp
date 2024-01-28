@@ -51,6 +51,7 @@ static void CallbackFrameBufferResize(GLFWwindow* window, int width, int height)
 }
 static void CallbackKey(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
+#if DL_PLATFORM != DL_PLATFORM_ANDROID
 	//action GLFW_PRESS
 	//mods GLFW_MOD_SHIFT
 	/*if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
@@ -67,6 +68,7 @@ static void CallbackKey(GLFWwindow* window, int key, int scancode, int action, i
 	{
 		g_ui->_on_key(key, mods & GLFW_MOD_CONTROL);
 	}
+#endif
 }
 static void CallbackChar(GLFWwindow* window, unsigned int codepoint)
 {
@@ -280,7 +282,9 @@ void System::SetWindowCenter()
 
 void System::SetWindowTitle(std::string_view str)
 {
+#if DL_PLATFORM != DL_PLATFORM_ANDROID
 	glfwSetWindowTitle(_imp->_window, str.data());
+#endif
 }
 
 bool System::IsWindowExist()

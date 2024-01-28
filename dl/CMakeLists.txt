@@ -100,7 +100,9 @@ include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)
 
 if (CMAKE_SYSTEM_NAME MATCHES "Android")
 	find_library(log-lib log)
-	target_link_libraries(${PROJECT_NAME} PRIVATE ${log-lib})
+	target_link_libraries(${PROJECT_NAME} PRIVATE
+			android
+			${log-lib})
 endif()
 
 # 安装（方便修改，暂时直接使用头文件）

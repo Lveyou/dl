@@ -63,7 +63,7 @@ private:
 
 	void _add_var(std::string_view name, const Variable& var)
 	{
-		auto iter = _allGlobalVar.find(name);
+		auto iter = _allGlobalVar.find(std::string{name});
 		if (iter != _allGlobalVar.end())
 		{
 			log_err("全局变量已存在：{}", name);
@@ -77,7 +77,7 @@ private:
 	}
 	void _call_function(std::string_view name, std::vector<Variable>& param)
 	{
-		auto iter = _allGlobalVar.find(name);
+		auto iter = _allGlobalVar.find(std::string{name});
 		if (iter == _allGlobalVar.end())
 		{
 			log_err("未找到全局变量：{}", name);

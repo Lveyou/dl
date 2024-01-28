@@ -141,9 +141,16 @@ int main()
 
 #if DL_PLATFORM == DL_PLATFORM_ANDROID
 #include <jni.h>
+#include <system/dl_android.h>
 extern "C"
 JNIEXPORT void JNICALL
-Java_com_lveyou_dltest_MainActivity_dl_1android_1main(JNIEnv *env, jobject thiz)
-{ main(); }
+Java_com_lveyou_dltest_MainActivity_dl_1android_1main(JNIEnv *env, jobject activity, jobject surface)
+{
+	g_android = new dl::AndroidData;
+	g_android->_env = env;
+	g_android->_surface = surface;
+	main();
+	delete g_android;
+}
 #endif
 

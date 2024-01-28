@@ -10,6 +10,8 @@
 */
 #pragma once
 
+#include <list>
+
 #include "render/dl_action_def.h"
 
 namespace dl

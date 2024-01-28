@@ -18,6 +18,7 @@
 #include "io/dl_net.h"
 #include "io/dl_file.h"
 #include "system/dl_audio.h"
+#include "system/dl_android.h"
 
 
 namespace dl
@@ -29,6 +30,8 @@ Graphics* g_gfx;
 Script::Manager* g_script;
 Audio* g_audio;
 ActionManager* g_action;
+
+AndroidData* g_android;
 
 void Engine::Init()
 {

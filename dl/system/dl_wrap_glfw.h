@@ -43,8 +43,12 @@ inline void glfwGetFramebufferSize(GLFWwindow* window, int* w, int* h)
 
 inline const char** glfwGetRequiredInstanceExtensions(uint32_t* count)
 {
-    *count = 0;
-    return nullptr;
+    static const char* ret[] = {
+            "VK_KHR_surface",
+            "VK_KHR_android_surface"
+    };
+    *count = 2;
+    return ret;
 }
 
 inline void glfwWaitEvents(){}
