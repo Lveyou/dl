@@ -1,5 +1,10 @@
 ﻿cmake_minimum_required (VERSION 3.12)
 
+# 使MT设置生效
+if (POLICY CMP0091)
+  cmake_policy(SET CMP0091 NEW)
+endif (POLICY CMP0091)
+
 project ("dl")
 
 set(LIBTYPE STATIC)
@@ -8,24 +13,30 @@ message("生成目标平台：${CMAKE_SYSTEM}")
 
 message("------------------dl option------------------")
 set(DL_DISABLE_RENDER true)
-#[[if(DEFINED DL_DISABLE_RENDER)
-        unset(DL_DISABLE_RENDER CACHE)
+set(DL_DISABLE_AUDIO true)
+set(DL_USE_MT true)
+
+if(DL_USE_MT)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 endif()
-option(DL_DISABLE_RENDER "关闭窗口和绘图系统" ON)]]
 
 message("------------------第三方库option------------------")
 if(DEFINED BUILD_DOCS)
         unset(BUILD_DOCS CACHE)
 endif()
 option(BUILD_DOCS "关闭第三方库的文档生成" OFF)
+
 if(DEFINED INSTALL_MANPAGES)
         unset(INSTALL_MANPAGES CACHE)
 endif()
 option(INSTALL_MANPAGES "解决flac报错" OFF)
+
 if(DEFINED ALSOFT_INSTALL)
         unset(ALSOFT_INSTALL CACHE)
 endif()
+if (CMAKE_SYSTEM_NAME MATCHES "Android")
 option(ALSOFT_INSTALL "解决安卓openal报错" OFF)
+endif()
 
 
 message("------------------解析第三方库------------------")
@@ -77,5 +88,7 @@ message("------------------asio 网络库-----------")
 
 message("------------------解析dl-----------------------")
 add_subdirectory ("dl")
+if(NOT DL_DISABLE_RENDER)
 add_subdirectory ("dltest")
+endif()
 add_subdirectory ("dlconsole")

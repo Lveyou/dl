@@ -17,6 +17,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_AUDIO
 #include <unordered_map>
 
 #include "memory/dl_memory_pool.h"
@@ -173,3 +174,6 @@ inline gcSound snd_play(std::string_view name, size_t group_id = 0, float volume
 }
 
 }
+
+
+#endif

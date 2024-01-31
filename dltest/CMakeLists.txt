@@ -7,7 +7,7 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
 
 # 设置处理
 if (DL_DISABLE_RENDER)
-	message(WARNING "dltest必须启动绘图系统，将会编译失败（DL_DISABLE_RENDER）！")
+	message(SEND_ERROR "dltest必须启动绘图系统，将会编译失败（DL_DISABLE_RENDER）！")
 endif()
 
 # dl目录
@@ -59,7 +59,6 @@ add_custom_command(TARGET ${PROJECT_NAME}
     COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/third/vld/vld.ini ${DL_PATH_TEST})
 endif()
 
-    
 install(TARGETS dltest
     ARCHIVE DESTINATION ${CMAKE_INSTALL_PREFIX}/bin)
 

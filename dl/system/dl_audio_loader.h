@@ -11,6 +11,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_AUDIO
 #include <string>
 #include "memory/dl_buffer.h"
 
@@ -44,3 +45,5 @@ struct WAVEFormat
 };
 
 }
+
+#endif

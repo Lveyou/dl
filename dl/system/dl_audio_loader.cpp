@@ -1,5 +1,6 @@
 #include "dl_audio_loader.h"
 
+#ifndef DL_DISABLE_AUDIO
 #include <fstream>
 
 #include <vorbis/codec.h>
@@ -310,3 +311,5 @@ bool AudioLoader::ReadFlac(std::string_view path_name, PCM& pcm)
 }
 
 }
+
+#endif

@@ -1,5 +1,6 @@
 #include "dl_audio.h"
 
+#ifndef DL_DISABLE_AUDIO
 //#define AL_LIBTYPE_STATIC
 #include <AL/al.h>
 #include <AL/alc.h>
@@ -291,3 +292,5 @@ Audio::~Audio()
 }
 
 }
+
+#endif

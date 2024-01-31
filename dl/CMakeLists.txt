@@ -7,6 +7,10 @@ add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:utf-8>")
 if (DL_DISABLE_RENDER)
 	add_compile_definitions(DL_DISABLE_RENDER)
 endif()
+if (DL_DISABLE_AUDIO)
+	add_compile_definitions(DL_DISABLE_AUDIO)
+endif()
+
 
 # 禁用windows min max宏
 add_definitions(-DNOMINMAX)
@@ -49,8 +53,13 @@ endif()
 if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 # vld
 	include_directories(${CMAKE_SOURCE_DIR}/third/vld/include)
+	if(CMAKE_CL_64)
 	target_link_libraries(${PROJECT_NAME} PRIVATE
 		${CMAKE_SOURCE_DIR}/third/vld/lib/Win64/vld.lib)
+	else()
+	target_link_libraries(${PROJECT_NAME} PRIVATE
+		${CMAKE_SOURCE_DIR}/third/vld/lib/Win32/vld.lib)
+	endif()
 endif()
 
 # lz4
@@ -87,8 +96,16 @@ include_directories(${CMAKE_SOURCE_DIR}/third/stb_image)
 include_directories(${CMAKE_SOURCE_DIR}/third/qrcodegen)
 # iconv
 if (CMAKE_SYSTEM_NAME MATCHES "Windows")
+
 include_directories(${CMAKE_SOURCE_DIR}/third/libiconv/include)
-target_link_libraries(${PROJECT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/third/libiconv/libiconvStaticD.lib)
+if(CMAKE_CL_64)
+target_link_libraries(${PROJECT_NAME} PRIVATE
+${CMAKE_SOURCE_DIR}/third/libiconv/lib/Win64/libiconvStatic.lib)
+else()
+target_link_libraries(${PROJECT_NAME} PRIVATE
+${CMAKE_SOURCE_DIR}/third/libiconv/lib/Win32/libiconvStatic.lib)
+endif()
+
 elseif(CMAKE_SYSTEM_NAME MATCHES "Android")
 #include_directories(${CMAKE_SOURCE_DIR}/third/libiconv/include)
 #target_link_libraries(${PROJECT_NAME} PRIVATE Libiconv)
@@ -96,6 +113,9 @@ endif()
 
 # freetype
 target_link_libraries(${PROJECT_NAME} PRIVATE freetype)
+
+#---------------------------audio----------------------------
+if (NOT DL_DISABLE_AUDIO)
 # ogg
 target_link_libraries(${PROJECT_NAME} PRIVATE ogg)
 target_link_libraries(${PROJECT_NAME} PRIVATE vorbis)
@@ -104,6 +124,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE vorbisfile)
 target_link_libraries(${PROJECT_NAME} PRIVATE FLAC++)
 # openal
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenAL)
+endif()
+
 # ode
 if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 target_link_libraries(${PROJECT_NAME} PRIVATE ODE)
@@ -118,8 +140,8 @@ if (CMAKE_SYSTEM_NAME MATCHES "Android")
 			${log-lib})
 endif()
 
-# 安装（方便修改，暂时直接使用头文件）
-#[[FILE(GLOB INCLUDE_LIST "*.h")
+# 安装（方便修改，可以直接使用头文件）
+FILE(GLOB INCLUDE_LIST "*.h")
 FILE(GLOB INCLUDE_LIST_BASE "base/*.h")
 FILE(GLOB INCLUDE_LIST_IO "io/*.h")
 FILE(GLOB INCLUDE_LIST_MATH "math/*.h")
@@ -142,15 +164,21 @@ install(FILES ${INCLUDE_LIST_MISC} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/d
 install(FILES ${INCLUDE_LIST_SCRIPT} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/script)
 install(FILES ${INCLUDE_LIST_SYSTEM} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/system)
 install(FILES ${INCLUDE_LIST_TOOL} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/tool)
-]]
 
 install(FILES ${CMAKE_SOURCE_DIR}/third/json/json.hpp DESTINATION ${CMAKE_INSTALL_PREFIX}/include/)
 
 # 复制
+
+if(CMAKE_CL_64)
 install(FILES ${CMAKE_SOURCE_DIR}/third/vld/lib/Win64/vld.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
-install(FILES ${CMAKE_SOURCE_DIR}/third/libiconv/libiconvStaticD.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
-install(FILES ${CMAKE_SOURCE_DIR}/third/libiconv/libiconvStatic.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
-install(FILES ${CMAKE_SOURCE_DIR}/out/build/x64-debug/third/glfw/src/glfw3.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
+install(FILES ${CMAKE_SOURCE_DIR}/third/libiconv/lib/Win64/libiconvStatic.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/../third/glfw/src/glfw3.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
+else()
+install(FILES ${CMAKE_SOURCE_DIR}/third/vld/lib/Win32/vld.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
+install(FILES ${CMAKE_SOURCE_DIR}/third/libiconv/lib/Win32/libiconvStatic.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/../third/glfw/src/glfw3.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
+endif()
+
 
 install(TARGETS dl
 	ARCHIVE DESTINATION ${CMAKE_INSTALL_PREFIX}/lib)

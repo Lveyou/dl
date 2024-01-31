@@ -31,8 +31,10 @@ UI::Manager* g_ui;
 Graphics* g_gfx;
 #endif
 
-Script::Manager* g_script;
+Script::Manager* g_script; 
+#ifndef DL_DISABLE_AUDIO
 Audio* g_audio;
+#endif
 ActionManager* g_action;
 
 #if DL_PLATFORM == DL_PLATFORM_ANDROID
@@ -72,19 +74,24 @@ void Engine::Init()
 	//g_lang = new Language;
 	g_physics = new Physics;
 	g_script = new Script::Manager;
+#ifndef DL_DISABLE_AUDIO
 	g_audio = new Audio;
+#endif
 	g_net = new Network;
 	g_action = new ActionManager;
 }
-
+#ifndef DL_DISABLE_AUDIO
 void ReleaseAudio()
 {
 	delete g_audio;
 }
+#endif
 
 void Engine::Release()
 {
+#ifndef DL_DISABLE_AUDIO
 	MemoryPool::GetPoolList<Sound>().SetCallbackDelete(ReleaseAudio);
+#endif
 	delete g_action;
 	delete g_net;
 	delete g_script;

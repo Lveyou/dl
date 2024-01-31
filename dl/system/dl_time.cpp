@@ -1,4 +1,5 @@
 #include "dl_time.h"
+
 #include <thread>
 #include <fmt/format.h>
 #include "io/dl_log.h"
@@ -81,6 +82,10 @@ void Time::_cacl_expect()
 	_deltaExpectNS = (std::chrono::microseconds)(int)(_deltaExpect * 1000000);
 }
 
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+#include <windows.h>
+#endif
+
 void Time::_sleep()
 {
 	using namespace std::chrono;
@@ -92,7 +97,14 @@ void Time::_sleep()
 
 		nanoseconds st = t_expect - high_resolution_clock::now();
 		if (st > 1100us)
+		{
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+			// 静态链接运行库（MT）时，sleep_for链接不上
+			Sleep((st - 1000us).count() / 1000ll);
+#else
 			std::this_thread::sleep_for(st - 1000us);
+#endif
+		}
 
 		while (t_expect - high_resolution_clock::now() > 50us)
 		{
