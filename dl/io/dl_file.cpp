@@ -582,6 +582,7 @@ std::string File::PathCurrent()
 	std::string ret = ToString(p.u8string());
 	ret += '/';
 	String::CvtPathSeparator(ret);
+	return ret;
 #else
 	return {};
 #endif

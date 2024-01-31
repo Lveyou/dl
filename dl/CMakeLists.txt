@@ -3,6 +3,11 @@ project ("dl")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/source-charset:utf-8>")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:utf-8>")
 
+# 设置处理
+if (DL_DISABLE_RENDER)
+	add_compile_definitions(DL_DISABLE_RENDER)
+endif()
+
 # 禁用windows min max宏
 add_definitions(-DNOMINMAX)
 # 关闭windows相关警告
@@ -11,6 +16,7 @@ add_definitions(-D_CRT_SECURE_NO_WARNINGS)
 add_definitions(-D_WIN32_WINNT=0x0601)
 
 # dl源文件
+#FILE(GLOB_RECURSE SRC_LIST CONFIGURE_DEPENDS "*.cpp" "*.h")
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/base SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/io SRC_LIST)
@@ -23,6 +29,7 @@ aux_source_directory(${CMAKE_SOURCE_DIR}/dl/misc SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/script SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/system SRC_LIST)
 aux_source_directory(${CMAKE_SOURCE_DIR}/dl/tool SRC_LIST)
+
 # 第三方库源文件
 list(APPEND SRC_LIST ${CMAKE_SOURCE_DIR}/third/qrcodegen/qrcodegen.cpp)
 
@@ -60,6 +67,9 @@ target_link_libraries(${PROJECT_NAME} PRIVATE webp)
 endif()
 # OpenXLSX
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenXLSX::OpenXLSX)
+
+#---------------------------render----------------------------
+if (NOT DL_DISABLE_RENDER)
 # glfw
 if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 target_link_libraries(${PROJECT_NAME} PRIVATE glfw)
@@ -68,6 +78,9 @@ endif()
 find_package(Vulkan REQUIRED)
 include_directories(${Vulkan_INCLUDE_DIRS})
 target_link_libraries(${PROJECT_NAME} PRIVATE ${Vulkan_LIBRARIES})
+endif()
+
+
 # stb_image
 include_directories(${CMAKE_SOURCE_DIR}/third/stb_image)
 # qrcodegen

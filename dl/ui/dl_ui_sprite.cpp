@@ -1,5 +1,6 @@
 #include "dl_ui_sprite.h"
 
+#ifndef DL_DISABLE_RENDER
 #include "system/dl_system.h"
 
 namespace dl::UI
@@ -54,3 +55,5 @@ void Sprite::SetEDOrderOffset(int order_offset)
 }
 
 }
+
+#endif

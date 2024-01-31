@@ -11,11 +11,13 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include <optional>
 #include <vector>
 #include <unordered_map>
 
 #include "system/dl_platform.h"
+
 #if (DL_PLATFORM != DL_PLATFORM_ANDROID)
 #define GLFW_INCLUDE_VULKAN
 #include <GLFW/glfw3.h>
@@ -1460,3 +1462,6 @@ public:
 extern VK* g_vk;
 
 }
+
+
+#endif

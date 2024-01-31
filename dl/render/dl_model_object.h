@@ -12,6 +12,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include <string>
 #include <unordered_map>
 
@@ -186,3 +187,5 @@ private:
 };
 
 }
+
+#endif

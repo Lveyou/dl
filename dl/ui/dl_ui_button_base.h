@@ -14,6 +14,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include "math/dl_coor.h"
 #include "dl_type.h"
 #include "io/dl_input.h"
@@ -234,3 +235,5 @@ using ButtonMode = Button::Mode;
 using ButtonState = Button::State;
 
 }
+
+#endif

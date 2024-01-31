@@ -1,5 +1,6 @@
 #include "render/dl_camera.h"
 
+#ifndef DL_DISABLE_RENDER
 #include "system/dl_time.h"
 #include "system/dl_system.h"
 #include "io/dl_input.h"
@@ -64,3 +65,5 @@ void Camera::RunControllerFPS()
 		g_system->SetCursorMode(System::CursorMode::NORMAL);
 }
 }
+
+#endif

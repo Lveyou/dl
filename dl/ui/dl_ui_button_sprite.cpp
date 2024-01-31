@@ -1,4 +1,6 @@
 #include "dl_ui_button_sprite.h"
+
+#ifndef DL_DISABLE_RENDER
 #include "render/dl_factory.h"
 
 namespace dl::UI
@@ -155,3 +157,5 @@ void ButtonSprite::AddTextDefault()
 }
 
 }
+
+#endif

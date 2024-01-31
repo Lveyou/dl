@@ -1,6 +1,6 @@
 /**
 * @file		dl_system.h
-* @brief	引擎主系统
+* @brief	窗口主系统
 *
 *
 * @version	1.0
@@ -11,9 +11,8 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include <string_view>
-
-#include <jni.h>
 
 #include "dl_type.h"
 #include "base/dl_type_user.h"
@@ -127,3 +126,5 @@ private:
 };
 extern System* g_system;
 }
+
+#endif

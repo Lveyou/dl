@@ -11,6 +11,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include "misc/dl_component.h"
 #include "misc/dl_timer.h"
 #include "ui/dl_ui_background.h"
@@ -205,3 +206,5 @@ private:
 
 };
 }
+
+#endif

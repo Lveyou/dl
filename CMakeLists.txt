@@ -2,10 +2,16 @@
 
 project ("dl")
 
-
-
 set(LIBTYPE STATIC)
 message("生成目标平台：${CMAKE_SYSTEM}")
+
+
+message("------------------dl option------------------")
+set(DL_DISABLE_RENDER true)
+#[[if(DEFINED DL_DISABLE_RENDER)
+        unset(DL_DISABLE_RENDER CACHE)
+endif()
+option(DL_DISABLE_RENDER "关闭窗口和绘图系统" ON)]]
 
 message("------------------第三方库option------------------")
 if(DEFINED BUILD_DOCS)
@@ -72,3 +78,4 @@ message("------------------asio 网络库-----------")
 message("------------------解析dl-----------------------")
 add_subdirectory ("dl")
 add_subdirectory ("dltest")
+add_subdirectory ("dlconsole")

@@ -1,5 +1,6 @@
 #include "dl_graphics.h"
 
+#ifndef DL_DISABLE_RENDER
 #include "vk/dl_vk.h"
 #include "math/dl_coor.h"
 
@@ -138,3 +139,4 @@ void Graphics::RenderCoor(Coor* coor, bool to_parent)
 
 }
 
+#endif

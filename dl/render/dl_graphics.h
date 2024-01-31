@@ -10,6 +10,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include "dl_type.h"
 #include "base/dl_color.h"
 #include "math/dl_coor.h"
@@ -145,3 +146,5 @@ private:
 extern Graphics* g_gfx;
 
 }
+
+#endif

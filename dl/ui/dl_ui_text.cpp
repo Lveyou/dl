@@ -1,5 +1,6 @@
 #include "dl_ui_text.h"
 
+#ifndef DL_DISABLE_RENDER
 #include "dl_ui_panel.h"
 
 namespace dl::UI
@@ -32,3 +33,5 @@ dl::UI::Text* Text::Clone()
 }
 
 }
+
+#endif

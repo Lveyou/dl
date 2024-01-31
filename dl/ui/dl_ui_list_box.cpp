@@ -1,5 +1,6 @@
 #include "ui/dl_ui_list_box.h"
 
+#ifndef DL_DISABLE_RENDER
 #include "ui/dl_ui_manager.h"
 
 namespace dl::UI
@@ -85,3 +86,5 @@ void ListBox::Clear()
 }
 
 }
+
+#endif

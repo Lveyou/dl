@@ -11,6 +11,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include "ui/dl_ui_button_sprite.h"
 #include "system/dl_system.h"
 
@@ -296,3 +297,5 @@ private:
 	}
 };
 }
+
+#endif

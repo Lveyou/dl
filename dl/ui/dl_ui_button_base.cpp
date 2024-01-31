@@ -1,5 +1,6 @@
 #include "dl_ui_button_base.h"
 
+#ifndef DL_DISABLE_RENDER
 #include "system/dl_audio.h"
 
 namespace dl::UI
@@ -221,3 +222,5 @@ void Button::SetMode(Mode mode)
 
 
 }
+
+#endif

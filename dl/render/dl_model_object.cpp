@@ -1,5 +1,6 @@
 #include "render/dl_model_object.h"
 
+#ifndef DL_DISABLE_RENDER
 //#define TINYOBJLOADER_IMPLEMENTATION
 //#include <tiny_obj_loader.h>
 
@@ -22,3 +23,5 @@ std::vector<ModelObject*> ModelObject::Create(std::string_view path_name, std::s
 }
 
 }
+
+#endif

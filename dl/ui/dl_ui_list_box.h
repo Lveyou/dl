@@ -11,6 +11,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include "misc/dl_component.h"
 #include "ui/dl_ui_background.h"
 #include "ui/dl_ui_panel.h"
@@ -258,3 +259,5 @@ private:
 	}
 };
 }
+
+#endif

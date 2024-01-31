@@ -25,13 +25,19 @@ namespace dl
 {
 
 FreeType* g_freetype; 
+
+#ifndef DL_DISABLE_RENDER
 UI::Manager* g_ui;
 Graphics* g_gfx;
+#endif
+
 Script::Manager* g_script;
 Audio* g_audio;
 ActionManager* g_action;
 
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
 AndroidData* g_android;
+#endif
 
 void Engine::Init()
 {
@@ -53,19 +59,19 @@ void Engine::Init()
 		log_msg0("by略游，交流Q群 512001256");
 	}
 	
-
 	//g_modelLoader = new ModelLoader;
-	g_freetype = new FreeType;
 	g_time = new Time;
+	g_freetype = new FreeType;
+#ifndef DL_DISABLE_RENDER
 	g_system = new System;
 	g_input = new Input;
 	g_factory = new Factory;
-	//g_ui = new UI::Manager;
+	g_ui = new UI::Manager;
+	g_gfx = new Graphics;
+#endif
 	//g_lang = new Language;
 	g_physics = new Physics;
-	g_ui = new UI::Manager;
 	g_script = new Script::Manager;
-	g_gfx = new Graphics;
 	g_audio = new Audio;
 	g_net = new Network;
 	g_action = new ActionManager;
@@ -81,18 +87,19 @@ void Engine::Release()
 	MemoryPool::GetPoolList<Sound>().SetCallbackDelete(ReleaseAudio);
 	delete g_action;
 	delete g_net;
-	delete g_gfx;
 	delete g_script;
+#ifndef DL_DISABLE_RENDER
+	delete g_gfx;
 	delete g_ui;
-	delete g_physics;
-	//delete g_lang;
-	//delete g_ui;
 	delete g_factory;//先于delete g_vk
 	delete g_input;
-	delete g_time;
+	delete g_system;
+#endif
+	delete g_physics;
+	//delete g_lang;
 	//delete g_modelLoader;
 	delete g_freetype;
-	delete g_system;
+	delete g_time;
 	delete g_log;
 }
 

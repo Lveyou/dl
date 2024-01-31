@@ -1,5 +1,6 @@
 #include "dl_vk.h"
 
+#ifndef DL_DISABLE_RENDER
 #include <set>
 
 #include "system/dl_android.h"
@@ -3414,3 +3415,4 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 
 }
 
+#endif

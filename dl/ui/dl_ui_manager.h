@@ -16,6 +16,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include "misc/dl_component.h"
 #include "base/dl_type_def.h"
 #include "misc/dl_locator.h"
@@ -325,3 +326,4 @@ extern UI::Manager* g_ui;
 }
 
 
+#endif

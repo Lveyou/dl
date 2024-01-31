@@ -11,6 +11,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include <vulkan/vulkan.h>
 #include "dl_type.h"
 
@@ -184,3 +185,4 @@ struct VertexGfx
 
 }
 
+#endif

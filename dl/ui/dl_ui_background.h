@@ -11,6 +11,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include "render/dl_sprite.h"
 #include "render/dl_sprite9.h"
 
@@ -236,3 +237,6 @@ private:
 
 
 }
+
+
+#endif

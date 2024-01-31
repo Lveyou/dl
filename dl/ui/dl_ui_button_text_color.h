@@ -11,6 +11,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include "ui/dl_ui_button_base.h"
 #include "render/dl_sprite.h"
 #include "render/dl_text.h"
@@ -89,3 +90,5 @@ private:
 };
 
 }
+
+#endif

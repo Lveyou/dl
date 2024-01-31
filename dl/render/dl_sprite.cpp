@@ -1,4 +1,6 @@
-#include "render/dl_sprite.h"
+#include "dl_sprite.h"
+
+#ifndef DL_DISABLE_RENDER
 #include "io/dl_input.h"
 #include "render/dl_factory.h"
 
@@ -223,3 +225,5 @@ SpriteSheet::~SpriteSheet()
 }
 
 }
+
+#endif

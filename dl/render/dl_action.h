@@ -29,7 +29,9 @@ public:
 
 	}
 
+#ifndef DL_DISABLE_RENDER
 	void ExCreateCurtain(FloatTime t);
+#endif
 
 	//! 由system调用
 	void _update();

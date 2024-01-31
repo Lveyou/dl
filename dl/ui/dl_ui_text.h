@@ -11,6 +11,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include <string>
 
 #include "render/dl_text.h"
@@ -140,3 +141,5 @@ private:
 
 };
 }
+
+#endif

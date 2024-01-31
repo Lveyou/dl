@@ -1,5 +1,6 @@
 #include "ui/dl_ui_panel.h"
 
+#ifndef DL_DISABLE_RENDER
 #include "io/dl_file.h"
 #include "ui/dl_ui_manager.h"
 #include "base/dl_range_find.h"
@@ -311,5 +312,4 @@ void Panel::_refresh_order()
 
 }
 
-
-
+#endif

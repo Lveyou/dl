@@ -18,6 +18,7 @@ dl::FloatTime Action::GetK()
 	return ret;
 }
 
+#ifndef DL_DISABLE_RENDER
 void ActionManager::ExCreateCurtain(FloatTime t)
 {
 	gcSprite spr = g_factory->CreateSpriteDefault();
@@ -29,7 +30,7 @@ void ActionManager::ExCreateCurtain(FloatTime t)
 	act->SetColor({ ColorDef::GREEN, createColor(ColorDef::RED, 0)});
 	Add(act);
 }
-
+#endif
 void ActionManager::_update()
 {
 	FloatTime dt = g_time->GetDelta();

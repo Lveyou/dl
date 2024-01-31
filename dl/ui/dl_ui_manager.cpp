@@ -1,5 +1,6 @@
 #include "ui/dl_ui_manager.h"
 
+#ifndef DL_DISABLE_RENDER
 #include "io/dl_file.h"
 #include "base/dl_string.h"
 #include "render/dl_graphics.h"
@@ -628,3 +629,4 @@ void Manager::_on_key(int action, bool ctrl)
 
 
 
+#endif

@@ -65,8 +65,11 @@ void Manager::Call(std::string_view str)
 
 	// 构造当前
 	auto fn_string = [&]() {
-		//return std::string_view{ str.begin() + beg, str.begin() + end };
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+		return std::string_view{ str.begin() + beg, str.begin() + end };
+#else
 		return std::string_view{ str.begin(), end - beg };
+#endif
 		};
 	// 构造word
 	auto fn_make_word = [&](Word::Flag flag) {

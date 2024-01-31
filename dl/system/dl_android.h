@@ -11,6 +11,7 @@
 */
 #pragma once
 
+#include "system/dl_platform.h"
 #if DL_PLATFORM == DL_PLATFORM_ANDROID
 
 //#include <android/native_window_jni.h>

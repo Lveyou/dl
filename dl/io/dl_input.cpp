@@ -1,5 +1,6 @@
 #include "dl_input.h"
 
+#ifndef DL_DISABLE_RENDER
 #include "system/dl_system.h"
 
 namespace dl
@@ -13,3 +14,5 @@ dl::Point Input::GetCursorPosition()
 }
 
 }
+
+#endif

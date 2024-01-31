@@ -1,4 +1,6 @@
 #include "dl_text.h"
+
+#ifndef DL_DISABLE_RENDER
 #include "math/dl_math.h"
 #include "dl_factory.h"
 #include "../io/dl_input.h"
@@ -718,3 +720,5 @@ void Text::SetColor(const Color& col, TextParam type)
 }
 
 }
+
+#endif

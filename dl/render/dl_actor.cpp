@@ -1,5 +1,6 @@
 #include "dl_actor.h"
 
+#ifndef DL_DISABLE_RENDER
 #include "system/dl_time.h"
 #include "render/dl_model_bone.h"
 #include "vk/dl_vk.h"
@@ -128,3 +129,5 @@ bool Actor::_no_bone_animation()
 	return false;
 }
 }
+
+#endif

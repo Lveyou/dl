@@ -5,6 +5,11 @@ add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:utf-8>")
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
 
+# 设置处理
+if (DL_DISABLE_RENDER)
+	message(WARNING "dltest必须启动绘图系统，将会编译失败（DL_DISABLE_RENDER）！")
+endif()
+
 # dl目录
 message(${CMAKE_SOURCE_DIR})
 # dltest 目录

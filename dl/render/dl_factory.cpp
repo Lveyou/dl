@@ -1,5 +1,6 @@
 #include "dl_factory.h"
 
+#ifndef DL_DISABLE_RENDER
 #include "dl_factory_imp.h"
 #include "io/dl_file.h"
 #include "system/dl_time.h"
@@ -1040,3 +1041,4 @@ Factory::~Factory()
 }
 
 }
+#endif

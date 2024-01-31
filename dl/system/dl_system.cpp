@@ -1,5 +1,6 @@
 #include "dl_system.h"
 
+#ifndef DL_DISABLE_RENDER
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 #include <Windows.h>
 #pragma comment(lib, "Winmm.lib")
@@ -339,3 +340,4 @@ void System::ScreenShot(std::string_view path_name)
 
 }
 
+#endif
