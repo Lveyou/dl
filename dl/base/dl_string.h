@@ -348,7 +348,7 @@ inline bool IsRelativePath(std::string_view path_name)
 	if (path_name[0] == '/')
 		return false;
 
-	size_t len = std::min(path_name.size(), (size_t)12);
+	size_t len = (std::min)(path_name.size(), (size_t)12);
 	for (size_t i = 0; i < len; ++i)
 	{
 		if (path_name[i] == ':')

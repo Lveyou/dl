@@ -38,6 +38,10 @@ if (CMAKE_SYSTEM_NAME MATCHES "Android")
 option(ALSOFT_INSTALL "解决安卓openal报错" OFF)
 endif()
 
+if(DEFINED CURL_USE_OPENSSL)
+        unset(CURL_USE_OPENSSL CACHE)
+endif()
+option(CURL_USE_OPENSSL "curl启用openssl（暂不支持）" OFF)
 
 message("------------------解析第三方库------------------")
 message("------------------lz4 压缩库-------------------")
@@ -78,7 +82,8 @@ if (NOT CMAKE_SYSTEM_NAME MATCHES "Windows")
 message("------------------iconv 文本编码转换库-----------")
 #add_subdirectory ("third/libiconv")
 endif()
-
+message("------------------curl 库-----------")
+add_subdirectory("third/curl")
 message("------------------其余库以其他形式链接----------")
 message("------------------nlohmann-json json库---------")
 message("------------------stb_image 图像解析库----------")
@@ -87,6 +92,7 @@ message("------------------vld 内存泄漏检测库----------")
 message("------------------asio 网络库-----------")
 
 message("------------------解析dl-----------------------")
+
 add_subdirectory ("dl")
 if(NOT DL_DISABLE_RENDER)
 add_subdirectory ("dltest")

@@ -88,10 +88,10 @@ public:
 
 		void Include(int x, int y)
 		{
-			_xMin = std::min(_xMin, float(x));
-			_yMin = std::min(_yMin, float(y));
-			_xMax = std::max(_xMax, float(x));
-			_yMax = std::max(_yMax, float(y));
+			_xMin = (std::min)(_xMin, float(x));
+			_yMin = (std::min)(_yMin, float(y));
+			_xMax = (std::max)(_xMax, float(x));
+			_yMax = (std::max)(_yMax, float(y));
 		}
 
 		float Width() { return _xMax - _xMin + 1; }

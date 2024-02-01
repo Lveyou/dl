@@ -149,7 +149,7 @@ void Clone(C1& tar, const C0& src)
 template<typename C0, typename C1>
 void Copy(C1& tar, const C0& src)
 {
-	std::size_t num = std::min(tar.size(), src.size());
+	std::size_t num = (std::min)(tar.size(), src.size());
 	auto iter0 = src.begin();
 	auto iter1 = tar.begin();
 	while (num--)

@@ -31,7 +31,7 @@ constexpr auto Max(const C& container)
 	T ret = std::numeric_limits<T>::lowest();
 	for (auto& iter : container)
 	{
-		ret = std::max(ret, iter);
+		ret = (std::max)(ret, iter);
 	}
 	return ret;
 }
@@ -45,10 +45,10 @@ constexpr auto Min(const C& container)
 {
 	using V = std::decay_t<decltype(container)>;
 	using T = typename V::value_type;
-	T ret = std::numeric_limits<T>::max();
+	T ret = (std::numeric_limits<T>::max)();
 	for (auto& iter : container)
 	{
-		ret = std::min(ret, iter);
+		ret = (std::min)(ret, iter);
 	}
 	return ret;
 }
@@ -62,10 +62,10 @@ constexpr auto Max(const C& container, F func)
 	using V = std::decay_t<decltype(container)>;
 	using T = typename V::value_type;
 	using T1 = decltype(func(T{}));
-	T1 ret = std::numeric_limits<T1>::min();
+	T1 ret = (std::numeric_limits<T1>::min)();
 	for (auto& iter : container)
 	{
-		ret = std::max(ret, func(iter));
+		ret = (std::max)(ret, func(iter));
 	}
 	return ret;
 }
@@ -79,10 +79,10 @@ constexpr auto Min(const C& container, F func)
 	using V = std::decay_t<decltype(container)>;
 	using T = typename V::value_type;
 	using T1 = decltype(func(T{}));
-	T1 ret = std::numeric_limits<T1>::max();
+	T1 ret = (std::numeric_limits<T1>::max)();
 	for (auto& iter : container)
 	{
-		ret = std::min(ret, func(iter));
+		ret = (std::min)(ret, func(iter));
 	}
 	return ret;
 }

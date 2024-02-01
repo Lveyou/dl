@@ -12,8 +12,8 @@ if (DL_DISABLE_AUDIO)
 endif()
 
 
-# 禁用windows min max宏
-add_definitions(-DNOMINMAX)
+# 禁用windows min max宏（兼容性起见，还是不禁用）
+# add_definitions(-DNOMINMAX)
 # 关闭windows相关警告
 add_definitions(-D_CRT_SECURE_NO_WARNINGS)
 # windows
@@ -130,6 +130,10 @@ endif()
 if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 target_link_libraries(${PROJECT_NAME} PRIVATE ODE)
 endif()
+
+# curl
+#target_link_libraries(${PROJECT_NAME} PRIVATE curlu)
+
 # asio
 include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)
 
