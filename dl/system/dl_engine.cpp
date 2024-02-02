@@ -41,16 +41,24 @@ ActionManager* g_action;
 AndroidData* g_android;
 #endif
 
+dl::Engine::Param Engine::_param;
+
+
+
 void Engine::Init()
 {
 	g_log = new LogSystem;
 	File::InitFileSystem();
 
+	if (_param._setConsoleUtf8)
+	{
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
-	system("chcp 65001");
-	system("cls");
+		system("chcp 65001");
+		system("cls");
 #endif
+	}
 
+	if (_param._showInfo) 
 	{
 		//LogLimit l;
 		log_msg0("C++ drawing libaray");
@@ -62,8 +70,9 @@ void Engine::Init()
 	}
 	
 	//g_modelLoader = new ModelLoader;
-	g_time = new Time;
-	g_freetype = new FreeType;
+	
+	g_time = _param._useTime ? new Time : nullptr;
+	g_freetype = _param._useFreetype ? new FreeType : nullptr;
 #ifndef DL_DISABLE_RENDER
 	g_system = new System;
 	g_input = new Input;
@@ -72,13 +81,13 @@ void Engine::Init()
 	g_gfx = new Graphics;
 #endif
 	//g_lang = new Language;
-	g_physics = new Physics;
+	g_physics = _param._useFreetype ? new Physics : nullptr;
 	g_script = new Script::Manager;
 #ifndef DL_DISABLE_AUDIO
 	g_audio = new Audio;
 #endif
-	g_net = new Network;
-	g_action = new ActionManager;
+	g_net = _param._useNet ? new Network : nullptr;
+	g_action = _param._useAction ? new ActionManager : nullptr;
 }
 #ifndef DL_DISABLE_AUDIO
 void ReleaseAudio()

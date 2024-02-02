@@ -14,8 +14,20 @@ namespace dl
 class Engine
 {
 public:
+	//! 选择性初始化组件
+	struct Param
+	{
+		bool _setConsoleUtf8 = true;
+		bool _showInfo = true;
+		bool _useTime = true;
+		bool _useFreetype = true;
+		bool _useNet = true;
+		bool _useAction = true;
+		bool _usePhysics = true;
+	};
 	static void Init();
 	static void Release();
+	static Param _param;
 };
 	
 }

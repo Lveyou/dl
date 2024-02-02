@@ -26,4 +26,18 @@ json Json::Parse(std::string_view path_name)
 	return {};
 }
 
+json Json::Parse(BufferView buf)
+{
+	try
+	{
+		json j = json::parse(buf.data(), buf.data() + buf.size());
+		return j;
+	}
+	catch (nlohmann::detail::exception& e)
+	{
+		log_err("解析失败：{}", e.what());
+	}
+	return {};
+}
+
 }
