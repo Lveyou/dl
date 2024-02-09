@@ -45,7 +45,7 @@ public:
 
 		std::size_t i_select = -1;
 		size_t cur = _calc_scroll();
-		size_t num = std::min(_allItem.size(), cur + _num);
+		size_t num = (std::min)(_allItem.size(), cur + _num);
 		for (std::size_t i = cur; i < num; ++i)
 		{
 			Panel* panel = _allItem[i];
@@ -62,7 +62,7 @@ public:
 	void Render()
 	{
 		size_t cur = _calc_scroll();
-		size_t num = std::min(_allItem.size(), cur + _num);
+		size_t num = (std::min)(_allItem.size(), cur + _num);
 		for (std::size_t i = cur; i < num; ++i)
 		{
 			Panel* panel = _allItem[i];

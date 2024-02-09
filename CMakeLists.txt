@@ -12,8 +12,8 @@ message("生成目标平台：${CMAKE_SYSTEM}")
 
 
 message("------------------dl option------------------")
-set(DL_DISABLE_RENDER true)
-set(DL_DISABLE_AUDIO true)
+set(DL_DISABLE_RENDER false)
+set(DL_DISABLE_AUDIO false)
 set(DL_USE_MT true)
 
 if(DL_USE_MT)

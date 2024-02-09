@@ -100,7 +100,8 @@ void Time::_sleep()
 		{
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 			// 静态链接运行库（MT）时，sleep_for链接不上
-			Sleep((st - 1000us).count() / 1000ll);
+			DWORD s = (st - 1000us).count() / 1000000ll;
+			Sleep(s);
 #else
 			std::this_thread::sleep_for(st - 1000us);
 #endif
