@@ -105,7 +105,7 @@ constexpr size_t NUM_MAX_ROOT_COOR = 32;
 
 //样本着色
 constexpr bool OPEN_SAMPLE_SHADING = false;
-// 线框模式
+// 线框模式（很多设备不支持）
 constexpr bool OPEN_FILL_MODE_NON_SOLID = false;
 
 //验证层
@@ -125,7 +125,7 @@ constexpr bool ENABLE_VALIDATION_LAYERS = false;
 constexpr size_t NUM_MAX_ACTOR = 10240;
 
 //gfx种类数量
-constexpr std::size_t NUM_GFX = 4;
+constexpr std::size_t NUM_GFX = 3;
 
 class VK
 {
@@ -280,7 +280,7 @@ public:
 			alignas(16) Matrix4 _viewProj;
 		};
 		VkPipelineLayout _pipelineLayout;				//管线布局
-		// 点、线、三角形、实心三角形（半透明x2）
+		// 点、线、实心三角形（半透明x2）
 		std::array<VkPipeline, NUM_GFX * 2> _vecGraphicsPipeline;// 图形管线
 		VkDescriptorSetLayout _descriptorSetLayout;		//描述符集合布局
 		std::vector<VkBuffer> _uniformBuffers;				//统一缓冲
@@ -288,7 +288,7 @@ public:
 		VkDescriptorPool _descriptorPool;				//描述符池
 		std::vector<VkDescriptorSet> _descriptorSets;	//所有描述符集
 
-		// 点、线、三角形、实心三角形（半透明x2）
+		// 点、线、三角形（半透明x2）
 		std::array<VertexBuffer, NUM_GFX * 2> _arrVB;
 	};
 
@@ -1435,19 +1435,6 @@ public:
 	{
 		bool opaque = isColorOpaque(v0._color) && isColorOpaque(v1._color) && isColorOpaque(v2._color);
 		VertexBuffer& vb = _gfx._arrVB[2 + !opaque * NUM_GFX];
-		if (vb._index == vb._num)
-		{
-			log_err0("超过上限！");
-			return;
-		}
-		vb._vertex[vb._index++] = v0;
-		vb._vertex[vb._index++] = v1;
-		vb._vertex[vb._index++] = v2;
-	}
-	void GfxPushTriangleSolid(const VertexGfx& v0, const VertexGfx& v1, const VertexGfx& v2)
-	{
-		bool opaque = isColorOpaque(v0._color) && isColorOpaque(v1._color) && isColorOpaque(v2._color);
-		VertexBuffer& vb = _gfx._arrVB[3 + !opaque * NUM_GFX];
 		if (vb._index == vb._num)
 		{
 			log_err0("超过上限！");

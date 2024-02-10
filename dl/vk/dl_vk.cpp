@@ -1129,7 +1129,7 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	vkCmdSetScissor(command_buffer, 0, 1, &scissor);
 	
 	// 绑定顶点缓冲区
-	for (std::size_t i = 0; i < 4; ++i)
+	for (std::size_t i = 0; i < 3; ++i)
 	{
 		// 绑定管线
 		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _gfx._vecGraphicsPipeline[i]);
@@ -1164,7 +1164,7 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	vkCmdSetScissor(command_buffer, 0, 1, &scissor);
 
 	//绑定顶点缓冲区
-	for (std::size_t i = 4; i < 8; ++i)
+	for (std::size_t i = 3; i < 6; ++i)
 	{
 		//绑定管线
 		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _gfx._vecGraphicsPipeline[i]);
@@ -2676,7 +2676,7 @@ void VK::_create_gfx()
 	rasterizer.sType = VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO;
 	rasterizer.depthClampEnable = VK_FALSE;
 	rasterizer.rasterizerDiscardEnable = VK_FALSE;
-	rasterizer.polygonMode = VK_POLYGON_MODE_LINE;// VK_POLYGON_MODE_FILL;
+	rasterizer.polygonMode = VK_POLYGON_MODE_FILL;
 	rasterizer.lineWidth = 1.0f;
 	rasterizer.cullMode = VK_CULL_MODE_NONE;//不剔除应该更快 //VK_CULL_MODE_BACK_BIT;
 	rasterizer.frontFace = VK_FRONT_FACE_CLOCKWISE;//与3d不同
@@ -2793,46 +2793,30 @@ void VK::_create_gfx()
 		log_damage0("gfx图形管线2创建失败！");
 		return;
 	}
-	rasterizer.polygonMode = VK_POLYGON_MODE_FILL; // 修改填充模式
-	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
-		&_gfx._vecGraphicsPipeline[3]) != VK_SUCCESS)
-	{
-		log_damage0("gfx图形管线3创建失败！");
-		return;
-	}
 
 	colorBlendAttachment.blendEnable = VK_TRUE;
 	//相等也必须混合，因为背景可能是不透明物体，在DrawCall里，一定是后画的
 	depthStencil.depthCompareOp = VK_COMPARE_OP_LESS_OR_EQUAL;
 
-	rasterizer.polygonMode = VK_POLYGON_MODE_LINE; // 修改填充模式
 	pipelineInfo.pInputAssemblyState = &inputAssembly0;
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
-		&_gfx._vecGraphicsPipeline[4]) != VK_SUCCESS)
+		&_gfx._vecGraphicsPipeline[3]) != VK_SUCCESS)
 	{
 		log_damage0("gfx图形管线4创建失败！");
 		return;
 	}
 	pipelineInfo.pInputAssemblyState = &inputAssembly1;
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
-		&_gfx._vecGraphicsPipeline[5]) != VK_SUCCESS)
+		&_gfx._vecGraphicsPipeline[4]) != VK_SUCCESS)
 	{
 		log_damage0("gfx图形管线5创建失败！");
 		return;
 	}
 	pipelineInfo.pInputAssemblyState = &inputAssembly2;
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
-		&_gfx._vecGraphicsPipeline[6]) != VK_SUCCESS)
+		&_gfx._vecGraphicsPipeline[5]) != VK_SUCCESS)
 	{
 		log_damage0("gfx图形管线6创建失败！");
-		return;
-	}
-	pipelineInfo.pInputAssemblyState = &inputAssembly2;
-	rasterizer.polygonMode = VK_POLYGON_MODE_FILL; // 修改填充模式
-	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
-		&_gfx._vecGraphicsPipeline[7]) != VK_SUCCESS)
-	{
-		log_damage0("gfx图形管线7创建失败！");
 		return;
 	}
 

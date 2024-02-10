@@ -165,26 +165,6 @@ constexpr std::array<T, N - M> toShorter(const std::array<T, N>& a)
 		ret[i] = a[i];
 	return ret;
 }
-/**
-* @brief 填充N
-*/
-template<typename T, size_t N>
-constexpr std::array<T, N> fillArray(const T& v)
-{
-	std::array<T, N> ret;
-	for (size_t i = 0; i < N; ++i)
-	{
-		ret[i] = v;
-	}
-	return ret;
-}
-/**
-* @brief 填充size
-*/
-template<std::size_t N, typename T>
-constexpr std::array<Size::value_type, N> fillSize(const T& v)
-{
-	return fillArray<Size::value_type, N>(v);
-}
+
 
 }

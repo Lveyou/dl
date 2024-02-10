@@ -32,27 +32,57 @@ public:
 		{
 			iter = ColorDef::RED;
 		}
+		_reset_col_index();
 	}
 	//-----------------------------基础------------------------------
 	void Dot(const Position3& p);
 	void Line(const Position3& p0, const Position3& p1);
-	void Triangle(const Position3& p0, const Position3& p1, const Position3& p2);
 	void TriangleSolid(const Position3& p0, const Position3& p1, const Position3& p2);
 
 	//-----------------------------拓展------------------------------
+	//! 三角形
+	void Triangle(const Position3& p0, const Position3& p1, const Position3& p2)
+	{
+		_colIndex[0] = 0;
+		_colIndex[1] = 1;
+		Line(p0, p1);
+		_colIndex[0] = 1;
+		_colIndex[1] = 2;
+		Line(p1, p2);
+		_colIndex[0] = 2;
+		_colIndex[1] = 0;
+		Line(p2, p0);
+		_reset_col_index();
+	}
 	//! 四边形
 	void Quad(const Position3& p0, const Position3& p1, const Position3& p2, const Position3& p3)
 	{
+		_colIndex[0] = 0;
+		_colIndex[1] = 1;
 		Line(p0, p1);
+		_colIndex[0] = 1;
+		_colIndex[1] = 2;
 		Line(p1, p2);
+		_colIndex[0] = 2;
+		_colIndex[1] = 3;
 		Line(p2, p3);
+		_colIndex[0] = 3;
+		_colIndex[1] = 0;
 		Line(p3, p0);
+		_reset_col_index();
 	}
 	//! 四边形 填充
 	void QuadSolid(const Position3& p0, const Position3& p1, const Position3& p2, const Position3& p3)
 	{
+		_colIndex[0] = 0;
+		_colIndex[1] = 1;
+		_colIndex[2] = 2;
 		TriangleSolid(p0, p1, p2);
+		_colIndex[0] = 0;
+		_colIndex[1] = 2;
+		_colIndex[2] = 3;
 		TriangleSolid(p0, p2, p3);
+		_reset_col_index();
 	}
 
 	//! 矩形
@@ -91,7 +121,7 @@ public:
 		for (float x = -pi_2; x < pi_2; x += 0.001f)
 		{
 			float y = (0.64f * sqrtf(std::abs(x)) - 0.8f + std::pow(1.2f, std::abs(x)) * cosf(64 * x)) * sqrtf(cosf(x));
-			vec.push_back({ x * 100.0f, (1.0f - y) * 100.0f});
+			vec.push_back({ x * 100.0f, (1.0f - y) * 100.0f });
 			//Dot(vec.back());
 		}
 
@@ -116,7 +146,7 @@ public:
 			++i;
 			Line(p0, p1);
 			});
-		
+
 	}
 	//! 绘制Coor
 	void RenderCoor(Coor* coor, bool to_parent = true);
@@ -140,7 +170,13 @@ private:
 	bool _bUseCoor;// 进行2d变换 
 	Transform* _tsf;
 	Coor* _coor;
-	std::array<Color, 3> _col;
+	std::array<Color, 4> _col;
+	std::array<size_t, 4> _colIndex;
+
+	void _reset_col_index()
+	{
+		Fill::Sequence(_colIndex, 0);
+	}
 };
 
 extern Graphics* g_gfx;

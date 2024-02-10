@@ -14,7 +14,7 @@ public:
 		_panel->SetAutoRun(false);
 
 		UI::Panel* panel_menu = g_ui->CreatePanel();
-		panel_menu->SetLocator(createLocatorX(128));
+		panel_menu->SetLocator(createLocatorX(128, 4));
 		g_ui->SetPanelParent(panel_menu, _panel);
 		{
 			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
@@ -34,7 +34,28 @@ public:
 			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
 				UI::Manager::ButtonStyle::LONG);
 			btn->SetMode(UI::ButtonMode::RADIO);
-			btn->SetString("三角形（line）");
+			btn->SetString("三角形（triangle）");
+			panel_menu->Add(btn);
+		}
+		{
+			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
+				UI::Manager::ButtonStyle::LONG);
+			btn->SetMode(UI::ButtonMode::RADIO);
+			btn->SetString("四边形（quad）");
+			panel_menu->Add(btn);
+		}
+		{
+			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
+				UI::Manager::ButtonStyle::LONG);
+			btn->SetMode(UI::ButtonMode::RADIO);
+			btn->SetString("圆形（circle）");
+			panel_menu->Add(btn);
+		}
+		{
+			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
+				UI::Manager::ButtonStyle::LONG);
+			btn->SetMode(UI::ButtonMode::RADIO);
+			btn->SetString("爱心");
 			panel_menu->Add(btn);
 		}
 		_panelMenu = panel_menu;
@@ -72,6 +93,37 @@ public:
 			g_gfx->Line({ 100, -100 }, { -100, 100 });
 		}
 		else if (i == 2)
+		{
+			g_gfx->SetColor({ ColorDef::RED,
+				ColorDef::GREEN,
+				ColorDef::BLUE });
+			g_gfx->Triangle({ -0, -50 }, { 50, 50 }, { -50, 50 });
+			g_gfx->TriangleSolid(
+				{ -0 + 200, -50 },
+				{ 50 + 200, 50 },
+				{ -50 + 200, 50 });
+		}
+		else if (i == 3)
+		{
+			g_gfx->SetColor({ ColorDef::RED, ColorDef::GREEN,
+				ColorDef::BLUE, ColorDef::YELLOW });
+			g_gfx->Quad(
+				{ 0, -50 },
+				{ 50, 0 },
+				{ 0, 50 },
+				{ -50, 0 });
+			g_gfx->QuadSolid(
+				{ 0 + 200, -50 },
+				{ 50 + 200, 0 },
+				{ 0 + 200, 50 },
+				{ -50 + 200, 0 });
+		}
+		else if (i == 4)
+		{
+			g_gfx->SetColor({ ColorDef::RED, ColorDef::GREEN });
+			//g_gfx->C();
+		}
+		else if (i == 5)
 		{
 			g_gfx->SetColor({ ColorDef::RED, ColorDef::GREEN });
 			g_gfx->Love();

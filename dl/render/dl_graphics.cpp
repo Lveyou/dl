@@ -10,7 +10,7 @@ namespace dl
 void Graphics::Dot(const Position3& p)
 {
 	std::array<VertexGfx, 1> v;
-	v[0]._color = _col[0];
+	v[0]._color = _col[_colIndex[0]];
 
 	if (_bUseCoor)
 	{
@@ -28,8 +28,8 @@ void Graphics::Dot(const Position3& p)
 void Graphics::Line(const Position3& p0, const Position3& p1)
 {
 	std::array<VertexGfx, 2> v;
-	v[0]._color = _col[0];
-	v[1]._color = _col[1];
+	v[0]._color = _col[_colIndex[0]];
+	v[1]._color = _col[_colIndex[1]];
 
 	if (_bUseCoor)
 	{
@@ -50,12 +50,12 @@ void Graphics::Line(const Position3& p0, const Position3& p1)
 	g_vk->GfxPushLine(v[0], v[1]);
 }
 
-void Graphics::Triangle(const Position3& p0, const Position3& p1, const Position3& p2)
+void Graphics::TriangleSolid(const Position3& p0, const Position3& p1, const Position3& p2)
 {
 	std::array<VertexGfx, 3> v;
-	v[0]._color = _col[0];
-	v[1]._color = _col[1];
-	v[2]._color = _col[2];
+	v[0]._color = _col[_colIndex[0]];
+	v[1]._color = _col[_colIndex[1]];
+	v[2]._color = _col[_colIndex[2]];
 
 	if (_bUseCoor)
 	{
@@ -76,34 +76,6 @@ void Graphics::Triangle(const Position3& p0, const Position3& p1, const Position
 		assert(0);
 
 	g_vk->GfxPushTriangle(v[0], v[1], v[2]);
-}
-
-void Graphics::TriangleSolid(const Position3& p0, const Position3& p1, const Position3& p2)
-{
-	std::array<VertexGfx, 3> v;
-	v[0]._color = _col[0];
-	v[1]._color = _col[1];
-	v[2]._color = _col[2];
-
-	if (_bUseCoor)
-	{
-		if (_coor)
-		{
-			v[0]._pos = toLonger(_coor->ThisToWorld(toShorter(p0)));
-			v[1]._pos = toLonger(_coor->ThisToWorld(toShorter(p1)));
-			v[2]._pos = toLonger(_coor->ThisToWorld(toShorter(p2)));
-		}
-		else
-		{
-			v[0]._pos = p0;
-			v[1]._pos = p1;
-			v[2]._pos = p2;
-		}
-	}
-	else
-		assert(0);
-
-	g_vk->GfxPushTriangleSolid(v[0], v[1], v[2]);
 }
 
 void Graphics::RenderCoor(Coor* coor, bool to_parent)

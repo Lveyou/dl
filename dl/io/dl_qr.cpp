@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include "base/dl_color.h"
+#include "dl_range.h"
 
 namespace dl::QR
 {
@@ -13,7 +14,7 @@ namespace dl::QR
 	{
 		const QrCode& qr = QrCode::encodeText(str.data(), (QrCode::Ecc)ecc);
 
-		Image* ret = createImage(fillSize<2>(qr.getSize()), ColorDef::WHITE);
+		Image* ret = createImage(Fill::Size<2>(qr.getSize()), ColorDef::WHITE);
 		
 		for (size_t y = 0; y < qr.getSize(); ++y)
 		{
