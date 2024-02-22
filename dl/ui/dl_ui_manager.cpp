@@ -625,6 +625,28 @@ void Manager::_on_key(int action, bool ctrl)
 	}
 }
 
+void Manager::SetFocusEditBox(EditBox* edt, bool focus /*= true*/)
+{
+	if (focus)
+	{
+		if (_edtFocus == edt)
+			return;
+		// 前一个输入框，设为非激活
+		if(_edtFocus)
+			_edtFocus->_on_focus(false);
+		edt->_on_focus(true);
+		_edtFocus = edt;
+	}
+	else
+	{
+		if (_edtFocus == edt)
+		{
+			edt->_on_focus(false);
+			_edtFocus = nullptr;
+		}
+	}
+}
+
 }
 
 

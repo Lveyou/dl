@@ -219,7 +219,9 @@ public:
 	}
 
 	EditBox* GetFocusEditBox() { return _edtFocus; }
-	void SetFocusEditBox(EditBox* edt) { _edtFocus = edt; }
+
+	//! 设置激活输入框
+	void SetFocusEditBox(EditBox* edt, bool focus = true);
 
 	/**
 	* @brief 绘制调试信息

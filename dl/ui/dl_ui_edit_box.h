@@ -143,6 +143,8 @@ public:
 	void _on_char(char32_t ch);
 	void _on_backspace();// 退格
 
+	void _on_focus(bool focus);
+
 	~EditBox()
 	{
 	}
@@ -211,7 +213,8 @@ private:
 
 	void _init();
 
-	void _refresh_txt();
+	// 特殊逻辑传入focus
+	void _refresh_txt(bool* focus = nullptr);
 	void _refresh_cursor();
 	void _refresh_select();
 
@@ -226,7 +229,6 @@ private:
 			return true;
 		return false;
 	}
-
 };
 }
 

@@ -30,6 +30,11 @@ void EditBox::_init()
 	SetOrder(Z_DEFAULT_UI);
 }
 
+void EditBox::SetFocus(bool focus)
+{
+	g_ui->SetFocusEditBox(this, focus);
+}
+
 void EditBox::_on_char(char32_t ch)
 {
 	log_test0(CodeCvt::Utf32ToUtf8(std::u32string{ ch }));
@@ -66,29 +71,6 @@ void EditBox::_on_backspace()
 	_refresh_select();
 }
 
-void EditBox::SetFocus(bool focus)
-{
-	if (focus)
-	{
-		if (g_ui->GetFocusEditBox() != this)
-		{
-			g_ui->SetFocusEditBox(this);
-			_panel->SetSelectAll(true);
-			_refresh_txt();
-		}
-	}
-	else
-	{
-		if (g_ui->GetFocusEditBox() == this)
-		{
-			g_ui->SetFocusEditBox(nullptr);
-			_panel->SetSelectAll(false);
-			//_bLoseFocus = true;
-			_refresh_txt();
-		}
-	}
-}
-
 bool EditBox::IsFocus()
 {
 	return g_ui->GetFocusEditBox() == this;
@@ -111,16 +93,16 @@ void EditBox::SetSingleLine(bool single_line)
 	}
 }
 
-void EditBox::_refresh_txt()
+void EditBox::_refresh_txt(bool* focus)
 {
-	bool focus = IsFocus();
-	if (_str.empty() && !focus)
+	bool f = focus ? *focus : IsFocus();
+	if (_str.empty() && !f)
 	{
 		_txt->SetColor(_colTip);
 		_txt->SetString(_strTip);
 		return;
 	}
-	_txt->SetColor(focus ? _col[2] : _col[0]);
+	_txt->SetColor(f ? _col[2] : _col[0]);
 	_txt->SetString(CodeCvt::Utf32ToUtf8(_str));
 }
 
@@ -192,6 +174,12 @@ void EditBox::_delete_select()
 	_bChange = true;
 	_iBeg = _iCursor;
 	_iEnd = _iCursor;
+}
+
+void EditBox::_on_focus(bool focus)
+{
+	_panel->SetSelectAll(focus);
+	_refresh_txt(&focus);
 }
 
 }
