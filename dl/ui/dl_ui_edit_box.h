@@ -51,8 +51,16 @@ public:
 	}
 
 	void SetFocus(bool focus);
+	void SetString(std::string_view str)
+	{
+		_str = CodeCvt::Utf8ToUtf32(str);
+		_refresh_txt();
+		_refresh_cursor();
+		_refresh_select();
+	}
 
 	bool IsFocus();
+	bool IsChange() { return _bChange; }
 
 	void Update()
 	{
@@ -73,6 +81,8 @@ public:
 		if(IsFocus()
 			&& _timerCursor.Run(g_time->GetDelta()))
 			_sprCursor->Render();
+
+		_bChange = false;
 	}
 
 	//-----------------------光标位置转换----------------------------
@@ -116,6 +126,10 @@ public:
 		_refresh_txt();
 	}
 	Coor* GetCoor() { return _panel->GetCoor(); }
+	std::string GetString()
+	{
+		return CodeCvt::Utf32ToUtf8(_str);
+	}
 
 	Components* GetCpt() { return &_cpt; }
 
@@ -130,6 +144,7 @@ private:
 		_cpt{ this },
 		_bSingleLine{ true },
 		_bPassword{ false },
+		_bChange{ false },
 		_maxSize{ 0 },
 		_iCursor{ 0 },
 		_iBeg{ 0 },
@@ -153,6 +168,7 @@ private:
 	std::size_t _iEnd;// 选中结束位置
 
 	TimerReverse _timerCursor;
+	bool _bChange;		// 内容发生改变（单帧有效）
 
 	Panel* _panel;
 	gcText _txt;

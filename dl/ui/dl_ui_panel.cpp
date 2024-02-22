@@ -3,6 +3,7 @@
 #ifndef DL_DISABLE_RENDER
 #include "io/dl_file.h"
 #include "ui/dl_ui_manager.h"
+#include "ui/dl_ui_edit_box.h"
 #include "base/dl_range_find.h"
 
 namespace dl::UI
@@ -308,6 +309,12 @@ void Panel::_refresh_order()
 			comp->Call(Math::OffsetOrder(_order, 0, 0, -1));
 		}
 	}
+}
+
+dl::UI::EditBox* Panel::ExGetEditBox()
+{
+	UI::EditBox* btn = GetElement<UI::EditBox>();
+	return dynamic_cast<UI::EditBox*>(btn);
 }
 
 }

@@ -36,6 +36,7 @@ void EditBox::_on_char(char32_t ch)
 
 	_str.insert(_iCursor, 1, ch);
 	++_iCursor;
+	_bChange = true;
 
 	_refresh_txt();
 	_refresh_cursor();
@@ -52,6 +53,7 @@ void EditBox::_on_backspace()
 		{
 			_str.erase(_iCursor - 1, 1);
 			--_iCursor;
+			_bChange = true;
 		}
 	}
 	else
@@ -187,6 +189,7 @@ void EditBox::_delete_select()
 	size_t i_max = std::max(_iBeg, _iEnd);
 	_str.erase(_str.begin() + i_min, _str.begin() + i_max);
 	_iCursor = i_min;
+	_bChange = true;
 	_iBeg = _iCursor;
 	_iEnd = _iCursor;
 }

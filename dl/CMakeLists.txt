@@ -10,6 +10,12 @@ endif()
 if (DL_DISABLE_AUDIO)
 	add_compile_definitions(DL_DISABLE_AUDIO)
 endif()
+if (DL_DISABLE_OPENSSL)
+	add_compile_definitions(DL_DISABLE_OPENSSL)
+endif()
+if (DL_DISABLE_CURL)
+	add_compile_definitions(DL_DISABLE_CURL)
+endif()
 
 
 # 禁用windows min max宏（兼容性起见，还是不禁用）
@@ -132,7 +138,34 @@ target_link_libraries(${PROJECT_NAME} PRIVATE ODE)
 endif()
 
 # curl
-#target_link_libraries(${PROJECT_NAME} PRIVATE curlu)
+if (NOT DL_DISABLE_AUDIO)
+target_link_libraries(${PROJECT_NAME} PRIVATE curlu)
+endif()
+
+# openssl
+if (CMAKE_SYSTEM_NAME MATCHES "Windows")
+	include_directories(${CMAKE_SOURCE_DIR}/third/openssl/include)
+	if(CMAKE_CL_64)
+		if (DL_USE_MT)
+			target_link_libraries(${PROJECT_NAME} PRIVATE
+			${CMAKE_SOURCE_DIR}/third/openssl/x64/MT/libcrypto_static.lib)
+		else()
+			target_link_libraries(${PROJECT_NAME} PRIVATE
+			${CMAKE_SOURCE_DIR}/third/openssl/x64/MD/libcrypto_static.lib)
+		endif()
+	else()
+		if (DL_USE_MT)
+			target_link_libraries(${PROJECT_NAME} PRIVATE
+			${CMAKE_SOURCE_DIR}/third/openssl/x86/MT/libcrypto_static.lib)
+		else()
+			target_link_libraries(${PROJECT_NAME} PRIVATE
+			${CMAKE_SOURCE_DIR}/third/openssl/x86/MD/libcrypto_static.lib)
+		endif()
+	endif()
+elseif(CMAKE_SYSTEM_NAME MATCHES "Android")
+#include_directories(${CMAKE_SOURCE_DIR}/third/libiconv/include)
+#target_link_libraries(${PROJECT_NAME} PRIVATE Libiconv)
+endif()
 
 # asio
 include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)

@@ -11,7 +11,7 @@
 */
 #pragma once
 
-#include <curl.h>
+//#include <curl.h>
 namespace dl::Http
 {
 

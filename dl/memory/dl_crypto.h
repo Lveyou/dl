@@ -14,10 +14,18 @@
 
 namespace dl::Crypto
 {
-	void EncryptFast(unsigned char* p, size_t size);
-	void DecryptFast(unsigned char* p, size_t size);
+//! 快速异或加密
+void EncryptFast(BufferView buf);
+void DecryptFast(BufferView buf);
 
+//! 中文映射编码
+std::wstring EncodeHan256(const Buffer& buf);
+Buffer DecodeHan256(const std::wstring& str);
 
-	std::wstring EncodeHan256(const Buffer& buf);
-	Buffer DecodeHan256(const std::wstring& str);
+#ifndef DL_DISABLE_OPENSSL
+
+//! base64编码
+std::string EncodeBase64(BufferView buf);
+#endif
+
 }

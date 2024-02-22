@@ -53,6 +53,8 @@ inline ElementType String2ElementType(std::string_view str)
 	return ElementType::UNKNOWN;
 }
 
+class EditBox;
+
 class Panel
 {
 	friend class Manager;
@@ -376,11 +378,12 @@ public:
 	void OnChangeElementData(Components* cpt);
 
 	//----------------------------------辅助函数-----------------------------
-	UI::ButtonSprite* HelpGetButtonSprite()
+	UI::ButtonSprite* ExGetButtonSprite()
 	{
 		UI::Button* btn = GetElement<UI::Button>();
 		return dynamic_cast<UI::ButtonSprite*>(btn);
 	}
+	UI::EditBox* ExGetEditBox();
 private:
 	Panel() :
 		_order{ Z_DEFAULT_UI },

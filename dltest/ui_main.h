@@ -21,6 +21,7 @@
 #include "ui_text.h"
 #include "ui_sprite.h"
 #include "ui_audio.h"
+#include "ui_crypto.h"
 #include "math/dl_align.h"
 using namespace dl;
 
@@ -43,7 +44,7 @@ public:
 		_panel->AddCpt(createComponents());
 
 		std::array menu = {
-			"gfx", "sprite", "text", "gui", "audio"
+			"gfx", "sprite", "text", "gui", "audio", "crypto"
 		};
 		for(auto& iter : menu)
 		{
@@ -137,6 +138,16 @@ public:
 // 				snd_play("swt_over");
 // 			}
 		}
+		else if (name == "crypto")
+		{
+			_uiInfo._txtTitle->SetString("Crypto 加密算法");
+			_uiInfo._txtInfo->SetString("加密算法");
+			_uiInfo._panelInfo->Update();
+			_uiInfo._panelInfo->Render();
+
+			_uiCrypto.Update();
+			_uiCrypto.Render();
+		}
 
 		if (!name.empty())
 		{
@@ -195,6 +206,7 @@ private:
 	UIGui _uiGui;
 	UISprite _uiSprite;
 	UIAudio _uiAudio;
+	UICrypto _uiCrypto;
 
 	Tool::DebugInfo* _debugInfo;
 	Tool::Ruler* _ruler;
