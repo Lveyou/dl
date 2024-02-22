@@ -135,6 +135,11 @@ private:
 /**
 * @brief 输出日志
 */
+inline void log_easy(std::string_view str)
+{
+	std::cout << str << std::endl;
+}
+
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 //void log_imp(std::string_view str, const std::source_location location = std::source_location::current());
 

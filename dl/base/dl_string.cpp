@@ -161,6 +161,20 @@ std::vector<std::string> FormatString2(const Vector2<std::string>& arr)
 }
 
 }
+
+std::string to_string_hex(BufferView buf, bool add_tag /*= false*/)
+{
+	std::string ret;
+	if (add_tag)
+		ret += "0x";
+
+	for (size_t i = 0; i < buf.size(); ++i)
+	{
+		ret += fmt::format("{:02x}", (unsigned char)buf[i]);
+	}
+	return ret;
+}
+
 }
 
 

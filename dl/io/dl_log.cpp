@@ -110,7 +110,7 @@ void SetColorBlank()
 	//	//BACKGROUND_INTENSITY);
 }
 
-void log_imp(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
+void log_imp(std::string_view str, const std::source_location location)
 {
 	const LogSystem::Setting& setting = g_log->GetSetting();
 

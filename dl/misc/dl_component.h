@@ -319,6 +319,21 @@ namespace Cpt
 		}
 		return nullptr;
 	}
+	/**
+	* @brief 从vector<Components*>返回指定类型的第n个元素
+	*/
+	template<typename T>
+	T* GetN(std::vector<Components*>& vec, size_t n)
+	{
+		for (Components* cpt : vec)
+		{
+			T* p = cpt->GetSelf().Cast<T>();
+			if(!p || n--)
+				continue;
+			return p;
+		}
+		return nullptr;
+	}
 
 	
 	//! ------------------------------具体组件-------------------------------------

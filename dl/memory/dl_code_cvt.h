@@ -15,13 +15,15 @@
 
 #include <string>
 
+#include "dl_buffer.h"
+
 namespace dl::CodeCvt
 {
 
 /**
 * @brief iconv的简单封装，请使用更具体的函数。
 */
-std::string CvtString(std::string_view from, std::string_view to, const char* buf, size_t buf_size);
+Buffer CvtString(std::string_view from, std::string_view to, BufferView buf);
 
 
 namespace Utf8

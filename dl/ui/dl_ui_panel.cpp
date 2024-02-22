@@ -311,9 +311,9 @@ void Panel::_refresh_order()
 	}
 }
 
-dl::UI::EditBox* Panel::ExGetEditBox()
+dl::UI::EditBox* Panel::ExGetEditBox(size_t n)
 {
-	UI::EditBox* btn = GetElement<UI::EditBox>();
+	UI::EditBox* btn = GetElement<UI::EditBox>(n);
 	return dynamic_cast<UI::EditBox*>(btn);
 }
 

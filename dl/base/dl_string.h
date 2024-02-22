@@ -95,21 +95,9 @@ inline std::string to_string<Buffer>(Buffer buf)
 
 
 /**
-* @brief byte特化（转为16进制）
+* @brief buf转为16进制字符串
 */
-template<size_t N>
-std::string to_string(const std::array<std::byte, N>& buf, bool add_tag = false)
-{
-	std::string ret;
-	if (add_tag)
-		ret += "0x";
-
-	for (size_t i = 0; i < N; ++i)
-	{
-		ret += fmt::format("{:02x}", (unsigned char)buf[i]);
-	}
-	return ret;
-}
+std::string to_string_hex(BufferView buf, bool add_tag = false);
 
 
 namespace String

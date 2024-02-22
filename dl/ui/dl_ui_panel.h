@@ -319,13 +319,16 @@ public:
 	}
 
 	/**
-	* @brief 返回第一个元素
+	* @brief 返回第n个元素
 	* @param 注意按钮均为Button
 	*/
 	template<typename T>
-	T* GetElement()
+	T* GetElement(size_t n = 0)
 	{
-		return Cpt::GetFirst<T>(_allEle);
+		if(n == 0)
+			return Cpt::GetFirst<T>(_allEle);
+		else
+			return Cpt::GetN<T>(_allEle, n);
 	}
 
 	//! 返回所有类型的元素
@@ -383,7 +386,7 @@ public:
 		UI::Button* btn = GetElement<UI::Button>();
 		return dynamic_cast<UI::ButtonSprite*>(btn);
 	}
-	UI::EditBox* ExGetEditBox();
+	UI::EditBox* ExGetEditBox(size_t n = 0);
 private:
 	Panel() :
 		_order{ Z_DEFAULT_UI },

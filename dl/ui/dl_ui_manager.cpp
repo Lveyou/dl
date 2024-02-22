@@ -182,7 +182,7 @@ dl::UI::EditBox* Manager::CreateEditBoxDefault(bool single_line)
 		if(single_line)
 			btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 200, 16 }, false));
 		else
-			btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 200, 300 }, false));
+			btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 200, 124 }, false));
 		btn->SetSpriteColor(ButtonState::NORMAL, ColorDef::WHITE);
 		btn->SetSpriteColor(ButtonState::OVER, ColorDef::GREEN);
 		btn->SetSpriteColor(ButtonState::DOWN, ColorDef::BLUE);

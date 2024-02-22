@@ -58,6 +58,13 @@ public:
 		_refresh_cursor();
 		_refresh_select();
 	}
+	void SetStringTip(std::string_view str)
+	{
+		if (str == _strTip)
+			return;
+		_strTip = str;
+		_refresh_txt();
+	}
 
 	bool IsFocus();
 	bool IsChange() { return _bChange; }

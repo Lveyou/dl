@@ -26,7 +26,25 @@ inline BufferView CreateBufferView(std::string_view str)
 {
 	return { (std::byte*)str.data(), str.size() };
 }
+//! 创建buffer
+inline BufferView CreateBufferView(char* p, size_t i)
+{
+	return { (std::byte*)p, i };
+}
 
+//! 追加数据
+inline void BufferAppend(Buffer& buf, BufferView buf_app)
+{
+	size_t size_old = buf.size();
+	size_t size_app = buf_app.size();
+	buf.resize(size_old + size_app);
+	memcpy(buf.data() + size_old, buf_app.data(), size_app);
+}
+
+inline Buffer CreateBuffer(BufferView buf)
+{
+	return { buf.data(), buf.data() + buf.size() };
+}
 
 //! 弱引用（设计为可修改，毕竟直接引用指针）
 //struct BufferRef

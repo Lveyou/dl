@@ -115,11 +115,18 @@ void UICrypto::_init_xor()
 		_panelXorA->SetPosScale({ 0.0f, 0.0f });
 		_panelXorA->SetPosPixel(POS_CONTENT_A);
 		_panelXorA->SetAutoRun(false);
-		_panelXorA->SetLocator(createLocatorY(200));
+		_panelXorA->SetLocator(createLocatorY(160));
 
-
-		UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
-		_panelXorA->Add(edt);
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("utf8格式");
+			_panelXorA->Add(edt);
+		}
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("16进制");
+			_panelXorA->Add(edt);
+		}
 	}
 	
 	{
@@ -127,11 +134,18 @@ void UICrypto::_init_xor()
 		_panelXorB->SetPosScale({ 0.0f, 0.0f });
 		_panelXorB->SetPosPixel(POS_CONTENT_B);
 		_panelXorB->SetAutoRun(false);
-		_panelXorB->SetLocator(createLocatorY(200));
+		_panelXorB->SetLocator(createLocatorY(160));
 
-
-		UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
-		_panelXorB->Add(edt);
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("utf8格式");
+			_panelXorB->Add(edt);
+		}
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("16进制");
+			_panelXorB->Add(edt);
+		}
 	}
 	
 }
@@ -143,17 +157,28 @@ void UICrypto::_run_xor()
 
 	auto fn_run = [&]()
 		{
-			UI::EditBox* edt_a = _panelXorA->ExGetEditBox();
-			UI::EditBox* edt_b = _panelXorB->ExGetEditBox();
-			assert(edt_a && edt_b);
-			if (!(edt_a && edt_b))
+			UI::EditBox* edt_a = _panelXorA->ExGetEditBox(0);
+			UI::EditBox* edt_a_16 = _panelXorA->ExGetEditBox(1);
+			UI::EditBox* edt_b = _panelXorB->ExGetEditBox(0);
+			UI::EditBox* edt_b_16 = _panelXorB->ExGetEditBox(1);
+			assert(edt_a && edt_b && edt_a_16 && edt_b_16);
+			if (!(edt_a && edt_b && edt_a_16 && edt_b_16))
 				return;
 
 			if (edt_a->IsChange())
 			{
 				std::string str = edt_a->GetString();
-				Crypto::EncryptFast(CreateBufferView(str));
+				BufferView buf = CreateBufferView(str);
+
+				edt_a_16->SetString(to_string_hex(buf));
+
+				Crypto::EncryptFast(buf);
 				edt_b->SetString(str);
+				/*if (CodeCvt::Utf8::Check(str))
+					
+				else
+					edt_b->SetString("异或后非字符串");*/
+				edt_b_16->SetString(to_string_hex(buf));
 			}
 		};
 	fn_run();

@@ -7,6 +7,7 @@
 #include "io/dl_log.h"
 #include "memory/dl_memory.h"
 #include "system/dl_platform.h"
+#include "base/dl_string.h"
 
 
 namespace dl::CodeCvt
@@ -21,25 +22,24 @@ std::string CvtString(std::string_view from, std::string_view to, const char* bu
 	return {buf, buf_size};
 }
 #else
-std::string CvtString(std::string_view from, std::string_view to, const char* buf, size_t buf_size)
+Buffer CvtString(std::string_view from, std::string_view to, BufferView buf)
 {
 	//前置条件检查
-	if (buf_size == 0)
+	if (buf.empty())
 		return {};
 
-	iconv_t cd = iconv_open(std::string{ to }.c_str(), std::string{ from }.c_str());
+	iconv_t cd = iconv_open(to.data(), from.data());
 	if ((iconv_t)(-1) == cd)
 	{
-		// 此处打印日志小心递归调用
-		assert(0 && "iconv_open失败！");
+		log_easy("iconv_open失败！");
 		return {};
 	}
 
 	char temp[SIZE_BUFFER_STRING_CONVERT];//缓冲区
-	std::string ret;//输出
+	Buffer ret;//输出
 
-	char* in_buf = (char*)buf;	//输入指针
-	size_t in_size = buf_size;	//输入大小，直到0停止转换
+	char* in_buf = (char*)buf.data();	//输入指针
+	size_t in_size = buf.size();	//输入大小，直到0停止转换
 	char* out_buf = temp;		//输出缓冲区指针
 	size_t out_size = SIZE_BUFFER_STRING_CONVERT;//输出缓冲区大小
 
@@ -49,14 +49,14 @@ std::string CvtString(std::string_view from, std::string_view to, const char* bu
 		{
 			if (errno != E2BIG)
 			{
-				assert(0 && "转换编码失败！");
+				log_easy("转换编码失败！");
 				iconv_close(cd);
 				return {};
 			}
 			else
 			{
 				size_t num = SIZE_BUFFER_STRING_CONVERT - out_size;
-				ret += std::string(temp, num);
+				BufferAppend(ret, CreateBufferView(temp, num));
 				//没有转换完，重设输出位置
 				out_size = SIZE_BUFFER_STRING_CONVERT;
 				out_buf = temp;
@@ -69,9 +69,10 @@ std::string CvtString(std::string_view from, std::string_view to, const char* bu
 			if (ret.empty())//第一次就结束了，优化直接return
 			{
 				iconv_close(cd);
-				return std::string(temp, num);
+				BufferAppend(ret, CreateBufferView(temp, num));
+				return ret;
 			}
-			ret += std::string(temp, num);
+			BufferAppend(ret, CreateBufferView(temp, num));
 		}
 	} while (in_size);
 
@@ -204,45 +205,52 @@ size_t Sub(std::string_view str, size_t max)
 
 std::string Utf8ToMultiByte(std::string_view str, std::string_view code_page /*= ""*/)
 {
-	return CvtString("UTF-8", code_page, str.data(), str.size());
+	Buffer buf = CvtString("UTF-8", code_page, CreateBufferView(str));
+	return to_string(buf);
 }
 
 std::string MultiByteToUtf8(const char* str, std::string_view code_page)
 {
-	return CvtString(code_page, "UTF-8", str, strlen(str));
+	Buffer buf = CvtString(code_page, "UTF-8", CreateBufferView((char*)str, strlen(str)));
+	return to_string(buf);
 }
 
 std::string MultiByteToUtf8(std::string_view str, std::string_view code_page)
 {
-	return CvtString(code_page, "UTF-8", str.data(), str.size());
+	Buffer buf = CvtString(code_page, "UTF-8", CreateBufferView(str));
+	return to_string(buf);
 }
 
 // UTF-16 UTF-32 会带上bom，参考：https://zzz.buzz/2016/07/30/bom-in-iconv/
 
 std::string Utf32ToUtf8(std::u32string_view str)
 {
-	return CvtString("UTF-32LE", "UTF-8", (char*)str.data(), str.size() * sizeof(char32_t));
+	Buffer buf = CvtString("UTF-32LE", "UTF-8",
+		CreateBufferView((char*)str.data(), str.size() * sizeof(char32_t)));
+	return to_string(buf);
 }
 
 std::u32string Utf8ToUtf32(std::string_view str)
 {
-	std::string out = CvtString("UTF-8", "UTF-32LE", str.data(), str.size());
+	Buffer buf = CvtString("UTF-8", "UTF-32LE", CreateBufferView(str));
 	 
-	assert(out.size() % sizeof(char32_t) == 0);// 必须是sizeof(char32_t)的倍数
-	std::u32string ret((char32_t*)out.c_str(), out.size() / sizeof(char32_t));
+	assert(buf.size() % sizeof(char32_t) == 0);// 必须是sizeof(char32_t)的倍数
+	std::u32string ret((char32_t*)buf.data(), buf.size() / sizeof(char32_t));
 	return ret;
 }
 
 std::string WideCharToUtf8(std::wstring_view str)
 {
-	return CvtString("wchar_t", "UTF-8", (char*)str.data(), str.size() * sizeof(wchar_t));
+	Buffer buf = CvtString("wchar_t", "UTF-8", 
+		CreateBufferView((char*)str.data(), str.size() * sizeof(wchar_t)));
+	return to_string(buf);
 }
 
 std::wstring Utf8ToWideChar(std::string_view str)
 {
-	std::string out = CvtString("UTF-8", "wchar_t", str.data(), str.size());
+	Buffer buf = CvtString("UTF-8", "wchar_t", CreateBufferView(str));
 
-	std::wstring ret((wchar_t*)out.c_str(), out.size() / sizeof(wchar_t));
+	std::wstring ret((wchar_t*)buf.data(), buf.size() / sizeof(wchar_t));
 	return ret;
 }
 
