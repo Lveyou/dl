@@ -233,11 +233,10 @@ void Erase(C& container, const V& v)
 			++iter;
 	}
 }
-
 /**
-	* @brief 移除容器所有元素都等于某值
-	* @param[in] c 操作的容器
-	* @param[in] v 要比较的值
+* @brief 移除容器所有元素都等于某值
+* @param[in] c 操作的容器
+* @param[in] v 要比较的值
 */
 template<typename C, typename V>
 [[nodiscard]]
@@ -289,6 +288,20 @@ void Replace(C& c, const V& v, const V& v_new)
 		if (iter == v)
 			iter = v_new;
 	}
+}
+/**
+* @brief 替换容器所有元素都等于某值
+* @param[in] c 操作的容器
+* @param[in] v 要替换的值
+* @param[in] v_new 新值
+*/
+template<typename C, typename V>
+[[nodiscard]]
+C Replace(const C& c, const V& v, const V& v_new)
+{
+	C ret = c;
+	Replace(ret, v, v_new);
+	return ret;
 }
 
 /**

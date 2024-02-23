@@ -13,6 +13,7 @@
 
 #ifndef DL_DISABLE_RENDER
 #include <string_view>
+#include <vector>
 
 #include "dl_type.h"
 #include "base/dl_type_user.h"
@@ -123,6 +124,27 @@ public:
 	*/
 	std::string GetClipboardString();
 
+	/**
+	* @brief 清空拖入文件列表
+	*/
+	void ClearDropFile()
+	{
+		_vecDropFile.clear();
+	}
+	/**
+	* @brief 返回拖入文件列表
+	*/
+	const std::vector<std::string>& GetDropFile()
+	{
+		return _vecDropFile;
+	}
+	
+	//! 内部调用
+	void _add_drop_file(std::string_view str)
+	{
+		_vecDropFile.push_back(std::string{ str });
+	}
+
 	SystemImp* GetImp() { return _imp; }
 private:
 	SystemImp* _imp;
@@ -131,6 +153,8 @@ private:
 
 	CursorMode _cursorMode;
 	bool _bCursorModeChange;
+
+	std::vector<std::string> _vecDropFile;
 };
 extern System* g_system;
 }

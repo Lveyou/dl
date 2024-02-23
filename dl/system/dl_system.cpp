@@ -108,6 +108,11 @@ static void CallbackScroll(GLFWwindow* window, double dx, double dy)
 	//log_test("滚动操作：{}, {}", dx, -dy);
 }
 
+void CallbackDrop(GLFWwindow* window, int count, const char** paths)
+{
+	for (int i = 0; i < count; ++i)
+		g_system->_add_drop_file(String::CvtPathSeparator(paths[i]));
+}
 
 System::System() :
 	_funcInit{ nullptr },
@@ -159,6 +164,9 @@ void System::Start(const ParamWindow& param)
 	glfwSetMouseButtonCallback(_imp->_window, CallbackMouseButton);
 	// 设置滚动回调
 	glfwSetScrollCallback(_imp->_window, CallbackScroll);
+	// 拖入文件回调
+	glfwSetDropCallback(_imp->_window, CallbackDrop);
+
 #elif DL_PLATFORM == DL_PLATFORM_ANDROID
 	_imp->_window = new GLFWwindow;
 	_imp->_monitor = new GLFWmonitor;

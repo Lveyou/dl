@@ -387,6 +387,15 @@ inline void CvtPathSeparator(std::string& path)
 {
 	Every::Replace(path, '\\', '/');
 }
+/**
+* @brief 路径斜杠统一为/
+* @param[in] path 路径
+*/
+[[nodiscard]]
+inline std::string CvtPathSeparator(std::string_view path)
+{
+	return Every::Replace(std::string{ path }, '\\', '/');
+}
 
 /**
 * @brief 换行符统一为\n
