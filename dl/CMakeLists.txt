@@ -138,7 +138,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE ODE)
 endif()
 
 # curl
-if (NOT DL_DISABLE_AUDIO)
+if (NOT DL_DISABLE_CURL)
 target_link_libraries(${PROJECT_NAME} PRIVATE curlu)
 endif()
 

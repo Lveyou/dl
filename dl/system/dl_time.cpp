@@ -99,7 +99,7 @@ void Time::_sleep()
 		if (st > 1100us)
 		{
 #if DL_PLATFORM == DL_PLATFORM_WIN32
-			// 静态链接运行库（MT）时，sleep_for链接不上
+			// 静态链接运行库（MT）时，sleep_for链接不上（已解决，vs版本问题）
 			DWORD s = (st - 1000us).count() / 1000000ll;
 			Sleep(s);
 #else

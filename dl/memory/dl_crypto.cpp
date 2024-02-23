@@ -131,12 +131,12 @@ dl::Buffer DecodeHan256(const std::wstring& str)
 	}
 	return ret;
 }
-
+#ifndef DL_DISABLE_OPENSSL
 std::string EncodeBase64(BufferView buf)
 {
 	EVP_ENCODE_CTX* ctx = EVP_ENCODE_CTX_new();
 
 	return {};
 }
-
+#endif
 }
