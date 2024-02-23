@@ -16,6 +16,7 @@ set(DL_DISABLE_RENDER false)
 set(DL_DISABLE_AUDIO false)
 set(DL_DISABLE_OPENSSL false)
 set(DL_DISABLE_CURL false)
+set(DL_DISABLE_CONSOLE false)
 set(DL_USE_MT true)
 
 if(DL_USE_MT)

@@ -106,14 +106,14 @@ void Release()
 	delete base;
 }
 
-int main()
+int Main()
 {
 	Engine::Init();
 
 	log("hello dl!");
 	log("中文");
-	constexpr Point a{100, 100};
-	constexpr Point b{200, 200};
+	constexpr Point a{ 100, 100 };
+	constexpr Point b{ 200, 200 };
 
 	constexpr Point c = a + b;
 
@@ -138,6 +138,24 @@ int main()
 	Engine::Release();
 	return 0;
 }
+
+#if DL_DISABLE_CONSOLE
+#include <windows.h>
+int CALLBACK WinMain(
+	__in  HINSTANCE hInstance,
+	__in  HINSTANCE hPrevInstance,
+	__in  LPSTR lpCmdLine,
+	__in  int nCmdShow
+)
+{
+	return Main();
+}
+#else
+int main()
+{
+	return Main();
+}
+#endif
 
 #if DL_PLATFORM == DL_PLATFORM_ANDROID
 #include <jni.h>

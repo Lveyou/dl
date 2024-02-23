@@ -20,7 +20,12 @@ aux_source_directory(${PROJECT_SOURCE_DIR} SRC_LIST_TEST)
 
 # 安卓为动态链接库
 if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
-add_executable (${PROJECT_NAME} ${SRC_LIST_TEST})
+if(DL_DISABLE_CONSOLE)
+	add_compile_definitions(DL_DISABLE_CONSOLE)
+    add_executable (${PROJECT_NAME} WIN32 ${SRC_LIST_TEST})
+else()
+    add_executable (${PROJECT_NAME} ${SRC_LIST_TEST})
+endif()
 else()
 add_library (${PROJECT_NAME} SHARED ${SRC_LIST_TEST})
 endif()
