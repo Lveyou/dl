@@ -616,7 +616,12 @@ void Manager::_on_key(int action, bool ctrl)
 		return;
 	if (ctrl)
 	{
-
+		if ((KeyCode)action == KeyCode::C)
+		{
+			g_system->SetClipboardString(_edtFocus->GetString());
+		}
+		else if ((KeyCode)action == KeyCode::V)
+			_edtFocus->_on_string(g_system->GetClipboardString());
 	}
 	else
 	{

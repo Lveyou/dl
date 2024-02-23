@@ -389,6 +389,23 @@ inline void CvtPathSeparator(std::string& path)
 }
 
 /**
+* @brief 换行符统一为\n
+* @param[in] str 字符串
+*/
+inline std::string CvtLineBreak(std::string_view str)
+{
+	std::string ret;
+	for (auto& iter : str)
+	{
+		if(iter == '\r')
+			continue;
+		ret.push_back(iter);
+	}
+	return ret;
+}
+
+
+/**
 * @brief 是否含有数字（十进制）
 */
 inline bool HasNumber(std::string_view str)

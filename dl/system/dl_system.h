@@ -114,6 +114,14 @@ public:
 	*/
 	void SetCursorMode(CursorMode mode);
 
+	/**
+	* @brief 设置剪贴板
+	*/
+	void SetClipboardString(std::string_view str);
+	/**
+	* @brief 返回剪贴板
+	*/
+	std::string GetClipboardString();
 
 	SystemImp* GetImp() { return _imp; }
 private:

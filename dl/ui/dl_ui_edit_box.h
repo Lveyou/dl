@@ -142,6 +142,7 @@ public:
 
 	void _on_char(char32_t ch);
 	void _on_backspace();// 退格
+	void _on_string(std::string_view str);//
 
 	void _on_focus(bool focus);
 

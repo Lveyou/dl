@@ -71,6 +71,20 @@ void EditBox::_on_backspace()
 	_refresh_select();
 }
 
+void EditBox::_on_string(std::string_view str)
+{
+	log_test0(str);
+
+	std::u32string s = CodeCvt::Utf8ToUtf32(String::CvtLineBreak(str));
+	_str.insert(_str.begin() + _iCursor, s.begin(), s.end());
+	_iCursor += s.size();
+	_bChange = true;
+
+	_refresh_txt();
+	_refresh_cursor();
+	_refresh_select();
+}
+
 bool EditBox::IsFocus()
 {
 	return g_ui->GetFocusEditBox() == this;

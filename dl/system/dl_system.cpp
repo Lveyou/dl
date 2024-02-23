@@ -67,8 +67,15 @@ static void CallbackKey(GLFWwindow* window, int key, int scancode, int action, i
 	if (action == GLFW_REPEAT
 		|| action == GLFW_PRESS)
 	{
-		g_ui->_on_key(key, mods & GLFW_MOD_CONTROL);
+		g_ui->_on_key(key,
+			mods & GLFW_MOD_CONTROL);
 	}
+	/*mods& GLFW_MOD_CONTROL,
+	mods& GLFW_MOD_SHIFT,
+	mods& GLFW_MOD_ALT,
+	mods& GLFW_MOD_SUPER,
+	mods& GLFW_MOD_CAPS_LOCK,
+	mods& GLFW_MOD_NUM_LOCK*/
 #endif
 }
 static void CallbackChar(GLFWwindow* window, unsigned int codepoint)
@@ -320,6 +327,19 @@ void System::SetCursorMode(CursorMode mode)
 		break;
 	}
 #endif
+}
+
+void System::SetClipboardString(std::string_view str)
+{
+	glfwSetClipboardString(nullptr, str.data());
+}
+
+std::string System::GetClipboardString()
+{
+	const char* str = glfwGetClipboardString(nullptr);
+	if (!str)
+		return {};
+	return str;
 }
 
 const RenderInfo2D& System::GetRenderInfo2D()
