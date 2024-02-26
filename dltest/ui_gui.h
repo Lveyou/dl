@@ -32,6 +32,9 @@ public:
 		{
 			_edt = g_ui->CreateEditBoxDefault();
 		}
+		{
+			_tree = g_ui->CreateTreeDefault();
+		}
 
 		_btn->GetCoor()->SetParent(_coor);			
 		_btn->GetCoor()->SetPosition({ 0, 0 });
@@ -39,6 +42,8 @@ public:
 		_lbx->GetCoor()->SetPosition({ 120, 0 });
 		_edt->GetCoor()->SetParent(_coor);
 		_edt->GetCoor()->SetPosition({ 340, 0 });
+		_tree->GetCoor()->SetParent(_coor);
+		_tree->GetCoor()->SetPosition({ 460, 0 });
 	}
 
 	void Update()
@@ -49,16 +54,19 @@ public:
 		_btn->Update();
 		_lbx->Update();
 		_edt->Update();
+		_tree->Update();
 	}
 	void Render()
 	{
 		_btn->Render();
 		_lbx->Render();
 		_edt->Render();
+		_tree->Render();
 	}
 
 	~UIGui()
 	{
+		delete _tree;
 		delete _edt;
 		delete _btn;
 		delete _lbx;
@@ -71,4 +79,5 @@ private:
 	UI::ButtonTextColor* _btn;
 	UI::ListBox* _lbx;
 	UI::EditBox* _edt;
+	UI::Tree* _tree;
 };

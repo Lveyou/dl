@@ -32,6 +32,7 @@
 #include "ui/dl_ui_button_text_color.h"
 #include "ui/dl_ui_list_box.h"
 #include "ui/dl_ui_edit_box.h"
+#include "ui/dl_ui_tree.h"
 
 namespace dl::UI
 {
@@ -128,6 +129,7 @@ public:
 	Background* CreateBackgroundDefault();
 	ListBox* CreateListBoxDefault(bool add_text = false);
 	EditBox* CreateEditBoxDefault(bool single_line = true);
+	Tree* CreateTreeDefault();
 
 	/**
 	* @brief 注册一个东西

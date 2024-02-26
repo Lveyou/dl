@@ -14,6 +14,8 @@
 
 #include <vector>
 #include <list>
+#include <functional>
+#include <unordered_map>
 
 #include "io/dl_log.h"
 
@@ -189,6 +191,44 @@ public:
 				Node* node = *iter;
 				s.push(node);
 			}
+		}
+	}
+	/**
+	* @brief 从另一个树填充
+	*/
+	template<typename T1>
+	void Copy(const NTree<T1>& b, std::function<void(const T1&, T&)> func)
+	{
+		// 先清空
+		for (auto& iter : _allNode)
+		{
+			delete iter;
+		}
+		_allNode.clear();
+
+		// 指针映射表
+		std::unordered_map<void*, void*> map_ptr;
+		// 构建Node，并生成 指针映射表
+		for (auto iter : b._allNode)
+		{
+			NTree::Node* node_b = *iter;
+			NTree<T>::Node* node = new NTree<T>::Node;
+			_allNode.push_back(node);
+
+			map_ptr[node_b] = node;
+		}
+		// 构建 数据
+		for (auto iter : b._allNode)
+		{
+			NTree::Node* node_b = *iter;
+			NTree<T>::Node* node = map_ptr[node_b];
+			func(node_b->_v, node);
+			node->_parent = map_ptr[node_b->_parent];
+			for (auto& iter : node_b->_child)
+			{
+				node->_child.push_back(map_ptr[iter]);
+			}
+			_allNode.push_back(node);
 		}
 	}
 

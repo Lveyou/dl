@@ -9,7 +9,6 @@ namespace dl::UI
 dl::UI::ListBox* ListBox::Create(Panel* item)
 {
 	ListBox* ret = new ListBox;
-	ret->_panel = g_ui->CreatePanel();
 	ret->_item = item;
 	ret->_init();
 	
@@ -18,6 +17,7 @@ dl::UI::ListBox* ListBox::Create(Panel* item)
 
 void ListBox::_init()
 {
+	_panel = g_ui->CreatePanel();
 	_panel->SetAutoRun(false);
 	_panel->SetAutoCoor(false);
 	_coorItem->SetParent(_panel->GetCoor());

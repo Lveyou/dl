@@ -194,6 +194,24 @@ dl::UI::EditBox* Manager::CreateEditBoxDefault(bool single_line)
 	return ret;
 }
 
+dl::UI::Tree* Manager::CreateTreeDefault()
+{
+	// item
+	Panel* panel = g_ui->CreatePanel();
+	panel->SetLocator(createLocatorZero());
+	{
+		ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
+		btn->SetMode(ButtonMode::SWITCH);
+		btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 32, 32 }, false));
+		btn->SetSpriteColor(ButtonState::NORMAL, ColorDef::WHITE);
+		btn->SetSpriteColor(ButtonState::OVER, ColorDef::GREEN);
+		btn->SetSpriteColor(ButtonState::DOWN, ColorDef::BLUE);
+		panel->Add(btn);
+	}
+	Tree* ret = Tree::Create(panel);
+	return ret;
+}
+
 void Manager::Register(std::string_view json_path)
 {
 	std::ifstream ifs = File::Get(json_path);
