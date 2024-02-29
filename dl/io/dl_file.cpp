@@ -263,7 +263,8 @@ std::ifstream File::Get(std::string_view path_name, bool is_binary /*= true*/)
 #endif
 
 	std::ifstream ret;
-	ret.open(str, is_binary ? (std::ifstream::binary | std::ifstream::in) : std::ifstream::in);
+	std::filesystem::path p{ CastU8StringView(str) };
+	ret.open(p, is_binary ? (std::ifstream::binary | std::ifstream::in) : std::ifstream::in);
 	return ret;
 }
 
