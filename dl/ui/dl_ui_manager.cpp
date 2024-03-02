@@ -176,21 +176,27 @@ dl::UI::EditBox* Manager::CreateEditBoxDefault(bool single_line)
 	// item
 	Panel* panel = g_ui->CreatePanel();
 	panel->SetLocator(createLocatorZero());
-	{
-		ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
-		btn->SetMode(ButtonMode::RADIO);
-		if(single_line)
-			btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 200, 16 }, false));
-		else
-			btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 200, 124 }, false));
-		btn->SetSpriteColor(ButtonState::NORMAL, ColorDef::WHITE);
-		btn->SetSpriteColor(ButtonState::OVER, ColorDef::GREEN);
-		btn->SetSpriteColor(ButtonState::DOWN, ColorDef::BLUE);
-		panel->Add(btn);
-	}
+
+	ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
+	btn->SetMode(ButtonMode::RADIO);
+	if (single_line)
+		btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 200, 16 }, false));
+	else
+		btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 200, 124 }, false));
+	btn->SetSpriteColor(ButtonState::NORMAL, ColorDef::WHITE);
+	btn->SetSpriteColor(ButtonState::OVER, ColorDef::GREEN);
+	btn->SetSpriteColor(ButtonState::DOWN, ColorDef::BLUE);
+	panel->Add(btn);
+
 	EditBox* ret = EditBox::Create(panel);
 	ret->SetSingleLine(single_line);
 	ret->SetColor({ ColorDef::RED, ColorDef::RED, ColorDef::WHITE });
+
+	// 多行输入框自动换行
+	if (!single_line)
+	{
+		ret->GetText()->SetMaxW(btn->GetSize()[0]);
+	}
 	return ret;
 }
 
@@ -649,7 +655,8 @@ void Manager::_on_key(int action, bool ctrl)
 			_edtFocus->_on_left();
 		else if ((KeyCode)action == KeyCode::RIGHT)
 			_edtFocus->_on_right();
-		else if ((KeyCode)action == KeyCode::ENTER)
+		else if ((KeyCode)action == KeyCode::ENTER
+			|| (KeyCode)action == KeyCode::KP_ENTER)
 			_edtFocus->_on_enter();
 	}
 }

@@ -472,9 +472,9 @@ void Text::_update_layout()
 	//第一遍处理，生成每行
 	struct Line
 	{
-		size_t _beg;
+		size_t _beg;// 前闭后开
 		size_t _end;
-		Float _w;//宽度
+		Float _w;// 宽度
 		Float _lineH;// 行间距
 		Float _ascent;// 基线上方高度
 	};
@@ -516,7 +516,9 @@ void Text::_update_layout()
 		{
 			if (_layout._maxW)
 			{//自动换行
-				if (sx + node._advance > _layout._maxW)
+				Float s = 1.0f / _coor->GetScale()[0];
+				Float max_w = _layout._maxW * s;
+				if (sx + node._advance * 2.0f > max_w)
 				{
 					//如果开启行首不能为特定符号
 					if (_layout._isCantFirstPunct
@@ -553,8 +555,9 @@ void Text::_update_layout()
 						else
 						{//正常自动换行
 							sx += node._advance;
-							vec_line.push_back({ beg, cur, sx, max_h, max_base });
-							beg = cur;
+							// 下次循环cur会加1
+							vec_line.push_back({ beg, cur + 1, sx, max_h, max_base });
+							beg = cur + 1;
 							sx = 0;
 							max_h = (Float)_fontSizeReal[TextParam::NORMAL];
 							max_base = 0;

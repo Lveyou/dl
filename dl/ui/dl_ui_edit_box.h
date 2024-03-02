@@ -137,6 +137,7 @@ public:
 	{
 		return CodeCvt::Utf32ToUtf8(_str);
 	}
+	gcText GetText() { return _txt; }
 
 	Components* GetCpt() { return &_cpt; }
 
