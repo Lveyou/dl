@@ -71,6 +71,7 @@ UICrypto::UICrypto()
 
 	_init_xor();
 	_init_han();
+	_init_base64();
 }
 
 void UICrypto::Update()
@@ -87,7 +88,7 @@ void UICrypto::Update()
 	}
 	else if (i == 2)
 	{
-
+		_run_base64();
 	}
 	else if (i == 3)
 	{
@@ -175,7 +176,7 @@ void UICrypto::_run_xor()
 
 				edt_a_16->SetString(to_string_hex(buf));
 
-				Crypto::EncryptFast(buf);
+				Crypto::EncryptXor(buf);
 				edt_b->SetString(str);
 				/*if (CodeCvt::Utf8::Check(str))
 					
@@ -214,16 +215,16 @@ void UICrypto::_init_han()
 
 	{
 		UI::Panel*& panel = _panelHanB;
-		_panelHanB = g_ui->CreatePanel();
-		_panelHanB->SetPosScale({ 0.0f, 0.0f });
-		_panelHanB->SetPosPixel(POS_CONTENT_B);
-		_panelHanB->SetAutoRun(false);
-		_panelHanB->SetLocator(createLocatorY(160));
+		panel = g_ui->CreatePanel();
+		panel->SetPosScale({ 0.0f, 0.0f });
+		panel->SetPosPixel(POS_CONTENT_B);
+		panel->SetAutoRun(false);
+		panel->SetLocator(createLocatorY(160));
 
 		{
 			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
 			edt->SetStringTip("utf8格式");
-			_panelHanB->Add(edt);
+			panel->Add(edt);
 		}
 	}
 
@@ -253,7 +254,7 @@ void UICrypto::_run_han()
 				std::wstring wstr = Crypto::EncodeHan256(buf);
 				edt_b->SetString(CodeCvt::WideCharToUtf8(wstr));
 			}
-			if (edt_b->IsChange())
+			else if (edt_b->IsChange())
 			{
 				std::string str = edt_b->GetString();
 				std::wstring wstr = CodeCvt::Utf8ToWideChar(str);
@@ -267,4 +268,81 @@ void UICrypto::_run_han()
 
 	_panelHanA->Render();
 	_panelHanB->Render();
+}
+
+void UICrypto::_init_base64()
+{
+	{
+		UI::Panel*& panel = _panelBase64A;
+		panel = g_ui->CreatePanel();
+		panel->SetPosScale({ 0.0f, 0.0f });
+		panel->SetPosPixel(POS_CONTENT_A);
+		panel->SetAutoRun(false);
+		panel->SetLocator(createLocatorY(160));
+
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("utf8格式");
+			panel->Add(edt);
+		}
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("16进制");
+			panel->Add(edt);
+		}
+	}
+
+	{
+		UI::Panel*& panel = _panelBase64B;
+		panel = g_ui->CreatePanel();
+		panel->SetPosScale({ 0.0f, 0.0f });
+		panel->SetPosPixel(POS_CONTENT_B);
+		panel->SetAutoRun(false);
+		panel->SetLocator(createLocatorY(160));
+
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("utf8格式");
+			panel->Add(edt);
+		}
+	}
+}
+
+void UICrypto::_run_base64()
+{
+	_panelBase64A->Update();
+	_panelBase64B->Update();
+
+	auto fn_run = [&]()
+		{
+			UI::EditBox* edt_a = _panelBase64A->ExGetEditBox(0);
+			UI::EditBox* edt_a_16 = _panelBase64A->ExGetEditBox(1);
+			UI::EditBox* edt_b = _panelBase64B->ExGetEditBox(0);
+			assert(edt_a && edt_b && edt_a_16);
+			if (!(edt_a && edt_b && edt_a_16))
+				return;
+
+			if (edt_a->IsChange())
+			{
+				std::string str = edt_a->GetString();
+				BufferView buf = CreateBufferView(str);
+
+				edt_a_16->SetString(to_string_hex(buf));
+
+				std::string str_out = Crypto::EncodeBase64(buf);
+				edt_b->SetString(str_out);
+			}
+			else if (edt_b->IsChange())
+			{
+				std::string str = edt_b->GetString();
+				Buffer buf = Crypto::DecodeBase64(str);
+
+				edt_a->SetString(to_string(buf));
+				edt_a_16->SetString(to_string_hex(buf));
+			}
+		};
+	fn_run();
+
+	_panelBase64A->Render();
+	_panelBase64B->Render();
 }

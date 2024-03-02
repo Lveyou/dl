@@ -15,8 +15,8 @@
 namespace dl::Crypto
 {
 //! 快速异或加密
-void EncryptFast(BufferView buf);
-void DecryptFast(BufferView buf);
+void EncryptXor(BufferView buf);
+void DecryptXor(BufferView buf);
 
 //! 中文映射编码
 [[nodiscard]]
@@ -27,6 +27,7 @@ Buffer DecodeHan256(const std::wstring& str);
 
 //! base64编码
 std::string EncodeBase64(BufferView buf);
+Buffer DecodeBase64(std::string_view str);
 #endif
 
 }

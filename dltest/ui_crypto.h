@@ -28,9 +28,15 @@ private:
 	UI::Panel* _panelHanA;
 	UI::Panel* _panelHanB;
 
+	UI::Panel* _panelBase64A;
+	UI::Panel* _panelBase64B;
+
 	void _init_xor();
 	void _run_xor();
 
 	void _init_han();
 	void _run_han();
+
+	void _init_base64();
+	void _run_base64();
 };

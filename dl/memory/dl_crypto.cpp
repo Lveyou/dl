@@ -48,7 +48,7 @@ std::array<uint32_t, 256> map_key = {
 	0xc8bcf0f0, 0xc7591af0, 0xd2737c1a, 0xa78e5510, 0x6af2dae4, 0x8278abd7, 0xbfcaefc4, 0x8090f3aa,
 	0x4ce5a4d7, 0x26263fa4, 0xc48b59b3, 0x45089f72, 0x42cb7e66, 0x369827bf, 0xe3ffb83b, 0x1cb82ad1,
 };
-void EncryptFast(BufferView buf)
+void EncryptXor(BufferView buf)
 {
 	size_t num = buf.size() / 20;
 	size_t tail = buf.size() % 20;
@@ -68,7 +68,7 @@ void EncryptFast(BufferView buf)
 		*(p + i) ^= i;
 }
 
-void DecryptFast(BufferView buf)
+void DecryptXor(BufferView buf)
 {
 	size_t num = buf.size() / 20;
 	size_t tail = buf.size() % 20;
@@ -150,9 +150,19 @@ dl::Buffer DecodeHan256(const std::wstring& str)
 #ifndef DL_DISABLE_OPENSSL
 std::string EncodeBase64(BufferView buf)
 {
-	EVP_ENCODE_CTX* ctx = EVP_ENCODE_CTX_new();
-
-	return {};
+	std::string ret;
+	ret.resize(buf.size() * 4 / 3 + 3);
+	int i = EVP_EncodeBlock((unsigned char*)ret.data(), (unsigned char*)buf.data(), buf.size());
+	return ret;
 }
+
+dl::Buffer DecodeBase64(std::string_view str)
+{
+	Buffer ret;
+	ret.resize(str.size() * 3 / 4);
+	int i = EVP_DecodeBlock((unsigned char*)ret.data(), (unsigned char*)str.data(), str.size());
+	return ret;
+}
+
 #endif
 }
