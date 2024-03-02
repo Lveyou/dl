@@ -392,7 +392,9 @@ void split_no_empty(const T& container, V delimiter, std::vector<T>& ret)
 */
 template<typename T>
 void split_sub(const T& container, const T& delimiter, std::vector<T>& ret)
-{
+{	
+	if (container.empty())
+		return;
 	assert(!delimiter.empty());
 
 	auto iter_pre = container.begin();

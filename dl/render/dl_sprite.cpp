@@ -9,6 +9,13 @@ namespace dl
 
 void Sprite::Render()
 {
+#ifndef NDEBUG
+	if (g_input->KeyUp(KeyCode::PAUSE) && IsPickup())
+	{
+		log_pause("pause键检测当前精灵：{}", "xx");
+	}
+#endif
+
 	if (_ui && IsPickup())
 	{
 		//g_factory->SetOrderPickup(_z);

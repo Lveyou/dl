@@ -180,6 +180,13 @@ void log_imp(std::string_view str, const std::source_location location)
 			assert(0);
 #endif
 	}
+	else if (setting._level == LogSystem::Level::PAUSE)
+	{
+#if (DL_PLATFORM == DL_PLATFORM_WIN32)
+		std::wstring str_log = CodeCvt::Utf8ToWideChar(str);
+		__debugbreak();
+#endif
+	}
 }
 
 #define DL_LOG_OUTPUT(level)\

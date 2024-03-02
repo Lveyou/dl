@@ -158,6 +158,15 @@ void Button::Update()
 		return;
 	}
 
+	// 必须放在state修改之前
+#ifndef NDEBUG
+	if (g_input->KeyUp(KeyCode::PAUSE))
+	{
+		if (IsPickup())
+			log_pause("pause键检测当前按钮：{}", "btn");
+	}
+#endif
+
 	_statePre = _state;
 	switch (_mode)
 	{
