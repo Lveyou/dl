@@ -82,6 +82,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE webp)
 endif()
 # OpenXLSX
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenXLSX::OpenXLSX)
+# zlib（源已在freetype中生成）
+include_directories(${CMAKE_SOURCE_DIR}/third/zlib)
 
 #---------------------------render----------------------------
 if (NOT DL_DISABLE_RENDER)

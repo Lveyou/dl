@@ -21,15 +21,21 @@ namespace dl
 using Buffer = std::vector<std::byte>;
 using BufferView = std::span<std::byte>;
 
-//! 创建buffer
+//! 创建buffer视图
 inline BufferView CreateBufferView(std::string_view str)
 {
 	return { (std::byte*)str.data(), str.size() };
 }
-//! 创建buffer
+//! 创建buffer视图
 inline BufferView CreateBufferView(char* p, size_t i)
 {
 	return { (std::byte*)p, i };
+}
+//! 创建buffer视图
+template<typename T, size_t N>
+inline BufferView CreateBufferView(const std::array<T, N>& v)
+{
+	return { (std::byte*)v.data(), v.size() };
 }
 
 //! 追加数据

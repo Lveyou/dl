@@ -6,12 +6,14 @@
 
 #ifndef DL_DISABLE_OPENSSL
 #include <openssl/evp.h>
+#include <openssl/md5.h>
 #endif
+#include <zlib.h>
+
 
 #include "math/dl_algorithm.h"
 #include "memory/dl_code_cvt.h"
 #include "io/dl_log.h"
-
 namespace dl::Crypto
 {
 std::array<uint32_t, 256> map_key = {
@@ -147,6 +149,13 @@ dl::Buffer DecodeHan256(const std::wstring& str)
 	}
 	return ret;
 }
+
+
+uint32_t HashCrc32(BufferView buf)
+{
+	return crc32(0, (Bytef*)buf.data(), buf.size());
+}
+
 #ifndef DL_DISABLE_OPENSSL
 std::string EncodeBase64(BufferView buf)
 {
@@ -161,6 +170,13 @@ dl::Buffer DecodeBase64(std::string_view str)
 	Buffer ret;
 	ret.resize(str.size() * 3 / 4);
 	int i = EVP_DecodeBlock((unsigned char*)ret.data(), (unsigned char*)str.data(), str.size());
+	return ret;
+}
+
+std::array<std::byte, 16> HashMd5(BufferView buf)
+{
+	std::array<std::byte, 16> ret;
+	MD5((unsigned char*)buf.data(), buf.size(), (unsigned char*)ret.data());
 	return ret;
 }
 

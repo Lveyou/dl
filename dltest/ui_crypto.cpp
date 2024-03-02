@@ -2,6 +2,10 @@
 
 UICrypto::UICrypto()
 {
+	uint32_t v =Crypto::HashCrc32(CreateBufferView("lveyou"));
+	auto x = Crypto::HashMd5(CreateBufferView("lveyou"));
+	std::string str = to_string_hex(CreateBufferView(x));
+
 	_panel = g_ui->CreatePanel();
 	_panel->SetPosScale({ 0.0f, 0.0f });
 	_panel->SetPosPixel(POS_CONTENT);
