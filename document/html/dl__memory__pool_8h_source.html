@@ -52,10 +52,11 @@
 </div><!--header-->
 <div class="contents">
 <a href="dl__memory__pool_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#pragma once</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;list&gt;</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;cassert&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;list&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;cassert&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;functional&gt;</span></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &quot;<a class="code" href="dl__log_8h.html">io/dl_log.h</a>&quot;</span></div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
@@ -147,7 +148,7 @@
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <span class="comment">// 如果退出时崩溃到这里，说明有GC&lt;T&gt;后于PoolList析构，需要使其退出主函数之前析构</span></div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="comment">// 简单说就是 不要使用gc全局变量，因为可能晚于GC系统析构</span></div>
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="comment">// Text包含Sprite，如果Sprite先全局析构，再全局析构Text也会出问题（</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="comment">// Text包含Sprite，如果Sprite先全局析构，再全局析构Text也会出问题</span></div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="comment">// 此问题已解决，先使用一下gcSprite，PoolList&lt;Sprite&gt;就会先于PoolList&lt;Text&gt;析构</span></div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keywordflow">if</span> (_p)</div>
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        {</div>
@@ -165,156 +166,160 @@
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="classdl_1_1_pool_list.html">  129</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_pool_list.html">PoolList</a></div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>{</div>
 <div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="classdl_1_1_pool_list.html#a270735d3eecf0a2a2abf0c5e6b252dd6">  131</a></span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_memory_pool.html">MemoryPool</a>;</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <a class="code hl_class" href="classdl_1_1_pool_list.html">PoolList</a>() {}</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="comment">//取一个位置</span></div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span>... Args&gt;</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <a class="code hl_class" href="classdl_1_1_g_c.html">GC&lt;T&gt;</a> GetGC(Args&amp;&amp; ...args)</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    {</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>        <span class="keywordtype">void</span>* p = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        <span class="comment">//如果没有就新建内存</span></div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        <span class="keywordflow">if</span> (_listFree.empty())</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>            _add_free();</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        <span class="comment">//</span></div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        <span class="keywordflow">if</span> (_listFree.empty())</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        {</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>            <a class="code hl_function" href="namespacedl.html#a7731ef3eeb547d0d060ac998ee6a20a9">log</a>(<span class="stringliteral">&quot;PoolArray::GetGC: 失败！&quot;</span>);</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>            <span class="keywordflow">return</span> <a class="code hl_class" href="classdl_1_1_g_c.html">GC&lt;T&gt;</a>();</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        }</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span> </div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        p = _listFree.front();</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        _listFree.pop_front();</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        _listUsed.push_back(p);</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="classdl_1_1_pool_list.html#a6ef0ed52bb33aae7654c9f3156a863e3">  134</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_pool_list.html#a6ef0ed52bb33aae7654c9f3156a863e3">SetCallbackDelete</a>(std::function&lt;<span class="keywordtype">void</span>()&gt; func)</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    {</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        _cbDelete = func;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    }</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <a class="code hl_class" href="classdl_1_1_pool_list.html">PoolList</a>() {}</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="comment">// 取一个位置</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span>... Args&gt;</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    GC&lt;T&gt; GetGC(Args&amp;&amp; ...args)</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    {</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        <span class="keywordtype">void</span>* p = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        <span class="comment">// 如果没有就新建内存</span></div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        <span class="keywordflow">if</span> (_listFree.empty())</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>            _add_free();</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        <span class="comment">//</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        <span class="keywordflow">if</span> (_listFree.empty())</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        {</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>            <a class="code hl_function" href="namespacedl.html#a7731ef3eeb547d0d060ac998ee6a20a9">log</a>(<span class="stringliteral">&quot;PoolArray::GetGC: 失败！&quot;</span>);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>            <span class="keywordflow">return</span> GC&lt;T&gt;();</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        }</div>
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        GC&lt;T&gt; ret;</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        ret._ref = <span class="keyword">new</span> (p) GcRefInfo;</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        ret._ref-&gt;_count = 1;</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        ret._p = <span class="keyword">new</span> ((GcRefInfo*)p + 1) <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>(args...);</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        <span class="keywordflow">return</span> ret;</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    }</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        p = _listFree.front();</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        _listFree.pop_front();</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        _listUsed.push_back(p);</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span> </div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        GC&lt;T&gt; ret;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        ret._ref = <span class="keyword">new</span> (p) GcRefInfo;</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        ret._ref-&gt;_count = 1;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        ret._p = <span class="keyword">new</span> ((GcRefInfo*)p + 1) <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>(args...);</div>
 <div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    ~PoolList()</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    {</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>        <span class="comment">//旧注释： 此处无法控制析构顺序（GC&lt;T&gt;可能之后析构），所以暂时不释放</span></div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        <span class="comment">//由于需要使用vld内存泄漏检测，这里必须释放（但不能使用全局的GC变量）</span></div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            </div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        <span class="comment">//Used列表的内存强行回收</span></div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _listUsed)</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        {</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>            <span class="comment">//显式析构</span></div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>            <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>* p = (<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>*)((GcRefInfo*)iter + 1);</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>            p-&gt;~T();</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>                </div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>            free(iter);</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>        }</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span> </div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _listFree)</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        {</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>            free(iter);</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>        }</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="dl__memory__pool_8h.html#ad6bd092b3e266aa0935d7e5b16c6230e">OUTPUT_DEBUG</a>)</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        {</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>            <a class="code hl_define" href="dl__log_8h.html#aea1d36b143643ff03392dff21c698db5">log_test</a>(<span class="stringliteral">&quot;释放 {}({}byte)({}/{})内存。&quot;</span>,</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>                <span class="keyword">typeid</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>).name(), <span class="keyword">sizeof</span>(GcRefInfo) + <span class="keyword">sizeof</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>), _listUsed.size(), _listFree.size());</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>        }</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>            </div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    }</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <span class="comment">//可使用的节点内存</span></div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    std::list&lt;void*&gt; _listFree;</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    std::list&lt;void*&gt; _listUsed;</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="comment">//批量new</span></div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="keywordtype">void</span> _add_free()</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    {</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        <span class="comment">//先检查used转移到free</span></div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        <span class="keywordtype">size_t</span> count = 0;</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        <span class="keywordflow">if</span> (_listUsed.size() &gt; 10000)<span class="comment">//100m  (sizeof(GcRefInfo) + sizeof(T)) &gt; 1024 * 1024 * 100</span></div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        {</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>            <span class="keywordflow">for</span> (<span class="keyword">auto</span> iter = _listUsed.begin(); iter != _listUsed.end();)</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>            {</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>                <span class="keywordflow">if</span> (((GcRefInfo*)*iter)-&gt;_count == 0)</div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>                {</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>                    <span class="comment">//显式析构</span></div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>                    <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>* p = (<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>*)((GcRefInfo*)*iter + 1);</div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>                    p-&gt;~T();</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>                    _listFree.push_back(*iter);</div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>                    _listUsed.erase(iter++);</div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>                    ++count;</div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>                }</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>                <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>                    ++iter;</div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>            }</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="dl__memory__pool_8h.html#ad6bd092b3e266aa0935d7e5b16c6230e">OUTPUT_DEBUG</a>)</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>            {</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>                <a class="code hl_define" href="dl__log_8h.html#aea1d36b143643ff03392dff21c698db5">log_test</a>(<span class="stringliteral">&quot;转移 {}({}byte)({})内存。&quot;</span>,</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>                    <span class="keyword">typeid</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>).name(), <span class="keyword">sizeof</span>(GcRefInfo) + <span class="keyword">sizeof</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>), count);</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>            }</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        }</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span> </div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span> </div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        <span class="comment">//转移过少</span></div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        <span class="keywordflow">if</span> (count &lt;= _listUsed.size() / 2)</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        {</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>            <span class="comment">//</span></div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>            <span class="keywordtype">size_t</span> num = _listUsed.size() + 10;</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i != num; ++i)</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>            {</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>                <span class="keywordtype">void</span>* p = malloc(<span class="keyword">sizeof</span>(GcRefInfo) + <span class="keyword">sizeof</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>));</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>                <span class="keywordflow">if</span> (p == <span class="keyword">nullptr</span>)</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>                {</div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>                    <a class="code hl_function" href="namespacedl.html#a7731ef3eeb547d0d060ac998ee6a20a9">log</a>(<span class="stringliteral">&quot;malloc失败！&quot;</span>);</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>                    <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>                }</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>                _listFree.push_back(p);</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>            }</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="dl__memory__pool_8h.html#ad6bd092b3e266aa0935d7e5b16c6230e">OUTPUT_DEBUG</a>)</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>            {</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>                <a class="code hl_define" href="dl__log_8h.html#aea1d36b143643ff03392dff21c698db5">log_test</a>(<span class="stringliteral">&quot;分配 {}({}byte)({})内存。&quot;</span>,</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>                    <span class="keyword">typeid</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>).name(), <span class="keyword">sizeof</span>(GcRefInfo) + <span class="keyword">sizeof</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>), _listFree.size());</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>            }</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        }</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span> </div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    }</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>};</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span> </div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span> </div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span> </div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno"><a class="line" href="classdl_1_1_memory_pool.html">  254</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_memory_pool.html">MemoryPool</a></div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>{</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <span class="keyword">typename</span>... Args&gt;</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno"><a class="line" href="classdl_1_1_memory_pool.html#a37786ddf6143b57582609cec09a17cb5">  262</a></span>    <span class="keyword">static</span> <a class="code hl_class" href="classdl_1_1_g_c.html">GC&lt;T&gt;</a> <a class="code hl_function" href="classdl_1_1_memory_pool.html#a37786ddf6143b57582609cec09a17cb5">GetGC</a>(Args&amp;&amp; ...args)</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    {</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        <span class="keywordflow">return</span> FindPoolList&lt;T&gt;().GetGC(args...);</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    }</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span> </div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span> </div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    <a class="code hl_class" href="classdl_1_1_memory_pool.html">MemoryPool</a>() = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span> </div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    <span class="keyword">static</span> <a class="code hl_class" href="classdl_1_1_pool_list.html">PoolList&lt;T&gt;</a>&amp; FindPoolList()</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    {</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        <span class="keyword">static</span> <a class="code hl_class" href="classdl_1_1_pool_list.html">PoolList&lt;T&gt;</a> pool_list;</div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        <span class="keywordflow">return</span> pool_list;</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    }</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>};</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span> </div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <span class="keyword">typename</span>... Args&gt;</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno"><a class="line" href="namespacedl.html#a106e7fc6f72449d977852f2771eddcda">  285</a></span><span class="keyword">auto</span> <a class="code hl_function" href="namespacedl.html#a106e7fc6f72449d977852f2771eddcda">get_gc</a>(Args&amp;&amp; ...args)</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>{</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    <span class="keywordflow">return</span> MemoryPool::GetGC&lt;T&gt;(args...);</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>}</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span> </div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span> </div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>}</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        <span class="keywordflow">return</span> ret;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    }</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span> </div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    ~PoolList()</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    {</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        <span class="comment">// 不能使用全局的GC变量</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>            </div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        <span class="comment">// Used列表的内存强行回收</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _listUsed)</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        {</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>            <span class="comment">//显式析构</span></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>            <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>* p = (<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>*)((GcRefInfo*)iter + 1);</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>            p-&gt;~T();</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>                </div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>            free(iter);</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        }</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span> </div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _listFree)</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>        {</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>            free(iter);</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        }</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="dl__memory__pool_8h.html#ad6bd092b3e266aa0935d7e5b16c6230e">OUTPUT_DEBUG</a>)</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>        {</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>            <a class="code hl_define" href="dl__log_8h.html#aea1d36b143643ff03392dff21c698db5">log_test</a>(<span class="stringliteral">&quot;释放 {}({}byte)({}/{})内存。&quot;</span>,</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>                <span class="keyword">typeid</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>).name(), <span class="keyword">sizeof</span>(GcRefInfo) + <span class="keyword">sizeof</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>), _listUsed.size(), _listFree.size());</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>        }</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span> </div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>        <span class="keywordflow">if</span>(_cbDelete)</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>            _cbDelete();</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    }</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="comment">// 可使用的节点内存</span></div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    std::list&lt;void*&gt; _listFree;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    std::list&lt;void*&gt; _listUsed;</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <span class="comment">// 回调</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    std::function&lt;void()&gt; _cbDelete;</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span> </div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="comment">// 批量new</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="keywordtype">void</span> _add_free()</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    {</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        <span class="comment">//先检查used转移到free</span></div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        <span class="keywordtype">size_t</span> count = 0;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        <span class="keywordflow">if</span> (_listUsed.size() &gt; 10000)<span class="comment">//100m  (sizeof(GcRefInfo) + sizeof(T)) &gt; 1024 * 1024 * 100</span></div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>        {</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>            <span class="keywordflow">for</span> (<span class="keyword">auto</span> iter = _listUsed.begin(); iter != _listUsed.end();)</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>            {</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>                <span class="keywordflow">if</span> (((GcRefInfo*)*iter)-&gt;_count == 0)</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>                {</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>                    <span class="comment">//显式析构</span></div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>                    <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>* p = (<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>*)((GcRefInfo*)*iter + 1);</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>                    p-&gt;~T();</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>                    _listFree.push_back(*iter);</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>                    _listUsed.erase(iter++);</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>                    ++count;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>                }</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>                <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>                    ++iter;</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>            }</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="dl__memory__pool_8h.html#ad6bd092b3e266aa0935d7e5b16c6230e">OUTPUT_DEBUG</a>)</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>            {</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>                <a class="code hl_define" href="dl__log_8h.html#aea1d36b143643ff03392dff21c698db5">log_test</a>(<span class="stringliteral">&quot;转移 {}({}byte)({})内存。&quot;</span>,</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>                    <span class="keyword">typeid</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>).name(), <span class="keyword">sizeof</span>(GcRefInfo) + <span class="keyword">sizeof</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>), count);</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>            }</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        }</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span> </div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span> </div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        <span class="comment">//转移过少</span></div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        <span class="keywordflow">if</span> (count &lt;= _listUsed.size() / 2)</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>        {</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>            <span class="comment">//</span></div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>            <span class="keywordtype">size_t</span> num = _listUsed.size() + 10;</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i != num; ++i)</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>            {</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>                <span class="keywordtype">void</span>* p = malloc(<span class="keyword">sizeof</span>(GcRefInfo) + <span class="keyword">sizeof</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>));</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>                <span class="keywordflow">if</span> (p == <span class="keyword">nullptr</span>)</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>                {</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>                    <a class="code hl_function" href="namespacedl.html#a7731ef3eeb547d0d060ac998ee6a20a9">log</a>(<span class="stringliteral">&quot;malloc失败！&quot;</span>);</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>                    <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>                }</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>                _listFree.push_back(p);</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>            }</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="dl__memory__pool_8h.html#ad6bd092b3e266aa0935d7e5b16c6230e">OUTPUT_DEBUG</a>)</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>            {</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>                <a class="code hl_define" href="dl__log_8h.html#aea1d36b143643ff03392dff21c698db5">log_test</a>(<span class="stringliteral">&quot;分配 {}({}byte)({})内存。&quot;</span>,</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>                    <span class="keyword">typeid</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>).name(), <span class="keyword">sizeof</span>(GcRefInfo) + <span class="keyword">sizeof</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>), _listFree.size());</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>            }</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>        }</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span> </div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    }</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>};</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span> </div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span> </div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span> </div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno"><a class="line" href="classdl_1_1_memory_pool.html">  261</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_memory_pool.html">MemoryPool</a></div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>{</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <span class="keyword">typename</span>... Args&gt;</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno"><a class="line" href="classdl_1_1_memory_pool.html#a37786ddf6143b57582609cec09a17cb5">  269</a></span>    <span class="keyword">static</span> <a class="code hl_class" href="classdl_1_1_g_c.html">GC&lt;T&gt;</a> <a class="code hl_function" href="classdl_1_1_memory_pool.html#a37786ddf6143b57582609cec09a17cb5">GetGC</a>(Args&amp;&amp; ...args)</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    {</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>        <span class="keywordflow">return</span> GetPoolList&lt;T&gt;().GetGC(args...);</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    }</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span> </div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno"><a class="line" href="classdl_1_1_memory_pool.html#aefdd4b7de00295b84508294f462dc751">  275</a></span>    <span class="keyword">static</span> <a class="code hl_class" href="classdl_1_1_pool_list.html">PoolList&lt;T&gt;</a>&amp; <a class="code hl_function" href="classdl_1_1_memory_pool.html#aefdd4b7de00295b84508294f462dc751">GetPoolList</a>()</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    {</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>        <span class="keyword">static</span> <a class="code hl_class" href="classdl_1_1_pool_list.html">PoolList&lt;T&gt;</a> pool_list;</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>        <span class="keywordflow">return</span> pool_list;</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    }</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    <a class="code hl_class" href="classdl_1_1_memory_pool.html">MemoryPool</a>() = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>};</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span> </div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <span class="keyword">typename</span>... Args&gt;</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno"><a class="line" href="namespacedl.html#a106e7fc6f72449d977852f2771eddcda">  290</a></span><span class="keyword">auto</span> <a class="code hl_function" href="namespacedl.html#a106e7fc6f72449d977852f2771eddcda">get_gc</a>(Args&amp;&amp; ...args)</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>{</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    <span class="keywordflow">return</span> MemoryPool::GetGC&lt;T&gt;(args...);</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>}</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span> </div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span> </div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>}</div>
 <div class="ttc" id="aclassdl_1_1_g_c_html"><div class="ttname"><a href="classdl_1_1_g_c.html">dl::GC</a></div><div class="ttdoc">引用计数对象，通过dnd_gc宏创建</div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00035">dl_memory_pool.h:36</a></div></div>
 <div class="ttc" id="aclassdl_1_1_g_c_html_a216b94a76930265ce4a92ef6850625d5"><div class="ttname"><a href="classdl_1_1_g_c.html#a216b94a76930265ce4a92ef6850625d5">dl::GC::operator*</a></div><div class="ttdeci">T &amp; operator*()</div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00052">dl_memory_pool.h:52</a></div></div>
 <div class="ttc" id="aclassdl_1_1_g_c_html_a27ee1db357a755ce985b13c2911fff1b"><div class="ttname"><a href="classdl_1_1_g_c.html#a27ee1db357a755ce985b13c2911fff1b">dl::GC::GetPointer</a></div><div class="ttdeci">T * GetPointer()</div><div class="ttdoc">直接获取指针，注意生命周期</div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00104">dl_memory_pool.h:104</a></div></div>
@@ -325,14 +330,16 @@
 <div class="ttc" id="aclassdl_1_1_g_c_html_a55e1fba4dd91664bca27c93c692378b8"><div class="ttname"><a href="classdl_1_1_g_c.html#a55e1fba4dd91664bca27c93c692378b8">dl::GC::operator-&gt;</a></div><div class="ttdeci">T * operator-&gt;()</div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00047">dl_memory_pool.h:47</a></div></div>
 <div class="ttc" id="aclassdl_1_1_g_c_html_aa3c5afce2ec2a25bd420773b710bfe62"><div class="ttname"><a href="classdl_1_1_g_c.html#aa3c5afce2ec2a25bd420773b710bfe62">dl::GC::GC</a></div><div class="ttdeci">GC(const GC&lt; T &gt; &amp;b)</div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00041">dl_memory_pool.h:41</a></div></div>
 <div class="ttc" id="aclassdl_1_1_g_c_html_ab4d231782bc9e3e86839e172a7d90f29"><div class="ttname"><a href="classdl_1_1_g_c.html#ab4d231782bc9e3e86839e172a7d90f29">dl::GC::CancelRef</a></div><div class="ttdeci">void CancelRef()</div><div class="ttdoc">取消引用对象</div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00082">dl_memory_pool.h:82</a></div></div>
-<div class="ttc" id="aclassdl_1_1_memory_pool_html"><div class="ttname"><a href="classdl_1_1_memory_pool.html">dl::MemoryPool</a></div><div class="ttdoc">内存池</div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00254">dl_memory_pool.h:255</a></div></div>
-<div class="ttc" id="aclassdl_1_1_memory_pool_html_a37786ddf6143b57582609cec09a17cb5"><div class="ttname"><a href="classdl_1_1_memory_pool.html#a37786ddf6143b57582609cec09a17cb5">dl::MemoryPool::GetGC</a></div><div class="ttdeci">static GC&lt; T &gt; GetGC(Args &amp;&amp;...args)</div><div class="ttdoc">定义一个GC变量（引用计数内存池）</div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00262">dl_memory_pool.h:262</a></div></div>
+<div class="ttc" id="aclassdl_1_1_memory_pool_html"><div class="ttname"><a href="classdl_1_1_memory_pool.html">dl::MemoryPool</a></div><div class="ttdoc">内存池</div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00261">dl_memory_pool.h:262</a></div></div>
+<div class="ttc" id="aclassdl_1_1_memory_pool_html_a37786ddf6143b57582609cec09a17cb5"><div class="ttname"><a href="classdl_1_1_memory_pool.html#a37786ddf6143b57582609cec09a17cb5">dl::MemoryPool::GetGC</a></div><div class="ttdeci">static GC&lt; T &gt; GetGC(Args &amp;&amp;...args)</div><div class="ttdoc">定义一个GC变量（引用计数内存池）</div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00269">dl_memory_pool.h:269</a></div></div>
+<div class="ttc" id="aclassdl_1_1_memory_pool_html_aefdd4b7de00295b84508294f462dc751"><div class="ttname"><a href="classdl_1_1_memory_pool.html#aefdd4b7de00295b84508294f462dc751">dl::MemoryPool::GetPoolList</a></div><div class="ttdeci">static PoolList&lt; T &gt; &amp; GetPoolList()</div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00275">dl_memory_pool.h:275</a></div></div>
 <div class="ttc" id="aclassdl_1_1_pool_list_html"><div class="ttname"><a href="classdl_1_1_pool_list.html">dl::PoolList</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00129">dl_memory_pool.h:130</a></div></div>
+<div class="ttc" id="aclassdl_1_1_pool_list_html_a6ef0ed52bb33aae7654c9f3156a863e3"><div class="ttname"><a href="classdl_1_1_pool_list.html#a6ef0ed52bb33aae7654c9f3156a863e3">dl::PoolList::SetCallbackDelete</a></div><div class="ttdeci">void SetCallbackDelete(std::function&lt; void()&gt; func)</div><div class="ttdoc">设置删除回调</div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00134">dl_memory_pool.h:134</a></div></div>
 <div class="ttc" id="adl__log_8h_html"><div class="ttname"><a href="dl__log_8h.html">dl_log.h</a></div><div class="ttdoc">日志系统</div></div>
-<div class="ttc" id="adl__log_8h_html_aea1d36b143643ff03392dff21c698db5"><div class="ttname"><a href="dl__log_8h.html#aea1d36b143643ff03392dff21c698db5">log_test</a></div><div class="ttdeci">#define log_test(...)</div><div class="ttdef"><b>Definition:</b> <a href="dl__log_8h_source.html#l00186">dl_log.h:186</a></div></div>
+<div class="ttc" id="adl__log_8h_html_aea1d36b143643ff03392dff21c698db5"><div class="ttname"><a href="dl__log_8h.html#aea1d36b143643ff03392dff21c698db5">log_test</a></div><div class="ttdeci">#define log_test(...)</div><div class="ttdef"><b>Definition:</b> <a href="dl__log_8h_source.html#l00191">dl_log.h:191</a></div></div>
 <div class="ttc" id="adl__memory__pool_8h_html_ad6bd092b3e266aa0935d7e5b16c6230e"><div class="ttname"><a href="dl__memory__pool_8h.html#ad6bd092b3e266aa0935d7e5b16c6230e">OUTPUT_DEBUG</a></div><div class="ttdeci">constexpr bool OUTPUT_DEBUG</div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00023">dl_memory_pool.h:23</a></div></div>
 <div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00017">dl_array2.h:18</a></div></div>
-<div class="ttc" id="anamespacedl_html_a106e7fc6f72449d977852f2771eddcda"><div class="ttname"><a href="namespacedl.html#a106e7fc6f72449d977852f2771eddcda">dl::get_gc</a></div><div class="ttdeci">auto get_gc(Args &amp;&amp;...args)</div><div class="ttdoc">定义一个GC变量（引用计数内存池）</div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00285">dl_memory_pool.h:285</a></div></div>
+<div class="ttc" id="anamespacedl_html_a106e7fc6f72449d977852f2771eddcda"><div class="ttname"><a href="namespacedl.html#a106e7fc6f72449d977852f2771eddcda">dl::get_gc</a></div><div class="ttdeci">auto get_gc(Args &amp;&amp;...args)</div><div class="ttdoc">定义一个GC变量（引用计数内存池）</div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00290">dl_memory_pool.h:290</a></div></div>
 <div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::KeyCode::T</a></div><div class="ttdeci">@ T</div></div>
 <div class="ttc" id="anamespacedl_html_a7731ef3eeb547d0d060ac998ee6a20a9"><div class="ttname"><a href="namespacedl.html#a7731ef3eeb547d0d060ac998ee6a20a9">dl::log</a></div><div class="ttdeci">void log(std::string_view str, const std::source_location location=std::source_location::current())</div><div class="ttdoc">以当前设置输出</div></div>
 <div class="ttc" id="astructdl_1_1_gc_ref_info_html"><div class="ttname"><a href="structdl_1_1_gc_ref_info.html">dl::GcRefInfo</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__memory__pool_8h_source.html#l00027">dl_memory_pool.h:28</a></div></div>

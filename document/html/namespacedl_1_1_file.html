@@ -109,6 +109,12 @@
 <tr class="memitem:a2c38eaa5c040b78e5df6393d42e8ad82"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a2c38eaa5c040b78e5df6393d42e8ad82">GetStem</a> (std::string_view path_name)</td></tr>
 <tr class="memdesc:a2c38eaa5c040b78e5df6393d42e8ad82"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回文件名不含后缀  <a href="namespacedl_1_1_file.html#a2c38eaa5c040b78e5df6393d42e8ad82">更多...</a><br /></td></tr>
 <tr class="separator:a2c38eaa5c040b78e5df6393d42e8ad82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7cb61eaef6e197f454cd64c01681dfac"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a7cb61eaef6e197f454cd64c01681dfac">GetFolderName</a> (std::string_view path_name)</td></tr>
+<tr class="memdesc:a7cb61eaef6e197f454cd64c01681dfac"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回路径所在文件夹名  <a href="namespacedl_1_1_file.html#a7cb61eaef6e197f454cd64c01681dfac">更多...</a><br /></td></tr>
+<tr class="separator:a7cb61eaef6e197f454cd64c01681dfac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a944ba155c2c810d67a8ee8ca5efd6a1b"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a944ba155c2c810d67a8ee8ca5efd6a1b">GetFilePath</a> (std::string_view path_name)</td></tr>
+<tr class="memdesc:a944ba155c2c810d67a8ee8ca5efd6a1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回文件所在路径  <a href="namespacedl_1_1_file.html#a944ba155c2c810d67a8ee8ca5efd6a1b">更多...</a><br /></td></tr>
+<tr class="separator:a944ba155c2c810d67a8ee8ca5efd6a1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac0f557be990b6b800795fa76107689ef"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#ac0f557be990b6b800795fa76107689ef">CreateFolder</a> (std::string_view path)</td></tr>
 <tr class="memdesc:ac0f557be990b6b800795fa76107689ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建目录  <a href="namespacedl_1_1_file.html#ac0f557be990b6b800795fa76107689ef">更多...</a><br /></td></tr>
 <tr class="separator:ac0f557be990b6b800795fa76107689ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -125,7 +131,7 @@
 <tr class="memdesc:ac3db9ec3eb4786fe8d34521a9e88dcfe"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回临时路径 rw  <a href="namespacedl_1_1_file.html#ac3db9ec3eb4786fe8d34521a9e88dcfe">更多...</a><br /></td></tr>
 <tr class="separator:ac3db9ec3eb4786fe8d34521a9e88dcfe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad71bbfbb1c1a90047440abf028aa5ba7"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#ad71bbfbb1c1a90047440abf028aa5ba7">PathStorage</a> ()</td></tr>
-<tr class="memdesc:ad71bbfbb1c1a90047440abf028aa5ba7"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回存储路径 rw  <a href="namespacedl_1_1_file.html#ad71bbfbb1c1a90047440abf028aa5ba7">更多...</a><br /></td></tr>
+<tr class="memdesc:ad71bbfbb1c1a90047440abf028aa5ba7"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回存储路径 rw（安卓只读）  <a href="namespacedl_1_1_file.html#ad71bbfbb1c1a90047440abf028aa5ba7">更多...</a><br /></td></tr>
 <tr class="separator:ad71bbfbb1c1a90047440abf028aa5ba7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7ebe295f85a0e5a50db3b6a905ff01b7"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a7ebe295f85a0e5a50db3b6a905ff01b7">PathPrivate</a> ()</td></tr>
 <tr class="memdesc:a7ebe295f85a0e5a50db3b6a905ff01b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回私有路径 rw  <a href="namespacedl_1_1_file.html#a7ebe295f85a0e5a50db3b6a905ff01b7">更多...</a><br /></td></tr>
@@ -590,6 +596,61 @@
   </table>
   </dd>
 </dl>
+<dl class="section note"><dt>注解</dt><dd>a/b返回b，a/b/返回空 </dd></dl>
+
+</div>
+</div>
+<a id="a944ba155c2c810d67a8ee8ca5efd6a1b" name="a944ba155c2c810d67a8ee8ca5efd6a1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a944ba155c2c810d67a8ee8ca5efd6a1b">&#9670;&#160;</a></span>GetFilePath()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string dl::File::GetFilePath </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>path_name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>返回文件所在路径 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">path_name</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>a/b返回a/，a/b/返回a/b/，a/b/c.txt返回a/b/ </dd></dl>
+
+</div>
+</div>
+<a id="a7cb61eaef6e197f454cd64c01681dfac" name="a7cb61eaef6e197f454cd64c01681dfac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cb61eaef6e197f454cd64c01681dfac">&#9670;&#160;</a></span>GetFolderName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string dl::File::GetFolderName </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>path_name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>返回路径所在文件夹名 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">path_name</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>a/b返回a，a/b/返回空 </dd></dl>
 
 </div>
 </div>
@@ -789,6 +850,7 @@
   </table>
   </dd>
 </dl>
+<dl class="section note"><dt>注解</dt><dd>a/b返回b，a/b/返回空 </dd></dl>
 
 </div>
 </div>
@@ -878,7 +940,7 @@
 </div><div class="memdoc">
 
 <p>返回资源路径 </p>
-<dl class="section note"><dt>注解</dt><dd>windows rw exe linux rw android r assets </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>windows rw exe linux rw android r 空（assets通过特殊方式读取，没有路径） </dd></dl>
 
 </div>
 </div>
@@ -937,7 +999,7 @@
       </table>
 </div><div class="memdoc">
 
-<p>返回存储路径 rw </p>
+<p>返回存储路径 rw（安卓只读） </p>
 <dl class="section note"><dt>注解</dt><dd>windows AppData/Local/ linux android /storage/emulated/0/Android/data/org.dl.test/files </dd></dl>
 
 </div>
@@ -958,7 +1020,7 @@
 </div><div class="memdoc">
 
 <p>返回临时路径 rw </p>
-<dl class="section note"><dt>注解</dt><dd>这个位置进行文件写入，容易引起误杀，请改用g_factory的接口 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>这个位置进行文件写入，容易引起误杀，请改用g_factory的接口 安卓无法使用 </dd></dl>
 
 </div>
 </div>

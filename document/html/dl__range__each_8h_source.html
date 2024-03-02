@@ -149,7 +149,7 @@
 <div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> C0, <span class="keyword">typename</span> C1&gt;</div>
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="namespacedl_1_1_each.html#ab7c7d14c33e77d572d828363483d5c6d">  150</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespacedl_1_1_each.html#ab7c7d14c33e77d572d828363483d5c6d">Copy</a>(C1&amp; tar, <span class="keyword">const</span> C0&amp; src)</div>
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>{</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    std::size_t num = std::min(tar.size(), src.size());</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    std::size_t num = (std::min)(tar.size(), src.size());</div>
 <div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keyword">auto</span> iter0 = src.begin();</div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keyword">auto</span> iter1 = tar.begin();</div>
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keywordflow">while</span> (num--)</div>

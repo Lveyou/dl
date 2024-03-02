@@ -59,6 +59,8 @@
 <p>json格式相关  
 <a href="#details">更多...</a></p>
 <div class="textblock"><code>#include &lt;json.hpp&gt;</code><br />
+<code>#include &quot;<a class="el" href="dl__log_8h_source.html">io/dl_log.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="dl__buffer_8h_source.html">memory/dl_buffer.h</a>&quot;</code><br />
 </div>
 <p><a href="dl__json_8h_source.html">浏览源代码.</a></p>
 <table class="memberdecls">
@@ -79,10 +81,17 @@
 <tr class="memitem:a68ca7aa7e9839470f5d9e8e298317dc1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_json.html#a68ca7aa7e9839470f5d9e8e298317dc1">dl::Json::Parse</a> (std::string_view path_name)</td></tr>
 <tr class="memdesc:a68ca7aa7e9839470f5d9e8e298317dc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">从 文件 构建json对象  <a href="namespacedl_1_1_json.html#a68ca7aa7e9839470f5d9e8e298317dc1">更多...</a><br /></td></tr>
 <tr class="separator:a68ca7aa7e9839470f5d9e8e298317dc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac024ca8f71dc5f2ea2e16a8081793fa7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_json.html#ac024ca8f71dc5f2ea2e16a8081793fa7">dl::Json::Parse</a> (BufferView buf)</td></tr>
+<tr class="memdesc:ac024ca8f71dc5f2ea2e16a8081793fa7"><td class="mdescLeft">&#160;</td><td class="mdescRight">从 内存 构建json对象  <a href="namespacedl_1_1_json.html#ac024ca8f71dc5f2ea2e16a8081793fa7">更多...</a><br /></td></tr>
+<tr class="separator:ac024ca8f71dc5f2ea2e16a8081793fa7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acbbd917ab95107f695018bc2521394c1"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:acbbd917ab95107f695018bc2521394c1"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_json.html#acbbd917ab95107f695018bc2521394c1">dl::Json::Get</a> (const <a class="el" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a> &amp;j, const std::string &amp;name, T &amp;t)</td></tr>
 <tr class="memdesc:acbbd917ab95107f695018bc2521394c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">从json返回值，不存在则返回false，并且不进行任何操作  <a href="namespacedl_1_1_json.html#acbbd917ab95107f695018bc2521394c1">更多...</a><br /></td></tr>
 <tr class="separator:acbbd917ab95107f695018bc2521394c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a003ab718d16e45da8775b115111d0f18"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a003ab718d16e45da8775b115111d0f18"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_json.html#a003ab718d16e45da8775b115111d0f18">dl::Json::GetLog</a> (const <a class="el" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a> &amp;j, const std::string &amp;name, T &amp;t)</td></tr>
+<tr class="memdesc:a003ab718d16e45da8775b115111d0f18"><td class="mdescLeft">&#160;</td><td class="mdescRight">从json返回值，不存在则返回false，打印日志  <a href="namespacedl_1_1_json.html#a003ab718d16e45da8775b115111d0f18">更多...</a><br /></td></tr>
+<tr class="separator:a003ab718d16e45da8775b115111d0f18"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock"><p >json格式相关 </p>
@@ -105,7 +114,7 @@
       </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__json_8h_source.html">dl_json.h</a> 第 <a class="el" href="dl__json_8h_source.html#l00016">16</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__json_8h_source.html">dl_json.h</a> 第 <a class="el" href="dl__json_8h_source.html#l00019">19</a> 行定义.</p>
 
 </div>
 </div>

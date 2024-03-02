@@ -106,7 +106,7 @@
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordtype">void</span> _add_var(std::string_view name, <span class="keyword">const</span> <a class="code hl_class" href="classdl_1_1_script_1_1_variable.html">Variable</a>&amp; var)</div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    {</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keyword">auto</span> iter = _allGlobalVar.find(name);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keyword">auto</span> iter = _allGlobalVar.find(std::string{name});</div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">if</span> (iter != _allGlobalVar.end())</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        {</div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            <a class="code hl_define" href="dl__log_8h.html#abc86a6b34614cb6484cdf935d9350abd">log_err</a>(<span class="stringliteral">&quot;全局变量已存在：{}&quot;</span>, name);</div>
@@ -120,7 +120,7 @@
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    }</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordtype">void</span> _call_function(std::string_view name, std::vector&lt;Variable&gt;&amp; param)</div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    {</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keyword">auto</span> iter = _allGlobalVar.find(name);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keyword">auto</span> iter = _allGlobalVar.find(std::string{name});</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keywordflow">if</span> (iter == _allGlobalVar.end())</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        {</div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>            <a class="code hl_define" href="dl__log_8h.html#abc86a6b34614cb6484cdf935d9350abd">log_err</a>(<span class="stringliteral">&quot;未找到全局变量：{}&quot;</span>, name);</div>
@@ -191,7 +191,7 @@
 <div class="ttc" id="aclassdl_1_1_script_1_1_variable_html_ab87f24d2546c397d9ecf3641a34a5271"><div class="ttname"><a href="classdl_1_1_script_1_1_variable.html#ab87f24d2546c397d9ecf3641a34a5271">dl::Script::Variable::Type</a></div><div class="ttdeci">Type</div><div class="ttdef"><b>Definition:</b> <a href="dl__script__variable_8h_source.html#l00025">dl_script_variable.h:26</a></div></div>
 <div class="ttc" id="aclassdl_1_1_script_1_1_variable_html_ab87f24d2546c397d9ecf3641a34a5271a5c823efbd9fb10df52009409a21fcc7f"><div class="ttname"><a href="classdl_1_1_script_1_1_variable.html#ab87f24d2546c397d9ecf3641a34a5271a5c823efbd9fb10df52009409a21fcc7f">dl::Script::Variable::Type::VAR_LOCAL</a></div><div class="ttdeci">@ VAR_LOCAL</div></div>
 <div class="ttc" id="adl__log_8h_html"><div class="ttname"><a href="dl__log_8h.html">dl_log.h</a></div><div class="ttdoc">日志系统</div></div>
-<div class="ttc" id="adl__log_8h_html_abc86a6b34614cb6484cdf935d9350abd"><div class="ttname"><a href="dl__log_8h.html#abc86a6b34614cb6484cdf935d9350abd">log_err</a></div><div class="ttdeci">#define log_err(...)</div><div class="ttdef"><b>Definition:</b> <a href="dl__log_8h_source.html#l00191">dl_log.h:191</a></div></div>
+<div class="ttc" id="adl__log_8h_html_abc86a6b34614cb6484cdf935d9350abd"><div class="ttname"><a href="dl__log_8h.html#abc86a6b34614cb6484cdf935d9350abd">log_err</a></div><div class="ttdeci">#define log_err(...)</div><div class="ttdef"><b>Definition:</b> <a href="dl__log_8h_source.html#l00196">dl_log.h:196</a></div></div>
 <div class="ttc" id="adl__script__segment_8h_html"><div class="ttname"><a href="dl__script__segment_8h.html">dl_script_segment.h</a></div><div class="ttdoc">dl脚本代码段</div></div>
 <div class="ttc" id="adl__script__variable_8h_html"><div class="ttname"><a href="dl__script__variable_8h.html">dl_script_variable.h</a></div><div class="ttdoc">dl脚本变量</div></div>
 <div class="ttc" id="anamespacedl_1_1_script_html"><div class="ttname"><a href="namespacedl_1_1_script.html">dl::Script</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__script_8h_source.html#l00033">dl_script.h:34</a></div></div>
