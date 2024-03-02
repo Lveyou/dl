@@ -121,12 +121,11 @@ std::wstring EncodeHan256(BufferView buf)
 	return ret;
 }
 
-dl::Buffer DecodeHan256(const std::wstring& str)
+bool DecodeHan256(const std::wstring& str, Buffer& buf)
 {
 	assert(find_equal(g_HAN256_TABLE) == g_HAN256_TABLE.end());
 
-	Buffer ret;
-	ret.resize(str.size());
+	buf.resize(str.size());
 
 	for (size_t i = 0; i < str.size(); ++i)
 	{
@@ -142,12 +141,14 @@ dl::Buffer DecodeHan256(const std::wstring& str)
 					str_log.push_back(L'\n');
 				str_log.push_back(g_HAN256_TABLE[i]);
 			}
-			log_err0(CodeCvt::WideCharToUtf8(str_log));
-			return {};
+			log_warn0(CodeCvt::WideCharToUtf8(str_log));
+
+			buf.clear();
+			return false;
 		}
-		((std::byte*)ret.data())[i] = (std::byte)iter;
+		((std::byte*)buf.data())[i] = (std::byte)iter;
 	}
-	return ret;
+	return true;
 }
 
 
@@ -165,12 +166,17 @@ std::string EncodeBase64(BufferView buf)
 	return ret;
 }
 
-dl::Buffer DecodeBase64(std::string_view str)
+bool DecodeBase64(std::string_view str, Buffer& buf)
 {
-	Buffer ret;
-	ret.resize(str.size() * 3 / 4);
-	int i = EVP_DecodeBlock((unsigned char*)ret.data(), (unsigned char*)str.data(), str.size());
-	return ret;
+	buf.resize(str.size() * 3 / 4);
+	int i = EVP_DecodeBlock((unsigned char*)buf.data(), (unsigned char*)str.data(), str.size());
+	if (i == -1)
+	{
+		log_warn("解码失败！");
+		buf.clear();
+		return false;
+	}
+	return true;
 }
 
 std::array<std::byte, 16> HashMd5(BufferView buf)

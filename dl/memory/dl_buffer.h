@@ -19,7 +19,7 @@
 namespace dl
 {
 using Buffer = std::vector<std::byte>;
-using BufferView = std::span<std::byte>;
+using BufferView = std::span<std::byte>; // 一般视作不可修改
 
 //! 创建buffer视图
 inline BufferView CreateBufferView(std::string_view str)

@@ -71,6 +71,19 @@ public:
 
 	void Update()
 	{
+		size_t index = Find::FirstIndex(_str, 0);
+		if (index != -1)
+		{
+			log_warn("字符串出现空字符，将清除！");
+			_str.resize(index);
+
+			_bChange = true;
+
+			_refresh_txt();
+			_refresh_cursor();
+			_refresh_select();
+		}
+
 		_panel->Update();
 
 		if (g_input->KeyDown(MouseCode::LEFT))

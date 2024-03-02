@@ -76,6 +76,8 @@ UICrypto::UICrypto()
 	_init_xor();
 	_init_han();
 	_init_base64();
+	_init_md5();
+	_init_crc32();
 }
 
 void UICrypto::Update()
@@ -96,11 +98,11 @@ void UICrypto::Update()
 	}
 	else if (i == 3)
 	{
-
+		_run_md5();
 	}
 	else if (i == 4)
 	{
-
+		_run_crc32();
 	}
 	else if (i == 5)
 	{
@@ -262,10 +264,12 @@ void UICrypto::_run_han()
 			{
 				std::string str = edt_b->GetString();
 				std::wstring wstr = CodeCvt::Utf8ToWideChar(str);
-				Buffer buf = Crypto::DecodeHan256(wstr);
-
-				edt_a->SetString(to_string(buf));
-				edt_a_16->SetString(to_string_hex(buf));
+				Buffer buf;
+				if (Crypto::DecodeHan256(wstr, buf))
+				{
+					edt_a->SetString(to_string(buf));
+					edt_a_16->SetString(to_string_hex(buf));
+				}
 			}
 		};
 	fn_run();
@@ -339,14 +343,154 @@ void UICrypto::_run_base64()
 			else if (edt_b->IsChange())
 			{
 				std::string str = edt_b->GetString();
-				Buffer buf = Crypto::DecodeBase64(str);
-
-				edt_a->SetString(to_string(buf));
-				edt_a_16->SetString(to_string_hex(buf));
+				Buffer buf;
+				if (Crypto::DecodeBase64(str, buf))
+				{
+					edt_a->SetString(to_string(buf));
+					edt_a_16->SetString(to_string_hex(buf));
+				}
 			}
 		};
 	fn_run();
 
 	_panelBase64A->Render();
 	_panelBase64B->Render();
+}
+
+void UICrypto::_init_md5()
+{
+	{
+		UI::Panel*& panel = _panelMd5A;
+		panel = g_ui->CreatePanel();
+		panel->SetPosScale({ 0.0f, 0.0f });
+		panel->SetPosPixel(POS_CONTENT_A);
+		panel->SetAutoRun(false);
+		panel->SetLocator(createLocatorY(160));
+
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("utf8格式");
+			panel->Add(edt);
+		}
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("16进制");
+			panel->Add(edt);
+		}
+	}
+
+	{
+		UI::Panel*& panel = _panelMd5B;
+		panel = g_ui->CreatePanel();
+		panel->SetPosScale({ 0.0f, 0.0f });
+		panel->SetPosPixel(POS_CONTENT_B);
+		panel->SetAutoRun(false);
+		panel->SetLocator(createLocatorY(160));
+
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("16进制");
+			panel->Add(edt);
+		}
+	}
+}
+
+void UICrypto::_run_md5()
+{
+	_panelMd5A->Update();
+	_panelMd5B->Update();
+
+	auto fn_run = [&]()
+		{
+			UI::EditBox* edt_a = _panelMd5A->ExGetEditBox(0);
+			UI::EditBox* edt_a_16 = _panelMd5A->ExGetEditBox(1);
+			UI::EditBox* edt_b = _panelMd5B->ExGetEditBox(0);
+			assert(edt_a && edt_b && edt_a_16);
+			if (!(edt_a && edt_b && edt_a_16))
+				return;
+
+			if (edt_a->IsChange())
+			{
+				std::string str = edt_a->GetString();
+				BufferView buf = CreateBufferView(str);
+
+				edt_a_16->SetString(to_string_hex(buf));
+
+				auto ret = Crypto::HashMd5(buf);
+				edt_b->SetString(to_string_hex(ret));
+			}
+		};
+	fn_run();
+
+	_panelMd5A->Render();
+	_panelMd5B->Render();
+}
+
+void UICrypto::_init_crc32()
+{
+	{
+		UI::Panel*& panel = _panelCrc32A;
+		panel = g_ui->CreatePanel();
+		panel->SetPosScale({ 0.0f, 0.0f });
+		panel->SetPosPixel(POS_CONTENT_A);
+		panel->SetAutoRun(false);
+		panel->SetLocator(createLocatorY(160));
+
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("utf8格式");
+			panel->Add(edt);
+		}
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("16进制");
+			panel->Add(edt);
+		}
+	}
+
+	{
+		UI::Panel*& panel = _panelCrc32B;
+		panel = g_ui->CreatePanel();
+		panel->SetPosScale({ 0.0f, 0.0f });
+		panel->SetPosPixel(POS_CONTENT_B);
+		panel->SetAutoRun(false);
+		panel->SetLocator(createLocatorY(160));
+
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("16进制");
+			panel->Add(edt);
+		}
+	}
+}
+
+void UICrypto::_run_crc32()
+{
+	_panelCrc32A->Update();
+	_panelCrc32B->Update();
+
+	auto fn_run = [&]()
+		{
+			UI::EditBox* edt_a = _panelCrc32A->ExGetEditBox(0);
+			UI::EditBox* edt_a_16 = _panelCrc32A->ExGetEditBox(1);
+			UI::EditBox* edt_b = _panelCrc32B->ExGetEditBox(0);
+			assert(edt_a && edt_b && edt_a_16);
+			if (!(edt_a && edt_b && edt_a_16))
+				return;
+
+			if (edt_a->IsChange())
+			{
+				std::string str = edt_a->GetString();
+				BufferView buf = CreateBufferView(str);
+
+				edt_a_16->SetString(to_string_hex(buf));
+
+				uint32_t ret = Crypto::HashCrc32(buf);
+				edt_b->SetString(to_string(ret));
+			}
+		};
+	fn_run();
+
+	_panelCrc32A->Render();
+	_panelCrc32B->Render();
 }

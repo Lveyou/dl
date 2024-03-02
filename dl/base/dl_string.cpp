@@ -20,7 +20,7 @@ std::string to_string<BufferView>(BufferView buf)
 	std::string ret = { (char*)buf.data(), buf.size() };
 	if (!CodeCvt::Utf8::Check(ret))
 	{
-		log_err("转换失败，非utf8编码！");
+		log_warn("转换失败，非utf8编码！");
 		return {};
 	}
 	return ret;

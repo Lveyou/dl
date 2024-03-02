@@ -14,26 +14,58 @@
 
 namespace dl::Crypto
 {
-//! 快速异或加密
+/**
+* @brief 快速异或加密
+* @param buf 缓冲区
+* @note 不会失败
+*/
 void EncryptXor(BufferView buf);
 void DecryptXor(BufferView buf);
 
-//! 中文映射编码
-[[nodiscard]]
+/**
+* @brief 中文映射编码
+* @param buf 缓冲区
+* @retval 编码后的字符串
+* @note 不会失败
+*/
 std::wstring EncodeHan256(BufferView buf);
-Buffer DecodeHan256(const std::wstring& str);
+/**
+* @brief 中文映射编码
+* @param str 字符串
+* @retval 解码后的内存
+* @note 失败后将buf置空
+*/
+bool DecodeHan256(const std::wstring& str, Buffer& buf);
 
-
-//! crc32哈希
+/**
+* @brief crc32哈希
+* @param buf 缓冲区
+* @note 不会失败
+*/
 uint32_t HashCrc32(BufferView buf);
 
 #ifndef DL_DISABLE_OPENSSL
 
-//! base64编码
+/**
+* @brief base64编码
+* @param buf 缓冲区
+* @retval 编码后字符串
+* @note 不会失败
+*/
 std::string EncodeBase64(BufferView buf);
-Buffer DecodeBase64(std::string_view str);
+/**
+* @brief base64解码
+* @param buf 缓冲区
+* @retval 编码后字符串
+* @note 失败后将buf置空
+*/
+bool DecodeBase64(std::string_view str, Buffer& buf);
 
-//! md5哈希
+/**
+* @brief md5哈希
+* @param buf 缓冲区
+* @note 不会失败
+*/
 std::array<std::byte, 16> HashMd5(BufferView buf);
 
 #endif
