@@ -74,6 +74,11 @@ public:
 		_t = t;
 		_cur = yes ? _t : 0;
 	}
+
+	void Reset(bool yes)
+	{
+		Set(_t, yes);
+	}
 private:
 	FloatTime _cur;
 	FloatTime _t;

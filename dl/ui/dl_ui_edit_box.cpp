@@ -37,7 +37,7 @@ void EditBox::SetFocus(bool focus)
 
 void EditBox::_on_char(char32_t ch)
 {
-	log_test0(CodeCvt::Utf32ToUtf8(std::u32string{ ch }));
+	//log_test0(CodeCvt::Utf32ToUtf8(std::u32string{ ch }));
 
 	_str.insert(_iCursor, 1, ch);
 	++_iCursor;
@@ -194,6 +194,24 @@ void EditBox::_on_focus(bool focus)
 {
 	_panel->SetSelectAll(focus);
 	_refresh_txt(&focus);
+}
+
+void EditBox::_on_left()
+{
+	if (_iCursor == 0)
+		return;
+	--_iCursor;
+	_timerCursor.Reset(true);
+	_refresh_cursor();
+}
+
+void EditBox::_on_right()
+{
+	if (_iCursor == _str.size())
+		return;
+	++_iCursor;
+	_timerCursor.Reset(true);
+	_refresh_cursor();
 }
 
 }

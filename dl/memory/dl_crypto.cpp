@@ -9,6 +9,8 @@
 #endif
 
 #include "math/dl_algorithm.h"
+#include "memory/dl_code_cvt.h"
+#include "io/dl_log.h"
 
 namespace dl::Crypto
 {
@@ -104,13 +106,13 @@ static std::wstring g_HAN256_TABLE =
 	L"行呼笑歌哭呻碧赤黄缟黑色味触香声";
 
 
-std::wstring EncodeHan256(const Buffer& buf)
+std::wstring EncodeHan256(BufferView buf)
 {
 	assert(find_equal(g_HAN256_TABLE) == g_HAN256_TABLE.end());
 
 	std::wstring ret;
 
-	for (auto& iter : const_cast<Buffer&>(buf))
+	for (auto& iter : buf)
 	{
 		ret.push_back(g_HAN256_TABLE[(size_t)iter]);
 	}
@@ -127,6 +129,20 @@ dl::Buffer DecodeHan256(const std::wstring& str)
 	for (size_t i = 0; i < str.size(); ++i)
 	{
 		auto iter = g_HAN256_TABLE.find(str[i]);
+		if (iter == std::wstring::npos)
+		{
+			std::wstring str_log = L"不是有效的Han256编码：";
+			str_log += str[i];
+			
+			for (size_t i = 0; i < g_HAN256_TABLE.size(); ++i)
+			{
+				if (i % 16 == 0)
+					str_log.push_back(L'\n');
+				str_log.push_back(g_HAN256_TABLE[i]);
+			}
+			log_err0(CodeCvt::WideCharToUtf8(str_log));
+			return {};
+		}
 		((std::byte*)ret.data())[i] = (std::byte)iter;
 	}
 	return ret;

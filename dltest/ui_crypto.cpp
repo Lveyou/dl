@@ -70,6 +70,7 @@ UICrypto::UICrypto()
 
 
 	_init_xor();
+	_init_han();
 }
 
 void UICrypto::Update()
@@ -82,7 +83,7 @@ void UICrypto::Update()
 	}
 	else if (i == 1)
 	{
-
+		_run_han();
 	}
 	else if (i == 2)
 	{
@@ -111,40 +112,42 @@ void UICrypto::Render()
 void UICrypto::_init_xor()
 {
 	{
-		_panelXorA = g_ui->CreatePanel();
-		_panelXorA->SetPosScale({ 0.0f, 0.0f });
-		_panelXorA->SetPosPixel(POS_CONTENT_A);
-		_panelXorA->SetAutoRun(false);
-		_panelXorA->SetLocator(createLocatorY(160));
+		UI::Panel*& panel = _panelXorA;
+		panel = g_ui->CreatePanel();
+		panel->SetPosScale({ 0.0f, 0.0f });
+		panel->SetPosPixel(POS_CONTENT_A);
+		panel->SetAutoRun(false);
+		panel->SetLocator(createLocatorY(160));
 
 		{
 			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
 			edt->SetStringTip("utf8格式");
-			_panelXorA->Add(edt);
+			panel->Add(edt);
 		}
 		{
 			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
 			edt->SetStringTip("16进制");
-			_panelXorA->Add(edt);
+			panel->Add(edt);
 		}
 	}
 	
 	{
-		_panelXorB = g_ui->CreatePanel();
-		_panelXorB->SetPosScale({ 0.0f, 0.0f });
-		_panelXorB->SetPosPixel(POS_CONTENT_B);
-		_panelXorB->SetAutoRun(false);
-		_panelXorB->SetLocator(createLocatorY(160));
+		UI::Panel*& panel = _panelXorB;
+		panel = g_ui->CreatePanel();
+		panel->SetPosScale({ 0.0f, 0.0f });
+		panel->SetPosPixel(POS_CONTENT_B);
+		panel->SetAutoRun(false);
+		panel->SetLocator(createLocatorY(160));
 
 		{
 			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
 			edt->SetStringTip("utf8格式");
-			_panelXorB->Add(edt);
+			panel->Add(edt);
 		}
 		{
 			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
 			edt->SetStringTip("16进制");
-			_panelXorB->Add(edt);
+			panel->Add(edt);
 		}
 	}
 	
@@ -185,4 +188,83 @@ void UICrypto::_run_xor()
 
 	_panelXorA->Render();
 	_panelXorB->Render();
+}
+
+void UICrypto::_init_han()
+{
+	{
+		UI::Panel*& panel = _panelHanA;
+		panel = g_ui->CreatePanel();
+		panel->SetPosScale({ 0.0f, 0.0f });
+		panel->SetPosPixel(POS_CONTENT_A);
+		panel->SetAutoRun(false);
+		panel->SetLocator(createLocatorY(160));
+
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("utf8格式");
+			panel->Add(edt);
+		}
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("16进制");
+			panel->Add(edt);
+		}
+	}
+
+	{
+		UI::Panel*& panel = _panelHanB;
+		_panelHanB = g_ui->CreatePanel();
+		_panelHanB->SetPosScale({ 0.0f, 0.0f });
+		_panelHanB->SetPosPixel(POS_CONTENT_B);
+		_panelHanB->SetAutoRun(false);
+		_panelHanB->SetLocator(createLocatorY(160));
+
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(false);
+			edt->SetStringTip("utf8格式");
+			_panelHanB->Add(edt);
+		}
+	}
+
+}
+
+void UICrypto::_run_han()
+{
+	_panelHanA->Update();
+	_panelHanB->Update();
+
+	auto fn_run = [&]()
+		{
+			UI::EditBox* edt_a = _panelHanA->ExGetEditBox(0);
+			UI::EditBox* edt_a_16 = _panelHanA->ExGetEditBox(1);
+			UI::EditBox* edt_b = _panelHanB->ExGetEditBox(0);
+			assert(edt_a && edt_b && edt_a_16);
+			if (!(edt_a && edt_b && edt_a_16))
+				return;
+
+			if (edt_a->IsChange())
+			{
+				std::string str = edt_a->GetString();
+				BufferView buf = CreateBufferView(str);
+
+				edt_a_16->SetString(to_string_hex(buf));
+
+				std::wstring wstr = Crypto::EncodeHan256(buf);
+				edt_b->SetString(CodeCvt::WideCharToUtf8(wstr));
+			}
+			if (edt_b->IsChange())
+			{
+				std::string str = edt_b->GetString();
+				std::wstring wstr = CodeCvt::Utf8ToWideChar(str);
+				Buffer buf = Crypto::DecodeHan256(wstr);
+
+				edt_a->SetString(to_string(buf));
+				edt_a_16->SetString(to_string_hex(buf));
+			}
+		};
+	fn_run();
+
+	_panelHanA->Render();
+	_panelHanB->Render();
 }

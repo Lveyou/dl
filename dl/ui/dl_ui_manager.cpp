@@ -645,6 +645,10 @@ void Manager::_on_key(int action, bool ctrl)
 	{
 		if ((KeyCode)action == KeyCode::BACKSPACE)
 			_edtFocus->_on_backspace();
+		else if ((KeyCode)action == KeyCode::LEFT)
+			_edtFocus->_on_left();
+		else if ((KeyCode)action == KeyCode::RIGHT)
+			_edtFocus->_on_right();
 	}
 }
 

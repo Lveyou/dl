@@ -19,7 +19,8 @@ void EncryptFast(BufferView buf);
 void DecryptFast(BufferView buf);
 
 //! 中文映射编码
-std::wstring EncodeHan256(const Buffer& buf);
+[[nodiscard]]
+std::wstring EncodeHan256(BufferView buf);
 Buffer DecodeHan256(const std::wstring& str);
 
 #ifndef DL_DISABLE_OPENSSL

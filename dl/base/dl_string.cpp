@@ -18,7 +18,11 @@ template<>
 std::string to_string<BufferView>(BufferView buf)
 {
 	std::string ret = { (char*)buf.data(), buf.size() };
-	assert(CodeCvt::Utf8::Check(ret));
+	if (!CodeCvt::Utf8::Check(ret))
+	{
+		log_err("转换失败，非utf8编码！");
+		return {};
+	}
 	return ret;
 }
 

@@ -143,6 +143,8 @@ public:
 	void _on_char(char32_t ch);
 	void _on_backspace();// 退格
 	void _on_string(std::string_view str);//
+	void _on_left();// 左移光标
+	void _on_right();// 右移光标
 
 	void _on_focus(bool focus);
 
@@ -173,7 +175,7 @@ private:
 	bool _bPassword;	// 密码模式
 
 	std::size_t _maxSize;// 最大字符数（0表示不限制）
-	std::size_t _iCursor;// 光标位置（0表示起始或第一个精灵，size表示end）
+	std::size_t _iCursor;// 光标位置（0表示起始或第一个精灵（精灵左侧），size表示end）
 	std::size_t _iBeg;// 选中起始位置
 	std::size_t _iEnd;// 选中结束位置
 
