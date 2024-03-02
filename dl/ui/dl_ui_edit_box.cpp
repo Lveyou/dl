@@ -11,7 +11,7 @@ void EditBox::_init()
 	_colTip = ColorDef::GRAY;
 	_strTip = "在这里输入内容……";
 
-	_colCursor = ColorDef::RED;
+	_colCursor = ColorDef::GREEN;
 	_colSelect = ColorDef::BLUE;
 
 	_timerCursor.Set(0.5, true);
@@ -37,7 +37,7 @@ void EditBox::SetFocus(bool focus)
 
 void EditBox::_on_char(char32_t ch)
 {
-	//log_test0(CodeCvt::Utf32ToUtf8(std::u32string{ ch }));
+	log_test0(CodeCvt::Utf32ToUtf8(std::u32string{ ch }));
 
 	_str.insert(_iCursor, 1, ch);
 	++_iCursor;
@@ -94,6 +94,7 @@ void EditBox::SetSingleLine(bool single_line)
 {
 	if (_bSingleLine == single_line)
 		return;
+	_bSingleLine = single_line;
 	if (single_line)
 	{
 		if (Any::Equal(_str, '\n'))
@@ -212,6 +213,13 @@ void EditBox::_on_right()
 	++_iCursor;
 	_timerCursor.Reset(true);
 	_refresh_cursor();
+}
+
+void EditBox::_on_enter()
+{
+	if (_bSingleLine)
+		return;
+	_on_char('\n');
 }
 
 }

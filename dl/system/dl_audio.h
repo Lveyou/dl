@@ -80,7 +80,7 @@ class Audio
 {
 	friend class System;
 public:
-	Audio();
+	Audio(bool open);
 	/**
 	* @brief 初始化配置
 	* @param[in] path_name json文件路径
@@ -97,6 +97,11 @@ public:
 
 		Json::Get(j, "whitelist", _vecWhitelist);
 	}
+	/**
+	* @brief 是否使用
+	* @note	启动参数关闭、或声音设备不存在
+	*/
+	bool IsOpen() { return _bOpen; }
 	/**
 	* @brief 设置资源路径（不设置则不会加载）
 	* @param[in] path 路径
@@ -143,6 +148,7 @@ public:
 private:
 	AudioImp* _imp;
 	bool _bSetPath;
+	bool _bOpen; // 初始化前手动关闭，或声音设备不存在时设置
 	std::string _strPath;
 	std::vector<std::string> _vecWhitelist;
 	// name -> buffer下标

@@ -142,6 +142,7 @@ public:
 
 	void _on_char(char32_t ch);
 	void _on_backspace();// 退格
+	void _on_enter();// 回车
 	void _on_string(std::string_view str);//
 	void _on_left();// 左移光标
 	void _on_right();// 右移光标

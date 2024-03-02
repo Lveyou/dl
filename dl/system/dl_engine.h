@@ -24,6 +24,7 @@ public:
 		bool _useNet = true;
 		bool _useAction = true;
 		bool _usePhysics = true;
+		bool _useAudio = true;
 	};
 	static void Init();
 	static void Release();

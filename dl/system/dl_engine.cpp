@@ -84,7 +84,7 @@ void Engine::Init()
 	g_physics = _param._useFreetype ? new Physics : nullptr;
 	g_script = new Script::Manager;
 #ifndef DL_DISABLE_AUDIO
-	g_audio = new Audio;
+	g_audio = new Audio(_param._useAudio);
 #endif
 	g_net = _param._useNet ? new Network : nullptr;
 	g_action = _param._useAction ? new ActionManager : nullptr;

@@ -40,6 +40,8 @@ Sound::Sound() :
 
 void Sound::Play()
 {
+	if (!g_audio->IsOpen())
+		return;
 	alSourcePlay(_source);
 	if (alGetError() != AL_NO_ERROR)
 	{
@@ -49,6 +51,8 @@ void Sound::Play()
 
 void Sound::Stop()
 {
+	if (!g_audio->IsOpen())
+		return;
 	alSourceStop(_source);
 	if (alGetError() != AL_NO_ERROR)
 	{
@@ -58,17 +62,23 @@ void Sound::Stop()
 
 void Sound::SetLoop(bool loop)
 {
+	if (!g_audio->IsOpen())
+		return;
 	alSourcei(_source, AL_LOOPING, loop);
 }
 
 void Sound::SetVolume(float volume)
 {
+	if (!g_audio->IsOpen())
+		return;
 	alSourcef(_source, AL_GAIN, volume);
 }
 
 
 bool Sound::IsPlaying()
 {
+	if (!g_audio->IsOpen())
+		return false;
 	ALint isplaying;
 	alGetSourcei(_source, AL_SOURCE_STATE, &isplaying);
 	if (isplaying == AL_PLAYING)
@@ -83,13 +93,22 @@ Sound::~Sound()
 	g_audio->_delete_sound(this);
 }
 
-Audio::Audio() :
-	_bSetPath{ false }
+Audio::Audio(bool open) :
+	_bSetPath{ false },
+	_bOpen{ open }
 {
-	_imp = new AudioImp;
+	if (!_bOpen)
+		return;
 	//初始化
 	ALCdevice* device = alcOpenDevice(nullptr);//选择首选设备
+	if (!device)
+	{
+		log_err("音频设备获取失败！");
+		_bOpen = false;
+		return;
+	}
 
+	_imp = new AudioImp;
 	if (device)
 	{
 		ALCcontext* context = alcCreateContext(device, nullptr);
@@ -125,6 +144,8 @@ Audio::Audio() :
 
 void Audio::Load(std::string_view name, std::string_view path_name)
 {
+	if (!_bOpen)
+		return;
 	auto iter = _mapName2Buffer.find(std::string{ name });
 	if (iter != _mapName2Buffer.end())
 	{
@@ -220,6 +241,8 @@ void Audio::Load(std::string_view name, std::string_view path_name)
 
 gcSound Audio::Create(std::string_view name)
 {
+	if (!_bOpen)
+		return CreateDefault();
 	auto iter = _mapName2Buffer.find(std::string{ name });
 	if (iter == _mapName2Buffer.end())
 	{
@@ -268,6 +291,9 @@ void Audio::_load()
 
 void Audio::_delete_sound(Sound* snd)
 {
+	if (!g_audio->IsOpen())
+		return;
+
 	if (!snd->_deleteWaitStop)
 	{
 		alDeleteSources(1, &snd->_source);
@@ -278,6 +304,9 @@ void Audio::_delete_sound(Sound* snd)
 
 Audio::~Audio()
 {
+	if (!_bOpen)
+		return;
+
 	for (auto& iter : _listDelete)
 	{
 		alDeleteSources(1, &iter);

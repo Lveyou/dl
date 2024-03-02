@@ -649,6 +649,8 @@ void Manager::_on_key(int action, bool ctrl)
 			_edtFocus->_on_left();
 		else if ((KeyCode)action == KeyCode::RIGHT)
 			_edtFocus->_on_right();
+		else if ((KeyCode)action == KeyCode::ENTER)
+			_edtFocus->_on_enter();
 	}
 }
 
