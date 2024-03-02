@@ -181,7 +181,7 @@ public:
 
 	float GetOrderPickup() { return _orderPickup; }
 
-	auto& GetPanelAll()
+	const NTree<Panel*>& GetPanelAll()
 	{
 		return _allPanel;
 	}

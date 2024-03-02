@@ -111,7 +111,13 @@ public:
 			TriangleSolid(center, p0, p1);
 			}, true);
 	}
-
+	//! 正多边形
+	/*void Polygon(const std::vector<Position3>& vec_pos)
+	{
+		for_couple(vec_pos, [&](const Position3& p0, const Position3& p1) {
+			Line(p0, p1);
+			}, true);
+	}*/
 	//-----------------------------其余------------------------------
 	void Love()
 	{

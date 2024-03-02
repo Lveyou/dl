@@ -34,6 +34,11 @@ public:
 		}
 		{
 			_tree = g_ui->CreateTreeDefault();
+			/*std::function<void(UI::Panel*& v, UI::Panel*& panel)> func =
+				[](UI::Panel* v, UI::Panel*& panel) {
+				panel = _tree._panel.Clone();
+				};
+			_tree->Set(g_ui->GetPanelAll(), func);*/
 		}
 
 		_btn->GetCoor()->SetParent(_coor);			

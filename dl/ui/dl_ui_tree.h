@@ -31,6 +31,7 @@ public:
 	static Tree* Create(Panel* item)
 	{
 		Tree* ret = new Tree;
+		ret->_item = item;
 		ret->_init();
 		return ret;
 	}
@@ -44,9 +45,9 @@ public:
 	{
 		
 	}
-
-	template<typename T>
-	void Set(const NTree<T>& tree, std::function<void(const T& v, Panel* panel)> func)
+	//std::function<void(const T& v, Panel* panel)>
+	template<typename T, typename F>
+	void Set(const NTree<T>& tree, F func)
 	{
 		_treePanel.Copy(tree, func);
 	}
@@ -117,6 +118,7 @@ private:
 	}
 
 	Panel* _panel;
+	Panel* _item;
 	NTree<Panel*> _treePanel;
 
 	Components _cpt;
