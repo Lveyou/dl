@@ -3,7 +3,7 @@
 #include <dl.h>
 using namespace dl;
 
-class UIGfx
+class UIGfx : public Scene
 {
 public:
 	UIGfx()
@@ -64,11 +64,11 @@ public:
 		_coorRender->SetPosition({ 200, 150 });
 	}
 
-	void Update()
+	virtual void Update() override
 	{
 		_panel->Update();
 	}
-	void Render()
+	virtual void Render() override
 	{
 		_panel->Render();
 		g_gfx->RenderCoor(_coorRender, false);

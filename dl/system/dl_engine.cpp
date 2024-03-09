@@ -19,6 +19,7 @@
 #include "io/dl_file.h"
 #include "system/dl_audio.h"
 #include "system/dl_android.h"
+#include "misc/dl_scene.h"
 
 
 namespace dl
@@ -36,6 +37,7 @@ Script::Manager* g_script;
 Audio* g_audio;
 #endif
 ActionManager* g_action;
+SceneManager* g_scene;
 
 #if DL_PLATFORM == DL_PLATFORM_ANDROID
 AndroidData* g_android;
@@ -88,6 +90,7 @@ void Engine::Init()
 #endif
 	g_net = _param._useNet ? new Network : nullptr;
 	g_action = _param._useAction ? new ActionManager : nullptr;
+	g_scene = _param._useScene ? new SceneManager : nullptr;
 }
 #ifndef DL_DISABLE_AUDIO
 void ReleaseAudio()
@@ -101,6 +104,7 @@ void Engine::Release()
 #ifndef DL_DISABLE_AUDIO
 	MemoryPool::GetPoolList<Sound>().SetCallbackDelete(ReleaseAudio);
 #endif
+	delete g_scene;
 	delete g_action;
 	delete g_net;
 	delete g_script;

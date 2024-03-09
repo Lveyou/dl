@@ -3,7 +3,7 @@
 #include <dl.h>
 using namespace dl;
 
-class UIAudio
+class UIAudio : public Scene
 {
 public:
 	UIAudio()

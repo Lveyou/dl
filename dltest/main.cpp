@@ -19,7 +19,6 @@ struct Base
 };
 Base* base;
 
-UIMain* g_uiMain;
 CodeWriter::Segment* s;
 
 void Init()
@@ -64,9 +63,7 @@ void Init()
 
 	//base->txt->SetString(str);
 
-	g_uiMain = new UIMain;
-
-
+	g_scene->Add("main", new UIMain);
 
 	//g_script->Test();
 	std::string str = File::GetString("script/test.txt");
@@ -77,7 +74,6 @@ void Run()
 {
 	g_ui->SetHide(g_input->KeyState(KeyCode::F2));
 
-	g_uiMain->Run();
 
 	if (g_input->KeyState(KeyCode::F1))
 	{
@@ -102,7 +98,6 @@ void Run()
 void Release()
 {
 	delete s;
-	delete g_uiMain;
 	delete base;
 }
 

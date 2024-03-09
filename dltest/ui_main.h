@@ -25,7 +25,7 @@
 #include "math/dl_align.h"
 using namespace dl;
 
-class UIMain
+class UIMain : public Scene
 {
 public:
 	UIMain()
@@ -75,82 +75,27 @@ public:
 		_ruler = Tool::Ruler::Create();
 	}
 
-	void Run()
+	virtual void Update() override
 	{
+		// 切换
 		std::string name = _panel->GetSelectName();
-		if (name.empty())
+		if (_selectName != name)
 		{
+			_selectName = name;
+			_change_scene();
+		}
+		
+
+		if(_selectName.empty())
+		{// 主界面
 			_panel->Update();
 			_panel->Render();
 		}
-		else if (name == "gfx")
-		{
-			_uiInfo._txtTitle->SetString("Graphics 基础绘图");
-			_uiInfo._txtInfo->SetString("基本几何图形绘制");
+		else
+		{// 子界面
 			_uiInfo._panelInfo->Update();
 			_uiInfo._panelInfo->Render();
 
-			_uiGfx.Update();
-			_uiGfx.Render();
-		}
-		else if (name == "sprite")
-		{
-			_uiInfo._txtTitle->SetString("Sprite 2d绘图");
-			_uiInfo._txtInfo->SetString("2d图形绘制");
-			_uiInfo._panelInfo->Update();
-			_uiInfo._panelInfo->Render();
-
-			_uiSprite.Update();
-			_uiSprite.Render();
-		}
-		else if (name == "text")
-		{
-			_uiInfo._txtTitle->SetString("Text 文本绘制");
-			_uiInfo._txtInfo->SetString("文本绘制");
-			_uiInfo._panelInfo->Update();
-			_uiInfo._panelInfo->Render();
-
-			_uiText.Update();
-			_uiText.Render();
-		}
-		else if (name == "gui")
-		{
-			_uiInfo._txtTitle->SetString("GUI 图像用户界面");
-			_uiInfo._txtInfo->SetString("GUI展示");
-			_uiInfo._panelInfo->Update();
-			_uiInfo._panelInfo->Render();
-
-			_uiGui.Update();
-			_uiGui.Render();
-		}
-		else if (name == "audio")
-		{
-			_uiInfo._txtTitle->SetString("Audio 音频系统");
-			_uiInfo._txtInfo->SetString("音频系统 点左键播放");
-			_uiInfo._panelInfo->Update();
-			_uiInfo._panelInfo->Render();
-
-			_uiAudio.Update();
-			_uiAudio.Render();
-// 			if (g_input->KeyDown(MouseCode::LEFT))
-// 			{
-// 				snd_play("wanwu");
-// 				snd_play("swt_over");
-// 			}
-		}
-		else if (name == "crypto")
-		{
-			_uiInfo._txtTitle->SetString("Crypto 加密算法");
-			_uiInfo._txtInfo->SetString("加密算法");
-			_uiInfo._panelInfo->Update();
-			_uiInfo._panelInfo->Render();
-
-			_uiCrypto.Update();
-			_uiCrypto.Render();
-		}
-
-		if (!name.empty())
-		{
 			if (_uiInfo._btnBack->IsClick())
 			{
 				_panel->SetSelect(-1);
@@ -168,6 +113,51 @@ public:
 	}
 private:
 	UI::Panel* _panel;// 主菜单
+	std::string _selectName;
+
+	void _change_scene()
+	{
+		if (_selectName.empty())
+		{
+			g_scene->Del("child");
+		}
+		else if (_selectName == "gfx")
+		{
+			_uiInfo._txtTitle->SetString("Graphics 基础绘图");
+			_uiInfo._txtInfo->SetString("基本几何图形绘制");
+			g_scene->Add("child", new UIGfx);
+		}
+		else if (_selectName == "sprite")
+		{
+			_uiInfo._txtTitle->SetString("Sprite 2d绘图");
+			_uiInfo._txtInfo->SetString("2d图形绘制");
+			g_scene->Add("child", new UISprite);
+		}
+		else if (_selectName == "text")
+		{
+			_uiInfo._txtTitle->SetString("Text 文本绘制");
+			_uiInfo._txtInfo->SetString("文本绘制");
+			g_scene->Add("child", new UIText);
+		}
+		else if (_selectName == "gui")
+		{
+			_uiInfo._txtTitle->SetString("GUI 图像用户界面");
+			_uiInfo._txtInfo->SetString("GUI展示");
+			g_scene->Add("child", new UIGui);
+		}
+		else if (_selectName == "audio")
+		{
+			_uiInfo._txtTitle->SetString("Audio 音频系统");
+			_uiInfo._txtInfo->SetString("音频系统 点左键播放");
+			g_scene->Add("child", new UIAudio);
+		}
+		else if (_selectName == "crypto")
+		{
+			_uiInfo._txtTitle->SetString("Crypto 加密算法");
+			_uiInfo._txtInfo->SetString("加密算法");
+			g_scene->Add("child", new UICrypto);
+		}
+	}
 
 	struct UIInfo
 	{
@@ -200,13 +190,6 @@ private:
 			_panelInfo->Add(_btnBack);
 		}
 	}_uiInfo;
-
-	UIGfx _uiGfx;
-	UIText _uiText;
-	UIGui _uiGui;
-	UISprite _uiSprite;
-	UIAudio _uiAudio;
-	UICrypto _uiCrypto;
 
 	Tool::DebugInfo* _debugInfo;
 	Tool::Ruler* _ruler;

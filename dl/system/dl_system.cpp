@@ -22,6 +22,7 @@
 #include "render/dl_action.h"
 #include "ui/dl_ui_manager.h"
 #include "system/dl_audio.h"
+#include "misc/dl_scene.h"
 
 namespace dl
 {
@@ -198,9 +199,11 @@ void System::Start(const ParamWindow& param)
 
 		g_vk->GfxLock();
 		if (_funcRun) _funcRun();//帧函数
+		g_scene->_update();
 		g_vk->GfxUnlock();
 
 		g_ui->_render();
+		g_scene->_render();
 		//-----------------vk------------------
 		std::vector<VK::DrawCall> list_dc;
 		std::vector<VK::DrawCall> list_dc_translucent;

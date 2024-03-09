@@ -3,7 +3,7 @@
 #include <dl_ui.h>
 using namespace dl;
 
-class UIText
+class UIText : public Scene
 {
 public:
 	UIText()
@@ -48,11 +48,11 @@ public:
 		}
 	}
 
-	void Update()
+	virtual void Update() override
 	{
 		_panel->Update();
 	}
-	void Render()
+	virtual void Render() override
 	{
 		_panel->Render();
 	}

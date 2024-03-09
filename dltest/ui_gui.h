@@ -3,7 +3,7 @@
 #include <dl_ui.h>
 using namespace dl;
 
-class UIGui
+class UIGui : public Scene
 {
 public:
 	UIGui()
@@ -27,7 +27,6 @@ public:
 				if (btn_spr)
 					btn_spr->SetString(fmt::format("lbx________________{}", i));
 			}
-
 		}
 		{
 			_edt = g_ui->CreateEditBoxDefault();
@@ -51,7 +50,7 @@ public:
 		_tree->GetCoor()->SetPosition({ 460, 0 });
 	}
 
-	void Update()
+	virtual void Update() override
 	{
 		_coor->SetPosition(POS_CONTENT * g_ui->GetScale());
 		_coor->SetScale(g_ui->GetScale());
@@ -61,7 +60,7 @@ public:
 		_edt->Update();
 		_tree->Update();
 	}
-	void Render()
+	virtual void Render() override
 	{
 		_btn->Render();
 		_lbx->Render();

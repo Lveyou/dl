@@ -25,6 +25,7 @@ public:
 		bool _useAction = true;
 		bool _usePhysics = true;
 		bool _useAudio = true;
+		bool _useScene = true;
 	};
 	static void Init();
 	static void Release();

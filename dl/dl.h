@@ -26,6 +26,7 @@
 #include <dl_render.h>
 
 #include <misc/dl_code_writer.h>
+#include <misc/dl_scene.h>
 
 #include <io/dl_file_xlsx.h>
 #include <io/dl_file.h>

@@ -4,7 +4,7 @@
 #include <dl_type.h>
 using namespace dl;
 
-class UISprite
+class UISprite : public Scene
 {
 public:
 	UISprite()
@@ -31,11 +31,11 @@ public:
 
 	}
 
-	void Update()
+	virtual void Update() override
 	{
 		_panel->Update();
 	}
-	void Render()
+	virtual void Render() override
 	{
 		_panel->Render();
 	}
