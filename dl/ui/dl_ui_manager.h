@@ -30,12 +30,21 @@
 #include "ui/dl_ui_msg_box.h"
 #include "ui/dl_ui_button_sprite.h"
 #include "ui/dl_ui_button_text_color.h"
+#include "ui/dl_ui_button_scale.h"
 #include "ui/dl_ui_list_box.h"
 #include "ui/dl_ui_edit_box.h"
 #include "ui/dl_ui_tree.h"
 
 namespace dl::UI
 {
+	enum class SizeType
+	{
+		SMALL,
+		NORMAL,
+		LARGE,
+		LONG,
+		MAX_NUM
+	};
 
 class Manager
 {
@@ -45,6 +54,10 @@ public:
 		_sizeStandard{},
 		_edtFocus{ nullptr }
 	{
+		_arrSizeType[SizeType::SMALL] = 32;
+		_arrSizeType[SizeType::NORMAL] = 50;
+		_arrSizeType[SizeType::LARGE] = 100;
+		_arrSizeType[SizeType::LONG] = 120;
 		//根面板
 		_panelRoot = new Panel;
 		_panelRoot->_node = _allPanel.Add(_panelRoot, nullptr);
@@ -268,6 +281,9 @@ private:
 	bool _bHide;// 隐藏ui界面
 
 	EditBox* _edtFocus;// 焦点输入框
+
+	// 默认ui大小
+	ArrayEnum<Float, SizeType::MAX_NUM> _arrSizeType;
 
 	//-------------------------模板--------------------------
 	//! 直接保存实例，通过Clone复制，这样效率最高

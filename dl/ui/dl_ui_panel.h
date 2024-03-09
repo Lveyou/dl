@@ -195,7 +195,7 @@ public:
 	bool IsRender() { return _bRender; }
 	/**
 	* @brief 返回坐标系
-	* @note 通过SetAutoPosition取消自动定位
+	* @note 通过SetAutoCoor取消自动定位
 	*/
 	Coor* GetCoor()
 	{

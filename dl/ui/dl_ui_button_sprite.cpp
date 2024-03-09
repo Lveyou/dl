@@ -94,7 +94,7 @@ void ButtonSprite::SetString(std::string_view str)
 	_txtData->_txt->SetString(str);
 }
 
-void ButtonSprite::_create(const std::vector<gcSprite>& mul_spr)
+void ButtonSprite::_init(const std::vector<gcSprite>& mul_spr)
 {
 	for (size_t i = 0; i < 3; ++i)
 	{

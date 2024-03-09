@@ -33,7 +33,7 @@ public:
 	static ButtonSprite* Create(const std::vector<gcSprite>& mul_spr)
 	{
 		ButtonSprite* ret = new ButtonSprite;
-		ret->_create(mul_spr);
+		ret->_init(mul_spr);
 		ret->SetOrder(Z_DEFAULT_UI);
 		ret->_refresh_element_data();
 		return ret;
@@ -99,7 +99,7 @@ public:
 private:
 	ButtonSprite() :_txtData{ nullptr } {}
 
-	void _create(const std::vector<gcSprite>& mul_spr);
+	void _init(const std::vector<gcSprite>& mul_spr);
 
 	ArrayEnum<gcSprite, Button::State::MAX_NUM> _spr;
 	std::array<gcSprite, 2> _sprDisable;

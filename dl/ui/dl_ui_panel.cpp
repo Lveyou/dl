@@ -155,6 +155,11 @@ void Panel::SetLocator(std::string_view name)
 
 void Panel::Update()
 {
+	if (_bUpdate)
+	{
+		log_err("已经调用过Update！");
+		return;
+	}
 	_bUpdate = true;
 	if (_bNeedRefreshPos)
 	{
@@ -195,7 +200,11 @@ void Panel::Render()
 {
 	if (g_ui->IsHide())
 		return;
-
+	if (_bRender)
+	{
+		log_err("已经调用过Render！");
+		return;
+	}
 	_bRender = true;
 	/*if (_bg)
 		{

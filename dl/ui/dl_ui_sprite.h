@@ -35,7 +35,7 @@ public:
 	/**
 	* @brief 创建ui精灵
 	* @param[in] spr 精灵
-	* @param[in] size 显示大小
+	* @param[in] size 显示大小（会舍弃锚点信息）
 	* @param[in] mode 模式
 	* @note size为0表示窗口大小
 	*/
@@ -52,6 +52,11 @@ public:
 		ret->SetOrder(Z_DEFAULT_UI);
 		return ret;
 	}
+	/**
+	* @brief 创建ui精灵
+	* @param[in] spr 精灵
+	* @note 以精灵大小创建，舍弃锚点信息
+	*/
 	static Sprite* Create(gcSprite spr)
 	{
 		return Create(spr, spr->GetSize(), Mode::STATIC);
@@ -100,6 +105,7 @@ private:
 	Cpt::DeleteThis _cptDeleteThis;
 	Cpt::SetOrder _cptSetOrder;
 	Cpt::Render _cptRender;
+	Cpt::IsPickup _cptIsPickup;
 	Cpt::GetCoor _cptGetCoor;
 	Cpt::ElementData _cptElemData;
 
@@ -109,11 +115,13 @@ private:
 	{
 		_cptDeleteThis = std::bind(&UI::Sprite::_delete_this, this);
 		_cptSetOrder = std::bind(&UI::Sprite::SetOrder, this, std::placeholders::_1);
+		_cptIsPickup = std::bind(&UI::Sprite::IsPickup, this);
 		_cptRender = std::bind(&UI::Sprite::Render, this);
 		_cptGetCoor = std::bind(&UI::Sprite::GetCoor, this);
 
 		_cpt.PushBack(&_cptDeleteThis);
 		_cpt.PushBack(&_cptSetOrder);
+		_cpt.PushBack(&_cptIsPickup);
 		_cpt.PushBack(&_cptRender);
 		_cpt.PushBack(&_cptGetCoor);
 

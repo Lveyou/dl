@@ -8,14 +8,14 @@ class UIAudio : public Scene
 public:
 	UIAudio()
 	{
-		_panel = g_ui->CreatePanel();
-		_panel->SetPosScale({ 0.0f, 0.0f });
-		_panel->SetPosPixel(POS_CONTENT);
-		_panel->SetAutoRun(false);
+		UI::Panel* panel = CreatePanel("root");
+		panel->SetPosScale({ 0.0f, 0.0f });
+		panel->SetPosPixel(POS_CONTENT);
+		panel->SetAutoRun(false);
 
 		UI::Panel* panel_menu = g_ui->CreatePanel();
 		panel_menu->SetLocator(createLocatorX(128));
-		g_ui->SetPanelParent(panel_menu, _panel);
+		g_ui->SetPanelParent(panel_menu, panel);
 
 
 		{
@@ -46,10 +46,6 @@ public:
 		}
 	}
 
-	void Update()
-	{
-		_panel->Update();
-	}
 	void _play_by_name(const char* ctr)
 	{
 		if (ctr == "")
@@ -63,9 +59,9 @@ public:
 		if (_snd && !_snd->IsPlaying())
 			_snd->Play();
 	}
-	void Render()
+	virtual void Render() override
 	{
-		_panel->Render();
+		Scene::Render();
 		g_gfx->RenderCoor(_coorRender, false);
 		g_gfx->SetCoor(_coorRender);
 		std::size_t i = _panelMenu->GetSelectIndex();
@@ -88,7 +84,6 @@ public:
 		delete _coorRender;
 	}
 private:
-	UI::Panel* _panel;
 	UI::Panel* _panelMenu;
 	Coor* _coorRender;
 	gcSound _snd;

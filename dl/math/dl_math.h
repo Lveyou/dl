@@ -30,6 +30,8 @@ namespace dl::Numbers
 {
 	constexpr Float EARTH_fADIUS = 6371.393_f;//!< 地球半径km
 	constexpr Float GRAVITY = 9.8_f;//!< 地球重力加速度（赤道最小）
+	constexpr Float EULER = 2.718281828459045_f;//!< 自然常数
+	constexpr Float RATIO_GOLD = 0.618033988749894_f;//!< 黄金比例
 }
 
 //! 类似numeric头文件的数值操作
@@ -736,5 +738,12 @@ constexpr bool IsDotInQuad(const Position& dot, const Quad& quad)
 		|| Math::IsDotInTriangle(dot, { quad[0], quad[2], quad[3] });
 }
 
+/**
+* @brief 按宽生成黄金比例大小
+*/
+constexpr Position CreatePositionByRatioGoldW(Float w)
+{
+	return { w, w * Numbers::RATIO_GOLD };
+}
 
 }

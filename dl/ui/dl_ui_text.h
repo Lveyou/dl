@@ -95,6 +95,7 @@ private:
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;
 	Cpt::SetOrder _cptSetOrder;
+	Cpt::IsPickup _cptIsPickup;
 	Cpt::Render _cptRender;
 	Cpt::GetCoor _cptGetCoor;
 	Cpt::Lang _cptLang;
@@ -112,6 +113,7 @@ private:
 	{
 		_cptDeleteThis = std::bind(&Text::_delete_this, this);
 		_cptSetOrder = std::bind(&Text::SetOrder, this, std::placeholders::_1);
+		_cptIsPickup = std::bind(&Text::IsPickup, this);
 		_cptRender = std::bind(&Text::Render, this);
 		_cptGetCoor = std::bind(&Text::GetCoor, this);
 		_cptSetOrder = std::bind(&Text::SetOrder, this, std::placeholders::_1);
@@ -119,6 +121,7 @@ private:
 
 		_cpt.PushBack(&_cptDeleteThis);
 		_cpt.PushBack(&_cptSetOrder);
+		_cpt.PushBack(&_cptIsPickup);
 		_cpt.PushBack(&_cptRender);
 		_cpt.PushBack(&_cptGetCoor);
 		_cpt.PushBack(&_cptSetOrder);

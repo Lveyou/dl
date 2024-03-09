@@ -84,7 +84,7 @@ dl::UI::Text* Manager::CreateTextDefault()
 MsgBox* Manager::CreateMsgBoxDefault()
 {
 	Background* bg = CreateBackgroundDefault();
-	bg->SetExtra({ 32,32 });
+	bg->SetExtra({ 32, 32 });
 	bg->SetOffset({ -16, -16 });
 	ButtonSprite* btn = CreateButtonSpriteDefault(ButtonStyle::NORMAL);
 	ButtonSprite* btn_close = CreateButtonSpriteDefault(ButtonStyle::CLOSE);
@@ -98,6 +98,7 @@ MsgBox* Manager::CreateMsgBoxDefault()
 	return ret;
 }
 
+
 UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
 {
 	//34/55 约等于 0.618
@@ -105,19 +106,19 @@ UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
 	switch (style)
 	{
 	case ButtonStyle::SMALL:
-		size = { 28, 17 };
+		size = Math::CreatePositionByRatioGoldW(_arrSizeType[SizeType::SMALL]);
 		break;
 	case ButtonStyle::NORMAL:
-		size = { 55, 34 };
+		size = Math::CreatePositionByRatioGoldW(_arrSizeType[SizeType::NORMAL]);
 		break;
 	case ButtonStyle::LARGE:
-		size = { 110, 78 };
+		size = Math::CreatePositionByRatioGoldW(_arrSizeType[SizeType::LARGE]);
 		break;
 	case ButtonStyle::CLOSE:
 		size = { 24, 24 };
 		break;
 	case ButtonStyle::LONG:
-		size = { 120, 20 };
+		size = { _arrSizeType[SizeType::LONG], 20 };
 		break;
 	default:
 		assert(0);
@@ -157,7 +158,8 @@ ListBox* Manager::CreateListBoxDefault(bool add_text)
 	{
 		ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
 		btn->SetMode(ButtonMode::RADIO);
-		btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 200, 16 }, false));
+		btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(
+			Size{ (unsigned)_arrSizeType[SizeType::LONG], 16 }, false));
 		btn->SetSpriteColor(ButtonState::NORMAL, ColorDef::WHITE);
 		btn->SetSpriteColor(ButtonState::OVER, ColorDef::GREEN);
 		btn->SetSpriteColor(ButtonState::DOWN, ColorDef::BLUE);
@@ -166,7 +168,7 @@ ListBox* Manager::CreateListBoxDefault(bool add_text)
 		item->Add(btn);
 	}
 	ListBox* ret = ListBox::Create(item);
-	ret->SetSize({200, 600});
+	ret->SetSize({120, 600});
 	ret->SetItemLocator(createLocatorY(16.0f));
 	return ret;
 }
@@ -180,9 +182,11 @@ dl::UI::EditBox* Manager::CreateEditBoxDefault(bool single_line)
 	ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
 	btn->SetMode(ButtonMode::RADIO);
 	if (single_line)
-		btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 200, 16 }, false));
+		btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(
+			Size{ (unsigned)_arrSizeType[SizeType::LONG], 16 }, false));
 	else
-		btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 200, 124 }, false));
+		btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(
+			Size{ (unsigned)_arrSizeType[SizeType::LONG], 120 }, false));
 	btn->SetSpriteColor(ButtonState::NORMAL, ColorDef::WHITE);
 	btn->SetSpriteColor(ButtonState::OVER, ColorDef::GREEN);
 	btn->SetSpriteColor(ButtonState::DOWN, ColorDef::BLUE);
@@ -195,7 +199,7 @@ dl::UI::EditBox* Manager::CreateEditBoxDefault(bool single_line)
 	// 多行输入框自动换行
 	if (!single_line)
 	{
-		ret->GetText()->SetMaxW(btn->GetSize()[0]);
+		ret->GetText()->SetMaxW((unsigned)btn->GetSize()[0]);
 	}
 	return ret;
 }

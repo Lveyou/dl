@@ -11,17 +11,29 @@
 */
 #pragma once
 #include <unordered_map>
+#include <string>
+
+#include "io/dl_log.h"
+#include "base/dl_range_any.h"
 
 namespace dl
 {
 
+namespace UI
+{
+	class Panel;
+}
 //! 场景
 class Scene
 {
 public:
-	virtual ~Scene() {};
-	virtual void Update() = 0;
-	virtual void Render() {};
+	virtual ~Scene();
+	virtual void Update();
+	virtual void Render();
+
+	UI::Panel* CreatePanel(std::string_view name);
+private:
+	std::unordered_map<std::string, UI::Panel*> _allPanel;
 };
 
 //! 场景
