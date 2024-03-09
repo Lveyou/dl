@@ -36,19 +36,7 @@ public:
 	*/
 	void Add(std::string_view name, Scene* scene)
 	{
-		std::string str{ name };
-		auto iter = _allScene.find(str);
-		if (iter == _allScene.end())
-		{
-			_allScene.insert({ str, scene });
-			return;
-		}
-		if (iter->second == scene)
-		{
-			log_warn("场景重复添加：{}", name);
-			return;
-		}
-		iter->second = scene;
+		_vecSceneAdd[std::string{ name }] = scene;
 	}
 	/**
 	* @brief 删除场景
@@ -56,14 +44,47 @@ public:
 	*/
 	void Del(std::string_view name)
 	{
-		auto iter = _allScene.find(std::string{ name });
-		if (iter == _allScene.end())
+		if (Any::Equal(_vecSceneDelete, name))
 		{
-			log_err("移除时未找到Scene：{}", name);
+			log_err("重复删除Scene：{}", name);
 			return;
 		}
-		delete iter->second;
-		_allScene.erase(iter);
+		_vecSceneDelete.push_back(std::string{ name });
+	}
+	void _update_pre()
+	{
+		// 处理上一帧的删除
+		for (auto& name : _vecSceneDelete)
+		{
+			auto iter = _allScene.find(name);
+			if (iter == _allScene.end())
+			{
+				log_err("移除时未找到Scene：{}", name);
+				return;
+			}
+			delete iter->second;
+			_allScene.erase(iter);
+		}
+		_vecSceneDelete.clear();
+
+		// 处理上一帧的添加
+		for (auto& [name, scene] : _vecSceneAdd)
+		{
+			// 不存在，直接添加
+			auto iter = _allScene.find(name);
+			if (iter == _allScene.end())
+			{
+				_allScene.insert({ name, scene });
+				continue;
+			}
+			if (iter->second == scene)
+			{
+				log_warn("场景重复添加：{}", name);
+				continue;
+			}
+			iter->second = scene;
+		}
+		_vecSceneAdd.clear();
 	}
 
 	void _update()
@@ -86,6 +107,9 @@ public:
 	}
 private:
 	std::unordered_map<std::string, Scene*> _allScene;
+	// 添加与移除均需在末尾处理
+	std::unordered_map<std::string, Scene*> _vecSceneAdd;
+	std::vector<std::string> _vecSceneDelete;
 
 };
 

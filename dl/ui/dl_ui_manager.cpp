@@ -525,7 +525,7 @@ void Manager::_resize()
 	_allPanel.ForEach(fn);
 }
 
-void Manager::_pre_update()
+void Manager::_update_pre()
 {
 	_bDebug = false;
 	_bHide = false;

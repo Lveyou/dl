@@ -130,6 +130,11 @@ std::string GetResName(std::string_view path_root, std::string_view path_name)
 		name.pop_back();
 	}
 
+	if (Any::Equal(name, '\\'))
+	{
+		log_err("路径存在反斜杠：{}", name);
+		Every::Replace(name, '\\', '.');
+	}
 	Every::Replace(name, '/', '.');
 	return name;
 }

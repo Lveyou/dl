@@ -77,6 +77,8 @@ public:
 
 	virtual void Update() override
 	{
+		if (g_input->KeyDown(KeyCode::R))
+			g_system->Exit();
 		// 切换
 		std::string name = _panel->GetSelectName();
 		if (_selectName != name)

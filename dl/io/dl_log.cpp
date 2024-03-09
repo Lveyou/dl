@@ -10,6 +10,7 @@
 #include "system/dl_time.h"
 #include "base/dl_range_erase.h"
 #include "memory/dl_code_cvt.h"
+#include "base/dl_string.h"
 
 namespace dl
 {
@@ -120,7 +121,7 @@ void log_imp(std::string_view str, const std::source_location location)
 		SetColorTime();
 		// 此种格式才能在vs里跳转
 		std::string s = fmt::format("{}({}):",
-			location.file_name(), location.line());
+			String::CvtPathSeparator(location.file_name()), location.line());
 		Output(fmt::format("{:.<48}", s));
 	}
 	// 时间戳

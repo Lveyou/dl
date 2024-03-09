@@ -53,6 +53,10 @@ public:
 	*/
 	void Start(const ParamWindow& param = {});
 	/**
+	* @brief 创建窗口 并进入 游戏循环
+	*/
+	void Exit();
+	/**
 	* @brief 设置 初始化函数
 	*/
 	void SetFuncInit(Func func) { _funcInit = func; }

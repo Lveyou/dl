@@ -240,7 +240,7 @@ public:
 	}
 
 	//! system调用
-	void _pre_update();
+	void _update_pre();
 	void _update();
 	void _render();
 

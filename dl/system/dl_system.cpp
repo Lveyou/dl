@@ -185,7 +185,6 @@ void System::Start(const ParamWindow& param)
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 	timeBeginPeriod(1);
 #endif
-	g_action->ExCreateCurtain(5);
 	while (!glfwWindowShouldClose(_imp->_window))
 	{
 		g_input->_update();//覆盖旧状态
@@ -193,9 +192,10 @@ void System::Start(const ParamWindow& param)
 
 		g_physics->Update();//计算物理
 
-		g_ui->_pre_update();
+		g_ui->_update_pre();
 		g_ui->_update();
 		g_action->_update();
+		g_scene->_update_pre();
 
 		g_vk->GfxLock();
 		if (_funcRun) _funcRun();//帧函数
@@ -263,9 +263,14 @@ void System::Start(std::string_view json_window, std::string_view json_path)
 	fn_load_path(); 
 	fn_load_window();
 
-	Start(param_window);
+	return Start(param_window);
 }
 
+
+void System::Exit()
+{
+	glfwSetWindowShouldClose(_imp->_window, 1);
+}
 
 void System::SetCursorPosition(Point xy)
 {
