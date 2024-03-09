@@ -31,12 +31,19 @@ public:
 		}
 		{
 			UI::Panel* panel = g_ui->CreatePanel();
+			panel->SetLocator(createLocatorZero());
+
 			gcSprite spr = g_factory->CreateSprite("panda");
 			spr->SetQuad(Every::Mul(spr->GetQuad(), 0.1f));
 
 			UI::Sprite* ui_spr = UI::Sprite::Create(spr);
 			ui_spr->SetElementData(Align::CC);
 			panel->Add(ui_spr);
+			UI::Text* ui_txt = g_ui->CreateTextDefault();
+			ui_txt->SetString("panda");
+			ui_txt->SetElementData(Align::CC);
+			panel->Add(ui_txt);
+
 			_btnScale = UI::ButtonScale::Create(panel);
 		}
 

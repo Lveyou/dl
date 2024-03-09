@@ -12,7 +12,7 @@ void Text::SetElementData(const Align::Direction2& hv)
 	_cptElemData._anchor = {};
 	_cptElemData._hv = hv;
 
-	//在组内则更新位置
+	// 在组内则更新位置
 	if (_panel)
 		_panel->OnChangeElementData(&_cpt);
 }

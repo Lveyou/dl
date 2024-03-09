@@ -72,8 +72,6 @@ void Panel::AddCpt(Components* cpt)
 		_add_sprite(cpt);
 	}*/
 
-
-
 	_allEle.push_back(cpt);
 }
 

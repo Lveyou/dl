@@ -26,7 +26,8 @@ class ButtonScale : public Button
 public:
 	/**
 	* @brief 缩放按钮
-	* @param[in] panel 被缩放的元素
+	* @param[in] panel 组件面板
+	* @note 你或许应该将panel的定位器设为空
 	*/
 	static ButtonScale* Create(Panel* panel, float min = 1.0f, float max = 1.2f, float dt = 1.0f);
 

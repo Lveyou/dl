@@ -198,8 +198,8 @@ void System::Start(const ParamWindow& param)
 		g_scene->_update_pre();
 
 		g_vk->GfxLock();
-		if (_funcRun) _funcRun();//帧函数
 		g_scene->_update();
+		if (_funcRun) _funcRun();//帧函数
 		g_vk->GfxUnlock();
 
 		g_ui->_render();
