@@ -98,7 +98,17 @@ constexpr bool IsOutRange(T x, T a, T b)
 * @param[in] x 底数，n64
 * @param[in] n 指数，n8[0, 255]
 */
-constexpr uint64_t Pow(uint64_t x, uint8_t n)
+template<typename T>
+constexpr T Pow(T x, T n)
+{
+	T ret = 1;
+	for (T i = 0; i < n; ++i)
+	{
+		ret *= x;
+	}
+	return ret;
+}
+constexpr uint64_t Pow64(uint64_t x, uint8_t n)
 {
 	uint64_t ret = 1;
 	for (uint8_t i = 0; i < n; ++i)
@@ -121,14 +131,14 @@ constexpr uint32_t Pow32(uint32_t x, uint8_t n)
 * @brief 2的整数次幂列表
 */
 constexpr uint64_t ARRAY_POW2[] = {
-	Pow(2,0),Pow(2,1),Pow(2,2),Pow(2,3),Pow(2,4),Pow(2,5),Pow(2,6),Pow(2,7),
-	Pow(2,8),Pow(2,9),Pow(2,10),Pow(2,11),Pow(2,12),Pow(2,13),Pow(2,14),Pow(2,15),
-	Pow(2,16),Pow(2,17),Pow(2,18),Pow(2,19),Pow(2,20),Pow(2,21),Pow(2,22),Pow(2,23),
-	Pow(2,24),Pow(2,25),Pow(2,26),Pow(2,27),Pow(2,28),Pow(2,29),Pow(2,30),Pow(2,31),
-	Pow(2,32),Pow(2,33),Pow(2,34),Pow(2,35),Pow(2,36),Pow(2,37),Pow(2,38),Pow(2,39),
-	Pow(2,40),Pow(2,41),Pow(2,42),Pow(2,43),Pow(2,44),Pow(2,45),Pow(2,46),Pow(2,47),
-	Pow(2,48),Pow(2,49),Pow(2,50),Pow(2,51),Pow(2,52),Pow(2,53),Pow(2,54),Pow(2,55),
-	Pow(2,56),Pow(2,57),Pow(2,58),Pow(2,59),Pow(2,60),Pow(2,61),Pow(2,62),Pow(2,63) };
+	Pow64(2,0),Pow64(2,1),Pow64(2,2),Pow64(2,3),Pow64(2,4),Pow64(2,5),Pow64(2,6),Pow64(2,7),
+	Pow64(2,8),Pow64(2,9),Pow64(2,10),Pow64(2,11),Pow64(2,12),Pow64(2,13),Pow64(2,14),Pow64(2,15),
+	Pow64(2,16),Pow64(2,17),Pow64(2,18),Pow64(2,19),Pow64(2,20),Pow64(2,21),Pow64(2,22),Pow64(2,23),
+	Pow64(2,24),Pow64(2,25),Pow64(2,26),Pow64(2,27),Pow64(2,28),Pow64(2,29),Pow64(2,30),Pow64(2,31),
+	Pow64(2,32),Pow64(2,33),Pow64(2,34),Pow64(2,35),Pow64(2,36),Pow64(2,37),Pow64(2,38),Pow64(2,39),
+	Pow64(2,40),Pow64(2,41),Pow64(2,42),Pow64(2,43),Pow64(2,44),Pow64(2,45),Pow64(2,46),Pow64(2,47),
+	Pow64(2,48),Pow64(2,49),Pow64(2,50),Pow64(2,51),Pow64(2,52),Pow64(2,53),Pow64(2,54),Pow64(2,55),
+	Pow64(2,56),Pow64(2,57),Pow64(2,58),Pow64(2,59),Pow64(2,60),Pow64(2,61),Pow64(2,62),Pow64(2,63) };
 constexpr uint32_t ARRAY_POW2_32[] = {
 	Pow32(2,0),Pow32(2,1),Pow32(2,2),Pow32(2,3),Pow32(2,4),Pow32(2,5),Pow32(2,6),Pow32(2,7),
 	Pow32(2,8),Pow32(2,9),Pow32(2,10),Pow32(2,11),Pow32(2,12),Pow32(2,13),Pow32(2,14),Pow32(2,15),

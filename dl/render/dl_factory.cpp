@@ -794,7 +794,7 @@ void Factory::_load_sprite()
 
 			for (size_t i = 0; i != tex_size; ++i)
 			{
-				std::string tex_path = PATH_CACHE + to_string(i) + ".png";
+				std::string tex_path = fmt::format("{}{}_{}.png", PATH_CACHE, i, 0);
 				Image* image_big = createImage(tex_path);
 				if (image_big == nullptr)
 				{
@@ -953,8 +953,15 @@ void Factory::_load_sprite()
 	size_t index_special = 0;//特殊精灵标记
 	for (auto& iter : all_snt)
 	{
-		//整个大图
-		Image* image_big = createImage(SIZE_TEXTURE_2D_SIZE, ColorDef::PURPLE);
+		// 整个大图 包含mipmap
+		std::array<Image*, NUM_MIPMAP_2D> vec_image_big;
+		unsigned size_big = SIZE_TEXTURE_2D;
+		for (size_t i = 0; i < vec_image_big.size(); ++i)
+		{
+			vec_image_big[i] = createImage(toLonger(size_big), ColorDef::PURPLE);
+			size_big >>= 1;
+			assert(size_big);
+		}
 		size_t id_rect = 0;
 		for (FactoryImp::SheetNodeTarget& snt : iter)
 		{
@@ -979,8 +986,29 @@ void Factory::_load_sprite()
 				image = createImage(snt._sheetNode._pathName);
 			}
 			assert(image);
-			//加入到大图
-			Img::AddImageRect(image_big, image, snt._sheetNode._rect, snt._lt);
+			// 加入到大图
+			for (size_t i = 0; i < vec_image_big.size(); ++i)
+			{
+				if (i == 0)
+					Img::AddImageRect(vec_image_big[i], image, snt._sheetNode._rect, snt._lt);
+				else
+				{
+					Float scale =  1.0f / Math::Pow(2u, (unsigned)i);
+					Size size = image->GetSize() / Math::Pow(2u, (unsigned)i);
+					if (Any::Zero(size))
+					{
+						continue;
+					}
+					RectU rect = toSize(toPosition(snt._sheetNode._rect) * scale);
+					PointU lt = toSize(toPosition(snt._lt) * scale);
+
+					Image* img_scale = Img::ResizeImage(image, size);
+					if(!img_scale)
+						continue;
+					Img::AddImageRect(vec_image_big[i], img_scale, rect, lt);
+					delete img_scale;
+				}
+			}
 			//--------------------记录Rect到Factory的_vecRectInfo----------------
 			//名字转换
 			std::string name;
@@ -1010,10 +1038,17 @@ void Factory::_load_sprite()
 			delete image;
 			++id_rect;
 		}
-		saveImage(image_big, PATH_CACHE + to_string(id_tex) + ".png");
+		for (size_t i = 0; i < vec_image_big.size(); ++i)
+		{
+			saveImage(vec_image_big[i], fmt::format("{}{}_{}.png", PATH_CACHE, id_tex, i));
+		}
+		
 		//创建vk资源
-		g_vk->CreateCanvas(id_tex, image_big);
-		delete image_big;
+		g_vk->CreateCanvas(id_tex, vec_image_big[0]);
+		for (size_t i = 0; i < vec_image_big.size(); ++i)
+		{
+			delete vec_image_big[i];
+		}
 		++id_tex;
 	}
 	_imp->_save_sprite_info(PATH_CACHE + "sprite.cache");

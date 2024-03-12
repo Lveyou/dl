@@ -3252,7 +3252,7 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 					}
 
 					//取整像素
-					if (true)
+					if (false)
 					{
 						Every::Round(pos);
 					}

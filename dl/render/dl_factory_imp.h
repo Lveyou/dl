@@ -21,8 +21,7 @@ namespace dl{
 //必须是正方形
 constexpr unsigned SIZE_TEXTURE_2D = 4096;
 constexpr Size SIZE_TEXTURE_2D_SIZE = { SIZE_TEXTURE_2D, SIZE_TEXTURE_2D };
-//动态纹理数
-//constexpr size_t NUM_TEXTURE_DYNAMIC = 4;
+constexpr size_t NUM_MIPMAP_2D = 4;
 
 
 class Model;

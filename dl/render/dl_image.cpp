@@ -4,6 +4,9 @@
 #include <stb_image.h>
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include <stb_image_write.h>
+#define STB_IMAGE_RESIZE_IMPLEMENTATION
+#include <stb_image_resize.h>
+
 #include <lunasvg.h>
 #if DL_PLATFORM != DL_PLATFORM_ANDROID
 #include <webp/decode.h>
@@ -13,6 +16,8 @@
 #include "math/dl_align.h"
 #include "math/dl_math.h"
 #include "io/dl_file.h"
+#include "io/dl_log.h"
+#include "base/dl_string.h"
 
 namespace dl
 {
@@ -280,6 +285,43 @@ void SetAlphaZero(Image* img)
 		}
 	}
 } 
+
+Image* ResizeImage(const Image* img, const Size& size)
+{
+	//FLAG_ALPHA_PREMULTIPLIED
+	if (Any::Zero(size))
+	{
+		log_err("目标大小错误：{}", to_string(size));
+		return nullptr;
+	}
+	Image* ret = createImage(size, ColorDef::BLUE);
+	int i = stbir_resize(
+		(unsigned char*)img->GetBuffer(), img->GetWidth(), img->GetHeight(), 0,
+		(unsigned char*)ret->GetBuffer(), ret->GetWidth(), ret->GetHeight(), 0,
+		STBIR_TYPE_UINT8, 4, 3, 0,
+		STBIR_EDGE_CLAMP, STBIR_EDGE_CLAMP, 
+		STBIR_FILTER_DEFAULT, STBIR_FILTER_DEFAULT, 
+		STBIR_COLORSPACE_SRGB, nullptr);
+	if (i == 0)
+	{
+		delete ret;
+		log_err("缩放图像失败：{}", to_string(size));
+		return nullptr;
+	}
+	return ret;
+}
+
+dl::Image* ResizeImage(const Image* img, Float scale)
+{
+	Size size = toSize(toPosition(img->GetSize()) * scale);
+	if (Any::Zero(size))
+	{
+		log_err("目标大小错误：{}", to_string(size));
+		return nullptr;
+	}
+	return ResizeImage(img, size);
+}
+
 }
 
 }

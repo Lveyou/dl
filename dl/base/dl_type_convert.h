@@ -153,6 +153,11 @@ constexpr std::array<T, N + 1> toLonger(const std::array<T, N>& a, const T& v = 
 	ret[N] = v;
 	return ret;
 }
+template<typename T>
+constexpr std::array<T, 2> toLonger(const T& v)
+{
+	return { v, v };
+}
 /**
 * @brief 长度-M
 */
@@ -165,6 +170,5 @@ constexpr std::array<T, N - M> toShorter(const std::array<T, N>& a)
 		ret[i] = a[i];
 	return ret;
 }
-
 
 }

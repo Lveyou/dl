@@ -108,9 +108,17 @@ bool IsHaveTranslucent(const Image* img, const RectU& rect);
 void AddImageRect(Image* img_tar, const Image* img_src, const RectU& rect, const PointU& tar_xy);
 
 /**
-	* @brief 设置透明色颜色为0，针对于某些颜色透明，但是其他通道非0
+* @brief 设置透明色颜色为0，针对于某些颜色透明，但是其他通道非0
 */
 void SetAlphaZero(const Image* img);
 
+/**
+* @brief 缩放图像
+* @param[in] img 图像
+* @param[in] size 目标大小
+*/
+Image* ResizeImage(const Image* img, const Size& size);
+
+Image* ResizeImage(const Image* img, Float scale);
 }
 }
