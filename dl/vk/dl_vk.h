@@ -38,6 +38,7 @@
 #include "base/dl_color.h"
 #include "render/dl_model_object.h"
 #include "render/dl_camera.h"
+#include "render/dl_render_def.h"
 
 namespace dl
 {
@@ -383,7 +384,13 @@ public:
 	* @brief 复制缓冲区 到 图像
 	*/
 	void CopyBufferToImage(VkBuffer buffer, VkImage image, uint32_t width, uint32_t height);
-
+	/**
+	* @brief 复制缓冲区 到 图像（mipmap）
+	*/
+	void CopyBufferToImageMulti(
+		const std::array<VkBuffer, NUM_MIPMAP_2D>& vec_buffer,
+		VkImage image, const std::array<Size, NUM_MIPMAP_2D>& vec_size);
+	
 	/**
 	* @brief 创建顶点缓冲（CPU不可访问，用于模型）
 	*/
@@ -612,7 +619,7 @@ public:
 
 
 	//! 创建Canvas（2d管线资源）
-	void CreateCanvas(size_t id, Image* image);
+	void CreateCanvas(size_t id, const std::array<Image*, NUM_MIPMAP_2D>& vec_image);
 
 	Canvas* GetCanvas(size_t id)
 	{
@@ -627,73 +634,12 @@ public:
 	}
 
 	//! 真正的创建一个2d管线纹理
-	Texture CreateTexture2D(Image* image);
+	Texture CreateTexture2D(const std::array<Image*, NUM_MIPMAP_2D>& vec_image);
 
-	//! 更新纹理区域
-	//仅更新2d的动态纹理
-	//必须通过暂存缓冲更新
-	void UpdateTexture2D(Texture tex, const PointU& xy, Image* image, const RectU& rect)
-	{
-		Size size = image->GetSize();
-		Size rect_size = Align::GetSize(rect);
-		PointU rect_lt = Align::GetLT(rect);
-		//mipmap数（2d暂时不生成mipmap，即使生成也要手动）
-		tex._mipLevel = 1;
-
-		VkDeviceSize imageSize = image->GetSizeByte();
-		//复制到暂存缓冲
-		VkBuffer stagingBuffer;
-		VkDeviceMemory stagingBufferMemory;
-		CreateBuffer(imageSize, VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
-			VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT,
-			stagingBuffer, stagingBufferMemory);
-
-		void* data;
-		vkMapMemory(_device, stagingBufferMemory, 0, imageSize, 0, &data);
-		memcpy(data, image->GetBuffer(), static_cast<size_t>(imageSize));
-		vkUnmapMemory(_device, stagingBufferMemory);
-
-		//转换状态 为 复制目标
-		TransitionImageLayout(tex._textureImage, VK_FORMAT_R8G8B8A8_SRGB,
-			VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-			tex._mipLevel);
-		//暂存缓冲 -> 显存缓冲
-		VkCommandBuffer commandBuffer = BeginSingleTimeCommands();
-		//指定区域
-		VkBufferImageCopy region{};
-		//偏移计算如下
-		//address of(x, y, z) = 
-		//	region->bufferOffset + 
-		//	(((z * imageHeight) + y) * rowLength + x) * elementSize;
-
-		region.bufferOffset = (rect_lt[1] * size[0] + rect_lt[0]) * sizeof(uint32_t);
-		region.bufferRowLength = (uint32_t)size[0];
-		region.bufferImageHeight = (uint32_t)size[1];
-
-		region.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-		region.imageSubresource.mipLevel = 0;
-		region.imageSubresource.baseArrayLayer = 0;
-		region.imageSubresource.layerCount = 1;
-
-		region.imageOffset = { (int32_t)xy[0], (int32_t)xy[1], 0 };
-		region.imageExtent = { (uint32_t)rect_size[0], (uint32_t)rect_size[1], 1 };
-
-		vkCmdCopyBufferToImage(commandBuffer, stagingBuffer, tex._textureImage,
-			VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
-
-		EndSingleTimeCommands(commandBuffer);
-
-		//转换状态 为 着色器资源
-		TransitionImageLayout(tex._textureImage, VK_FORMAT_R8G8B8A8_SRGB,
-			VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, 1);
-
-
-		vkDestroyBuffer(_device, stagingBuffer, nullptr);
-		vkFreeMemory(_device, stagingBufferMemory, nullptr);
-
-		//tex._textureImageView = CreateImageView(tex._textureImage,
-		//	VK_FORMAT_R8G8B8A8_SRGB, VK_IMAGE_ASPECT_COLOR_BIT, tex._mipLevel);
-	}
+	//! 更新纹理区域（自动生成mipmap）
+	// 仅更新2d的动态纹理
+	// 必须通过暂存缓冲更新
+	void UpdateTexture2D(Texture tex, const PointU& xy, Image* image, const RectU& rect);
 
 	//！导出交换链图像
 	void ScreenShot(std::string_view path_name)

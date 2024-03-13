@@ -8,7 +8,7 @@
 * @date		21-08-09
 *
 * @note		基本的图像对象，使用stb_image库加载
-* @note		基于4字节的n32颜色，内部通道为ABGR，接口使用Color.h规定的
+* @note		基于4字节的n32颜色，内部通道为ABGR，接口使用Color.h规定的RGBA
 * @note		注意转为char访问时，需要考虑字节序
 * 
 * @note		svg格式解析基于lunasvg

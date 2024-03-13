@@ -39,6 +39,7 @@
 * 加减乘除如下：Addition(add)、Subtraction(sub)、multiplication(mul)、division(div)
 * 求和、求积：sum、product
 * func为回调函数，fn为局部lambda函数
+* small <-> large
 */
 
 /**
@@ -64,6 +65,7 @@
 * Reset代表重置、Delete代表删除、Clear代表清除、Release代表按钮释放尽量不作其他用途（现在Click用于按钮按下）。
 * Clone代表复制，Copy代表复制。前者为新建元素，后者为已有元素复制另外一个元素属性。
 * GetBuffer返回byte流，GetData返回实际类型指针。
+* 
 */
 
 /**

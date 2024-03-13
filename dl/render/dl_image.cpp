@@ -25,7 +25,7 @@ namespace dl
 dl::Image* createImage(const Size& size, const Color& col)
 {
 	Image* ret = new Image(size);
-	ret->Fill(RGBA::Create(col));
+	ret->Fill(ABGR::Create(col));
 	return ret;
 }
 

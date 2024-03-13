@@ -124,7 +124,7 @@ C Ceil(const C& c)
 }
 
 /**
-* @brief 取闭区间
+* @brief 取[min, max]
 */
 template<typename C, typename T>
 constexpr void Clamp(C& c, const T& v_min, const T& v_max)
@@ -138,6 +138,27 @@ constexpr C Clamp(const C& c, const T& v_min, const T& v_max)
 {
 	C ret = c;
 	Clamp(ret, v_min, v_max);
+	return ret;
+}
+
+/**
+* @brief 取[min, +∞)
+*/
+template<typename C, typename T>
+constexpr void ClampFloor(C& c, const T& v_min)
+{
+	for (auto& iter : c)
+	{
+		if (iter < v_min)
+			iter = v_min;
+	}
+}
+template<typename C, typename T>
+[[nodiscard]]
+constexpr C ClampFloor(const C& c, const T& v_min)
+{
+	C ret = c;
+	ClampFloor(ret, v_min);
 	return ret;
 }
 

@@ -8,6 +8,7 @@
 #include "dl_free_type.h"
 #include "io/dl_json.h"
 #include "system/dl_audio.h"
+#include "render/dl_render_def.h"
 
 namespace dl
 {
@@ -758,9 +759,19 @@ bool FactoryImp::_reg_image(Image* image, size_t& id_tex, size_t& id_rect)
 		_allTexPack.push_back(tex_pack);
 		_allTexRect.push_back({ rect });
 
-		Image* image_big = createImage(SIZE_TEXTURE_2D_SIZE, ColorDef::BLUE);
-		g_vk->CreateCanvas(id_tex, image_big);
-		delete image_big;
+		std::array<Image*, NUM_MIPMAP_2D> vec_image;
+		unsigned size_big = SIZE_TEXTURE_2D;
+		for (size_t i = 0; i < vec_image.size(); ++i)
+		{
+			vec_image[i] = createImage(toLonger(size_big), ColorDef::BLUE);
+			size_big >>= 1;
+			assert(size_big);
+		}
+		g_vk->CreateCanvas(id_tex, vec_image);
+		for (size_t i = 0; i < vec_image.size(); ++i)
+		{
+			delete vec_image[i];
+		}
 	}
 	
 	Texture tex = g_vk->GetCanvas(id_tex)->_texture;
@@ -794,16 +805,28 @@ void Factory::_load_sprite()
 
 			for (size_t i = 0; i != tex_size; ++i)
 			{
-				std::string tex_path = fmt::format("{}{}_{}.png", PATH_CACHE, i, 0);
-				Image* image_big = createImage(tex_path);
-				if (image_big == nullptr)
+				bool fail = false;
+				std::array<Image*, NUM_MIPMAP_2D> vec_image;
+				for (size_t j = 0; j < vec_image.size(); ++j)
 				{
-					log_err("纹理加载失败：{}", tex_path);
-					continue;
+					std::string tex_path = fmt::format("{}{}_{}.png", PATH_CACHE, i, j);
+					vec_image[j] = createImage(tex_path);
+					if (vec_image[j] == nullptr)
+					{
+						log_err("纹理加载失败：{}", tex_path);
+						fail = true;
+						break;
+					}
 				}
-				//创建纹理资源（创建Canvas，并创建纹理）
-				g_vk->CreateCanvas(i, image_big);
-				delete image_big;
+				if (!fail)
+				{
+					//创建纹理资源（创建Canvas，并创建纹理）
+					g_vk->CreateCanvas(i, vec_image);
+				}
+				for (size_t j = 0; j < vec_image.size(); ++j)
+				{
+					delete vec_image[j];
+				}
 			}
 			log_msg("从缓存目录读取2d资源完成：{}", PATH_CACHE);
 			_imp->_numTexStatic = tex_size;//记录2d静态纹理数量
@@ -995,16 +1018,14 @@ void Factory::_load_sprite()
 				{
 					Float scale =  1.0f / Math::Pow(2u, (unsigned)i);
 					Size size = image->GetSize() / Math::Pow(2u, (unsigned)i);
-					if (Any::Zero(size))
-					{
-						continue;
-					}
+					Every::ClampFloor(size, 1u);
 					RectU rect = toSize(toPosition(snt._sheetNode._rect) * scale);
 					PointU lt = toSize(toPosition(snt._lt) * scale);
 
 					Image* img_scale = Img::ResizeImage(image, size);
-					if(!img_scale)
-						continue;
+					assert(img_scale);
+					/*if(!img_scale)
+						continue;*/
 					Img::AddImageRect(vec_image_big[i], img_scale, rect, lt);
 					delete img_scale;
 				}
@@ -1044,7 +1065,7 @@ void Factory::_load_sprite()
 		}
 		
 		//创建vk资源
-		g_vk->CreateCanvas(id_tex, vec_image_big[0]);
+		g_vk->CreateCanvas(id_tex, vec_image_big);
 		for (size_t i = 0; i < vec_image_big.size(); ++i)
 		{
 			delete vec_image_big[i];

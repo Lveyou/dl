@@ -1449,6 +1449,36 @@ void VK::CopyBufferToImage(VkBuffer buffer, VkImage image, uint32_t width, uint3
 	EndSingleTimeCommands(commandBuffer);
 }
 
+void VK::CopyBufferToImageMulti(
+	const std::array<VkBuffer, NUM_MIPMAP_2D>& vec_buffer, 
+	VkImage image, const std::array<Size, NUM_MIPMAP_2D>& vec_size)
+{
+	VkCommandBuffer commandBuffer = BeginSingleTimeCommands();
+	// 指定属性
+	VkBufferImageCopy region{};
+	region.bufferOffset = 0;
+	region.bufferRowLength = 0;
+	region.bufferImageHeight = 0;
+
+	for (size_t i = 0; i < vec_buffer.size(); ++i)
+	{
+		region.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+		region.imageSubresource.mipLevel = (uint32_t)i;
+		region.imageSubresource.baseArrayLayer = 0;
+		region.imageSubresource.layerCount = 1;
+
+		region.imageOffset = { 0, 0, 0 };
+		region.imageExtent = { 
+			(uint32_t)vec_size[i][0], (uint32_t)vec_size[i][1], 1};
+
+		vkCmdCopyBufferToImage(commandBuffer, vec_buffer[i], image,
+			VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+	}
+	
+
+	EndSingleTimeCommands(commandBuffer);
+}
+
 void VK::CreateImage(uint32_t w, uint32_t h, uint32_t mip_level, VkSampleCountFlagBits numSamples,
 	VkFormat format, VkImageTiling tiling, VkImageUsageFlags usage,
 	VkMemoryPropertyFlags properties, VkImage& image, VkDeviceMemory& imageMemory)
@@ -2482,8 +2512,8 @@ void VK::_create_2d()
 	samplerInfo.compareOp = VK_COMPARE_OP_ALWAYS;
 	samplerInfo.mipmapMode = VK_SAMPLER_MIPMAP_MODE_LINEAR;
 	samplerInfo.mipLodBias = 0.0f;
-	samplerInfo.minLod = 0.0f;
-	samplerInfo.maxLod = 0.0f;
+	samplerInfo.minLod = 0;
+	samplerInfo.maxLod = NUM_MIPMAP_2D;
 
 	if (vkCreateSampler(_device, &samplerInfo, nullptr, &_2d._textureSampler) != VK_SUCCESS)
 	{
@@ -3072,13 +3102,12 @@ size_t VK::CreateTexture(std::string_view path_name)
 	return ret;
 }
 
-void VK::CreateCanvas(size_t id, Image* image)
+void VK::CreateCanvas(size_t id, const std::array<Image*, NUM_MIPMAP_2D>& vec_image)
 {
-	assert(image);
 	assert(id == _2d._allCanvas.size());
 	Canvas* canvas = new Canvas;
 	canvas->_id = id;
-	canvas->_texture = CreateTexture2D(image);
+	canvas->_texture = CreateTexture2D(vec_image);
 	canvas->_numVertex = NUM_START_2D_VERTEX;
 	CreateVertexBufferCPU<Vertex2D>(canvas->_numVertex,
 		canvas->_vertexBuffer, canvas->_vertexBufferMemory, canvas->_vertexBufferSize);
@@ -3123,62 +3152,165 @@ void VK::CreateCanvas(size_t id, Image* image)
 	}
 }
 
-Texture VK::CreateTexture2D(Image* image)
+Texture VK::CreateTexture2D(const std::array<Image*, NUM_MIPMAP_2D>& vec_image)
 {
-	assert(image);
+	for(auto& iter : vec_image)
+		assert(iter);
 
 	Texture tex;
+	// mipmap数
+	tex._mipLevel = NUM_MIPMAP_2D;
 
-	Size size = image->GetSize();
-	//mipmap数（2d暂时不生成mipmap，即使生成也要手动）
-	tex._mipLevel = 1;
-
-	VkDeviceSize imageSize = image->GetSizeByte();
-	//复制到暂存缓冲
-	VkBuffer stagingBuffer;
-	VkDeviceMemory stagingBufferMemory;
-	CreateBuffer(imageSize, VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
-		VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT,
-		stagingBuffer, stagingBufferMemory);
-
-	void* data;
-	vkMapMemory(_device, stagingBufferMemory, 0, imageSize, 0, &data);
-	memcpy(data, image->GetBuffer(), static_cast<size_t>(imageSize));
-	vkUnmapMemory(_device, stagingBufferMemory);
-
-	//if (delete_image)
-	//	delete image;
-	//创建显存图像，VK_IMAGE_USAGE_TRANSFER_SRC_BIT用于生成mipmap
-	//还用于导出图像
-	CreateImage((uint32_t)size[0], (uint32_t)size[1], tex._mipLevel, VK_SAMPLE_COUNT_1_BIT,
+	std::array<Size, NUM_MIPMAP_2D> vec_size; // 图像大小
+	std::array<VkBuffer, NUM_MIPMAP_2D> vec_buffer_stag; // 暂存缓冲
+	std::array<VkDeviceMemory, NUM_MIPMAP_2D> vec_buffer_stag_mem; // 暂存缓冲内存
+	for (size_t i = 0; i < NUM_MIPMAP_2D; ++i)
+	{
+		vec_size[i] = vec_image[i]->GetSize();
+		// 创建
+		VkDeviceSize imageSize = vec_image[i]->GetSizeByte();
+		CreateBuffer(imageSize, VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
+			VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT,
+			vec_buffer_stag[i], vec_buffer_stag_mem[i]);
+		void* data;
+		// 拷贝
+		vkMapMemory(_device, vec_buffer_stag_mem[i], 0, imageSize, 0, &data);
+		memcpy(data, vec_image[i]->GetBuffer(), static_cast<size_t>(imageSize));
+		vkUnmapMemory(_device, vec_buffer_stag_mem[i]);
+	}
+	// 创建显存图像，VK_IMAGE_USAGE_TRANSFER_SRC_BIT用于生成mipmap
+	// 还用于导出图像
+	CreateImage((uint32_t)vec_size[0][0], (uint32_t)vec_size[0][1], tex._mipLevel, VK_SAMPLE_COUNT_1_BIT,
 		VK_FORMAT_R8G8B8A8_SRGB,
 		VK_IMAGE_TILING_OPTIMAL,
-		VK_IMAGE_USAGE_TRANSFER_SRC_BIT
-		| VK_IMAGE_USAGE_TRANSFER_DST_BIT
-		| VK_IMAGE_USAGE_SAMPLED_BIT,
+		VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT,
 		VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
 		tex._textureImage, tex._textureImageMemory);
+	// 转换状态 为 复制目标
+	TransitionImageLayout(tex._textureImage, VK_FORMAT_R8G8B8A8_SRGB,
+		VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+		tex._mipLevel);
+
+	// 暂存缓冲 -> 显存缓冲
+	CopyBufferToImageMulti(vec_buffer_stag, tex._textureImage, vec_size);
+	// 转换状态 为 着色器资源
+	TransitionImageLayout(tex._textureImage, VK_FORMAT_R8G8B8A8_SRGB,
+		VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, tex._mipLevel);
+
+	// 释放
+	for (size_t i = 0; i < NUM_MIPMAP_2D; ++i)
+	{
+		vkDestroyBuffer(_device, vec_buffer_stag[i], nullptr);
+		vkFreeMemory(_device, vec_buffer_stag_mem[i], nullptr);
+	}
+
+	// 创建视图
+	tex._textureImageView = CreateImageView(tex._textureImage,
+		VK_FORMAT_R8G8B8A8_SRGB, VK_IMAGE_ASPECT_COLOR_BIT, tex._mipLevel);
+
+	tex._width = (uint32_t)vec_size[0][0];
+	tex._height = (uint32_t)vec_size[0][1];
+	return tex;
+}
+
+void VK::UpdateTexture2D(Texture tex, const PointU& xy, Image* image, const RectU& rect)
+{
+	//mipmap数
+	tex._mipLevel = NUM_MIPMAP_2D;
+
+	// 生成图像组
+	struct ImageMipmap
+	{
+		Image* _img;
+		PointU _xy;
+		RectU _rect;
+	};
+	std::array<ImageMipmap, NUM_MIPMAP_2D> vec_image;
+	vec_image[0]._img = image;
+	vec_image[0]._xy = xy;
+	vec_image[0]._rect = rect;
+	for (size_t i = 1; i < vec_image.size(); ++i)
+	{
+		ImageMipmap& last = vec_image[i - 1];
+		Size size = last._img->GetSize() / 2u;
+		Every::ClampFloor(size, 1u);
+		vec_image[i]._img = Img::ResizeImage(image, size);
+		vec_image[i]._xy = toSize(toPosition(last._xy) * 0.5f);
+		vec_image[i]._rect = toSize(toPosition(last._rect) * 0.5f);
+	}
+
+	std::array<Size, NUM_MIPMAP_2D> vec_size; // 图像大小
+	std::array<VkBuffer, NUM_MIPMAP_2D> vec_buffer_stag; // 暂存缓冲
+	std::array<VkDeviceMemory, NUM_MIPMAP_2D> vec_buffer_stag_mem; // 暂存缓冲内存
+	for (size_t i = 0; i < NUM_MIPMAP_2D; ++i)
+	{
+		vec_size[i] = vec_image[i]._img->GetSize();
+		// 创建
+		VkDeviceSize imageSize = vec_image[i]._img->GetSizeByte();
+		CreateBuffer(imageSize, VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
+			VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT,
+			vec_buffer_stag[i], vec_buffer_stag_mem[i]);
+		void* data;
+		// 拷贝
+		vkMapMemory(_device, vec_buffer_stag_mem[i], 0, imageSize, 0, &data);
+		memcpy(data, vec_image[i]._img->GetBuffer(), static_cast<size_t>(imageSize));
+		vkUnmapMemory(_device, vec_buffer_stag_mem[i]);
+	}
+
 	//转换状态 为 复制目标
 	TransitionImageLayout(tex._textureImage, VK_FORMAT_R8G8B8A8_SRGB,
 		VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
 		tex._mipLevel);
 	//暂存缓冲 -> 显存缓冲
-	CopyBufferToImage(stagingBuffer, tex._textureImage,
-		(uint32_t)size[0], (uint32_t)size[1]);
+	VkCommandBuffer commandBuffer = BeginSingleTimeCommands();
+	//指定区域
+	VkBufferImageCopy region{};
+	//偏移计算如下
+	//address of(x, y, z) = 
+	//	region->bufferOffset + 
+	//	(((z * imageHeight) + y) * rowLength + x) * elementSize;
+
+	
+
+	for (size_t i = 0; i < vec_buffer_stag.size(); ++i)
+	{
+		Size size = vec_image[i]._img->GetSize();
+		Size rect_size = Align::GetSize(vec_image[i]._rect);
+		Every::ClampFloor(rect_size, 1u);
+		PointU rect_lt = Align::GetLT(vec_image[i]._rect);
+
+		region.bufferOffset = (rect_lt[1] * size[0] + rect_lt[0]) * sizeof(uint32_t);
+		region.bufferRowLength = (uint32_t)size[0];
+		region.bufferImageHeight = (uint32_t)size[1];
+
+		region.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+		region.imageSubresource.mipLevel = (uint32_t)i;
+		region.imageSubresource.baseArrayLayer = 0;
+		region.imageSubresource.layerCount = 1;
+
+		region.imageOffset = { (int32_t)vec_image[i]._xy[0], (int32_t)vec_image[i]._xy[1], 0 };
+		region.imageExtent = { (uint32_t)rect_size[0], (uint32_t)rect_size[1], 1 };
+
+		vkCmdCopyBufferToImage(commandBuffer, vec_buffer_stag[i], tex._textureImage,
+			VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+	}
+
+	EndSingleTimeCommands(commandBuffer);
+
 	//转换状态 为 着色器资源
 	TransitionImageLayout(tex._textureImage, VK_FORMAT_R8G8B8A8_SRGB,
-		VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, 1);
+		VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, tex._mipLevel);
 
-
-	vkDestroyBuffer(_device, stagingBuffer, nullptr);
-	vkFreeMemory(_device, stagingBufferMemory, nullptr);
-
-	tex._textureImageView = CreateImageView(tex._textureImage,
-		VK_FORMAT_R8G8B8A8_SRGB, VK_IMAGE_ASPECT_COLOR_BIT, tex._mipLevel);
-
-	tex._width = (uint32_t)size[0];
-	tex._height = (uint32_t)size[1];
-	return tex;
+	// 释放
+	for (size_t i = 0; i < NUM_MIPMAP_2D; ++i)
+	{
+		vkDestroyBuffer(_device, vec_buffer_stag[i], nullptr);
+		vkFreeMemory(_device, vec_buffer_stag_mem[i], nullptr);
+	}
+	for (size_t i = 1; i < vec_image.size(); ++i)
+	{
+		delete vec_image[i]._img;
+	}
 }
 
 void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_translucent)
