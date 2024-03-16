@@ -3,44 +3,40 @@
 
 namespace dl
 {
-
+	Scene::Scene()
+	{
+		_root = g_ui->CreatePanel();
+		_root->SetAutoRun(false);
+		_root->SetAutoRender(false);
+	}
 	Scene::~Scene()
 	{
-		for (auto& iter : _allPanel)
-		{
-			g_ui->DeletePanel(iter.second);
-		}
+		g_ui->DeletePanel(_root, true);
 	}
 
 	dl::UI::Panel* Scene::CreatePanel(std::string_view name)
 	{
-		auto iter = _allPanel.find(std::string{ name });
-		if (iter != _allPanel.end())
-		{
-			log_warn("Panel已存在：{}", name);
-			return iter->second;
-		}
+		// UI::Panel*  _root->GetChild(name);
+		// auto iter = _allPanel.find(std::string{ name });
+		// if (iter != _allPanel.end())
+		// {
+		// 	log_warn("Panel已存在：{}", name);
+		// 	return iter->second;
+		// }
 		UI::Panel* ret = g_ui->CreatePanel();
-		ret->SetAutoRun(false);
-		_allPanel[std::string{ name }] = ret;
+		g_ui->SetPanelParent(ret, _root);
 		return ret;
 	}
 
 	void Scene::_update()
 	{
-		for (auto& iter : _allPanel)
-		{
-			iter.second->Update();
-		}
+		_root->Update();
 		Update();
 	}
 
 	void Scene::_render()
 	{
-		for (auto& iter : _allPanel)
-		{
-			iter.second->Render();
-		}
+		_root->Render();
 		Render();
 	}
 

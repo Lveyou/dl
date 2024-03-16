@@ -79,6 +79,7 @@ public:
 	}
 
 	Coor* GetCoor() { return _spr->GetCoor(); }
+	gcSprite GetSprite() { return _spr; }
 
 	void SetMode(const Position& size, Mode mode);
 

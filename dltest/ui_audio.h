@@ -11,7 +11,6 @@ public:
 		UI::Panel* panel = CreatePanel("root");
 		panel->SetPosScale({ 0.0f, 0.0f });
 		panel->SetPosPixel(POS_CONTENT);
-		panel->SetAutoRun(false);
 
 		UI::Panel* panel_menu = g_ui->CreatePanel();
 		panel_menu->SetLocator(createLocatorX(128));
@@ -61,7 +60,6 @@ public:
 	}
 	virtual void Render() override
 	{
-		Scene::Render();
 		g_gfx->RenderCoor(_coorRender, false);
 		g_gfx->SetCoor(_coorRender);
 		std::size_t i = _panelMenu->GetSelectIndex();

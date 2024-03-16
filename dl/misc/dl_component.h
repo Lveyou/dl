@@ -340,6 +340,7 @@ namespace Cpt
 	using IsPickup = Function<std::function<bool()>, str_uid("IsPickup")>;//!< 拾取
 	using IsSelect = Function<std::function<bool()>, str_uid("IsSelect")>;//!< 选择
 	using IsClick = Function<std::function<bool()>, str_uid("IsClick")>;//!< 点击
+	using IsDown = Function<std::function<bool()>, str_uid("IsDown")>;//!< 按下状态
 	using GetCoor = Function<std::function<dl::Coor* ()>, str_uid("GetCoor")>;//!< 返回坐标系
 	using GetOrder = Function<std::function<float()>, str_uid("GetOrder")>;//!< 返回order
 	using Update = Function<std::function<void()>, str_uid("Update")>;//!< 逻辑

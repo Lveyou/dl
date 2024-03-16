@@ -81,9 +81,17 @@ public:
 	}
 	/**
 	* @brief 删除一个Panel
+	* @param[in] del_child 是否删除子节点
 	*/
-	void DeletePanel(Panel* panel)
+	void DeletePanel(Panel* panel, bool del_child = false)
 	{
+		if(del_child)
+		{
+			for(auto& iter : panel->_node->GetChild())
+			{
+				DeletePanel(iter->GetValue(), true);
+			}
+		}
 		_allPanel.Del(panel->_node);
 		delete panel;
 	}

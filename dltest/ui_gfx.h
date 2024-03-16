@@ -70,7 +70,6 @@ public:
 	}
 	virtual void Render() override
 	{
-		_panel->Render();
 		g_gfx->RenderCoor(_coorRender, false);
 		g_gfx->SetCoor(_coorRender);
 		std::size_t i = _panelMenu->GetSelectIndex();

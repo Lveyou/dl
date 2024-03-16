@@ -200,9 +200,11 @@ void Panel::Render()
 		return;
 	if (_bRender)
 	{
-		log_err("已经调用过Render！");
+		log_warn("已经调用过Render：{}", _name);
 		return;
 	}
+	
+	// 这里包含自动调用、手动调用的情况，但自动调用后执行
 	_bRender = true;
 	/*if (_bg)
 		{
@@ -243,6 +245,10 @@ void Panel::_render_child()
 	{
 		Panel* child = iter->GetValue();
 		if (child->_bAutoRun)
+		{
+			child->Render();
+		}
+		else if(child->_bAutoRender && child->_bUpdate && !child->_bRender)
 		{
 			child->Render();
 		}

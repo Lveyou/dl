@@ -7,7 +7,7 @@
 * @author	lveyou
 * @date		24-03-09
 *
-* @note		ui或逻辑的组织调用。可单独使用
+* @note		ui或逻辑的组织调用
 */
 #pragma once
 #include <unordered_map>
@@ -15,36 +15,44 @@
 
 #include "io/dl_log.h"
 #include "base/dl_range_any.h"
+#include "ui/dl_ui_panel.h"
 
 namespace dl
 {
 
-namespace UI
-{
-	class Panel;
-}
 //! 场景
 class Scene
 {
 	friend class SceneManager;
 public:
-	Scene() :
-		_name{ "not_call_add" }
-	{}
+	Scene();
 	virtual ~Scene();
 	virtual void Update() {};
 	virtual void Render() {};
 
-	//! 创建的Panel会标记为不自动运行，由Scene控制
+	//! 创建子 Panel
 	UI::Panel* CreatePanel(std::string_view name);
 	//! 返回设定的名字（添加到场景管理器时设置）
-	std::string GetName() { return _name; }
+	std::string GetName() { return _root->GetName(); }
+	//! 设置唯一可见 Panel
+	// void SetVisibleOnly(UI::Panel* panel)
+	// {
+	// 	auto iter = _allPanel.find(panel->GetName());
+	// 	if(iter == _allPanel.end())
+	// 	{
+	// 		log_err("not find panel: {}", panel->GetName());
+	// 		return;
+	// 	}
+	// 	for(auto& p : _allPanel)
+	// 	{
+	// 		panel->SetVisible(p.second == panel);
+	// 	}
+	// }
 
 	void _update();
 	void _render();
-private:
-	std::unordered_map<std::string, UI::Panel*> _allPanel;
-	std::string _name;
+protected:
+	UI::Panel* _root;
 };
 
 //! 场景
@@ -59,7 +67,7 @@ public:
 	*/
 	void Add(std::string_view name, Scene* scene)
 	{
-		scene->_name = std::string{ name };
+		scene->_root->SetName(name);
 		_vecSceneAdd[std::string{ name }] = scene;
 	}
 	/**

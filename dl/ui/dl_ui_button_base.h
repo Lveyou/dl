@@ -79,6 +79,14 @@ public:
 	* @note 对于 radio来说，单击才会触发
 	*/
 	bool IsClick();
+	/**
+	* @brief 控件按下状态
+	* @note 状态为DOWN
+	*/
+	bool IsDown()
+	{
+		return _state == State::DOWN;
+	}
 
 	//! 经过按钮，直到离开控件再次进入才会返回真
 	bool IsThrough();
@@ -178,6 +186,7 @@ private:
 	Cpt::SetOrder _cptSetOrder;
 	Cpt::GetCoor _cptGetCoor;
 	Cpt::IsClick _cptIsClick;
+	Cpt::IsDown _cptIsDown;
 	Cpt::IsSelect _cptIsOpen;
 	Cpt::SetSelect _cptSetOpen;
 	Cpt::ElementData _cptElemData;
@@ -199,6 +208,7 @@ private:
 		_cptSetOrder = std::bind(&Button::SetOrder, this, std::placeholders::_1);
 		_cptGetCoor = std::bind(&Button::GetCoor, this);
 		_cptIsClick = std::bind(&Button::IsClick, this);
+		_cptIsDown = std::bind(&Button::IsDown, this);
 		_cptIsOpen = std::bind(&Button::IsSelect, this);
 		_cptSetOpen = std::bind(&Button::SetSelect, this, std::placeholders::_1);
 		_cptClone = std::bind(&Button::_clone, this);
@@ -210,6 +220,7 @@ private:
 		_cpt.PushBack(&_cptSetOrder);
 		_cpt.PushBack(&_cptGetCoor);
 		_cpt.PushBack(&_cptIsClick);
+		_cpt.PushBack(&_cptIsDown);
 		_cpt.PushBack(&_cptIsOpen);
 		_cpt.PushBack(&_cptSetOpen);
 		_cpt.PushBack(&_cptClone);

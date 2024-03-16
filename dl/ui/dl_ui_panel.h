@@ -140,7 +140,11 @@ public:
 	* @note 自动执行的前提是 父节点开启自动执行
 	*/
 	void SetAutoRun(bool auto_run) { _bAutoRun = auto_run; }
-
+	/**
+	* @brief 设置是否自动绘制
+	* @note 默认开启，表示调用Update则自动调用Render
+	*/
+	void SetAutoRender(bool auto_render) { _bAutoRender = auto_render; }
 	/**
 	* @brief 设置order
 	* @note 创建panel会自动设置，也可以手动指定
@@ -149,6 +153,13 @@ public:
 	{
 		_order = order;
 		_refresh_order();
+	}
+	/**
+	* @brief 设置名字
+	*/
+	void SetName(std::string_view name)
+	{
+		_name = name;
 	}
 
 	/**
@@ -183,6 +194,12 @@ public:
 	* @node 默认情况会自动调用
 	*/
 	void Update();
+	/**
+	* @brief 执行绘制
+	* @node 默认情况会自动调用
+	* @note 如果关闭了自动执行，但手动调用了Update，则也自动调用Render，
+	*		可通过SetAutoRender关闭
+	*/
 	void Render();
 
 	/**
@@ -193,6 +210,10 @@ public:
 	* @brief 执行了Render
 	*/
 	bool IsRender() { return _bRender; }
+	/**
+	* @brief 返回名字
+	*/
+	std::string GetName() { return _name; }
 	/**
 	* @brief 返回坐标系
 	* @note 通过SetAutoCoor取消自动定位
@@ -254,6 +275,14 @@ public:
 	size_t GetClickIndex()
 	{
 		return GetIndex<Cpt::IsClick>();
+	}
+	/**
+	* @brief 返回被按下的元素
+	* @retval 没有返回-1
+	*/
+	size_t GetDownIndex()
+	{
+		return GetIndex<Cpt::IsDown>();
 	}
 
 	/**
@@ -391,6 +420,7 @@ private:
 	Panel() :
 		_order{ Z_DEFAULT_UI },
 		_bAutoRun{ true },
+		_bAutoRender{ true },
 		_bNeedRefreshPos{ false },
 		_bNeedRefreshLocator{ false },
 		_bDisableLocator{ false },
@@ -419,12 +449,15 @@ private:
 		delete _bg;
 		delete _coor;
 	}
+	// 添加到 Scene时自动设置（初始值为地址）
+	std::string _name;
 	std::vector<Components*> _allEle;// 子元素
 
 	Coor* _coor;
 	float _order;
 
-	bool _bAutoRun;// 自动运行
+	bool _bAutoRun;// 自动运行（由父节点调用Update和Render）
+	bool _bAutoRender;// 如果调用了Update，则自动调用Render（由父节点）
 	bool _bNeedRefreshPos; // 更新位置
 	bool _bNeedRefreshLocator; // 重新定位
 	bool _bDisableLocator;// 禁用定位器，暂未使用

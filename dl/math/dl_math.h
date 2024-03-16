@@ -343,7 +343,7 @@ std::vector<Point> getCircle(const Point& xy, unsigned rad);
 * @param[in] n 分子
 * @param[in] d 分母
 */
-constexpr double PI(unsigned n, unsigned d = 1)
+constexpr double PI(unsigned n = 1, unsigned d = 1)
 {
 #ifdef __cpp_lib_concepts
 	return std::numbers::pi * n / d;

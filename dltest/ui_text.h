@@ -11,7 +11,6 @@ public:
 		UI::Panel* panel = CreatePanel("root");
 		panel->SetPosScale({ 0.0f, 0.0f });
 		panel->SetPosPixel(POS_CONTENT);
-		panel->SetAutoRun(false);
 		panel->SetLocator(createLocatorX(200, 3, 100));
 
 		{

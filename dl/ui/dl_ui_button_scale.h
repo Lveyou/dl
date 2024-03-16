@@ -66,10 +66,7 @@ private:
 	float _cur;
 
 	virtual void UpdateChild(State state_pre, State state) override;
-	virtual void RenderChild(State state_pre, State state) override
-	{
-		_panel->Render();
-	}
+	virtual void RenderChild(State state_pre, State state) override{}
 };
 
 }

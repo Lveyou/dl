@@ -112,8 +112,6 @@ void UICrypto::Update()
 
 void UICrypto::Render()
 {
-	_panel->Render();
-	
 }
 
 void UICrypto::_init_xor()
@@ -192,9 +190,6 @@ void UICrypto::_run_xor()
 			}
 		};
 	fn_run();
-
-	_panelXorA->Render();
-	_panelXorB->Render();
 }
 
 void UICrypto::_init_han()
@@ -273,9 +268,6 @@ void UICrypto::_run_han()
 			}
 		};
 	fn_run();
-
-	_panelHanA->Render();
-	_panelHanB->Render();
 }
 
 void UICrypto::_init_base64()
@@ -352,9 +344,6 @@ void UICrypto::_run_base64()
 			}
 		};
 	fn_run();
-
-	_panelBase64A->Render();
-	_panelBase64B->Render();
 }
 
 void UICrypto::_init_md5()
@@ -421,9 +410,6 @@ void UICrypto::_run_md5()
 			}
 		};
 	fn_run();
-
-	_panelMd5A->Render();
-	_panelMd5B->Render();
 }
 
 void UICrypto::_init_crc32()
@@ -490,7 +476,4 @@ void UICrypto::_run_crc32()
 			}
 		};
 	fn_run();
-
-	_panelCrc32A->Render();
-	_panelCrc32B->Render();
 }
