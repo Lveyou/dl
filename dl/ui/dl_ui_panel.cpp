@@ -126,10 +126,10 @@ Panel* Panel::Clone()
 	if(_bg)
 		ret->_bg = _bg->Clone();
 
-	ret->_child.clear();
-	for (Panel* panel : _child)
+	// 复制子节点
+	for(auto node_child : _node->GetChild())
 	{
-		g_ui->SetPanelParent(panel->Clone(), ret);
+		g_ui->SetPanelParent(node_child->GetValue()->Clone(), ret);
 	}
 
 	ret->_allEle.clear();

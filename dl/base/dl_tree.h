@@ -78,8 +78,9 @@ public:
 	}
 	/**
 	* @brief 删除节点
+	* @note 自己的子节点
 	*/
-	bool Del(Node* node)
+	bool Del(Node* node, bool del_child = false)
 	{
 		auto iter = std::find(_allNode.begin(), _allNode.end(), node);
 		if (iter == _allNode.end())
@@ -97,8 +98,23 @@ public:
 		node->_parent->_child.erase(iter1);
 
 		// 子节点移除引用
-		for (Node* node_child : node->_child)
-			node_child->_parent = nullptr;
+		if(del_child)
+		{
+			// 递归删除子节点
+			for (Node* node_child : node->_child)
+			{
+				Del(node_child, true);
+			}
+		}
+		else
+		{
+			// 自己子节点连接到自己父节点
+			for (Node* node_child : node->_child)
+			{
+				node->_parent->_child.push_back(node_child);
+				node_child->_parent = node->_parent;
+			}
+		}
 
 		// 从主列表移除
 		delete node;
@@ -155,7 +171,7 @@ public:
 			log_err0("parent节点不存在！");
 			return;
 		}
-		auto& vec_child = node->GetParent()->GetChild();
+		auto& vec_child = node->_parent->GetChild();
 		auto iter_child = std::find(vec_child.begin(), vec_child.end(), node);
 		if (iter_child == vec_child.end())
 		{

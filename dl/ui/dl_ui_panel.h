@@ -419,7 +419,6 @@ private:
 		delete _bg;
 		delete _coor;
 	}
-	std::vector<Panel*> _child;// 子面板（TODO）
 	std::vector<Components*> _allEle;// 子元素
 
 	Coor* _coor;
