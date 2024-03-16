@@ -57,7 +57,7 @@ private:
 	}
 	void _update_coor()
 	{
-		_panel->GetCoor()->SetParent(_coor);
+		_panel->GetCoorRef()->SetParent(_coor);
 	}
 	Panel* _panel;
 	float _min;

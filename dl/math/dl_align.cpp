@@ -1,6 +1,7 @@
 #include "dl_align.h"
 
 #include "base/dl_type_convert.h"
+#include "base/dl_string.h"
 
 
 namespace dl::Align
@@ -45,4 +46,16 @@ dl::Point Anchor2Point(const Size& size, std::string_view anchor)
 	return Size2Anchor(toPoint(size), dir);
 }
 
+Position Anchor2Position(const Position &size, std::string_view anchor)
+{
+    if (anchor.empty())
+		return {};
+	if (isdigit(anchor[0]))
+	{//数字直接返回
+		return String::toPosition2(anchor);
+	}
+	//center等，通过计算返回
+	Direction2 dir = Anchor2Direction(anchor);
+	return Size2Anchor(size, dir);
+}
 }

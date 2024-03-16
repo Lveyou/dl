@@ -14,15 +14,6 @@ public:
 		panel->SetPosPixel(POS_CONTENT);
 		panel->SetLocator(createLocatorX(200, 3, 100));
 
-		{
-			gcSprite spr = g_factory->CreateSprite("panda");
-
-			spr->SetQuad(Every::Mul(spr->GetQuad(), 0.25f));
-			UI::Sprite *ui_spr = UI::Sprite::Create(spr);
-			panel->Add(ui_spr);
-			_sprPanda = ui_spr;
-		}
-
 		UI::Panel *panel_menu = CreatePanel("menu");
 		panel_menu->SetLocator(createLocatorX(128, 4));
 		g_ui->SetPanelParent(panel_menu, panel);
@@ -66,6 +57,36 @@ public:
 			panel_base->Add(btn);
 		}
 		_panelBase = panel_base;
+
+		_sprPanda = g_factory->CreateSprite("panda");
+		QuadParam p;
+		p._exAnchor = "center";
+		p._exScale = 0.25f;
+		_sprPanda->SetQuad(p);
+		_sprPanda->SetOrder(0.5f);
+		_sprPanda->CreateCoor();
+		_sprPanda->GetCoor()->SetParent(panel_menu->GetCoorRef());
+		_sprPanda->GetCoor()->SetPosition({233, 177});
+
+		//
+		{
+			UI::Panel *panel = CreatePanel("perormance");
+			panel->SetAutoRun(false);
+			panel->SetPosPixel({0, 320});
+			panel->SetLocator(createLocatorY(32, 2, 64));
+			g_ui->SetPanelParent(panel, panel_menu);
+
+			std::array vec_control = {"+", "-"};
+
+			for (auto &iter : vec_control)
+			{
+				UI::ButtonSprite *btn = g_ui->CreateButtonSpriteDefault(
+					UI::Manager::ButtonStyle::NORMAL);
+				btn->SetString(iter);
+				panel->Add(btn);
+			}
+			_panelPerformance = panel;
+		}
 	}
 
 	virtual void Update() override
@@ -80,11 +101,20 @@ public:
 	}
 
 private:
-	UI::Sprite *_sprPanda;
 	UI::Panel *_panelMenu;
+
 	UI::Panel *_panelBase;
+	gcSprite _sprPanda;
+
 	UI::Panel *_panelLink;
+
 	UI::Panel *_panelPerformance;
+	struct Ball
+	{
+		gcSprite _spr;
+		Position _v;
+	};
+	std::vector<Ball> _vecBall;
 
 	void _update_base()
 	{
@@ -111,17 +141,77 @@ private:
 		else if (i == 7)
 			_sprPanda->GetCoor()->DtRotate(-speed_rotate);
 		else if (i == 8)
-			_sprPanda->GetSprite()->SetColor(_sprPanda->GetSprite()->GetColor() + Color{0, 0, 0, speed_alpha});
+			_sprPanda->SetColor(_sprPanda->GetColor() + Color{0, 0, 0, speed_alpha});
 		else if (i == 9)
-			_sprPanda->GetSprite()->SetColor(_sprPanda->GetSprite()->GetColor() + Color{0, 0, 0, -speed_alpha});
-		//SetVisibleOnly(_panelBase);
+			_sprPanda->SetColor(_sprPanda->GetColor() + Color{0, 0, 0, -speed_alpha});
+		_sprPanda->Render();
 	}
 	void _udpate_link()
 	{
-		//SetVisibleOnly(_panelLink);
+		// SetVisibleOnly(_panelLink);
 	}
 	void _update_performance()
 	{
-		//SetVisibleOnly(_panelPerformance);
+		_panelPerformance->Update();
+		size_t i = _panelPerformance->GetClickIndex();
+		if (i == 0)
+			_add_test();
+		else if (i == 1)
+			_del_test();
+
+		Position size_window = toPosition(g_system->GetWindowSize());
+		for (auto &ball : _vecBall)
+		{
+			Position pos = ball._spr->GetCoor()->GetPosition();
+			Position pos_next = pos + ball._v * g_time->GetDelta();
+
+			if (pos_next[0] < 0)
+			{
+				ball._v[0] = -ball._v[0];
+				pos_next[0] = 0;
+			}
+			else if (pos_next[0] > size_window[0])
+			{
+				ball._v[0] = -ball._v[0];
+				pos_next[0] = size_window[0];
+			}
+
+			if (pos_next[1] < 0)
+			{
+				ball._v[1] = -ball._v[1];
+				pos_next[1] = 0;
+			}
+			else if (pos_next[1] > size_window[1])
+			{
+				ball._v[1] = -ball._v[1];
+				pos_next[1] = size_window[1];
+			}
+
+			ball._spr->GetCoor()->SetPosition(pos_next);
+			ball._spr->Render();
+		}
+	}
+
+	void _add_test()
+	{
+		for (size_t i = 0; i < 1000; ++i)
+		{
+			Ball ball;
+			Float v = Random::Float(0_f, 100.0_f);
+			Float direction = Random::Float(0_f, (Float)Math::PI(2));
+			// 初速度
+			ball._v[0] = v * cos(direction);
+			ball._v[1] = v * sin(direction);
+
+			ball._spr = g_factory->CreateSprite(fmt::format("cat_girl.{}", Random::Integer(0, 106)));
+
+			ball._spr->SetOrder(0.5f);
+			ball._spr->CreateCoor();
+			_vecBall.push_back(ball);
+		}
+	}
+	void _del_test()
+	{
+		_vecBall.resize(std::min(_vecBall.size(), (size_t)1000));
 	}
 };

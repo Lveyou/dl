@@ -302,10 +302,9 @@ gcSprite Factory::CloneSprite(gcSprite& spr)
 	return ret;
 }
 
-Size Factory::GetSpriteTexSize(gcSprite& spr)
+Size Factory::GetSpriteTexSize(const SpriteID &spr_id)
 {
-	SpriteID& spr_id = spr->_id;
-	FactoryImp::SpriteInfo* spr_info = _imp->_get_sprite_info(spr_id);
+    FactoryImp::SpriteInfo* spr_info = _imp->_get_sprite_info(spr_id);
 	if (!spr_info)
 	{
 		log_err0("返回精灵信息失败！");

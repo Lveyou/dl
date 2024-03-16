@@ -205,6 +205,7 @@ Direction2 Anchor2Direction(std::string_view anchor);
 * @note 例如{32, 24}居中对齐返回的是{16, 12}
 */
 Point Anchor2Point(const Size& size, std::string_view anchor);
+Position Anchor2Position(const Position& size, std::string_view anchor);
 
 //-----------------------获取Rect斜角方位-----------------------------
 template<typename T>

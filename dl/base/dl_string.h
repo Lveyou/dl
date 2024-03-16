@@ -102,7 +102,16 @@ std::string to_string_hex(BufferView buf, bool add_tag = false);
 
 namespace String
 { 
-
+/**
+* @brief 字符串 -> Float
+*/
+inline Float toFloat(std::string_view str)
+{
+	if constexpr (std::is_same_v<Float, float>)
+		return stof(std::string{str});
+	else if constexpr (std::is_same_v<Float, double>)
+		return stod(std::string{str});
+}
 
 /**
 * @brief 字符串 -> Point
@@ -115,10 +124,25 @@ std::array<int, N> toPoint(std::string_view str)
 	assert(vec.size() == N);
 	return { stoi(vec[0]), stoi(vec[1]) };
 }
+/**
+* @brief 字符串 -> Position
+*/
+template<std::size_t N>
+std::array<Float, N> toPosition(std::string_view str)
+{
+	std::vector<std::string> vec;
+	split(std::string(str), ',', vec);
+	assert(vec.size() == N);
+	return { toFloat(vec[0]), toFloat(vec[1]) };
+}
 
 inline Point2 toPoint2(std::string_view str)
 {
 	return toPoint<2>(str);
+}
+inline Position toPosition2(std::string_view str)
+{
+	return toPosition<2>(str);
 }
 
 /**

@@ -47,6 +47,11 @@ void Sprite::SetQuad(const Quad& quad)
 	_quad = quad;
 }
 
+void Sprite::SetQuad(QuadParam& param)
+{
+	param._size = g_factory->GetSpriteTexSize(GetID());
+	_quad = createQuad(param);
+}
 
 void Sprite::SetColor(const Color& c)
 {

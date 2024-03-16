@@ -193,7 +193,14 @@ public:
 	/**
 	* @brief 返回精灵的纹理大小
 	*/
-	Size GetSpriteTexSize(gcSprite& spr);
+	Size GetSpriteTexSize(const SpriteID& spr_id);
+	/**
+	* @brief 返回精灵的纹理大小
+	*/
+	Size GetSpriteTexSize(gcSprite& spr)
+	{
+		return GetSpriteTexSize(spr->GetID());
+	}
 
 	//------------------------Font--------------------------
 	/**

@@ -64,14 +64,14 @@ public:
 		PIXEL
 	};
 	/**
-		* @brief 绘制
+	* @brief 绘制
 	*/
 	void Render();
 
 	float GetOrder() const { return _z; }
 	Quad GetQuad() const { return _quad; }
 	Coor* GetCoor() const { return _coor; }
-
+	SpriteID GetID() const {return _id;}
 	/**
 	* @brief 设置绘制顺序，默认为 Constant::Z_DEFAULT
 	* @order 要设置的order，越小越靠近屏幕，范围[0, 1)
@@ -82,6 +82,13 @@ public:
 	void SetOrder(float order);
 
 	void SetQuad(const Quad& quad);
+
+	/**
+	* @brief 根据原图设置quad
+	* @note size自动填充
+	*/
+	void SetQuad(QuadParam& param);
+	
 	void SetColor(const Color& col);
 	void SetColor(const Color& col, size_t index);
 	void SetCoor(Coor* coor, bool own = false)
@@ -89,9 +96,27 @@ public:
 		_coor = coor;
 		_bOwnCoor = own;
 	}
-
 	/**
-		* @brief 设置采样器，对于像素图来说应该设置为 SamplerType::PIXEL
+	* @brief 创建自己拥有的Coor
+	*/
+	void CreateCoor()
+	{
+		if(!_coor)
+		{
+			SetCoor(Coor::Create(), true);
+		}
+		else
+		{
+			if(_bOwnCoor)
+			{
+				log_warn("已经具有Coor！");
+				return;
+			}
+			SetCoor(Coor::Create(_coor), true);
+		}
+	}
+	/**
+	* @brief 设置采样器，对于像素图来说应该设置为 SamplerType::PIXEL
 	*/
 	void SetSampler(Sampler type)
 	{
@@ -99,7 +124,7 @@ public:
 	}
 
 	/**
-		* @brief 设置后为ui精灵，会屏蔽order大于自己的ui精灵的pickup响应
+	* @brief 设置后为ui精灵，会屏蔽order大于自己的ui精灵的pickup响应
 	*/
 	void SetUI(bool ui)
 	{

@@ -12,6 +12,8 @@
 #pragma once
 
 #include <cmath>
+#include <string>
+#include <optional>
 
 #include "dl_type_def.h"
 #include "dl_type_convert.h"
@@ -22,6 +24,24 @@ namespace dl
 {
 
 //------------------------Quad----------------------
+/**
+ * @brief 四边形参数设置
+ * @note 按从上到下顺序应用
+ */
+struct QuadParam
+{
+	Size _size;			// 原始大小
+	Position _anchor;	// 锚点位置
+	float _scaleX = 1.0f;// X缩放比例
+	float _scaleY = 1.0f;// Y缩放比例
+	float _rotate = 0.0f;// 旋转角度
+	bool _filpX = false;// 是否在X轴翻转
+	bool _filpY = false;// 是否在Y轴翻转
+	// 以下覆盖上面的值
+	std::string _exAnchor;// 不为空则计算锚点
+	std::optional<float> _exScale;
+};
+
 /**
 * @brief 创建一个Quad，通过左上角和右下角的坐标
 * @param[in] lt 左上角坐标
@@ -101,6 +121,11 @@ constexpr Quad createQuad(Size size, bool center = true)
 	return createQuad(toPosition(size), center);
 }
 
+/**
+* @brief 创建一个Quad，根据参数
+* @param[in] size 大小
+*/
+Quad createQuad(const QuadParam& param);
 
 //------------------------Rect----------------------
 /**
