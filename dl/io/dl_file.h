@@ -57,6 +57,7 @@ void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 * @param[in] regex 正则表达式，例如 .(png|jpg)$
 * @param[in] folder 是否包含目录
 * @param[in] file 是否包含文件
+* @note 排除特定文件写法：^(?!a.png$|b.jpg$).*.(png|jpg)$
 */
 void GetPathContent(std::string_view path, std::vector<std::string>& ret,
 	std::string_view regex = "", bool folder = true, bool file = true);
