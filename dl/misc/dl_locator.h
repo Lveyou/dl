@@ -25,6 +25,7 @@ public:
 	{
 		DIRECT, // 直接定位，按i计算偏移
 		ADAPT,	// 自适应，一个元素可能占多个位置
+		NONE, // 不修改位置
 	};
 	//! 创建参数
 	struct SL
@@ -128,6 +129,7 @@ inline Locator createLocatorZero()
 	sl._dt = {};
 	sl._layout = Layout::ORIGIN;
 	sl._num = 0;
+	sl._mode = Locator::Mode::NONE;
 	return sl;
 }
 

@@ -100,6 +100,12 @@ public:
 		assert(i < _w);
 		return _ptrLine[j][i];
 	}
+	T& GetRef(size_t j, size_t i)
+	{
+		assert(j < _ptrLine.size());
+		assert(i < _w);
+		return _ptrLine[j][i];
+	}
 
 	void Set(size_t j, size_t i, const T& v)
 	{

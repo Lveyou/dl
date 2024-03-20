@@ -8,6 +8,7 @@ namespace dl
 		_root = g_ui->CreatePanel();
 		_root->SetAutoRun(false);
 		_root->SetAutoRender(false);
+		_root->SetLocator(createLocatorZero());
 	}
 	Scene::~Scene()
 	{

@@ -34,6 +34,8 @@ public:
 	UI::Panel* CreatePanel(std::string_view name);
 	//! 返回设定的名字（添加到场景管理器时设置）
 	std::string GetName() { return _root->GetName(); }
+	//! 返回根Panel
+	UI::Panel* GetPanelRoot() { return _root; }
 	//! 设置唯一可见 Panel
 	// void SetVisibleOnly(UI::Panel* panel)
 	// {

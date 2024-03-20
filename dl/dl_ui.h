@@ -12,3 +12,4 @@
 #pragma once
 
 #include "ui/dl_ui_manager.h"
+#include "misc/dl_scene.h"

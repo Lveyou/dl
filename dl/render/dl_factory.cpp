@@ -1009,6 +1009,7 @@ void Factory::_load_sprite()
 			}
 			assert(image);
 			// 加入到大图
+			constexpr unsigned EDGE = 1;
 			for (size_t i = 0; i < vec_image_big.size(); ++i)
 			{
 				if (i == 0)
@@ -1023,8 +1024,6 @@ void Factory::_load_sprite()
 
 					Image* img_scale = Img::ResizeImage(image, size);
 					assert(img_scale);
-					/*if(!img_scale)
-						continue;*/
 					Img::AddImageRect(vec_image_big[i], img_scale, rect, lt);
 					delete img_scale;
 				}

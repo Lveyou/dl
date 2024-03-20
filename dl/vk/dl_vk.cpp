@@ -3388,25 +3388,25 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 				iter1->_listSpr.push_back(spr);
 			}
 		}
-		Vertex2D* vertex;//顶点内存
+		Vertex2D* vertex;// 顶点内存
 		vkMapMemory(_device, canvas->_vertexBufferMemory[_currentFrame], 0,
 			canvas->_vertexBufferSize[_currentFrame], 0, (void**)&vertex);
 
 		//2.添加精灵
-		size_t j = 0;//写入顶点位置，每个精灵4个
+		size_t j = 0;// 写入顶点位置，每个精灵4个
 		auto fn_add_spr_vertex = [&](Sprite* spr)
 			{
 				for (size_t i = 0; i != 4; ++i)
 				{
 					Position pos = spr->_quad[i];
-					//坐标变换
+					// 坐标变换
 					if (spr->_coor)
 					{
 						pos = spr->_coor->ThisToRoot(pos);
 					}
 
-					//取整像素
-					if (false)
+					// 取整像素
+					if (true)
 					{
 						Every::Round(pos);
 					}

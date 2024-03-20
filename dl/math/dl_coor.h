@@ -36,6 +36,7 @@ public:
 	void DtScale(Float dt);
 	void DtRotate(Float dt);
 
+	//! 不提供其他类型重载，避免{}无法判断类型
 	void SetPosition(const Position& pos);
 	void SetScale(const Position& scale);
 	void SetScale(Float scale)

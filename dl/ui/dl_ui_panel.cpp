@@ -25,11 +25,14 @@ void Panel::AddCpt(Components* cpt)
 	}
 
 	// 位置计算
+	bool is_loc_none = false;
 	Position pos = offset;
 	if (_locator.GetMode() == Locator::Mode::DIRECT)
 		pos += _locator.Get(_allEle.size());
 	else if (_locator.GetMode() == Locator::Mode::ADAPT)
 		pos += _locator.Get(toSizeNeg2Zero(size));
+	else if (_locator.GetMode() == Locator::Mode::NONE)
+		is_loc_none = true;
 	else
 		assert(0);
 
@@ -48,7 +51,9 @@ void Panel::AddCpt(Components* cpt)
 		{
 			Coor* coor = comp->Call();
 			coor->SetParent(_coor);
-			coor->SetPosition(pos);
+
+			if(!is_loc_none)
+				coor->SetPosition(pos);
 
 			//if (_bDisableLocator)//禁用定位器，允许用户手动设置位置
 			//	coor->DtPosition(offset);
@@ -288,9 +293,12 @@ void Panel::OnChangeElementData(Components* cpt)
 	Position size = ele_data->GetSize();
 
 	// 位置计算
+	bool is_loc_none = false;
 	Position pos = offset;
 	if (_locator.GetMode() == Locator::Mode::DIRECT)
 		pos += _locator.Get(i);
+	else if (_locator.GetMode() == Locator::Mode::NONE)
+		is_loc_none = true;
 	else
 		assert(0);
 
@@ -301,7 +309,11 @@ void Panel::OnChangeElementData(Components* cpt)
 		{
 			Coor* coor = comp->Call();
 			coor->SetParent(_coor);
-			coor->SetPosition(pos);
+			if (!is_loc_none)
+				coor->SetPosition(pos);
+			else
+				;
+
 
 			//if (_bDisableLocator)//禁用定位器，允许用户手动设置位置
 			//	coor->DtPosition(offset);
