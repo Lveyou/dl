@@ -70,6 +70,34 @@
                 "CMAKE_BUILD_TYPE": "Debug",
                 "ODE_WITH_DEMOS": false
             }
+        },
+        {
+            "name": "windows-base-clang",
+            "hidden": true,
+            "binaryDir": "${sourceDir}/out/build/${presetName}",
+            "installDir": "${sourceDir}/out/install/${presetName}",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "clang.exe",
+                "CMAKE_CXX_COMPILER": "clang++.exe",
+                "ODE_WITH_DEMOS": false
+            },
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            }
+        },
+        {
+            "name": "x64-debug-clang",
+            "displayName": "A.Windows x64 Debug Clang",
+            "inherits": "windows-base-clang",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
         }
     ]
 }
