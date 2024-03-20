@@ -194,7 +194,7 @@ private:
 
 	void _add_test()
 	{
-		for (size_t i = 0; i < 1000; ++i)
+		for (size_t i = 0; i < 5000; ++i)
 		{
 			Ball ball;
 			Float v = Random::Float(0_f, 100.0_f);
@@ -207,6 +207,7 @@ private:
 
 			ball._spr->SetOrder(0.5f);
 			ball._spr->CreateCoor();
+			ball._spr->GetCoor()->SetPosition(toPosition(g_system->GetWindowSize() / 2u));
 			_vecBall.push_back(ball);
 		}
 	}

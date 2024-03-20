@@ -80,31 +80,33 @@ struct Texture
 };
 
 
-//frame数量
+// frame数量
 constexpr size_t NUM_MAX_FRAME_IN_FLIGHT = 2;
-//最大图元数
+// 最大图元数
 constexpr size_t NUM_MAX_PRIMITIVE = 128;
-//最大描述符数量，应该是最大图元数 * frame * 2
+// 最大描述符数量，应该是最大图元数 * frame * 2
 constexpr size_t NUM_MAX_DESCRIPTOR_POOL = NUM_MAX_FRAME_IN_FLIGHT * NUM_MAX_PRIMITIVE * 2;
-//最大材质数（ubMaterial）
+// 最大材质数（ubMaterial）
 constexpr size_t NUM_MAX_MATERIAL = 50;
-//最大骨骼实例（ubBone）
+// 最大骨骼实例（ubBone）
 constexpr size_t NUM_MAX_BONE = 128;
-//单个实例最大骨骼数（ubBone[96]）与shader一致
+// 单个实例最大骨骼数（ubBone[96]）与shader一致
 constexpr size_t NUM_MAX_BONE_TRANS = 96;
 
-//最大drawcall数（2d）
+// 最大drawcall数（2d）
 constexpr size_t NUM_MAX_DRAW_CALL_2D = 100;
-//单个drawcall索引数（2d）
-constexpr size_t NUM_2D_INDEX = 6 * 102400;
-//最大描述符数量，应该是dc * frame
+// 最大精灵数
+constexpr size_t NUM_MAX_2D_SPRITE = 102400;
+// 单个drawcall索引数（2d）
+constexpr size_t NUM_2D_INDEX = 6 * NUM_MAX_2D_SPRITE;
+// 最大描述符数量，应该是dc * frame
 constexpr size_t NUM_MAX_DESCRIPTOR_POOL_2D = NUM_MAX_FRAME_IN_FLIGHT * NUM_MAX_DRAW_CALL_2D;
-//初始Canvas顶点数
+// 初始Canvas顶点数
 constexpr size_t NUM_START_2D_VERTEX = 4 * 1024;
-//最大根坐标系数（2d的cbo数）
+// 最大根坐标系数（2d的cbo数）
 constexpr size_t NUM_MAX_ROOT_COOR = 32;
 
-//样本着色
+// 样本着色
 constexpr bool OPEN_SAMPLE_SHADING = false;
 // 线框模式（很多设备不支持）
 constexpr bool OPEN_FILL_MODE_NON_SOLID = false;
@@ -159,21 +161,24 @@ public:
 	struct Canvas
 	{
 		Texture _texture;
-		VkBuffer _vertexBuffer;						//顶点缓冲（每帧改变）
-		VkDeviceMemory _vertexBufferMemory;			//顶点缓冲内存
-		VkDeviceSize _vertexBufferSize;				//顶点缓冲大小
+		VkBuffer _vertexBuffer[NUM_MAX_FRAME_IN_FLIGHT];			//顶点缓冲（每帧改变）
+		VkDeviceMemory _vertexBufferMemory[NUM_MAX_FRAME_IN_FLIGHT];//顶点缓冲内存
+		VkDeviceSize _vertexBufferSize[NUM_MAX_FRAME_IN_FLIGHT];	//顶点缓冲大小
 
 		std::vector<Sprite*> _allSprite;
 		std::vector<Sprite*> _allSpriteTrans;
 
 		size_t _id;
-		size_t _numVertex;
+		size_t _numVertex[NUM_MAX_FRAME_IN_FLIGHT];
 
 		void Delete(VkDevice device)
 		{
 			_texture.Delete(device);
-			vkDestroyBuffer(device, _vertexBuffer, nullptr);
-			vkFreeMemory(device, _vertexBufferMemory, nullptr);
+			for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; ++i)
+			{
+				vkDestroyBuffer(device, _vertexBuffer[i], nullptr);
+				vkFreeMemory(device, _vertexBufferMemory[i], nullptr);
+			}
 		}
 	};
 

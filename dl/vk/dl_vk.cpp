@@ -1101,7 +1101,7 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 					0, sizeof(VK2D::CBO), &_2d._allCBO[id_coor]);
 
 				// 绑定顶点缓冲区
-				VkBuffer vertexBuffers[] = { dc._canvas->_vertexBuffer };
+				VkBuffer vertexBuffers[] = { dc._canvas->_vertexBuffer[_currentFrame]};
 				VkDeviceSize offsets[] = { 0 };
 				vkCmdBindVertexBuffers(command_buffer, 0, 1, vertexBuffers, offsets);
 
@@ -3108,14 +3108,18 @@ void VK::CreateCanvas(size_t id, const std::array<Image*, NUM_MIPMAP_2D>& vec_im
 	Canvas* canvas = new Canvas;
 	canvas->_id = id;
 	canvas->_texture = CreateTexture2D(vec_image);
-	canvas->_numVertex = NUM_START_2D_VERTEX;
-	CreateVertexBufferCPU<Vertex2D>(canvas->_numVertex,
-		canvas->_vertexBuffer, canvas->_vertexBufferMemory, canvas->_vertexBufferSize);
+	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; ++i)
+	{
+		canvas->_numVertex[i] = NUM_START_2D_VERTEX;
+		CreateVertexBufferCPU<Vertex2D>(canvas->_numVertex[i],
+			canvas->_vertexBuffer[i], canvas->_vertexBufferMemory[i], canvas->_vertexBufferSize[i]);
+	}
+	
 
 	_2d._allCanvas.push_back(canvas);
 
 	//填充描述符
-	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; i++)
+	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; ++i)
 	{
 		size_t index = id * NUM_MAX_FRAME_IN_FLIGHT + i;
 		//ubo
@@ -3325,20 +3329,38 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 	std::multimap<float, DrawCall> map_dc_translucent;
 	for (Canvas*& canvas : _2d._allCanvas)
 	{
+		if (canvas->_allSprite.size() > NUM_MAX_2D_SPRITE)
+		{
+			log_warn("精灵数超过上限：{}", NUM_MAX_2D_SPRITE);
+			canvas->_allSprite.resize(NUM_MAX_2D_SPRITE);
+			canvas->_allSpriteTrans.resize(0);
+		}
+		else
+		{
+			size_t remain = NUM_MAX_2D_SPRITE - canvas->_allSprite.size();
+			if (canvas->_allSpriteTrans.size() > remain)
+			{
+				log_warn("精灵数超过上限：{}", NUM_MAX_2D_SPRITE);
+				canvas->_allSpriteTrans.resize(remain);
+			}
+		}
+
 		_2d._renderInfo._numSprite += canvas->_allSprite.size();
 		_2d._renderInfo._numSpriteTranslucent += canvas->_allSpriteTrans.size();
 		//0.顶点缓冲区大小检查
-		const size_t NUM_VERTEX_NEED = (canvas->_allSprite.size()
+		const size_t num_vertex_need = (canvas->_allSprite.size()
 			+ canvas->_allSpriteTrans.size()) * 4;
 
-		if (NUM_VERTEX_NEED > canvas->_numVertex)
-		{
-			vkDestroyBuffer(_device, canvas->_vertexBuffer, nullptr);
-			vkFreeMemory(_device, canvas->_vertexBufferMemory, nullptr);
-			canvas->_numVertex = NUM_VERTEX_NEED * 2;
+		if (num_vertex_need > canvas->_numVertex[_currentFrame])
+		{// 重建当前frame（等待GPU完成）
+			constexpr auto TIME_OUT = std::numeric_limits<uint64_t>::max();
+			vkWaitForFences(_device, 1, &_allFenceInFlight[_currentFrame], VK_TRUE, TIME_OUT);
+			vkDestroyBuffer(_device, canvas->_vertexBuffer[_currentFrame], nullptr);
+			vkFreeMemory(_device, canvas->_vertexBufferMemory[_currentFrame], nullptr);
+			canvas->_numVertex[_currentFrame] = num_vertex_need * 2;
 			CreateVertexBufferCPU<Vertex2D>(
-				canvas->_numVertex, canvas->_vertexBuffer,
-				canvas->_vertexBufferMemory, canvas->_vertexBufferSize);
+				canvas->_numVertex[_currentFrame], canvas->_vertexBuffer[_currentFrame],
+				canvas->_vertexBufferMemory[_currentFrame], canvas->_vertexBufferSize[_currentFrame]);
 		}
 		//1.拆分所有精灵到不同drawCall
 		//（由于后render的在后面，所以反过来添加，这样同order先Render的就不能通过z测试）
@@ -3367,8 +3389,8 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 			}
 		}
 		Vertex2D* vertex;//顶点内存
-		vkMapMemory(_device, canvas->_vertexBufferMemory, 0,
-			canvas->_vertexBufferSize, 0, (void**)&vertex);
+		vkMapMemory(_device, canvas->_vertexBufferMemory[_currentFrame], 0,
+			canvas->_vertexBufferSize[_currentFrame], 0, (void**)&vertex);
 
 		//2.添加精灵
 		size_t j = 0;//写入顶点位置，每个精灵4个
@@ -3460,7 +3482,7 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 
 			map_dc_translucent.insert({ dcz._z, dcl._dc });
 		}
-		vkUnmapMemory(_device, canvas->_vertexBufferMemory);
+		vkUnmapMemory(_device, canvas->_vertexBufferMemory[_currentFrame]);
 
 		canvas->_allSprite.clear();
 		canvas->_allSpriteTrans.clear();
