@@ -84,7 +84,9 @@ std::string to_string(const std::array<T, N>& arr, std::string_view delimiter = 
 std::string to_string(std::error_code code);
 
 
-//! Buffer构造string，不一定是合法的字符串
+/**
+* @brief buf转为utf8字符串（不进行检查）
+*/
 template<>
 std::string to_string<BufferView>(BufferView buf);
 template<>
@@ -93,6 +95,10 @@ inline std::string to_string<Buffer>(Buffer buf)
 	return to_string(BufferView{ buf });
 }
 
+/**
+* @brief buf转为utf8字符串（进行检查）
+*/
+std::string to_string_check(BufferView buf);
 
 /**
 * @brief buf转为16进制字符串

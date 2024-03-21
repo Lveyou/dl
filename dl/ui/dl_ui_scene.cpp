@@ -1,7 +1,9 @@
-#include "dl_scene.h"
+#include "dl_ui_scene.h"
+
+#ifndef DL_DISABLE_RENDER
 #include "ui/dl_ui_manager.h"
 
-namespace dl
+namespace dl::UI
 {
 	Scene::Scene()
 	{
@@ -43,3 +45,4 @@ namespace dl
 
 }
 
+#endif

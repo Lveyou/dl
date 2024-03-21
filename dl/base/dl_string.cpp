@@ -14,19 +14,6 @@ std::string to_string(std::error_code code)
 		CodeCvt::MultiByteToUtf8(code.message()));
 }
 
-template<>
-std::string to_string<BufferView>(BufferView buf)
-{
-	std::string ret = { (char*)buf.data(), buf.size() };
-	if (!CodeCvt::Utf8::Check(ret))
-	{
-		log_warn("转换失败，非utf8编码！");
-		return {};
-	}
-	return ret;
-}
-
-
 namespace String
 {
 std::string Sprintf(const char* format, ...)
@@ -171,6 +158,14 @@ std::vector<std::string> FormatString2(const Vector2<std::string>& arr)
 
 }
 
+template<>
+std::string to_string<BufferView>(BufferView buf)
+{
+	std::string ret = { (char*)buf.data(), buf.size() };
+	return ret;
+}
+
+
 std::string to_string_hex(BufferView buf, bool add_tag /*= false*/)
 {
 	std::string ret;
@@ -180,6 +175,17 @@ std::string to_string_hex(BufferView buf, bool add_tag /*= false*/)
 	for (size_t i = 0; i < buf.size(); ++i)
 	{
 		ret += fmt::format("{:02x}", (unsigned char)buf[i]);
+	}
+	return ret;
+}
+
+std::string to_string_check(BufferView buf)
+{
+	std::string ret = { (char*)buf.data(), buf.size() };
+	if (!CodeCvt::Utf8::Check(ret))
+	{
+		log_warn("转换失败，非utf8编码！");
+		return {};
 	}
 	return ret;
 }

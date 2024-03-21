@@ -1,5 +1,6 @@
 #include "dl_ui_button_scale.h"
 
+#ifndef DL_DISABLE_RENDER
 #include "dl_ui_manager.h"
 #include "system/dl_time.h"
 
@@ -66,3 +67,4 @@ void ButtonScale::UpdateChild(State state_pre, State state)
 
 }
 
+#endif

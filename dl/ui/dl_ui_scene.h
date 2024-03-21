@@ -10,6 +10,7 @@
 * @note		ui或逻辑的组织调用
 */
 #pragma once
+#ifndef DL_DISABLE_RENDER
 #include <unordered_map>
 #include <string>
 
@@ -17,7 +18,7 @@
 #include "base/dl_range_any.h"
 #include "ui/dl_ui_panel.h"
 
-namespace dl
+namespace dl::UI
 {
 
 //! 场景
@@ -149,3 +150,5 @@ private:
 
 extern SceneManager* g_scene;
 }
+
+#endif
