@@ -98,7 +98,7 @@ public:
 	//! 设置大小
 	void SetSize(const Size& size)
 	{
-		_panel->SetBackgroundSize(size);
+		_panel->SetSize(size);
 		_cptElemData._size = toPosition(size);
 	}
 

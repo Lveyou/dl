@@ -32,7 +32,9 @@ void Panel::AddCpt(Components* cpt)
 	else if (_locator.GetMode() == Locator::Mode::ADAPT)
 		pos += _locator.Get(toSizeNeg2Zero(size));
 	else if (_locator.GetMode() == Locator::Mode::NONE)
+	{
 		is_loc_none = true;
+	}
 	else
 		assert(0);
 
@@ -52,13 +54,9 @@ void Panel::AddCpt(Components* cpt)
 			Coor* coor = comp->Call();
 			coor->SetParent(_coor);
 
+			// 空定位器，允许用户手动设置位置
 			if(!is_loc_none)
 				coor->SetPosition(pos);
-
-			//if (_bDisableLocator)//禁用定位器，允许用户手动设置位置
-			//	coor->DtPosition(offset);
-			//else
-			//	coor->SetPosition(_locator.Get() + offset);
 		}
 		else if (auto comp = iter.Cast<Cpt::SetOrder>())
 		{
@@ -128,8 +126,6 @@ Panel* Panel::Clone()
 	ret->_coor = coor;
 	ret->_coor->SetParent(_coor->GetParent());
 	ret->_node = node;
-	if(_bg)
-		ret->_bg = _bg->Clone();
 
 	// 复制子节点
 	for(auto node_child : _node->GetChild())
@@ -260,15 +256,29 @@ void Panel::_render_child()
 	}
 }
 
-void Panel::_refresh_size(const Size& size)
+void Panel::_refresh_size()
 {
+	if (_bSizeFull)
+	{
+		// 父节点大小
+		if (_node->GetParent())
+		{
+			_size = _node->GetParent()->GetValue()->_size;
+		}
+		else
+		{
+			_size = g_system->GetWindowSize();
+		}
+	}
+
+	// 子元素相关处理
 	for (auto& iter : _allEle)
 	{
 		if (UI::Sprite* spr = iter->Cast<UI::Sprite>())
 		{
 			if (Every::Zero(spr->GetSize()))
 			{
-				spr->SetMode(toPosition(size), spr->GetMode());
+				spr->SetMode(toPosition(_size), spr->GetMode());
 			}
 		}
 	}
@@ -325,8 +335,6 @@ void Panel::OnChangeElementData(Components* cpt)
 
 void Panel::_refresh_order()
 {
-	if (_bg)
-		_bg->SetOrder(Math::OffsetOrder(_order, 0, 0, 0));
 	for (Components*& cpt : _allEle)
 	{
 		if (auto comp = cpt->Cast<Cpt::SetOrder>())

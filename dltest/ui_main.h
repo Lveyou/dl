@@ -79,16 +79,8 @@ public:
 	{
 		if (g_input->KeyDown(KeyCode::R))
 			g_system->Exit();
-		// 切换
-		std::string name = _panel->GetSelectName();
-		if (_selectName != name)
-		{
-			_selectName = name;
-			_change_scene();
-		}
-		
 
-		if(_selectName.empty())
+		if (_selectName.empty())
 		{// 主界面
 			_panel->Update();
 			_panel->Render();
@@ -107,6 +99,14 @@ public:
 		_debugInfo->Render("[c_yellow]ctrl使用尺子工具\nf1显示ui框架\nf2隐藏ui");
 		_ruler->Update();
 		_ruler->Render();
+
+		// 切换
+		std::string name = _panel->GetSelectName();
+		if (_selectName != name)
+		{
+			_selectName = name;
+			_change_scene();
+		}
 	}
 	~UIMain()
 	{

@@ -218,6 +218,5 @@ install(FILES ${CMAKE_SOURCE_DIR}/third/libiconv/lib/Win32/libiconvStatic.lib DE
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/../third/glfw/src/glfw3.lib DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
 endif()
 
-
 install(TARGETS dl
 	ARCHIVE DESTINATION ${CMAKE_INSTALL_PREFIX}/lib)

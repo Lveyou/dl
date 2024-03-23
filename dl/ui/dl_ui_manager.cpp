@@ -524,7 +524,7 @@ void Manager::_resize()
 	// 和窗口大小相关
 	auto fn = [&](Panel* p)
 		{
-			p->_refresh_size(_panelRoot->GetSize());
+			p->_refresh_size();
 		};
 	_allPanel.ForEach(fn);
 }
@@ -564,7 +564,7 @@ void Manager::_render()
 void Manager::_resize_panel_root()
 {
 	Size size = g_system->GetWindowSize();
-	_panelRoot->SetBackgroundSize(toSizeNeg2Zero(toPosition(size) / _uiScale));
+	_panelRoot->SetSize(toSizeNeg2Zero(toPosition(size) / _uiScale));
 }
 
 void Manager::_refresh_standard_size()

@@ -8,6 +8,7 @@ namespace dl::UI
 	Scene::Scene()
 	{
 		_root = g_ui->CreatePanel();
+		_root->SetSizeFull();
 		_root->SetAutoRun(false);
 		_root->SetAutoRender(false);
 		_root->SetLocator(createLocatorZero());
@@ -27,6 +28,7 @@ namespace dl::UI
 		// 	return iter->second;
 		// }
 		UI::Panel* ret = g_ui->CreatePanel();
+		ret->SetName(name);
 		g_ui->SetPanelParent(ret, _root);
 		return ret;
 	}

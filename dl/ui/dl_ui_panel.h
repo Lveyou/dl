@@ -331,15 +331,12 @@ public:
 
 	/**
 	* @brief 返回大小
-	* @param 背景存在则根据背景大小，不存在则根据Locator
 	*/
 	Size GetSize()
 	{
-		if (_bg)
-		{
-			return _bg->GetSize();
-		}
-		return _locator.GetSize();
+		if (_bSizeAuto)
+			return _locator.GetSize();
+		return _size;
 	}
 
 	Position GetPosition()
@@ -383,8 +380,6 @@ public:
 	//! 是否被鼠标选中
 	bool IsPickup()
 	{
-		if (_bg && _bg->IsPickup())
-			return true;
 		for (Components* cpt : _allEle)
 		{
 			Cpt::IsPickup* comp = cpt->Get<Cpt::IsPickup>();
@@ -395,16 +390,19 @@ public:
 		}
 		return false;
 	}
-
-	void SetBackgroundSize(const Size& size)
+	// 指定大小
+	void SetSize(const Size& size)
 	{
-		if (!_bg)
-			_bg = Background::Create();
-		gcSprite spr = g_factory->CreateSpriteDefault(ColorDef::NONE);
-		spr->SetQuad(createQuad(size, false));
-
-		_bg->Set(spr);
-		_bg->GetCoor()->SetParent(_coor);
+		_size = size;
+		_bSizeAuto = false;
+		_bSizeFull = false;
+		_refresh_size();
+	}
+	// 与父节点一样大
+	void SetSizeFull()
+	{
+		_bSizeFull = true;
+		_refresh_size();
 	}
 
 	void OnChangeElementData(Components* cpt);
@@ -429,7 +427,9 @@ private:
 		_bRender{ false },
 		_posPixel{},
 		_posScale{},
-		_bg{ nullptr }
+		_size{},
+		_bSizeFull{ true },
+		_bSizeAuto{ false }
 	{
 		_coor = Coor::Create();
 	}
@@ -446,7 +446,6 @@ private:
 			}
 
 		}
-		delete _bg;
 		delete _coor;
 	}
 	// 添加到 Scene时自动设置（初始值为地址）
@@ -476,8 +475,11 @@ private:
 	Locator _locator;
 
 	//背景（修改为组件）panel添加默认指针缓存组件
-	Background* _bg;
+	//Background* _bg;
 
+	Size _size;		// 指定大小
+	bool _bSizeFull;// 与父节点同大小
+	bool _bSizeAuto; // 自动大小
 
 	void _refresh_lang()
 	{
@@ -487,7 +489,7 @@ private:
 	void _refresh_pos(const Size& size);
 
 	//! 更新大小
-	void _refresh_size(const Size& size);
+	void _refresh_size();
 	//! 更新order
 	void _refresh_order();
 

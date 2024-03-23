@@ -87,11 +87,13 @@ public:
 	{
 		if(del_child)
 		{
-			for(auto& iter : panel->_node->GetChild())
+			auto vec = panel->_node->GetChild();
+			for(auto& iter : vec)
 			{
 				DeletePanel(iter->GetValue(), true);
 			}
 		}
+		// 会导致父节点的子节点列表迭代器失效
 		_allPanel.Del(panel->_node);
 		delete panel;
 	}

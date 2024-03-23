@@ -8,6 +8,7 @@
 * @date		22-10-11
 *
 * @note		可以为只有大小、精灵、9图精灵等
+* @todo		改为组件（不应该由自己响应窗口大小）
 */
 #pragma once
 
@@ -88,37 +89,9 @@ public:
 		_ui._type = Type::NONE;
 	}
 
-	Size GetSize()
-	{
-		Size size;
-		switch (_ui._type)
-		{
-		case Type::SPRITE:
-			size = toSizeNeg2Zero(_ui._spr->GetSize());
-			break;
-		case Type::SPRITE9:
-			size = _ui._spr9->GetSize();
-			break;
-		default:
-			break;
-		}
-		return toSizeNeg2Zero(toPoint(size) + _extraSize);
-	}
+	Size GetSize();
 
-	void SetSize(const Size& size)
-	{
-		switch (_ui._type)
-		{
-		case Type::SPRITE:
-			_ui._spr->SetQuad(createQuad(size, false));
-			break;
-		case Type::SPRITE9:
-			_ui._spr9->SetRect(createRect(size));
-			break;
-		default:
-			break;
-		}
-	}
+	void SetSize(const Size& size);
 	/**
 	* @brief 设置偏移
 	*/

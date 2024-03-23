@@ -20,7 +20,7 @@ enum class Layout
 	X,		//!< x轴移动
 	Y,		//!< y轴移动
 	XY,		//!< xy同时移动
-	ORIGIN,	//!< 不变位置
+	ORIGIN,	//!< 不变位置（主要为了简化计算）
 };
 
 inline Layout String2Layout(std::string_view str)
