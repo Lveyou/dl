@@ -322,6 +322,77 @@ dl::Image* ResizeImage(const Image* img, Float scale)
 	return ResizeImage(img, size);
 }
 
+dl::Image* Extend(const Image* img, unsigned i, ExtendMode mode /*= ExtendMode::ZERO*/)
+{
+	Size size = img->GetSize();
+	size[0] += i * 2;
+	size[1] += i * 2;
+	Image* ret = createImage(size, ColorDef::NONE);
+	AddImageRect(ret, img, createRectU(img->GetSize()), { i, i });
+	if (mode == ExtendMode::COPY)
+	{
+
+	}
+	return ret;
+}
+
+void BuildBorder(Image* img, unsigned i)
+{
+	if (Any::Less(img->GetSize(), i * 2 + 1))
+	{
+		log_err("图像大小过小，至少为 边界*2+1 大小：{}", to_string(img->GetSize()));
+		return;
+	}
+
+	unsigned w = img->GetWidth();
+	unsigned h = img->GetHeight();
+
+	// 上 左中右
+	for (unsigned y = 0; y < i; ++y)
+	{
+		for (unsigned x = 0; x < i; ++x)
+		{
+			(*img)[y][x] = (*img)[i][i];
+		}
+		for (unsigned x = i; x < w - i; ++x)
+		{
+			(*img)[y][x] = (*img)[i][x];
+		}
+		for (unsigned x = w - i; x < w; ++x)
+		{
+			(*img)[y][x] = (*img)[i][w - i - 1];
+		}
+	}
+	// 中 左右
+	for (unsigned y = i; y < h - i; ++y)
+	{
+		for (unsigned x = 0; x < i; ++x)
+		{
+			(*img)[y][x] = (*img)[y][i];
+		}
+		for (unsigned x = w - i; x < w; ++x)
+		{
+			(*img)[y][x] = (*img)[y][w - i - 1];
+		}
+	}
+	// 下 左中右
+	for (unsigned y = h - i; y < h; ++y)
+	{
+		for (unsigned x = 0; x < i; ++x)
+		{
+			(*img)[y][x] = (*img)[h - i - 1][i];
+		}
+		for (unsigned x = i; x < w - i; ++x)
+		{
+			(*img)[y][x] = (*img)[h - i - 1][x];
+		}
+		for (unsigned x = w - i; x < w; ++x)
+		{
+			(*img)[y][x] = (*img)[h - i - 1][w - i - 1];
+		}
+	}
+}
+
 }
 
 }

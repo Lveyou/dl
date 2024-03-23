@@ -280,7 +280,25 @@ constexpr std::array<T, 2> GetSize(const std::array<T, 4>& rect)
 {
 	return { GetWidth(rect), GetHeight(rect) };
 }
-
+/**
+* @brief 拓展矩形
+* @param[in] rect 矩形
+*/
+template<typename T>
+constexpr void Shrink(std::array<T, 4>& rect, const T& v)
+{
+	rect[0] += v;
+	rect[1] += v;
+	rect[2] -= v;
+	rect[3] -= v;
+}
+template<typename T>
+constexpr std::array<T, 4> Shrink(const std::array<T, 4>& rect, const T& v)
+{
+	std::array<T, 4> ret = rect;
+	Shrink(ret, v);
+	return ret;
+}
 
 //----------------Quad和Rect的操作不同，Quad需要加名字-------
 /**
@@ -306,5 +324,4 @@ constexpr std::array<T, 3> GetQuadTriangle1(const std::array<T, 4>& quad)
 {
 	return { quad[(size_t)Corner::LT], quad[(size_t)Corner::RB], quad[(size_t)Corner::LB] };
 }
-
 }

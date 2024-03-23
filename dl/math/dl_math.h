@@ -638,37 +638,6 @@ void MergePathDirect(std::list<Point>& list_pos, F func_pass)
 	}
 }
 
-////-------------------------------隐藏含义获取--------------------------------
-///**
-//* @brief 计算返回 矩形 右下角坐标y 减去 左上角坐标y
-//* @param[in] rect 矩形
-//*/
-//template<typename T>
-//constexpr T GetHeight(const std::array<T, 4>& rect)
-//{
-//	return rect[3] - rect[1];
-//}
-//
-///**
-//* @brief 计算返回 矩形 右下角坐标x 减去 左上角坐标x
-//* @param[in] rect 矩形
-//*/
-//template<typename T>
-//constexpr T GetWidth(const std::array<T, 4>& rect)
-//{
-//	return rect[2] - rect[0];
-//}
-//
-///**
-//* @brief 计算返回 矩形 宽和高
-//* @param[in] rect 矩形
-//*/
-//template<typename T>
-//constexpr std::array<T, 2> GetWidthAndHeight(const std::array<T, 4>& rect)
-//{
-//	return { GetWidth(rect), GetHeight(rect) };
-//}
-
 /**
 * @brief 判断 矩形 是否有效
 * @param[in] rect 矩形

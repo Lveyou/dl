@@ -9,7 +9,7 @@ constexpr Float POS_CONTENT_DX = 300;
 constexpr Position POS_CONTENT_A = POS_CONTENT + Position{ 0, 100 };
 constexpr Position POS_CONTENT_B = POS_CONTENT + Position{ POS_CONTENT_DX, 100 };
 
-class UICrypto : public Scene
+class UICrypto : public UI::Scene
 {
 public:
 	UICrypto();

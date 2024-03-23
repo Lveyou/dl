@@ -4,7 +4,7 @@
 #include <dl_type.h>
 using namespace dl;
 
-class UISprite : public Scene
+class UISprite : public UI::Scene
 {
 public:
 	UISprite();

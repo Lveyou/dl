@@ -3,7 +3,7 @@
 #include <dl.h>
 using namespace dl;
 
-class UIGfx : public Scene
+class UIGfx : public UI::Scene
 {
 public:
 	UIGfx()

@@ -25,7 +25,7 @@
 #include "math/dl_align.h"
 using namespace dl;
 
-class UIMain : public Scene
+class UIMain : public UI::Scene
 {
 public:
 	UIMain()

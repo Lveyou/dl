@@ -120,5 +120,25 @@ void SetAlphaZero(const Image* img);
 Image* ResizeImage(const Image* img, const Size& size);
 
 Image* ResizeImage(const Image* img, Float scale);
+
+enum class ExtendMode
+{
+	ZERO, // 填充0
+	COPY, // 复制边缘颜色
+};
+/**
+* @brief 拓展图像边缘像素
+* @param[in] img 图像
+* @param[in] i 目标大小
+*/
+Image* Extend(const Image* img, unsigned i, ExtendMode mode = ExtendMode::ZERO);
+
+/**
+* @brief 填充边缘像素按最近的像素
+* @param[in] img 图像
+* @param[in] i 目标大小
+*/
+void BuildBorder(Image* img, unsigned i);
+
 }
 }

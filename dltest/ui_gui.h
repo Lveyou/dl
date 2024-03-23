@@ -3,7 +3,7 @@
 #include <dl_ui.h>
 using namespace dl;
 
-class UIGui : public Scene
+class UIGui : public UI::Scene
 {
 public:
 	UIGui()

@@ -22,7 +22,7 @@
 #include "render/dl_action.h"
 #include "ui/dl_ui_manager.h"
 #include "system/dl_audio.h"
-#include "misc/dl_scene.h"
+#include "ui/dl_ui_scene.h"
 
 namespace dl
 {

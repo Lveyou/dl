@@ -148,7 +148,11 @@ private:
 
 };
 
-extern SceneManager* g_scene;
+}
+
+namespace dl
+{
+	extern UI::SceneManager* g_scene;
 }
 
 #endif

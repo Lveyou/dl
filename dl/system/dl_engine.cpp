@@ -81,7 +81,7 @@ void Engine::Init()
 	g_factory = new Factory;
 	g_ui = new UI::Manager;
 	g_gfx = new Graphics;
-	g_scene = _param._useScene ? new SceneManager : nullptr;
+	g_scene = _param._useScene ? new UI::SceneManager : nullptr;
 #endif
 	//g_lang = new Language;
 	g_physics = _param._useFreetype ? new Physics : nullptr;

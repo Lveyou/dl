@@ -237,7 +237,7 @@ bool Factory::RegisterSprite(std::string_view name, Image* img)
 	//
 	size_t id_tex;
 	size_t id_rect;
-	if (!_imp->_reg_image(img, id_tex, id_rect))
+	if (!_imp->_reg_image(img, SIZE_SPRITE_BORDER, id_tex, id_rect))
 	{
 		log_err0("注册图像失败！");
 		return false;
@@ -404,7 +404,7 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 		char_spr._anchor = { -char_img->_bearingX, char_img->_bearingY };
 
 		//0
-		if (!_imp->_reg_image(char_img->_image, d0._idTex, d0._idRect))
+		if (!_imp->_reg_image(char_img->_image, 1, d0._idTex, d0._idRect))
 		{
 			delete char_img;
 			log_err0("注册图像失败！");
@@ -417,7 +417,7 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 		//1
 		if (info._outline > 0)
 		{
-			if (!_imp->_reg_image(char_img->_imageOutline, d1._idTex, d1._idRect))
+			if (!_imp->_reg_image(char_img->_imageOutline, 1, d1._idTex, d1._idRect))
 			{
 				delete char_img;
 				log_err0("注册图像（描边）失败！");
@@ -728,18 +728,29 @@ BoneAnimation* FactoryImp::_create_model_bone_animation(std::string_view name)
 	return ret;
 }
 
-bool FactoryImp::_reg_image(Image* image, size_t& id_tex, size_t& id_rect)
+
+
+constexpr PointU SPRITE_EXTEND_XY = { SIZE_SPRITE_BORDER, SIZE_SPRITE_BORDER };
+constexpr Size SPRITE_EXTEND_SIZE = { SIZE_SPRITE_BORDER * 2, SIZE_SPRITE_BORDER * 2 };
+
+bool FactoryImp::_reg_image(Image* image_src, unsigned border, size_t& id_tex, size_t& id_rect)
 {
 	RectU rect;
+	// 扩展图像
+	Size size = image_src->GetSize() + toLonger(border * 2);
+	Image* image = createImage(size, ColorDef::NONE);
+	Img::AddImageRect(image, image_src, createRectU(image_src->GetSize()), toLonger(border));
+	Img::BuildBorder(image, border);
 	bool b_add = false;
 	for (size_t i = 0; i < _allTexPack.size(); ++i)
 	{
-		if (_allTexPack[i].Add(image->GetSize(), rect))
+		if (_allTexPack[i].Add(size, rect))
 		{
 			b_add = true;
 			id_tex = _numTexStatic + i;
 			id_rect = _allTexRect[i].size();
-			_allTexRect[i].push_back(rect);
+			
+			_allTexRect[i].push_back(Align::Shrink(std::as_const(rect), border));
 			break;
 		}
 	}
@@ -748,7 +759,7 @@ bool FactoryImp::_reg_image(Image* image, size_t& id_tex, size_t& id_rect)
 	{//分配一个新的
 		TexPack tex_pack;
 		tex_pack.Reset({ SIZE_TEXTURE_2D, SIZE_TEXTURE_2D });
-		if (!tex_pack.Add(image->GetSize(), rect))
+		if (!tex_pack.Add(size, rect))
 		{
 			log_err0("注册图像失败！可能是图像太大。需要小于SIZE_TEXTURE_2D。");
 			return false;
@@ -756,7 +767,7 @@ bool FactoryImp::_reg_image(Image* image, size_t& id_tex, size_t& id_rect)
 		id_tex = _numTexStatic + _allTexPack.size();
 		id_rect = 0;
 		_allTexPack.push_back(tex_pack);
-		_allTexRect.push_back({ rect });
+		_allTexRect.push_back({ Align::Shrink(std::as_const(rect), border) });
 
 		std::array<Image*, NUM_MIPMAP_2D> vec_image;
 		unsigned size_big = SIZE_TEXTURE_2D;
@@ -778,6 +789,7 @@ bool FactoryImp::_reg_image(Image* image, size_t& id_tex, size_t& id_rect)
 	g_vk->UpdateTexture2D(tex, Align::GetLT(rect),
 		image, createRectU(image->GetSize()));
 
+	delete image;
 	return true;
 }
 
@@ -892,7 +904,7 @@ void Factory::_load_sprite()
 		Size wh = image->GetSize() / _paramSheet._split;//单图大小
 		Point anchor_pub = Align::Anchor2Point(wh, _paramSheet._anchor);//公用锚点
 
-		//2.record
+		// 2.record
 		unsigned index = 0;
 		for (unsigned y = 0; y < _paramSheet._split[1]; ++y)
 		{
@@ -945,12 +957,13 @@ void Factory::_load_sprite()
 	//tex id -> nrit
 	std::vector<std::list<FactoryImp::SheetNodeTarget>> all_snt;
 
-	//获得大小
+	//获得大小（扩展像素）
 	auto fn_get_size = [](const FactoryImp::SheetNode& nri) {
-		return Align::GetSize(nri._rect);
+		return Align::GetSize(nri._rect) + SPRITE_EXTEND_SIZE;
 	};
 	//成功加入操作
 	auto fn_call_back = [&](const FactoryImp::SheetNode& nri, const PointU& lt) {
+		// rect未变，lt为扩展后位置
 		all_snt[pack_id].push_back({nri, lt});
 	};
 	//直到全部添加
@@ -980,7 +993,7 @@ void Factory::_load_sprite()
 		unsigned size_big = SIZE_TEXTURE_2D;
 		for (size_t i = 0; i < vec_image_big.size(); ++i)
 		{
-			vec_image_big[i] = createImage(toLonger(size_big), ColorDef::PURPLE);
+			vec_image_big[i] = createImage(toLonger(size_big), ColorDef::NONE);
 			size_big >>= 1;
 			assert(size_big);
 		}
@@ -991,7 +1004,8 @@ void Factory::_load_sprite()
 			bool b_reg_special = false;//是否以特殊精灵创建
 			if (snt._sheetNode._pathName == ":")
 			{//纯色精灵
-				image = createImage(SIZE_SPRITE_DEFAULT, ColorDef::WHITE);
+				image = createImage(SIZE_SPRITE_DEFAULT + SPRITE_EXTEND_SIZE,
+					ColorDef::WHITE);
 				b_reg_special = true;
 				if (index_special == 0)
 				{//第一个为不透明纯色
@@ -1005,21 +1019,26 @@ void Factory::_load_sprite()
 			}
 			else
 			{
-				image = createImage(snt._sheetNode._pathName);
+				Image* image_src = createImage(snt._sheetNode._pathName);
+				Size size = Align::GetSize(snt._sheetNode._rect) + SPRITE_EXTEND_SIZE;
+				image = createImage(size, ColorDef::NONE);
+				Img::AddImageRect(image, image_src, snt._sheetNode._rect, SPRITE_EXTEND_XY);
+				Img::BuildBorder(image, SIZE_SPRITE_BORDER);
+				delete image_src;
 			}
-			assert(image);
+			assert(image);// image现在为处理后的小图
 			// 加入到大图
 			constexpr unsigned EDGE = 1;
 			for (size_t i = 0; i < vec_image_big.size(); ++i)
 			{
 				if (i == 0)
-					Img::AddImageRect(vec_image_big[i], image, snt._sheetNode._rect, snt._lt);
+					Img::AddImageRect(vec_image_big[i], image, createRectU(image->GetSize()), snt._lt);
 				else
 				{
 					Float scale =  1.0f / Math::Pow(2u, (unsigned)i);
 					Size size = image->GetSize() / Math::Pow(2u, (unsigned)i);
 					Every::ClampFloor(size, 1u);
-					RectU rect = toSize(toPosition(snt._sheetNode._rect) * scale);
+					RectU rect = toSize(toPosition(createRectU(image->GetSize())) * scale);
 					PointU lt = toSize(toPosition(snt._lt) * scale);
 
 					Image* img_scale = Img::ResizeImage(image, size);
@@ -1049,6 +1068,7 @@ void Factory::_load_sprite()
 			FactoryImp::SpriteInfo& info = Select::CreateIfEmpty(
 				_imp->_allSpriteInfo, id_tex, id_rect);
 
+			snt._lt += SPRITE_EXTEND_XY;// 还原到图像扩展之前位置
 			info._rect = createRectU(snt._lt, Align::GetSize(snt._sheetNode._rect));
 			_imp->_rect_to_uv(info._rect, info._uv);
 			info._anchor = snt._sheetNode._anchor;

@@ -117,10 +117,10 @@ public:
 	std::vector<TexPack> _allTexPack;
 	std::vector<std::vector<RectU>> _allTexRect;
 
-	// 注册一个图像（内部使用）
+	// 注册一个图像
 	// 返回 id_tex和 id_rect
 	// 绘制之前批量提交
-	bool _reg_image(Image* image, size_t& id_tex, size_t& id_rect);
+	bool _reg_image(Image* image, unsigned border, size_t& id_tex, size_t& id_rect);
 
 	// 返回纹理rect
 	RectU _get_rect(size_t id_tex, size_t id_rect)
