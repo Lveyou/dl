@@ -13,6 +13,16 @@ void Tree::_init()
 	_panel->SetAutoCoor(false);
 }
 
+void Tree::_set_panel_parent(UI::Panel* panel, UI::Panel* parent)
+{
+	g_ui->SetPanelParent(panel, parent);
+}
+
+void Tree::_delete_panel_child(UI::Panel* panel)
+{
+	g_ui->DeletePanelChild(panel);
+}
+
 }
 
 #endif

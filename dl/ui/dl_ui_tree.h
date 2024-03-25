@@ -23,6 +23,9 @@ namespace dl::UI
 class Tree
 {
 public:
+	template<typename T>
+	using Callback = std::function<void(const T& v, UI::Panel* panel)>;
+
 	/**
 	* @brief 创建列表框
 	* @param[in] panel 元素模板
@@ -38,18 +41,35 @@ public:
 
 	void Update()
 	{
-
+		_panel->Update();
 	}
 
 	void Render()
 	{
-		
+		_panel->Render();
 	}
-	//std::function<void(const T& v, Panel* panel)>
-	template<typename T, typename F>
-	void Set(const NTree<T>& tree, F func)
+	/**
+	* @brief 按树构建ui
+	* @param[in] cb 单个元素构建回调
+	*/
+	template<typename T>
+	void Refresh(const NTree<T>& tree, Callback<T> cb)
 	{
-		_treePanel.Copy(tree, func);
+		_delete_panel_child(_panel);
+
+		using TreeNode = NTree<T>::Node;
+		const TreeNode* p = tree.GetRoot();
+		if (!p)
+			return;
+		// 由于根节点只能有一个，不作为ui绘制
+		UI::Panel* parent = nullptr;
+		const std::vector<TreeNode*>& vec = p->GetChild();
+		for (const TreeNode* child : vec)
+		{
+			UI::Panel* panel = _item->Clone();
+			_set_panel_parent(panel, parent);
+			cb(child->GetValue(), panel);
+		}
 	}
 
 	void Clear();
@@ -88,10 +108,10 @@ public:
 	void SetOrder(float order)
 	{
 		_panel->SetOrder(Math::OffsetOrder(order, 0, 0, -1));
-		for (auto iter : _treePanel)
+		/*for (auto iter : _treePanel)
 		{
 			iter->GetValue()->SetOrder(Math::OffsetOrder(order, 0, 0, -1));
-		}
+		}*/
 	}
 
 
@@ -119,7 +139,6 @@ private:
 
 	Panel* _panel;
 	Panel* _item;
-	NTree<Panel*> _treePanel;
 
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;
@@ -149,6 +168,8 @@ private:
 	}
 	
 	void _init();
+	void _set_panel_parent(UI::Panel* panel, UI::Panel* parent);
+	void _delete_panel_child(UI::Panel* panel);
 };
 }
 

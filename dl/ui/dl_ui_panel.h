@@ -213,7 +213,7 @@ public:
 	/**
 	* @brief 返回名字
 	*/
-	std::string GetName() { return _name; }
+	std::string GetName() const { return _name; }
 	/**
 	* @brief 返回坐标系
 	* @note 通过SetAutoCoor取消自动定位

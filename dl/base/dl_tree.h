@@ -36,8 +36,10 @@ public:
 		{}
 
 		T& GetValue() { return _v; }
+		const T& GetValue() const { return _v; }
 		Node* GetParent() { return _parent; }
 		std::vector<Node*>& GetChild() { return _child; }
+		const std::vector<Node*>& GetChild() const { return _child; }
 	private:
 		T _v;
 		Node* _parent;
@@ -233,6 +235,18 @@ public:
 			func(node_b->_v, node->_v);
 			_allNode.push_back(node);
 		}
+	}
+	//! 返回所有节点
+	const std::list<Node*>& GetAll()
+	{
+		return _allNode;
+	}
+	//! 返回根节点，空树返回空
+	const Node* GetRoot() const
+	{
+		if (_allNode.empty())
+			return nullptr;
+		return _allNode.front();
 	}
 
 	//! 标准库迭代方法不保证父节点先遍历

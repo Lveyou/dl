@@ -98,6 +98,18 @@ public:
 		delete panel;
 	}
 	/**
+	* @brief 删除一个Panel的子节点
+	* @param[in] recursion 是否递归删除
+	*/
+	void DeletePanelChild(Panel* panel, bool recursion = true)
+	{
+		auto vec = panel->_node->GetChild();
+		for (auto& iter : vec)
+		{
+			DeletePanel(iter->GetValue(), recursion);
+		}
+	}
+	/**
 	* @brief 设置panel的父panel
 	*/
 	void SetPanelParent(Panel* panel, Panel* parent)
