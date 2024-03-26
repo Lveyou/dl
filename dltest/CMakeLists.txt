@@ -42,6 +42,8 @@ target_link_libraries(${PROJECT_NAME} dl)
 include_directories(${CMAKE_SOURCE_DIR}/third/fmt/include)
 # json
 include_directories(${CMAKE_SOURCE_DIR}/third/json)
+# tinyxml2
+include_directories(${CMAKE_SOURCE_DIR}/third/tinyxml2)
 
 # 资源文件夹
 set(DL_PATH_RES ${CMAKE_SOURCE_DIR}/res)

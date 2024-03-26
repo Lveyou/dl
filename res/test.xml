@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<!----------dl xml 测试用例---------->
+
+
+<Marker id="3208" desc="盟重省16">
+	<Config id="0" name="石墓入口" x="305" y="325"/>
+	<Config id="1" name="地牢一层东" x="141" y="81"/>
+	<Config id="2" name="毒蛇山谷" x="273" y="741"/>
+	<Config id="3" name="毒蛇山谷" x="513" y="771"/>
+	<Config id="4" name="祖玛寺长廊" x="866" y="160"/>
+</Marker>

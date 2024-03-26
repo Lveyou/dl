@@ -25,6 +25,13 @@ void Init()
 {
 	FileXml xml;
 	xml.Open("test.xml");
+
+	XMLElement* ele = xml.GetChildElement({ "Marker", "Config" });
+	if (ele)
+	{
+		const XMLAttribute* attr = ele->FindAttribute("name");
+		log_msg("{}", attr->Value());
+	}
 	//
 	/*File::CreateFolder(File::PathStorage() + "image/");
 	Image* img = createImageSvg("vulkan-logo.svg", { 400, 200 });
