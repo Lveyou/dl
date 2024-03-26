@@ -23,6 +23,8 @@ CodeWriter::Segment* s;
 
 void Init()
 {
+	FileXml xml;
+	xml.Open("test.xml");
 	//
 	/*File::CreateFolder(File::PathStorage() + "image/");
 	Image* img = createImageSvg("vulkan-logo.svg", { 400, 200 });

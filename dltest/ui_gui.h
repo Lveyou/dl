@@ -63,9 +63,9 @@ public:
 		}
 		{
 			_tree = g_ui->CreateTreeDefault();
-			UI::Tree::Callback<UI::Panel*> cb = std::bind([](UI::Panel* v, UI::Panel* p) {
+			UI::Tree::Callback<UI::Panel*> cb = [](UI::Panel* v, UI::Panel* p) {
 				p->ExGetButtonSprite()->SetString(v->GetName());
-				}, std::placeholders::_1, std::placeholders::_2);
+				};
 			_tree->Refresh(g_ui->GetPanelAll(), cb);
 		}
 		Float dx = 200.0_f;

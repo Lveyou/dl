@@ -42,6 +42,7 @@ aux_source_directory(${CMAKE_SOURCE_DIR}/dl/tool SRC_LIST)
 
 # 第三方库源文件
 list(APPEND SRC_LIST ${CMAKE_SOURCE_DIR}/third/qrcodegen/qrcodegen.cpp)
+list(APPEND SRC_LIST ${CMAKE_SOURCE_DIR}/third/tinyxml2/tinyxml2.cpp)
 
 foreach(var ${SRC_LIST})
     message("${var}")
@@ -82,6 +83,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE webp)
 endif()
 # OpenXLSX
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenXLSX::OpenXLSX)
+# tinyxml2
+include_directories(${CMAKE_SOURCE_DIR}/third/tinyxml2)
 # zlib（源已在freetype中生成）
 include_directories(${CMAKE_SOURCE_DIR}/third/zlib)
 
@@ -205,6 +208,7 @@ install(FILES ${INCLUDE_LIST_SYSTEM} DESTINATION ${CMAKE_INSTALL_PREFIX}/include
 install(FILES ${INCLUDE_LIST_TOOL} DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dl/tool)
 
 install(FILES ${CMAKE_SOURCE_DIR}/third/json/json.hpp DESTINATION ${CMAKE_INSTALL_PREFIX}/include/)
+install(FILES ${CMAKE_SOURCE_DIR}/third/tinyxml2/tinyxml2.h DESTINATION ${CMAKE_INSTALL_PREFIX}/include/)
 
 # 复制
 

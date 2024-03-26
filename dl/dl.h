@@ -28,14 +28,13 @@
 #include <misc/dl_code_writer.h>
 
 #include <io/dl_file_xlsx.h>
+#include <io/dl_file_xml.h>
 #include <io/dl_file.h>
 #include <io/dl_json.h>
 
 #include <script/dl_script.h>
 
 
-#include <dl_ui.h>
-#include <dl_ui.h>
 #include <dl_ui.h>
 
 //#include <render/dl_factory.h>
