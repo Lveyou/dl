@@ -1,8 +1,7 @@
 #include "dl_ui_background.h"
-
+#ifndef DL_DISABLE_RENDER
 namespace dl::UI
 {
-
 	dl::Size Background::GetSize()
 	{
 		Size size;
@@ -34,6 +33,5 @@ namespace dl::UI
 			break;
 		}
 	}
-
 }
-
+#endif

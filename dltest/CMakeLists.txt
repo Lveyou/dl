@@ -44,6 +44,8 @@ include_directories(${CMAKE_SOURCE_DIR}/third/fmt/include)
 include_directories(${CMAKE_SOURCE_DIR}/third/json)
 # tinyxml2
 include_directories(${CMAKE_SOURCE_DIR}/third/tinyxml2)
+# asio
+include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)
 
 # 资源文件夹
 set(DL_PATH_RES ${CMAKE_SOURCE_DIR}/res)

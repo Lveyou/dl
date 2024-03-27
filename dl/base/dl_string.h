@@ -205,7 +205,8 @@ inline bool EqualToLower(std::string_view a, std::string_view b)
 /**
 * @brief 拼接字符串
 */
-inline std::string Splicing(const std::vector<std::string>& vec, const std::string& delimiter, const std::string& end)
+inline std::string Splicing(const std::vector<std::string>& vec, 
+	std::string_view delimiter = ", ", std::string_view end = "")
 {
 	if (vec.empty())
 		return {};
