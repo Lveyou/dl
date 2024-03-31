@@ -2,6 +2,7 @@
 project ("dltest")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/source-charset:utf-8>")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:utf-8>")
+#add_compile_definitions(_WIN32_WINNT=0x0601)
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
 

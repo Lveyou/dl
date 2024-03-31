@@ -78,6 +78,9 @@ public:
 		return ret;
 	}
 	void Set(XMLElement* ele) { _ele = ele; }
+	XMLElement* Get() { return _ele; }
+
+
 	FileXmlElement() :
 		_ele{ nullptr }
 	{}

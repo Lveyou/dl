@@ -8,6 +8,7 @@
 * @date		24-02-26
 *
 * @note		树结构，类似于资源管理器的树
+* @note		从上到下
 */
 #pragma once
 
@@ -24,7 +25,8 @@ class Tree
 {
 public:
 	template<typename T>
-	using Callback = std::function<void(const T& v, UI::Panel* panel)>;
+	using CbSetContent = std::function<void(UI::Panel* panel, const T& v)>;
+	using CbSetPosition = std::function<void(UI::Panel* panel, size_t y, size_t extra)>;
 
 	/**
 	* @brief 创建列表框
@@ -38,6 +40,15 @@ public:
 		ret->_init();
 		return ret;
 	}
+	/**
+	* @brief 设置位置回调
+	* @param[in] func 位置回调函数
+	* @note index[0]为x深度，index[i]为子元素下标
+	*/
+	void SetCallbackSetPosition(CbSetPosition func)
+	{
+		_fnSetPosition = func;
+	}
 
 	void Update()
 	{
@@ -46,14 +57,14 @@ public:
 
 	void Render()
 	{
-		_panel->Render();
 	}
 	/**
 	* @brief 按树构建ui
+	* @param[in] tree 树
 	* @param[in] cb 单个元素构建回调
 	*/
 	template<typename T>
-	void Refresh(const NTree<T>& tree, Callback<T> cb)
+	void Refresh(const NTree<T>& tree, CbSetContent<T> cb)
 	{
 		_delete_panel_child(_panel);
 
@@ -61,15 +72,24 @@ public:
 		const TreeNode* p = tree.GetRoot();
 		if (!p)
 			return;
-		// 由于根节点只能有一个，不作为ui绘制
-		UI::Panel* parent = nullptr;
-		const std::vector<TreeNode*>& vec = p->GetChild();
-		for (const TreeNode* child : vec)
-		{
+		std::function<void(const TreeNode*, UI::Panel* parent)> fn_refresh =
+			[&](const TreeNode* node, UI::Panel* parent) {
+
 			UI::Panel* panel = _item->Clone();
+			panel->SetAutoRun(true);
 			_set_panel_parent(panel, parent);
-			cb(child->GetValue(), panel);
-		}
+			cb(panel, node->GetValue());
+
+			const std::vector<TreeNode*>& vec = node->GetChild();
+			size_t j = 0;
+			for (const TreeNode* child : node->GetChild())
+			{
+				fn_refresh(child, panel);
+			}
+			};
+		fn_refresh(p, _panel);
+
+		_refresh_pos();
 	}
 
 	void Clear();
@@ -140,6 +160,8 @@ private:
 	Panel* _panel;
 	Panel* _item;
 
+	CbSetPosition _fnSetPosition;
+
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;
 	Cpt::SetOrder _cptSetOrder;
@@ -170,6 +192,8 @@ private:
 	void _init();
 	void _set_panel_parent(UI::Panel* panel, UI::Panel* parent);
 	void _delete_panel_child(UI::Panel* panel);
+
+	void _refresh_pos();
 };
 }
 
