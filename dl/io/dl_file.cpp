@@ -149,9 +149,14 @@ void File::GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 				{
 					std::string path_name = fe.path().string();
 					String::CvtPathSeparator(path_name);
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+					path_name = dl::CodeCvt::MultiByteToUtf8(path_name.c_str());
+#endif
 
 					if (no_reg || std::regex_search(path_name, reg))
+					{
 						ret.push_back(path_name);
+					}
 				}
 			}
 		});
@@ -452,12 +457,29 @@ void File::DeleteContent(std::string_view path_name)
 	}
 }
 
-bool File::Copy(std::string_view source, std::string_view target)
+bool File::Copy(std::string_view source, std::string_view target,
+	CopyMode mode, bool recursion)
 {
 	std::filesystem::path p0{ CastU8StringView(source) };
 	std::filesystem::path p1{ CastU8StringView(target) };
+	std::filesystem::copy_options option;
+	switch (mode)
+	{
+	case CopyMode::NONE:
+		option = std::filesystem::copy_options::none;
+		break;
+	case CopyMode::OVERRIDE:
+		option = std::filesystem::copy_options::overwrite_existing;
+		break;
+	case CopyMode::SKIP:
+		option = std::filesystem::copy_options::skip_existing;
+		break;
+	}
+	if (recursion)
+		option |= std::filesystem::copy_options::recursive;
+
 	std::error_code e;
-	copy(p0, p1, e);
+	copy(p0, p1, option, e);
 	if (e)
 	{
 		log_err0(to_string(e));
