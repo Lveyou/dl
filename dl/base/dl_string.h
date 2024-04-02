@@ -14,7 +14,8 @@
 * @note		现在字符串统一使用基于string的 utf-8编码，在需要对字符拆分处理时再转换到utf-32编码
 * @note		wstring_convert在C++17已经弃用，使用iconv来转换编码，在CodeCvt文件
 *
-* @note		to_string进行基本类型转换，toString作为复杂类型转换，format多个变量时使用
+* @note		to_string转换为字符串，
+* @note		toXxx作为复杂类型转换，format多个变量时使用
 * @note		format非编译期时使用：vformat(fmt, std::make_format_args(v));
 */
 #pragma once
@@ -495,6 +496,14 @@ std::array<std::string, H> FormatString2(const Array2<std::string, W, H>& arr)
 * @note 例如：a,  bcde,  cd
 */
 std::vector<std::string> FormatString2(const Vector2<std::string>& arr);
+
+
+
+//----------------------------其余范围操作封装----------------------------
+inline bool IsSub(std::string_view str, std::string_view str_sub)
+{
+	return Sub::IsSub(str, str_sub);
+}
 
 }
 
