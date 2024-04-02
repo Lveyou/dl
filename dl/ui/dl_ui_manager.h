@@ -60,7 +60,7 @@ public:
 		_arrSizeType[SizeType::LONG] = 120;
 		//根面板
 		_panelRoot = new Panel;
-		_panelRoot->_node = _allPanel.Add(_panelRoot, nullptr);
+		_panelRoot->_node = _allPanel.AddRoot(_panelRoot);
 	}
 
 	/**

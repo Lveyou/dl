@@ -63,10 +63,30 @@ public:
 		}
 		{
 			_tree = g_ui->CreateTreeDefault();
-			UI::Tree::Callback<UI::Panel*> cb = [](UI::Panel* v, UI::Panel* p) {
-				p->ExGetButtonSprite()->SetString(v->GetName());
+			NTree<std::string> tree;
+			tree.Add("真兽亚纲", {});
+
+			tree.Add("灵长目", "真兽亚纲");
+			tree.Add("猴科", "灵长目");
+			tree.Add("人科", "灵长目");
+			tree.Add("大猩猩", "人科");
+
+			tree.Add("食肉目", "真兽亚纲");
+			tree.Add("犬科", "食肉目");
+			tree.Add("拉布拉多", "犬科");
+			tree.Add("猫科", "食肉目");
+			tree.Add("熊科", "食肉目");
+
+			tree.Add("偶蹄目", "真兽亚纲");
+			tree.Add("猪科", "偶蹄目");
+			tree.Add("鹿科", "偶蹄目");
+			tree.Add("牛科", "偶蹄目");
+
+
+			UI::Tree::CbSetContent<std::string> cb = [](UI::Panel* p, const std::string& str) {
+				p->ExGetButtonSprite()->SetString(str);
 				};
-			_tree->Refresh(g_ui->GetPanelAll(), cb);
+			_tree->Refresh(tree, cb);
 		}
 		Float dx = 200.0_f;
 		_btnSprite->GetCoor()->SetParent(_coor);

@@ -236,6 +236,42 @@ public:
 			return _node->GetParent()->GetValue();
 		return nullptr;
 	}
+	/**
+	* @brief 返回子panel
+	*/
+	std::vector<Panel*> GetChildAll()
+	{
+		std::vector<Panel*> ret;
+		for (auto& iter : _node->GetChild())
+			ret.push_back(iter->GetValue());
+		return ret;
+	}
+	/**
+	* @brief 返回子panel数量
+	*/
+	size_t GetChildNum(bool recursion = false)
+	{
+		size_t ret = _node->GetChild().size();
+		if (recursion)
+		{
+			for (auto& iter : _node->GetChild())
+				ret += iter->GetValue()->GetChildNum(true);
+		}
+		return ret;
+	}
+	/**
+	* @brief 返回子panel
+	*/
+	Panel* GetChild(size_t i)
+	{
+		auto& vec = _node->GetChild();
+		if (i >= vec.size())
+		{
+			log_err("下标越界！");
+			return nullptr;
+		}
+		return vec[i]->GetValue();
+	}
 
 	//! 返回第一个满足条件的组件下标
 	template<typename T>

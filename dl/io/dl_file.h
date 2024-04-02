@@ -167,13 +167,21 @@ bool Delete(std::string_view path_name, bool all = false);
 */
 void DeleteContent(std::string_view path_name);
 
+enum class CopyMode
+{
+	NONE,		//!< 文件已存在，则返回失败
+	OVERRIDE,	//!< 覆盖
+	SKIP,		//!< 跳过
+};
 /**
-* @brief 复制文件
+* @brief 复制文件或文件夹
 * @param[in] source 源文件
 * @param[in] target 目标文件
-* @note 文件夹不存在会失败
+* @param[in] mode 复制模式
+* @param[in] recursion 递归
 */
-bool Copy(std::string_view source, std::string_view target);
+bool Copy(std::string_view source, std::string_view target,
+	CopyMode mode = CopyMode::NONE, bool recursion = false);
 
 /**
 * @brief 返回文件后缀

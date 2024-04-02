@@ -26,12 +26,9 @@ void Init()
 	FileXml xml;
 	xml.Open("test.xml");
 
-	XMLElement* ele = xml.GetChildElement({ "Marker", "Config" });
-	if (ele)
-	{
-		const XMLAttribute* attr = ele->FindAttribute("name");
-		log_msg("{}", attr->Value());
-	}
+	FileXmlElement ele = xml.GetChildElement({ "Marker", "Config" });
+	const XMLAttribute* attr = ele.Get()->FindAttribute("name");
+	log_msg("{}", attr->Value());
 
 	FileIni ini;
 	ini.Open("E:/Work-yh/MKPublish/trunk/10501/Server/Setup/GameSetup.ini");

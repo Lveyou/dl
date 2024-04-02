@@ -322,13 +322,18 @@ void split(const T& container, V delimiter, std::vector<T>& ret)
 
 			if (iter_find == container.end())
 			{//分隔符 未找到（说明字符串读完了，最后没有分隔符的情况）
-				ret.emplace_back(T(iter_begin, container.end()));
+				ret.push_back(T(iter_begin, container.end()));
 				return;
 			}
 			else
 			{
-				ret.emplace_back(T(iter_begin, iter_find));
+				ret.push_back(T(iter_begin, iter_find));
 				iter_begin = iter_find + 1;
+				if (iter_begin == container.end())
+				{
+					ret.push_back(T(iter_begin, container.end()));
+					return;
+				}
 			}
 		}
 	}
@@ -369,13 +374,15 @@ void split_no_empty(const T& container, V delimiter, std::vector<T>& ret)
 
 			if (iter_find == container.end())
 			{//分隔符 未找到（说明字符串读完了，最后没有分隔符的情况）
-				ret.emplace_back(T(iter_begin, container.end()));
+				ret.push_back(T(iter_begin, container.end()));
 				return;
 			}
 			else
 			{
-				ret.emplace_back(T(iter_begin, iter_find));
+				ret.push_back(T(iter_begin, iter_find));
 				iter_begin = iter_find + 1;
+				if (iter_begin == container.end())
+					return;
 			}
 		}
 	}

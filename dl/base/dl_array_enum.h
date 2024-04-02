@@ -14,7 +14,8 @@
 
 #include <cassert>
 
-namespace dl{
+namespace dl
+{
 
 template<typename V, auto N>
 class ArrayEnum
@@ -42,6 +43,8 @@ public:
 	{
 		return (size_t)e < (size_t)N;
 	}
+
+	size_t size() { return N; }
 
 	V* begin() { return _data; }
 	V* end() { return _data + (size_t)N; }

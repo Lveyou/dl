@@ -85,6 +85,12 @@ public:
 	{
 		return _data.end();
 	}
+
+	Array2()
+	{
+		for (size_t j = 0; j < H; ++j)
+			_ptrLine[j] = &_data[j * W];
+	}
 private:
     std::array<T, W * H> _data;
     std::array<T*, H> _ptrLine;

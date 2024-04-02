@@ -16,6 +16,7 @@
 #include <list>
 #include <functional>
 #include <unordered_map>
+#include <cassert>
 
 #include "io/dl_log.h"
 
@@ -48,35 +49,45 @@ public:
 
 	NTree()
 	{}
-	
 	/**
-	* @brief 添加，parent为nullptr时，为添加根节点
+	* @brief 添加根节点
 	* @retval 返回节点，失败返回空指针
 	*/
+	Node* AddRoot(const T& v)
+	{
+		if (!_allNode.empty())
+		{
+			log_err0("根节点已经存在，不能重复添加！");
+			return nullptr;
+		}
+		Node* node = new Node(v, nullptr);
+		_allNode.push_back(node);
+		return node;
+	}
+	/**
+	* @brief 添加子节点
+	* @retval 返回节点，失败返回空指针
+	*/
+	Node* Add(const T& v, Node* node_parent)
+	{
+		if (!node_parent)
+		{
+			return AddRoot(v);
+		}
+		Node* node = new Node(v, node_parent);
+		_allNode.push_back(node);
+		node_parent->_child.push_back(node);
+		return node;
+	}
 	Node* Add(const T& v, const T& parent)
 	{
-		if (!parent)
-		{
-			if (!_allNode.empty())
-			{
-				log_err0("根节点已经存在，不能重复添加！");
-				return nullptr;
-			}
-			Node* node = new Node(v, nullptr);
-			_allNode.push_back(node);
-			return node;
-		}
-
 		Node* node_parent = Get(parent);
 		if (!node_parent)
 		{
 			log_err0("父节点不存在！");
 			return nullptr;
 		}
-		Node* node = new Node(v, node_parent);
-		_allNode.push_back(node);
-		node_parent->_child.push_back(node);
-		return node;
+		return Add(v, node_parent);
 	}
 	/**
 	* @brief 删除节点

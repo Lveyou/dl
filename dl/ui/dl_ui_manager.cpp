@@ -212,13 +212,16 @@ dl::UI::Tree* Manager::CreateTreeDefault()
 	{
 		ButtonSprite* btn = g_ui->CreateButtonSpriteDefault();
 		btn->SetMode(ButtonMode::SWITCH);
-		btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 32, 32 }, false));
+		btn->SetSpriteQuad(ButtonState::MAX_NUM, createQuad(Size{ 64, 20 }, false));
 		btn->SetSpriteColor(ButtonState::NORMAL, ColorDef::WHITE);
 		btn->SetSpriteColor(ButtonState::OVER, ColorDef::GREEN);
 		btn->SetSpriteColor(ButtonState::DOWN, ColorDef::BLUE);
 		panel->Add(btn);
 	}
 	Tree* ret = Tree::Create(panel);
+	ret->SetCallbackSetPosition([](UI::Panel* panel, size_t i, size_t extra) {
+		panel->SetPosPixel(Position{ 32.0f, (i + extra) * 20.0f });
+		});
 	return ret;
 }
 
