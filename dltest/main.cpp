@@ -31,7 +31,7 @@ void Init()
 	log_msg("{}", attr->Value());
 
 	FileIni ini;
-	ini.Open("E:/Work-yh/MKPublish/trunk/10501/Server/Setup/GameSetup.ini");
+	ini.Open("test.ini");
 	//
 	/*File::CreateFolder(File::PathStorage() + "image/");
 	Image* img = createImageSvg("vulkan-logo.svg", { 400, 200 });
