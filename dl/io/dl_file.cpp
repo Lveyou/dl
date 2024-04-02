@@ -687,4 +687,14 @@ std::string GetFilePath(std::string_view path_name)
 	return {};
 }
 
+bool SaveString(std::string_view str, std::string_view path_name)
+{
+	std::ofstream ofs(CodeCvt::Utf8ToMultiByte(path_name));
+	if (!ofs.is_open())
+		return false;
+	ofs.write((char*)str.data(), str.size());
+	return true;
+	//return File::SaveBuffer(CreateBufferView(str), path_name);
+}
+
 }

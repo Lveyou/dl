@@ -116,6 +116,13 @@ Buffer GetBuffer(std::ifstream& ifs);
 */
 bool SaveBuffer(BufferView buf, std::string_view path_name);
 
+/**
+* @brief 将字符串保存为文件
+* @param[in] str 字符串
+* @param[in] path_name 保存路径（文件夹必须存在）
+*/
+bool SaveString(std::string_view str, std::string_view path_name);
+
 ///**
 //* @brief 返回文件Blake2b值
 //* @param[in] path_name 路径名称

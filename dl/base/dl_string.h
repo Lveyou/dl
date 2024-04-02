@@ -225,6 +225,46 @@ inline std::string Splicing(const std::vector<std::string>& vec,
 }
 
 /**
+* @brief 处理子字符串（通过特定字符分割）
+* @param[in] str 整个字符串
+* @param[in] vec_ch 匹配的字符
+* @note 效率更高，不会返回空串
+*/
+inline std::vector<std::string_view> SplitView(std::string_view str,
+	const std::vector<char>& vec_ch)
+{
+	std::vector<std::string_view> ret;
+	size_t beg = 0;
+	size_t cur = 0;
+	for (; cur < str.size(); ++cur)
+	{
+		if (Any::Equal(vec_ch, str[cur]))
+		{
+			if (beg != cur)
+				ret.push_back({ str.data() + beg, str.data() + cur });
+			beg = cur + 1;
+		}
+	}
+	if (beg != cur)
+		ret.push_back({ str.data() + beg, str.data() + cur });
+	return ret;
+}
+/**
+* @brief 字符串为空白（全为\n\t空格）
+*/
+inline bool IsBlank(std::string_view str)
+{
+	for (char ch : str)
+	{
+		if (ch != ' '
+			&& ch != '\n'
+			&& ch != '\t')
+			return false;
+	}
+	return true;
+}
+
+/**
 * @brief wchar_t字符返回utf8
 */
 inline std::string GetUtf8ByWchar(wchar_t wc, size_t offset)

@@ -16,5 +16,6 @@
 #include "io/dl_qr.h"
 #include "io/dl_file_xlsx.h"
 #include "io/dl_file_xml.h"
+#include "io/dl_file_ini.h"
 #include "io/dl_json.h"
 #include "io/dl_net.h"
