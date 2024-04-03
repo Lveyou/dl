@@ -38,53 +38,71 @@ class FileIniSection
 {
 	friend class FileIni;
 public:
-	bool Set(int key, std::string_view value)
+	bool Set(std::string_view key, std::string_view value)
 	{
+		std::string str{ key };
+		auto iter = _mapKeyIndex.find(str);
+		if (iter == _mapKeyIndex.end())
+			_mapKeyIndex[str] = _mapData.size();
 		FileIniLine sec;
 		sec.value = std::string{ value };
-		_mapData[key] = sec;
+		_mapData[iter->second] = sec;
 		return true;
 	}
 
-	bool Add(int key, std::string_view value) 
+	bool Add(std::string_view key, std::string_view value)
 	{
-		auto iter = _mapData.find(key);
-		if (iter != _mapData.end())
+		auto iter = _mapKeyIndex.find(std::string{ key });
+		if (iter != _mapKeyIndex.end())
 		{
 			log_err("已存在");
 			return false;
 		}
 		FileIniLine sec;
 		sec.value = std::string{ value };
-		iter->second = sec;
+		_mapData[iter->second] = sec;
 		return true;
 	}
 
-	bool Del(int key)
+	bool Del(std::string_view key)
 	{
-		auto iter = _mapData.find(key);
-		if (iter == _mapData.end())
+		auto iter0 = _mapKeyIndex.find(std::string{ key });
+		if (iter0 == _mapKeyIndex.end())
 		{
 			log_err("要删除的值不存在");
 			return false;
 		}
-		_mapData.erase(iter);
+		auto iter1 = _mapData.find(iter0->second);
+		if (iter1 == _mapData.end())
+		{
+			log_err("要删除的值不存在");
+			return false;
+		}
+		_mapData.erase(iter1);
+		_mapKeyIndex.erase(iter0);
 		return true;
 	}
 
-	bool Get(int key, FileIniLine& ret)
+	bool Get(std::string_view key, FileIniLine& ret)
 	{
-		auto iter = _mapData.find(key);
-		if (iter == _mapData.end())
+		auto iter0 = _mapKeyIndex.find(std::string{ key });
+		if (iter0 == _mapKeyIndex.end())
 		{
 			log_err("查找的键不存在");
 			return false;
 		}
-		ret = iter->second;
+		auto iter1 = _mapData.find(iter0->second);
+		if (iter1 == _mapData.end())
+		{
+			log_err("查找的键不存在");
+			return false;
+		}
+		ret = iter1->second;
 		return true;
 	}
 private:
 	std::unordered_map<int, FileIniLine> _mapData;
+	std::unordered_map<std::string, int> _mapKeyIndex;
 };
 
 class FileIni
