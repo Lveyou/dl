@@ -33,7 +33,7 @@ void Init()
 	FileIni ini;
 	ini.Open("test.ini");
 
-	FileIniSection xiba = ini.GetSection("");
+	FileIniSection& xiba = ini.GetSection("");
 	log_msg("{}", xiba.Get("g_y"));
 	xiba.Del("g_y");
 	xiba.Add("xuzhongshan", "sb");

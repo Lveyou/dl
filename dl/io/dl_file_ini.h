@@ -58,7 +58,7 @@ class FileIniSection
 	friend class FileIni;
 public:
 	FileIniSection();
-
+private:
 	FileIniSection(FileIni* parent)
 		: _ini{ parent }
 	{}
