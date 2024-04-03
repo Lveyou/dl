@@ -32,6 +32,13 @@ void Init()
 
 	FileIni ini;
 	ini.Open("test.ini");
+
+	FileIniSection xiba = ini.GetSection("");
+	log_msg("{}", xiba.Get("g_y"));
+	xiba.Del("g_y");
+	xiba.Add("xuzhongshan", "sb");
+	xiba.Set("xuzhongshan", "naocan");
+	ini.Save("test_out.ini");
 	//
 	/*File::CreateFolder(File::PathStorage() + "image/");
 	Image* img = createImageSvg("vulkan-logo.svg", { 400, 200 });
