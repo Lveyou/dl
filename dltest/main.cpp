@@ -82,8 +82,8 @@ void Init()
 	g_scene->Add("main", new UIMain);
 
 	//g_script->Test();
-	std::string str = File::GetString("script/test.txt");
-	g_script->Call(str);
+	/*std::string str = File::GetString("script/test.txt");
+	g_script->Call(str);*/
 }
 
 void Run()
