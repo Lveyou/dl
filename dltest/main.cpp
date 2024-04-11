@@ -120,6 +120,7 @@ void Release()
 int Main()
 {
 	Engine::Init();
+	g_log->SetLogFile("log/");
 
 	log("hello dl!");
 	log("中文");

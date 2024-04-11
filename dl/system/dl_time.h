@@ -79,18 +79,30 @@ public:
 	*/
 	static std::string TimeStampDelta2String(time_t t);
 
-	enum class StringFormat
+	enum Type
 	{
-		HH_MM_SS,
-		YYYY_MM_DD,
-		YYYY_MM_DD_HH_MM,
-		YYYY_MM_DD_HH_MM_SS,
+		ET_YEAR		= 1 << 1,
+		ET_MONTH	= 1 << 2,
+		ET_DAY		= 1 << 3,
+		ET_HOUR		= 1 << 4,
+		ET_MINUTE	= 1 << 5,
+		ET_SECOND	= 1 << 6,
+		ET_YMD = ET_YEAR | ET_MONTH | ET_DAY,
+		ET_HMS = ET_HOUR | ET_MINUTE | ET_SECOND,
+		ET_YMD_HMS = ET_YMD | ET_HMS
 	};
 	/**
-	* @brief 时间戳 -> xxxx-xx-xx xx:xx:xx 具体参见第二个参数
+	* @brief 时间戳 -> 字符串
 	* @note 非线程安全
 	*/
-	static std::string TimeStamp2String(time_t t, StringFormat sf = StringFormat::HH_MM_SS);
+	static std::string TimeStamp2String(time_t t, Type type = ET_HMS,
+		std::string_view year = "-", std::string_view month = "-", std::string_view day = " ",
+		std::string_view hour = ":", std::string_view minute = ":", std::string_view second = "");
+
+	static std::string ExTimeStamp2StringLog()
+	{
+		return TimeStamp2String(GetTimeStamp(), ET_YMD_HMS, "", "", "", "-", "", "");
+	}
 private:
 	FloatTime _delta;			//(s)真实间隔时间
 	FloatTime _deltaExpect;		//(s)一帧应该运行的时间

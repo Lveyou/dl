@@ -1,6 +1,7 @@
 #include "dl_log.h"
 
 #include <cassert>
+#include <fstream>
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -11,11 +12,12 @@
 #include "base/dl_range_erase.h"
 #include "memory/dl_code_cvt.h"
 #include "base/dl_string.h"
+#include "dl_file.h"
 
 namespace dl
 {
 LogSystem* g_log = nullptr;
-
+std::ofstream g_logOfs;
 
 void Output(const std::string& str)
 {
@@ -24,6 +26,9 @@ void Output(const std::string& str)
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 	OutputDebugStringW(CodeCvt::Utf8ToWideChar(str).c_str());
 #endif
+
+	if(g_logOfs.is_open())
+		g_logOfs << str;
 }
 
 void OutputEndl()
@@ -33,6 +38,9 @@ void OutputEndl()
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 	OutputDebugStringW(L"\n");
 #endif
+
+	if (g_logOfs.is_open())
+		g_logOfs << '\n';
 }
 
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
@@ -114,6 +122,16 @@ void SetColorBlank()
 void log_imp(std::string_view str, const std::source_location location)
 {
 	const LogSystem::Setting& setting = g_log->GetSetting();
+	// 打开日志文件
+	std::string str_path = g_log->GetLogFile();
+	if (!str_path.empty())
+	{
+		g_logOfs = File::Set(str_path, false, true);
+		if (!g_logOfs.is_open())
+		{
+			log_easy(fmt::format("日志文件打开（写入）失败：{}", str_path));
+		}
+	}
 
 	// 源码位置 vs双击定位 需要输出到最前面
 	if (setting._bSourceLocation)
@@ -162,6 +180,9 @@ void log_imp(std::string_view str, const std::source_location location)
 		Output(std::to_string(std::stacktrace::current()));
 		OutputEndl();
 	}
+	// 关闭日志暂用
+	if (!str_path.empty())
+		g_logOfs.close();
 
 	if (g_log->IsLevelMsgBox(setting._level))
 	{
@@ -308,6 +329,19 @@ LogSystem::LogSystem() :
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 	g_log_handle = GetStdHandle(STD_OUTPUT_HANDLE);
 #endif
+}
+
+void LogSystem::SetLogFile(std::string_view path, std::string_view name /*= {}*/)
+{
+	_logFile = std::string{ path };
+	if (name.empty())
+	{
+		_logFile += Time::ExTimeStamp2StringLog();
+		_logFile += ".txt";
+	}
+	else
+		_logFile += name;
+	File::CreateFolder(File::GetFilePath(_logFile));
 }
 
 }

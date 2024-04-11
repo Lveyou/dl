@@ -61,6 +61,16 @@ public:
 	{
 		return _stackSetting.top();
 	}
+	/**
+	* @brief 设置日志文件路径
+	* @param[in] path 日志文件夹（为空时不生成）
+	* @param[in] name 日志名（为空时自动取名）
+	*/
+	void SetLogFile(std::string_view path, std::string_view name = {});
+	std::string GetLogFile()
+	{
+		return _logFile;
+	}
 
 	//! 设置日志输出等级（大于自己不输出）
 	void SetLevelLimit(Level level) { _levelLimit = level; }
@@ -117,6 +127,7 @@ private:
 	std::stack<Setting> _stackSetting;
 	Level _levelLimit; // 限制等级
 	Level _levelMsgBox;// 弹窗等级
+	std::string _logFile;// 日志文件夹（为空时不生成）
 };
 extern LogSystem* g_log;
 

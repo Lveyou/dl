@@ -287,13 +287,20 @@ std::ifstream File::Get(std::string_view path_name, bool is_binary /*= true*/)
 }
 
 
-std::ofstream File::Set(std::string_view path_name, bool is_binary /*= true*/)
+std::ofstream File::Set(std::string_view path_name,
+	bool is_binary, bool is_app)
 {
 	try
 	{
 		std::ofstream ret;
 		std::filesystem::path p{ CastU8StringView(path_name) };
-		ret.open(p, is_binary ? (std::ofstream::binary | std::ofstream::out) : std::ofstream::out);
+		std::ofstream::openmode mode = std::ofstream::out;
+		if (is_binary)
+			mode |= std::ofstream::binary;
+		if(is_app)
+			mode |= std::ofstream::app;
+
+		ret.open(p, mode);
 		return ret;
 	}
 	catch (std::filesystem::filesystem_error& e)
@@ -481,80 +488,151 @@ bool File::CheckPathFileModified(std::string_view path_name, std::string_view ca
 
 void File::DeleteContent(std::string_view path_name)
 {
-	std::filesystem::path p{ CastU8StringView(path_name) };
-	if (!exists(p))
-		return;
-	for (auto& de : std::filesystem::directory_iterator(p))
+	try
 	{
-		std::filesystem::remove_all(de.path());
+		std::filesystem::path p{ CastU8StringView(path_name) };
+		if (!exists(p))
+			return;
+		for (auto& de : std::filesystem::directory_iterator(p))
+		{
+			std::filesystem::remove_all(de.path());
+		}
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err("{}", e.what());
+	}
+	catch (...)
+	{
+		log_err("未知异常！");
 	}
 }
 
 bool File::Copy(std::string_view source, std::string_view target,
 	CopyMode mode, bool recursion)
 {
-	std::filesystem::path p0{ CastU8StringView(source) };
-	std::filesystem::path p1{ CastU8StringView(target) };
-	std::filesystem::copy_options option;
-	switch (mode)
+	try
 	{
-	case CopyMode::NONE:
-		option = std::filesystem::copy_options::none;
-		break;
-	case CopyMode::OVERRIDE:
-		option = std::filesystem::copy_options::overwrite_existing;
-		break;
-	case CopyMode::SKIP:
-		option = std::filesystem::copy_options::skip_existing;
-		break;
-	}
-	if (recursion)
-		option |= std::filesystem::copy_options::recursive;
+		std::filesystem::path p0{ CastU8StringView(source) };
+		std::filesystem::path p1{ CastU8StringView(target) };
+		std::filesystem::copy_options option;
+		switch (mode)
+		{
+		case CopyMode::NONE:
+			option = std::filesystem::copy_options::none;
+			break;
+		case CopyMode::OVERRIDE:
+			option = std::filesystem::copy_options::overwrite_existing;
+			break;
+		case CopyMode::SKIP:
+			option = std::filesystem::copy_options::skip_existing;
+			break;
+		}
+		if (recursion)
+			option |= std::filesystem::copy_options::recursive;
 
-	std::error_code e;
-	copy(p0, p1, option, e);
-	if (e)
-	{
-		log_err0(to_string(e));
-		return false;
+		std::error_code e;
+		copy(p0, p1, option, e);
+		if (e)
+		{
+			log_err0(to_string(e));
+			return false;
+		}
+		return true;
 	}
-	return true;
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err("{}", e.what());
+	}
+	catch (...)
+	{
+		log_err("未知异常！");
+	}
+	return false;
 }
 
 std::string File::GetExtension(std::string_view path_name, bool has_dot /*= false*/)
 {
-	std::filesystem::path p{ CastU8StringView(path_name) };
-	std::string ret = ToString(p.extension().u8string());
-	if (!has_dot && !ret.empty())
-		return std::string{ ret.begin() + 1, ret.end() };
-	return ret;
+	try
+	{
+		std::filesystem::path p{ CastU8StringView(path_name) };
+		std::string ret = ToString(p.extension().u8string());
+		if (!has_dot && !ret.empty())
+			return std::string{ ret.begin() + 1, ret.end() };
+		return ret;
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err("{}", e.what());
+	}
+	catch (...)
+	{
+		log_err("未知异常！");
+	}
+	return {};
 }
 
 std::string File::GetFilename(std::string_view path_name)
 {
-	std::filesystem::path p{ CastU8StringView(path_name) };
-	return ToString(p.filename().u8string());
+	try
+	{
+		std::filesystem::path p{ CastU8StringView(path_name) };
+		return ToString(p.filename().u8string());
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err("{}", e.what());
+	}
+	catch (...)
+	{
+		log_err("未知异常！");
+	}
+	return {};
 }
 
 std::string File::GetStem(std::string_view path_name)
 {
-	std::filesystem::path p{ CastU8StringView(path_name) };
-	return ToString(p.stem().u8string());
+	try
+	{
+		std::filesystem::path p{ CastU8StringView(path_name) };
+		return ToString(p.stem().u8string());
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err("{}", e.what());
+	}
+	catch (...)
+	{
+		log_err("未知异常！");
+	}
+	return {};
 }
 
 bool File::CreateFolder(std::string_view path)
 {
-	if (path.empty())
-		return false;
+	try
+	{
+		if (path.empty())
+			return false;
 #if DL_PLATFORM == DL_PLATFORM_ANDROID
-	if(path[0] != '/')
-	{// 非绝对路径，则创建到Storage目录
-		std::filesystem::path p{ PathStorage() };
+		if (path[0] != '/')
+		{// 非绝对路径，则创建到Storage目录
+			std::filesystem::path p{ PathStorage() };
+			return create_directories(p);
+		}
+#endif
+		std::filesystem::path p{ CastU8StringView(path) };
 		return create_directories(p);
 	}
-#endif
-	std::filesystem::path p{ CastU8StringView(path) };
-	return create_directories(p);
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err("{}", e.what());
+	}
+	catch (...)
+	{
+		log_err("未知异常！");
+	}
+	return false;
 }
 
 #if DL_PLATFORM == DL_PLATFORM_WIN32

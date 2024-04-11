@@ -26,26 +26,43 @@ std::string Time::TimeStampDelta2String(time_t t)
 	return fmt::format("{:0>2}:{:0>2}:{:0>2}", (int)h, (int)m, (int)s);
 }
 
-std::string Time::TimeStamp2String(time_t t, StringFormat sf /*= StringFormat::SF_HH_MM_SS*/)
+std::string Time::TimeStamp2String(time_t t, Type type,
+	std::string_view year, std::string_view month, std::string_view day,
+	std::string_view hour, std::string_view minute, std::string_view second)
 {
 	tm* tt = localtime(&t);
-	switch (sf)
+	std::string ret;
+	if (type & ET_YEAR) 
 	{
-	case StringFormat::YYYY_MM_DD:
-		return fmt::format("{:0>4}-{:0>2}-{:0>2}", 
-			tt->tm_year + 1900, tt->tm_mon + 1, tt->tm_mday);
-	case StringFormat::YYYY_MM_DD_HH_MM_SS:
-		return fmt::format("{:0>4}-{:0>2}-{:0>2} {:0>2}:{:0>2}:{:0>2}",
-			tt->tm_year + 1900, tt->tm_mon + 1, tt->tm_mday,
-			tt->tm_hour, tt->tm_min, tt->tm_sec);
-	case StringFormat::YYYY_MM_DD_HH_MM:
-		return fmt::format("{:0>4}-{:0>2}-{:0>2} {:0>2}:{:0>2}",
-			tt->tm_year + 1900, tt->tm_mon + 1, tt->tm_mday,
-			tt->tm_hour, tt->tm_min);
-	case StringFormat::HH_MM_SS:
-	default:
-		return fmt::format("{:0>2}:{:0>2}:{:0>2}", tt->tm_hour, tt->tm_min, tt->tm_sec);
+		ret += fmt::format("{:0>4}", tt->tm_year + 1900);
+		ret += year;
 	}
+	if (type & ET_MONTH)
+	{
+		ret += fmt::format("{:0>2}", tt->tm_mon + 1);
+		ret += month;
+	}
+	if (type & ET_DAY)
+	{
+		ret += fmt::format("{:0>2}", tt->tm_mday + 0);
+		ret += day;
+	}
+	if (type & ET_HOUR)
+	{
+		ret += fmt::format("{:0>2}", tt->tm_hour + 0);
+		ret += hour;
+	}
+	if (type & ET_MINUTE) 
+	{
+		ret += fmt::format("{:0>2}", tt->tm_min + 0); 
+		ret += minute;
+	}
+	if (type & ET_SECOND)
+	{
+		ret += fmt::format("{:0>2}", tt->tm_sec + 0);
+		ret += second;
+	}
+	return ret;
 }
 
 void Time::_update()
