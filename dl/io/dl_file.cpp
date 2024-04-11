@@ -15,6 +15,7 @@
 #include "memory/dl_stream_output.h"
 #include "base/dl_string.h"
 #include "system/dl_android.h"
+#include "memory/dl_crypto.h"
 
 namespace dl::File
 {
@@ -267,12 +268,44 @@ std::ifstream File::Get(std::string_view path_name, bool is_binary /*= true*/)
 	}
 #endif
 
-	std::ifstream ret;
-	std::filesystem::path p{ CastU8StringView(str) };
-	ret.open(p, is_binary ? (std::ifstream::binary | std::ifstream::in) : std::ifstream::in);
-	return ret;
+	try
+	{
+		std::ifstream ret;
+		std::filesystem::path p{ CastU8StringView(str) };
+		ret.open(p, is_binary ? (std::ifstream::binary | std::ifstream::in) : std::ifstream::in);
+		return ret;
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err("{}", e.what());
+	}
+	catch (...)
+	{
+		log_err("未知异常！");
+	}
+	return {};
 }
 
+
+std::ofstream File::Set(std::string_view path_name, bool is_binary /*= true*/)
+{
+	try
+	{
+		std::ofstream ret;
+		std::filesystem::path p{ CastU8StringView(path_name) };
+		ret.open(p, is_binary ? (std::ofstream::binary | std::ofstream::out) : std::ofstream::out);
+		return ret;
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err("{}", e.what());
+	}
+	catch (...)
+	{
+		log_err("未知异常！");
+	}
+	return {};
+}
 
 bool File::ConvertMb2U8(std::string_view path_name, std::string_view out)
 {
@@ -646,30 +679,67 @@ std::string File::PathPublic()
 #endif
 }
 
+
 bool File::IsExist(std::string_view path_name)
 {
-	std::filesystem::path p{ CastU8StringView(path_name) };
-	return exists(p);
+	try
+	{
+		std::filesystem::path p{ CastU8StringView(path_name) };
+		return exists(p);
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err("{}", e.what());
+	}
+	catch (...)
+	{
+		log_err("未知异常！");
+	}
+	return false;
 }
 
 bool File::Delete(std::string_view path_name, bool all /*= false*/)
 {
-	std::filesystem::path p{ CastU8StringView(path_name) };
-	return all ? remove_all(p) : remove(p);
+	try
+	{
+		std::filesystem::path p{ CastU8StringView(path_name) };
+		return all ? remove_all(p) : remove(p);
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err("{}", e.what());
+	}
+	catch (...)
+	{
+		log_err("未知异常！");
+	}
+	return false;
 }
 
 bool File::SaveBuffer(BufferView buf, std::string_view path_name)
 {
-	std::ofstream ofs(CodeCvt::Utf8ToMultiByte(path_name), std::ios::binary);
+	std::ofstream ofs = Set(path_name, true);
 	if (!ofs.is_open())
 		return false;
 	ofs.write((char*)buf.data(), buf.size());
 	return true;
 }
 
+bool SaveString(std::string_view str, std::string_view path_name)
+{
+	std::ofstream ofs = Set(path_name, false);
+	if (!ofs.is_open())
+		return false;
+	ofs.write((char*)str.data(), str.size());
+	return true;
+}
+
 uint32_t File::GetCrc32(std::string_view path_name)
 {
-	return 0;
+	Buffer buf = GetBuffer(path_name);
+	if (buf.empty())
+		return 0;
+	return Crypto::HashCrc32(buf);
 }
 
 std::string GetString(std::string_view path_name)
@@ -707,16 +777,6 @@ std::string GetFilePath(std::string_view path_name)
 		return ret;
 	}
 	return {};
-}
-
-bool SaveString(std::string_view str, std::string_view path_name)
-{
-	std::ofstream ofs(CodeCvt::Utf8ToMultiByte(path_name));
-	if (!ofs.is_open())
-		return false;
-	ofs.write((char*)str.data(), str.size());
-	return true;
-	//return File::SaveBuffer(CreateBufferView(str), path_name);
 }
 
 }

@@ -77,6 +77,11 @@ public:
 	{
 		return level <= _levelMsgBox;
 	}
+	//! 设置弹窗等级（小于等于自己才弹，越小越严重）
+	void SetLevelMsgBox(Level level)
+	{
+		_levelMsgBox = level;
+	}
 
 	//! 入栈设置
 	void Push(const Setting& setting)

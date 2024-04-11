@@ -82,6 +82,16 @@ FILE* GetFile(std::string_view path_name, bool is_binary = true);
 std::ifstream Get(std::string_view path_name, bool is_binary = true);
 
 /**
+* @brief 打开一个文件（只写）
+* @param[in] path_name 路径名称
+* @param[in] binary 是否以二进制模式打开
+* @retval 文件句柄
+*
+* @note 如果成功读取，则用户需要手动释放文件
+*/
+std::ofstream Set(std::string_view path_name, bool is_binary = true);
+
+/**
 * @brief 将文本文件从mb转到utf-8
 * @param[in] path_name 路径名称
 * @param[in] out 输出文件的路径名称
