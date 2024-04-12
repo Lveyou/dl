@@ -27,7 +27,7 @@ namespace dl
 		curl_global_cleanup();
 	}
 
-	bool Http::SendRequest(Request* req)
+	bool Http::SendRequest(Request& req)
 	{
 		CURL* curl = curl_easy_init();
 		if (!curl)
@@ -88,16 +88,16 @@ namespace dl
 		if (!fn_check(TO_STRING(CURLOPT_WRITEFUNCTION)))
 			return false;
 		// 缓冲区
-		c = curl_easy_setopt(curl, CURLOPT_WRITEDATA, req);
+		c = curl_easy_setopt(curl, CURLOPT_WRITEDATA, &req);
 		if (!fn_check(TO_STRING(CURLOPT_WRITEDATA)))
 			return false;
 		// url
-		c = curl_easy_setopt(curl, CURLOPT_URL, req->GetUrl().c_str());
+		c = curl_easy_setopt(curl, CURLOPT_URL, req.GetUrl().c_str());
 		if (!fn_check(TO_STRING(CURLOPT_URL)))
 			return false;
 
 		//
-		switch (req->GetType())
+		switch (req.GetType())
 		{
 		case Request::Type::GET:
 			// 跟踪重定向（参考cocos源码，Get有）
@@ -110,20 +110,20 @@ namespace dl
 			c = curl_easy_setopt(curl, CURLOPT_POST, 1);
 			if (!fn_check(TO_STRING(CURLOPT_POST)))
 				return false;
-			c = curl_easy_setopt(curl, CURLOPT_POSTFIELDS, req->GetDataSend().data());
+			c = curl_easy_setopt(curl, CURLOPT_POSTFIELDS, req.GetDataSend().data());
 			if (!fn_check(TO_STRING(CURLOPT_POSTFIELDS)))
 				return false;
-			c = curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, req->GetDataSend().size());
+			c = curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, req.GetDataSend().size());
 			if (!fn_check(TO_STRING(CURLOPT_POSTFIELDSIZE)))
 				return false;
 			break;
 		default:
-			log_err("curl: {}，暂不支持的请求类型 {}", req->GetUrl(), (int)req->GetType());
+			log_err("curl: {}，暂不支持的请求类型 {}", req.GetUrl(), (int)req.GetType());
 			return false;
 			break;
 		}
 		// 设置自定义头
-		std::vector<std::string> vec_header = req->GetHeader();
+		std::vector<std::string> vec_header = req.GetHeader();
 		curl_slist* header = nullptr;
 		if (!vec_header.empty())
 		{
@@ -159,17 +159,17 @@ namespace dl
 		if (true)
 		{
 			Json::SetLog(false);
-			str_send = Json::Dump(req->GetDataSend());
-			str_recv = Json::Dump(req->GetDataRecv());
+			str_send = Json::Dump(req.GetDataSend());
+			str_recv = Json::Dump(req.GetDataRecv());
 			Json::SetLog(true);
 		}
 		else
 		{
-			str_send = dl::to_string(req->GetDataSend());
-			str_recv = dl::to_string(req->GetDataRecv());
+			str_send = dl::to_string(req.GetDataSend());
+			str_recv = dl::to_string(req.GetDataRecv());
 		}
 		std::string str_header;
-		for (auto& iter : req->GetHeader())
+		for (auto& iter : req.GetHeader())
 		{
 			str_header += iter;
 			str_header += "\n";
@@ -181,7 +181,7 @@ namespace dl
 			"send：{}\n"
 			"recv：{}\n"
 			"header: {}",
-			req->GetUrl(), str_send, str_recv, str_header);
+			req.GetUrl(), str_send, str_recv, str_header);
 		return true;
 	}
 

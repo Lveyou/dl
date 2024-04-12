@@ -90,7 +90,7 @@ public:
 	};
 	Http();
 	~Http();
-	bool SendRequest(Request* request);
+	bool SendRequest(Request& request);
 
 	//! 下载文件
 	Buffer ExDownload(std::string_view url)
@@ -99,7 +99,7 @@ public:
 		req.SetType(Request::Type::GET);
 		req.SetUrl(url);
 
-		if (!SendRequest(&req))
+		if (!SendRequest(req))
 			return {};
 		return CreateBuffer(req.GetDataRecv());
 	}
