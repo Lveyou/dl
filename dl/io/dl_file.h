@@ -180,6 +180,14 @@ bool Delete(std::string_view path_name, bool all = false);
 */
 void DeleteContent(std::string_view path_name);
 
+/**
+* @brief 从路径搜索文件
+* @param[in] path 字符串
+* @param[in] file_name 文件名
+* @retval 返回完整路径，失败返回空
+*/
+std::string Search(std::string_view path, std::string_view file_name);
+
 enum class CopyMode
 {
 	NONE,		//!< 文件已存在，则返回失败

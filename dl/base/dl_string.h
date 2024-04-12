@@ -119,6 +119,36 @@ inline Float toFloat(std::string_view str)
 	else if constexpr (std::is_same_v<Float, double>)
 		return stod(std::string{str});
 }
+/**
+* @brief 转为整数，失败返回设定的默认值
+* @note 不建议依赖默认值，会增加代码复杂度
+*/
+inline int toInt(std::string_view str, int default_v = 0)
+{
+	try
+	{
+		return std::stoi(str.data());
+	}
+	catch (std::invalid_argument)
+	{
+		return default_v;
+	}
+}
+/**
+* @brief 转为整数，失败不修改原值
+*/
+inline bool toInt(std::string_view str, int& ret)
+{
+	try
+	{
+		ret = std::stoi(str.data());
+	}
+	catch (std::invalid_argument)
+	{
+		return false;
+	}
+	return true;
+}
 
 /**
 * @brief 字符串 -> Point
@@ -185,7 +215,22 @@ inline std::string ToLower(const std::string& str)
 	std::transform(ret.begin(), ret.end(), ret.begin(), ::tolower);
 	return ret;
 }
-
+/**
+* @brief 将字符串字母变为大写
+*/
+inline void ToUpper(std::string& str)
+{
+	std::transform(str.begin(), str.end(), str.begin(), ::toupper);
+}
+/**
+* @brief 将字符串字母变为大写
+*/
+inline std::string ToUpper(std::string_view str)
+{
+	std::string ret{ str };
+	ToUpper(ret);
+	return ret;
+}
 /**
 * @brief 字符串相等，并且不区分大小写
 */
@@ -226,31 +271,6 @@ inline std::string Splicing(const std::vector<std::string>& vec,
 }
 
 /**
-* @brief 处理子字符串（通过特定字符分割）
-* @param[in] str 整个字符串
-* @param[in] vec_ch 匹配的字符
-* @note 效率更高，不会返回空串
-*/
-inline std::vector<std::string_view> SplitView(std::string_view str,
-	const std::vector<char>& vec_ch)
-{
-	std::vector<std::string_view> ret;
-	size_t beg = 0;
-	size_t cur = 0;
-	for (; cur < str.size(); ++cur)
-	{
-		if (Any::Equal(vec_ch, str[cur]))
-		{
-			if (beg != cur)
-				ret.push_back({ str.data() + beg, str.data() + cur });
-			beg = cur + 1;
-		}
-	}
-	if (beg != cur)
-		ret.push_back({ str.data() + beg, str.data() + cur });
-	return ret;
-}
-/**
 * @brief 字符串为空白（全为\n\t空格）
 */
 inline bool IsBlank(std::string_view str)
@@ -263,6 +283,31 @@ inline bool IsBlank(std::string_view str)
 			return false;
 	}
 	return true;
+}
+
+/**
+* @brief 字符串删除空格
+*/
+inline std::string EraseBlank(std::string_view str)
+{
+	std::string ret_str{ str };
+	for (auto it = ret_str.begin(); it != ret_str.end();)
+	{
+		if (*it == ' '
+			|| *it == '\n'
+			|| *it == '\t')
+		{
+			if (++it == ret_str.end())
+			{
+				ret_str.erase(it);
+				return ret_str;
+			}
+			ret_str.erase(it);
+			continue;
+		}
+		++it;
+	}
+	return ret_str;
 }
 
 /**
@@ -333,6 +378,42 @@ inline std::vector<std::string> Split(const std::string& str, const std::string&
 {
 	std::vector<std::string> ret;
 	split_sub(str, d, ret);
+	return ret;
+}
+
+/**
+* @brief 处理子字符串（通过特定字符分割）
+* @param[in] str 整个字符串
+* @param[in] vec_ch 匹配的字符
+* @note 效率更高，不会返回空串
+*/
+inline std::vector<std::string_view> SplitView(std::string_view str,
+	const std::vector<char>& vec_ch)
+{
+	std::vector<std::string_view> ret;
+	size_t beg = 0;
+	size_t cur = 0;
+	for (; cur < str.size(); ++cur)
+	{
+		if (Any::Equal(vec_ch, str[cur]))
+		{
+			if (beg != cur)
+				ret.push_back({ str.data() + beg, str.data() + cur });
+			beg = cur + 1;
+		}
+	}
+	if (beg != cur)
+		ret.push_back({ str.data() + beg, str.data() + cur });
+	return ret;
+}
+
+/**
+* @brief 分割字符串（连续跳过匹配字符）
+*/
+inline std::vector<std::string> SplitNoEmpty(const std::string& str, char d)
+{
+	std::vector<std::string> ret;
+	split_no_empty(str, d, ret);
 	return ret;
 }
 
@@ -459,16 +540,28 @@ inline void CvtPathSeparator(std::string& path)
 {
 	Every::Replace(path, '\\', '/');
 }
-/**
-* @brief 路径斜杠统一为/
-* @param[in] path 路径
-*/
 [[nodiscard]]
 inline std::string CvtPathSeparator(std::string_view path)
 {
-	return Every::Replace(std::string{ path }, '\\', '/');
+	std::string ret{ path };
+	CvtPathSeparator(ret);
+	return ret;
 }
-
+/**
+* @brief 路径斜杠统一为\，（优先使用/作为路径）
+* @param[in] path 路径
+*/
+inline void CvtPathSeparatorBack(std::string& path)
+{
+	Every::Replace(path, '/', '\\');
+}
+[[nodiscard]]
+inline std::string CvtPathSeparatorBack(std::string_view path)
+{
+	std::string ret{ path };
+	CvtPathSeparatorBack(ret);
+	return ret;
+}
 /**
 * @brief 换行符统一为\n
 * @param[in] str 字符串

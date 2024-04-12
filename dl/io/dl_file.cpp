@@ -508,6 +508,50 @@ void File::DeleteContent(std::string_view path_name)
 	}
 }
 
+std::string File::Search(std::string_view path, std::string_view file_name)
+{
+	if (!File::IsExist(path))
+		return {};
+	using dir_iter = std::filesystem::directory_iterator;
+	std::list<dir_iter> vec_path;
+	try
+	{
+		dir_iter iter{ CastU8StringView(path) };
+		vec_path.push_back(iter);
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err0(e);
+		return {};
+	}
+
+	std::string ret;
+	operate_front(vec_path, [&](const dir_iter& iter_path)
+		{
+			for (auto& fe : iter_path)
+			{
+				if (fe.status().type() == std::filesystem::file_type::directory)
+				{
+					vec_path.push_back(dir_iter{ fe });
+				}
+				else
+				{
+					std::string name = fe.path().filename().string();
+					if (name != file_name)
+						continue;
+
+					ret = fe.path().string();
+					String::CvtPathSeparator(ret);
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+					ret = dl::CodeCvt::MultiByteToUtf8(ret);
+#endif
+					vec_path.clear();
+				}
+			}
+		});
+	return ret;
+}
+
 bool File::Copy(std::string_view source, std::string_view target,
 	CopyMode mode, bool recursion)
 {
@@ -760,6 +804,11 @@ std::string File::PathPublic()
 
 bool File::IsExist(std::string_view path_name)
 {
+	if (path_name.empty())
+	{
+		log_err("路径为空！");
+		return false;
+	}
 	try
 	{
 		std::filesystem::path p{ CastU8StringView(path_name) };

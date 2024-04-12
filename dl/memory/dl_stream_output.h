@@ -54,6 +54,13 @@ public:
 		uint64_t temp = uint64_t(*data);
 		Write(&temp, sizeof(uint64_t));//防止64位递归调用
 	}
+	/**
+	* @brief 写入C风格字符串
+	*/
+	void WriteCString(const char* str)
+	{
+		Write(str, strlen(str) + 1);
+	}
 
 	template <typename T>
 	void Write(const std::list<T>* container)

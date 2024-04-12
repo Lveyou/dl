@@ -25,7 +25,16 @@ bool Read(std::string_view path_name, Vector2<std::string>& ret)
 	using namespace OpenXLSX;
 	g_log->PushLevel(LogSystem::Level::TEST);
 	XLDocument doc;
-	doc.open(std::string{ path_name });
+
+	try
+	{
+		doc.open(std::string{ path_name });
+	}
+	catch (...)
+	{
+		log_err("文件解析失败：{}", path_name);
+		return false;
+	}
 
 	XLWorkbook workbook = doc.workbook();
 	std::vector<std::string> vec_sheet = workbook.worksheetNames();
@@ -42,13 +51,41 @@ bool Read(std::string_view path_name, Vector2<std::string>& ret)
 			line.resize(count_x);
 			for (uint16_t x = 0; x < count_x; ++x)
 			{
-				line[x] = sheet.cell(y + 1, x + 1).value().get<std::string>();
+				const XLCell& cell = sheet.cell(y + 1, x + 1);
+				const XLCellValueProxy& value = cell.value();
+				const XLValueType& type = value.type();
+				switch (type)
+				{
+				case OpenXLSX::XLValueType::Empty:
+					line[x] = {};
+					break;
+				case OpenXLSX::XLValueType::Boolean:
+					line[x] = std::to_string(value.get<bool>());
+					break;
+				case OpenXLSX::XLValueType::Integer:
+					line[x] = std::to_string(value.get<int>());
+					break;
+				case OpenXLSX::XLValueType::Float:
+					line[x] = std::to_string(value.get<double>());
+					break;
+				case OpenXLSX::XLValueType::String:
+					line[x] = value.get<std::string>();
+					break;
+				case OpenXLSX::XLValueType::Error:
+					line[x] = {};
+					log_err("类型错误！");
+					break;
+				default:
+					assert(0);
+					line[x] = {};
+					break;
+				}
 			}
 			ret.PushBack(line);
 		}
 		break;
 	}
-	
+
 	g_log->Pop();
 	return true;
 }

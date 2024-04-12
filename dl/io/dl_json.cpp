@@ -3,15 +3,23 @@
 #include "io/dl_file.h"
 #include "io/dl_log.h"
 
-namespace dl
+namespace dl::Json
 {
 
-json Json::Parse(std::string_view path_name)
+	bool g_bJsonLog = true;
+
+void SetLog(bool open)
+{
+	g_bJsonLog = open;
+}
+
+json Parse(std::string_view path_name)
 {
 	std::ifstream ifs = File::Get(path_name);
 	if (!ifs.is_open())
 	{
-		log_err("json文件读取失败：{}！", path_name);
+		if(g_bJsonLog)
+			log_err("json文件读取失败：{}！", path_name);
 	}
 	try
 	{
@@ -21,12 +29,13 @@ json Json::Parse(std::string_view path_name)
 	}
 	catch (nlohmann::detail::exception& e)
 	{
-		log_err("{}解析失败：{}", path_name, e.what());
+		if (g_bJsonLog)
+			log_err("{}解析失败：{}", path_name, e.what());
 	}
 	return {};
 }
 
-json Json::Parse(BufferView buf)
+json Parse(BufferView buf)
 {
 	try
 	{
@@ -35,7 +44,8 @@ json Json::Parse(BufferView buf)
 	}
 	catch (nlohmann::detail::exception& e)
 	{
-		log_err("解析失败：{}", e.what());
+		if (g_bJsonLog)
+			log_err("解析失败：{}", e.what());
 	}
 	return {};
 }

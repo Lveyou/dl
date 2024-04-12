@@ -18,7 +18,8 @@
 
 #undef DELETE
 
-namespace dl{
+namespace dl
+{
 //! 手柄数量上限
 constexpr size_t NUM_MAX_GAME_PAD = 4;
 

@@ -1,0 +1,94 @@
+/**
+* @file		dl_windows.h
+* @brief	win32相关接口
+*
+* @version	1.0
+* @author	lveyou
+* @date		24-04-12
+*
+* @note		必须使用 DL_PLATFORM ==  DL_PLATFORM_WIN32
+			来判断，避免未包含头文件引起误判
+*/
+#pragma once
+
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+#include <string>
+
+#include "system/dl_platform.h"
+#include "dl_type.h"
+
+namespace dl::Win32
+{
+	//! 防止多开
+	class SystemMutex
+	{
+	public:
+		SystemMutex(std::string_view name);
+		~SystemMutex();
+		operator bool() { return _has; }
+	private:
+		void* _mutex; // HANDLE
+		bool _has;
+	};
+
+	//! 打开网页、文件夹、文件、程序
+	bool OpenUrl(std::string_view url,
+		std::string_view cmd = {},
+		std::string_view work_path = {});
+	// 常用路径检测文件是否存在
+	enum WindowsSearchType
+	{
+		EWST_PROGRAM = 1 << 0,	// Program Files
+		EWST_PROGRAM_X86 = 1 << 1,	// Program Files (x86)
+		EWST_APPDATA_LOCAL = 1 << 2,	// AppData/Local
+		EWST_PROGRAM_DATA = 1 << 3,	// ProgramData
+		EWST_ALL = 0xffffffff
+	};
+	//! 常见路径搜索
+	std::string SearchPath(std::string_view path_child, int type);
+	//! 返回工作区大小（请优先使用glfw）
+	Size GetWorkArea();
+	//! 返回桌面大小（请优先使用glfw）
+	Size GetDesktopSize();
+}
+
+#ifdef __AFX_H__
+//! MFC相关
+namespace dl
+{
+	inline std::string to_string(const CStringA& str)
+	{
+		return { str.GetString(), str.GetString() + (size_t)str.GetLength() };
+	}
+	inline std::string to_string(const CStringW& str)
+	{
+		return CodeCvt::WideCharToUtf8(str.GetString());
+	}
+	inline CStringW to_CStringW(std::string_view str)
+	{
+		return CodeCvt::Utf8ToWideChar(str).c_str();
+	}
+	template<typename T>
+	std::string GetUIText(T& wnd)
+	{
+		CStringW str;
+		wnd.GetWindowTextW(str);
+		return CodeCvt::WideCharToUtf8(str.GetBuffer());
+	}
+	template<typename T>
+	void SetUIText(T& wnd, std::string_view str)
+	{
+		wnd.SetWindowTextW(CodeCvt::Utf8ToWideChar(str).c_str());
+	}
+	inline bool GetUICheck(CButton& btn)
+	{
+		return btn.GetCheck() == BST_CHECKED;
+	}
+	inline void SetUICheck(CButton& btn, bool select)
+	{
+		btn.SetCheck(select ? BST_CHECKED : BST_UNCHECKED);
+	}
+}
+#endif
+
+#endif

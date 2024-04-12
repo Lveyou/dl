@@ -144,7 +144,27 @@ endif()
 
 # curl
 if (NOT DL_DISABLE_CURL)
-target_link_libraries(${PROJECT_NAME} PRIVATE curlu)
+	if (CMAKE_SYSTEM_NAME MATCHES "Windows")
+		include_directories(${CMAKE_SOURCE_DIR}/third/curl/include)
+		if(CMAKE_CL_64)
+			if (DL_USE_MT)
+				target_link_libraries(${PROJECT_NAME} PRIVATE
+				${CMAKE_SOURCE_DIR}/third/curl/x64/libcurl.lib Wldap32.lib)
+			else()
+				target_link_libraries(${PROJECT_NAME} PRIVATE
+				${CMAKE_SOURCE_DIR}/third/curl/x64/libcurl.lib Wldap32.lib)
+			endif()
+		else()
+			if (DL_USE_MT)
+				target_link_libraries(${PROJECT_NAME} PRIVATE
+				${CMAKE_SOURCE_DIR}/third/curl/x86/libcurl.lib Wldap32.lib)
+			else()
+				target_link_libraries(${PROJECT_NAME} PRIVATE
+				${CMAKE_SOURCE_DIR}/third/curl/x86/libcurl.lib Wldap32.lib)
+			endif()
+		endif()
+	endif()
+	add_definitions(-DCURL_STATICLIB)
 endif()
 
 # openssl
@@ -153,23 +173,30 @@ if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 	if(CMAKE_CL_64)
 		if (DL_USE_MT)
 			target_link_libraries(${PROJECT_NAME} PRIVATE
-			${CMAKE_SOURCE_DIR}/third/openssl/x64/MT/libcrypto_static.lib)
+			${CMAKE_SOURCE_DIR}/third/openssl/x64/MT/libcrypto_static.lib
+			${CMAKE_SOURCE_DIR}/third/openssl/x64/MT/libssl_static.lib
+			Crypt32.lib)
 		else()
 			target_link_libraries(${PROJECT_NAME} PRIVATE
-			${CMAKE_SOURCE_DIR}/third/openssl/x64/MD/libcrypto_static.lib)
+			${CMAKE_SOURCE_DIR}/third/openssl/x64/MD/libcrypto_static.lib
+			${CMAKE_SOURCE_DIR}/third/openssl/x64/MD/libssl_static.lib
+			Crypt32.lib)
 		endif()
 	else()
 		if (DL_USE_MT)
 			target_link_libraries(${PROJECT_NAME} PRIVATE
-			${CMAKE_SOURCE_DIR}/third/openssl/x86/MT/libcrypto_static.lib)
+			${CMAKE_SOURCE_DIR}/third/openssl/x86/MT/libcrypto_static.lib
+			${CMAKE_SOURCE_DIR}/third/openssl/x86/MT/libssl_static.lib
+			Crypt32.lib)
 		else()
 			target_link_libraries(${PROJECT_NAME} PRIVATE
-			${CMAKE_SOURCE_DIR}/third/openssl/x86/MD/libcrypto_static.lib)
+			${CMAKE_SOURCE_DIR}/third/openssl/x86/MD/libcrypto_static.lib
+			${CMAKE_SOURCE_DIR}/third/openssl/x86/MD/libssl_static.lib
+			Crypt32.lib)
 		endif()
 	endif()
 elseif(CMAKE_SYSTEM_NAME MATCHES "Android")
-#include_directories(${CMAKE_SOURCE_DIR}/third/libiconv/include)
-#target_link_libraries(${PROJECT_NAME} PRIVATE Libiconv)
+
 endif()
 
 # asio

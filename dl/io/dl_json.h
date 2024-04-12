@@ -21,6 +21,12 @@ using json = nlohmann::json;
 namespace dl::Json
 {
 
+	extern bool g_bJsonLog;
+
+/**
+* @brief 设置是否提示输出日志
+*/
+void SetLog(bool open);
 /**
 * @brief 从 文件 构建json对象
 * @note 失败返回null，并输出日志
@@ -33,37 +39,17 @@ json Parse(std::string_view path_name);
 */
 json Parse(BufferView buf);
 
-
 /**
-* @brief 从json返回值，不存在则返回false，并且不进行任何操作
+* @brief 从json返回值，不存在则返回false，打印日志
 */
 template<typename T>
 bool Get(const json& j, const std::string& name, T& t)
 {
 	auto iter = j.find(name);
 	if (iter == j.end())
-		return false;
-	try
 	{
-		t = *iter;
-		return true;
-	}
-	catch (nlohmann::detail::exception&)
-	{
-	}
-	return false;
-}
-
-/**
-* @brief 从json返回值，不存在则返回false，打印日志
-*/
-template<typename T>
-bool GetLog(const json& j, const std::string& name, T& t)
-{
-	auto iter = j.find(name);
-	if (iter == j.end())
-	{
-		log_err("json取值失败：{}", name);
+		if(g_bJsonLog)
+			log_err("json取值失败：{}", name);
 		return false;
 	}
 	try
@@ -73,11 +59,28 @@ bool GetLog(const json& j, const std::string& name, T& t)
 	}
 	catch (nlohmann::detail::exception& e)
 	{
-		log_err("json取值失败（{}）: {}", name, e.what());
+		if (g_bJsonLog)
+			log_err("json取值失败（{}）: {}", name, e.what());
 	}
 	return false;
 }
-
+/**
+* @brief dump
+*/
+inline std::string Dump(json& j)
+{
+	return j.dump(4);
+}
+/**
+* @brief dump
+*/
+inline std::string Dump(BufferView buf)
+{
+	json j = Parse(buf);
+	if (j.is_null())
+		return {};
+	return Dump(j);
+}
 
 }
 

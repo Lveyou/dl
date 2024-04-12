@@ -53,8 +53,31 @@ public:
 		Read(&temp, sizeof(uint64_t));//防止64位递归调用
 		*data = (T)temp;
 	}
+	/**
+	* @brief 写入C风格字符串
+	*/
+	void ReadCString(const char* str)
+	{
+		size_t i = 0;
+		std::byte* p = GetCurrent();
+		while ((bool)(p[i++]))
+		{
 
+		}
+		Read(p, i);
+	}
+	/**
+	* @brief 读取后判断相等
+	*/
+	template<typename T>
+	bool StreamReadEqual(StreamInput& o, const T& v)
+	{
+		T v_read;
+		o.Read(&v_read);
+		return v_read == v;
+	}
 
+	//-------------------------------------------容器操作------------------------------------------
 	template <typename T>
 	void Read(std::list<T>* container)
 	{
@@ -159,6 +182,10 @@ public:
 
 	size_t GetPos() { return _head; }
 	void SetPos(size_t pos);
+	std::byte* GetCurrent()
+	{
+		return _buf.data() + _head;
+	}
 
 	bool IsEnd();
 private:

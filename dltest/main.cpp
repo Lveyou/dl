@@ -133,6 +133,14 @@ int Main()
 
 	//log(to_string(d));
 
+	Http::Request req;
+	req.SetType(Http::Request::Type::GET);
+	req.SetUrl("https://api.ipify.org/?format=json");
+	if (g_http->SendRequest(&req))
+	{
+		log_msg("{}", to_string(req.GetDataRecv()));
+	}
+
 
 	//Image* img1 = createImageWebp("man.webp");
 	//saveImage(img1, "image/man.png");

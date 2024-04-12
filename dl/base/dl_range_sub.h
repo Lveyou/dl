@@ -69,4 +69,37 @@ T Range(const T& c, const V& a, const V& b)
 	}
 	return {};
 }
+/**
+* @brief 返回尾部
+* @retval 从c中取得 (a, 正无穷)
+*/
+template<typename T, typename V>
+T Tail(const T& c, const V& a)
+{
+	auto iter = std::find(c.begin(), c.end(), a);
+	if (iter == c.end())
+		return {};
+	return { ++iter , c.end() };
+}
+/**
+* @brief 子串匹配
+* @retval b是a的子串，并且在尾部，则返回true
+*/
+template<typename T>
+bool IsTail(const T& a, const T& b)
+{
+	auto iter_a = a.rbegin();
+	auto iter_b = b.rbegin();
+	while (iter_b != b.rend())
+	{
+		if (iter_a == a.rend())
+			return false;
+		if (*iter_b != *iter_a)
+			return false;
+		++iter_a;
+		++iter_b;
+	}
+	return true;
+}
+
 }
