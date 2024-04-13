@@ -36,8 +36,7 @@ enum class VariableType
 //! 是标准库类型
 constexpr bool IsStdType(std::string_view str)
 {
-	return str == "string"
-		|| str == "size_t";
+	return str == "string";
 }
 
 //! 如果是标准库类型，则添加std前缀
@@ -51,9 +50,11 @@ inline void AddStdNamespace(std::string& str)
 inline void ReplaceType(std::string& str)
 {
 	if (str == "uchar")
-	{
 		str = "unsigned char";
-	}
+	else if (str == "int32")
+		str = "int32_t";
+	else if (str == "int64")
+		str = "int64_t";
 }
 
 // 变量

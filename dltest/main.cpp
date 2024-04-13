@@ -66,6 +66,9 @@ void Init()
 	Vector2<std::string> vec2;
 	FileXlsx::Read("test.xlsx", vec2);
 
+	s = CodeWriter::Create(vec2);
+	s->Output("out_code.h");
+
 	/*std::vector<std::string> vec_str = String::FormatString2(vec2);
 	std::string str;
 	for (auto& iter : vec_str)
@@ -136,7 +139,7 @@ int Main()
 	Http::Request req;
 	req.SetType(Http::Request::Type::GET);
 	req.SetUrl("https://api.ipify.org/?format=json");
-	if (g_http->SendRequest(&req))
+	if (g_http->SendRequest(req))
 	{
 		log_msg("{}", to_string(req.GetDataRecv()));
 	}

@@ -52,8 +52,8 @@ void Segment::Output(std::string_view path_name)
 		};
 
 	// 头部
-	str += "{";		endl();
-	++tab_num;
+	//str += "{";		endl();
+	//++tab_num;
 
 	for (const Struct& s : _allStruct)
 	{
@@ -111,7 +111,7 @@ void Segment::Output(std::string_view path_name)
 			endl();
 		}
 		--tab_num;
-		tab(); str += "}";				endl();
+		tab(); str += "}"; str += s._value; str += ";";	endl();
 	}
 
 	if (false)
@@ -206,8 +206,8 @@ void Segment::Output(std::string_view path_name)
 	}
 
 	// 结束
-	--tab_num;
-	tab(); str += "}";								endl();
+	/*--tab_num;
+	tab(); str += "}";								endl();*/
 
 	File::SaveBuffer(CreateBufferView(str), path_name);
 }
@@ -274,17 +274,20 @@ Segment* Create(const Vector2<std::string>& vec2)
 		// 包含逗号
 		if (Sub::IsSub(type, ","sv))
 			is_single = false;
-		else
-		{// 单个就能初始化的
-			is_single = Any::Yes(arr_type_single, [&](std::string_view str) {
-				return Sub::IsBegin<std::string_view>(type, str);
-				});
-		}
+
+		// 普通已知类型
+		bool is_normal = true;
+		is_normal = Any::Yes(arr_type_single, [&](std::string_view str) {
+			return Sub::IsBegin<std::string_view>(type, str);
+			});
+
 		Variable v;	// 值
 		std::string_view value = vec[E_VALUE];
 		v._comment = comment;
 		v._name = name;
 		v._value = value;
+		if (type == "size_t")
+			int i = 3;
 		// 单个值
 		if (is_single)
 		{
@@ -320,6 +323,13 @@ Segment* Create(const Vector2<std::string>& vec2)
 					v._type = fmt::format("std::array<{}, {}>",
 						vec_str[0], vec_str[1]);
 				v._typeVariable = VariableType::ARRAY;
+			}
+			else
+			{// 自定义类型（包括size_t等非基础类型）
+				v._type = type;
+				AddStdNamespace(v._type);
+				ReplaceType(v._type);
+				v._typeVariable = VariableType::USER;
 			}
 		}
 		// 写入行
