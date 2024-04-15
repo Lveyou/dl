@@ -55,9 +55,27 @@ if(DEFINED CURL_USE_OPENSSL)
 endif()
 option(CURL_USE_OPENSSL "curl启用openssl（暂不支持）" OFF)
 
+if(DEFINED FT_DISABLE_ZLIB)
+        unset(FT_DISABLE_ZLIB CACHE)
+endif()
+option(FT_DISABLE_ZLIB "freetype禁用内部zlib" OFF)
+
+if(DEFINED FT_REQUIRE_ZLIB)
+        unset(FT_REQUIRE_ZLIB CACHE)
+endif()
+option(FT_REQUIRE_ZLIB "freetype查找外部zlib" ON)
+
+
+set(ZLIB_INCLUDE_DIR ${CMAKE_SOURCE_DIR}/third/zlib)
+set(ZLIB_LIBRARY ${CMAKE_BINARY_DIR}/${ZLIB_LIBRARY})
+include_directories(${CMAKE_SOURCE_DIR}/third/other)
+
+
 message("------------------解析第三方库------------------")
 message("------------------lz4 压缩库-------------------")
 add_subdirectory ("third/lz4")
+message("------------------zlib 压缩库---------")
+add_subdirectory ("third/zlib")
 message("------------------fmt 文本格式化库--------------")
 add_subdirectory ("third/fmt")
 
@@ -96,7 +114,6 @@ message("------------------iconv 文本编码转换库-----------")
 endif()
 
 message("------------------其余库以其他形式链接----------")
-message("------------------zlib 压缩库---------")
 message("------------------nlohmann-json json库---------")
 message("------------------stb_image 图像解析库----------")
 message("------------------qrcodegen 二维码生成库-----------")

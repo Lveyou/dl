@@ -19,23 +19,37 @@ namespace dl::Memory
 //-------------------------------------lz4-----------------------------------
 /**
 * @brief 压缩数据，使用lz4算法
-* @param[in] unzip 原始数据
-* @param[in] speed 压缩速度 [0, 1]
-* @retval 压缩后数据，需要释放内存
-* @note 不会失败
+* @param[in] src 原始数据
+* @retval 返回0为失败
 */
-Buffer CompressLz4(BufferView unzip, double speed = 0.0f);
+Buffer CompressLz4(BufferView src);
 
 /**
 * @brief 解压缩数据，使用lz4算法
-* @param[in] zip 压缩数据
-* @param[in] size_unzip 原始数据大小，为0自动判断，但降低效率
-* @retval 原始数据，失败返回nullptr，成功需要手动释放内存
+* @param[in] src 解压数据
+* @param[in] size_origin 原始大小，填0自动处理，但会降低效率
+* @retval 返回0为失败
 */
-Buffer DecompressLz4(BufferView zip, size_t size_unzip = 0);
+Buffer DecompressLz4(BufferView src, size_t size_origin = 0);
+
+/**
+* @brief 压缩数据，使用libz
+* @param[in] src 原始数据
+* @retval 返回0为失败
+*/
+Buffer CompressZip(BufferView src);
+
+/**
+* @brief 解压缩数据，使用libz
+* @param[in] src 解压数据
+* @param[in] size_origin 原始大小，填0自动处理，但会降低效率
+* @retval 返回0为失败
+*/
+Buffer DecompressZip(BufferView src, size_t size_origin = 0);
 
 
 void TestLz4();
+void TestZip();
 
 /**
 * @brief memcpy_s的替代品

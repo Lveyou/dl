@@ -15,6 +15,7 @@
 #include <dl_type.h>
 #include <dl_range.h>
 
+#include <memory/dl_memory.h>
 #include <memory/dl_crypto.h>
 
 #include <system/dl_platform.h>

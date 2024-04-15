@@ -23,6 +23,9 @@ CodeWriter::Segment* s;
 
 void Init()
 {
+	Memory::TestLz4();
+	Memory::TestZip();
+
 	FileXml xml;
 	xml.Open("test.xml");
 
