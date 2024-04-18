@@ -12,10 +12,10 @@ message("生成目标平台：${CMAKE_SYSTEM}")
 
 
 message("------------------dl option------------------")
-if(false)
+if(true)
     set(DL_DISABLE_RENDER true)
     set(DL_DISABLE_AUDIO true)
-    set(DL_DISABLE_OPENSSL true)
+    set(DL_DISABLE_OPENSSL false)
     set(DL_DISABLE_CURL false)
     set(DL_DISABLE_CONSOLE true)
     set(DL_USE_MT true)
@@ -67,7 +67,7 @@ option(FT_REQUIRE_ZLIB "freetype查找外部zlib" ON)
 
 
 set(ZLIB_INCLUDE_DIR ${CMAKE_SOURCE_DIR}/third/zlib)
-#set(ZLIB_LIBRARY ${CMAKE_BINARY_DIR}/${ZLIB_LIBRARY})
+set(ZLIB_LIBRARY ${CMAKE_BINARY_DIR}/${ZLIB_LIBRARY})
 include_directories(${CMAKE_SOURCE_DIR}/third/other)
 
 

@@ -45,7 +45,7 @@ namespace dl::Win32
 		EWST_ALL = 0xffffffff
 	};
 	//! 常见路径搜索
-	std::string SearchPath(std::string_view path_child, int type);
+	std::string SearchPathX(std::string_view path_child, int type);
 	//! 返回工作区大小（请优先使用glfw）
 	Size GetWorkArea();
 	//! 返回桌面大小（请优先使用glfw）

@@ -158,10 +158,9 @@ namespace dl
 		std::string str_recv;
 		if (true)
 		{
-			Json::SetLog(false);
+			Json::DisableLog l;
 			str_send = Json::Dump(req.GetDataSend());
 			str_recv = Json::Dump(req.GetDataRecv());
-			Json::SetLog(true);
 		}
 		else
 		{

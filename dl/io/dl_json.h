@@ -23,10 +23,18 @@ namespace dl::Json
 
 	extern bool g_bJsonLog;
 
+
 /**
-* @brief 设置是否提示输出日志
+* @brief 设置是否提示输出日志（请直接使用DisableLog来关闭后，自动恢复）
 */
 void SetLog(bool open);
+
+struct DisableLog
+{
+	DisableLog() { SetLog(false); }
+	~DisableLog() { SetLog(true); }
+};
+
 /**
 * @brief 从 文件 构建json对象
 * @note 失败返回null，并输出日志

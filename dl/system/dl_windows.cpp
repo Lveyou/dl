@@ -44,7 +44,7 @@ namespace dl::Win32
 		return true;
 	}
 
-	std::string SearchPath(std::string_view path_child, int type)
+	std::string SearchPathX(std::string_view path_child, int type)
 	{
 		for (char i = 'C'; i < 'H'; ++i)
 		{

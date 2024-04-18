@@ -324,7 +324,7 @@ void Manager::_reg_text(json& j, const std::string& name)
 	std::optional<Color> opt_color_s;
 	Align::Direction2 hv;
 
-	Json::SetLog(false);
+	Json::DisableLog l;
 	//id、大小、颜色
 	Json::Get(j, "id", id);
 	if (id >= g_factory->GetFontSize())
@@ -348,7 +348,6 @@ void Manager::_reg_text(json& j, const std::string& name)
 	{
 		hv = Align::Anchor2Direction(anchor);
 	}
-	Json::SetLog(true);
 
 	gcText txt = g_factory->CreateText(id, size);
 	if (opt_color.has_value())
@@ -456,13 +455,12 @@ void Manager::_reg_locator(json& j, std::string_view name)
 	Locator::SL loc;
 	std::string layout;
 
-	Json::SetLog(false);
+	Json::DisableLog l;
 	Json::Get(j, "dt", loc._dt);
 	if (Json::Get(j, "layout", layout))
 		loc._layout = String2Layout(layout);
 	Json::Get(j, "num", loc._num);
 	Json::Get(j, "start", loc._start);
-	Json::SetLog(true);
 
 	_allLocator[std::string{ name }] = loc;
 	log_msg("成功注册一个Locator：{}", name);
