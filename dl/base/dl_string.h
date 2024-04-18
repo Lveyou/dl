@@ -107,6 +107,7 @@ std::string to_string_check(BufferView buf);
 std::string to_string_hex(BufferView buf, bool add_tag = false);
 
 
+
 namespace String
 { 
 /**
@@ -646,7 +647,11 @@ inline bool IsSub(std::string_view str, std::string_view str_sub)
 namespace dl
 {
 
-	
+
+inline std::string to_string(const Vector2<std::string>& vec2)
+{
+	return String::Splicing(String::FormatString2(vec2), "\n");
+}
 
 //#if (DL_PLATFORM == DL_PLATFORM_WIN32)
 ///**

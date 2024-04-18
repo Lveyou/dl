@@ -43,6 +43,7 @@ aux_source_directory(${CMAKE_SOURCE_DIR}/dl/tool SRC_LIST)
 # 第三方库源文件
 list(APPEND SRC_LIST ${CMAKE_SOURCE_DIR}/third/qrcodegen/qrcodegen.cpp)
 list(APPEND SRC_LIST ${CMAKE_SOURCE_DIR}/third/tinyxml2/tinyxml2.cpp)
+list(APPEND SRC_LIST ${CMAKE_SOURCE_DIR}/third/sqlite/sqlite3.c)
 
 foreach(var ${SRC_LIST})
     message("${var}")
@@ -201,6 +202,8 @@ endif()
 
 # asio
 include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)
+# sqlite
+include_directories(${CMAKE_SOURCE_DIR}/third/sqlite)
 
 if (CMAKE_SYSTEM_NAME MATCHES "Android")
 	find_library(log-lib log)

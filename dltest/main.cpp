@@ -21,8 +21,42 @@ Base* base;
 
 CodeWriter::Segment* s;
 
-void Init()
+void Test()
 {
+	{
+		DB::Sqlite* s = DB::Sqlite::Create();
+		s->Open("test.db");
+		Vector2<std::string> vec = s->Exec("PRAGMA table_info(item);");
+		log_msg("{}", to_string(vec));
+		Vector2<std::string> vec1 = s->Exec("SELECT * FROM item");
+		log_msg("{}", to_string(vec1));
+		delete s;
+	}
+
+	log("hello dl!");
+	log("中文");
+	constexpr Point a{ 100, 100 };
+	constexpr Point b{ 200, 200 };
+
+	constexpr Point c = a + b;
+
+	constexpr Point d = Every::Clamp(c, 120, 150);
+
+	//log(to_string(d));
+
+	Http::Request req;
+	req.SetType(Http::Request::Type::GET);
+	req.SetUrl("https://api.ipify.org/?format=json");
+	if (g_http->SendRequest(req))
+	{
+		log_msg("{}", to_string(req.GetDataRecv()));
+	}
+
+
+	//Image* img1 = createImageWebp("man.webp");
+	//saveImage(img1, "image/man.png");
+	//delete img1;
+
 	Memory::TestLz4();
 	Memory::TestZip();
 
@@ -49,9 +83,6 @@ void Init()
 	g_factory->RegisterSprite("vk_logo", img);
 	delete img;*/
 
-	g_ui->SetStandardSize({ 800, 600 });
-	g_ui->RegisterAll("ui/");
-
 	/*base = new Base;
 	base->spr = g_factory->CreateSpriteDefault();
 
@@ -64,7 +95,7 @@ void Init()
 	base->spr_logo->SetOrder(0.5f);
 
 	base->spr9 = Sprite9::Create("bg0");*/
-	
+
 	// xlsx
 	Vector2<std::string> vec2;
 	FileXlsx::Read("test.xlsx", vec2);
@@ -85,11 +116,17 @@ void Init()
 
 	//base->txt->SetString(str);
 
-	g_scene->Add("main", new UIMain);
 
 	//g_script->Test();
 	/*std::string str = File::GetString("script/test.txt");
 	g_script->Call(str);*/
+}
+
+void Init()
+{
+	g_ui->SetStandardSize({ 800, 600 });
+	g_ui->RegisterAll("ui/");
+	g_scene->Add("main", new UIMain);
 }
 
 void Run()
@@ -127,30 +164,8 @@ int Main()
 {
 	Engine::Init();
 	g_log->SetLogFile("log/");
+	Test();
 
-	log("hello dl!");
-	log("中文");
-	constexpr Point a{ 100, 100 };
-	constexpr Point b{ 200, 200 };
-
-	constexpr Point c = a + b;
-
-	constexpr Point d = Every::Clamp(c, 120, 150);
-
-	//log(to_string(d));
-
-	Http::Request req;
-	req.SetType(Http::Request::Type::GET);
-	req.SetUrl("https://api.ipify.org/?format=json");
-	if (g_http->SendRequest(req))
-	{
-		log_msg("{}", to_string(req.GetDataRecv()));
-	}
-
-
-	//Image* img1 = createImageWebp("man.webp");
-	//saveImage(img1, "image/man.png");
-	//delete img1;
 	g_factory->SetPath("image/", "", "binary/", "temp/");
 	g_audio->Init("sound/config.json");
 	g_time->SetFPS(60);

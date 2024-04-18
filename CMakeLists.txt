@@ -67,7 +67,7 @@ option(FT_REQUIRE_ZLIB "freetype查找外部zlib" ON)
 
 
 set(ZLIB_INCLUDE_DIR ${CMAKE_SOURCE_DIR}/third/zlib)
-set(ZLIB_LIBRARY ${CMAKE_BINARY_DIR}/${ZLIB_LIBRARY})
+#set(ZLIB_LIBRARY ${CMAKE_BINARY_DIR}/${ZLIB_LIBRARY})
 include_directories(${CMAKE_SOURCE_DIR}/third/other)
 
 
@@ -122,6 +122,7 @@ message("------------------asio 网络库-----------")
 message("------------------tinyxml2 xml格式库-----------")
 message("------------------openssl 库-----------")
 message("------------------curl 库-----------")
+message("------------------sqlite 数据库-----------")
 
 message("------------------解析dl-----------------------")
 
