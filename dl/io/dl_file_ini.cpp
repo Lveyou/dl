@@ -1,5 +1,7 @@
 #include "dl_file_ini.h"
 
+#include "dl_file.h"
+
 namespace dl
 {
 	bool FileIniSectionNode::Set(std::string_view key, std::string_view value)
@@ -33,6 +35,16 @@ namespace dl
 		sec.key = str;
 		_vecData.push_back(sec);
 		_mapKeyIndex[str] = _vecData.size();
+		return true;
+	}
+
+	bool FileIniSectionNode::Change(std::string_view key, std::string_view value)
+	{
+		std::string str{ key };
+		auto iter = _mapKeyIndex.find(str);
+		if (iter == _mapKeyIndex.end())
+			return false;
+		_vecData[iter->second - 1].value = std::string{ value };
 		return true;
 	}
 
@@ -83,6 +95,14 @@ namespace dl
 	{
 		size_t idx = _allSectionNode.back();
 		_ini->_allSection[idx].Add(key, value);
+	}
+
+	bool FileIniSection::Change(std::string_view key, std::string_view value)
+	{
+		size_t idx = _allSectionNode.back();
+		if (_ini->_allSection[idx].Change(key, value))
+			return true;
+		return false;
 	}
 
 	bool FileIniSection::Del(std::string_view key)
@@ -171,7 +191,7 @@ namespace dl
 			}
 			iline.value = line;
 			if (cur_key != last_key)
-				fun_add_sec(cur_sec, cur_key);
+				fun_add_sec(cur_sec, last_key);
 			cur_sec._vecData.push_back(iline);
 			if (iline._vtype == FileIniLine::Type::VALUE && one_line.size() > 0)
 			{
@@ -252,5 +272,13 @@ namespace dl
 		return iter->second;
 	}
 
+
+	std::vector<std::string> FileIni::GetAllSectionName()
+	{
+		std::vector<std::string> ret_vec;
+		for (auto it : _mapSection)
+			ret_vec.push_back(it.first);
+		return ret_vec;
+	}
 
 }

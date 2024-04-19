@@ -70,10 +70,10 @@ public:
 	* @brief 读取后判断相等
 	*/
 	template<typename T>
-	bool StreamReadEqual(StreamInput& o, const T& v)
+	bool StreamReadEqual(const T& v)
 	{
 		T v_read;
-		o.Read(&v_read);
+		Read(&v_read);
 		return v_read == v;
 	}
 

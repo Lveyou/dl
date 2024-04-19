@@ -12,8 +12,8 @@
 #pragma once
 
 #include <map>
+#include <unordered_map>
 
-#include "dl_file.h"
 #include "base/dl_string.h"
 
 namespace dl
@@ -40,6 +40,8 @@ public:
 	bool Set(std::string_view key, std::string_view value);
 	//! 存在则失败
 	bool Add(std::string_view key, std::string_view value);
+	//
+	bool Change(std::string_view key, std::string_view value);
 
 	bool Del(std::string_view key);
 
@@ -75,6 +77,8 @@ public:
 	* @note 已有则不添加
 	*/
 	void Add(std::string_view key, std::string_view value);
+
+	bool Change(std::string_view key, std::string_view value);
 	/**
 	* @brief 删除键值对
 	* @param[in] key 键
@@ -105,6 +109,8 @@ public:
 	FileIniSection& AddSection(std::string_view name);
 
 	FileIniSection& GetSection(std::string_view key);
+
+	std::vector<std::string> GetAllSectionName();
 
 private:
 	std::vector<FileIniSectionNode> _allSection;
