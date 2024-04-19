@@ -48,15 +48,9 @@ namespace dl::Win32
 	{
 		for (char i = 'C'; i < 'H'; ++i)
 		{
-			try
-			{
-				if (!dl::File::IsExist(fmt::format("{}:/", i)))
-					continue;
-			}
-			catch (...)
-			{
+			if (!dl::File::IsExist(fmt::format("{}:/", i)))
 				continue;
-			}
+
 			if (type & EWST_PROGRAM)
 			{
 				std::string path = fmt::format("{}:/Program Files/{}",
