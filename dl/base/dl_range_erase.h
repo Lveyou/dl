@@ -48,6 +48,20 @@ void Match(T& a, const T& b)
 			++iter;
 	}
 }
+/**
+* @brief 从容器a中移除 存在于容器b的元素
+*/
+template<typename T>
+T Match(const T& a, const T& b)
+{
+	T ret;
+	for (auto& iter : a)
+	{
+		if (!Any::Equal(b, iter))
+			ret.push_back(b);
+	}
+	return ret;
+}
 
 /**
 * @brief 移除子串，第一个

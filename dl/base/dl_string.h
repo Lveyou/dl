@@ -138,7 +138,7 @@ inline int toInt(std::string_view str, int default_v = 0)
 /**
 * @brief 转为整数，失败不修改原值
 */
-inline bool toInt(std::string_view str, int& ret)
+inline bool getInt(std::string_view str, int& ret)
 {
 	try
 	{
@@ -270,6 +270,15 @@ inline std::string Splicing(const std::vector<std::string>& vec,
 	ret += end;
 	return ret;
 }
+/**
+* @brief 字符串为空白字符，一般意义上（\n\t空格）
+*/
+inline bool IsBlank(char ch)
+{
+	return ch == ' '
+		|| ch == '\n'
+		|| ch == '\t';
+}
 
 /**
 * @brief 字符串为空白（全为\n\t空格）
@@ -278,37 +287,39 @@ inline bool IsBlank(std::string_view str)
 {
 	for (char ch : str)
 	{
-		if (ch != ' '
-			&& ch != '\n'
-			&& ch != '\t')
+		if (!IsBlank(ch))
 			return false;
 	}
 	return true;
 }
 
 /**
-* @brief 字符串删除空格
+* @brief 字符串删除指定字符
+* @note 出于效率和方便使用，不使用Erase的函数
+*/
+inline std::string EraseChar(std::string_view str, std::string_view vec_char)
+{
+	std::string ret;
+	for (auto& iter : str)
+	{
+		if (Every::NotEqual(vec_char, iter))
+			ret.push_back(iter);
+	}
+	return ret;
+}
+/**
+* @brief 字符串删除空字符
 */
 inline std::string EraseBlank(std::string_view str)
 {
-	std::string ret_str{ str };
-	for (auto it = ret_str.begin(); it != ret_str.end();)
-	{
-		if (*it == ' '
-			|| *it == '\n'
-			|| *it == '\t')
-		{
-			if (++it == ret_str.end())
-			{
-				ret_str.erase(it);
-				return ret_str;
-			}
-			ret_str.erase(it);
-			continue;
-		}
-		++it;
-	}
-	return ret_str;
+	return EraseChar(str, " /t/n");
+}
+/**
+* @brief 字符串删除空字符
+*/
+inline std::string EraseBlankFirst(std::string_view str)
+{
+	return EraseChar(str, " /t/n");
 }
 
 /**
@@ -386,10 +397,9 @@ inline std::vector<std::string> Split(const std::string& str, const std::string&
 * @brief 处理子字符串（通过特定字符分割）
 * @param[in] str 整个字符串
 * @param[in] vec_ch 匹配的字符
-* @note 效率更高，不会返回空串
+* @note 效率更高，连续匹配不会返回空串
 */
-inline std::vector<std::string_view> SplitView(std::string_view str,
-	const std::vector<char>& vec_ch)
+inline std::vector<std::string_view> SplitViewNoEmpty(std::string_view str, std::string_view vec_ch)
 {
 	std::vector<std::string_view> ret;
 	size_t beg = 0;
@@ -407,7 +417,44 @@ inline std::vector<std::string_view> SplitView(std::string_view str,
 		ret.push_back({ str.data() + beg, str.data() + cur });
 	return ret;
 }
-
+inline std::vector<std::string_view> SplitViewNoEmpty(std::string_view str,
+	const std::vector<char>& vec_ch)
+{
+	return SplitViewNoEmpty(str, std::string_view{ vec_ch.data(), vec_ch.size() });
+}
+/**
+* @brief 处理子字符串（通过特定字符分割）
+* @param[in] str 整个字符串
+* @param[in] vec_ch 匹配的字符
+* @note 连续匹配返回空串
+*/
+inline std::vector<std::string_view> SplitView(std::string_view str, std::string_view vec_ch)
+{
+	std::vector<std::string_view> ret;
+	size_t beg = 0;
+	size_t cur = 0;
+	for (; cur < str.size(); ++cur)
+	{
+		if (Any::Equal(vec_ch, str[cur]))
+		{
+			if (beg != cur)
+				ret.push_back({ str.data() + beg, str.data() + cur });
+			else
+				ret.push_back({});
+			beg = cur + 1;
+		}
+	}
+	if (beg != cur)
+		ret.push_back({ str.data() + beg, str.data() + cur });
+	else
+		ret.push_back({});
+	return ret;
+}
+inline std::vector<std::string_view> SplitView(std::string_view str,
+	const std::vector<char>& vec_ch)
+{
+	return SplitView(str, std::string_view{ vec_ch.data(), vec_ch.size() });
+}
 /**
 * @brief 分割字符串（连续跳过匹配字符）
 */
@@ -416,6 +463,37 @@ inline std::vector<std::string> SplitNoEmpty(const std::string& str, char d)
 	std::vector<std::string> ret;
 	split_no_empty(str, d, ret);
 	return ret;
+}
+
+inline void TestSplit()
+{
+	std::string str0 = "0,1,2,,3";
+	std::string str1 = ",0,1,2,,3,";
+	std::string str2 = ",,0,1,2,,3,";
+
+	using namespace std::literals;
+	{
+		std::vector<std::string_view> vec0 = SplitView(str0, ","sv);
+		std::vector<std::string_view> vec1 = SplitView(str1, ","sv);
+		std::vector<std::string_view> vec2 = SplitView(str2, ","sv);
+
+		assert(vec0[0] == "0" && vec0[1] == "1" && vec0[2] == "2" && vec0[3] == "" && vec0[4] == "3");
+		assert(vec1[0] == "" && vec1[1] == "0" && vec1[2] == "1" && vec1[3] == "2" && vec1[4] == ""
+			&& vec1[5] == "3" && vec1[6] == "");
+		assert(vec2[0] == "" && vec2[1] == "" && vec2[2] == "0" && vec2[3] == "1" && vec2[4] == "2"
+			&& vec2[5] == "" && vec2[6] == "3" && vec2[7] == "");
+	}
+
+
+	{
+		std::vector<std::string_view> vec0 = SplitViewNoEmpty(str0, ","sv);
+		std::vector<std::string_view> vec1 = SplitViewNoEmpty(str1, ","sv);
+		std::vector<std::string_view> vec2 = SplitViewNoEmpty(str2, ","sv);
+
+		assert(vec0[0] == "0" && vec0[1] == "1" && vec0[2] == "2" && vec0[3] == "3");
+		assert(vec1[0] == "0" && vec1[1] == "1" && vec1[2] == "2" && vec1[3] == "3");
+		assert(vec2[0] == "0" && vec2[1] == "1" && vec2[2] == "2" && vec2[3] == "3");
+	}
 }
 
 /**

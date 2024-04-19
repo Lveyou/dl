@@ -3,6 +3,8 @@ using namespace dl;
 
 int main()
 {
+	String::TestSplit();
+
 	Engine::Init();
 
 	Mat::Test();

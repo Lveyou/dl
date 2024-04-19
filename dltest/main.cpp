@@ -23,6 +23,8 @@ CodeWriter::Segment* s;
 
 void Test()
 {
+	TestSplit();
+
 	{
 		DB::Sqlite* s = DB::Sqlite::Create();
 		s->Open("test.db");
