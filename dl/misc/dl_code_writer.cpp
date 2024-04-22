@@ -239,7 +239,7 @@ Segment* Create(const Vector2<std::string>& vec2)
 	using namespace std::literals;
 	for (std::size_t j = 0; j < vec2.GetHeight(); ++j)
 	{
-		const std::string* vec = vec2[j];
+		std::span<std::string> vec = vec2[j];
 		std::string_view comment = vec[E_COMMENT];
 		if (Sub::IsBegin(comment, "//"sv))
 		{// 注释行写入注释 并跳过

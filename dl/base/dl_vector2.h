@@ -17,6 +17,7 @@
 #include <cstddef>
 #include <vector>
 #include <cassert>
+#include <span>
 
 #include "dl_type.h"
 #include "base/dl_range_accumulate.h"
@@ -69,18 +70,18 @@ public:
 	/**
 	* @brief 返回第j行
 	*/
-	T* operator[](std::size_t j)
+	std::span<T> operator[](std::size_t j)
 	{
 		assert(j < _ptrLine.size());
-		return _ptrLine[j];
+		return { _ptrLine[j], _w };
 	}
 	/**
 	* @brief 返回第j行
 	*/
-	const T* operator[](std::size_t j) const
+	const std::span<T> operator[](std::size_t j) const
 	{
 		assert(j < _ptrLine.size());
-		return _ptrLine[j];
+		return { _ptrLine[j], _w };
 	}
 
 	/**

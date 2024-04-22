@@ -15,6 +15,7 @@ bool Sqlite::Open(std::string_view path_name)
 		log_err("数据库打开失败：{}, {}", path_name, sqlite3_errmsg(_data));
 		return false;
 	}
+	return true;
 }
 
 // 行回调
