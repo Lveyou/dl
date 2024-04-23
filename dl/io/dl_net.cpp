@@ -72,6 +72,7 @@ namespace dl
 		{
 
 		}
+		void Start() {}
 		tcp::socket _socket;
 		Buffer _buf;
 	};
@@ -82,6 +83,12 @@ namespace dl
 		io_context _ioContext;
 		tcp::acceptor _acceptor;
 		std::list<ServerConnect*> _allConnect;
+
+		ServerImp() :
+			_acceptor{ _ioContext , tcp::endpoint{tcp::v4(), 7001} }
+		{
+
+		}
 
 		bool _bind()
 		{
@@ -109,14 +116,21 @@ namespace dl
 
 		void _accept_handler(ServerConnect* sc, const std::error_code& ec)
 		{
+			if (!ec)
+			{
+				sc->Start();
+			}
 
+			_accept();
 		}
 	};
+
+	//-------------------------------Server-------------------------------
 	bool Server::Accept()
 	{
 		try
 		{
-			
+			_imp->_accept();
 			return true;
 		}
 		catch (std::exception& e)
@@ -124,6 +138,21 @@ namespace dl
 			log_err("{}", e.what());
 		}
 		return false;
+	}
+
+	void Server::Run()
+	{
+		_imp->_ioContext.run();
+	}
+
+	Server::Server()
+	{
+		_imp = new ServerImp;
+	}
+
+	Server::~Server()
+	{
+		delete _imp;
 	}
 
 }

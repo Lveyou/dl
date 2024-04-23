@@ -29,6 +29,10 @@ namespace dl
 	{
 	public:
 		bool Accept();
+		void Run();
+
+		Server();
+		~Server();
 	private:
 		ServerImp* _imp;
 	};
