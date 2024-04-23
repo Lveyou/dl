@@ -23,6 +23,7 @@
 #include <system/dl_engine.h>
 #include <system/dl_system.h>
 #include <system/dl_audio.h>
+#include <system/dl_thread.h>
 
 #include <dl_render.h>
 

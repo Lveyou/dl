@@ -16,26 +16,32 @@
 
 namespace dl
 {
-	class ClientImp;
-	class Client
-	{
-	public:
-		bool Connent();
-	private:
-		ClientImp* _imp;
-	};
-	class ServerImp;
-	class Server
-	{
-	public:
-		bool Accept();
-		void Run();
 
-		Server();
-		~Server();
-	private:
-		ServerImp* _imp;
-	};
+
+class ClientImp;
+class Client
+{
+public:
+	bool Connent();
+private:
+	ClientImp* _imp;
+};
+
+
+class ServerImp;
+class Server
+{
+public:
+	bool Accept();
+	void Run();
+
+	Server();
+	~Server();
+private:
+	ServerImp* _imp;
+};
+
+
 class Network
 {
 public:

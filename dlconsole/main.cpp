@@ -1,6 +1,16 @@
 #include <dl.h>
 using namespace dl;
 
+//Client client;
+//void client_send(void*)
+//{
+//	while (true)
+//	{
+//		//client.Send("客户端发送数据");
+//		std::this_thread::sleep_for(std::chrono::seconds(2));
+//	}
+//}
+
 int main()
 {
 	//String::TestSplit();
@@ -8,7 +18,8 @@ int main()
 	Engine::Init();
 
 	//Mat::Test();
-
+	/*Thread* t = g_thread->Create();
+	t->Start(client_send, nullptr);*/
 
 	Server server;
 	if (!server.Accept())
@@ -17,6 +28,9 @@ int main()
 		return -1;
 	}
 	server.Run();
+
+	Client client;
+	client.Connent();
 
 	Engine::Release();
 	return 0;

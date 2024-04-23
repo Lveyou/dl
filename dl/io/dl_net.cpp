@@ -85,7 +85,7 @@ namespace dl
 		std::list<ServerConnect*> _allConnect;
 
 		ServerImp() :
-			_acceptor{ _ioContext , tcp::endpoint{tcp::v4(), 7001} }
+			_acceptor{ _ioContext , tcp::endpoint{tcp::v4(), 7000} }
 		{
 
 		}
