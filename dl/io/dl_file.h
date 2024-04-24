@@ -235,6 +235,11 @@ std::string GetFolderName(std::string_view path_name);
 * @note a/b返回a/，a/b/返回a/b/，a/b/c.txt返回a/b/
 */
 std::string GetFilePath(std::string_view path_name);
+/**
+* @brief 返回绝对路径
+* @param[in] path_name
+*/
+std::string GetPathAbsolute(std::string_view path_name);
 
 /**
 * @brief 创建目录

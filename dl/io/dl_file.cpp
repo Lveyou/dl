@@ -906,4 +906,26 @@ std::string GetFilePath(std::string_view path_name)
 	return {};
 }
 
+std::string GetPathAbsolute(std::string_view path_name)
+{
+	try
+	{
+		std::filesystem::path p{ CastU8StringView(path_name) };
+		std::string ret = std::filesystem::absolute(p).string();
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+		ret = dl::CodeCvt::MultiByteToUtf8(ret);
+#endif
+		return ret;
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err("{}", e.what());
+	}
+	catch (...)
+	{
+		log_err("未知异常！");
+	}
+	return {};
+}
+
 }

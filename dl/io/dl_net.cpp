@@ -12,7 +12,11 @@ namespace dl
 	{
 	public:
 		io_context _ioContext;
+		tcp::socket _socket;
 
+		ClientImp() :
+			_socket{ _ioContext }
+		{}
 	};
 
 	std::string Network::GetHostName()
@@ -51,18 +55,49 @@ namespace dl
 			tcp::resolver::results_type vec_ed =
 				r.resolve(q);
 
-			tcp::socket s{ _imp->_ioContext };
-			connect(s, vec_ed);
+			connect(_imp->_socket, vec_ed);
+
+			_t = g_thread->Create();
+			_t->Start(_thread_run, this);
 
 			return true;
 		}
 		catch (std::exception& e)
 		{
-			log_err("{}", e.what());
+			log_err("{}", dl::CodeCvt::Utf8ToMultiByte(e.what()));
 		}
 		return false;
 	}
+
+	void Client::Send(BufferView buf)
+	{
+		_listSend.push_back(CreateBuffer(buf));
+	}
+
+	Client::Client()
+	{
+		_imp = new ClientImp;
+	}
+
+	Client::~Client()
+	{
+		delete _imp;
+	}
+
+	void Client::_thread_run(void* p)
+	{
+		//-----------------------子线程----------------------------
+		Client* c = (Client*)p;
+		while (true)
+		{
+			std::error_code ec;
+			size_t size = c->_imp->_socket.write_some(asio::buffer("xxx"), ec);
+			std::this_thread::sleep_for(std::chrono::seconds(1));
+		}
+	}
+
 	//--------------------------------------Server-----------------------------------
+	const
 	// 一个连接
 	class ServerConnect
 	{
@@ -70,11 +105,28 @@ namespace dl
 		ServerConnect(io_context& context) :
 			_socket{ context }
 		{
-
+			_buf.resize(1024);
+			_read_head();
 		}
 		void Start() {}
 		tcp::socket _socket;
+		MsgHead _head;
 		Buffer _buf;
+	private:
+		void _read_head()
+		{
+			// 读头
+			asio::async_read(_socket, asio::buffer(&_head, sizeof(MsgHead)),
+				[&](error_code ec, size_t size)
+				{
+					log_msg("头数据：{}", _head._pad);
+					_read_tail();
+				});
+		}
+		void _read_tail()
+		{
+
+		}
 	};
 	// 服务器s
 	class ServerImp
@@ -142,7 +194,8 @@ namespace dl
 
 	void Server::Run()
 	{
-		_imp->_ioContext.run();
+		_t = g_thread->Create();
+		_t->Start(_thread_run, this);
 	}
 
 	Server::Server()
@@ -153,6 +206,13 @@ namespace dl
 	Server::~Server()
 	{
 		delete _imp;
+	}
+
+	void Server::_thread_run(void* p)
+	{
+		//-----------------------子线程----------------------------
+		Server* s = (Server*)p;
+		s->_imp->_ioContext.run();
 	}
 
 }

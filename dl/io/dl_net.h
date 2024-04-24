@@ -13,18 +13,31 @@
 
 #include "io/dl_log.h"
 #include "base/dl_string.h"
+#include "system/dl_thread.h"
 
 namespace dl
 {
 
+	struct MsgHead
+	{
+		uint32_t _size;
+	};
 
 class ClientImp;
 class Client
 {
 public:
 	bool Connent();
+	void Send(BufferView buf);
+
+	Client();
+	~Client();
 private:
 	ClientImp* _imp;
+	Thread* _t;
+
+	std::list<Buffer> _listSend;
+	static void _thread_run(void*);// 主循环
 };
 
 
@@ -39,6 +52,9 @@ public:
 	~Server();
 private:
 	ServerImp* _imp;
+	Thread* _t;
+
+	static void _thread_run(void*);
 };
 
 

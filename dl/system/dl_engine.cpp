@@ -50,6 +50,7 @@ dl::Engine::Param Engine::_param;
 void Engine::Init()
 {
 	g_log = new LogSystem;
+	g_thread = new ThreadManager;
 	File::InitFileSystem();
 
 	if (_param._setConsoleUtf8)
@@ -120,6 +121,7 @@ void Engine::Release()
 	//delete g_modelLoader;
 	delete g_freetype;
 	delete g_time;
+	delete g_thread;
 	delete g_log;
 }
 
