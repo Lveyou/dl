@@ -15,6 +15,7 @@
 #include "base/dl_string.h"
 #include "system/dl_thread.h"
 
+
 namespace dl
 {
 
@@ -36,7 +37,9 @@ private:
 	ClientImp* _imp;
 	Thread* _t;
 
-	std::list<Buffer> _listSend;
+	std::atomic_bool _bListFree;// send队列空闲
+	std::list<Buffer> _listSend;// send队列
+	std::list<Buffer> _listSendTemp;// 主线程send缓冲
 	static void _thread_run(void*);// 主循环
 };
 

@@ -1,8 +1,7 @@
 #include "dl_net.h"
 
 #include <asio.hpp>
-using namespace asio;
-using ip::tcp;
+using asio::ip::tcp;
 
 namespace dl
 {
@@ -11,7 +10,7 @@ namespace dl
 	class ClientImp
 	{
 	public:
-		io_context _ioContext;
+		asio::io_context _ioContext;
 		tcp::socket _socket;
 
 		ClientImp() :
@@ -21,22 +20,22 @@ namespace dl
 
 	std::string Network::GetHostName()
 	{
-		return ip::host_name();
+		return asio::ip::host_name();
 	}
 
 	std::vector<std::string> Network::GetIpAddressLocal(bool ipv4 /*= true*/)
 	{
 		std::vector<std::string> ret;
 
-		io_service io_service;
+		asio::io_service io_service;
 		tcp::resolver resolver(io_service);
-		tcp::resolver::query query(ip::host_name(), "");
+		tcp::resolver::query query(asio::ip::host_name(), "");
 		tcp::resolver::iterator endpoint_iterator = resolver.resolve(query);
 		tcp::resolver::iterator end;
 
 		for (; endpoint_iterator != end; ++endpoint_iterator)
 		{
-			ip::basic_endpoint<tcp> ep = endpoint_iterator->endpoint();
+			asio::ip::basic_endpoint<tcp> ep = endpoint_iterator->endpoint();
 			if (!ep.address().is_loopback()
 				&& ep.address().is_v4() == ipv4)
 			{
@@ -71,16 +70,27 @@ namespace dl
 
 	void Client::Send(BufferView buf)
 	{
+		if (!_bListFree)
+		{
+			_listSendTemp.push_back(CreateBuffer(buf));
+			return;
+		}
+		_bListFree = false;
+		_listSend.splice(_listSend.begin(), _listSendTemp);
 		_listSend.push_back(CreateBuffer(buf));
+		_bListFree = true;
 	}
 
-	Client::Client()
+	Client::Client() :
+		_bListFree{ true },
+		_t{ nullptr }
 	{
 		_imp = new ClientImp;
 	}
 
 	Client::~Client()
 	{
+		delete _t;
 		delete _imp;
 	}
 
@@ -88,21 +98,25 @@ namespace dl
 	{
 		//-----------------------子线程----------------------------
 		Client* c = (Client*)p;
-		while (true)
+		while (c->_bListFree && !c->_listSend.empty())
 		{
+			c->_bListFree = false;
 			std::error_code ec;
-			size_t size = c->_imp->_socket.write_some(asio::buffer("xxx"), ec);
+			
+			size_t size = asio::write(c->_imp->_socket, asio::buffer(c->_listSend.front()));
+			assert(size == c->_listSend.front().size());
+			c->_listSend.pop_front();
+			c->_bListFree = true;
 			std::this_thread::sleep_for(std::chrono::seconds(1));
 		}
 	}
 
 	//--------------------------------------Server-----------------------------------
-	const
 	// 一个连接
 	class ServerConnect
 	{
 	public:
-		ServerConnect(io_context& context) :
+		ServerConnect(asio::io_context& context) :
 			_socket{ context }
 		{
 			_buf.resize(1024);
@@ -117,9 +131,9 @@ namespace dl
 		{
 			// 读头
 			asio::async_read(_socket, asio::buffer(&_head, sizeof(MsgHead)),
-				[&](error_code ec, size_t size)
+				[&](asio::error_code ec, size_t size)
 				{
-					log_msg("头数据：{}", _head._pad);
+					log_msg("头数据：{}", _head._size);
 					_read_tail();
 				});
 		}
@@ -132,7 +146,7 @@ namespace dl
 	class ServerImp
 	{
 	public:
-		io_context _ioContext;
+		asio::io_context _ioContext;
 		tcp::acceptor _acceptor;
 		std::list<ServerConnect*> _allConnect;
 
@@ -198,13 +212,15 @@ namespace dl
 		_t->Start(_thread_run, this);
 	}
 
-	Server::Server()
+	Server::Server() :
+		_t{ nullptr }
 	{
 		_imp = new ServerImp;
 	}
 
 	Server::~Server()
 	{
+		delete _t;
 		delete _imp;
 	}
 
