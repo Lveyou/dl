@@ -91,14 +91,19 @@ target_link_libraries(${PROJECT_NAME} PRIVATE zlibstatic)
 
 #---------------------------render----------------------------
 if (NOT DL_DISABLE_RENDER)
-# glfw
-if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
-target_link_libraries(${PROJECT_NAME} PRIVATE glfw)
-endif()
-# vulkan
-find_package(Vulkan REQUIRED)
-include_directories(${Vulkan_INCLUDE_DIRS})
-target_link_libraries(${PROJECT_NAME} PRIVATE ${Vulkan_LIBRARIES})
+	# glfw
+	if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
+	target_link_libraries(${PROJECT_NAME} PRIVATE glfw)
+	endif()
+	# vulkan
+	if(CMAKE_CL_64)
+		find_package(Vulkan REQUIRED)
+		include_directories(${Vulkan_INCLUDE_DIRS})
+		target_link_libraries(${PROJECT_NAME} PRIVATE ${Vulkan_LIBRARIES})
+	else()
+		include_directories(D:/VulkanSDK/1.3.250.0/Include)
+		target_link_libraries(${PROJECT_NAME} PRIVATE D:/VulkanSDK/1.3.250.0/Lib32/vulkan-1.lib)
+	endif()
 endif()
 
 

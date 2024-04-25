@@ -23,7 +23,7 @@ CodeWriter::Segment* s;
 
 void Test()
 {
-	TestSplit();
+	String::TestSplit();
 
 	{
 		DB::Sqlite* s = DB::Sqlite::Create();

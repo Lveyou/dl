@@ -50,8 +50,13 @@ include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)
 
 # 资源文件夹
 set(DL_PATH_RES ${CMAKE_SOURCE_DIR}/res)
+
 # vld资源文件夹
-set(DL_PATH_VLD ${CMAKE_SOURCE_DIR}/third/vld/bin/Win64)
+if(CMAKE_CL_64)
+    set(DL_PATH_VLD ${CMAKE_SOURCE_DIR}/third/vld/bin/Win64)
+else()
+    set(DL_PATH_VLD ${CMAKE_SOURCE_DIR}/third/vld/bin/Win32)
+endif()
 
 # 目标文件夹
 set(DL_PATH_TEST ${CMAKE_BINARY_DIR}/dltest/${CMAKE_CONFIGURATION_TYPES})

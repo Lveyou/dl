@@ -18,7 +18,6 @@
 
 namespace dl
 {
-
 	struct MsgHead
 	{
 		uint32_t _size;

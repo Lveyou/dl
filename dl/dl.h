@@ -17,6 +17,8 @@
 
 #include <memory/dl_memory.h>
 #include <memory/dl_crypto.h>
+#include <memory/dl_stream_input.h>
+#include <memory/dl_stream_output.h>
 
 #include <system/dl_platform.h>
 #include <system/dl_time.h>
