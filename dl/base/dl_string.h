@@ -130,7 +130,22 @@ inline int toInt(std::string_view str, int default_v = 0)
 	{
 		return std::stoi(str.data());
 	}
-	catch (std::invalid_argument)
+	catch (...)
+	{
+		return default_v;
+	}
+}
+/**
+* @brief 转为整数，失败返回设定的默认值
+* @note 不建议依赖默认值，会增加代码复杂度
+*/
+inline int64_t toInt64(std::string_view str, int64_t default_v = 0)
+{
+	try
+	{
+		return std::stoll(str.data());
+	}
+	catch (...)
 	{
 		return default_v;
 	}
@@ -144,7 +159,7 @@ inline bool getInt(std::string_view str, int& ret)
 	{
 		ret = std::stoi(str.data());
 	}
-	catch (std::invalid_argument)
+	catch (...)
 	{
 		return false;
 	}

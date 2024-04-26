@@ -33,8 +33,10 @@
 
 #include <script/dl_script.h>
 
-
 #include <dl_ui.h>
+
+#include <tool/dl_tool_debug_info.h>
+#include <tool/dl_tool_ruler.h>
 
 //#include <render/dl_factory.h>
 //#include <dl_type.h>

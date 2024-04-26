@@ -56,6 +56,14 @@ public:
 			_data[i] = *(p + i);
 		}
 	}
+	/**
+	* @brief 复制构造 todo
+	*/
+	Vector2(const Vector2& b)
+	{
+		*this = b;
+		_rebuild_ptr_line(b._ptrLine.size());
+	}
 
 	/**
 	* @brief 调整为指定大小

@@ -52,7 +52,8 @@ public:
 	Manager() :
 		_bHide{ false },
 		_sizeStandard{},
-		_edtFocus{ nullptr }
+		_edtFocus{ nullptr },
+		_uiScale{1.0f}
 	{
 		_arrSizeType[SizeType::SMALL] = 32;
 		_arrSizeType[SizeType::NORMAL] = 50;

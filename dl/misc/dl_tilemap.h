@@ -34,6 +34,8 @@ namespace dl::TileMap
 		{
 			return toPoint(pos / TILE_SIZE);
 		}
+
+		constexpr Position GetSize() { return TILE_SIZE; }
 	};
 
 	//! 斜菱形瓦片地图

@@ -852,13 +852,18 @@ bool File::SaveBuffer(BufferView buf, std::string_view path_name)
 	return true;
 }
 
-bool SaveString(std::string_view str, std::string_view path_name)
+bool SaveString(BufferView buf, std::string_view path_name)
 {
 	std::ofstream ofs = Set(path_name, false);
 	if (!ofs.is_open())
 		return false;
-	ofs.write((char*)str.data(), str.size());
+	ofs.write((char*)buf.data(), buf.size());
 	return true;
+}
+
+bool SaveString(std::string_view str, std::string_view path_name)
+{
+	return SaveString(CreateBufferView(str), path_name);
 }
 
 uint32_t File::GetCrc32(std::string_view path_name)
