@@ -142,13 +142,13 @@ namespace dl
 				auto iter = _mapSection.find(str);
 				if (iter != _mapSection.end())
 				{
-					iter->second._allSectionNode.push_back(_allSection.size());
+					iter->second._allSectionNode.push_back(_allSection.size() - 1);
 				}
 				else
 				{
 					FileIniSection sec{ this };
 					_mapSection[str] = sec;
-					_mapSection[str]._allSectionNode.push_back(_allSection.size());
+					_mapSection[str]._allSectionNode.push_back(_allSection.size() - 1);
 				}
 			};
 
