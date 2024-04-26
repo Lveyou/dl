@@ -88,19 +88,19 @@ namespace dl
 	void FileIniSection::Set(std::string_view key, std::string_view value)
 	{
 		size_t idx = _allSectionNode.back();
-		_ini->_allSection[idx - 1].Set(key, value);
+		_ini->_allSection[idx].Set(key, value);
 	}
 
 	void FileIniSection::Add(std::string_view key, std::string_view value)
 	{
 		size_t idx = _allSectionNode.back();
-		_ini->_allSection[idx - 1].Add(key, value);
+		_ini->_allSection[idx].Add(key, value);
 	}
 
 	bool FileIniSection::Change(std::string_view key, std::string_view value)
 	{
 		size_t idx = _allSectionNode.back();
-		if (_ini->_allSection[idx - 1].Change(key, value))
+		if (_ini->_allSection[idx].Change(key, value))
 			return true;
 		return false;
 	}
@@ -109,7 +109,7 @@ namespace dl
 	{
 		for (auto i : _allSectionNode)
 		{
-			if (_ini->_allSection[i - 1].Del(key))
+			if (_ini->_allSection[i].Del(key))
 				return true;
 		}
 		return false;
@@ -120,7 +120,7 @@ namespace dl
 		FileIniLine ret;
 		for (auto i : _allSectionNode)
 		{
-			if (_ini->_allSection[i -1 ].Get(key, ret))
+			if (_ini->_allSection[i].Get(key, ret))
 				return ret.value;
 		}
 		return {};
@@ -142,13 +142,13 @@ namespace dl
 				auto iter = _mapSection.find(str);
 				if (iter != _mapSection.end())
 				{
-					iter->second._allSectionNode.push_back(_allSection.size());
+					iter->second._allSectionNode.push_back(_allSection.size() - 1);
 				}
 				else
 				{
 					FileIniSection sec{ this };
 					_mapSection[str] = sec;
-					_mapSection[str]._allSectionNode.push_back(_allSection.size());
+					_mapSection[str]._allSectionNode.push_back(_allSection.size() - 1);
 				}
 			};
 
