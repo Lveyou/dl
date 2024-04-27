@@ -658,6 +658,8 @@ bool File::CreateFolder(std::string_view path)
 	{
 		if (path.empty())
 			return false;
+		if (File::IsExist(path))
+			return true;
 #if DL_PLATFORM == DL_PLATFORM_ANDROID
 		if (path[0] != '/')
 		{// 非绝对路径，则创建到Storage目录

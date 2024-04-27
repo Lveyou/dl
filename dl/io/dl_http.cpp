@@ -146,7 +146,7 @@ namespace dl
 			return false;
 		if (code < 200 || code > 299)
 		{
-			dl::log_err("curl 请求失败{}！", code);
+			dl::log_err("curl 请求失败{}：{}", code, req.GetUrl());
 			return false;
 		}
 

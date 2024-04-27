@@ -252,6 +252,7 @@ std::string GetPathAbsolute(std::string_view path_name);
 /**
 * @brief 创建目录
 * @param[in] path 路径
+* @retval 目录存在返回真
 */
 bool CreateFolder(std::string_view path);
 
