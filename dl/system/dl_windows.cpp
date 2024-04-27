@@ -29,12 +29,11 @@ namespace dl::Win32
 
 	bool OpenUrl(std::string_view url,
 		std::string_view cmd,
-		std::string_view work_path,
-		bool convert_absolute)
+		std::string_view work_path)
 	{
-		std::string gbk_exe = dl::CodeCvt::Utf8ToMultiByte(convert_absolute ? dl::File::GetPathAbsolute(url) : url);
-		std::string gbk_cmd = dl::CodeCvt::Utf8ToMultiByte(convert_absolute ? dl::File::GetPathAbsolute(cmd) : cmd);
-		std::string gbk_path = dl::CodeCvt::Utf8ToMultiByte(convert_absolute ? dl::File::GetPathAbsolute(work_path) : work_path);
+		std::string gbk_exe = dl::CodeCvt::Utf8ToMultiByte(url);
+		std::string gbk_cmd = dl::CodeCvt::Utf8ToMultiByte(cmd);
+		std::string gbk_path = dl::CodeCvt::Utf8ToMultiByte(work_path);
 		HINSTANCE h = ShellExecuteA(NULL, "open", gbk_exe.c_str(), gbk_cmd.c_str(), gbk_path.c_str(), SW_SHOW);
 		if ((int)h <= 32)
 		{

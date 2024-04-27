@@ -34,8 +34,7 @@ namespace dl::Win32
 	//! 打开网页、文件夹、文件、程序
 	bool OpenUrl(std::string_view url,
 		std::string_view cmd = {},
-		std::string_view work_path = {},
-		bool convert_absolute = true);
+		std::string_view work_path = {});
 	// 常用路径检测文件是否存在
 	enum WindowsSearchType
 	{
