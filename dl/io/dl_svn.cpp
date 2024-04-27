@@ -92,7 +92,7 @@ namespace dl
 		{
 			all_path += fmt::format("\"{}{}\" ", _path, iter);
 		}
-		std::string cmd = fmt::format("svn add {}--no-ignore --force",
+		std::string cmd = fmt::format("svn add {} --force",
 			all_path);
 		if (NO_INTERACTIVE)
 		{
