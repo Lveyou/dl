@@ -913,7 +913,7 @@ std::string GetFilePath(std::string_view path_name)
 	return {};
 }
 
-std::string GetPathAbsolute(std::string_view path_name)
+std::string GetAbsolute(std::string_view path_name)
 {
 	try
 	{
@@ -921,6 +921,31 @@ std::string GetPathAbsolute(std::string_view path_name)
 		std::string ret = std::filesystem::absolute(p).string();
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 		ret = dl::CodeCvt::MultiByteToUtf8(ret);
+		String::CvtPathSeparator(ret);
+#endif
+		return ret;
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err("{}", e.what());
+	}
+	catch (...)
+	{
+		log_err("未知异常！");
+	}
+	return {};
+}
+
+std::string GetRelative(std::string_view path_name, std::string_view path_base)
+{
+	try
+	{
+		std::filesystem::path p{ CastU8StringView(path_name) };
+		std::filesystem::path p_base{ CastU8StringView(path_base) };
+		std::string ret = std::filesystem::relative(p, p_base).string();
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+		ret = dl::CodeCvt::MultiByteToUtf8(ret);
+		String::CvtPathSeparator(ret);
 #endif
 		return ret;
 	}

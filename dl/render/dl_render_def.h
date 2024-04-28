@@ -17,6 +17,7 @@ namespace dl
 	//! 请勿随意修改，当你不清楚原理的时候
 	constexpr unsigned SIZE_TEXTURE_2D = 4096; // 纹理大小
 	constexpr Size SIZE_TEXTURE_2D_SIZE = { SIZE_TEXTURE_2D, SIZE_TEXTURE_2D };
-	constexpr size_t NUM_MIPMAP_2D = 8; // mipmap数
-	constexpr unsigned SIZE_SPRITE_BORDER = 8; // 精灵边界大小（防止缩放导致边缘错误）
+	constexpr size_t NUM_MIPMAP_2D = 1; // mipmap数 8
+	constexpr unsigned SIZE_SPRITE_BORDER = 1; // 精灵边界大小（防止缩放导致边缘错误）8
+	constexpr unsigned SIZE_TEXTURE_PACK_DH = 64; // 动态装箱误差值
 };

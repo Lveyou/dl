@@ -52,6 +52,7 @@ Image* createImageSvg(std::string_view path_name, const Size& size);
 * @brief 创建图像 从webp
 * @param[in] path_name 路径
 * @retval 用户需要使用delete释放获得的指针，除非失败返回了nullptr
+* @todo 部分图像直接显示有问题
 */
 Image* createImageWebp(std::string_view path_name);
 

@@ -97,17 +97,10 @@ Image* createImageWebp(BufferView buf)
 		return nullptr;
 	}
 
-	config.output.colorspace = config.input.has_alpha ? MODE_rgbA : MODE_RGB;
-	//_renderFormat = config.input.has_alpha ? Texture2D::PixelFormat::RGBA8888 : Texture2D::PixelFormat::RGB888;
+	config.output.colorspace = MODE_rgbA;// config.input.has_alpha ? MODE_rgbA : MODE_RGB;
+
 	int w = config.input.width;
 	int h = config.input.height;
-
-	//we ask webp to give data with premultiplied alpha
-	//_hasPremultipliedAlpha = (config.input.has_alpha != 0);
-
-	//_dataLen = _width * _height * (config.input.has_alpha ? 4 : 3);
-	//_data = static_cast<unsigned char*>(malloc(_dataLen * sizeof(unsigned char)));
-
 	Image* ret = new Image(toSize(w, h));
 
 	config.output.u.RGBA.rgba = (uint8_t*)ret->GetData();

@@ -31,9 +31,9 @@ namespace dl::Win32
 		std::string_view cmd,
 		std::string_view work_path)
 	{
-		std::string gbk_exe = dl::CodeCvt::Utf8ToMultiByte(dl::File::GetPathAbsolute(url));
-		std::string gbk_cmd = dl::CodeCvt::Utf8ToMultiByte(dl::File::GetPathAbsolute(cmd));
-		std::string gbk_path = dl::CodeCvt::Utf8ToMultiByte(dl::File::GetPathAbsolute(work_path));
+		std::string gbk_exe = dl::CodeCvt::Utf8ToMultiByte(dl::File::GetAbsolute(url));
+		std::string gbk_cmd = dl::CodeCvt::Utf8ToMultiByte(dl::File::GetAbsolute(cmd));
+		std::string gbk_path = dl::CodeCvt::Utf8ToMultiByte(dl::File::GetAbsolute(work_path));
 		HINSTANCE h = ShellExecuteA(NULL, "open", gbk_exe.c_str(), gbk_cmd.c_str(), gbk_path.c_str(), SW_SHOW);
 		if ((int)h <= 32)
 		{

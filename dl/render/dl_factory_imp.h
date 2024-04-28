@@ -15,6 +15,7 @@
 #include "dl_model_cache.h"
 #include "math/dl_texture_pack.h"
 #include "dl_font.h"
+#include "dl_render_def.h"
 
 
 namespace dl{
@@ -112,7 +113,7 @@ public:
 	//CharInfo -> CharSprite
 	std::unordered_map<CharInfo, CharSprite, CharInfoHash> _hashCharImage;
 
-	using TexPack = TexturePack::Dynamic<2>;
+	using TexPack = TexturePack::Dynamic<SIZE_TEXTURE_PACK_DH>;
 	//动态纹理使用区域
 	std::vector<TexPack> _allTexPack;
 	std::vector<std::vector<RectU>> _allTexRect;

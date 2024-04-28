@@ -170,7 +170,9 @@ gcSprite Factory::CreateSpriteDefault(const Color& col /*= ColorDef::WHITE*/)
 		spr->_col[i] = col;
 		spr->_uv[i] = spr_info->_uv[i];
 	}
-
+#ifndef NDEBUG
+	spr->_name = ":";
+#endif
 	return spr;
 }
 
@@ -194,6 +196,9 @@ gcSprite Factory::CreateSprite(const SpriteID& spr_id)
 	for (int i = 0; i != 4; ++i)
 		spr->_uv[i] = spr_info->_uv[i];
 
+#ifndef NDEBUG
+	spr->_name = GetSpriteName(spr_id);
+#endif
 	return spr;
 }
 
@@ -219,7 +224,7 @@ gcSprite Factory::CreateSprite(std::string_view name, std::size_t index /*= 0*/)
 	return CreateSprite(spr_id);
 }
 
-bool Factory::RegisterSprite(std::string_view name, Image* img)
+bool Factory::RegisterSprite(std::string_view name, Image* img, const Point& anchor)
 {
 	if (!img)
 	{
@@ -256,7 +261,7 @@ bool Factory::RegisterSprite(std::string_view name, Image* img)
 	RectU rect = _imp->_get_rect(id_tex, id_rect);
 	info._rect = createRectU({}, Align::GetSize(rect));
 	_imp->_rect_to_uv(rect, info._uv);
-	info._anchor = {};
+	info._anchor = anchor;
 	info._color = ColorDef::WHITE;
 
 	return true;
@@ -313,6 +318,22 @@ Size Factory::GetSpriteTexSize(const SpriteID &spr_id)
 	return Align::GetSize(spr_info->_rect);
 }
 
+
+std::string Factory::GetSpriteName(const SpriteID& spr_id)
+{
+	for (auto& iter : _imp->_mapName2SpriteID)
+	{
+		for (SpriteID& iter1 : iter.second)
+		{
+			if (iter1._tex == spr_id._tex
+				&& iter1._rect == spr_id._rect)
+			{
+				return iter.first;
+			}
+		}
+	}
+	return "error";
+}
 
 size_t Factory::LoadFont(std::string_view path_name)
 {

@@ -97,7 +97,8 @@ public:
 	~ThreadManager()
 	{
 		// 等待子线程结束
-		for (Thread* t : _allThread)
+		std::list<Thread*> vec = _allThread;
+		for (Thread* t : vec)
 		{
 			if (t->_t.joinable())
 				t->_t.join();
