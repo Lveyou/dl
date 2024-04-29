@@ -69,7 +69,7 @@ void Test()
 	const XMLAttribute* attr = ele.Get()->FindAttribute("name");
 	log_msg("{}", attr->Value());
 
-	FileIni ini;
+	/*FileIni ini;
 	ini.Open("test.ini");
 
 	FileIniSection& xiba = ini.GetSection("");
@@ -77,7 +77,7 @@ void Test()
 	xiba.Del("g_y");
 	xiba.Add("xuzhongshan", "sb");
 	xiba.Set("xuzhongshan", "naocan");
-	ini.Save("test_out.ini");
+	ini.Save("test_out.ini");*/
 	//
 	/*File::CreateFolder(File::PathStorage() + "image/");
 	Image* img = createImageSvg("vulkan-logo.svg", { 400, 200 });
@@ -99,11 +99,11 @@ void Test()
 	base->spr9 = Sprite9::Create("bg0");*/
 
 	// xlsx
-	Vector2<std::string> vec2;
+	/*Vector2<std::string> vec2;
 	FileXlsx::Read("test.xlsx", vec2);
 
 	s = CodeWriter::Create(vec2);
-	s->Output("out_code.h");
+	s->Output("out_code.h");*/
 
 	/*std::vector<std::string> vec_str = String::FormatString2(vec2);
 	std::string str;

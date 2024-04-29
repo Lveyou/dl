@@ -214,7 +214,7 @@ void UISprite::_init_tile_map()
 	_txtTileMap->GetCoor()->SetPosition({ 317, 200 });
 	GetPanelRoot()->Add(_txtTileMap);
 
-	_coorTileMap = Coor::Create();
+	_coorTileMap = g_factory->GetRootCoor(1);
 	_coorTileMap->SetPosition(toPosition(g_system->GetWindowSize() / 2u));
 
 	_tileMap.Resize({ 10, 10 });

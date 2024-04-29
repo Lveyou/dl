@@ -508,6 +508,11 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 	return char_spr._advance;
 }
 
+dl::Coor* Factory::GetRootCoor(size_t i)
+{
+	return g_vk->GetRootCoor(i);
+}
+
 void Factory::AddColor(std::string_view name, const Color& col)
 {
 	_hashTagColor[std::string{ name }] = col;
@@ -936,6 +941,7 @@ void Factory::_load_sprite()
 		if (ifs.is_open())
 		{
 			json j = json::parse(ifs);
+			Json::DisableLog l;
 			Json::Get(j, "split", _paramSheet._split);//分割
 			Json::Get(j, "anchor", _paramSheet._anchor);//锚点
 			//子元素信息

@@ -15,7 +15,7 @@ Coor* Coor::Create(Coor* parent /*= nullptr*/)
 
 Coor* Coor::Clone()
 {
-	assert(_rootIndex == 0);
+	assert(_rootIndex == -1);
 
 	Coor* ret = new Coor(*this);
 	return ret;
@@ -64,7 +64,7 @@ void Coor::SetParent(Coor* coor)
 		log("自己不能设置父坐标系为自己！");
 		return;
 	}
-	if (_rootIndex)
+	if (_rootIndex != -1)
 	{
 		log("根坐标系不能设置父坐标系！");
 		return;
@@ -184,16 +184,16 @@ Position Coor::WorldToThis(Position pos) const
 Position Coor::ThisToRoot(Position pos) const
 {
 	//是根节点，或者判断其父亲，直到没有parent
-	if (this->_rootIndex)
+	if (_rootIndex != -1)
 		return pos;
 
-	pos = this->ThisToParent(pos);
+	pos = ThisToParent(pos);
 	const Coor* coor = _parent;
 
 	//
 	while (coor)
 	{
-		if (coor->_rootIndex)
+		if (coor->_rootIndex != -1)
 			return pos;
 
 		pos = coor->ThisToParent(pos);
@@ -205,15 +205,15 @@ Position Coor::ThisToRoot(Position pos) const
 Coor* Coor::GetRoot()
 {
 	//是根节点，或者判断其父亲，直到没有parent
-	if (this->_rootIndex)
+	if (_rootIndex != -1)
 		return this;
 
-	Coor* coor = this->_parent;
+	Coor* coor = _parent;
 
 	//
 	while (coor)
 	{
-		if (coor->_rootIndex)
+		if (coor->_rootIndex != -1)
 			return coor;
 
 		coor = coor->_parent;

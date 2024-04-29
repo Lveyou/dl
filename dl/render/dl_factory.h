@@ -281,6 +281,12 @@ public:
 			ret->SetString(txt->GetString());
 		return ret;
 	}
+	/**
+	* @brief 返回根坐标系 
+	* @param[in] i 下标 0作为2d全局使用
+	* @retval 不需要用户手动释放，失败返回空
+	*/
+	Coor* GetRootCoor(size_t i);
 	//----------------------Color-----------------------------
 	/**
 	* @brief 添加一个颜色
