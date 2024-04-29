@@ -190,7 +190,13 @@ gcSprite Factory::CreateSprite(const SpriteID& spr_id)
 
 	spr->SetColor(spr_info->_color);
 	spr->_id = spr_id;
-	spr->_quad = createQuad(Align::GetSize(spr_info->_rect), false)
+
+	// 如果旋转过
+	Size size = Align::GetSize(spr_info->_rect);
+	if (spr_info->_bRightAngle)
+		std::swap(size[0], size[1]);
+
+	spr->_quad = createQuad(size, false)
 		- toPosition(spr_info->_anchor);//偏移锚点
 	spr->_z = Z_DEFAULT;
 	for (int i = 0; i != 4; ++i)
@@ -242,11 +248,24 @@ bool Factory::RegisterSprite(std::string_view name, Image* img, const Point& anc
 	//
 	size_t id_tex;
 	size_t id_rect;
-	if (!_imp->_reg_image(img, SIZE_SPRITE_BORDER, id_tex, id_rect))
+
+	// 旋转精灵使w更大
+	bool right_angle = false;
 	{
-		log_err0("注册图像失败！");
-		return false;
+		Image img_r;
+		if (img->GetHeight() > img->GetWidth())
+		{
+			img_r = Image::RotateRightAngle1(*img);
+			img = &img_r;
+			right_angle = true;
+		}
+		if (!_imp->_reg_image(img, SIZE_SPRITE_BORDER, id_tex, id_rect))
+		{
+			log_err0("注册图像失败！");
+			return false;
+		}
 	}
+	
 
 	// 创建 sprite_id
 	std::vector<SpriteID>& vec_spr_id = _imp->_mapName2SpriteID[std::string{ name }];
@@ -260,9 +279,10 @@ bool Factory::RegisterSprite(std::string_view name, Image* img, const Point& anc
 
 	RectU rect = _imp->_get_rect(id_tex, id_rect);
 	info._rect = createRectU({}, Align::GetSize(rect));
-	_imp->_rect_to_uv(rect, info._uv);
+	_imp->_rect_to_uv(rect, info._uv, right_angle);
 	info._anchor = anchor;
 	info._color = ColorDef::WHITE;
+	info._bRightAngle = right_angle;
 
 	return true;
 }
@@ -660,17 +680,27 @@ void Factory::_init_defualt_res()
 }
 
 
-void FactoryImp::_rect_to_uv(const RectU& rect, UV* uv)
+void FactoryImp::_rect_to_uv(const RectU& rect, UV* uv, bool right_angle)
 {
 	using namespace Align;
 	Position4 ltrb;
 	for (int i = 0; i != 4; ++i)
 		ltrb[i] = rect[i] / (Float)SIZE_TEXTURE_2D;
 
-	uv[(size_t)Corner::LT] = GetLT(ltrb);
-	uv[(size_t)Corner::RT] = GetRT(ltrb);
-	uv[(size_t)Corner::LB] = GetLB(ltrb);
-	uv[(size_t)Corner::RB] = GetRB(ltrb);
+	if (!right_angle)
+	{
+		uv[(size_t)Corner::LT] = GetLT(ltrb);
+		uv[(size_t)Corner::RT] = GetRT(ltrb);
+		uv[(size_t)Corner::RB] = GetRB(ltrb);
+		uv[(size_t)Corner::LB] = GetLB(ltrb);
+	}
+	else
+	{
+		uv[(size_t)Corner::LT] = GetRT(ltrb);
+		uv[(size_t)Corner::RT] = GetRB(ltrb);
+		uv[(size_t)Corner::RB] = GetLB(ltrb);
+		uv[(size_t)Corner::LB] = GetLT(ltrb);
+	}
 
 	/*for (int i = 0; i != 4; ++i)
 		uv[i][1] = 1.0f - uv[i][1];*/

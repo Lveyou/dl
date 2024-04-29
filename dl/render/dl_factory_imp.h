@@ -65,6 +65,7 @@ public:
 		UV _uv[4];//计算出的uv
 		Color _color;//默认颜色
 		Point _anchor;//锚点
+		bool _bRightAngle;//是否顺时针旋转过（只影响uv）
 	};
 
 	SpriteID _idTrans;//半透明图像注册起始 id
@@ -79,7 +80,7 @@ public:
 	std::unordered_map<std::string, std::vector<SpriteID>> _mapName2SpriteID;
 
 	// 计算uv
-	void _rect_to_uv(const RectU& rect, UV* uv);
+	void _rect_to_uv(const RectU& rect, UV* uv, bool right_angle = false);
 
 	// 保存2d信息
 	void _save_sprite_info(std::string_view path_name);

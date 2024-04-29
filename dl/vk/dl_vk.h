@@ -96,7 +96,7 @@ constexpr size_t NUM_MAX_BONE_TRANS = 96;
 // 最大drawcall数（2d）
 constexpr size_t NUM_MAX_DRAW_CALL_2D = 100;
 // 最大精灵数
-constexpr size_t NUM_MAX_2D_SPRITE = 202400;
+constexpr size_t NUM_MAX_2D_SPRITE = 402400;
 // 单个drawcall索引数（2d）
 constexpr size_t NUM_2D_INDEX = 6 * NUM_MAX_2D_SPRITE;
 // 最大描述符数量，应该是dc * frame
