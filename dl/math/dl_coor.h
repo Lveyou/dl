@@ -91,6 +91,11 @@ public:
 	{
 		return _rootIndex;
 	}
+
+	~Coor()
+	{
+		assert(_rootIndex == -1);
+	}
 private:
 	Coor() :
 		_position{},

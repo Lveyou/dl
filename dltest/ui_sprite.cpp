@@ -97,7 +97,6 @@ UISprite::UISprite()
 
 UISprite::~UISprite()
 {
-	delete _coorTileMap;
 }
 
 void UISprite::Update()

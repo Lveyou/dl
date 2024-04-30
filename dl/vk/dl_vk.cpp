@@ -2600,6 +2600,8 @@ void VK::_delete_2d()
 {
 	for (auto& iter : _2d._allRootCoor)
 	{
+		if(iter)
+			iter->_rootIndex = -1;
 		delete iter;
 	}
 

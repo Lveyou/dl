@@ -17,7 +17,8 @@ namespace dl
 	}
 
 	Http::Http() :
-		_pathCACert{ "cacert.pem" }
+		_pathCACert{ "cacert.pem" },
+		_bShowResultLog{true}
 	{
 		curl_global_init(CURL_GLOBAL_ALL);
 	}
@@ -39,6 +40,7 @@ namespace dl
 		auto fn_check = [&](const char* str) {
 			if (c != CURLE_OK)
 			{
+				curl_easy_cleanup(curl);
 				dl::log_err("curl: {}失败: {}", str, (int)c);
 				return false;
 			}
@@ -146,6 +148,7 @@ namespace dl
 			return false;
 		if (code < 200 || code > 299)
 		{
+			curl_easy_cleanup(curl);
 			dl::log_err("curl 请求失败{}：{}", code, req.GetUrl());
 			return false;
 		}
@@ -154,33 +157,36 @@ namespace dl
 		if (header)
 			curl_slist_free_all(header);
 
-		std::string str_send;
-		std::string str_recv;
-		if (true)
+		if (_bShowResultLog)
 		{
-			Json::DisableLog l;
-			str_send = Json::Dump(req.GetDataSend());
-			str_recv = Json::Dump(req.GetDataRecv());
+			std::string str_send;
+			std::string str_recv;
+			if (true)
+			{
+				Json::DisableLog l;
+				str_send = Json::Dump(req.GetDataSend());
+				str_recv = Json::Dump(req.GetDataRecv());
+			}
+			else
+			{
+				str_send = dl::to_string(req.GetDataSend());
+				str_recv = dl::to_string(req.GetDataRecv());
+			}
+			std::string str_header;
+			for (auto& iter : req.GetHeader())
+			{
+				str_header += iter;
+				str_header += "\n";
+			}
+			if (!str_header.empty())
+				str_header.pop_back();
+			log_msg("---------------------curl请求完成--------------------\n"
+				"url：{}\n"
+				"send：{}\n"
+				"recv：{}\n"
+				"header: {}",
+				req.GetUrl(), str_send, str_recv, str_header);
 		}
-		else
-		{
-			str_send = dl::to_string(req.GetDataSend());
-			str_recv = dl::to_string(req.GetDataRecv());
-		}
-		std::string str_header;
-		for (auto& iter : req.GetHeader())
-		{
-			str_header += iter;
-			str_header += "\n";
-		}
-		if (!str_header.empty())
-			str_header.pop_back();
-		log_msg("---------------------curl请求完成--------------------\n"
-			"url：{}\n"
-			"send：{}\n"
-			"recv：{}\n"
-			"header: {}",
-			req.GetUrl(), str_send, str_recv, str_header);
 		return true;
 	}
 
