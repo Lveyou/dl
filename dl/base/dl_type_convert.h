@@ -142,6 +142,59 @@ constexpr std::array<PointU::value_type, N> toSizeDefault(const std::array<T, N>
 }
 
 /**
+* @brief 转换到Size，变长参数
+* @note 出现负数触发断言
+*/
+template<typename ...Args>
+constexpr std::array<SizeT::value_type, sizeof...(Args)> toSizeT(Args... args)
+{
+	CheckPositive(args...);
+	return toArray<SizeT::value_type>(args...);
+}
+template<typename T, size_t N>
+constexpr std::array<SizeT::value_type, N> toSizeT(const std::array<T, N>& a)
+{
+	std::array<SizeT::value_type, N> ret;
+	for (int i = 0; i < N; ++i)
+	{
+		assert(a[i] >= 0);
+		ret[i] = static_cast<SizeT::value_type>(a[i]);
+	}
+	return ret;
+}
+
+/**
+* @brief 转换到Size，出现负数时转为0
+*/
+template<typename T, size_t N>
+constexpr std::array<SizeT::value_type, N> toSizeTNeg2Zero(const std::array<T, N>& a)
+{
+	std::array<SizeT::value_type, N> ret;
+	for (int i = 0; i < N; ++i)
+	{
+		if (a[i] < 0)
+		{
+			ret[i] = 0;
+		}
+		else
+			ret[i] = static_cast<Size::value_type>(a[i]);
+	}
+	return ret;
+}
+
+/**
+* @brief 有符号转无符号，直接转换，负数会直接转为大正数
+*/
+template<typename T, size_t N>
+constexpr std::array<SizeT::value_type, N> toSizeTDefault(const std::array<T, N>& a)
+{
+	std::array<SizeT::value_type, N> ret;
+	for (int i = 0; i < N; ++i)
+		ret[i] = static_cast<SizeT::value_type>(a[i]);
+	return ret;
+}
+
+/**
 * @brief 长度+M
 */
 template<size_t M = 1, typename T, size_t N>

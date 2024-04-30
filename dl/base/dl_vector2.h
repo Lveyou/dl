@@ -39,7 +39,7 @@ public:
 	/**
 	* @brief 以指定大小构造
 	*/
-	Vector2(const SizeT& size)
+	Vector2(const Size& size)
 	{
 		_init(size);
 	}
@@ -47,7 +47,7 @@ public:
 	/**
 	* @brief 以指定大小构造，并传入指针赋值初始化
 	*/
-	Vector2(const SizeT& size, const T* p)
+	Vector2(const Size& size, const T* p)
 	{
 		_init(size);
 
@@ -69,7 +69,7 @@ public:
 	* @brief 调整为指定大小
 	* @note 保留原有值 todo
 	*/
-	void Resize(const SizeT& size)
+	void Resize(const Size& size)
 	{
 		assert(_w == 0);
 		_init(size);
@@ -161,23 +161,23 @@ public:
 		return _data.data();
 	}
 
-	size_t GetWidth() const
+	unsigned GetWidth() const
 	{
 		return _w;
 	}
 
-	size_t GetHeight() const
+	unsigned GetHeight() const
 	{
-		return _ptrLine.size();
+		return (unsigned)_ptrLine.size();
 	}
 
-	SizeT GetSize() const
+	Size GetSize() const
 	{
 		return { GetWidth(), GetHeight() };
 	}
 	
 	// 由于标准库 size与 length等价，不使用length命令
-	size_t GetSizeMul() const
+	unsigned GetSizeMul() const
 	{
 		return GetWidth() * GetHeight();
 	}
@@ -194,16 +194,16 @@ public:
 	auto end()
 	{
 		return _data.end();
-	}
+	}	
 	// 顺时针旋转90度
 	static Vector2 RotateRightAngle1(const Vector2& v)
 	{
 		Vector2 ret;
 		ret.Resize({ v.GetHeight(), v.GetWidth() });
 
-		for (size_t j = 0; j < v.GetHeight(); ++j)
+		for (unsigned j = 0; j < v.GetHeight(); ++j)
 		{
-			for (size_t i = 0; i < v.GetWidth(); ++i)
+			for (unsigned i = 0; i < v.GetWidth(); ++i)
 			{
 				ret[i][v.GetHeight() - j - 1] = v[j][i];
 			}
