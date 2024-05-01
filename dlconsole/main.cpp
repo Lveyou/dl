@@ -40,6 +40,7 @@ int main()
 		size_t i = 0;
 		while (i++ < 10)
 		{
+			log_info("客户端发送！");
 			client.Send(CreateBufferView("Hello dl!"));
 			std::this_thread::sleep_for(std::chrono::seconds(1));
 		}

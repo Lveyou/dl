@@ -76,15 +76,27 @@ public:
 	{
 		return _logFile;
 	}
-
-	//! 设置日志输出等级（大于自己不输出）
-	void SetLevelLimit(Level level) { _levelLimit = level; }
-	Level GetLevelLimit() { return _levelLimit; }
-
-	//! 检查等级是否被限制输出
+	/**
+	* @brief 设置日志输出等级
+	* @param[in] level 限制等级 大于自己不输出
+	* @note 必须调用PopLevelLimit出栈
+	*/
+	void PushLevelLimit(Level level)
+	{
+		_mutexLevel.lock();
+		_stackLevel.push(level);
+	}
+	void PopLevelLimit()
+	{ 
+		_stackLevel.pop();
+		_mutexLevel.unlock();
+	}
 	bool IsLevelLimit(Level level)
 	{
-		return level > _levelLimit;
+		_mutexLevel.lock();
+		bool ret = level > _stackLevel.top();
+		_mutexLevel.unlock();
+		return ret;
 	}
 
 	//! 检查等级是否可以弹窗（小于等于自己）
@@ -143,10 +155,11 @@ public:
 	}
 private:
 	std::stack<Setting> _stackSetting;
-	Level _levelLimit; // 限制等级
+	std::stack<Level> _stackLevel;
 	Level _levelMsgBox;// 弹窗等级
 	std::string _logFile;// 日志文件夹（为空时不生成）
 	std::recursive_mutex _mutexSetting;// 当前设置锁
+	std::recursive_mutex _mutexLevel; // level锁
 	std::mutex _mutexOutput; // 输出锁
 };
 extern LogSystem* g_log;
@@ -157,15 +170,12 @@ public:
 	//! 默认为最高等级，用于屏蔽消息输出
 	LogLimit(LogSystem::Level level = LogSystem::Level::DAMAGE)
 	{
-		_levelPre = g_log->GetLevelLimit();
-		g_log->SetLevelLimit(level);
+		g_log->PushLevelLimit(level);
 	}
 	~LogLimit()
 	{
-		g_log->SetLevelLimit(_levelPre);
+		g_log->PopLevelLimit();
 	}
-private:
-	LogSystem::Level _levelPre;
 };
 
 /**

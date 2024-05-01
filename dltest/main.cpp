@@ -35,6 +35,9 @@ void Test()
 		delete s;
 	}
 
+
+	Thread* t = g_thread->Create();
+
 	log("hello dl!");
 	log("中文");
 	constexpr Point a{ 100, 100 };

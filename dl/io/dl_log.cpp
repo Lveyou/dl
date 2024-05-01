@@ -334,10 +334,10 @@ void log_err0(const std::exception& e)
 #endif
 
 LogSystem::LogSystem() :
-	_levelLimit{ Level::PAUSE },
 	_levelMsgBox{ Level::ERR }
 {
 	_stackSetting.push({});
+	_stackLevel.push(Level::PAUSE);
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 	g_log_handle = GetStdHandle(STD_OUTPUT_HANDLE);
 #endif
