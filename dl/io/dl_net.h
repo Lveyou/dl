@@ -71,7 +71,7 @@ class Network
 public:
 	Network()
 	{
-		Debug();
+		//Debug();
 	}
 	/**
 	* @brief 返回主机名

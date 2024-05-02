@@ -25,7 +25,7 @@ void Test()
 {
 	String::TestSplit();
 
-	{
+	/*{
 		DB::Sqlite* s = DB::Sqlite::Create();
 		s->Open("test.db");
 		Vector2<std::string> vec = s->Exec("PRAGMA table_info(item);");
@@ -33,36 +33,36 @@ void Test()
 		Vector2<std::string> vec1 = s->Exec("SELECT * FROM item");
 		log_msg("{}", to_string(vec1));
 		delete s;
-	}
+	}*/
 
 
-	Thread* t = g_thread->Create();
+	//Thread* t = g_thread->Create();
 
-	log("hello dl!");
+	/*log("hello dl!");
 	log("中文");
 	constexpr Point a{ 100, 100 };
 	constexpr Point b{ 200, 200 };
 
 	constexpr Point c = a + b;
 
-	constexpr Point d = Every::Clamp(c, 120, 150);
+	constexpr Point d = Every::Clamp(c, 120, 150);*/
 
 	//log(to_string(d));
 
-	Http::Request req;
-	req.SetType(Http::Request::Type::GET);
-	req.SetUrl("https://api.ipify.org/?format=json");
-	if (g_http->SendRequest(req))
-	{
-		log_msg("{}", to_string(req.GetDataRecv()));
-	}
+	//Http::Request req;
+	//req.SetType(Http::Request::Type::GET);
+	//req.SetUrl("https://api.ipify.org/?format=json");
+	//if (g_http->SendRequest(req))
+	//{
+	//	log_msg("{}", to_string(req.GetDataRecv()));
+	//}
 
 
 	//Image* img1 = createImageWebp("man.webp");
 	//saveImage(img1, "image/man.png");
 	//delete img1;
 
-	Memory::TestLz4();
+	/*Memory::TestLz4();
 	Memory::TestZip();
 
 	FileXml xml;
@@ -70,7 +70,7 @@ void Test()
 
 	FileXmlElement ele = xml.GetChildElement({ "Marker", "Config" });
 	const XMLAttribute* attr = ele.Get()->FindAttribute("name");
-	log_msg("{}", attr->Value());
+	log_msg("{}", attr->Value());*/
 
 	/*FileIni ini;
 	ini.Open("test.ini");

@@ -37,6 +37,18 @@
 namespace dl
 {
 
+
+// unordered_map支持 string_view
+struct string_hash
+{
+	using hash_type = std::hash<std::string_view>;
+	using is_transparent = void;
+
+	std::size_t operator()(const char* str) const { return hash_type{}(str); }
+	std::size_t operator()(std::string_view str) const { return hash_type{}(str); }
+	std::size_t operator()(std::string const& str) const { return hash_type{}(str); }
+};
+
 //-----------------------------字符串连接-------------------
 inline std::string& operator+=(std::string& a, std::string_view b)
 {

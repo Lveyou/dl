@@ -30,7 +30,7 @@ class UIMain : public UI::Scene
 public:
 	UIMain()
 	{
-		_panel = g_ui->CreatePanel();
+		_panel = CreatePanel("root");
 		_panel->SetAutoRun(false);
 		_panel->SetPosScale({ 0.5f, 0.1f });
 		_panel->SetLocator("main");

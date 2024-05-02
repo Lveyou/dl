@@ -94,6 +94,7 @@ void Engine::Init()
 	g_net = _param._useNet ? new Network : nullptr;
 	g_action = _param._useAction ? new ActionManager : nullptr;
 	g_http = _param._useHttp ? new Http : nullptr;
+	g_lang = _param._useLanguage ? new Language : nullptr;
 }
 #ifndef DL_DISABLE_AUDIO
 void ReleaseAudio()
@@ -107,6 +108,7 @@ void Engine::Release()
 #ifndef DL_DISABLE_AUDIO
 	MemoryPool::GetPoolList<Sound>().SetCallbackDelete(ReleaseAudio);
 #endif
+	delete g_lang;
 	delete g_http;
 	delete g_action;
 	delete g_net;
