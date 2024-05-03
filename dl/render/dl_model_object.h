@@ -57,10 +57,6 @@ struct ModelObjectSub
 {
 	ModelTriangleRange _range;
 	size_t _indexMaterial;//材质下标，-1代表没有
-
-	ModelObjectSub() :
-		_indexMaterial{ (size_t)-1 }
-	{}
 };
 
 //一个文件会有多个ModelObject，一个ModelObject根据材质分为多个ModelSub

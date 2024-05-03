@@ -18,6 +18,8 @@
 #define TINYOBJLOADER_IMPLEMENTATION
 #include <tiny_obj_loader.h>
 
+#include "io/dl_json.h"
+
 namespace dl
 {
 	struct equal_idx
@@ -72,7 +74,7 @@ public:
 		log_info("开始加载obj文件：{}，{}", filename, basepath);
 
 		tinyobj::attrib_t attrib; // 所有的数据放在这里
-		std::vector<tinyobj::shape_t> shapes;//子模型
+		std::vector<tinyobj::shape_t> shapes;// 子模型
 		std::vector<tinyobj::material_t> materials;
 
 		std::string warn;
@@ -81,7 +83,7 @@ public:
 		bool b_read = tinyobj::LoadObj(&attrib, &shapes, &materials, &warn, &err, filename,
 			basepath, triangulate);
 
-		//打印错误
+		// 打印错误
 		if (!warn.empty())
 			log_warn("{}", warn);
 
@@ -99,7 +101,23 @@ public:
 		log_info("子模型数：{}", shapes.size());
 		log_info("材质数：{}", materials.size());
 
-		//obj只有一个ModelObject
+		// 读取配置
+		bool is_axis_up_z = false;
+		{
+			Json::DisableLog l;
+			json j = Json::Parse(String::ReplaceExtension(path_name, "json"));
+			if (!j.is_null())
+			{
+				std::string str;
+				if (Json::Get(j, "axis_up", str))
+				{
+					if (str == "z")
+						is_axis_up_z = true;
+				}
+			}
+		}
+
+		// obj只有一个ModelObject
 		std::vector<ModelObject*> ret;
 		ModelObject* model_object = new ModelObject;
 		std::vector<Vertex>& mo_vertices = model_object->_allVertex;
@@ -114,7 +132,7 @@ public:
 			tinyobj::material_t m = materials[i];
 			log_info("材质：{}，{}", i, m.name);
 
-			ModelObjectMaterial& material = model_object->_allMaterial[i];
+			ModelObjectMaterial& material = mo_material[i];
 			material._materialName = m.name;
 
 			material._material._diffuseAlbedo = { m.diffuse[0], m.diffuse[1], m.diffuse[2], 1.0f };
@@ -123,18 +141,17 @@ public:
 
 			if (!m.diffuse_texname.empty())
 				material._pathTexDiffuse = str_base + m.diffuse_texname;
-			if (!m.normal_texname.empty())//注意这里凹凸贴图（bump_texname）更常见
+			if (!m.normal_texname.empty())// 注意这里凹凸贴图（bump_texname）更常见
 				material._pathTexNormal = str_base + m.normal_texname;
 		}
 
 		//------------------获取模型-------------------
-
-		//按 材质 放入面的顶点
+		// 按 材质 放入面的顶点
 		std::vector<std::vector<tinyobj::index_t>> all_sub;
-		all_sub.resize(1 + materials.size());//0为默认
+		all_sub.resize(1 + materials.size());// 0为默认
 
 		for (size_t i = 0; i < shapes.size(); i++)
-		{//每一个子shape
+		{// 每一个子shape
 			tinyobj::shape_t& shape = shapes[i];
 			size_t num_index = shape.mesh.indices.size();
 			size_t num_face = shape.mesh.num_face_vertices.size();
@@ -148,20 +165,32 @@ public:
 			{
 				int index_mat = shape.mesh.material_ids[j];//每个面的材质
 				std::vector<tinyobj::index_t>& sub_idx = all_sub[1 + index_mat];
-				sub_idx.push_back(shape.mesh.indices[index_offset++]);
-				sub_idx.push_back(shape.mesh.indices[index_offset++]);
-				sub_idx.push_back(shape.mesh.indices[index_offset++]);
+				sub_idx.push_back(shape.mesh.indices[index_offset + 0]);
+				if (!is_axis_up_z)
+				{
+					sub_idx.push_back(shape.mesh.indices[index_offset + 1]);
+					sub_idx.push_back(shape.mesh.indices[index_offset + 2]);
+				}
+				else
+				{
+					sub_idx.push_back(shape.mesh.indices[index_offset + 2]);
+					sub_idx.push_back(shape.mesh.indices[index_offset + 1]);
+				}
+				index_offset += 3;
 			}
 		}
 		//生成子模型，并填入顶点
 		std::unordered_map<tinyobj::index_t, size_t, hash_idx, equal_idx>
 			uniqueVertices;//避免重复插入顶点
 		size_t i = 0;
+		size_t j = 0;
 		for (std::vector<tinyobj::index_t>& sub_idx : all_sub)
 		{
 			ModelObjectSub sub;
 			sub._range._offsetIndex = i;
 			sub._range._countTriangle = sub_idx.size() / 3;
+			sub._indexMaterial = j - 1;
+			++j;
 			model_object->_allSub.push_back(sub);
 
 			for (tinyobj::index_t& idx : sub_idx)
@@ -172,8 +201,16 @@ public:
 					Vertex v;
 					//v
 					v._pos[0] = attrib.vertices[idx.vertex_index * 3 + 0];
-					v._pos[1] = attrib.vertices[idx.vertex_index * 3 + 1];
-					v._pos[2] = attrib.vertices[idx.vertex_index * 3 + 2];
+					if (!is_axis_up_z)
+					{
+						v._pos[1] = attrib.vertices[idx.vertex_index * 3 + 1];
+						v._pos[2] = attrib.vertices[idx.vertex_index * 3 + 2];
+					}
+					else
+					{
+						v._pos[1] = attrib.vertices[idx.vertex_index * 3 + 2];
+						v._pos[2] = attrib.vertices[idx.vertex_index * 3 + 1];
+					}
 
 					// vt
 					v._uv[0] = attrib.texcoords[idx.texcoord_index * 2 + 0];
