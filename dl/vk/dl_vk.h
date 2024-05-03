@@ -1024,6 +1024,15 @@ public:
 		_delete_gfx();
 		_delete_2d();
 
+		// 3d
+		for (auto& iter : _allMulModel)
+		{
+			for (Model* model : iter)
+			{
+				DeleteModel(model);
+			}
+		}
+
 		vkDestroySampler(_device, _textureSampler, nullptr);
 		for (auto& iter : _allTexture3D)
 		{
@@ -1144,6 +1153,7 @@ private:
 	//index = _idPrimitive * NUM_MAX_FRAME_IN_FLIGHT + _currentFrame;
 	VK2D _2d;										//2d管线
 	VKGfx _gfx;										// gfx管线
+	std::vector<std::vector<Model*>> _allMulModel;// 3d可绘制实例
 
 	void _init(GLFWwindow* window)
 	{
@@ -1398,6 +1408,16 @@ public:
 	}
 
 	Coor* GetRootCoor(size_t index);
+
+	size_t GetMulModelSize() { return _allMulModel.size(); }
+	std::vector<Model*>& GetMulModel(size_t i)
+	{
+		return _allMulModel[i];
+	}
+	void AddMulModel(std::vector<Model*>& vec)
+	{
+		_allMulModel.push_back(vec);
+	}
 };
 
 extern VK* g_vk;

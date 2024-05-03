@@ -212,6 +212,11 @@ include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)
 # sqlite
 include_directories(${CMAKE_SOURCE_DIR}/third/sqlite)
 
+# tinyobjloader
+include_directories(${CMAKE_SOURCE_DIR}/third/tinyobjloader)
+# tinygltf
+include_directories(${CMAKE_SOURCE_DIR}/third/tinygltf)
+
 if (CMAKE_SYSTEM_NAME MATCHES "Android")
 	find_library(log-lib log)
 	target_link_libraries(${PROJECT_NAME} PRIVATE

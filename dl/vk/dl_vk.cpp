@@ -1046,16 +1046,15 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	scissor.extent = _extentSwapChain;
 	vkCmdSetScissor(command_buffer, 0, 1, &scissor);
 
-
-	//FactoryImp* imp = g_factory->GetImp();
-	////3d
-	//for (std::vector<Model*>& mul : imp->_allMulModel)
-	//{
-	//	for (Model* model : mul)
-	//	{
-	//		RenderModel(command_buffer, model);
-	//	}
-	//}
+	//--------------------------------3d---------------------------------------
+	//3d
+	for (std::vector<Model*>& mul : _allMulModel)
+	{
+		for (Model* model : mul)
+		{
+			RenderModel(command_buffer, model);
+		}
+	}
 	_curPushConstant = 1;
 	//--------------------------------2d---------------------------------------
 	// 单个dc

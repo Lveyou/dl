@@ -40,7 +40,6 @@ public:
 	BoneAnimation* _create_model_bone_animation(std::string_view name);
 
 	std::unordered_map<std::string, std::size_t> _mapName2Model;//模型名字 -> id
-	std::vector<std::vector<Model*>> _allMulModel;//可绘制实例
 	ModelCache _modelCache;//模型缓存信息
 
 	//---------------------------Sprite----------------------------

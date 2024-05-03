@@ -14,15 +14,16 @@
 #include <dl_ui.h>
 #include <tool/dl_tool_debug_info.h>
 #include <tool/dl_tool_ruler.h>
+#include <math/dl_align.h>
 
 #include "ui_def.h"
 #include "ui_gfx.h"
 #include "ui_gui.h"
 #include "ui_text.h"
 #include "ui_sprite.h"
+#include "ui_actor.h"
 #include "ui_audio.h"
 #include "ui_crypto.h"
-#include "math/dl_align.h"
 using namespace dl;
 
 class UIMain : public UI::Scene
@@ -44,7 +45,7 @@ public:
 		_panel->AddCpt(createComponents());
 
 		std::array menu = {
-			"gfx", "sprite", "text", "gui", "audio", "crypto"
+			"gfx", "sprite", "actor", "text", "gui", "audio", "crypto"
 		};
 		for(auto& iter : menu)
 		{
@@ -134,6 +135,12 @@ private:
 			_uiInfo._txtTitle->SetString("Sprite 2d绘图");
 			_uiInfo._txtInfo->SetString("2d图形绘制");
 			g_scene->Add("child", new UISprite);
+		}
+		else if (_selectName == "actor")
+		{
+			_uiInfo._txtTitle->SetString("Actor 3d绘图");
+			_uiInfo._txtInfo->SetString("3d图形绘制 按tab操作相机");
+			g_scene->Add("child", new UIActor);
 		}
 		else if (_selectName == "text")
 		{

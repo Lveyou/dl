@@ -125,10 +125,13 @@ void Test()
 	//g_script->Test();
 	/*std::string str = File::GetString("script/test.txt");
 	g_script->Call(str);*/
+
+	
 }
 
 void Init()
 {
+	g_factory->LoadModel("viking_room.obj", "room");
 	g_ui->SetStandardSize({ 800, 600 });
 	g_ui->RegisterAll("ui/");
 	g_scene->Add("main", new UIMain);
@@ -171,7 +174,7 @@ int Main()
 	g_log->SetLogFile("log/");
 	Test();
 
-	g_factory->SetPath("image/", "", "binary/", "temp/");
+	g_factory->SetPath("image/", "model/", "binary/", "temp/");
 	g_audio->Init("sound/config.json");
 	g_time->SetFPS(60);
 	g_system->SetFuncInit(Init);
