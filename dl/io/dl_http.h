@@ -108,6 +108,7 @@ public:
 	{
 		_pathCACert = str;
 	}
+	void SetShowResultLog(bool show) { _bShowResultLog = show; }
 	// 辅助解析类
 	struct RecvData
 	{
@@ -145,6 +146,7 @@ public:
 	};
 private:
 	std::string _pathCACert; // 证书路径
+	bool _bShowResultLog;
 };
 extern Http* g_http;
 }

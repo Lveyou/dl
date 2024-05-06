@@ -15,6 +15,7 @@
 #include <iostream>
 #include <stack>
 #include <array>
+#include <mutex>
 
 #include "system/dl_platform.h"
 
@@ -57,29 +58,45 @@ public:
 	LogSystem();
 
 	//! 返回当前设置
-	Setting& GetSetting()
+	const Setting& GetSetting()
 	{
-		return _stackSetting.top();
+		_mutexSetting.lock();
+		Setting& ret = _stackSetting.top();
+		_mutexSetting.unlock();
+		return ret;
 	}
 	/**
-	* @brief 设置日志文件路径
+	* @brief 设置日志文件路径（非线程安全）
 	* @param[in] path 日志文件夹（为空时不生成）
 	* @param[in] name 日志名（为空时自动取名）
+	* @note 请在Engine::Init后 调用一次
 	*/
 	void SetLogFile(std::string_view path, std::string_view name = {});
 	std::string GetLogFile()
 	{
 		return _logFile;
 	}
-
-	//! 设置日志输出等级（大于自己不输出）
-	void SetLevelLimit(Level level) { _levelLimit = level; }
-	Level GetLevelLimit() { return _levelLimit; }
-
-	//! 检查等级是否被限制输出
+	/**
+	* @brief 设置日志输出等级
+	* @param[in] level 限制等级 大于自己不输出
+	* @note 必须调用PopLevelLimit出栈
+	*/
+	void PushLevelLimit(Level level)
+	{
+		_mutexLevel.lock();
+		_stackLevel.push(level);
+	}
+	void PopLevelLimit()
+	{ 
+		_stackLevel.pop();
+		_mutexLevel.unlock();
+	}
 	bool IsLevelLimit(Level level)
 	{
-		return level > _levelLimit;
+		_mutexLevel.lock();
+		bool ret = level > _stackLevel.top();
+		_mutexLevel.unlock();
+		return ret;
 	}
 
 	//! 检查等级是否可以弹窗（小于等于自己）
@@ -93,25 +110,38 @@ public:
 		_levelMsgBox = level;
 	}
 
-	//! 入栈设置
+	
+	/**
+	* @brief 入栈设置
+	* @param[in] setting 设置
+	* @note 必须调用Pop出栈设置
+	*/
 	void Push(const Setting& setting)
 	{
+		_mutexSetting.lock();
 		_stackSetting.push(setting);
 	}
 
-	//! 入栈设置
+	/**
+	* @brief 入栈设置
+	* @param[in] level 等级
+	* @note 必须调用Pop出栈设置
+	*/
 	void PushLevel(Level level)
 	{
 		Setting setting = GetSetting();
 		setting._level = level;
-		_stackSetting.push(setting);
+		Push(setting);
 	}
 
 	//! 出栈设置
 	void Pop()
 	{
 		_stackSetting.pop();
+		_mutexSetting.unlock();
 	}
+
+	std::mutex& GetMutex() { return _mutexOutput; }
 
 	/**
 	* @brief 日志等级转字符串
@@ -125,9 +155,12 @@ public:
 	}
 private:
 	std::stack<Setting> _stackSetting;
-	Level _levelLimit; // 限制等级
+	std::stack<Level> _stackLevel;
 	Level _levelMsgBox;// 弹窗等级
 	std::string _logFile;// 日志文件夹（为空时不生成）
+	std::recursive_mutex _mutexSetting;// 当前设置锁
+	std::recursive_mutex _mutexLevel; // level锁
+	std::mutex _mutexOutput; // 输出锁
 };
 extern LogSystem* g_log;
 
@@ -137,15 +170,12 @@ public:
 	//! 默认为最高等级，用于屏蔽消息输出
 	LogLimit(LogSystem::Level level = LogSystem::Level::DAMAGE)
 	{
-		_levelPre = g_log->GetLevelLimit();
-		g_log->SetLevelLimit(level);
+		g_log->PushLevelLimit(level);
 	}
 	~LogLimit()
 	{
-		g_log->SetLevelLimit(_levelPre);
+		g_log->PopLevelLimit();
 	}
-private:
-	LogSystem::Level _levelPre;
 };
 
 /**
@@ -153,7 +183,8 @@ private:
 */
 inline void log_easy(std::string_view str)
 {
-	std::cout << str << std::endl;
+	printf(str.data()); // printf线程安全
+	//std::cout << str << std::endl;
 }
 
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)

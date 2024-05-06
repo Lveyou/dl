@@ -164,9 +164,10 @@ public:
 	* @brief 注册一个精灵（动态）
 	* @param[in] name 命名
 	* @param[in] img 图像
+	* @param[in] anchor 锚点
 	* @note 注意，此操作是非常慢的
 	*/
-	bool RegisterSprite(std::string_view name, Image* img);
+	bool RegisterSprite(std::string_view name, Image* img, const Point& anchor = {});
 	/**
 	* @brief 检测精灵是否存在
 	*/
@@ -201,6 +202,10 @@ public:
 	{
 		return GetSpriteTexSize(spr->GetID());
 	}
+	/**
+	* @brief 返回精灵的名字
+	*/
+	std::string GetSpriteName(const SpriteID& spr_id);
 
 	//------------------------Font--------------------------
 	/**
@@ -276,6 +281,12 @@ public:
 			ret->SetString(txt->GetString());
 		return ret;
 	}
+	/**
+	* @brief 返回根坐标系 
+	* @param[in] i 下标 0作为2d全局使用
+	* @retval 不需要用户手动释放，失败返回空
+	*/
+	Coor* GetRootCoor(size_t i);
 	//----------------------Color-----------------------------
 	/**
 	* @brief 添加一个颜色

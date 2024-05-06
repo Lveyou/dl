@@ -247,7 +247,13 @@ std::string GetFilePath(std::string_view path_name);
 * @brief 返回绝对路径
 * @param[in] path_name
 */
-std::string GetPathAbsolute(std::string_view path_name);
+std::string GetAbsolute(std::string_view path_name);
+/**
+* @brief 返回相对路径
+* @param[in] path_name
+* @param[in] path_base
+*/
+std::string GetRelative(std::string_view path_name, std::string_view path_base);
 
 /**
 * @brief 创建目录

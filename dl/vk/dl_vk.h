@@ -96,7 +96,7 @@ constexpr size_t NUM_MAX_BONE_TRANS = 96;
 // 最大drawcall数（2d）
 constexpr size_t NUM_MAX_DRAW_CALL_2D = 100;
 // 最大精灵数
-constexpr size_t NUM_MAX_2D_SPRITE = 102400;
+constexpr size_t NUM_MAX_2D_SPRITE = 402400;
 // 单个drawcall索引数（2d）
 constexpr size_t NUM_2D_INDEX = 6 * NUM_MAX_2D_SPRITE;
 // 最大描述符数量，应该是dc * frame
@@ -244,29 +244,30 @@ public:
 		{
 			alignas(16) Matrix4 _model;
 		};
-		VkPipelineLayout _pipelineLayout;				//管线布局
-		VkPipeline _graphicsPipeline;					//图形管线
-		VkPipeline _graphicsPipelineTrans;				//图形管线（alpha混合）
-		VkDescriptorSetLayout _descriptorSetLayout;		//描述符集合布局
-		std::vector<VkBuffer> _uniformBuffers;				//统一缓冲
-		std::vector<VkDeviceMemory> _uniformBuffersMemory;	//统一缓冲内存
-		VkDescriptorPool _descriptorPool;				//描述符池
-		std::vector<VkDescriptorSet> _descriptorSets;		//所有描述符集
-		VkBuffer _indexBuffer;							//索引缓冲（注意是32位）
-		VkDeviceMemory _indexBufferMemory;				//索引缓冲内存
-		VkSampler _textureSampler;						//纹理采样器
-		std::array<CBO, NUM_MAX_ROOT_COOR> _allCBO;			//常量缓冲
-		size_t _curPushConstant;						//当前使用 常量缓冲 下标
-		Matrix4 _mat2D;								//2d世界坐标系
-		std::vector<Canvas*> _allCanvas;						//所有画布
-		RenderInfo2D _renderInfo;						//绘制信息
+		VkPipelineLayout _pipelineLayout;				//	管线布局
+		VkPipeline _graphicsPipeline;					//	图形管线
+		VkPipeline _graphicsPipelineTrans;				//	图形管线（alpha混合）
+		VkDescriptorSetLayout _descriptorSetLayout;		//	描述符集合布局
+		std::vector<VkBuffer> _uniformBuffers;				// 统一缓冲
+		std::vector<VkDeviceMemory> _uniformBuffersMemory;	// 统一缓冲内存
+		VkDescriptorPool _descriptorPool;				// 描述符池
+		std::vector<VkDescriptorSet> _descriptorSets;	// 所有描述符集
+		VkBuffer _indexBuffer;							// 索引缓冲（注意是32位）
+		VkDeviceMemory _indexBufferMemory;				// 索引缓冲内存
+		VkSampler _textureSampler;						// 纹理采样器
+		std::array<CBO, NUM_MAX_ROOT_COOR> _allCBO;		// 常量缓冲
+		size_t _curPushConstant;						// 当前使用 常量缓冲 下标
+		std::array<Coor*, NUM_MAX_ROOT_COOR> _allRootCoor;	// 所有根坐标系
+		Matrix4 _mat2D;									// 2d世界坐标系
+		std::vector<Canvas*> _allCanvas;				// 所有画布
+		RenderInfo2D _renderInfo;						// 绘制信息
 	};
 
 	struct VertexBuffer
 	{
-		VkBuffer _vertexBuffer;						//顶点缓冲（每帧改变）
-		VkDeviceMemory _vertexBufferMemory;			//顶点缓冲内存
-		VkDeviceSize _vertexBufferSize;				//顶点缓冲大小
+		VkBuffer _vertexBuffer;						// 顶点缓冲（每帧改变）
+		VkDeviceMemory _vertexBufferMemory;			// 顶点缓冲内存
+		VkDeviceSize _vertexBufferSize;				// 顶点缓冲大小
 
 		VertexGfx* _vertex;
 		std::size_t _index;
@@ -1023,6 +1024,15 @@ public:
 		_delete_gfx();
 		_delete_2d();
 
+		// 3d
+		for (auto& iter : _allMulModel)
+		{
+			for (Model* model : iter)
+			{
+				DeleteModel(model);
+			}
+		}
+
 		vkDestroySampler(_device, _textureSampler, nullptr);
 		for (auto& iter : _allTexture3D)
 		{
@@ -1143,6 +1153,7 @@ private:
 	//index = _idPrimitive * NUM_MAX_FRAME_IN_FLIGHT + _currentFrame;
 	VK2D _2d;										//2d管线
 	VKGfx _gfx;										// gfx管线
+	std::vector<std::vector<Model*>> _allMulModel;// 3d可绘制实例
 
 	void _init(GLFWwindow* window)
 	{
@@ -1394,6 +1405,18 @@ public:
 		vb._vertex[vb._index++] = v0;
 		vb._vertex[vb._index++] = v1;
 		vb._vertex[vb._index++] = v2;
+	}
+
+	Coor* GetRootCoor(size_t index);
+
+	size_t GetMulModelSize() { return _allMulModel.size(); }
+	std::vector<Model*>& GetMulModel(size_t i)
+	{
+		return _allMulModel[i];
+	}
+	void AddMulModel(std::vector<Model*>& vec)
+	{
+		_allMulModel.push_back(vec);
 	}
 };
 

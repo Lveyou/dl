@@ -106,7 +106,7 @@ void Panel::Add(std::string_view json_path)
 		if (ele_type == ElementType::BUTTON)
 		{
 			ButtonSprite* btn = g_ui->CreateButtonSprite(vec_type[1]);
-			btn->SetString(lang(str));
+			btn->SetString(lang_auto(str));
 			Add(btn);
 		}
 
@@ -163,7 +163,7 @@ void Panel::Update()
 	if (_bNeedRefreshPos)
 	{
 		_bNeedRefreshPos = false;
-		_refresh_pos(_node->GetParent()->GetValue()->GetSize());
+		_refresh_pos(GetParent()->GetSize());
 	}
 	for (Components* cpt : _allEle)
 	{
@@ -226,6 +226,13 @@ void Panel::_refresh_pos(const Size& size)
 {
 	assert(_bAutoCoor);
 	_coor->SetPosition(_posPixel + _posScale * toPosition(size));
+
+	for (auto& iter : _node->GetChild())
+	{
+		Panel* child = iter->GetValue();
+		if (child->_bAutoCoor)
+			child->_refresh_pos(GetSize());
+	}
 }
 
 void Panel::_update_child()

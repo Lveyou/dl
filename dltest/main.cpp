@@ -25,7 +25,7 @@ void Test()
 {
 	String::TestSplit();
 
-	{
+	/*{
 		DB::Sqlite* s = DB::Sqlite::Create();
 		s->Open("test.db");
 		Vector2<std::string> vec = s->Exec("PRAGMA table_info(item);");
@@ -33,33 +33,36 @@ void Test()
 		Vector2<std::string> vec1 = s->Exec("SELECT * FROM item");
 		log_msg("{}", to_string(vec1));
 		delete s;
-	}
+	}*/
 
-	log("hello dl!");
+
+	//Thread* t = g_thread->Create();
+
+	/*log("hello dl!");
 	log("中文");
 	constexpr Point a{ 100, 100 };
 	constexpr Point b{ 200, 200 };
 
 	constexpr Point c = a + b;
 
-	constexpr Point d = Every::Clamp(c, 120, 150);
+	constexpr Point d = Every::Clamp(c, 120, 150);*/
 
 	//log(to_string(d));
 
-	Http::Request req;
-	req.SetType(Http::Request::Type::GET);
-	req.SetUrl("https://api.ipify.org/?format=json");
-	if (g_http->SendRequest(req))
-	{
-		log_msg("{}", to_string(req.GetDataRecv()));
-	}
+	//Http::Request req;
+	//req.SetType(Http::Request::Type::GET);
+	//req.SetUrl("https://api.ipify.org/?format=json");
+	//if (g_http->SendRequest(req))
+	//{
+	//	log_msg("{}", to_string(req.GetDataRecv()));
+	//}
 
 
 	//Image* img1 = createImageWebp("man.webp");
 	//saveImage(img1, "image/man.png");
 	//delete img1;
 
-	Memory::TestLz4();
+	/*Memory::TestLz4();
 	Memory::TestZip();
 
 	FileXml xml;
@@ -67,9 +70,9 @@ void Test()
 
 	FileXmlElement ele = xml.GetChildElement({ "Marker", "Config" });
 	const XMLAttribute* attr = ele.Get()->FindAttribute("name");
-	log_msg("{}", attr->Value());
+	log_msg("{}", attr->Value());*/
 
-	FileIni ini;
+	/*FileIni ini;
 	ini.Open("test.ini");
 
 	FileIniSection& xiba = ini.GetSection("");
@@ -77,7 +80,7 @@ void Test()
 	xiba.Del("g_y");
 	xiba.Add("xuzhongshan", "sb");
 	xiba.Set("xuzhongshan", "naocan");
-	ini.Save("test_out.ini");
+	ini.Save("test_out.ini");*/
 	//
 	/*File::CreateFolder(File::PathStorage() + "image/");
 	Image* img = createImageSvg("vulkan-logo.svg", { 400, 200 });
@@ -99,11 +102,11 @@ void Test()
 	base->spr9 = Sprite9::Create("bg0");*/
 
 	// xlsx
-	Vector2<std::string> vec2;
+	/*Vector2<std::string> vec2;
 	FileXlsx::Read("test.xlsx", vec2);
 
 	s = CodeWriter::Create(vec2);
-	s->Output("out_code.h");
+	s->Output("out_code.h");*/
 
 	/*std::vector<std::string> vec_str = String::FormatString2(vec2);
 	std::string str;
@@ -122,10 +125,13 @@ void Test()
 	//g_script->Test();
 	/*std::string str = File::GetString("script/test.txt");
 	g_script->Call(str);*/
+
+	
 }
 
 void Init()
 {
+	g_factory->LoadModel("viking_room.obj", "room");
 	g_ui->SetStandardSize({ 800, 600 });
 	g_ui->RegisterAll("ui/");
 	g_scene->Add("main", new UIMain);
@@ -168,7 +174,7 @@ int Main()
 	g_log->SetLogFile("log/");
 	Test();
 
-	g_factory->SetPath("image/", "", "binary/", "temp/");
+	g_factory->SetPath("image/", "model/", "binary/", "temp/");
 	g_audio->Init("sound/config.json");
 	g_time->SetFPS(60);
 	g_system->SetFuncInit(Init);

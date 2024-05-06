@@ -38,7 +38,7 @@ size_t FirstIndex(const T& container, const V& v)
 * @note 失败返回 -1, -1
 */
 template<typename T, typename V>
-Index2 FirstIndex(const Vector2<T>& container, const V& v)
+SizeT FirstIndex(const Vector2<T>& container, const V& v)
 {
 	for (size_t j = 0; j < container.GetHeight(); ++j)
 	{

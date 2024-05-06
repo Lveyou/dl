@@ -26,6 +26,7 @@ namespace dl
 class Coor
 {
 	friend class Factory;
+	friend class VK;
 public:
 	static Coor* Create(Coor* parent = nullptr);
 
@@ -84,11 +85,16 @@ public:
 
 	/**
 	* @brief 获取它的根坐标系id
-	* @retval 返回0则不是根坐标系
+	* @retval 返回-1则不是根坐标系
 	*/
-	size_t GetRootIndex()
+	int GetRootIndex()
 	{
 		return _rootIndex;
+	}
+
+	~Coor()
+	{
+		assert(_rootIndex == -1);
 	}
 private:
 	Coor() :
@@ -96,13 +102,13 @@ private:
 		_scale{1.0f, 1.0f},
 		_rotate{},
 		_parent{nullptr},
-		_rootIndex{0}
+		_rootIndex{-1}
 	{}
 	Position _position;
 	Position _scale;
 	Float _rotate;
-	Coor* _parent;//为nullptr时代表窗口坐标系
-	size_t _rootIndex;//非0说明为根坐标系，根坐标系parent必须为nullptr
+	Coor* _parent;		// 为nullptr时代表窗口坐标系
+	int _rootIndex;	// 非-1是根坐标系，根坐标系parent必须为nullptr
 };
 
 }

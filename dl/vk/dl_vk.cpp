@@ -1046,16 +1046,15 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	scissor.extent = _extentSwapChain;
 	vkCmdSetScissor(command_buffer, 0, 1, &scissor);
 
-
-	//FactoryImp* imp = g_factory->GetImp();
-	////3d
-	//for (std::vector<Model*>& mul : imp->_allMulModel)
-	//{
-	//	for (Model* model : mul)
-	//	{
-	//		RenderModel(command_buffer, model);
-	//	}
-	//}
+	//--------------------------------3d---------------------------------------
+	//3d
+	for (std::vector<Model*>& mul : _allMulModel)
+	{
+		for (Model* model : mul)
+		{
+			RenderModel(command_buffer, model);
+		}
+	}
 	_curPushConstant = 1;
 	//--------------------------------2d---------------------------------------
 	// 单个dc
@@ -2584,10 +2583,27 @@ void VK::_create_2d()
 		log_err0("分配2d描述符集失败！");
 		return;
 	}
+
+	//
+	for (auto& iter : _2d._allRootCoor)
+	{
+		iter = nullptr;
+	}
+	for (auto& iter : _2d._allCBO)
+	{
+		iter._model.Identity();
+	}
 }
 
 void VK::_delete_2d()
 {
+	for (auto& iter : _2d._allRootCoor)
+	{
+		if(iter)
+			iter->_rootIndex = -1;
+		delete iter;
+	}
+
 	vkDestroySampler(_device, _2d._textureSampler, nullptr);
 	for (auto& iter : _2d._allCanvas)
 	{
@@ -2608,6 +2624,21 @@ void VK::_delete_2d()
 	vkDestroyPipeline(_device, _2d._graphicsPipeline, nullptr);
 	vkDestroyPipeline(_device, _2d._graphicsPipelineTrans, nullptr);
 	vkDestroyPipelineLayout(_device, _2d._pipelineLayout, nullptr);
+}
+
+dl::Coor* VK::GetRootCoor(size_t index)
+{
+	if (index >= NUM_MAX_ROOT_COOR)
+		return nullptr;
+
+	Coor*& coor = _2d._allRootCoor[index];
+	if (coor == nullptr)
+	{
+		coor = Coor::Create();
+		coor->_rootIndex = index;
+	}
+
+	return coor;
 }
 
 void VK::_create_gfx()
@@ -3514,8 +3545,15 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 	//更新cbo
 	for (size_t i = 0; i < NUM_MAX_ROOT_COOR; ++i)
 	{
-		VK2D::CBO& cbo = _2d._allCBO[i];
-		cbo._model.Identity();
+		Coor* coor = _2d._allRootCoor[i];
+		if (coor)
+		{
+			VK2D::CBO& cbo = _2d._allCBO[i];
+			Matrix4 mat_t = Mat::CreateTranslation(toLonger(coor->GetPosition()));
+			Matrix4 mat_r = Mat::CreateRotation(Position3{0, 0, 1}, coor->GetRotate());
+			Matrix4 mat_s = Mat::CreateScaling(toLonger(coor->GetScale(), 1.0f));
+			cbo._model = mat_t * mat_s * mat_r;
+		}
 	}
 
 	//更新统一常量ubo

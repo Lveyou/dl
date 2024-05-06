@@ -5,9 +5,6 @@
 #include "render/dl_model_bone.h"
 #include "vk/dl_vk.h"
 #include "dl_physics.h"
-#include "dl_factory.h"
-#include "dl_factory_imp.h"
-
 
 namespace dl
 {
@@ -38,10 +35,8 @@ void Actor::Render()
 	}
 
 	//--------------------render-------------
-	FactoryImp* imp = g_factory->GetImp();
-
-	assert(_idModel < imp->_allMulModel.size());
-	std::vector<Model*>& mul_model = imp->_allMulModel[_idModel];
+	assert(_idModel < g_vk->GetMulModelSize());
+	std::vector<Model*>& mul_model = g_vk->GetMulModel(_idModel);
 
 	//ub骨骼id
 	size_t id_bone = _boneAnimation ? _boneAnimation->_id : -1;

@@ -26,6 +26,8 @@ public:
 		bool _usePhysics = true;
 		bool _useAudio = true;
 		bool _useScene = true;
+		bool _useHttp = true;
+		bool _useLanguage = true;
 	};
 	static void Init();
 	static void Release();

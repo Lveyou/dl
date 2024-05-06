@@ -194,6 +194,21 @@ public:
 	auto end()
 	{
 		return _data.end();
+	}	
+	// 顺时针旋转90度
+	static Vector2 RotateRightAngle1(const Vector2& v)
+	{
+		Vector2 ret;
+		ret.Resize({ v.GetHeight(), v.GetWidth() });
+
+		for (unsigned j = 0; j < v.GetHeight(); ++j)
+		{
+			for (unsigned i = 0; i < v.GetWidth(); ++i)
+			{
+				ret[i][v.GetHeight() - j - 1] = v[j][i];
+			}
+		}
+		return ret;
 	}
 private:
 	std::vector<T> _data;

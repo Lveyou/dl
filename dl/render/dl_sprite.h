@@ -203,6 +203,10 @@ private:
 	float _z;
 	bool _ui;//影响isPickup，防止穿透
 	bool _bOwnCoor;//拥有coor，为真时析构会delete coor
+
+#ifndef NDEBUG
+	std::string _name;
+#endif // NDEBUG
 };
 
 using gcSprite = GC<Sprite>;

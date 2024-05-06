@@ -555,7 +555,7 @@ template<typename F>
 class finally
 {
 public:
-	finally(F && func) : _func(func) {}
+	finally(F&& func) : _func(func) {}
 	~finally() { _func(); }
 private:
 	F _func;

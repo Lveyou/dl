@@ -142,21 +142,78 @@ constexpr std::array<PointU::value_type, N> toSizeDefault(const std::array<T, N>
 }
 
 /**
-* @brief 长度+1
+* @brief 转换到Size，变长参数
+* @note 出现负数触发断言
 */
-template<typename T, size_t N>
-constexpr std::array<T, N + 1> toLonger(const std::array<T, N>& a, const T& v = {})
+template<typename ...Args>
+constexpr std::array<SizeT::value_type, sizeof...(Args)> toSizeT(Args... args)
 {
-	std::array<T, N + 1> ret;
+	CheckPositive(args...);
+	return toArray<SizeT::value_type>(args...);
+}
+template<typename T, size_t N>
+constexpr std::array<SizeT::value_type, N> toSizeT(const std::array<T, N>& a)
+{
+	std::array<SizeT::value_type, N> ret;
 	for (int i = 0; i < N; ++i)
-		ret[i] = a[i];
-	ret[N] = v;
+	{
+		assert(a[i] >= 0);
+		ret[i] = static_cast<SizeT::value_type>(a[i]);
+	}
 	return ret;
 }
-template<typename T>
-constexpr std::array<T, 2> toLonger(const T& v)
+
+/**
+* @brief 转换到Size，出现负数时转为0
+*/
+template<typename T, size_t N>
+constexpr std::array<SizeT::value_type, N> toSizeTNeg2Zero(const std::array<T, N>& a)
 {
-	return { v, v };
+	std::array<SizeT::value_type, N> ret;
+	for (int i = 0; i < N; ++i)
+	{
+		if (a[i] < 0)
+		{
+			ret[i] = 0;
+		}
+		else
+			ret[i] = static_cast<Size::value_type>(a[i]);
+	}
+	return ret;
+}
+
+/**
+* @brief 有符号转无符号，直接转换，负数会直接转为大正数
+*/
+template<typename T, size_t N>
+constexpr std::array<SizeT::value_type, N> toSizeTDefault(const std::array<T, N>& a)
+{
+	std::array<SizeT::value_type, N> ret;
+	for (int i = 0; i < N; ++i)
+		ret[i] = static_cast<SizeT::value_type>(a[i]);
+	return ret;
+}
+
+/**
+* @brief 长度+M
+*/
+template<size_t M = 1, typename T, size_t N>
+constexpr std::array<T, N + M> toLonger(const std::array<T, N>& a, const T& v = {})
+{
+	std::array<T, N + M> ret;
+	for (int i = 0; i < N; ++i)
+		ret[i] = a[i];
+	for (int i = N; i < N + M; ++i)
+		ret[i] = v;
+	return ret;
+}
+template<size_t M = 1, typename T>
+constexpr std::array<T, M + 1> toLonger(const T& v)
+{
+	std::array<T, M + 1> ret;
+	for (int i = 0; i < M + 1; ++i)
+		ret[i] =v;
+	return ret;
 }
 /**
 * @brief 长度-M

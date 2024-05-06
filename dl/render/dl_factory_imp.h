@@ -15,6 +15,7 @@
 #include "dl_model_cache.h"
 #include "math/dl_texture_pack.h"
 #include "dl_font.h"
+#include "dl_render_def.h"
 
 
 namespace dl{
@@ -39,7 +40,6 @@ public:
 	BoneAnimation* _create_model_bone_animation(std::string_view name);
 
 	std::unordered_map<std::string, std::size_t> _mapName2Model;//模型名字 -> id
-	std::vector<std::vector<Model*>> _allMulModel;//可绘制实例
 	ModelCache _modelCache;//模型缓存信息
 
 	//---------------------------Sprite----------------------------
@@ -64,6 +64,7 @@ public:
 		UV _uv[4];//计算出的uv
 		Color _color;//默认颜色
 		Point _anchor;//锚点
+		bool _bRightAngle;//是否顺时针旋转过（只影响uv）
 	};
 
 	SpriteID _idTrans;//半透明图像注册起始 id
@@ -78,7 +79,7 @@ public:
 	std::unordered_map<std::string, std::vector<SpriteID>> _mapName2SpriteID;
 
 	// 计算uv
-	void _rect_to_uv(const RectU& rect, UV* uv);
+	void _rect_to_uv(const RectU& rect, UV* uv, bool right_angle = false);
 
 	// 保存2d信息
 	void _save_sprite_info(std::string_view path_name);
@@ -112,7 +113,7 @@ public:
 	//CharInfo -> CharSprite
 	std::unordered_map<CharInfo, CharSprite, CharInfoHash> _hashCharImage;
 
-	using TexPack = TexturePack::Dynamic<2>;
+	using TexPack = TexturePack::Dynamic<SIZE_TEXTURE_PACK_DH>;
 	//动态纹理使用区域
 	std::vector<TexPack> _allTexPack;
 	std::vector<std::vector<RectU>> _allTexRect;

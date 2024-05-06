@@ -30,9 +30,9 @@ void Factory::LoadModel(std::string_view path_name, std::string_view name)
 		return;
 	}
 	//-------------------------判断从文件还是从缓存读取-----------------------
-	bool b_read_cache;//是否从缓存读取
-	bool b_exist = File::IsExist(path_name_real);//文件是否存在
-	ModelCache::Node* cache_node = _imp->_modelCache.Get(path_name_real);//缓存是否存在
+	bool b_read_cache;// 是否从缓存读取
+	bool b_exist = File::IsExist(path_name_real);// 文件是否存在
+	ModelCache::Node* cache_node = _imp->_modelCache.Get(path_name_real);// 缓存是否存在
 	if(!b_exist && !cache_node)
 	{//不存在
 		log_err("加载模型失败（文件不存在，并且没有缓存文件）：{}", path_name_real);
@@ -81,10 +81,14 @@ void Factory::LoadModel(std::string_view path_name, std::string_view name)
 			//记录model
 			mul_model.push_back(model);
 		}
-		assert(!mul_model.empty());
-		size_t id = _imp->_allMulModel.size();
+		if (mul_model.empty())
+		{
+			log_err("模型加载失败（从缓存，没有sub）：{}", res_name);
+			return;
+		}
+		size_t id = g_vk->GetMulModelSize();
 		_imp->_mapName2Model[res_name] = id;
-		_imp->_allMulModel.push_back(mul_model);
+		g_vk->AddMulModel(mul_model);
 	}
 	else
 	{//从文件加载
@@ -100,10 +104,14 @@ void Factory::LoadModel(std::string_view path_name, std::string_view name)
 			//记录model
 			mul_model.push_back(model);
 		}
-		assert(!mul_model.empty());
-		size_t id = _imp->_allMulModel.size();
+		if (mul_model.empty())
+		{
+			log_err("模型加载失败（从文件，没有sub）：{}", path_name_real);
+			return;
+		}
+		size_t id = g_vk->GetMulModelSize();
 		_imp->_mapName2Model[res_name] = id;
-		_imp->_allMulModel.push_back(mul_model);
+		g_vk->AddMulModel(mul_model);
 
 		//更新子模型
 		size_t i = 0;
@@ -170,7 +178,9 @@ gcSprite Factory::CreateSpriteDefault(const Color& col /*= ColorDef::WHITE*/)
 		spr->_col[i] = col;
 		spr->_uv[i] = spr_info->_uv[i];
 	}
-
+#ifndef NDEBUG
+	spr->_name = ":";
+#endif
 	return spr;
 }
 
@@ -188,12 +198,21 @@ gcSprite Factory::CreateSprite(const SpriteID& spr_id)
 
 	spr->SetColor(spr_info->_color);
 	spr->_id = spr_id;
-	spr->_quad = createQuad(Align::GetSize(spr_info->_rect), false)
+
+	// 如果旋转过
+	Size size = Align::GetSize(spr_info->_rect);
+	if (spr_info->_bRightAngle)
+		std::swap(size[0], size[1]);
+
+	spr->_quad = createQuad(size, false)
 		- toPosition(spr_info->_anchor);//偏移锚点
 	spr->_z = Z_DEFAULT;
 	for (int i = 0; i != 4; ++i)
 		spr->_uv[i] = spr_info->_uv[i];
 
+#ifndef NDEBUG
+	spr->_name = GetSpriteName(spr_id);
+#endif
 	return spr;
 }
 
@@ -219,7 +238,7 @@ gcSprite Factory::CreateSprite(std::string_view name, std::size_t index /*= 0*/)
 	return CreateSprite(spr_id);
 }
 
-bool Factory::RegisterSprite(std::string_view name, Image* img)
+bool Factory::RegisterSprite(std::string_view name, Image* img, const Point& anchor)
 {
 	if (!img)
 	{
@@ -237,11 +256,24 @@ bool Factory::RegisterSprite(std::string_view name, Image* img)
 	//
 	size_t id_tex;
 	size_t id_rect;
-	if (!_imp->_reg_image(img, SIZE_SPRITE_BORDER, id_tex, id_rect))
+
+	// 旋转精灵使w更大
+	bool right_angle = false;
 	{
-		log_err0("注册图像失败！");
-		return false;
+		Image img_r;
+		if (img->GetHeight() > img->GetWidth())
+		{
+			img_r = Image::RotateRightAngle1(*img);
+			img = &img_r;
+			right_angle = true;
+		}
+		if (!_imp->_reg_image(img, SIZE_SPRITE_BORDER, id_tex, id_rect))
+		{
+			log_err0("注册图像失败！");
+			return false;
+		}
 	}
+	
 
 	// 创建 sprite_id
 	std::vector<SpriteID>& vec_spr_id = _imp->_mapName2SpriteID[std::string{ name }];
@@ -255,9 +287,10 @@ bool Factory::RegisterSprite(std::string_view name, Image* img)
 
 	RectU rect = _imp->_get_rect(id_tex, id_rect);
 	info._rect = createRectU({}, Align::GetSize(rect));
-	_imp->_rect_to_uv(rect, info._uv);
-	info._anchor = {};
+	_imp->_rect_to_uv(rect, info._uv, right_angle);
+	info._anchor = anchor;
 	info._color = ColorDef::WHITE;
+	info._bRightAngle = right_angle;
 
 	return true;
 }
@@ -313,6 +346,22 @@ Size Factory::GetSpriteTexSize(const SpriteID &spr_id)
 	return Align::GetSize(spr_info->_rect);
 }
 
+
+std::string Factory::GetSpriteName(const SpriteID& spr_id)
+{
+	for (auto& iter : _imp->_mapName2SpriteID)
+	{
+		for (SpriteID& iter1 : iter.second)
+		{
+			if (iter1._tex == spr_id._tex
+				&& iter1._rect == spr_id._rect)
+			{
+				return iter.first;
+			}
+		}
+	}
+	return "error";
+}
 
 size_t Factory::LoadFont(std::string_view path_name)
 {
@@ -465,6 +514,11 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 	}
 
 	return char_spr._advance;
+}
+
+dl::Coor* Factory::GetRootCoor(size_t i)
+{
+	return g_vk->GetRootCoor(i);
 }
 
 void Factory::AddColor(std::string_view name, const Color& col)
@@ -632,24 +686,35 @@ void Factory::_init_defualt_res()
 		delete model_object;
 		assert(model);
 
-		size_t id = _imp->_allMulModel.size();
+		size_t id = g_vk->GetMulModelSize();
 		_imp->_mapName2Model[":"] = id;
-		_imp->_allMulModel.push_back({ model });
+		std::vector<Model*> vec_model{ model };
+		g_vk->AddMulModel(vec_model);
 	}
 }
 
 
-void FactoryImp::_rect_to_uv(const RectU& rect, UV* uv)
+void FactoryImp::_rect_to_uv(const RectU& rect, UV* uv, bool right_angle)
 {
 	using namespace Align;
 	Position4 ltrb;
 	for (int i = 0; i != 4; ++i)
 		ltrb[i] = rect[i] / (Float)SIZE_TEXTURE_2D;
 
-	uv[(size_t)Corner::LT] = GetLT(ltrb);
-	uv[(size_t)Corner::RT] = GetRT(ltrb);
-	uv[(size_t)Corner::LB] = GetLB(ltrb);
-	uv[(size_t)Corner::RB] = GetRB(ltrb);
+	if (!right_angle)
+	{
+		uv[(size_t)Corner::LT] = GetLT(ltrb);
+		uv[(size_t)Corner::RT] = GetRT(ltrb);
+		uv[(size_t)Corner::RB] = GetRB(ltrb);
+		uv[(size_t)Corner::LB] = GetLB(ltrb);
+	}
+	else
+	{
+		uv[(size_t)Corner::LT] = GetRT(ltrb);
+		uv[(size_t)Corner::RT] = GetRB(ltrb);
+		uv[(size_t)Corner::RB] = GetLB(ltrb);
+		uv[(size_t)Corner::LB] = GetLT(ltrb);
+	}
 
 	/*for (int i = 0; i != 4; ++i)
 		uv[i][1] = 1.0f - uv[i][1];*/
@@ -703,7 +768,7 @@ BoneAnimation* FactoryImp::_create_model_bone_animation(std::string_view name)
 		return 0;
 	}
 	//现在只有一个model
-	std::vector<Model*> mul_model = _allMulModel[iter->second];
+	std::vector<Model*>& mul_model = g_vk->GetMulModel(iter->second);
 	assert(mul_model.size() == 1);
 	Model* model = mul_model[0];
 	if (!model->_boneData)
@@ -885,6 +950,7 @@ void Factory::_load_sprite()
 		if (ifs.is_open())
 		{
 			json j = json::parse(ifs);
+			Json::DisableLog l;
 			Json::Get(j, "split", _paramSheet._split);//分割
 			Json::Get(j, "anchor", _paramSheet._anchor);//锚点
 			//子元素信息
@@ -1103,13 +1169,6 @@ Factory::Factory():
 
 Factory::~Factory()
 {
-	for (auto& iter : _imp->_allMulModel)
-	{
-		for (Model* model : iter)
-		{
-			g_vk->DeleteModel(model);
-		}
-	}
 	_save_cache();
 	delete _imp;
 }

@@ -19,28 +19,37 @@ namespace dl
 LogSystem* g_log = nullptr;
 std::ofstream g_logOfs;
 
-void Output(const std::string& str)
+void Output(std::string_view str)
 {
-	std::cout << str;
+	printf(str.data());
 
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 	OutputDebugStringW(CodeCvt::Utf8ToWideChar(str).c_str());
 #endif
 
+	std::mutex& m = g_log->GetMutex();
+	m.lock();
+	
 	if(g_logOfs.is_open())
-		g_logOfs << str;
+		g_logOfs.write(str.data(), str.size());
+
+	m.unlock();
 }
 
 void OutputEndl()
 {
-	std::cout << std::endl;
+	printf("\n");
 
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 	OutputDebugStringW(L"\n");
 #endif
+	std::mutex& m = g_log->GetMutex();
+	m.lock();
 
 	if (g_logOfs.is_open())
 		g_logOfs << '\n';
+
+	m.unlock();
 }
 
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
@@ -122,15 +131,18 @@ void SetColorBlank()
 void log_imp(std::string_view str, const std::source_location location)
 {
 	const LogSystem::Setting& setting = g_log->GetSetting();
+	std::mutex& m = g_log->GetMutex();
 	// 打开日志文件
 	std::string str_path = g_log->GetLogFile();
 	if (!str_path.empty())
 	{
+		m.lock();
 		g_logOfs = File::Set(str_path, false, true);
 		if (!g_logOfs.is_open())
 		{
 			log_easy(fmt::format("日志文件打开（写入）失败：{}", str_path));
 		}
+		m.unlock();
 	}
 
 	// 源码位置 vs双击定位 需要输出到最前面
@@ -322,10 +334,10 @@ void log_err0(const std::exception& e)
 #endif
 
 LogSystem::LogSystem() :
-	_levelLimit{ Level::PAUSE },
 	_levelMsgBox{ Level::ERR }
 {
 	_stackSetting.push({});
+	_stackLevel.push(Level::PAUSE);
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 	g_log_handle = GetStdHandle(STD_OUTPUT_HANDLE);
 #endif

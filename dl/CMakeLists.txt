@@ -97,12 +97,14 @@ if (NOT DL_DISABLE_RENDER)
 	endif()
 	# vulkan
 	if(CMAKE_CL_64)
-		find_package(Vulkan REQUIRED)
-		include_directories(${Vulkan_INCLUDE_DIRS})
-		target_link_libraries(${PROJECT_NAME} PRIVATE ${Vulkan_LIBRARIES})
+		#find_package(Vulkan REQUIRED)
+		#include_directories(${Vulkan_INCLUDE_0DIRS})
+		#target_link_libraries(${PROJECT_NAME} PRIVATE ${Vulkan_LIBRARIES})
+		include_directories(D:/VulkanSDK/1.3.268.0/Include)
+		target_link_libraries(${PROJECT_NAME} PRIVATE D:/VulkanSDK/1.3.268.0/Lib/vulkan-1.lib)
 	else()
-		include_directories(D:/VulkanSDK/1.3.250.0/Include)
-		target_link_libraries(${PROJECT_NAME} PRIVATE D:/VulkanSDK/1.3.250.0/Lib32/vulkan-1.lib)
+		include_directories(D:/VulkanSDK/1.3.268.0/Include)
+		target_link_libraries(${PROJECT_NAME} PRIVATE D:/VulkanSDK/1.3.268.0/Lib32/vulkan-1.lib)
 	endif()
 endif()
 
@@ -209,6 +211,11 @@ endif()
 include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)
 # sqlite
 include_directories(${CMAKE_SOURCE_DIR}/third/sqlite)
+
+# tinyobjloader
+include_directories(${CMAKE_SOURCE_DIR}/third/tinyobjloader)
+# tinygltf
+include_directories(${CMAKE_SOURCE_DIR}/third/tinygltf)
 
 if (CMAKE_SYSTEM_NAME MATCHES "Android")
 	find_library(log-lib log)

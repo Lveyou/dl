@@ -484,7 +484,7 @@ private:
 		}
 		delete _coor;
 	}
-	// 添加到 Scene时自动设置（初始值为地址）
+	// 添加到 Scene时自动设置
 	std::string _name;
 	std::vector<Components*> _allEle;// 子元素
 
@@ -522,6 +522,7 @@ private:
 
 	}
 
+	//! 更据父节点大小更新自己位置，并调用子元素更新
 	void _refresh_pos(const Size& size);
 
 	//! 更新大小

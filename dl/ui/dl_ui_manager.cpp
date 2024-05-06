@@ -518,6 +518,14 @@ void Manager::_resize()
 	_refresh_standard_size();
 
 	_resize_panel_root();
+
+	// 更新panel大小，和元素定位
+	auto fn = [&](Panel* p)
+		{
+			p->_refresh_size();
+		};
+	_allPanel.ForEach(fn);
+
 	// 根面板的所有子面板更新位置
 	for (auto* node : _panelRoot->_node->GetChild())
 	{
@@ -525,13 +533,7 @@ void Manager::_resize()
 		if(panel->_bAutoCoor)
 			panel->_refresh_pos(_panelRoot->GetSize());
 	}
-
-	// 和窗口大小相关
-	auto fn = [&](Panel* p)
-		{
-			p->_refresh_size();
-		};
-	_allPanel.ForEach(fn);
+	
 }
 
 void Manager::_update_pre()

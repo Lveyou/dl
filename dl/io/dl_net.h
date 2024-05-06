@@ -18,9 +18,14 @@
 
 namespace dl
 {
+	constexpr uint32_t NETWORK_MESSAGE_TAG = 0x1efe9722;
+
 	struct MsgHead
 	{
+		uint32_t _magic;
 		uint32_t _size;
+		uint32_t _check;
+		bool _compress;
 	};
 
 class ClientImp;
@@ -35,8 +40,9 @@ public:
 private:
 	ClientImp* _imp;
 	Thread* _t;
+	std::atomic_bool _bEnd;
 
-	std::atomic_bool _bListFree;// send队列空闲
+	std::mutex _mutexSend;// send队列锁
 	std::list<Buffer> _listSend;// send队列
 	std::list<Buffer> _listSendTemp;// 主线程send缓冲
 	static void _thread_run(void*);// 主循环
@@ -65,7 +71,7 @@ class Network
 public:
 	Network()
 	{
-		Debug();
+		//Debug();
 	}
 	/**
 	* @brief 返回主机名

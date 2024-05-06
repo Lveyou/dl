@@ -19,6 +19,9 @@ void Sprite::SetMode(const Position& size, Mode mode)
 	case Mode::STATIC:
 		_spr->SetQuad(createQuad(real_size, false));
 		break;
+	case Mode::FILL:
+		_spr->SetQuad(createQuad(real_size, false));
+		break;
 	case Mode::RATIO_W:
 		_spr->SetQuad(createQuad(real_size, false));
 		break;

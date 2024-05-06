@@ -172,6 +172,9 @@ public:
 			++i;
 		}
 	}
+	ModelObject() :
+		_boneData{ nullptr }
+	{}
 private:
 	std::vector<ModelObjectSub> _allSub;
 

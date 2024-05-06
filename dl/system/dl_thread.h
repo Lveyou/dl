@@ -96,13 +96,6 @@ public:
 	{}
 	~ThreadManager()
 	{
-		// 等待子线程结束
-		for (Thread* t : _allThread)
-		{
-			if (t->_t.joinable())
-				t->_t.join();
-			delete t;
-		}
 	}
 
 	void _remove_ref(Thread* t)

@@ -12,7 +12,7 @@ message("生成目标平台：${CMAKE_SYSTEM}")
 
 
 message("------------------dl option------------------")
-if(true)
+if(false)
     set(DL_DISABLE_RENDER true)
     set(DL_DISABLE_AUDIO true)
     set(DL_DISABLE_OPENSSL false)
@@ -123,6 +123,8 @@ message("------------------tinyxml2 xml格式库-----------")
 message("------------------openssl 库-----------")
 message("------------------curl 库-----------")
 message("------------------sqlite 数据库-----------")
+message("------------------tinyobjloader obj格式库-----------")
+message("------------------tinygltf gltf格式库-----------")
 
 message("------------------解析dl-----------------------")
 

@@ -37,6 +37,18 @@
 namespace dl
 {
 
+
+// unordered_map支持 string_view
+struct string_hash
+{
+	using hash_type = std::hash<std::string_view>;
+	using is_transparent = void;
+
+	std::size_t operator()(const char* str) const { return hash_type{}(str); }
+	std::size_t operator()(std::string_view str) const { return hash_type{}(str); }
+	std::size_t operator()(std::string const& str) const { return hash_type{}(str); }
+};
+
 //-----------------------------字符串连接-------------------
 inline std::string& operator+=(std::string& a, std::string_view b)
 {
@@ -170,10 +182,10 @@ inline bool getInt(std::string_view str, int& ret)
 * @brief 字符串 -> Point
 */
 template<std::size_t N>
-std::array<int, N> toPoint(std::string_view str)
+std::array<int, N> toPoint(std::string_view str, char d = ',')
 {
 	std::vector<std::string> vec;
-	split(std::string(str), ',', vec);
+	split(std::string(str), d, vec);
 	assert(vec.size() == N);
 	return { stoi(vec[0]), stoi(vec[1]) };
 }
@@ -181,21 +193,21 @@ std::array<int, N> toPoint(std::string_view str)
 * @brief 字符串 -> Position
 */
 template<std::size_t N>
-std::array<Float, N> toPosition(std::string_view str)
+std::array<Float, N> toPosition(std::string_view str, char d = ',')
 {
 	std::vector<std::string> vec;
-	split(std::string(str), ',', vec);
+	split(std::string(str), d, vec);
 	assert(vec.size() == N);
 	return { toFloat(vec[0]), toFloat(vec[1]) };
 }
 
-inline Point2 toPoint2(std::string_view str)
+inline Point2 toPoint2(std::string_view str, char d = ',')
 {
-	return toPoint<2>(str);
+	return toPoint<2>(str, d);
 }
-inline Position toPosition2(std::string_view str)
+inline Position toPosition2(std::string_view str, char d = ',')
 {
-	return toPosition<2>(str);
+	return toPosition<2>(str, d);
 }
 
 /**
