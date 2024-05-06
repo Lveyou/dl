@@ -21,6 +21,7 @@
 #include "system/dl_android.h"
 #include "ui/dl_ui_scene.h"
 #include "io/dl_http.h"
+#include "misc/dl_language.h"
 
 
 namespace dl
