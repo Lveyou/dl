@@ -15,6 +15,7 @@
 #ifndef DL_DISABLE_RENDER
 #include "render/dl_sprite.h"
 #include "render/dl_sprite9.h"
+#include "misc/dl_component.h"
 
 namespace dl::UI
 {
@@ -37,18 +38,22 @@ public:
 
 	Background* Clone()
 	{
-		Background* ret = new Background;
+		Background* ret = new Background();
+		ret->_coor = _coor->Clone();
 		switch (_ui._type)
 		{
 		case Type::SPRITE:
 			ret->_ui._spr = g_factory->CloneSprite(_ui._spr);
+			ret->_ui._spr->SetCoor(ret->_coor);
 			break;
 		case Type::SPRITE9:
 			ret->_ui._spr9 = _ui._spr9->Clone();
+			ret->_ui._spr9->GetCoor()->SetParent(ret->_coor);
 			break;
 		default:
 			break;
 		}
+		ret->_ui._type = _ui._type;
 		ret->_extraSize = _extraSize;
 		ret->_offset = _offset;
 		return ret;
@@ -57,20 +62,18 @@ public:
 	void Set(gcSprite spr)
 	{
 		Clear();
-
-		if (!spr->IsOwnCoor())
-		{//为精灵添加一个独立的Coor
-			Coor* coor = Coor::Create(spr->GetCoor());
-			spr->SetCoor(coor, true);
-		}
 		_ui._spr = spr;
 		_ui._type = Type::SPRITE;
+
+		_ui._spr->SetCoor(_coor);
 	}
 	void Set(Sprite9* spr9)
 	{
 		Clear();
 		_ui._spr9 = spr9;
 		_ui._type = Type::SPRITE9;
+
+		_ui._spr9->GetCoor()->SetParent(_coor);
 	}
 
 	void Clear()
@@ -119,15 +122,7 @@ public:
 
 	Coor* GetCoor()
 	{
-		switch (_ui._type)
-		{
-		case Type::SPRITE:
-			return _ui._spr->GetCoor();
-		case Type::SPRITE9:
-			return _ui._spr9->GetCoor();
-		default:
-			return nullptr;
-		}
+		return _coor;
 	}
 
 	bool IsPickup()
@@ -187,15 +182,51 @@ public:
 			break;
 		}
 	}
+
+	Components* GetCpt() { return &_cpt; }
+
 	~Background()
 	{
 		delete _ui._spr9;
+		delete _coor;
 	}
 private:
 	Background() :
+		_cpt{ this },
 		_extraSize{},
 		_offset{}
-	{}
+	{
+		_coor = Coor::Create();
+		_init_cpt();
+	}
+	Coor* _coor;
+
+	Components _cpt;
+	Cpt::DeleteThis _cptDeleteThis;
+	Cpt::SetOrder _cptSetOrder;
+	Cpt::Render _cptRender;
+	Cpt::IsPickup _cptIsPickup;
+	Cpt::GetCoor _cptGetCoor;
+	Cpt::ElementData _cptElemData;
+
+	void _delete_this() { delete this; }
+
+	void _init_cpt()
+	{
+		_cptDeleteThis = std::bind(&Background::_delete_this, this);
+		_cptSetOrder = std::bind(&Background::SetOrder, this, std::placeholders::_1);
+		_cptIsPickup = std::bind(&Background::IsPickup, this);
+		_cptRender = std::bind(&Background::Render, this);
+		_cptGetCoor = std::bind(&Background::GetCoor, this);
+
+		_cpt.PushBack(&_cptDeleteThis);
+		_cpt.PushBack(&_cptSetOrder);
+		_cpt.PushBack(&_cptIsPickup);
+		_cpt.PushBack(&_cptRender);
+		_cpt.PushBack(&_cptGetCoor);
+
+		_cpt.PushBack(&_cptElemData);
+	}
 
 	struct UI
 	{

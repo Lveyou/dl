@@ -12,6 +12,9 @@ message("生成目标平台：${CMAKE_SYSTEM}")
 
 
 message("------------------dl option------------------")
+#set(DL_VULKAN_DIR D:/VulkanSDK/1.3.268.0)
+set(DL_VULKAN_DIR D:/VulkanSDK/1.3.250.0)
+# 设为true禁用绘图
 if(false)
     set(DL_DISABLE_RENDER true)
     set(DL_DISABLE_AUDIO true)

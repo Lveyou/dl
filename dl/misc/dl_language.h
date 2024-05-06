@@ -27,7 +27,7 @@ namespace dl
 class Language
 {
 public:
-	enum Type
+	enum Type : size_t
 	{
 		E_ENGLISH,
 		E_CHINESE,

@@ -202,7 +202,7 @@ void log_imp(std::string_view str, const std::source_location location)
 		std::string title = fmt::format("{}({}) {} {}",
 			location.file_name(), location.line(),
 			Time::TimeStamp2String(time(0)), LogSystem::Level2String(setting._level));
-		int ret = MessageBoxW(NULL, CodeCvt::Utf8ToWideChar(str).c_str(),
+		int ret = MessageBoxW(NULL, CodeCvt::Utf8ToWideChar(str + "\n\n" + std::to_string(std::stacktrace::current())).c_str(),
 			CodeCvt::Utf8ToWideChar(title).c_str(), MB_ABORTRETRYIGNORE | MB_ICONERROR | MB_DEFBUTTON3);
 		if (ret == IDABORT)
 			exit(1);

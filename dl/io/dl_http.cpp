@@ -36,11 +36,17 @@ namespace dl
 			dl::log_err("curl 初始化失败！");
 			return false;
 		}
+		curl_slist* header = nullptr;
+		finally f = [&]() {
+			curl_easy_cleanup(curl);
+			if (header)
+				curl_slist_free_all(header);
+			};
+
 		CURLcode c;
 		auto fn_check = [&](const char* str) {
 			if (c != CURLE_OK)
 			{
-				curl_easy_cleanup(curl);
 				dl::log_err("curl: {}失败: {}", str, (int)c);
 				return false;
 			}
@@ -126,7 +132,6 @@ namespace dl
 		}
 		// 设置自定义头
 		std::vector<std::string> vec_header = req.GetHeader();
-		curl_slist* header = nullptr;
 		if (!vec_header.empty())
 		{
 			for (auto& iter : vec_header)
@@ -148,14 +153,10 @@ namespace dl
 			return false;
 		if (code < 200 || code > 299)
 		{
-			curl_easy_cleanup(curl);
 			dl::log_err("curl 请求失败{}：{}", code, req.GetUrl());
 			return false;
 		}
 
-		curl_easy_cleanup(curl);
-		if (header)
-			curl_slist_free_all(header);
 
 		if (_bShowResultLog)
 		{

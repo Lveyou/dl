@@ -270,6 +270,8 @@ void Manager::_reg_background(json& j, const std::string& name)
 	Background* bg = nullptr;
 	std::string spr;
 	std::string spr9;
+
+	Json::DisableLog l;
 	Json::Get(j, "spr", spr);
 	Json::Get(j, "spr9", spr9);
 
@@ -324,7 +326,6 @@ void Manager::_reg_text(json& j, const std::string& name)
 	std::optional<Color> opt_color_s;
 	Align::Direction2 hv;
 
-	Json::DisableLog l;
 	//id、大小、颜色
 	Json::Get(j, "id", id);
 	if (id >= g_factory->GetFontSize())
@@ -333,6 +334,8 @@ void Manager::_reg_text(json& j, const std::string& name)
 		return;
 	}
 	Json::Get(j, "size", size);
+
+	Json::DisableLog l;
 	Json::Get(j, "string", str);
 
 	//颜色
@@ -379,6 +382,7 @@ void Manager::_reg_button(json& j, const std::string& name)
 	std::string txt;
 
 	Json::Get(j, "style", style);
+	Json::DisableLog l;
 	Json::Get(j, "mode", mode);
 	Json::Get(j, "spr", spr);
 	Json::Get(j, "txt", txt);

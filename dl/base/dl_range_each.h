@@ -100,6 +100,20 @@ std::array<T, N> Lerp(const std::array<T, N>& a, const std::array<T, N>& b, R t,
 }
 
 /**
+* @brief 浮点数求模
+*/
+template<typename T, size_t N>
+std::array<T, N> FMod(const std::array<T, N>& a, const std::array<T, N>& b)
+{
+	std::array<T, N> ret;
+	for (size_t i = 0; i < N; ++i)
+	{
+		ret[i] = std::fmod(a[i], b[i]);
+	}
+	return ret;
+}
+
+/**
 * @brief 判断两个容器 每个元素都满足条件
 * @param[in] container0 操作的容器
 * @param[in] container1 操作的容器
