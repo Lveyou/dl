@@ -49,13 +49,15 @@ public:
 
 		{
 			_lbx = g_ui->CreateListBoxDefault();
-			for (std::size_t i = 0; i < 10; ++i)
+			_lbx->SetNum(6);
+			_lbx->SetScrollK(1);
+			for (std::size_t i = 0; i < 20; ++i)
 			{
 				UI::Panel* item = _lbx->PushBackItem();
 				UI::Button* btn = item->GetElement<UI::Button>();
 				UI::ButtonSprite* btn_spr = dynamic_cast<UI::ButtonSprite*>(btn);
 				if (btn_spr)
-					btn_spr->SetString(fmt::format("lbx________________{}", i));
+					btn_spr->SetString(fmt::format("lbx________{}", i));
 			}
 		}
 		{

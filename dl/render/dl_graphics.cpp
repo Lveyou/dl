@@ -15,7 +15,7 @@ void Graphics::Dot(const Position3& p)
 	if (_bUseCoor)
 	{
 		if (_coor)
-			v[0]._pos = toLonger(_coor->ThisToWorld(toShorter(p)));
+			v[0]._pos = toLonger(_coor->ThisToWorld(toShorter(p)), _z);
 		else
 			v[0]._pos = p;
 	}
@@ -35,8 +35,8 @@ void Graphics::Line(const Position3& p0, const Position3& p1)
 	{
 		if (_coor)
 		{
-			v[0]._pos = toLonger(_coor->ThisToWorld(toShorter(p0)));
-			v[1]._pos = toLonger(_coor->ThisToWorld(toShorter(p1)));
+			v[0]._pos = toLonger(_coor->ThisToWorld(toShorter(p0)), _z);
+			v[1]._pos = toLonger(_coor->ThisToWorld(toShorter(p1)), _z);
 		}
 		else
 		{
@@ -61,9 +61,9 @@ void Graphics::TriangleSolid(const Position3& p0, const Position3& p1, const Pos
 	{
 		if (_coor)
 		{
-			v[0]._pos = toLonger(_coor->ThisToWorld(toShorter(p0)));
-			v[1]._pos = toLonger(_coor->ThisToWorld(toShorter(p1)));
-			v[2]._pos = toLonger(_coor->ThisToWorld(toShorter(p2)));
+			v[0]._pos = toLonger(_coor->ThisToWorld(toShorter(p0)), _z);
+			v[1]._pos = toLonger(_coor->ThisToWorld(toShorter(p1)), _z);
+			v[2]._pos = toLonger(_coor->ThisToWorld(toShorter(p2)), _z);
 		}
 		else
 		{

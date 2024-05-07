@@ -39,10 +39,11 @@ bool DecodeHan256(const std::wstring& str, Buffer& buf);
 
 /**
 * @brief crc32哈希
-* @param buf 缓冲区
+* @param[in] buf 缓冲区
+* @param[in] crc 初值
 * @note 不会失败
 */
-uint32_t HashCrc32(BufferView buf);
+uint32_t HashCrc32(BufferView buf, uint32_t crc = 0);
 
 #ifndef DL_DISABLE_OPENSSL
 

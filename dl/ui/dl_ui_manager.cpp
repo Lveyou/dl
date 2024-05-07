@@ -545,19 +545,12 @@ void Manager::_update_pre()
 	_bDebug = false;
 	_bHide = false;
 
-	_allPanel.ForEach([&](Panel* p) {
-		p->_bUpdate = false;
-		p->_bRender = false;
-		// 更新coor关系（改为修改树时建立）
-		/*if (p->_bAutoCoor)
-		{
-			auto parent = p->_node->GetParent();
-			if (parent)
-				p->_coor->SetParent(parent->GetValue()->_coor);
-			else
-				p->_coor->SetParent(nullptr);
-		}*/
-		});
+
+	for (auto& node : _allPanel)
+	{
+		node->GetValue()->_bUpdate = false;
+		node->GetValue()->_bRender = false;
+	}
 }
 
 void Manager::_update()

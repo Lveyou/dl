@@ -66,7 +66,15 @@ public:
 		return std::chrono::duration<FloatTime, std::chrono::seconds::period>
 			(current - _start).count();
 	}
-
+	/**
+	* @brief 返回游戏运行累计时间
+	*/
+	double GetCurrent64()
+	{
+		auto current = std::chrono::high_resolution_clock::now();
+		return std::chrono::duration<double, std::chrono::seconds::period>
+			(current - _start).count();
+	}
 	//--------------------------------时间戳--------------------------------
 	/**
 	 @brief 返回时间戳

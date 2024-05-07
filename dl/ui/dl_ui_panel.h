@@ -59,6 +59,13 @@ class Panel
 {
 	friend class Manager;
 public:
+	enum PickupMode
+	{
+		E_SIZE = 1 << 0,// 自己大小
+		E_ELEMENT = 1 << 1,// 子元素
+		E_CHILD = 1 << 2,// 子面板
+	};
+
 	/**
 	* @brief 添加一个Element
 	*/
@@ -413,19 +420,42 @@ public:
 		return GetElement<UI::Text>();
 	}
 
-	//! 是否被鼠标选中
+	//! 是否被鼠标选中（任意子元素、子面板被选中）
 	bool IsPickup()
 	{
-		for (Components* cpt : _allEle)
+		if (_pickupMode & E_SIZE)
 		{
-			Cpt::IsPickup* comp = cpt->Get<Cpt::IsPickup>();
-			if (!comp)
-				continue;
-			if (comp->Call())
+			Position pos = _coor->WorldToThis(toPosition(g_input->GetCursorPosition()));
+			Position size = toPosition(GetSize());
+			if (pos[0] >= 0
+				&& pos[1] >= 0
+				&& pos[0] <= size[0]
+				&& pos[1] <= size[1])
 				return true;
+		}
+		if (_pickupMode & E_ELEMENT)
+		{
+			for (Components* cpt : _allEle)
+			{
+				Cpt::IsPickup* comp = cpt->Get<Cpt::IsPickup>();
+				if (!comp)
+					continue;
+				if (comp->Call())
+					return true;
+			}
+		}
+		if (_pickupMode & E_CHILD)
+		{
+			for (auto& iter : _node->GetChild())
+			{
+				Panel* child = iter->GetValue();
+				if (child->IsPickup())
+					return true;
+			}
 		}
 		return false;
 	}
+
 	// 指定大小
 	void SetSize(const Size& size)
 	{
@@ -433,6 +463,11 @@ public:
 		_bSizeAuto = false;
 		_bSizeFull = false;
 		_refresh_size();
+	}
+	// 设置拾取模式
+	void SetPickupMode(PickupMode mode)
+	{
+		_pickupMode = mode;
 	}
 	// 与父节点一样大
 	void SetSizeFull()
@@ -461,6 +496,7 @@ private:
 		_bAutoCoor{ true },
 		_bUpdate{ false },
 		_bRender{ false },
+		_pickupMode{ E_SIZE },
 		_posPixel{},
 		_posScale{},
 		_size{},
@@ -499,6 +535,7 @@ private:
 	bool _bAutoCoor;// 接手Coor后，需要设为真
 	bool _bUpdate;// 此帧是否已运行
 	bool _bRender;// 此帧是否已绘制
+	PickupMode _pickupMode;
 
 	//树节点引用
 	NTree<Panel*>::Node* _node;

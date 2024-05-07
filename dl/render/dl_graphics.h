@@ -25,6 +25,7 @@ class Graphics
 public:
 	Graphics() :
 		_bUseCoor{ true },
+		_z{0},
 		_tsf{ nullptr },
 		_coor{ nullptr }
 	{
@@ -172,8 +173,14 @@ public:
 		assert(col.size() <= _col.size());
 		Each::Copy(_col, col);
 	}
+	//! _bUseCoor为真时使用
+	void SetZ(float z)
+	{
+		_z = z;
+	}
 private:
 	bool _bUseCoor;// 进行2d变换 
+	float _z;// 2d的z
 	Transform* _tsf;
 	Coor* _coor;
 	std::array<Color, 4> _col;

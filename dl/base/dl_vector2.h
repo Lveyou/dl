@@ -115,6 +115,20 @@ public:
 		assert(i < _w);
 		return _ptrLine[j][i];
 	}
+	/**
+	* @brief 返回元素地址，失败返回空
+	*/
+	T* GetPointer(size_t j, size_t i)
+	{
+		if (j >= _ptrLine.size()
+			|| i >= _w)
+			return nullptr;
+		return &_ptrLine[j][i];
+	}
+	T* GetPointer(const SizeT& xy)
+	{
+		return GetPointer(xy[1], xy[0]);
+	}
 
 	void Set(size_t j, size_t i, const T& v)
 	{

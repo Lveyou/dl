@@ -152,9 +152,9 @@ bool DecodeHan256(const std::wstring& str, Buffer& buf)
 }
 
 
-uint32_t HashCrc32(BufferView buf)
+uint32_t HashCrc32(BufferView buf, uint32_t crc)
 {
-	return crc32(0, (Bytef*)buf.data(), buf.size());
+	return crc32((uLong)crc, (Bytef*)buf.data(), buf.size());
 }
 
 #ifndef DL_DISABLE_OPENSSL

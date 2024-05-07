@@ -33,7 +33,19 @@ inline BufferView CreateBufferView(char* p, size_t i)
 }
 //! 创建buffer视图
 template<typename T, size_t N>
+inline BufferView CreateBufferView(unsigned char* p, size_t i)
+{
+	return { (std::byte*)p, i };
+}
+//! 创建buffer视图
+template<typename T, size_t N>
 inline BufferView CreateBufferView(const std::array<T, N>& v)
+{
+	return { (std::byte*)v.data(), v.size() };
+}
+//! 创建buffer视图
+template<typename T>
+inline BufferView CreateBufferView(const std::vector<T>& v)
 {
 	return { (std::byte*)v.data(), v.size() };
 }
