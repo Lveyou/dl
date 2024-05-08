@@ -30,6 +30,8 @@ public:
 	*/
 	static ListBox* Create(Panel* item);
 
+	ListBox* Clone();
+
 	void Update()
 	{
 		_bSelectChange = false;
@@ -41,6 +43,8 @@ public:
 			_scroll += wheel[1] * _locItem.GetDy() * _scrollK;
 			_limit_scroll();
 			_refresh_scroll();
+			// 响应滚轮后置空
+			g_input->ClearScrollDelta();
 		}
 
 		std::size_t i_select = -1;

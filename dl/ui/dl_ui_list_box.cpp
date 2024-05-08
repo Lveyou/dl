@@ -85,6 +85,33 @@ void ListBox::Clear()
 	_allItem.clear();
 }
 
+dl::UI::ListBox* ListBox::Clone()
+{
+	ListBox* ret = new ListBox;
+	ret->_item = _item->Clone();
+	ret->_item->GetCoor()->SetParent(ret->_coorItem);
+	ret->_panel = _panel->Clone();
+	ret->_coorItem->SetParent(ret->_panel->GetCoor());
+	ret->_locItem = _locItem;
+	ret->_locItem.Reset();
+	ret->_curSelect = _curSelect;
+	ret->_selectLimit = _selectLimit;
+	ret->_scroll = _scroll;
+	ret->_scrollK = _scrollK;
+	ret->_num = _num;
+	ret->_bSelectChange = _bSelectChange;
+
+	for (Panel* p : _allItem)
+	{
+		Panel* p1 = p->Clone();
+		p1->GetCoor()->SetParent(ret->_coorItem);
+		p1->GetCoor()->SetPosition(ret->_locItem.Get(ret->_allItem.size()));
+		ret->_allItem.push_back(p1);
+	}
+	ret->_vecSelect = _vecSelect;
+	return ret;
+}
+
 }
 
 #endif

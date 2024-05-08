@@ -92,6 +92,19 @@ public:
 	{
 		return _sl._dt[1];
 	}
+	void SetX(size_t x)
+	{
+		_x = x;
+	}
+	void SetY(size_t y)
+	{
+		_y = y;
+	}
+	void Reset()
+	{
+		_x = 0;
+		_y = 0;
+	}
 private:
 	SL _sl;
 	size_t _x;//当前x

@@ -31,8 +31,8 @@ UI::ButtonSprite* ButtonSprite::Clone()
 
 void ButtonSprite::AddText(gcText txt, const std::vector<Color>& mul_col, const std::vector<Position>& mul_offset)
 {
-	assert(!_txtData);
-	_txtData = new TextData;
+	if(!_txtData)
+		_txtData = new TextData;
 
 	_txtData->_txt = txt;
 	_txtData->_hv = Align::CC;

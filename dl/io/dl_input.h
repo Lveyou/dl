@@ -325,6 +325,10 @@ public:
 	{
 		return _scrollDelta;
 	}
+	void ClearScrollDelta()
+	{
+		_scrollDelta = {};
+	}
 	/**
 	* @brief 设置是否允许后台检测按键。
 	*/

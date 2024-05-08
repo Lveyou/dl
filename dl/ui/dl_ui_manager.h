@@ -148,6 +148,10 @@ public:
 	* @brief 创建一个Locator
 	*/
 	Locator::SL CreateLocator(std::string_view name);
+	/**
+	* @brief 创建一个ListBox
+	*/
+	ListBox* CreateListBox(std::string_view name);
 
 	//-------------------------------默认（创建失败时会使用）---------------------------
 	enum class ButtonStyle
@@ -310,11 +314,12 @@ private:
 
 	//-------------------------模板--------------------------
 	//! 直接保存实例，通过Clone复制，这样效率最高
-	std::unordered_map<std::string, Text*> _allText;
-	std::unordered_map<std::string, MsgBox*> _allMsgBox;
-	std::unordered_map<std::string, ButtonSprite*> _allBtnSprite;
-	std::unordered_map<std::string, Background*> _allBackground;
-	std::unordered_map<std::string, Locator::SL> _allLocator;
+	std::unordered_map<std::string, Text*, string_hash, std::equal_to<>> _allText;
+	std::unordered_map<std::string, MsgBox*, string_hash, std::equal_to<>> _allMsgBox;
+	std::unordered_map<std::string, ButtonSprite*, string_hash, std::equal_to<>> _allBtnSprite;
+	std::unordered_map<std::string, Background*, string_hash, std::equal_to<>> _allBackground;
+	std::unordered_map<std::string, Locator::SL, string_hash, std::equal_to<>> _allLocator;
+	std::unordered_map<std::string, ListBox*, string_hash, std::equal_to<>> _allListBox;
 
 
 	//! 进行预读取，保证按依赖顺序加载
@@ -336,6 +341,7 @@ private:
 	void _reg_button(json& j, const std::string& name);
 	void _reg_background(json& j, const std::string& name);
 	void _reg_locator(json& j, std::string_view name);
+	void _reg_list_box(json& j, std::string_view name);
 
 	void _release()
 	{

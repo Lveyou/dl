@@ -33,7 +33,8 @@ enum class ElementType
 	TEXT,
 	BUTTON,
 	MSG_BOX,
-	LOCATOR
+	LOCATOR,
+	LIST_BOX,
 };
 
 inline ElementType String2ElementType(std::string_view str)
@@ -48,6 +49,8 @@ inline ElementType String2ElementType(std::string_view str)
 		return ElementType::BACKGROUND;
 	if (String::EqualToLower(str, "locator"))
 		return ElementType::LOCATOR;
+	if (String::EqualToLower(str, "list_box"))
+		return ElementType::LIST_BOX;
 
 	log_err("未知的type字段：{}", str);
 	return ElementType::UNKNOWN;

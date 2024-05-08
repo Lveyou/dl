@@ -76,6 +76,17 @@ dl::Locator::SL Manager::CreateLocator(std::string_view name)
 	return iter->second;
 }
 
+dl::UI::ListBox* Manager::CreateListBox(std::string_view name)
+{
+	auto iter = _allListBox.find(std::string{ name });
+	if (iter == _allListBox.end())
+	{
+		log_err("ListBox不存在，请使用Register注册：{}", name);
+		return {};
+	}
+	return iter->second->Clone();
+}
+
 dl::UI::Text* Manager::CreateTextDefault()
 {
 	return UI::Text::Create(g_factory->CreateTextDefault());
@@ -470,6 +481,48 @@ void Manager::_reg_locator(json& j, std::string_view name)
 	log_msg("成功注册一个Locator：{}", name);
 }
 
+void Manager::_reg_list_box(json& j, std::string_view name)
+{
+	if (_allListBox.contains(std::string{ name }))
+	{
+		log_err("name错误（不能为空，或重复）：{}", name);
+		return;
+	}
+
+	std::string btn_name;
+	std::string txt_name;
+	size_t num = 10;
+	Float dy = 32.0_f;
+	Float scroll_k = 1.0_f;
+
+	Json::Get(j, "btn", btn_name);
+	Json::DisableLog l;
+	Json::Get(j, "text", txt_name);
+	Json::Get(j, "num", num);
+	Json::Get(j, "dy", dy);
+	Json::Get(j, "scroll_k", scroll_k);
+
+	ButtonSprite* btn = CreateButtonSprite(btn_name);
+	if (!txt_name.empty())
+	{
+		// todo 颜色
+		btn->AddText(CreateTextOnly(txt_name),
+			{ ColorDef::WHITE, ColorDef::WHITE, ColorDef::GREEN },
+			{ {}, {0, -1}, {0, 1} });
+	}
+	Panel* item = CreatePanel();
+	item->SetLocator(createLocatorZero());
+	item->Add(btn);
+
+	ListBox* list_box = ListBox::Create(item);
+	list_box->SetNum(num);
+	list_box->SetScrollK(scroll_k);
+	list_box->SetItemLocator(createLocatorY(dy));
+
+	_allListBox[std::string{ name }] = list_box;
+	log_msg("成功注册一个ListBox：{}", name);
+}
+
 void Manager::RegisterEnd()
 {
 	_allReg.sort();
@@ -494,6 +547,9 @@ void Manager::RegisterEnd()
 			break;
 		case ElementType::LOCATOR:
 			_reg_locator(j, key._name);
+			break;
+		case ElementType::LIST_BOX:
+			_reg_list_box(j, key._name);
 			break;
 		default:
 			assert(0);
