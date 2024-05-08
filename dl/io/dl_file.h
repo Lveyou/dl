@@ -304,6 +304,7 @@ std::string PathTemp();
 * 		android /storage/emulated/0/Android/data/org.dl.test/files
 */
 std::string PathStorage();
+std::string PathStorageRoot();
 /**
 * @brief 返回私有路径 rw
 * @note windows AppData/LocalLow/

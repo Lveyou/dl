@@ -785,6 +785,15 @@ std::string File::PathStorage()
 #endif
 }
 
+std::string File::PathStorageRoot()
+{
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+	return g_fileImp._pathAppDataLocal;
+#elif DL_PLATFORM == DL_PLATFORM_ANDROID
+	return g_fileImp._pathExternalFilesDir;
+#endif
+}
+
 std::string File::PathPrivate()
 {
 #if DL_PLATFORM == DL_PLATFORM_WIN32

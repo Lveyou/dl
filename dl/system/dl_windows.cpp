@@ -68,14 +68,14 @@ namespace dl::Win32
 			if (type & EWST_APPDATA_LOCAL)
 			{
 				std::string path = fmt::format("{}:/{}{}",
-					i, dl::File::PathStorage(), path_child);
+					i, dl::File::PathStorageRoot(), path_child);
 				if (dl::File::IsExist(path))
 					return std::string{ path };
 			}
 			if (type & EWST_PROGRAM_DATA)
 			{
 				std::string path = fmt::format("{}:/{}{}",
-					i, dl::File::PathStorage(), path_child);
+					i, dl::File::PathStorageRoot(), path_child);
 				if (dl::File::IsExist(path))
 					return std::string{ path };
 			}
