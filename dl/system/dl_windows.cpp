@@ -65,20 +65,20 @@ namespace dl::Win32
 				if (dl::File::IsExist(path))
 					return std::string{ path };
 			}
-			if (type & EWST_APPDATA_LOCAL)
-			{
-				std::string path = fmt::format("{}:/{}{}",
-					i, dl::File::PathStorageRoot(), path_child);
-				if (dl::File::IsExist(path))
-					return std::string{ path };
-			}
-			if (type & EWST_PROGRAM_DATA)
-			{
-				std::string path = fmt::format("{}:/{}{}",
-					i, dl::File::PathStorageRoot(), path_child);
-				if (dl::File::IsExist(path))
-					return std::string{ path };
-			}
+		}
+		if (type & EWST_APPDATA_LOCAL)
+		{
+			std::string path = fmt::format("{}{}",
+				dl::File::PathStorageRoot(), path_child);
+			if (dl::File::IsExist(path))
+				return std::string{ path };
+		}
+		if (type & EWST_PROGRAM_DATA)
+		{
+			std::string path = fmt::format("{}{}",
+				dl::File::PathStorageRoot(), path_child);
+			if (dl::File::IsExist(path))
+				return std::string{ path };
 		}
 		// C:\Program Files\TortoiseSVN\bin
 		// C:\Program Files (x86)\TortoiseSVN\bin 
