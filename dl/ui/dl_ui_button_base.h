@@ -129,6 +129,10 @@ public:
 		_cptElemData._hv = hv;
 		_refresh_element_data();
 	}
+	void SetElementDataRunAble(bool able)
+	{
+		_cptElemData._bRunAble = able;
+	}
 
 	Components* GetCpt() { return &_cpt; }
 

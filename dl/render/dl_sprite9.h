@@ -158,7 +158,7 @@ private:
 	std::array<gcSprite, 9> _spr;
 	Coor* _coor;
 
-	Size _size[2];//0号与9号的大小
+	Size _size[2];//0号与8号的大小
 	Size _sizeMin;//最小大小
 	Size _sizePut;//当前大小
 };

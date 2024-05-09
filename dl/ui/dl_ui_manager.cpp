@@ -177,9 +177,9 @@ ListBox* Manager::CreateListBoxDefault(bool add_text)
 		if (add_text)
 			btn->AddTextDefault();
 		item->Add(btn);
+		item->SetSize(toSize(btn->GetSize()));
 	}
-	ListBox* ret = ListBox::Create(item);
-	ret->SetSize({120, 600});
+	ListBox* ret = ListBox::Create(item, 10);
 	ret->SetItemLocator(createLocatorY(16.0f));
 	return ret;
 }
@@ -513,11 +513,10 @@ void Manager::_reg_list_box(json& j, std::string_view name)
 	Panel* item = CreatePanel();
 	item->SetLocator(createLocatorZero());
 	item->Add(btn);
+	item->SetSize(toSize(btn->GetSize()));
 
-	ListBox* list_box = ListBox::Create(item);
-	list_box->SetNum(num);
+	ListBox* list_box = ListBox::Create(item, num);
 	list_box->SetScrollK(scroll_k);
-	list_box->SetItemLocator(createLocatorY(dy));
 
 	_allListBox[std::string{ name }] = list_box;
 	log_msg("成功注册一个ListBox：{}", name);

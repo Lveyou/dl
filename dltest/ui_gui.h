@@ -49,16 +49,24 @@ public:
 
 		{
 			_lbx = g_ui->CreateListBoxDefault();
-			_lbx->SetNum(6);
+			_lbx->SetItemCallback([](UI::Panel* panel, void* p) {
+				UI::ButtonSprite* btn_spr = panel->ExGetButtonSprite();
+				if (!p)
+					btn_spr->SetElementDataRunAble(false);
+				else
+				{
+					btn_spr->SetElementDataRunAble(true);
+					std::string& str = *(std::string*)p;
+					btn_spr->SetString(str);
+				}
+				});
 			_lbx->SetScrollK(1);
+			static std::vector<std::string> vec_str;
 			for (std::size_t i = 0; i < 20; ++i)
 			{
-				UI::Panel* item = _lbx->PushBackItem();
-				UI::Button* btn = item->GetElement<UI::Button>();
-				UI::ButtonSprite* btn_spr = dynamic_cast<UI::ButtonSprite*>(btn);
-				if (btn_spr)
-					btn_spr->SetString(fmt::format("lbx________{}", i));
+				vec_str.push_back(fmt::format("lbx________{}", i));
 			}
+			_lbx->SetItemData(vec_str);
 		}
 		{
 			_edt = g_ui->CreateEditBoxDefault();

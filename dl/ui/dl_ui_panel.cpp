@@ -167,6 +167,12 @@ void Panel::Update()
 	}
 	for (Components* cpt : _allEle)
 	{
+		if (Cpt::ElementData* comp = cpt->Get<Cpt::ElementData>())
+		{
+			if(!comp->_bRunAble || !comp->_bUpdateAble)
+				continue;
+		}
+
 		Cpt::Update* comp = cpt->Get<Cpt::Update>();
 		if(!comp)
 			continue;
@@ -214,6 +220,11 @@ void Panel::Render()
 
 	for (Components* cpt : _allEle)
 	{
+		if (Cpt::ElementData* comp = cpt->Get<Cpt::ElementData>())
+		{
+			if (!comp->_bRunAble || !comp->_bRenderAble)
+				continue;
+		}
 		Cpt::Render* comp = cpt->Get<Cpt::Render>();
 		if (!comp)
 			continue;

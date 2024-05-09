@@ -366,12 +366,15 @@ namespace Cpt
 			_size{},
 			_anchor{},
 			_hv{ Align::LT },
-			_orderOffset{ 0 }
+			_orderOffset{ 0 },
+			_bRunAble{true},
+			_bUpdateAble{true},
+			_bRenderAble{true}
 		{}
 		//! 位置偏移（实际coor位置）
 		Position GetOffset()
 		{
-			return -Align::Size2Anchor(_size, _hv) + _anchor;
+			return -(Align::Size2Anchor(_size, _hv) + _anchor);
 		}
 
 		//! 自身大小
@@ -394,6 +397,10 @@ namespace Cpt
 		Position _anchor;
 		Align::Direction2 _hv;
 		int _orderOffset;
+
+		bool _bRunAble;		// 可运行
+		bool _bUpdateAble;	// 可更新
+		bool _bRenderAble;	// 可绘制
 	};
 }
 

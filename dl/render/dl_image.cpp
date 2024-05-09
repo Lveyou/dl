@@ -32,7 +32,7 @@ dl::Image* createImage(const Size& size, const Color& col)
 dl::Image* createImage(std::string_view path_name)
 {
 	int texWidth, texHeight, texChannels;
-	stbi_uc* pixels = stbi_load(std::string{ path_name }.c_str(),
+	stbi_uc* pixels = stbi_load(CodeCvt::Utf8ToMultiByte(path_name).c_str(),
 		&texWidth, &texHeight, &texChannels, STBI_rgb_alpha);
 
 	if (!pixels)

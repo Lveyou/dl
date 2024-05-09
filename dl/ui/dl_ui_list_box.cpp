@@ -6,10 +6,11 @@
 namespace dl::UI
 {
 
-dl::UI::ListBox* ListBox::Create(Panel* item)
+dl::UI::ListBox* ListBox::Create(Panel* item, size_t num)
 {
 	ListBox* ret = new ListBox;
 	ret->_item = item;
+	ret->_num = num;
 	ret->_init();
 	
 	return ret;
@@ -17,6 +18,8 @@ dl::UI::ListBox* ListBox::Create(Panel* item)
 
 void ListBox::_init()
 {
+	_locItem = createLocatorY((float)_item->GetSize()[1]);
+
 	_panel = g_ui->CreatePanel();
 	_panel->SetAutoRun(false);
 	_panel->SetAutoCoor(false);
@@ -27,8 +30,17 @@ void ListBox::_init()
 
 	SetOrder(Z_DEFAULT_UI);
 
+	for (size_t i = 0; i < _num; ++i)
+	{
+		Panel* ret = _item->Clone();
+		_allItem.push_back(ret);
+	}
+	_refresh_item_pos();
+
+	_refresh_size();
+
 	_cptElemData._hv = Align::LT;
-	_cptElemData._size = toPosition(_panel->GetSize());// 初始为0
+	_cptElemData._size = toPosition(_panel->GetSize());
 }
 
 void ListBox::_limit_select(std::size_t i_select)
@@ -57,10 +69,11 @@ void ListBox::_limit_select(std::size_t i_select)
 		}
 	}
 
-	// 其余设为选中
+	// 其余设为选中或为选中
+	size_t cur = _calc_scroll();
 	for (std::size_t i = 0; i < _allItem.size(); ++i)
 	{
-		if (i == i_select)
+		if (i + cur == i_select)
 		{
 			continue;
 		}
@@ -78,12 +91,6 @@ void ListBox::_limit_select(std::size_t i_select)
 	}
 }
 
-void ListBox::Clear()
-{
-	for (Panel* item : _allItem)
-		g_ui->DeletePanel(item);
-	_allItem.clear();
-}
 
 dl::UI::ListBox* ListBox::Clone()
 {
@@ -110,6 +117,11 @@ dl::UI::ListBox* ListBox::Clone()
 	}
 	ret->_vecSelect = _vecSelect;
 	return ret;
+}
+
+void ListBox::SetElementDataAnchor(const Position& anchor)
+{
+	_cptElemData._anchor = anchor;
 }
 
 }
