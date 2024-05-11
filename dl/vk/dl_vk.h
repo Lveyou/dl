@@ -111,7 +111,7 @@ constexpr bool OPEN_SAMPLE_SHADING = false;
 // 线框模式（很多设备不支持）
 constexpr bool OPEN_FILL_MODE_NON_SOLID = false;
 
-//验证层
+// 验证层
 #ifdef NDEBUG
 constexpr bool ENABLE_VALIDATION_LAYERS = false;
 #else
@@ -124,11 +124,14 @@ constexpr bool ENABLE_VALIDATION_LAYERS = false;
 
 #endif
 
-//最大演员实例数量
+// 最大演员实例数量
 constexpr size_t NUM_MAX_ACTOR = 10240;
 
-//gfx种类数量
+// gfx种类数量
 constexpr std::size_t NUM_GFX = 3;
+
+// 持久映射2d ubo（效率似乎差不多）
+constexpr bool USE_MAPPED_2D_UBO = false;
 
 class VK
 {
@@ -240,16 +243,20 @@ public:
 			alignas(16) Matrix4 _viewProj;
 		};
 
+		// 暂未使用真正的常量缓冲，而是乘上_viewProj写入到UBO
 		struct CBO
 		{
 			alignas(16) Matrix4 _model;
 		};
+
+
 		VkPipelineLayout _pipelineLayout;				//	管线布局
 		VkPipeline _graphicsPipeline;					//	图形管线
 		VkPipeline _graphicsPipelineTrans;				//	图形管线（alpha混合）
 		VkDescriptorSetLayout _descriptorSetLayout;		//	描述符集合布局
 		std::vector<VkBuffer> _uniformBuffers;				// 统一缓冲
 		std::vector<VkDeviceMemory> _uniformBuffersMemory;	// 统一缓冲内存
+		std::vector<void*> _uniformBuffersMapped;	// 统一缓冲映射
 		VkDescriptorPool _descriptorPool;				// 描述符池
 		std::vector<VkDescriptorSet> _descriptorSets;	// 所有描述符集
 		VkBuffer _indexBuffer;							// 索引缓冲（注意是32位）

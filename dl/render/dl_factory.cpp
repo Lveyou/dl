@@ -838,7 +838,7 @@ bool FactoryImp::_reg_image(Image* image_src, unsigned border, size_t& id_tex, s
 		unsigned size_big = SIZE_TEXTURE_2D;
 		for (size_t i = 0; i < vec_image.size(); ++i)
 		{
-			vec_image[i] = createImage(toLonger(size_big), ColorDef::BLUE);
+			vec_image[i] = createImage(toLonger(size_big), ColorDef::NONE);
 			size_big >>= 1;
 			assert(size_big);
 		}

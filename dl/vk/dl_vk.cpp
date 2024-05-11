@@ -2541,6 +2541,7 @@ void VK::_create_2d()
 
 	_2d._uniformBuffers.resize(NUM_MAX_FRAME_IN_FLIGHT);
 	_2d._uniformBuffersMemory.resize(NUM_MAX_FRAME_IN_FLIGHT);
+	_2d._uniformBuffersMapped.resize(NUM_MAX_FRAME_IN_FLIGHT);
 
 	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; i++)
 	{
@@ -2548,6 +2549,9 @@ void VK::_create_2d()
 			VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT,
 			VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT,
 			_2d._uniformBuffers[i], _2d._uniformBuffersMemory[i]);
+
+		if(USE_MAPPED_2D_UBO)
+			vkMapMemory(_device, _2d._uniformBuffersMemory[i], 0, bufferSize, 0, &_2d._uniformBuffersMapped[i]);
 	}
 	//5.描述符池
 	std::array<VkDescriptorPoolSize, 2> poolSizes{};
@@ -3575,17 +3579,23 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 	Mat::ApplyTranslation(ubo._viewProj,
 		Position3{ 0.0f, -(Float)_extentSwapChain.height, 0.0f });
 
+	if (USE_MAPPED_2D_UBO)
+	{
+		memcpy(_2d._uniformBuffersMapped[_currentFrame], &ubo, sizeof(ubo));
+	}
+	else
+	{
+		void* data;
+		vkMapMemory(_device, _2d._uniformBuffersMemory[_currentFrame], 0, sizeof(ubo), 0, &data);
+		memcpy(data, &ubo, sizeof(ubo));
+		vkUnmapMemory(_device, _2d._uniformBuffersMemory[_currentFrame]);
 
-	void* data;
-	vkMapMemory(_device, _2d._uniformBuffersMemory[_currentFrame], 0, sizeof(ubo), 0, &data);
-	memcpy(data, &ubo, sizeof(ubo));
-	vkUnmapMemory(_device, _2d._uniformBuffersMemory[_currentFrame]);
-
-	// 暂时与2d一样
-	void* data1;
-	vkMapMemory(_device, _gfx._uniformBuffersMemory[_currentFrame], 0, sizeof(ubo), 0, &data1);
-	memcpy(data1, &ubo, sizeof(ubo));
-	vkUnmapMemory(_device, _gfx._uniformBuffersMemory[_currentFrame]);
+		// 暂时与2d一样
+		void* data1;
+		vkMapMemory(_device, _gfx._uniformBuffersMemory[_currentFrame], 0, sizeof(ubo), 0, &data1);
+		memcpy(data1, &ubo, sizeof(ubo));
+		vkUnmapMemory(_device, _gfx._uniformBuffersMemory[_currentFrame]);
+	}
 }
 
 

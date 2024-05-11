@@ -75,7 +75,7 @@ public:
 		{
 			_coor->SetScale(g_ui->GetScale());
 			g_gfx->SetCoor(_coor);
-			g_gfx->Line(toLonger(toPosition(_xy0)), toLonger(toPosition(_xy1)));
+			g_gfx->Line2D(toPosition(_xy0), toPosition(_xy1));
 			for (auto& iter : _txt)
 			{
 				iter->Render();

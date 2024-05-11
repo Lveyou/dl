@@ -80,24 +80,24 @@ public:
 				for (int i = -10; i < 10; ++i)
 				{
 					g_gfx->SetColor(createColorRandom());
-					g_gfx->Dot({ 10.0f * i, 10.0f * j });
+					g_gfx->Dot2D({ 10.0f * i, 10.0f * j });
 				}
 			}
 		}
 		else if (i == 1)
 		{
 			g_gfx->SetColor({ ColorDef::RED, ColorDef::GREEN });
-			g_gfx->Line({ -100, -100 }, { 100, 100 });
+			g_gfx->Line2D({ -100, -100 }, { 100, 100 });
 			g_gfx->SetColor({ ColorDef::WHITE, ColorDef::WHITE });
-			g_gfx->Line({ 100, -100 }, { -100, 100 });
+			g_gfx->Line2D({ 100, -100 }, { -100, 100 });
 		}
 		else if (i == 2)
 		{
 			g_gfx->SetColor({ ColorDef::RED,
 				ColorDef::GREEN,
 				ColorDef::BLUE });
-			g_gfx->Triangle({ -0, -50 }, { 50, 50 }, { -50, 50 });
-			g_gfx->TriangleSolid(
+			g_gfx->Triangle2D({ -0, -50 }, { 50, 50 }, { -50, 50 });
+			g_gfx->TriangleSolid2D(
 				{ -0 + 200, -50 },
 				{ 50 + 200, 50 },
 				{ -50 + 200, 50 });
@@ -106,12 +106,12 @@ public:
 		{
 			g_gfx->SetColor({ ColorDef::RED, ColorDef::GREEN,
 				ColorDef::BLUE, ColorDef::YELLOW });
-			g_gfx->Quad(
+			g_gfx->Quad2D(
 				{ 0, -50 },
 				{ 50, 0 },
 				{ 0, 50 },
 				{ -50, 0 });
-			g_gfx->QuadSolid(
+			g_gfx->QuadSolid2D(
 				{ 0 + 200, -50 },
 				{ 50 + 200, 0 },
 				{ 0 + 200, 50 },

@@ -681,10 +681,10 @@ void Manager::_debug_render()
 				//}
 				g_gfx->SetCoor(panel->_coor);
 				g_gfx->SetColor(createColor(ColorDef::PURPLE, 1.0f));
-				g_gfx->Rectangle(toLonger(p0), toLonger(p1));
-				/*g_gfx->Line(toLonger(p0), toLonger(p1));
+				g_gfx->Rectangle2D(p0, p1);
+				/*g_gfx->Line2D(toLonger(p0), toLonger(p1));
 				std::swap(p0[0], p1[0]);
-				g_gfx->Line(toLonger(p0), toLonger(p1));*/
+				g_gfx->Line2D(toLonger(p0), toLonger(p1));*/
 			}
 		}
 	}

@@ -33,12 +33,13 @@ public:
 	static Background* Create()
 	{
 		Background* ret = new Background;
+		ret->_coor = Coor::Create();
 		return ret;
 	}
 
 	Background* Clone()
 	{
-		Background* ret = new Background();
+		Background* ret = new Background;
 		ret->_coor = _coor->Clone();
 		switch (_ui._type)
 		{
@@ -196,7 +197,6 @@ private:
 		_extraSize{},
 		_offset{}
 	{
-		_coor = Coor::Create();
 		_init_cpt();
 	}
 	Coor* _coor;

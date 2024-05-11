@@ -353,6 +353,8 @@ private:
 			delete iter.second;
 		for (auto& iter : _allBackground)
 			delete iter.second;
+		for (auto& iter : _allListBox)
+			delete iter.second;
 	}
 
 	void _refresh_scale()
