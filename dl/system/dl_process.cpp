@@ -15,18 +15,26 @@ namespace dl
 		std::wstring str_cmd = dl::CodeCvt::Utf8ToWideChar(cmd);
 
 		//----------------------创建管道--------------------
-		SECURITY_ATTRIBUTES la;			// 管道的安全属性
-		la.nLength = sizeof(la);		// 大小
-		la.bInheritHandle = TRUE;		// 可以被继承
-		la.lpSecurityDescriptor = NULL;	// 安全描述符为默认
+		//SECURITY_ATTRIBUTES la;			// 管道的安全属性
+		//la.nLength = sizeof(la);		// 大小
+		//la.bInheritHandle = TRUE;		// 可以被继承
+		//la.lpSecurityDescriptor = NULL;	// 安全描述符为默认
 
-		// 创建匿名管道，默认大小
-		HANDLE h_pread, h_pwrite;
-		if (!CreatePipe(&h_pread, &h_pwrite, &la, 4096))	
-		{
-			log_err("创建管道失败！");
-			return false;
-		}
+		//// 创建匿名管道，默认大小
+		//HANDLE h_pread, h_pwrite;
+		//if (!CreatePipe(&h_pread, &h_pwrite, &la, 4096))	
+		//{
+		//	log_err("创建管道失败！");
+		//	return false;
+		//}
+		HANDLE hPipe = CreateFile(
+			"\\\\.\\pipe\\MyPipe",
+			GENERIC_READ,
+			0,
+			NULL,
+			OPEN_EXISTING,
+			FILE_FLAG_OVERLAPPED,
+			NULL);
 
 		//----------------------创建线程--------------------
 		STARTUPINFOW si{};			// 开始信息
@@ -35,8 +43,8 @@ namespace dl
 		si.cb = sizeof(STARTUPINFOW);
 		si.dwFlags = STARTF_USESTDHANDLES;
 		si.hStdInput = NULL; //GetStdHandle(STD_INPUT_HANDLE)
-		si.hStdError = h_pwrite;
-		si.hStdOutput = h_pwrite;
+		si.hStdError = hPipe;
+		si.hStdOutput = hPipe;
 
 		log_info("创建新进程：{}，{}", exe, cmd);
 		if (!CreateProcessW(
@@ -83,12 +91,32 @@ namespace dl
 			}
 			// 如果进程已结束，则必须关闭管道才能read
 			if (end)
-				CloseHandle(h_pwrite);
+				CloseHandle(hPipe);
+
+			//int sleep_count = 0;
+			//DWORD can_read;
+			//while (!PeekNamedPipe(hPipe, NULL, 0, NULL, &can_read, NULL))
+			//{
+			//	if(can_read > 0)
+			//		break;
+			//	Sleep(1000);
+			//	++sleep_count;
+			//	if (sleep_count > 10)
+			//	{
+			//		// 超过10s没有数据，则中止
+			//		break;
+			//	}
+			//	// 错误处理
+			//	continue;
+			//}
+			//if (sleep_count > 10)
+			//	break;
 
 			// 获取输出（进程如果快速结束，ReadFile会阻塞）
+			// 不用匿名管道就不会阻塞
 			memset(szBuff, 0, sizeof(szBuff));
 			// 管道实际就是一种虚拟的文件，读取和读取文件的方式一样
-			if (ReadFile(h_pread, szBuff, 4096, &dwRead, NULL))
+			if (ReadFile(hPipe, szBuff, 4096, &dwRead, NULL))
 			{
 				// 累加数据
 				dl::BufferAppend(buf, { (std::byte*)szBuff , dwRead });
@@ -109,7 +137,7 @@ namespace dl
 			log_msg("进程返回（{}）：", result->_exitCode);
 		}
 
-		CloseHandle(h_pread);	// 关闭管道的读
+		CloseHandle(hPipe);	// 关闭管道的读
 		CloseHandle(pi.hProcess);
 		CloseHandle(pi.hThread);
 		return true;
