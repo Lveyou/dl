@@ -35,6 +35,55 @@ bool TailFromLast(T& container, const V& a)
 	return true;
 }
 /**
+* @brief 从容器container中移除 最开始 匹配到的子容器a 之后（不包含a）的所有元素，如果没有匹配到，则什么都不做。
+* @param container 操作的容器
+* @param[in] a 要匹配的元素
+* @remarks {"data/image/cat.png", '.'} -> "data/image/cat."
+*/
+template<typename T, typename V>
+bool TailFromFirst(T& container, const V& a)
+{
+	auto iter = find(container.begin(), container.end(), a);
+	if (iter == container.end())
+		return false;
+	container.erase(iter, container.end());
+	return true;
+}
+/**
+* @brief 从容器container中移除 最开始 匹配到的子容器a 之后（不包含a）的所有元素，如果没有匹配到，则什么都不做。
+* @param container 操作的容器
+* @param[in] a 要匹配的元素
+* @remarks {"data/image/cat.png", '.'} -> "data/image/cat."
+*/
+template<typename T>
+void TailFromFirstSub(T& container, const T& sub)
+{
+	auto iter_cur = container.begin();
+	auto iter_acur = sub.begin();
+	auto iter_delete = iter_cur;
+	bool isSuccess = false;
+	for (iter_cur; iter_cur != container.end();)
+	{
+		while (*iter_cur == *iter_acur)
+		{
+			iter_cur++;
+			iter_acur++;
+			if (iter_acur == sub.end())
+			{
+				isSuccess = true;
+				break;
+			}
+		}
+		if (isSuccess)
+			break;
+		iter_cur++;
+		iter_acur = sub.begin();
+		iter_delete = iter_cur;
+	}
+	if (isSuccess)
+		container.erase(iter_delete, container.end());
+}
+/**
 * @brief 从容器a中移除 存在于容器b的元素
 */
 template<typename T>

@@ -328,7 +328,7 @@ inline bool IsBlank(std::string_view str)
 * @brief 字符串删除指定字符
 * @note 出于效率和方便使用，不使用Erase的函数
 */
-inline std::string EraseChar(std::string_view str, std::string_view vec_char)
+inline std::string EraseCharAll(std::string_view str, std::string_view vec_char)
 {
 	std::string ret;
 	for (auto& iter : str)
@@ -339,18 +339,71 @@ inline std::string EraseChar(std::string_view str, std::string_view vec_char)
 	return ret;
 }
 /**
-* @brief 字符串删除空字符
+* @brief 字符串删除指定字符，从前面N个
+* @note 出于效率和方便使用，不使用Erase的函数
 */
-inline std::string EraseBlank(std::string_view str)
+inline std::string EraseCharN(std::string_view str, std::string_view vec_char, size_t n = 1)
 {
-	return EraseChar(str, " /t/n");
+	std::string ret;
+
+	for (auto& iter : str)
+	{
+		if (n && Any::Equal(vec_char, iter))
+		{
+			--n;
+			continue;
+		}
+		else
+			ret.push_back(iter);
+	}
+	return ret;
+}
+/**
+* @brief 字符串删除指定字符，从头部删除，直到不满足条件
+* @note 出于效率和方便使用，不使用Erase的函数
+*/
+inline std::string EraseCharHead(std::string_view str, std::string_view vec_char)
+{
+	std::string ret;
+
+	bool check = true;
+	for (auto& iter : str)
+	{
+		if (check)
+		{
+			if (Any::Equal(vec_char, iter))
+				;// 需要删除，仍需判断
+			else
+			{
+				check = false;
+				ret.push_back(iter);
+			}
+		}	
+		else
+			ret.push_back(iter);
+	}
+	return ret;
 }
 /**
 * @brief 字符串删除空字符
 */
-inline std::string EraseBlankFirst(std::string_view str)
+inline std::string EraseBlank(std::string_view str)
 {
-	return EraseChar(str, " /t/n");
+	return EraseCharAll(str, " \t\n");
+}
+/**
+* @brief 字符串删除空字符N个，从前面
+*/
+inline std::string EraseBlankN(std::string_view str, size_t n = 1)
+{
+	return EraseCharN(str, " \t\n", n);
+}
+/**
+* @brief 字符串删除空字符
+*/
+inline std::string EraseBlankHead(std::string_view str)
+{
+	return EraseCharHead(str, " \t\n");
 }
 
 /**

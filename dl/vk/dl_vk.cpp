@@ -69,7 +69,7 @@ void VK::_create_instance()
 
 	if (vkCreateInstance(&createInfo, nullptr, &_instance) != VK_SUCCESS)
 	{
-		log_err0("vkCreateInstance 失败！");
+		log_err0("vkCreateInstance 失败！Debug模式请安装VulkanSDK。");
 	}
 }
 
