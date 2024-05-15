@@ -17,6 +17,8 @@
 
 #define TINYOBJLOADER_IMPLEMENTATION
 #include <tiny_obj_loader.h>
+#define TINYGLTF_IMPLEMENTATION
+#include <tiny_gltf.h>
 
 #include "io/dl_json.h"
 
@@ -63,6 +65,19 @@ class ModelLoader
 {
 public:
 	std::vector<ModelObject*> Load(std::string_view path_name, std::string_view res_name)
+	{
+		std::string ext = File::GetExtension(path_name);
+		if (ext == "obj")
+			return _load_obj(path_name);
+		else if (ext == "glb")
+			return _load_gltf(path_name, true);
+		else if (ext == "gltf")
+			return _load_gltf(path_name, false);
+		log_err("不支持的模型格式：{}", path_name);
+		return {};
+	}
+private:
+	std::vector<ModelObject*> _load_obj(std::string_view path_name)
 	{
 		std::string str_path = std::string{ path_name };
 		std::string str_base = String::EraseFilename(path_name);
@@ -231,7 +246,35 @@ public:
 		log_msg("解析obj模型完成：v{}，i{}", mo_vertices.size(), mo_indices.size());
 		return ret;
 	}
-private:
+	std::vector<ModelObject*> _load_gltf(std::string_view path_name, bool is_glb)
+	{
+		tinygltf::Model model;
+		tinygltf::TinyGLTF loader;
+		std::string err;
+		std::string warn;
+		
+		bool ret;
+		if(is_glb)
+			ret = loader.LoadBinaryFromFile(&model, &err, &warn, std::string{ path_name });
+		else
+			ret = loader.LoadASCIIFromFile(&model, &err, &warn, std::string{ path_name });
+
+
+		if (!warn.empty()) 
+			log_warn("{}", warn);
+
+		if (!err.empty())
+			log_err("{}", err);
+
+		if (!ret)
+		{
+			log_err("解析gltf格式失败：{}", err);
+			return {};
+		}
+
+
+		return {};
+	}
 };
 
 ModelLoader* g_modelLoader;

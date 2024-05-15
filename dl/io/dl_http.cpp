@@ -47,7 +47,7 @@ namespace dl
 		auto fn_check = [&](const char* str) {
 			if (c != CURLE_OK)
 			{
-				dl::log_err("curl: {}失败: {}", str, (int)c);
+				dl::log_warn("curl: {}失败: {}", str, (int)c);
 				return false;
 			}
 			return true;
@@ -153,7 +153,7 @@ namespace dl
 			return false;
 		if (code < 200 || code > 299)
 		{
-			dl::log_err("curl 请求失败{}：{}", code, req.GetUrl());
+			dl::log_warn("curl 请求失败{}：{}", code, req.GetUrl());
 			return false;
 		}
 
