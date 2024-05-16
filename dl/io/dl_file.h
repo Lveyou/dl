@@ -254,6 +254,7 @@ std::string GetAbsolute(std::string_view path_name);
 * @brief 返回相对路径
 * @param[in] path_name
 * @param[in] path_base
+* @note 效率较低，可以使用String移除头部字符串
 */
 std::string GetRelative(std::string_view path_name, std::string_view path_base);
 

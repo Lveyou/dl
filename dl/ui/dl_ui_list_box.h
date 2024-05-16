@@ -119,6 +119,17 @@ namespace dl::UI
 				return nullptr;
 			return _vecItemData[_curSelect];
 		}
+		/**
+		* @brief 返回选中的数据，并且双击
+		*/
+		void* GetSelectClickDouble()
+		{
+			if (!g_input->ClickDouble())
+				return nullptr;
+			if (_curSelect >= _vecItemData.size())
+				return nullptr;
+			return _vecItemData[_curSelect];
+		}
 
 		//! 设置绘制顺序
 		void SetOrder(float order)
