@@ -216,7 +216,12 @@ public:
 		CHINESE,
 	};
 
-	Input()
+	Input() :
+		_cursorPosClickPre{},
+		_tClickPre{ 0 },
+		_tMaxClickDouble{ 1000 },
+		_disMaxClickDouble{ 10 },
+		_bClickDouble{ false }
 	{
 		for (auto& iter : _keyPre)
 		{
@@ -290,6 +295,13 @@ public:
 	bool KeyState(MouseCode mouse_code)
 	{
 		return _keyMouse[mouse_code];
+	}
+	/**
+	* @brief 鼠标左键双击
+	*/
+	bool ClickDouble()
+	{
+		return _bClickDouble;
 	}
 
 	/**
@@ -412,6 +424,7 @@ private:
 		_clear_cursor_dt();
 		_scrollDelta = {};
 	}
+	void _update_late();
 	//覆盖光标旧值
 	void _clear_cursor_dt()
 	{
@@ -420,20 +433,29 @@ private:
 
 	InputImp* _imp;
 
-	//键盘消息
+	// 键盘消息
 	ArrayEnum<bool, KeyCode::MAX_NUM> _key;
-	//上一帧的状态
+	// 上一帧的状态
 	ArrayEnum<bool, KeyCode::MAX_NUM> _keyPre;
-	//按键名字
+	// 按键名字
 	ArrayEnum<std::string, KeyCode::MAX_NUM> _keyName;
 
-	//键盘消息
+	// 键盘消息
 	ArrayEnum<bool, MouseCode::MAX_NUM> _keyMouse;
-	//上一帧的状态
+	// 上一帧的状态
 	ArrayEnum<bool, MouseCode::MAX_NUM> _keyMousePre;
 
 	Point _cursorPosPre;
 	Point _cursorPos;
+
+	// 鼠标左键双击相关
+	Point _cursorPosClickPre;
+	time_t _tClickPre;
+	time_t _tMaxClickDouble;
+	int _disMaxClickDouble;
+	bool _bClickDouble;
+
+
 
 	bool _bNoWriteLast;
 

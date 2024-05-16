@@ -19,7 +19,7 @@ std::vector<dl::PointU> getCircle(const Size& size, const PointU& xy, unsigned r
 	{
 		for (unsigned i = 0; i < w; ++i)
 		{
-			if (DisPow2U(PointU{ i, j }, center) <= rad * rad)
+			if (DistancePow2U(PointU{ i, j }, center) <= rad * rad)
 			{
 				PointU out_xy = PointU{ i, j } - xy;
 				if (out_xy[0] < size[0]
@@ -55,7 +55,7 @@ std::vector<dl::Point> getCircle(const Point& xy, unsigned rad)
 
 dl::Position4 Slerp(const Position4& q0, const Position4& q1, const Float& t)
 {
-	Float magnitude = sqrt(DisPow2(q0) * DisPow2(q1));
+	Float magnitude = sqrt(DistancePow2(q0) * DistancePow2(q1));
 	assert(magnitude > 0);
 	Float product = DotProduct(q0, q1) / magnitude;
 	Float product_abs = std::abs(product);

@@ -194,6 +194,10 @@ void File::GetPathContent(std::string_view path, std::vector<std::string>& ret,
 			if (folder)
 			{
 				std::string path = fe.path().string();
+				String::CvtPathSeparator(path);
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+				path = dl::CodeCvt::MultiByteToUtf8(path.c_str());
+#endif
 				ret.push_back(path + "/");
 			}
 		}
@@ -202,6 +206,10 @@ void File::GetPathContent(std::string_view path, std::vector<std::string>& ret,
 			if (file)
 			{
 				std::string path_name = fe.path().string();
+				String::CvtPathSeparator(path_name);
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+				path_name = dl::CodeCvt::MultiByteToUtf8(path_name.c_str());
+#endif
 
 				if (no_reg || std::regex_search(path_name, reg))
 					ret.push_back(path_name);

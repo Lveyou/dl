@@ -17,6 +17,16 @@ time_t Time::GetTimeStamp()
 	return system_clock::to_time_t(today);
 }
 
+time_t Time::GetTimeStampMillisecond()
+{
+	using namespace std::chrono;
+
+	auto current = high_resolution_clock::now();
+	auto duration = duration_cast<milliseconds>(current.time_since_epoch());
+
+	return duration.count();
+}
+
 std::string Time::TimeStampDelta2String(time_t t)
 {
 	time_t h = t / 3600;

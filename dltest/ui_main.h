@@ -108,6 +108,11 @@ public:
 			_selectName = name;
 			_change_scene();
 		}
+
+		if (g_input->ClickDouble())
+		{
+			g_system->ShowMessageBox("提示", "双击触发！");
+		}
 	}
 	~UIMain()
 	{

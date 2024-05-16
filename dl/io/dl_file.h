@@ -46,6 +46,7 @@ namespace dl::File
 * @param[out] ret 返回的文件名（相对于path）
 * @param[in] regex 正则表达式，例如 .(png|jpg)$
 * @param[in] recursion 递归文件夹
+* @retval 返回绝对路径
 */
 void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 	std::string_view regex = "", bool recursion = true);
@@ -58,6 +59,7 @@ void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 * @param[in] folder 是否包含目录
 * @param[in] file 是否包含文件
 * @note 排除特定文件写法：^(?!a.png$|b.jpg$).*.(png|jpg)$
+* @retval 返回绝对路径
 */
 void GetPathContent(std::string_view path, std::vector<std::string>& ret,
 	std::string_view regex = "", bool folder = true, bool file = true);

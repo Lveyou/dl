@@ -75,11 +75,30 @@ public:
 		return std::chrono::duration<double, std::chrono::seconds::period>
 			(current - _start).count();
 	}
+	//--------------------------------当前帧时间--------------------------------
+	/**
+	* @brief 返回当前帧时间戳
+	*/
+	time_t GetFrameTimeStamp()
+	{
+		return _frame._timeStamp;
+	}
+	/**
+	* @brief 返回当前帧时间戳
+	*/
+	time_t GetFrameTimeStampMill()
+	{
+		return _frame._timeStampMill;
+	}
 	//--------------------------------时间戳--------------------------------
 	/**
 	 @brief 返回时间戳
 	*/
 	static time_t GetTimeStamp();
+	/**
+	 @brief 返回时间戳，毫秒
+	*/
+	static time_t GetTimeStampMillisecond();
 	
 	/**
 	* @brief 时间戳间隔 -> xx:xx:xx
@@ -123,6 +142,13 @@ private:
 
 	std::chrono::high_resolution_clock::time_point _start;//起始时间
 	std::chrono::high_resolution_clock::time_point _last;//上帧时间
+
+	struct Frame
+	{
+		time_t _timeStamp;
+		time_t _timeStampMill;
+	};
+	Frame _frame;
 
 	//帧末尾，计算这一帧花费时间（但是下一帧才访问到）
 	void _update();

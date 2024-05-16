@@ -9,6 +9,9 @@
 #if (DL_PLATFORM != DL_PLATFORM_ANDROID)
 // glfw必须包含在windows.h后面
 #include <GLFW/glfw3.h>
+#define GLFW_EXPOSE_NATIVE_WIN32
+#include <GLFW/glfw3native.h>
+
 #endif
 
 
@@ -131,24 +134,12 @@ void System::Start(const ParamWindow& param)
 {
 #if (DL_PLATFORM != DL_PLATFORM_ANDROID)
 	//------------------创建窗口------------------------
-	if (!glfwInit())
-	{
-		log("glfw 初始化失败！");
-		return;
-	}
-
-	glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);//设置不使用OpenGL
-	//glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);//设置窗口禁止修改大小
-
-	_imp->_monitor = glfwGetPrimaryMonitor();
-	log(fmt::format("当前显示器：{}", glfwGetMonitorName(_imp->_monitor)));
-
 	_imp->_window = glfwCreateWindow((int)param._size[0], (int)param._size[1],
 		param._strTitle.c_str(), nullptr, nullptr);
 
 	if (!_imp->_window)
 	{
-		log("窗口创建失败！");
+		log_err("窗口创建失败！");
 		return;
 	}
 	//SetWindowCenter();
@@ -185,12 +176,28 @@ void System::Start(const ParamWindow& param)
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 	timeBeginPeriod(1);
 #endif
+
+	// 获取窗口句柄
+	glfwWindowShouldClose(_imp->_window);
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+	_nativeWindow = glfwGetWin32Window(_imp->_window);
+#elif DL_PLATFORM == DL_PLATFORM_LINUX
+	_nativeWindow = glfwGetX11Window(_imp->_window);
+#elif DL_PLATFORM == DL_PLATFORM_ANDROID
+#endif
+	//glfwGetCocoaWindow macos
+
+	//
 	while (!glfwWindowShouldClose(_imp->_window))
 	{
-		g_input->_update();//覆盖旧状态
-		glfwPollEvents();
+		g_time->_frame._timeStamp = Time::GetTimeStamp();
+		g_time->_frame._timeStampMill = Time::GetTimeStampMillisecond();
 
-		g_physics->Update();//计算物理
+		g_input->_update();// 覆盖旧状态
+		glfwPollEvents();
+		g_input->_update_late();
+
+		g_physics->Update();// 计算物理
 
 		g_ui->_update_pre();
 		g_ui->_update();
@@ -356,6 +363,33 @@ std::string System::GetClipboardString()
 	if (!str)
 		return {};
 	return str;
+}
+
+void System::ShowMessageBox(std::string_view title, std::string_view text)
+{
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+	::MessageBoxW((HWND)_nativeWindow, CodeCvt::Utf8ToWideChar(text).c_str(), CodeCvt::Utf8ToWideChar(title).c_str(), MB_OK);
+#else
+	assert(0);
+#endif
+}
+
+void System::_init_glfw()
+{
+#if (DL_PLATFORM != DL_PLATFORM_ANDROID)
+	//------------------创建窗口------------------------
+	if (!glfwInit())
+	{
+		log_err("glfw 初始化失败！");
+		return;
+	}
+
+	glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);//设置不使用OpenGL
+	//glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);//设置窗口禁止修改大小
+
+	_imp->_monitor = glfwGetPrimaryMonitor();
+	log_msg("当前显示器：{}", glfwGetMonitorName(_imp->_monitor));
+#endif
 }
 
 const RenderInfo2D& System::GetRenderInfo2D()

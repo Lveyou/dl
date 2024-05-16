@@ -80,6 +80,7 @@ void Engine::Init()
 	g_freetype = _param._useFreetype ? new FreeType : nullptr;
 #ifndef DL_DISABLE_RENDER
 	g_system = new System;
+	g_system->_init_glfw();
 	g_input = new Input;
 	g_factory = new Factory;
 	g_ui = new UI::Manager;

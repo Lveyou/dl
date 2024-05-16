@@ -142,7 +142,14 @@ public:
 	{
 		return _vecDropFile;
 	}
-	
+	/**
+	* @brief 系统框提示
+	* @param[in] title 标题
+	* @param[in] text 内容
+	*/
+	void ShowMessageBox(std::string_view title, std::string_view text);
+
+
 	//! 内部调用
 	void _add_drop_file(std::string_view str)
 	{
@@ -150,6 +157,9 @@ public:
 	}
 
 	SystemImp* GetImp() { return _imp; }
+
+	// 提前初始化，以便使用glfw的一些接口，例如显示器相关
+	void _init_glfw();
 private:
 	SystemImp* _imp;
 	Func _funcInit;
@@ -157,6 +167,8 @@ private:
 
 	CursorMode _cursorMode;
 	bool _bCursorModeChange;
+
+	void* _nativeWindow;
 
 	std::vector<std::string> _vecDropFile;
 };

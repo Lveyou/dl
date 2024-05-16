@@ -50,7 +50,7 @@ public:
 
 				Point xy_dt = _xy1 - _xy0;
 				_txt[2]->SetString(fmt::format("dx: {} dy: {}", xy_dt[0], xy_dt[1]));
-				_txt[3]->SetString(fmt::format("dis: {}", (unsigned)sqrt(Math::DisPow2(xy_dt))));
+				_txt[3]->SetString(fmt::format("dis: {}", (unsigned)sqrt(Math::DistancePow2(xy_dt))));
 
 				Position size0 = toPosition(_txt[0]->GetSize());
 				Position size1 = toPosition(_txt[1]->GetSize());

@@ -239,19 +239,19 @@ void NormalizeFast(std::array<float, N>& v)
 * @note	有符号版本
 */
 template <IsSigned T>
-T DisPow2(const std::array<T, 2>& a)
+T DistancePow2(const std::array<T, 2>& a)
 {
 	return a[0] * a[0] + a[1] * a[1];
 }
 
 template <IsSigned T>
-T DisPow2(const std::array<T, 3>& a)
+T DistancePow2(const std::array<T, 3>& a)
 {
 	return a[0] * a[0] + a[1] * a[1] + a[2] * a[2];
 }
 
 template <IsSigned T>
-T DisPow2(const std::array<T, 4>& a)
+T DistancePow2(const std::array<T, 4>& a)
 {
 	return a[0] * a[0] + a[1] * a[1] + a[2] * a[2] + a[3] * a[3];
 }
@@ -261,9 +261,9 @@ T DisPow2(const std::array<T, 4>& a)
 * @note	有符号版本
 */
 template <IsSigned T>
-T DisPow2(const std::array<T, 2>& a, const std::array<T, 2>& b)
+T DistancePow2(const std::array<T, 2>& a, const std::array<T, 2>& b)
 {
-	return DisPow2(b - a);
+	return DistancePow2(b - a);
 }
 
 
@@ -296,7 +296,7 @@ T0 AddU(T0 a, T1 b)
 * @note	无符号版本
 */
 template <IsUnsigned T>
-T DisPow2U(const std::array<T, 2>& a, const std::array<T, 2>& b)
+T DistancePow2U(const std::array<T, 2>& a, const std::array<T, 2>& b)
 {
 	unsigned dx = DisU(a[0], b[0]);
 	unsigned dy = DisU(a[1], b[1]);
@@ -309,7 +309,7 @@ T DisPow2U(const std::array<T, 2>& a, const std::array<T, 2>& b)
 template <IsSigned T, size_t N>
 void Normalize(std::array<T, N>& v)
 {
-	T length = DisPow2(v);
+	T length = DistancePow2(v);
 	length = sqrt(length);
 
 	v /= length;
