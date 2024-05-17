@@ -20,6 +20,7 @@
 #include "base/dl_concept.h"
 #include "math/dl_algorithm.h"
 #include "memory/dl_buffer.h"
+#include "memory/dl_memory.h"
 
 namespace dl
 {
@@ -144,6 +145,10 @@ public:
 	*/
 	void SetPos(size_t pos);
 
+	/**
+	* @brief 压缩当前内存
+	*/
+	void Compress(Memory::CompressMode mode);
 
 	/**
 	* @brief 标记内存已经被移走所有权，析构函数不再释放

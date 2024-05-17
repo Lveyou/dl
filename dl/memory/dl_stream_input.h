@@ -178,9 +178,11 @@ public:
 	* @note 需要解压时，必须全部读完，将忽略length
 	*/
 	bool LoadFromFile(std::string_view path_name, bool decompress = false, size_t length = 0);
-	void LoadFromMemory(Buffer buf, bool decompress = false);
+	void LoadFromMemory(BufferView buf, bool decompress = false);
 
 	size_t GetPos() { return _head; }
+	size_t GetRemain() { return _buf.size() - _head; }
+
 	void SetPos(size_t pos);
 	std::byte* GetCurrent()
 	{

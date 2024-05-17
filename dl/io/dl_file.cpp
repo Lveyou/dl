@@ -52,7 +52,7 @@ Buffer File::GetBuffer(std::ifstream& ifs)
 	Buffer ret;
 
 	ifs.seekg(0, std::ios::end);
-	ret.resize(ifs.tellg());
+	ret.resize((size_t)ifs.tellg());
 	ifs.seekg(0, std::ios::beg);
 
 
@@ -675,6 +675,12 @@ bool File::CreateFolder(std::string_view path)
 			return create_directories(p);
 		}
 #endif
+		if (path.back() == '/')
+		{// 末尾斜杠移除
+			std::string_view s{ path.begin(), path.end() - 1 };
+			std::filesystem::path p{ CastU8StringView(s) };
+			return create_directories(p);
+		}
 		std::filesystem::path p{ CastU8StringView(path) };
 		return create_directories(p);
 	}
@@ -832,7 +838,7 @@ bool File::IsExist(std::string_view path_name)
 		std::filesystem::path p{ CastU8StringView(path_name) };
 		return exists(p);
 	}
-	catch (std::filesystem::filesystem_error& e)
+	catch (std::filesystem::filesystem_error&)
 	{
 	}
 	catch (...)

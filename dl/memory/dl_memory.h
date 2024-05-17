@@ -15,7 +15,12 @@
 
 namespace dl::Memory
 {
-
+	enum CompressMode
+	{
+		E_NONE,
+		E_ZIP,
+		E_LZ4
+	};
 //-------------------------------------lz4-----------------------------------
 /**
 * @brief 压缩数据，使用lz4算法

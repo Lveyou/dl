@@ -81,7 +81,7 @@ bool StreamInput::LoadFromFile(std::string_view path_name, bool decompress, size
 	return true;
 }
 
-void StreamInput::LoadFromMemory(Buffer buf, bool decompress)
+void StreamInput::LoadFromMemory(BufferView buf, bool decompress)
 {
 	//有可能已经加载过了
 	_buf.clear();
@@ -93,7 +93,7 @@ void StreamInput::LoadFromMemory(Buffer buf, bool decompress)
 	}
 	else
 	{
-		_buf = buf;
+		_buf = CreateBuffer(buf);
 	}
 }
 

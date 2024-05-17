@@ -96,4 +96,24 @@ void StreamOutput::SetPos(size_t pos)
 	_head = pos;
 }
 
+void StreamOutput::Compress(Memory::CompressMode mode)
+{
+	if (mode == Memory::E_NONE)
+		return;
+
+	Buffer src = { _buf.begin(), _buf.begin() + _head };
+	Buffer buf;
+	if(mode == Memory::E_LZ4)
+		buf = Memory::CompressLz4(src);
+	else if (mode == Memory::E_ZIP)
+		buf = Memory::CompressZip(src);
+	else
+	{
+		log_err("无效的压缩模式：", (int)mode);
+	}
+
+	memcpy(_buf.data(), buf.data(), buf.size());
+	_head = buf.size();
+}
+
 }

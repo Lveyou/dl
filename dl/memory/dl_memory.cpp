@@ -128,11 +128,15 @@ Buffer DecompressLz4(BufferView src, size_t size_origin)
 	}
 	else
 	{
-		Buffer ret;
 		ret.resize(size_origin);
 
 		int size_tar = LZ4_decompress_safe((char*)src.data(), (char*)ret.data(),
 			(int)src.size(), (int)size_origin);
+		if (size_tar != size_origin)
+		{
+			log_err("解压失败！");
+			return {};
+		}
 		ret.resize((size_t)size_tar);
 	}
 	return ret;
@@ -148,8 +152,9 @@ Buffer CompressZip(BufferView src)
 		(const Bytef*)src.data(), (uLong)src.size()) != Z_OK)
 	{
 		log_err("压缩失败！");
-		ret.resize(size_tar);
+		ret.clear();
 	}
+	ret.resize(size_tar);
 	return ret;
 }
 
@@ -192,7 +197,6 @@ Buffer DecompressZip(BufferView src, size_t size_origin /*= 0*/)
 	}
 	else
 	{
-		Buffer ret;
 		ret.resize(size_origin); 
 		uLong size_temp = (uLong)size_origin;
 

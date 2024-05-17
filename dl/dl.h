@@ -37,6 +37,7 @@
 
 #include <tool/dl_tool_debug_info.h>
 #include <tool/dl_tool_ruler.h>
+#include <tool/dl_tool_archiver.h>
 
 
 //#include <render/dl_factory.h>
