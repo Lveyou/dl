@@ -111,8 +111,7 @@ void StreamOutput::Compress(Memory::CompressMode mode)
 	{
 		log_err("无效的压缩模式：", (int)mode);
 	}
-
-	memcpy(_buf.data(), buf.data(), buf.size());
+	_buf = buf;
 	_head = buf.size();
 }
 
