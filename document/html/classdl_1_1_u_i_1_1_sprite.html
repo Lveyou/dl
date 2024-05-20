@@ -89,6 +89,8 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:a0a626b2fccfcec52bfea9a56cfaaa991"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaef7ed062e260d4f46e304e06b1b080d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_coor.html">Coor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_sprite.html#aaef7ed062e260d4f46e304e06b1b080d">GetCoor</a> ()</td></tr>
 <tr class="separator:aaef7ed062e260d4f46e304e06b1b080d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a14c62b644ebd1267ef78dbbfcadd9027"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#ac17415c84f2cd9e1af5edeb58ff3bc5b">gcSprite</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_sprite.html#a14c62b644ebd1267ef78dbbfcadd9027">GetSprite</a> ()</td></tr>
+<tr class="separator:a14c62b644ebd1267ef78dbbfcadd9027"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a00cf7be9ddfb443d1b905ac5e99cdc0f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_sprite.html#a00cf7be9ddfb443d1b905ac5e99cdc0f">SetMode</a> (const <a class="el" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> &amp;size, <a class="el" href="classdl_1_1_u_i_1_1_sprite.html#a6ed94767390be76cd75797eb6a6c4c0e">Mode</a> mode)</td></tr>
 <tr class="separator:a00cf7be9ddfb443d1b905ac5e99cdc0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a54653f93b20a8d1f5f4e9604170f7282"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_u_i_1_1_sprite.html#a6ed94767390be76cd75797eb6a6c4c0e">Mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_sprite.html#a54653f93b20a8d1f5f4e9604170f7282">GetMode</a> ()</td></tr>
@@ -108,6 +110,7 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a9a87569330a6593228ecc6a889955031"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建ui精灵  <a href="classdl_1_1_u_i_1_1_sprite.html#a9a87569330a6593228ecc6a889955031">更多...</a><br /></td></tr>
 <tr class="separator:a9a87569330a6593228ecc6a889955031"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa50c3d64528d6642e10d7892cdfde3e6"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classdl_1_1_u_i_1_1_sprite.html">Sprite</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_sprite.html#aa50c3d64528d6642e10d7892cdfde3e6">Create</a> (<a class="el" href="namespacedl.html#ac17415c84f2cd9e1af5edeb58ff3bc5b">gcSprite</a> spr)</td></tr>
+<tr class="memdesc:aa50c3d64528d6642e10d7892cdfde3e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建ui精灵  <a href="classdl_1_1_u_i_1_1_sprite.html#aa50c3d64528d6642e10d7892cdfde3e6">更多...</a><br /></td></tr>
 <tr class="separator:aa50c3d64528d6642e10d7892cdfde3e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
@@ -178,7 +181,16 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00055">55</a> 行定义.</p>
+<p>创建ui精灵 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">spr</td><td>精灵 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>以精灵大小创建，舍弃锚点信息 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00060">60</a> 行定义.</p>
 
 </div>
 </div>
@@ -226,7 +238,7 @@ Public 成员函数</h2></td></tr>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">spr</td><td>精灵 </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">size</td><td>显示大小 </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">size</td><td>显示大小（会舍弃锚点信息） </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">mode</td><td>模式 </td></tr>
   </table>
   </dd>
@@ -260,7 +272,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00076">76</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00081">81</a> 行定义.</p>
 
 </div>
 </div>
@@ -287,7 +299,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00086">86</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00092">92</a> 行定义.</p>
 
 </div>
 </div>
@@ -314,7 +326,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00080">80</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00086">86</a> 行定义.</p>
 
 </div>
 </div>
@@ -341,7 +353,34 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00081">81</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00087">87</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a14c62b644ebd1267ef78dbbfcadd9027" name="a14c62b644ebd1267ef78dbbfcadd9027"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14c62b644ebd1267ef78dbbfcadd9027">&#9670;&#160;</a></span>GetSprite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#ac17415c84f2cd9e1af5edeb58ff3bc5b">gcSprite</a> dl::UI::Sprite::GetSprite </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00082">82</a> 行定义.</p>
 
 </div>
 </div>
@@ -368,7 +407,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00065">65</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00070">70</a> 行定义.</p>
 
 </div>
 </div>
@@ -395,7 +434,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00060">60</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00065">65</a> 行定义.</p>
 
 </div>
 </div>
@@ -489,7 +528,7 @@ Public 成员函数</h2></td></tr>
 
 <p>设置绘制顺序 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00071">71</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__sprite_8h_source.html">dl_ui_sprite.h</a> 第 <a class="el" href="dl__ui__sprite_8h_source.html#l00076">76</a> 行定义.</p>
 
 </div>
 </div>

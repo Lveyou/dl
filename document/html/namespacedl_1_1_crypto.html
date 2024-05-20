@@ -67,9 +67,9 @@
 <tr class="memitem:a0c4b2d2ea90be8003837085111dcc944"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_crypto.html#a0c4b2d2ea90be8003837085111dcc944">DecodeHan256</a> (const std::wstring &amp;str, <a class="el" href="namespacedl.html#acd687e9ca559bb751e68ea70fc98e6ab">Buffer</a> &amp;buf)</td></tr>
 <tr class="memdesc:a0c4b2d2ea90be8003837085111dcc944"><td class="mdescLeft">&#160;</td><td class="mdescRight">中文映射编码  <a href="namespacedl_1_1_crypto.html#a0c4b2d2ea90be8003837085111dcc944">更多...</a><br /></td></tr>
 <tr class="separator:a0c4b2d2ea90be8003837085111dcc944"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab8e4c6a649c44fa81d11a147e103ea87"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_crypto.html#ab8e4c6a649c44fa81d11a147e103ea87">HashCrc32</a> (<a class="el" href="namespacedl.html#acbb20533c47695726894703bb2b110fd">BufferView</a> buf)</td></tr>
-<tr class="memdesc:ab8e4c6a649c44fa81d11a147e103ea87"><td class="mdescLeft">&#160;</td><td class="mdescRight">crc32哈希  <a href="namespacedl_1_1_crypto.html#ab8e4c6a649c44fa81d11a147e103ea87">更多...</a><br /></td></tr>
-<tr class="separator:ab8e4c6a649c44fa81d11a147e103ea87"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d6a745c3072b3cd82fffd00bab47f42"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_crypto.html#a3d6a745c3072b3cd82fffd00bab47f42">HashCrc32</a> (<a class="el" href="namespacedl.html#acbb20533c47695726894703bb2b110fd">BufferView</a> buf, uint32_t crc=0)</td></tr>
+<tr class="memdesc:a3d6a745c3072b3cd82fffd00bab47f42"><td class="mdescLeft">&#160;</td><td class="mdescRight">crc32哈希  <a href="namespacedl_1_1_crypto.html#a3d6a745c3072b3cd82fffd00bab47f42">更多...</a><br /></td></tr>
+<tr class="separator:a3d6a745c3072b3cd82fffd00bab47f42"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4ceb9ca52ad2feed2b43708204009bf8"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_crypto.html#a4ceb9ca52ad2feed2b43708204009bf8">EncodeBase64</a> (<a class="el" href="namespacedl.html#acbb20533c47695726894703bb2b110fd">BufferView</a> buf)</td></tr>
 <tr class="memdesc:a4ceb9ca52ad2feed2b43708204009bf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">base64编码  <a href="namespacedl_1_1_crypto.html#a4ceb9ca52ad2feed2b43708204009bf8">更多...</a><br /></td></tr>
 <tr class="separator:a4ceb9ca52ad2feed2b43708204009bf8"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -278,8 +278,8 @@
 
 </div>
 </div>
-<a id="ab8e4c6a649c44fa81d11a147e103ea87" name="ab8e4c6a649c44fa81d11a147e103ea87"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab8e4c6a649c44fa81d11a147e103ea87">&#9670;&#160;</a></span>HashCrc32()</h2>
+<a id="a3d6a745c3072b3cd82fffd00bab47f42" name="a3d6a745c3072b3cd82fffd00bab47f42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d6a745c3072b3cd82fffd00bab47f42">&#9670;&#160;</a></span>HashCrc32()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -288,8 +288,18 @@
           <td class="memname">uint32_t dl::Crypto::HashCrc32 </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespacedl.html#acbb20533c47695726894703bb2b110fd">BufferView</a>&#160;</td>
-          <td class="paramname"><em>buf</em></td><td>)</td>
+          <td class="paramname"><em>buf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>crc</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -297,7 +307,8 @@
 <p>crc32哈希 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">buf</td><td>缓冲区 </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">buf</td><td>缓冲区 </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">crc</td><td>初值 </td></tr>
   </table>
   </dd>
 </dl>

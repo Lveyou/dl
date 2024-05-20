@@ -51,6 +51,7 @@
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">类</a> &#124;
 <a href="#pub-types">Public 类型</a> &#124;
 <a href="#pub-methods">Public 成员函数</a> &#124;
 <a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
@@ -64,12 +65,21 @@
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
-<tr class="memitem:ac04e2ff5803f9e3da305059d2197a79d"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79d">StringFormat</a> { <a class="el" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79da5bbb7f70ba1ff07871254527ada854db">HH_MM_SS</a>
-, <a class="el" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79da99f8dd59380712a0fe1df53b4671691a">YYYY_MM_DD</a>
-, <a class="el" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79da774618930c1bdcede417fea1140c818e">YYYY_MM_DD_HH_MM</a>
-, <a class="el" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79daad31db9f0cebcfc2824dbca57964eba5">YYYY_MM_DD_HH_MM_SS</a>
+<tr class="memitem:a0c2076ba3fa2674c91a8d0496544a69a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_time.html#a0c2076ba3fa2674c91a8d0496544a69a">Type</a> { <br />
+&#160;&#160;<a class="el" href="classdl_1_1_time.html#a0c2076ba3fa2674c91a8d0496544a69aa33277ff9e55c6c1569659e7c13f8119e">ET_YEAR</a> = 1 &lt;&lt; 1
+, <a class="el" href="classdl_1_1_time.html#a0c2076ba3fa2674c91a8d0496544a69aa12ddedef2b81b9792a2c5667dbfa742b">ET_MONTH</a> = 1 &lt;&lt; 2
+, <a class="el" href="classdl_1_1_time.html#a0c2076ba3fa2674c91a8d0496544a69aa212f01a7a9f6705d0db0a41b24fa1b5d">ET_DAY</a> = 1 &lt;&lt; 3
+, <a class="el" href="classdl_1_1_time.html#a0c2076ba3fa2674c91a8d0496544a69aa7214ea2f2e9cd4a9d37e22c0c632a8ee">ET_HOUR</a> = 1 &lt;&lt; 4
+, <br />
+&#160;&#160;<a class="el" href="classdl_1_1_time.html#a0c2076ba3fa2674c91a8d0496544a69aa23845c17a6a7ea434df30dbf2e79eb97">ET_MINUTE</a> = 1 &lt;&lt; 5
+, <a class="el" href="classdl_1_1_time.html#a0c2076ba3fa2674c91a8d0496544a69aa1e51a87b91635493337f3c6b7195684b">ET_SECOND</a> = 1 &lt;&lt; 6
+, <a class="el" href="classdl_1_1_time.html#a0c2076ba3fa2674c91a8d0496544a69aad1d8e63f748c89c5bd3958bbb937a39f">ET_YMD</a> = ET_YEAR | ET_MONTH | ET_DAY
+, <a class="el" href="classdl_1_1_time.html#a0c2076ba3fa2674c91a8d0496544a69aa2c1c65399f463036abf848547004d139">ET_HMS</a> = ET_HOUR | ET_MINUTE | ET_SECOND
+, <br />
+&#160;&#160;<a class="el" href="classdl_1_1_time.html#a0c2076ba3fa2674c91a8d0496544a69aad2ab2bf88a2a9034ba0eedc38e433890">ET_YMD_HMS</a> = ET_YMD | ET_HMS
+<br />
  }</td></tr>
-<tr class="separator:ac04e2ff5803f9e3da305059d2197a79d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="separator:a0c2076ba3fa2674c91a8d0496544a69a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
@@ -87,18 +97,32 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a33846e85406ebd2fca9a9cb8d5cfaa7b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#ac6695b7cb8160d2c472d5b179d48edef">FloatTime</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_time.html#a33846e85406ebd2fca9a9cb8d5cfaa7b">GetCurrent</a> ()</td></tr>
 <tr class="memdesc:a33846e85406ebd2fca9a9cb8d5cfaa7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回游戏运行累计时间  <a href="classdl_1_1_time.html#a33846e85406ebd2fca9a9cb8d5cfaa7b">更多...</a><br /></td></tr>
 <tr class="separator:a33846e85406ebd2fca9a9cb8d5cfaa7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5afcb4b2e5af169cb18159002ea0f105"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_time.html#a5afcb4b2e5af169cb18159002ea0f105">GetCurrent64</a> ()</td></tr>
+<tr class="memdesc:a5afcb4b2e5af169cb18159002ea0f105"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回游戏运行累计时间  <a href="classdl_1_1_time.html#a5afcb4b2e5af169cb18159002ea0f105">更多...</a><br /></td></tr>
+<tr class="separator:a5afcb4b2e5af169cb18159002ea0f105"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae888f7ed49773019c7fc9bda3d274bb1"><td class="memItemLeft" align="right" valign="top">time_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_time.html#ae888f7ed49773019c7fc9bda3d274bb1">GetFrameTimeStamp</a> ()</td></tr>
+<tr class="memdesc:ae888f7ed49773019c7fc9bda3d274bb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回当前帧时间戳  <a href="classdl_1_1_time.html#ae888f7ed49773019c7fc9bda3d274bb1">更多...</a><br /></td></tr>
+<tr class="separator:ae888f7ed49773019c7fc9bda3d274bb1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9971a4fe59e4954bfa7930909ba4a94e"><td class="memItemLeft" align="right" valign="top">time_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_time.html#a9971a4fe59e4954bfa7930909ba4a94e">GetFrameTimeStampMill</a> ()</td></tr>
+<tr class="memdesc:a9971a4fe59e4954bfa7930909ba4a94e"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回当前帧时间戳  <a href="classdl_1_1_time.html#a9971a4fe59e4954bfa7930909ba4a94e">更多...</a><br /></td></tr>
+<tr class="separator:a9971a4fe59e4954bfa7930909ba4a94e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 静态 Public 成员函数</h2></td></tr>
 <tr class="memitem:a43772c5801fe0a8a6cbefcbaaecbb09a"><td class="memItemLeft" align="right" valign="top">static time_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_time.html#a43772c5801fe0a8a6cbefcbaaecbb09a">GetTimeStamp</a> ()</td></tr>
 <tr class="memdesc:a43772c5801fe0a8a6cbefcbaaecbb09a"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回时间戳  <a href="classdl_1_1_time.html#a43772c5801fe0a8a6cbefcbaaecbb09a">更多...</a><br /></td></tr>
 <tr class="separator:a43772c5801fe0a8a6cbefcbaaecbb09a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc14865bbd9a6617c8d2ddb578462eff"><td class="memItemLeft" align="right" valign="top">static time_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_time.html#adc14865bbd9a6617c8d2ddb578462eff">GetTimeStampMillisecond</a> ()</td></tr>
+<tr class="memdesc:adc14865bbd9a6617c8d2ddb578462eff"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回时间戳，毫秒  <a href="classdl_1_1_time.html#adc14865bbd9a6617c8d2ddb578462eff">更多...</a><br /></td></tr>
+<tr class="separator:adc14865bbd9a6617c8d2ddb578462eff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afb0f1876740bd614bf5f934daa69df2b"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_time.html#afb0f1876740bd614bf5f934daa69df2b">TimeStampDelta2String</a> (time_t t)</td></tr>
 <tr class="memdesc:afb0f1876740bd614bf5f934daa69df2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">时间戳间隔 -&gt; xx:xx:xx  <a href="classdl_1_1_time.html#afb0f1876740bd614bf5f934daa69df2b">更多...</a><br /></td></tr>
 <tr class="separator:afb0f1876740bd614bf5f934daa69df2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3accfc7e30d5aa8abc3f1338e17279be"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_time.html#a3accfc7e30d5aa8abc3f1338e17279be">TimeStamp2String</a> (time_t t, <a class="el" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79d">StringFormat</a> sf=<a class="el" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79da5bbb7f70ba1ff07871254527ada854db">StringFormat::HH_MM_SS</a>)</td></tr>
-<tr class="memdesc:a3accfc7e30d5aa8abc3f1338e17279be"><td class="mdescLeft">&#160;</td><td class="mdescRight">时间戳 -&gt; xxxx-xx-xx xx:xx:xx 具体参见第二个参数  <a href="classdl_1_1_time.html#a3accfc7e30d5aa8abc3f1338e17279be">更多...</a><br /></td></tr>
-<tr class="separator:a3accfc7e30d5aa8abc3f1338e17279be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad68b74001c40a911ae55b4c43a925cc0"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_time.html#ad68b74001c40a911ae55b4c43a925cc0">TimeStamp2String</a> (time_t t, <a class="el" href="classdl_1_1_time.html#a0c2076ba3fa2674c91a8d0496544a69a">Type</a> type=<a class="el" href="classdl_1_1_time.html#a0c2076ba3fa2674c91a8d0496544a69aa2c1c65399f463036abf848547004d139">ET_HMS</a>, std::string_view year=&quot;-&quot;, std::string_view month=&quot;-&quot;, std::string_view day=&quot; &quot;, std::string_view hour=&quot;:&quot;, std::string_view minute=&quot;:&quot;, std::string_view second=&quot;&quot;)</td></tr>
+<tr class="memdesc:ad68b74001c40a911ae55b4c43a925cc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">时间戳 -&gt; 字符串  <a href="classdl_1_1_time.html#ad68b74001c40a911ae55b4c43a925cc0">更多...</a><br /></td></tr>
+<tr class="separator:ad68b74001c40a911ae55b4c43a925cc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2de0d3daa4ddf23e851035bfeac91b9"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_time.html#aa2de0d3daa4ddf23e851035bfeac91b9">ExTimeStamp2StringLog</a> ()</td></tr>
+<tr class="separator:aa2de0d3daa4ddf23e851035bfeac91b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
 友元</h2></td></tr>
@@ -109,33 +133,30 @@ Public 成员函数</h2></td></tr>
 <div class="textblock">
 <p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00022">22</a> 行定义.</p>
 </div><h2 class="groupheader">成员枚举类型说明</h2>
-<a id="ac04e2ff5803f9e3da305059d2197a79d" name="ac04e2ff5803f9e3da305059d2197a79d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac04e2ff5803f9e3da305059d2197a79d">&#9670;&#160;</a></span>StringFormat</h2>
+<a id="a0c2076ba3fa2674c91a8d0496544a69a" name="a0c2076ba3fa2674c91a8d0496544a69a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c2076ba3fa2674c91a8d0496544a69a">&#9670;&#160;</a></span>Type</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">enum class <a class="el" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79d">dl::Time::StringFormat</a></td>
+          <td class="memname">enum <a class="el" href="classdl_1_1_time.html#a0c2076ba3fa2674c91a8d0496544a69a">dl::Time::Type</a></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ac04e2ff5803f9e3da305059d2197a79da5bbb7f70ba1ff07871254527ada854db" name="ac04e2ff5803f9e3da305059d2197a79da5bbb7f70ba1ff07871254527ada854db"></a>HH_MM_SS&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac04e2ff5803f9e3da305059d2197a79da99f8dd59380712a0fe1df53b4671691a" name="ac04e2ff5803f9e3da305059d2197a79da99f8dd59380712a0fe1df53b4671691a"></a>YYYY_MM_DD&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac04e2ff5803f9e3da305059d2197a79da774618930c1bdcede417fea1140c818e" name="ac04e2ff5803f9e3da305059d2197a79da774618930c1bdcede417fea1140c818e"></a>YYYY_MM_DD_HH_MM&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac04e2ff5803f9e3da305059d2197a79daad31db9f0cebcfc2824dbca57964eba5" name="ac04e2ff5803f9e3da305059d2197a79daad31db9f0cebcfc2824dbca57964eba5"></a>YYYY_MM_DD_HH_MM_SS&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a0c2076ba3fa2674c91a8d0496544a69aa33277ff9e55c6c1569659e7c13f8119e" name="a0c2076ba3fa2674c91a8d0496544a69aa33277ff9e55c6c1569659e7c13f8119e"></a>ET_YEAR&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0c2076ba3fa2674c91a8d0496544a69aa12ddedef2b81b9792a2c5667dbfa742b" name="a0c2076ba3fa2674c91a8d0496544a69aa12ddedef2b81b9792a2c5667dbfa742b"></a>ET_MONTH&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0c2076ba3fa2674c91a8d0496544a69aa212f01a7a9f6705d0db0a41b24fa1b5d" name="a0c2076ba3fa2674c91a8d0496544a69aa212f01a7a9f6705d0db0a41b24fa1b5d"></a>ET_DAY&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0c2076ba3fa2674c91a8d0496544a69aa7214ea2f2e9cd4a9d37e22c0c632a8ee" name="a0c2076ba3fa2674c91a8d0496544a69aa7214ea2f2e9cd4a9d37e22c0c632a8ee"></a>ET_HOUR&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0c2076ba3fa2674c91a8d0496544a69aa23845c17a6a7ea434df30dbf2e79eb97" name="a0c2076ba3fa2674c91a8d0496544a69aa23845c17a6a7ea434df30dbf2e79eb97"></a>ET_MINUTE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0c2076ba3fa2674c91a8d0496544a69aa1e51a87b91635493337f3c6b7195684b" name="a0c2076ba3fa2674c91a8d0496544a69aa1e51a87b91635493337f3c6b7195684b"></a>ET_SECOND&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0c2076ba3fa2674c91a8d0496544a69aad1d8e63f748c89c5bd3958bbb937a39f" name="a0c2076ba3fa2674c91a8d0496544a69aad1d8e63f748c89c5bd3958bbb937a39f"></a>ET_YMD&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0c2076ba3fa2674c91a8d0496544a69aa2c1c65399f463036abf848547004d139" name="a0c2076ba3fa2674c91a8d0496544a69aa2c1c65399f463036abf848547004d139"></a>ET_HMS&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0c2076ba3fa2674c91a8d0496544a69aad2ab2bf88a2a9034ba0eedc38e433890" name="a0c2076ba3fa2674c91a8d0496544a69aad2ab2bf88a2a9034ba0eedc38e433890"></a>ET_YMD_HMS&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00082">82</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00109">109</a> 行定义.</p>
 
 </div>
 </div>
@@ -168,6 +189,33 @@ Public 成员函数</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">成员函数说明</h2>
+<a id="aa2de0d3daa4ddf23e851035bfeac91b9" name="aa2de0d3daa4ddf23e851035bfeac91b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2de0d3daa4ddf23e851035bfeac91b9">&#9670;&#160;</a></span>ExTimeStamp2StringLog()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::string dl::Time::ExTimeStamp2StringLog </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00129">129</a> 行定义.</p>
+
+</div>
+</div>
 <a id="a33846e85406ebd2fca9a9cb8d5cfaa7b" name="a33846e85406ebd2fca9a9cb8d5cfaa7b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a33846e85406ebd2fca9a9cb8d5cfaa7b">&#9670;&#160;</a></span>GetCurrent()</h2>
 
@@ -194,6 +242,35 @@ Public 成员函数</h2></td></tr>
 <p>返回游戏运行累计时间 </p>
 
 <p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00063">63</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a5afcb4b2e5af169cb18159002ea0f105" name="a5afcb4b2e5af169cb18159002ea0f105"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5afcb4b2e5af169cb18159002ea0f105">&#9670;&#160;</a></span>GetCurrent64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double dl::Time::GetCurrent64 </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回游戏运行累计时间 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00072">72</a> 行定义.</p>
 
 </div>
 </div>
@@ -255,6 +332,64 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
+<a id="ae888f7ed49773019c7fc9bda3d274bb1" name="ae888f7ed49773019c7fc9bda3d274bb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae888f7ed49773019c7fc9bda3d274bb1">&#9670;&#160;</a></span>GetFrameTimeStamp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">time_t dl::Time::GetFrameTimeStamp </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回当前帧时间戳 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00082">82</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a9971a4fe59e4954bfa7930909ba4a94e" name="a9971a4fe59e4954bfa7930909ba4a94e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9971a4fe59e4954bfa7930909ba4a94e">&#9670;&#160;</a></span>GetFrameTimeStampMill()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">time_t dl::Time::GetFrameTimeStampMill </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回当前帧时间戳 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00089">89</a> 行定义.</p>
+
+</div>
+</div>
 <a id="a43772c5801fe0a8a6cbefcbaaecbb09a" name="a43772c5801fe0a8a6cbefcbaaecbb09a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a43772c5801fe0a8a6cbefcbaaecbb09a">&#9670;&#160;</a></span>GetTimeStamp()</h2>
 
@@ -279,6 +414,33 @@ Public 成员函数</h2></td></tr>
 </div><div class="memdoc">
 
 <p>返回时间戳 </p>
+
+</div>
+</div>
+<a id="adc14865bbd9a6617c8d2ddb578462eff" name="adc14865bbd9a6617c8d2ddb578462eff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc14865bbd9a6617c8d2ddb578462eff">&#9670;&#160;</a></span>GetTimeStampMillisecond()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static time_t dl::Time::GetTimeStampMillisecond </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回时间戳，毫秒 </p>
 
 </div>
 </div>
@@ -312,8 +474,8 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
-<a id="a3accfc7e30d5aa8abc3f1338e17279be" name="a3accfc7e30d5aa8abc3f1338e17279be"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3accfc7e30d5aa8abc3f1338e17279be">&#9670;&#160;</a></span>TimeStamp2String()</h2>
+<a id="ad68b74001c40a911ae55b4c43a925cc0" name="ad68b74001c40a911ae55b4c43a925cc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad68b74001c40a911ae55b4c43a925cc0">&#9670;&#160;</a></span>TimeStamp2String()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -330,8 +492,44 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79d">StringFormat</a>&#160;</td>
-          <td class="paramname"><em>sf</em> = <code><a class="el" href="classdl_1_1_time.html#ac04e2ff5803f9e3da305059d2197a79da5bbb7f70ba1ff07871254527ada854db">StringFormat::HH_MM_SS</a></code>&#160;</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_time.html#a0c2076ba3fa2674c91a8d0496544a69a">Type</a>&#160;</td>
+          <td class="paramname"><em>type</em> = <code><a class="el" href="classdl_1_1_time.html#a0c2076ba3fa2674c91a8d0496544a69aa2c1c65399f463036abf848547004d139">ET_HMS</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>year</em> = <code>&quot;-&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>month</em> = <code>&quot;-&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>day</em> = <code>&quot;&#160;&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>hour</em> = <code>&quot;:&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>minute</em> = <code>&quot;:&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>second</em> = <code>&quot;&quot;</code>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -346,7 +544,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>时间戳 -&gt; xxxx-xx-xx xx:xx:xx 具体参见第二个参数 </p>
+<p>时间戳 -&gt; 字符串 </p>
 <dl class="section note"><dt>注解</dt><dd>非线程安全 </dd></dl>
 
 </div>

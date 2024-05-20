@@ -54,50 +54,119 @@
 <a href="dl__net_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;asio.hpp&gt;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="dl__log_8h.html">io/dl_log.h</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="dl__log_8h.html">io/dl_log.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="dl__string_8h.html">base/dl_string.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="dl__thread_8h.html">system/dl_thread.h</a>&quot;</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>{</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="classdl_1_1_network.html">   20</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_network.html">Network</a></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>{</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classdl_1_1_network.html#ad13a5621817dc27f3303f5d100cde814">   23</a></span>    <a class="code hl_function" href="classdl_1_1_network.html#ad13a5621817dc27f3303f5d100cde814">Network</a>()</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>{</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="namespacedl.html#a07923c7c6e72b26211e7b204baeb3bec">   21</a></span>    <span class="keyword">constexpr</span> uint32_t <a class="code hl_variable" href="namespacedl.html#a07923c7c6e72b26211e7b204baeb3bec">NETWORK_MESSAGE_TAG</a> = 0x1efe9722;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structdl_1_1_msg_head.html">   23</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structdl_1_1_msg_head.html">MsgHead</a></div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    {</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <a class="code hl_function" href="classdl_1_1_network.html#a98775b9aed47b44926d83014caff7d3a">Debug</a>();</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    }</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classdl_1_1_network.html#af723034f854f19749417542449c02efd">   30</a></span>    <span class="keyword">static</span> std::string <a class="code hl_function" href="classdl_1_1_network.html#af723034f854f19749417542449c02efd">GetHostName</a>()</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    {</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keywordflow">return</span> asio::ip::host_name();</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    }</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="comment">//static std::string GetIpAddress()</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="comment">//{</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="comment">//  asio::io_context io;</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="comment">//  asio::ip::udp::resolver r{ io };</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="comment">//  asio::query q{ udp::v4(), &quot;google.com&quot;, &quot;&quot; };</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="comment">//}</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="structdl_1_1_msg_head.html#abdea96ff5b0fa3f9aea63211da32dd6e">   25</a></span>        uint32_t <a class="code hl_variable" href="structdl_1_1_msg_head.html#abdea96ff5b0fa3f9aea63211da32dd6e">_magic</a>;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="structdl_1_1_msg_head.html#a6115e5168538daf581da8380f8e01cec">   26</a></span>        uint32_t <a class="code hl_variable" href="structdl_1_1_msg_head.html#a6115e5168538daf581da8380f8e01cec">_size</a>;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structdl_1_1_msg_head.html#ad7f4de649c6b9de472b98998cf7bb6a5">   27</a></span>        uint32_t <a class="code hl_variable" href="structdl_1_1_msg_head.html#ad7f4de649c6b9de472b98998cf7bb6a5">_check</a>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structdl_1_1_msg_head.html#addcd3aaf3c285d79d38b8106239aa4e3">   28</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structdl_1_1_msg_head.html#addcd3aaf3c285d79d38b8106239aa4e3">_compress</a>;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    };</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">class </span>ClientImp;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classdl_1_1_client.html">   32</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_client.html">Client</a></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>{</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classdl_1_1_client.html#aa42d183d3988b2bde9dc782924a60ed5">   35</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classdl_1_1_client.html#aa42d183d3988b2bde9dc782924a60ed5">Connent</a>();</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classdl_1_1_client.html#af2291c4c04ee265dbbbe20cd6dee4ebd">   36</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_client.html#af2291c4c04ee265dbbbe20cd6dee4ebd">Send</a>(<a class="code hl_typedef" href="namespacedl.html#acbb20533c47695726894703bb2b110fd">BufferView</a> buf);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classdl_1_1_client.html#acc08dbb74c6c0b3f35c177d18c032c89">   38</a></span>    <a class="code hl_function" href="classdl_1_1_client.html#acc08dbb74c6c0b3f35c177d18c032c89">Client</a>();</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classdl_1_1_client.html#a5f64918ddde2005d5b31749310d92de5">   39</a></span>    <a class="code hl_function" href="classdl_1_1_client.html#a5f64918ddde2005d5b31749310d92de5">~Client</a>();</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    ClientImp* _imp;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <a class="code hl_class" href="classdl_1_1_thread.html">Thread</a>* _t;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    std::atomic_bool _bEnd;</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classdl_1_1_network.html#a98775b9aed47b44926d83014caff7d3a">   45</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_network.html#a98775b9aed47b44926d83014caff7d3a">Debug</a>()</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    {</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <a class="code hl_define" href="dl__log_8h.html#a156fd6dffd62306e07b5b77739680688">log_msg</a>(<span class="stringliteral">&quot;----------------网络信息-------------\n&quot;</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>            <span class="stringliteral">&quot;主机名：\n{}&quot;</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            <span class="stringliteral">&quot;&quot;</span>,</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            <a class="code hl_function" href="classdl_1_1_network.html#af723034f854f19749417542449c02efd">GetHostName</a>());</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    }</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>};</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keyword">extern</span> Network* <a class="code hl_variable" href="namespacedl.html#a3b99a9aff9e1981bf6bb9af1d8013138">g_net</a>;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}</div>
-<div class="ttc" id="aclassdl_1_1_network_html"><div class="ttname"><a href="classdl_1_1_network.html">dl::Network</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00020">dl_net.h:21</a></div></div>
-<div class="ttc" id="aclassdl_1_1_network_html_a98775b9aed47b44926d83014caff7d3a"><div class="ttname"><a href="classdl_1_1_network.html#a98775b9aed47b44926d83014caff7d3a">dl::Network::Debug</a></div><div class="ttdeci">void Debug()</div><div class="ttdoc">返回本机ip</div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00045">dl_net.h:45</a></div></div>
-<div class="ttc" id="aclassdl_1_1_network_html_ad13a5621817dc27f3303f5d100cde814"><div class="ttname"><a href="classdl_1_1_network.html#ad13a5621817dc27f3303f5d100cde814">dl::Network::Network</a></div><div class="ttdeci">Network()</div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00023">dl_net.h:23</a></div></div>
-<div class="ttc" id="aclassdl_1_1_network_html_af723034f854f19749417542449c02efd"><div class="ttname"><a href="classdl_1_1_network.html#af723034f854f19749417542449c02efd">dl::Network::GetHostName</a></div><div class="ttdeci">static std::string GetHostName()</div><div class="ttdoc">返回主机名</div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00030">dl_net.h:30</a></div></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    std::mutex _mutexSend;<span class="comment">// send队列锁</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    std::list&lt;Buffer&gt; _listSend;<span class="comment">// send队列</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    std::list&lt;Buffer&gt; _listSendTemp;<span class="comment">// 主线程send缓冲</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> _thread_run(<span class="keywordtype">void</span>*);<span class="comment">// 主循环</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>};</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="keyword">class </span>ServerImp;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classdl_1_1_server.html">   53</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_server.html">Server</a></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>{</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classdl_1_1_server.html#ac829997632cf90f732dfb4bbeecc8ccc">   56</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classdl_1_1_server.html#ac829997632cf90f732dfb4bbeecc8ccc">Accept</a>();</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classdl_1_1_server.html#a33caeb7456ac8649ebf09d1d5e202d9a">   57</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_server.html#a33caeb7456ac8649ebf09d1d5e202d9a">Run</a>();</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="classdl_1_1_server.html#af909de52c5d28ab7c5aa196302ba7f99">   59</a></span>    <a class="code hl_function" href="classdl_1_1_server.html#af909de52c5d28ab7c5aa196302ba7f99">Server</a>();</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="classdl_1_1_server.html#add34e05251e585f0a2c66c81cdd7451c">   60</a></span>    <a class="code hl_function" href="classdl_1_1_server.html#add34e05251e585f0a2c66c81cdd7451c">~Server</a>();</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    ServerImp* _imp;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_class" href="classdl_1_1_thread.html">Thread</a>* _t;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> _thread_run(<span class="keywordtype">void</span>*);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>};</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classdl_1_1_network.html">   69</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_network.html">Network</a></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>{</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classdl_1_1_network.html#ad13a5621817dc27f3303f5d100cde814">   72</a></span>    <a class="code hl_function" href="classdl_1_1_network.html#ad13a5621817dc27f3303f5d100cde814">Network</a>()</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    {</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="comment">//Debug();</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classdl_1_1_network.html#af723034f854f19749417542449c02efd">   79</a></span>    <span class="keyword">static</span> std::string <a class="code hl_function" href="classdl_1_1_network.html#af723034f854f19749417542449c02efd">GetHostName</a>();</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="classdl_1_1_network.html#a9d1a6968ca0a7b57ab01a06044f4c8ea">   84</a></span>    <span class="keyword">static</span> std::vector&lt;std::string&gt; <a class="code hl_function" href="classdl_1_1_network.html#a9d1a6968ca0a7b57ab01a06044f4c8ea">GetIpAddressLocal</a>(<span class="keywordtype">bool</span> ipv4 = <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classdl_1_1_network.html#a58177c2ed9f13eb48c319891c67055d9">   88</a></span>    <span class="keyword">static</span> std::string <a class="code hl_function" href="classdl_1_1_network.html#a58177c2ed9f13eb48c319891c67055d9">GetIpAddressLocalFirst</a>(<span class="keywordtype">bool</span> ipv4 = <span class="keyword">true</span>)</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        std::vector&lt;std::string&gt; vec = <a class="code hl_function" href="classdl_1_1_network.html#a9d1a6968ca0a7b57ab01a06044f4c8ea">GetIpAddressLocal</a>(ipv4);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keywordflow">return</span> vec.empty() ? <span class="stringliteral">&quot;127.0.0.1&quot;</span> : vec[0];</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    }</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classdl_1_1_network.html#a98775b9aed47b44926d83014caff7d3a">   94</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_network.html#a98775b9aed47b44926d83014caff7d3a">Debug</a>()</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <a class="code hl_define" href="dl__log_8h.html#a156fd6dffd62306e07b5b77739680688">log_msg</a>(<span class="stringliteral">&quot;----------------网络信息-------------\n&quot;</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            <span class="stringliteral">&quot;主机名：{}\n&quot;</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>            <span class="stringliteral">&quot;本地ip：{}\n&quot;</span>,</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            <a class="code hl_function" href="classdl_1_1_network.html#af723034f854f19749417542449c02efd">GetHostName</a>(),</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            String::Splicing(<a class="code hl_function" href="classdl_1_1_network.html#a9d1a6968ca0a7b57ab01a06044f4c8ea">GetIpAddressLocal</a>()));</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    }</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>};</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="keyword">extern</span> Network* <a class="code hl_variable" href="namespacedl.html#a3b99a9aff9e1981bf6bb9af1d8013138">g_net</a>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>}</div>
+<div class="ttc" id="aclassdl_1_1_client_html"><div class="ttname"><a href="classdl_1_1_client.html">dl::Client</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00032">dl_net.h:33</a></div></div>
+<div class="ttc" id="aclassdl_1_1_client_html_a5f64918ddde2005d5b31749310d92de5"><div class="ttname"><a href="classdl_1_1_client.html#a5f64918ddde2005d5b31749310d92de5">dl::Client::~Client</a></div><div class="ttdeci">~Client()</div></div>
+<div class="ttc" id="aclassdl_1_1_client_html_aa42d183d3988b2bde9dc782924a60ed5"><div class="ttname"><a href="classdl_1_1_client.html#aa42d183d3988b2bde9dc782924a60ed5">dl::Client::Connent</a></div><div class="ttdeci">bool Connent()</div></div>
+<div class="ttc" id="aclassdl_1_1_client_html_acc08dbb74c6c0b3f35c177d18c032c89"><div class="ttname"><a href="classdl_1_1_client.html#acc08dbb74c6c0b3f35c177d18c032c89">dl::Client::Client</a></div><div class="ttdeci">Client()</div></div>
+<div class="ttc" id="aclassdl_1_1_client_html_af2291c4c04ee265dbbbe20cd6dee4ebd"><div class="ttname"><a href="classdl_1_1_client.html#af2291c4c04ee265dbbbe20cd6dee4ebd">dl::Client::Send</a></div><div class="ttdeci">void Send(BufferView buf)</div></div>
+<div class="ttc" id="aclassdl_1_1_network_html"><div class="ttname"><a href="classdl_1_1_network.html">dl::Network</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00069">dl_net.h:70</a></div></div>
+<div class="ttc" id="aclassdl_1_1_network_html_a58177c2ed9f13eb48c319891c67055d9"><div class="ttname"><a href="classdl_1_1_network.html#a58177c2ed9f13eb48c319891c67055d9">dl::Network::GetIpAddressLocalFirst</a></div><div class="ttdeci">static std::string GetIpAddressLocalFirst(bool ipv4=true)</div><div class="ttdoc">返回第一个本地ip，失败返回127.0.0.1</div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00088">dl_net.h:88</a></div></div>
+<div class="ttc" id="aclassdl_1_1_network_html_a98775b9aed47b44926d83014caff7d3a"><div class="ttname"><a href="classdl_1_1_network.html#a98775b9aed47b44926d83014caff7d3a">dl::Network::Debug</a></div><div class="ttdeci">void Debug()</div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00094">dl_net.h:94</a></div></div>
+<div class="ttc" id="aclassdl_1_1_network_html_a9d1a6968ca0a7b57ab01a06044f4c8ea"><div class="ttname"><a href="classdl_1_1_network.html#a9d1a6968ca0a7b57ab01a06044f4c8ea">dl::Network::GetIpAddressLocal</a></div><div class="ttdeci">static std::vector&lt; std::string &gt; GetIpAddressLocal(bool ipv4=true)</div><div class="ttdoc">返回本地ip</div></div>
+<div class="ttc" id="aclassdl_1_1_network_html_ad13a5621817dc27f3303f5d100cde814"><div class="ttname"><a href="classdl_1_1_network.html#ad13a5621817dc27f3303f5d100cde814">dl::Network::Network</a></div><div class="ttdeci">Network()</div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00072">dl_net.h:72</a></div></div>
+<div class="ttc" id="aclassdl_1_1_network_html_af723034f854f19749417542449c02efd"><div class="ttname"><a href="classdl_1_1_network.html#af723034f854f19749417542449c02efd">dl::Network::GetHostName</a></div><div class="ttdeci">static std::string GetHostName()</div><div class="ttdoc">返回主机名</div></div>
+<div class="ttc" id="aclassdl_1_1_server_html"><div class="ttname"><a href="classdl_1_1_server.html">dl::Server</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00053">dl_net.h:54</a></div></div>
+<div class="ttc" id="aclassdl_1_1_server_html_a33caeb7456ac8649ebf09d1d5e202d9a"><div class="ttname"><a href="classdl_1_1_server.html#a33caeb7456ac8649ebf09d1d5e202d9a">dl::Server::Run</a></div><div class="ttdeci">void Run()</div></div>
+<div class="ttc" id="aclassdl_1_1_server_html_ac829997632cf90f732dfb4bbeecc8ccc"><div class="ttname"><a href="classdl_1_1_server.html#ac829997632cf90f732dfb4bbeecc8ccc">dl::Server::Accept</a></div><div class="ttdeci">bool Accept()</div></div>
+<div class="ttc" id="aclassdl_1_1_server_html_add34e05251e585f0a2c66c81cdd7451c"><div class="ttname"><a href="classdl_1_1_server.html#add34e05251e585f0a2c66c81cdd7451c">dl::Server::~Server</a></div><div class="ttdeci">~Server()</div></div>
+<div class="ttc" id="aclassdl_1_1_server_html_af909de52c5d28ab7c5aa196302ba7f99"><div class="ttname"><a href="classdl_1_1_server.html#af909de52c5d28ab7c5aa196302ba7f99">dl::Server::Server</a></div><div class="ttdeci">Server()</div></div>
+<div class="ttc" id="aclassdl_1_1_thread_html"><div class="ttname"><a href="classdl_1_1_thread.html">dl::Thread</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__thread_8h_source.html#l00026">dl_thread.h:27</a></div></div>
 <div class="ttc" id="adl__log_8h_html"><div class="ttname"><a href="dl__log_8h.html">dl_log.h</a></div><div class="ttdoc">日志系统</div></div>
-<div class="ttc" id="adl__log_8h_html_a156fd6dffd62306e07b5b77739680688"><div class="ttname"><a href="dl__log_8h.html#a156fd6dffd62306e07b5b77739680688">log_msg</a></div><div class="ttdeci">#define log_msg(...)</div><div class="ttdef"><b>Definition:</b> <a href="dl__log_8h_source.html#l00193">dl_log.h:193</a></div></div>
+<div class="ttc" id="adl__log_8h_html_a156fd6dffd62306e07b5b77739680688"><div class="ttname"><a href="dl__log_8h.html#a156fd6dffd62306e07b5b77739680688">log_msg</a></div><div class="ttdeci">#define log_msg(...)</div><div class="ttdef"><b>Definition:</b> <a href="dl__log_8h_source.html#l00240">dl_log.h:240</a></div></div>
+<div class="ttc" id="adl__string_8h_html"><div class="ttname"><a href="dl__string_8h.html">dl_string.h</a></div><div class="ttdoc">字符串相关</div></div>
+<div class="ttc" id="adl__thread_8h_html"><div class="ttname"><a href="dl__thread_8h.html">dl_thread.h</a></div><div class="ttdoc">线程封装</div></div>
 <div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00017">dl_array2.h:18</a></div></div>
+<div class="ttc" id="anamespacedl_html_a07923c7c6e72b26211e7b204baeb3bec"><div class="ttname"><a href="namespacedl.html#a07923c7c6e72b26211e7b204baeb3bec">dl::NETWORK_MESSAGE_TAG</a></div><div class="ttdeci">constexpr uint32_t NETWORK_MESSAGE_TAG</div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00021">dl_net.h:21</a></div></div>
 <div class="ttc" id="anamespacedl_html_a3b99a9aff9e1981bf6bb9af1d8013138"><div class="ttname"><a href="namespacedl.html#a3b99a9aff9e1981bf6bb9af1d8013138">dl::g_net</a></div><div class="ttdeci">Network * g_net</div></div>
+<div class="ttc" id="anamespacedl_html_acbb20533c47695726894703bb2b110fd"><div class="ttname"><a href="namespacedl.html#acbb20533c47695726894703bb2b110fd">dl::BufferView</a></div><div class="ttdeci">std::span&lt; std::byte &gt; BufferView</div><div class="ttdef"><b>Definition:</b> <a href="dl__buffer_8h_source.html#l00022">dl_buffer.h:22</a></div></div>
+<div class="ttc" id="astructdl_1_1_msg_head_html"><div class="ttname"><a href="structdl_1_1_msg_head.html">dl::MsgHead</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00023">dl_net.h:24</a></div></div>
+<div class="ttc" id="astructdl_1_1_msg_head_html_a6115e5168538daf581da8380f8e01cec"><div class="ttname"><a href="structdl_1_1_msg_head.html#a6115e5168538daf581da8380f8e01cec">dl::MsgHead::_size</a></div><div class="ttdeci">uint32_t _size</div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00026">dl_net.h:26</a></div></div>
+<div class="ttc" id="astructdl_1_1_msg_head_html_abdea96ff5b0fa3f9aea63211da32dd6e"><div class="ttname"><a href="structdl_1_1_msg_head.html#abdea96ff5b0fa3f9aea63211da32dd6e">dl::MsgHead::_magic</a></div><div class="ttdeci">uint32_t _magic</div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00025">dl_net.h:25</a></div></div>
+<div class="ttc" id="astructdl_1_1_msg_head_html_ad7f4de649c6b9de472b98998cf7bb6a5"><div class="ttname"><a href="structdl_1_1_msg_head.html#ad7f4de649c6b9de472b98998cf7bb6a5">dl::MsgHead::_check</a></div><div class="ttdeci">uint32_t _check</div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00027">dl_net.h:27</a></div></div>
+<div class="ttc" id="astructdl_1_1_msg_head_html_addcd3aaf3c285d79d38b8106239aa4e3"><div class="ttname"><a href="structdl_1_1_msg_head.html#addcd3aaf3c285d79d38b8106239aa4e3">dl::MsgHead::_compress</a></div><div class="ttdeci">bool _compress</div><div class="ttdef"><b>Definition:</b> <a href="dl__net_8h_source.html#l00028">dl_net.h:28</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

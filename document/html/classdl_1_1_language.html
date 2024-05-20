@@ -51,7 +51,7 @@
 </div><!-- top -->
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">类</a> &#124;
+<a href="#pub-types">Public 类型</a> &#124;
 <a href="#pub-methods">Public 成员函数</a> &#124;
 <a href="classdl_1_1_language-members.html">所有成员列表</a>  </div>
   <div class="headertitle"><div class="title">dl::Language类 参考</div></div>
@@ -63,13 +63,24 @@
 
 <p><code>#include &lt;<a class="el" href="dl__language_8h_source.html">dl_language.h</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a328c96d920c245e8752a1f2d1430ff38"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_language.html#a328c96d920c245e8752a1f2d1430ff38">Type</a> : size_t { <a class="el" href="classdl_1_1_language.html#a328c96d920c245e8752a1f2d1430ff38a552f039077ed57fac35fb93c8c09a950">E_ENGLISH</a>
+, <a class="el" href="classdl_1_1_language.html#a328c96d920c245e8752a1f2d1430ff38a63aba35e7ece957921cfde184712c1e6">E_CHINESE</a>
+ }</td></tr>
+<tr class="separator:a328c96d920c245e8752a1f2d1430ff38"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b3a2023883c665d1344c4dc514fd19b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_language.html#a2b3a2023883c665d1344c4dc514fd19b">MulName</a> = std::unordered_map&lt; std::string, std::string, string_hash, std::equal_to&lt;&gt; &gt;</td></tr>
+<tr class="separator:a2b3a2023883c665d1344c4dc514fd19b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ad8bc974044da0aad441d03455a20dd"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_language.html#a5ad8bc974044da0aad441d03455a20dd">MulTag</a> = std::unordered_map&lt; std::string, <a class="el" href="classdl_1_1_language.html#a2b3a2023883c665d1344c4dc514fd19b">MulName</a>, string_hash, std::equal_to&lt;&gt; &gt;</td></tr>
+<tr class="separator:a5ad8bc974044da0aad441d03455a20dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
 <tr class="memitem:a4a2120abfd9fe906b6bee16786176c20"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_language.html#a4a2120abfd9fe906b6bee16786176c20">Language</a> ()</td></tr>
 <tr class="separator:a4a2120abfd9fe906b6bee16786176c20"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa79275eaf95870514f26ee18e2f42b8d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_language.html#aa79275eaf95870514f26ee18e2f42b8d">LoadCsv</a> (std::string_view path_name)</td></tr>
-<tr class="memdesc:aa79275eaf95870514f26ee18e2f42b8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">从CSV文件加载语言配置文件  <a href="classdl_1_1_language.html#aa79275eaf95870514f26ee18e2f42b8d">更多...</a><br /></td></tr>
-<tr class="separator:aa79275eaf95870514f26ee18e2f42b8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad5417250bf27acce54d862986b499df2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_language.html#ad5417250bf27acce54d862986b499df2">LoadXlsx</a> (std::string_view path_name)</td></tr>
+<tr class="memdesc:ad5417250bf27acce54d862986b499df2"><td class="mdescLeft">&#160;</td><td class="mdescRight">从xlsx文件加载语言配置文件  <a href="classdl_1_1_language.html#ad5417250bf27acce54d862986b499df2">更多...</a><br /></td></tr>
+<tr class="separator:ad5417250bf27acce54d862986b499df2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9a68ff13911c5d267f5d72a3e52f2d9a"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_language.html#a9a68ff13911c5d267f5d72a3e52f2d9a">Get</a> (std::string_view tag, std::string_view name)</td></tr>
 <tr class="memdesc:a9a68ff13911c5d267f5d72a3e52f2d9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">失败返回特定字符串，并写入日志  <a href="classdl_1_1_language.html#a9a68ff13911c5d267f5d72a3e52f2d9a">更多...</a><br /></td></tr>
 <tr class="separator:a9a68ff13911c5d267f5d72a3e52f2d9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -85,9 +96,9 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:adba01fde050014203374537af0c9b867"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; std::string &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_language.html#adba01fde050014203374537af0c9b867">GetLangAll</a> ()</td></tr>
 <tr class="memdesc:adba01fde050014203374537af0c9b867"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回所有语言  <a href="classdl_1_1_language.html#adba01fde050014203374537af0c9b867">更多...</a><br /></td></tr>
 <tr class="separator:adba01fde050014203374537af0c9b867"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a51b94aef2e5ba1f7b08ae1c6b58f4f6e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_language.html#a51b94aef2e5ba1f7b08ae1c6b58f4f6e">SetLangCurrent</a> (std::size_t index)</td></tr>
-<tr class="memdesc:a51b94aef2e5ba1f7b08ae1c6b58f4f6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置当前语言  <a href="classdl_1_1_language.html#a51b94aef2e5ba1f7b08ae1c6b58f4f6e">更多...</a><br /></td></tr>
-<tr class="separator:a51b94aef2e5ba1f7b08ae1c6b58f4f6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af24111dd7348ed6a17d950456d5e1848"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_language.html#af24111dd7348ed6a17d950456d5e1848">SetLangCurrent</a> (<a class="el" href="classdl_1_1_language.html#a328c96d920c245e8752a1f2d1430ff38">Type</a> type)</td></tr>
+<tr class="memdesc:af24111dd7348ed6a17d950456d5e1848"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置当前语言  <a href="classdl_1_1_language.html#af24111dd7348ed6a17d950456d5e1848">更多...</a><br /></td></tr>
+<tr class="separator:af24111dd7348ed6a17d950456d5e1848"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2b2c80af6a4e887d457205b58f9459b2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_language.html#a2b2c80af6a4e887d457205b58f9459b2">~Language</a> ()</td></tr>
 <tr class="separator:a2b2c80af6a4e887d457205b58f9459b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -95,7 +106,61 @@ Public 成员函数</h2></td></tr>
 <div class="textblock"><p >语言管理器 </p>
 
 <p class="definition">在文件 <a class="el" href="dl__language_8h_source.html">dl_language.h</a> 第 <a class="el" href="dl__language_8h_source.html#l00027">27</a> 行定义.</p>
-</div><h2 class="groupheader">构造及析构函数说明</h2>
+</div><h2 class="groupheader">成员类型定义说明</h2>
+<a id="a2b3a2023883c665d1344c4dc514fd19b" name="a2b3a2023883c665d1344c4dc514fd19b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b3a2023883c665d1344c4dc514fd19b">&#9670;&#160;</a></span>MulName</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classdl_1_1_language.html#a2b3a2023883c665d1344c4dc514fd19b">dl::Language::MulName</a> =  std::unordered_map&lt;std::string, std::string, string_hash, std::equal_to&lt;&gt; &gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__language_8h_source.html">dl_language.h</a> 第 <a class="el" href="dl__language_8h_source.html#l00082">82</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a5ad8bc974044da0aad441d03455a20dd" name="a5ad8bc974044da0aad441d03455a20dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ad8bc974044da0aad441d03455a20dd">&#9670;&#160;</a></span>MulTag</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classdl_1_1_language.html#a5ad8bc974044da0aad441d03455a20dd">dl::Language::MulTag</a> =  std::unordered_map&lt;std::string, <a class="el" href="classdl_1_1_language.html#a2b3a2023883c665d1344c4dc514fd19b">MulName</a>, string_hash, std::equal_to&lt;&gt; &gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__language_8h_source.html">dl_language.h</a> 第 <a class="el" href="dl__language_8h_source.html#l00083">83</a> 行定义.</p>
+
+</div>
+</div>
+<h2 class="groupheader">成员枚举类型说明</h2>
+<a id="a328c96d920c245e8752a1f2d1430ff38" name="a328c96d920c245e8752a1f2d1430ff38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a328c96d920c245e8752a1f2d1430ff38">&#9670;&#160;</a></span>Type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="classdl_1_1_language.html#a328c96d920c245e8752a1f2d1430ff38">dl::Language::Type</a> : size_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a328c96d920c245e8752a1f2d1430ff38a552f039077ed57fac35fb93c8c09a950" name="a328c96d920c245e8752a1f2d1430ff38a552f039077ed57fac35fb93c8c09a950"></a>E_ENGLISH&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a328c96d920c245e8752a1f2d1430ff38a63aba35e7ece957921cfde184712c1e6" name="a328c96d920c245e8752a1f2d1430ff38a63aba35e7ece957921cfde184712c1e6"></a>E_CHINESE&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="dl__language_8h_source.html">dl_language.h</a> 第 <a class="el" href="dl__language_8h_source.html#l00030">30</a> 行定义.</p>
+
+</div>
+</div>
+<h2 class="groupheader">构造及析构函数说明</h2>
 <a id="a4a2120abfd9fe906b6bee16786176c20" name="a4a2120abfd9fe906b6bee16786176c20"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4a2120abfd9fe906b6bee16786176c20">&#9670;&#160;</a></span>Language()</h2>
 
@@ -166,9 +231,6 @@ Public 成员函数</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">std::optional&lt; std::string_view &gt; dl::Language::GetCheck </td>
@@ -188,16 +250,9 @@ Public 成员函数</h2></td></tr>
           <td></td><td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>失败返回false </p>
-
-<p class="definition">在文件 <a class="el" href="dl__language_8h_source.html">dl_language.h</a> 第 <a class="el" href="dl__language_8h_source.html#l00046">46</a> 行定义.</p>
 
 </div>
 </div>
@@ -225,9 +280,6 @@ Public 成员函数</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">std::vector&lt; std::string_view &gt; dl::Language::GetTagNameAll </td>
@@ -247,17 +299,10 @@ Public 成员函数</h2></td></tr>
           <td></td><td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>返回tag子项，以name字符串开头所有元素 </p>
 <dl class="section note"><dt>注解</dt><dd>例如 {name, ai}，将会返回{name, ai_0}、{name, ai_1}、{name, ai_abc} </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="dl__language_8h_source.html">dl_language.h</a> 第 <a class="el" href="dl__language_8h_source.html#l00069">69</a> 行定义.</p>
 
 </div>
 </div>
@@ -266,9 +311,6 @@ Public 成员函数</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">std::size_t dl::Language::GetTagSize </td>
@@ -278,27 +320,20 @@ Public 成员函数</h2></td></tr>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>返回tag包含的子项数量 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__language_8h_source.html">dl_language.h</a> 第 <a class="el" href="dl__language_8h_source.html#l00060">60</a> 行定义.</p>
-
 </div>
 </div>
-<a id="aa79275eaf95870514f26ee18e2f42b8d" name="aa79275eaf95870514f26ee18e2f42b8d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa79275eaf95870514f26ee18e2f42b8d">&#9670;&#160;</a></span>LoadCsv()</h2>
+<a id="ad5417250bf27acce54d862986b499df2" name="ad5417250bf27acce54d862986b499df2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5417250bf27acce54d862986b499df2">&#9670;&#160;</a></span>LoadXlsx()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void dl::Language::LoadCsv </td>
+          <td class="memname">void dl::Language::LoadXlsx </td>
           <td>(</td>
           <td class="paramtype">std::string_view&#160;</td>
           <td class="paramname"><em>path_name</em></td><td>)</td>
@@ -307,28 +342,38 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>从CSV文件加载语言配置文件 </p>
+<p>从xlsx文件加载语言配置文件 </p>
 <dl class="section note"><dt>注解</dt><dd>可以多次调用以读取不同的文件 </dd></dl>
 
 </div>
 </div>
-<a id="a51b94aef2e5ba1f7b08ae1c6b58f4f6e" name="a51b94aef2e5ba1f7b08ae1c6b58f4f6e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a51b94aef2e5ba1f7b08ae1c6b58f4f6e">&#9670;&#160;</a></span>SetLangCurrent()</h2>
+<a id="af24111dd7348ed6a17d950456d5e1848" name="af24111dd7348ed6a17d950456d5e1848"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af24111dd7348ed6a17d950456d5e1848">&#9670;&#160;</a></span>SetLangCurrent()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void dl::Language::SetLangCurrent </td>
           <td>(</td>
-          <td class="paramtype">std::size_t&#160;</td>
-          <td class="paramname"><em>index</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_language.html#a328c96d920c245e8752a1f2d1430ff38">Type</a>&#160;</td>
+          <td class="paramname"><em>type</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>设置当前语言 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__language_8h_source.html">dl_language.h</a> 第 <a class="el" href="dl__language_8h_source.html#l00073">73</a> 行定义.</p>
 
 </div>
 </div>

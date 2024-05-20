@@ -76,6 +76,7 @@
 <code>#include &quot;<a class="el" href="dl__color_8h_source.html">base/dl_color.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__model__object_8h_source.html">render/dl_model_object.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__camera_8h_source.html">render/dl_camera.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="dl__render__def_8h_source.html">render/dl_render_def.h</a>&quot;</code><br />
 </div>
 <p><a href="dl__vk_8h_source.html">浏览源代码.</a></p>
 <table class="memberdecls">
@@ -140,7 +141,9 @@
 <tr class="separator:a1783793241aef9082da06381fc67b578"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ade7279a2ffb83b2f5ef74a2680524999"><td class="memItemLeft" align="right" valign="top">constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ade7279a2ffb83b2f5ef74a2680524999">dl::NUM_MAX_DRAW_CALL_2D</a> = 100</td></tr>
 <tr class="separator:ade7279a2ffb83b2f5ef74a2680524999"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac81a62f19054484fae1ee54659dbd3e1"><td class="memItemLeft" align="right" valign="top">constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ac81a62f19054484fae1ee54659dbd3e1">dl::NUM_2D_INDEX</a> = 6 * 102400</td></tr>
+<tr class="memitem:af91ff7e5e658ad613ab1651b06f3d8e0"><td class="memItemLeft" align="right" valign="top">constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#af91ff7e5e658ad613ab1651b06f3d8e0">dl::NUM_MAX_2D_SPRITE</a> = 402400</td></tr>
+<tr class="separator:af91ff7e5e658ad613ab1651b06f3d8e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac81a62f19054484fae1ee54659dbd3e1"><td class="memItemLeft" align="right" valign="top">constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ac81a62f19054484fae1ee54659dbd3e1">dl::NUM_2D_INDEX</a> = 6 * NUM_MAX_2D_SPRITE</td></tr>
 <tr class="separator:ac81a62f19054484fae1ee54659dbd3e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab49ca3f7401f8d832cee9f5f11173347"><td class="memItemLeft" align="right" valign="top">constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ab49ca3f7401f8d832cee9f5f11173347">dl::NUM_MAX_DESCRIPTOR_POOL_2D</a> = NUM_MAX_FRAME_IN_FLIGHT * NUM_MAX_DRAW_CALL_2D</td></tr>
 <tr class="separator:ab49ca3f7401f8d832cee9f5f11173347"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -158,6 +161,8 @@
 <tr class="separator:aea4572df7c53151559eb665c602a3563"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad2bcc4930ed09d7c5a82b91da2a12f56"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ad2bcc4930ed09d7c5a82b91da2a12f56">dl::NUM_GFX</a> = 3</td></tr>
 <tr class="separator:ad2bcc4930ed09d7c5a82b91da2a12f56"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1fd7d6b85400017524ef3bbaf8796c36"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a1fd7d6b85400017524ef3bbaf8796c36">dl::USE_MAPPED_2D_UBO</a> = false</td></tr>
+<tr class="separator:a1fd7d6b85400017524ef3bbaf8796c36"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2a529100d9a24ebc78d54dae30c13b70"><td class="memItemLeft" align="right" valign="top">VK *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a2a529100d9a24ebc78d54dae30c13b70">dl::g_vk</a></td></tr>
 <tr class="separator:a2a529100d9a24ebc78d54dae30c13b70"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>

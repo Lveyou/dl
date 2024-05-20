@@ -49,6 +49,7 @@
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">类</a> &#124;
 <a href="#namespaces">命名空间</a> &#124;
 <a href="#func-members">函数</a>  </div>
   <div class="headertitle"><div class="title">dl_type_create.h 文件参考</div></div>
@@ -58,6 +59,8 @@
 <p>类型创建  
 <a href="#details">更多...</a></p>
 <div class="textblock"><code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
 <code>#include &quot;<a class="el" href="dl__type__def_8h_source.html">dl_type_def.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__type__convert_8h_source.html">dl_type_convert.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__type__op_8h_source.html">dl_type_op.h</a>&quot;</code><br />
@@ -65,6 +68,12 @@
 </div>
 <p><a href="dl__type__create_8h_source.html">浏览源代码.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdl_1_1_quad_param.html">dl::QuadParam</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">四边形参数设置  <a href="structdl_1_1_quad_param.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
 命名空间</h2></td></tr>
 <tr class="memitem:namespacedl"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html">dl</a></td></tr>
@@ -90,6 +99,9 @@
 <tr class="memitem:acfeb1343caffc891d59c57ef3bd2c39f"><td class="memItemLeft" align="right" valign="top">constexpr Quad&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#acfeb1343caffc891d59c57ef3bd2c39f">dl::createQuad</a> (Size size, bool center=true)</td></tr>
 <tr class="memdesc:acfeb1343caffc891d59c57ef3bd2c39f"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建一个Quad，可选依据大小居中  <a href="namespacedl.html#acfeb1343caffc891d59c57ef3bd2c39f">更多...</a><br /></td></tr>
 <tr class="separator:acfeb1343caffc891d59c57ef3bd2c39f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a276494335c1e6eeb36cd33deae795681"><td class="memItemLeft" align="right" valign="top">Quad&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a276494335c1e6eeb36cd33deae795681">dl::createQuad</a> (const QuadParam &amp;param)</td></tr>
+<tr class="memdesc:a276494335c1e6eeb36cd33deae795681"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建一个Quad，根据参数  <a href="namespacedl.html#a276494335c1e6eeb36cd33deae795681">更多...</a><br /></td></tr>
+<tr class="separator:a276494335c1e6eeb36cd33deae795681"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4ec024831d2506e9a37f6dba51d8cb2d"><td class="memItemLeft" align="right" valign="top">constexpr Rect&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a4ec024831d2506e9a37f6dba51d8cb2d">dl::createRect</a> (const Size &amp;size)</td></tr>
 <tr class="memdesc:a4ec024831d2506e9a37f6dba51d8cb2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建一个Rect，依据大小  <a href="namespacedl.html#a4ec024831d2506e9a37f6dba51d8cb2d">更多...</a><br /></td></tr>
 <tr class="separator:a4ec024831d2506e9a37f6dba51d8cb2d"><td class="memSeparator" colspan="2">&#160;</td></tr>

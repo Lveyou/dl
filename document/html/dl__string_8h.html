@@ -83,7 +83,9 @@ string的size和length相同。我们需要保证结尾不包含0的 </dd>
 <dd>
 wstring_convert在C++17已经弃用，使用iconv来转换编码，在CodeCvt文件</dd>
 <dd>
-to_string进行基本类型转换，toString作为复杂类型转换，format多个变量时使用 </dd>
+to_string转换为字符串， </dd>
+<dd>
+toXxx作为复杂类型转换，format多个变量时使用 </dd>
 <dd>
 format非编译期时使用：vformat(fmt, std::make_format_args(v)); </dd></dl>
 

@@ -50,6 +50,7 @@
 <div class="header">
   <div class="summary">
 <a href="#namespaces">命名空间</a> &#124;
+<a href="#enum-members">枚举</a> &#124;
 <a href="#func-members">函数</a>  </div>
   <div class="headertitle"><div class="title">dl_file.h 文件参考</div></div>
 </div><!--header-->
@@ -72,6 +73,14 @@
 <tr class="memitem:namespacedl_1_1_file"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html">dl::File</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:a65ba6efea9a512e9ba5c2d10d5e3fba0"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a65ba6efea9a512e9ba5c2d10d5e3fba0">dl::File::CopyMode</a> { <a class="el" href="namespacedl_1_1_file.html#a65ba6efea9a512e9ba5c2d10d5e3fba0ab50339a10e1de285ac99d4c3990b8693">dl::File::NONE</a>
+, <a class="el" href="namespacedl_1_1_file.html#a65ba6efea9a512e9ba5c2d10d5e3fba0a3a5974efbe92686d30f0261a204e6ee7">dl::File::OVERRIDE</a>
+, <a class="el" href="namespacedl_1_1_file.html#a65ba6efea9a512e9ba5c2d10d5e3fba0ab85df04e922fe1dd3c1f0692faeaacef">dl::File::SKIP</a>
+ }</td></tr>
+<tr class="separator:a65ba6efea9a512e9ba5c2d10d5e3fba0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
 <tr class="memitem:a3ee7cd52109759691467c4056ce675f2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a3ee7cd52109759691467c4056ce675f2">dl::File::GetPathFileAll</a> (std::string_view path, std::vector&lt; std::string &gt; &amp;ret, std::string_view regex=&quot;&quot;, bool recursion=true)</td></tr>
@@ -88,6 +97,9 @@
 <tr class="separator:a28468f91b9f718653b091db839b241b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7afdc780937a728bb52260dfab167e20"><td class="memItemLeft" align="right" valign="top">std::ifstream&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a7afdc780937a728bb52260dfab167e20">dl::File::Get</a> (std::string_view path_name, bool is_binary=true)</td></tr>
 <tr class="separator:a7afdc780937a728bb52260dfab167e20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac04461b090a20b71d44a5f9bfa859077"><td class="memItemLeft" align="right" valign="top">std::ofstream&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#ac04461b090a20b71d44a5f9bfa859077">dl::File::Set</a> (std::string_view path_name, bool is_binary=true, bool is_app=false)</td></tr>
+<tr class="memdesc:ac04461b090a20b71d44a5f9bfa859077"><td class="mdescLeft">&#160;</td><td class="mdescRight">打开一个文件（只写）  <a href="namespacedl_1_1_file.html#ac04461b090a20b71d44a5f9bfa859077">更多...</a><br /></td></tr>
+<tr class="separator:ac04461b090a20b71d44a5f9bfa859077"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a89af12f224acac3614dbbbc32c53bb66"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a89af12f224acac3614dbbbc32c53bb66">dl::File::ConvertMb2U8</a> (std::string_view path_name, std::string_view out)</td></tr>
 <tr class="memdesc:a89af12f224acac3614dbbbc32c53bb66"><td class="mdescLeft">&#160;</td><td class="mdescRight">将文本文件从mb转到utf-8  <a href="namespacedl_1_1_file.html#a89af12f224acac3614dbbbc32c53bb66">更多...</a><br /></td></tr>
 <tr class="separator:a89af12f224acac3614dbbbc32c53bb66"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -103,6 +115,12 @@
 <tr class="memitem:a8281f88a2d0a6e3c28610589e3858e84"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a8281f88a2d0a6e3c28610589e3858e84">dl::File::SaveBuffer</a> (BufferView buf, std::string_view path_name)</td></tr>
 <tr class="memdesc:a8281f88a2d0a6e3c28610589e3858e84"><td class="mdescLeft">&#160;</td><td class="mdescRight">将内存保存为文件  <a href="namespacedl_1_1_file.html#a8281f88a2d0a6e3c28610589e3858e84">更多...</a><br /></td></tr>
 <tr class="separator:a8281f88a2d0a6e3c28610589e3858e84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ef6bbd7cbaa49af9256047c8150a526"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a4ef6bbd7cbaa49af9256047c8150a526">dl::File::SaveString</a> (BufferView buf, std::string_view path_name)</td></tr>
+<tr class="memdesc:a4ef6bbd7cbaa49af9256047c8150a526"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串保存为文件  <a href="namespacedl_1_1_file.html#a4ef6bbd7cbaa49af9256047c8150a526">更多...</a><br /></td></tr>
+<tr class="separator:a4ef6bbd7cbaa49af9256047c8150a526"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae4009d848f74b85d922cd73b9870c353"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#ae4009d848f74b85d922cd73b9870c353">dl::File::SaveString</a> (std::string_view str, std::string_view path_name)</td></tr>
+<tr class="memdesc:ae4009d848f74b85d922cd73b9870c353"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串保存为文件  <a href="namespacedl_1_1_file.html#ae4009d848f74b85d922cd73b9870c353">更多...</a><br /></td></tr>
+<tr class="separator:ae4009d848f74b85d922cd73b9870c353"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a22b74cc015e6e1ed05c1455b091807e0"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a22b74cc015e6e1ed05c1455b091807e0">dl::File::GetCrc32</a> (std::string_view path_name)</td></tr>
 <tr class="memdesc:a22b74cc015e6e1ed05c1455b091807e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">&zwj;**  <a href="namespacedl_1_1_file.html#a22b74cc015e6e1ed05c1455b091807e0">更多...</a><br /></td></tr>
 <tr class="separator:a22b74cc015e6e1ed05c1455b091807e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -115,9 +133,15 @@
 <tr class="memitem:a02a311244c38b5ff3083b8a2435efedd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a02a311244c38b5ff3083b8a2435efedd">dl::File::DeleteContent</a> (std::string_view path_name)</td></tr>
 <tr class="memdesc:a02a311244c38b5ff3083b8a2435efedd"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除文件夹内容，但不删除文件夹  <a href="namespacedl_1_1_file.html#a02a311244c38b5ff3083b8a2435efedd">更多...</a><br /></td></tr>
 <tr class="separator:a02a311244c38b5ff3083b8a2435efedd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af490481f6936aa978bfedd4ff0a00f27"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#af490481f6936aa978bfedd4ff0a00f27">dl::File::Copy</a> (std::string_view source, std::string_view target)</td></tr>
-<tr class="memdesc:af490481f6936aa978bfedd4ff0a00f27"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制文件  <a href="namespacedl_1_1_file.html#af490481f6936aa978bfedd4ff0a00f27">更多...</a><br /></td></tr>
-<tr class="separator:af490481f6936aa978bfedd4ff0a00f27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f511ec480c6d9ff53bd134d9d63a926"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a6f511ec480c6d9ff53bd134d9d63a926">dl::File::Rename</a> (std::string_view src, std::string_view tar)</td></tr>
+<tr class="memdesc:a6f511ec480c6d9ff53bd134d9d63a926"><td class="mdescLeft">&#160;</td><td class="mdescRight">重命名文件  <a href="namespacedl_1_1_file.html#a6f511ec480c6d9ff53bd134d9d63a926">更多...</a><br /></td></tr>
+<tr class="separator:a6f511ec480c6d9ff53bd134d9d63a926"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7fd5f1b8db8bad24ab1bb6264dbba0d8"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a7fd5f1b8db8bad24ab1bb6264dbba0d8">dl::File::Search</a> (std::string_view path, std::string_view file_name)</td></tr>
+<tr class="memdesc:a7fd5f1b8db8bad24ab1bb6264dbba0d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">从路径搜索文件  <a href="namespacedl_1_1_file.html#a7fd5f1b8db8bad24ab1bb6264dbba0d8">更多...</a><br /></td></tr>
+<tr class="separator:a7fd5f1b8db8bad24ab1bb6264dbba0d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a050ae2e4c1354100a7c2e317e7407f19"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a050ae2e4c1354100a7c2e317e7407f19">dl::File::Copy</a> (std::string_view source, std::string_view target, CopyMode mode=CopyMode::NONE, bool recursion=false)</td></tr>
+<tr class="memdesc:a050ae2e4c1354100a7c2e317e7407f19"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制文件或文件夹  <a href="namespacedl_1_1_file.html#a050ae2e4c1354100a7c2e317e7407f19">更多...</a><br /></td></tr>
+<tr class="separator:a050ae2e4c1354100a7c2e317e7407f19"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7a699ea40c9ece134967495363f05222"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a7a699ea40c9ece134967495363f05222">dl::File::GetExtension</a> (std::string_view path_name, bool has_dot=false)</td></tr>
 <tr class="memdesc:a7a699ea40c9ece134967495363f05222"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回文件后缀  <a href="namespacedl_1_1_file.html#a7a699ea40c9ece134967495363f05222">更多...</a><br /></td></tr>
 <tr class="separator:a7a699ea40c9ece134967495363f05222"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -133,6 +157,12 @@
 <tr class="memitem:a944ba155c2c810d67a8ee8ca5efd6a1b"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a944ba155c2c810d67a8ee8ca5efd6a1b">dl::File::GetFilePath</a> (std::string_view path_name)</td></tr>
 <tr class="memdesc:a944ba155c2c810d67a8ee8ca5efd6a1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回文件所在路径  <a href="namespacedl_1_1_file.html#a944ba155c2c810d67a8ee8ca5efd6a1b">更多...</a><br /></td></tr>
 <tr class="separator:a944ba155c2c810d67a8ee8ca5efd6a1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a84b2589d84e66a0ed7f567d0107f9946"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a84b2589d84e66a0ed7f567d0107f9946">dl::File::GetAbsolute</a> (std::string_view path_name)</td></tr>
+<tr class="memdesc:a84b2589d84e66a0ed7f567d0107f9946"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回绝对路径  <a href="namespacedl_1_1_file.html#a84b2589d84e66a0ed7f567d0107f9946">更多...</a><br /></td></tr>
+<tr class="separator:a84b2589d84e66a0ed7f567d0107f9946"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acde2d5b52b91b3d4f6740604f47a4313"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#acde2d5b52b91b3d4f6740604f47a4313">dl::File::GetRelative</a> (std::string_view path_name, std::string_view path_base)</td></tr>
+<tr class="memdesc:acde2d5b52b91b3d4f6740604f47a4313"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回相对路径  <a href="namespacedl_1_1_file.html#acde2d5b52b91b3d4f6740604f47a4313">更多...</a><br /></td></tr>
+<tr class="separator:acde2d5b52b91b3d4f6740604f47a4313"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac0f557be990b6b800795fa76107689ef"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#ac0f557be990b6b800795fa76107689ef">dl::File::CreateFolder</a> (std::string_view path)</td></tr>
 <tr class="memdesc:ac0f557be990b6b800795fa76107689ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建目录  <a href="namespacedl_1_1_file.html#ac0f557be990b6b800795fa76107689ef">更多...</a><br /></td></tr>
 <tr class="separator:ac0f557be990b6b800795fa76107689ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -151,6 +181,8 @@
 <tr class="memitem:ad71bbfbb1c1a90047440abf028aa5ba7"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#ad71bbfbb1c1a90047440abf028aa5ba7">dl::File::PathStorage</a> ()</td></tr>
 <tr class="memdesc:ad71bbfbb1c1a90047440abf028aa5ba7"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回存储路径 rw（安卓只读）  <a href="namespacedl_1_1_file.html#ad71bbfbb1c1a90047440abf028aa5ba7">更多...</a><br /></td></tr>
 <tr class="separator:ad71bbfbb1c1a90047440abf028aa5ba7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36bbd794f2614ed394d18e91fa1e3784"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a36bbd794f2614ed394d18e91fa1e3784">dl::File::PathStorageRoot</a> ()</td></tr>
+<tr class="separator:a36bbd794f2614ed394d18e91fa1e3784"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7ebe295f85a0e5a50db3b6a905ff01b7"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file.html#a7ebe295f85a0e5a50db3b6a905ff01b7">dl::File::PathPrivate</a> ()</td></tr>
 <tr class="memdesc:a7ebe295f85a0e5a50db3b6a905ff01b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回私有路径 rw  <a href="namespacedl_1_1_file.html#a7ebe295f85a0e5a50db3b6a905ff01b7">更多...</a><br /></td></tr>
 <tr class="separator:a7ebe295f85a0e5a50db3b6a905ff01b7"><td class="memSeparator" colspan="2">&#160;</td></tr>

@@ -52,6 +52,7 @@
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
 <a href="classdl_1_1_vector2-members.html">所有成员列表</a>  </div>
   <div class="headertitle"><div class="title">dl::Vector2&lt; T &gt; 模板类 参考</div></div>
 </div><!--header-->
@@ -70,18 +71,28 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a678d87fcbd506739c0e67823f21112c7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector2.html#a678d87fcbd506739c0e67823f21112c7">Vector2</a> (const <a class="el" href="namespacedl.html#a08d600d694b7c8c76d0e32ff8f2db5fc">Size</a> &amp;size, const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> *p)</td></tr>
 <tr class="memdesc:a678d87fcbd506739c0e67823f21112c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">以指定大小构造，并传入指针赋值初始化  <a href="classdl_1_1_vector2.html#a678d87fcbd506739c0e67823f21112c7">更多...</a><br /></td></tr>
 <tr class="separator:a678d87fcbd506739c0e67823f21112c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35564dd783c70e31ea3efe2974bb122f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector2.html#a35564dd783c70e31ea3efe2974bb122f">Vector2</a> (const <a class="el" href="classdl_1_1_vector2.html">Vector2</a> &amp;b)</td></tr>
+<tr class="memdesc:a35564dd783c70e31ea3efe2974bb122f"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制构造 todo  <a href="classdl_1_1_vector2.html#a35564dd783c70e31ea3efe2974bb122f">更多...</a><br /></td></tr>
+<tr class="separator:a35564dd783c70e31ea3efe2974bb122f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a07de3a8630a3ad5eea3c21b2ac2149bf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector2.html#a07de3a8630a3ad5eea3c21b2ac2149bf">Resize</a> (const <a class="el" href="namespacedl.html#a08d600d694b7c8c76d0e32ff8f2db5fc">Size</a> &amp;size)</td></tr>
 <tr class="memdesc:a07de3a8630a3ad5eea3c21b2ac2149bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">调整为指定大小  <a href="classdl_1_1_vector2.html#a07de3a8630a3ad5eea3c21b2ac2149bf">更多...</a><br /></td></tr>
 <tr class="separator:a07de3a8630a3ad5eea3c21b2ac2149bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa5d25ee4c8f97dcdc8921d48a7f377eb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector2.html#aa5d25ee4c8f97dcdc8921d48a7f377eb">operator[]</a> (std::size_t j)</td></tr>
-<tr class="memdesc:aa5d25ee4c8f97dcdc8921d48a7f377eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第j行  <a href="classdl_1_1_vector2.html#aa5d25ee4c8f97dcdc8921d48a7f377eb">更多...</a><br /></td></tr>
-<tr class="separator:aa5d25ee4c8f97dcdc8921d48a7f377eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aba9b2ac019f07da1016a78bd9c7ad018"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector2.html#aba9b2ac019f07da1016a78bd9c7ad018">operator[]</a> (std::size_t j) const</td></tr>
-<tr class="memdesc:aba9b2ac019f07da1016a78bd9c7ad018"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第j行  <a href="classdl_1_1_vector2.html#aba9b2ac019f07da1016a78bd9c7ad018">更多...</a><br /></td></tr>
-<tr class="separator:aba9b2ac019f07da1016a78bd9c7ad018"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4d929cd273a3209ad2fb0c5bc58c13f"><td class="memItemLeft" align="right" valign="top">std::span&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector2.html#aa4d929cd273a3209ad2fb0c5bc58c13f">operator[]</a> (std::size_t j)</td></tr>
+<tr class="memdesc:aa4d929cd273a3209ad2fb0c5bc58c13f"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第j行  <a href="classdl_1_1_vector2.html#aa4d929cd273a3209ad2fb0c5bc58c13f">更多...</a><br /></td></tr>
+<tr class="separator:aa4d929cd273a3209ad2fb0c5bc58c13f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a63fe3d448e896ebe82606e0710cd8b6d"><td class="memItemLeft" align="right" valign="top">const std::span&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector2.html#a63fe3d448e896ebe82606e0710cd8b6d">operator[]</a> (std::size_t j) const</td></tr>
+<tr class="memdesc:a63fe3d448e896ebe82606e0710cd8b6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第j行  <a href="classdl_1_1_vector2.html#a63fe3d448e896ebe82606e0710cd8b6d">更多...</a><br /></td></tr>
+<tr class="separator:a63fe3d448e896ebe82606e0710cd8b6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a490d725d5cb4a3bff351c4df0e650836"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector2.html#a490d725d5cb4a3bff351c4df0e650836">Get</a> (size_t j, size_t i) const</td></tr>
 <tr class="memdesc:a490d725d5cb4a3bff351c4df0e650836"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第j行 第i个  <a href="classdl_1_1_vector2.html#a490d725d5cb4a3bff351c4df0e650836">更多...</a><br /></td></tr>
 <tr class="separator:a490d725d5cb4a3bff351c4df0e650836"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9eac2261e9e131770ba3aa975e9f0dc6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector2.html#a9eac2261e9e131770ba3aa975e9f0dc6">GetRef</a> (size_t j, size_t i)</td></tr>
+<tr class="separator:a9eac2261e9e131770ba3aa975e9f0dc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f1fb84342bf170d4cc294eae9c11b40"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector2.html#a2f1fb84342bf170d4cc294eae9c11b40">GetPointer</a> (size_t j, size_t i)</td></tr>
+<tr class="memdesc:a2f1fb84342bf170d4cc294eae9c11b40"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回元素地址，失败返回空  <a href="classdl_1_1_vector2.html#a2f1fb84342bf170d4cc294eae9c11b40">更多...</a><br /></td></tr>
+<tr class="separator:a2f1fb84342bf170d4cc294eae9c11b40"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d557787b4ee7fc349ff84b2c2443d3a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector2.html#a0d557787b4ee7fc349ff84b2c2443d3a">GetPointer</a> (const <a class="el" href="namespacedl.html#ac3bc53ee97502b404386abc62fe1ea5c">SizeT</a> &amp;xy)</td></tr>
+<tr class="separator:a0d557787b4ee7fc349ff84b2c2443d3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1222daed8ce2ddcf32b1bb9a6e55abed"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector2.html#a1222daed8ce2ddcf32b1bb9a6e55abed">Set</a> (size_t j, size_t i, const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v)</td></tr>
 <tr class="separator:a1222daed8ce2ddcf32b1bb9a6e55abed"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af17a6a26d26d661d703b7dbe56080565"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector2.html#af17a6a26d26d661d703b7dbe56080565">Fill</a> (const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v)</td></tr>
@@ -112,14 +123,19 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:aca7a867f93ba106a48b1088d0f417fe1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aba30f8a0715a1a8e037b10043cccffbc"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector2.html#aba30f8a0715a1a8e037b10043cccffbc">end</a> ()</td></tr>
 <tr class="separator:aba30f8a0715a1a8e037b10043cccffbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a92f834ba5dbb44b7a6132d44791e81e6"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classdl_1_1_vector2.html">Vector2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector2.html#a92f834ba5dbb44b7a6132d44791e81e6">RotateRightAngle1</a> (const <a class="el" href="classdl_1_1_vector2.html">Vector2</a> &amp;v)</td></tr>
+<tr class="separator:a92f834ba5dbb44b7a6132d44791e81e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt;<br />
 class dl::Vector2&lt; T &gt;</div>
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00028">28</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00029">29</a> 行定义.</p>
 </div><h2 class="groupheader">构造及析构函数说明</h2>
 <a id="aafc02cc5f9423ddddb63dfd5506ba21c" name="aafc02cc5f9423ddddb63dfd5506ba21c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aafc02cc5f9423ddddb63dfd5506ba21c">&#9670;&#160;</a></span>Vector2() <span class="overload">[1/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aafc02cc5f9423ddddb63dfd5506ba21c">&#9670;&#160;</a></span>Vector2() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -145,12 +161,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>空构造 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00034">34</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00035">35</a> 行定义.</p>
 
 </div>
 </div>
 <a id="aec6de4f5bb6deb9882a653d7e1ead4e9" name="aec6de4f5bb6deb9882a653d7e1ead4e9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aec6de4f5bb6deb9882a653d7e1ead4e9">&#9670;&#160;</a></span>Vector2() <span class="overload">[2/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aec6de4f5bb6deb9882a653d7e1ead4e9">&#9670;&#160;</a></span>Vector2() <span class="overload">[2/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -177,12 +193,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>以指定大小构造 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00041">41</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00042">42</a> 行定义.</p>
 
 </div>
 </div>
 <a id="a678d87fcbd506739c0e67823f21112c7" name="a678d87fcbd506739c0e67823f21112c7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a678d87fcbd506739c0e67823f21112c7">&#9670;&#160;</a></span>Vector2() <span class="overload">[3/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a678d87fcbd506739c0e67823f21112c7">&#9670;&#160;</a></span>Vector2() <span class="overload">[3/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -219,7 +235,39 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>以指定大小构造，并传入指针赋值初始化 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00049">49</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00050">50</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a35564dd783c70e31ea3efe2974bb122f" name="a35564dd783c70e31ea3efe2974bb122f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35564dd783c70e31ea3efe2974bb122f">&#9670;&#160;</a></span>Vector2() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdl_1_1_vector2.html">dl::Vector2</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt;::Vector2 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_vector2.html">Vector2</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>b</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>复制构造 todo </p>
+
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00062">62</a> 行定义.</p>
 
 </div>
 </div>
@@ -249,7 +297,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00175">175</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00204">204</a> 行定义.</p>
 
 </div>
 </div>
@@ -278,7 +326,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00179">179</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00208">208</a> 行定义.</p>
 
 </div>
 </div>
@@ -310,7 +358,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>填充值 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00114">114</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00143">143</a> 行定义.</p>
 
 </div>
 </div>
@@ -353,7 +401,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <p>返回第j行 第i个 </p>
 <dl class="section note"><dt>注解</dt><dd>与传统[]访问一致，先访问行 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00097">97</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00106">106</a> 行定义.</p>
 
 </div>
 </div>
@@ -382,7 +430,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00134">134</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00163">163</a> 行定义.</p>
 
 </div>
 </div>
@@ -411,7 +459,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00139">139</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00168">168</a> 行定义.</p>
 
 </div>
 </div>
@@ -440,7 +488,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00144">144</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00173">173</a> 行定义.</p>
 
 </div>
 </div>
@@ -469,7 +517,119 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00154">154</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00183">183</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a0d557787b4ee7fc349ff84b2c2443d3a" name="a0d557787b4ee7fc349ff84b2c2443d3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d557787b4ee7fc349ff84b2c2443d3a">&#9670;&#160;</a></span>GetPointer() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> * <a class="el" href="classdl_1_1_vector2.html">dl::Vector2</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt;::GetPointer </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#ac3bc53ee97502b404386abc62fe1ea5c">SizeT</a> &amp;&#160;</td>
+          <td class="paramname"><em>xy</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00128">128</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2f1fb84342bf170d4cc294eae9c11b40" name="a2f1fb84342bf170d4cc294eae9c11b40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f1fb84342bf170d4cc294eae9c11b40">&#9670;&#160;</a></span>GetPointer() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> * <a class="el" href="classdl_1_1_vector2.html">dl::Vector2</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt;::GetPointer </td>
+          <td>(</td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>j</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>i</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回元素地址，失败返回空 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00121">121</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a9eac2261e9e131770ba3aa975e9f0dc6" name="a9eac2261e9e131770ba3aa975e9f0dc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9eac2261e9e131770ba3aa975e9f0dc6">&#9670;&#160;</a></span>GetRef()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp; <a class="el" href="classdl_1_1_vector2.html">dl::Vector2</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt;::GetRef </td>
+          <td>(</td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>j</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>i</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00112">112</a> 行定义.</p>
 
 </div>
 </div>
@@ -498,7 +658,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00159">159</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00188">188</a> 行定义.</p>
 
 </div>
 </div>
@@ -527,7 +687,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00170">170</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00199">199</a> 行定义.</p>
 
 </div>
 </div>
@@ -556,7 +716,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00165">165</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00194">194</a> 行定义.</p>
 
 </div>
 </div>
@@ -585,7 +745,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00149">149</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00178">178</a> 行定义.</p>
 
 </div>
 </div>
@@ -614,12 +774,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00132">132</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00161">161</a> 行定义.</p>
 
 </div>
 </div>
-<a id="aa5d25ee4c8f97dcdc8921d48a7f377eb" name="aa5d25ee4c8f97dcdc8921d48a7f377eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa5d25ee4c8f97dcdc8921d48a7f377eb">&#9670;&#160;</a></span>operator[]() <span class="overload">[1/2]</span></h2>
+<a id="aa4d929cd273a3209ad2fb0c5bc58c13f" name="aa4d929cd273a3209ad2fb0c5bc58c13f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4d929cd273a3209ad2fb0c5bc58c13f">&#9670;&#160;</a></span>operator[]() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -630,7 +790,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> * <a class="el" href="classdl_1_1_vector2.html">dl::Vector2</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt;::operator[] </td>
+          <td class="memname">std::span&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; <a class="el" href="classdl_1_1_vector2.html">dl::Vector2</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt;::operator[] </td>
           <td>(</td>
           <td class="paramtype">std::size_t&#160;</td>
           <td class="paramname"><em>j</em></td><td>)</td>
@@ -646,12 +806,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回第j行 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00072">72</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00081">81</a> 行定义.</p>
 
 </div>
 </div>
-<a id="aba9b2ac019f07da1016a78bd9c7ad018" name="aba9b2ac019f07da1016a78bd9c7ad018"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aba9b2ac019f07da1016a78bd9c7ad018">&#9670;&#160;</a></span>operator[]() <span class="overload">[2/2]</span></h2>
+<a id="a63fe3d448e896ebe82606e0710cd8b6d" name="a63fe3d448e896ebe82606e0710cd8b6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63fe3d448e896ebe82606e0710cd8b6d">&#9670;&#160;</a></span>operator[]() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -662,7 +822,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> * <a class="el" href="classdl_1_1_vector2.html">dl::Vector2</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt;::operator[] </td>
+          <td class="memname">const std::span&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; <a class="el" href="classdl_1_1_vector2.html">dl::Vector2</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt;::operator[] </td>
           <td>(</td>
           <td class="paramtype">std::size_t&#160;</td>
           <td class="paramname"><em>j</em></td><td>)</td>
@@ -678,7 +838,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回第j行 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00080">80</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00089">89</a> 行定义.</p>
 
 </div>
 </div>
@@ -711,7 +871,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <p>插入行 </p>
 <dl class="section note"><dt>注解</dt><dd>会使 y+1 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00124">124</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00153">153</a> 行定义.</p>
 
 </div>
 </div>
@@ -744,7 +904,37 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <p>调整为指定大小 </p>
 <dl class="section note"><dt>注解</dt><dd>保留原有值 todo </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00063">63</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00072">72</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a92f834ba5dbb44b7a6132d44791e81e6" name="a92f834ba5dbb44b7a6132d44791e81e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92f834ba5dbb44b7a6132d44791e81e6">&#9670;&#160;</a></span>RotateRightAngle1()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classdl_1_1_vector2.html">Vector2</a> <a class="el" href="classdl_1_1_vector2.html">dl::Vector2</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt;::RotateRightAngle1 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_vector2.html">Vector2</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>v</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00213">213</a> 行定义.</p>
 
 </div>
 </div>
@@ -790,7 +980,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00104">104</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vector2_8h_source.html">dl_vector2.h</a> 第 <a class="el" href="dl__vector2_8h_source.html#l00133">133</a> 行定义.</p>
 
 </div>
 </div>

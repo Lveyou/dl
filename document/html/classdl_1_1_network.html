@@ -65,7 +65,6 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:ad13a5621817dc27f3303f5d100cde814"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_network.html#ad13a5621817dc27f3303f5d100cde814">Network</a> ()</td></tr>
 <tr class="separator:ad13a5621817dc27f3303f5d100cde814"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a98775b9aed47b44926d83014caff7d3a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_network.html#a98775b9aed47b44926d83014caff7d3a">Debug</a> ()</td></tr>
-<tr class="memdesc:a98775b9aed47b44926d83014caff7d3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回本机ip  <a href="classdl_1_1_network.html#a98775b9aed47b44926d83014caff7d3a">更多...</a><br /></td></tr>
 <tr class="separator:a98775b9aed47b44926d83014caff7d3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
@@ -73,10 +72,16 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:af723034f854f19749417542449c02efd"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_network.html#af723034f854f19749417542449c02efd">GetHostName</a> ()</td></tr>
 <tr class="memdesc:af723034f854f19749417542449c02efd"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回主机名  <a href="classdl_1_1_network.html#af723034f854f19749417542449c02efd">更多...</a><br /></td></tr>
 <tr class="separator:af723034f854f19749417542449c02efd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d1a6968ca0a7b57ab01a06044f4c8ea"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_network.html#a9d1a6968ca0a7b57ab01a06044f4c8ea">GetIpAddressLocal</a> (bool ipv4=true)</td></tr>
+<tr class="memdesc:a9d1a6968ca0a7b57ab01a06044f4c8ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回本地ip  <a href="classdl_1_1_network.html#a9d1a6968ca0a7b57ab01a06044f4c8ea">更多...</a><br /></td></tr>
+<tr class="separator:a9d1a6968ca0a7b57ab01a06044f4c8ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58177c2ed9f13eb48c319891c67055d9"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_network.html#a58177c2ed9f13eb48c319891c67055d9">GetIpAddressLocalFirst</a> (bool ipv4=true)</td></tr>
+<tr class="memdesc:a58177c2ed9f13eb48c319891c67055d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第一个本地ip，失败返回127.0.0.1  <a href="classdl_1_1_network.html#a58177c2ed9f13eb48c319891c67055d9">更多...</a><br /></td></tr>
+<tr class="separator:a58177c2ed9f13eb48c319891c67055d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock">
-<p class="definition">在文件 <a class="el" href="dl__net_8h_source.html">dl_net.h</a> 第 <a class="el" href="dl__net_8h_source.html#l00020">20</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__net_8h_source.html">dl_net.h</a> 第 <a class="el" href="dl__net_8h_source.html#l00069">69</a> 行定义.</p>
 </div><h2 class="groupheader">构造及析构函数说明</h2>
 <a id="ad13a5621817dc27f3303f5d100cde814" name="ad13a5621817dc27f3303f5d100cde814"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad13a5621817dc27f3303f5d100cde814">&#9670;&#160;</a></span>Network()</h2>
@@ -101,7 +106,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__net_8h_source.html">dl_net.h</a> 第 <a class="el" href="dl__net_8h_source.html#l00023">23</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__net_8h_source.html">dl_net.h</a> 第 <a class="el" href="dl__net_8h_source.html#l00072">72</a> 行定义.</p>
 
 </div>
 </div>
@@ -129,9 +134,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>返回本机ip </p>
-
-<p class="definition">在文件 <a class="el" href="dl__net_8h_source.html">dl_net.h</a> 第 <a class="el" href="dl__net_8h_source.html#l00045">45</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__net_8h_source.html">dl_net.h</a> 第 <a class="el" href="dl__net_8h_source.html#l00094">94</a> 行定义.</p>
 
 </div>
 </div>
@@ -153,14 +156,70 @@ Public 成员函数</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>返回主机名 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__net_8h_source.html">dl_net.h</a> 第 <a class="el" href="dl__net_8h_source.html#l00030">30</a> 行定义.</p>
+</div>
+</div>
+<a id="a9d1a6968ca0a7b57ab01a06044f4c8ea" name="a9d1a6968ca0a7b57ab01a06044f4c8ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d1a6968ca0a7b57ab01a06044f4c8ea">&#9670;&#160;</a></span>GetIpAddressLocal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::vector&lt; std::string &gt; dl::Network::GetIpAddressLocal </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>ipv4</em> = <code>true</code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回本地ip </p>
+
+</div>
+</div>
+<a id="a58177c2ed9f13eb48c319891c67055d9" name="a58177c2ed9f13eb48c319891c67055d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58177c2ed9f13eb48c319891c67055d9">&#9670;&#160;</a></span>GetIpAddressLocalFirst()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::string dl::Network::GetIpAddressLocalFirst </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>ipv4</em> = <code>true</code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回第一个本地ip，失败返回127.0.0.1 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__net_8h_source.html">dl_net.h</a> 第 <a class="el" href="dl__net_8h_source.html#l00088">88</a> 行定义.</p>
 
 </div>
 </div>

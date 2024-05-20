@@ -111,9 +111,12 @@
 <tr class="memitem:a179e7cdae2c5e2721dcce18f539ba1dc"><td class="memTemplItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a179e7cdae2c5e2721dcce18f539ba1dc">dl::Math::IsOutRange</a> (T x, T a, T b)</td></tr>
 <tr class="memdesc:a179e7cdae2c5e2721dcce18f539ba1dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断数值是否越界（前闭后开）  <a href="namespacedl_1_1_math.html#a179e7cdae2c5e2721dcce18f539ba1dc">更多...</a><br /></td></tr>
 <tr class="separator:a179e7cdae2c5e2721dcce18f539ba1dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abfb1902dbdc86caa4b32581571d516f7"><td class="memItemLeft" align="right" valign="top">constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#abfb1902dbdc86caa4b32581571d516f7">dl::Math::Pow</a> (uint64_t x, uint8_t n)</td></tr>
-<tr class="memdesc:abfb1902dbdc86caa4b32581571d516f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回x的n次方  <a href="namespacedl_1_1_math.html#abfb1902dbdc86caa4b32581571d516f7">更多...</a><br /></td></tr>
-<tr class="separator:abfb1902dbdc86caa4b32581571d516f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ca0412804f8a0b02f64c9e17fcaaec5"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a4ca0412804f8a0b02f64c9e17fcaaec5"><td class="memTemplItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a4ca0412804f8a0b02f64c9e17fcaaec5">dl::Math::Pow</a> (T x, T n)</td></tr>
+<tr class="memdesc:a4ca0412804f8a0b02f64c9e17fcaaec5"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回x的n次方  <a href="namespacedl_1_1_math.html#a4ca0412804f8a0b02f64c9e17fcaaec5">更多...</a><br /></td></tr>
+<tr class="separator:a4ca0412804f8a0b02f64c9e17fcaaec5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a105a64a6e1c5f63f3510ddc57c676365"><td class="memItemLeft" align="right" valign="top">constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a105a64a6e1c5f63f3510ddc57c676365">dl::Math::Pow64</a> (uint64_t x, uint8_t n)</td></tr>
+<tr class="separator:a105a64a6e1c5f63f3510ddc57c676365"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4c440b8fe617bc79637854455b4be336"><td class="memItemLeft" align="right" valign="top">constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a4c440b8fe617bc79637854455b4be336">dl::Math::Pow32</a> (uint32_t x, uint8_t n)</td></tr>
 <tr class="separator:a4c440b8fe617bc79637854455b4be336"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adddef243cf841007e5d654c2006829a7"><td class="memItemLeft" align="right" valign="top">constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#adddef243cf841007e5d654c2006829a7">dl::Math::CeilToPow2</a> (uint64_t &amp;&amp;x)</td></tr>
@@ -131,20 +134,20 @@
 <tr class="memitem:afdd665fa764c4ac91dfea2ed03b27911"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#afdd665fa764c4ac91dfea2ed03b27911">dl::Math::NormalizeFast</a> (std::array&lt; float, N &gt; &amp;v)</td></tr>
 <tr class="memdesc:afdd665fa764c4ac91dfea2ed03b27911"><td class="mdescLeft">&#160;</td><td class="mdescRight">向量单位化，精度低速度快  <a href="namespacedl_1_1_math.html#afdd665fa764c4ac91dfea2ed03b27911">更多...</a><br /></td></tr>
 <tr class="separator:afdd665fa764c4ac91dfea2ed03b27911"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af0c971b536ec5591828ab6095dc9787d"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
-<tr class="memitem:af0c971b536ec5591828ab6095dc9787d"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#af0c971b536ec5591828ab6095dc9787d">dl::Math::DisPow2</a> (const std::array&lt; T, 2 &gt; &amp;a)</td></tr>
-<tr class="memdesc:af0c971b536ec5591828ab6095dc9787d"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 向量 距离的平方  <a href="namespacedl_1_1_math.html#af0c971b536ec5591828ab6095dc9787d">更多...</a><br /></td></tr>
-<tr class="separator:af0c971b536ec5591828ab6095dc9787d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9345e9ad6e02bc5b524d94ec714015b0"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
-<tr class="memitem:a9345e9ad6e02bc5b524d94ec714015b0"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a9345e9ad6e02bc5b524d94ec714015b0">dl::Math::DisPow2</a> (const std::array&lt; T, 3 &gt; &amp;a)</td></tr>
-<tr class="separator:a9345e9ad6e02bc5b524d94ec714015b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a03c4b716f2fa6a18ccd6fce6cb8fdf4c"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
-<tr class="memitem:a03c4b716f2fa6a18ccd6fce6cb8fdf4c"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a03c4b716f2fa6a18ccd6fce6cb8fdf4c">dl::Math::DisPow2</a> (const std::array&lt; T, 4 &gt; &amp;a)</td></tr>
-<tr class="separator:a03c4b716f2fa6a18ccd6fce6cb8fdf4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1eb1ffb1faef1d67e0d216e0e8a87115"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
-<tr class="memitem:a1eb1ffb1faef1d67e0d216e0e8a87115"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a1eb1ffb1faef1d67e0d216e0e8a87115">dl::Math::DisPow2</a> (const std::array&lt; T, 2 &gt; &amp;a, const std::array&lt; T, 2 &gt; &amp;b)</td></tr>
-<tr class="memdesc:a1eb1ffb1faef1d67e0d216e0e8a87115"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 距离的平方  <a href="namespacedl_1_1_math.html#a1eb1ffb1faef1d67e0d216e0e8a87115">更多...</a><br /></td></tr>
-<tr class="separator:a1eb1ffb1faef1d67e0d216e0e8a87115"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa991e5074aa12b6294e3d14fb24a03f0"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
+<tr class="memitem:aa991e5074aa12b6294e3d14fb24a03f0"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#aa991e5074aa12b6294e3d14fb24a03f0">dl::Math::DistancePow2</a> (const std::array&lt; T, 2 &gt; &amp;a)</td></tr>
+<tr class="memdesc:aa991e5074aa12b6294e3d14fb24a03f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 向量 距离的平方  <a href="namespacedl_1_1_math.html#aa991e5074aa12b6294e3d14fb24a03f0">更多...</a><br /></td></tr>
+<tr class="separator:aa991e5074aa12b6294e3d14fb24a03f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0338badfbb484372d4f18a8153298009"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
+<tr class="memitem:a0338badfbb484372d4f18a8153298009"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a0338badfbb484372d4f18a8153298009">dl::Math::DistancePow2</a> (const std::array&lt; T, 3 &gt; &amp;a)</td></tr>
+<tr class="separator:a0338badfbb484372d4f18a8153298009"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5402ce87017e2db2ec1c4260c8d7dd23"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
+<tr class="memitem:a5402ce87017e2db2ec1c4260c8d7dd23"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a5402ce87017e2db2ec1c4260c8d7dd23">dl::Math::DistancePow2</a> (const std::array&lt; T, 4 &gt; &amp;a)</td></tr>
+<tr class="separator:a5402ce87017e2db2ec1c4260c8d7dd23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ff01c3c0a5e72a18fdfe38db0263ec0"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
+<tr class="memitem:a5ff01c3c0a5e72a18fdfe38db0263ec0"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a5ff01c3c0a5e72a18fdfe38db0263ec0">dl::Math::DistancePow2</a> (const std::array&lt; T, 2 &gt; &amp;a, const std::array&lt; T, 2 &gt; &amp;b)</td></tr>
+<tr class="memdesc:a5ff01c3c0a5e72a18fdfe38db0263ec0"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 距离的平方  <a href="namespacedl_1_1_math.html#a5ff01c3c0a5e72a18fdfe38db0263ec0">更多...</a><br /></td></tr>
+<tr class="separator:a5ff01c3c0a5e72a18fdfe38db0263ec0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a834f4782bdd70e7034832d5b4c5ea87c"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T&gt; </td></tr>
 <tr class="memitem:a834f4782bdd70e7034832d5b4c5ea87c"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a834f4782bdd70e7034832d5b4c5ea87c">dl::Math::DisU</a> (T a, T b)</td></tr>
 <tr class="memdesc:a834f4782bdd70e7034832d5b4c5ea87c"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回无符号类型的差值  <a href="namespacedl_1_1_math.html#a834f4782bdd70e7034832d5b4c5ea87c">更多...</a><br /></td></tr>
@@ -153,10 +156,10 @@
 <tr class="memitem:af74bba51c5ae4f7eafe21b0d8b41dd77"><td class="memTemplItemLeft" align="right" valign="top">T0&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#af74bba51c5ae4f7eafe21b0d8b41dd77">dl::Math::AddU</a> (T0 a, T1 b)</td></tr>
 <tr class="memdesc:af74bba51c5ae4f7eafe21b0d8b41dd77"><td class="mdescLeft">&#160;</td><td class="mdescRight">无符号 加 有符号，防止小于0  <a href="namespacedl_1_1_math.html#af74bba51c5ae4f7eafe21b0d8b41dd77">更多...</a><br /></td></tr>
 <tr class="separator:af74bba51c5ae4f7eafe21b0d8b41dd77"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0b231298f1fb4a0c353ffccc7caca83d"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T&gt; </td></tr>
-<tr class="memitem:a0b231298f1fb4a0c353ffccc7caca83d"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a0b231298f1fb4a0c353ffccc7caca83d">dl::Math::DisPow2U</a> (const std::array&lt; T, 2 &gt; &amp;a, const std::array&lt; T, 2 &gt; &amp;b)</td></tr>
-<tr class="memdesc:a0b231298f1fb4a0c353ffccc7caca83d"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 距离的平方  <a href="namespacedl_1_1_math.html#a0b231298f1fb4a0c353ffccc7caca83d">更多...</a><br /></td></tr>
-<tr class="separator:a0b231298f1fb4a0c353ffccc7caca83d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afdcbce287b28d856de6d071b09b91b83"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T&gt; </td></tr>
+<tr class="memitem:afdcbce287b28d856de6d071b09b91b83"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#afdcbce287b28d856de6d071b09b91b83">dl::Math::DistancePow2U</a> (const std::array&lt; T, 2 &gt; &amp;a, const std::array&lt; T, 2 &gt; &amp;b)</td></tr>
+<tr class="memdesc:afdcbce287b28d856de6d071b09b91b83"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 距离的平方  <a href="namespacedl_1_1_math.html#afdcbce287b28d856de6d071b09b91b83">更多...</a><br /></td></tr>
+<tr class="separator:afdcbce287b28d856de6d071b09b91b83"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1ee4a5aeca19232f199584cde3f9db01"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T, size_t N&gt; </td></tr>
 <tr class="memitem:a1ee4a5aeca19232f199584cde3f9db01"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a1ee4a5aeca19232f199584cde3f9db01">dl::Math::Normalize</a> (std::array&lt; T, N &gt; &amp;v)</td></tr>
 <tr class="memdesc:a1ee4a5aeca19232f199584cde3f9db01"><td class="mdescLeft">&#160;</td><td class="mdescRight">向量单位化  <a href="namespacedl_1_1_math.html#a1ee4a5aeca19232f199584cde3f9db01">更多...</a><br /></td></tr>
@@ -170,9 +173,9 @@
 <tr class="memitem:a9b220d02e5ee7eb9fee6b7a0200cf098"><td class="memItemLeft" align="right" valign="top">std::vector&lt; Point &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a9b220d02e5ee7eb9fee6b7a0200cf098">dl::Math::getCircle</a> (const Point &amp;xy, unsigned rad)</td></tr>
 <tr class="memdesc:a9b220d02e5ee7eb9fee6b7a0200cf098"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回圆形范围的节点，不考虑越界  <a href="namespacedl_1_1_math.html#a9b220d02e5ee7eb9fee6b7a0200cf098">更多...</a><br /></td></tr>
 <tr class="separator:a9b220d02e5ee7eb9fee6b7a0200cf098"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6e8361f020fe4a1508d9563a44b56f34"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a6e8361f020fe4a1508d9563a44b56f34">dl::Math::PI</a> (unsigned n, unsigned d=1)</td></tr>
-<tr class="memdesc:a6e8361f020fe4a1508d9563a44b56f34"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回PI的分数  <a href="namespacedl_1_1_math.html#a6e8361f020fe4a1508d9563a44b56f34">更多...</a><br /></td></tr>
-<tr class="separator:a6e8361f020fe4a1508d9563a44b56f34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c4d5b783a36df0968baff39b508ec0b"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a6c4d5b783a36df0968baff39b508ec0b">dl::Math::PI</a> (unsigned n=1, unsigned d=1)</td></tr>
+<tr class="memdesc:a6c4d5b783a36df0968baff39b508ec0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回PI的分数  <a href="namespacedl_1_1_math.html#a6c4d5b783a36df0968baff39b508ec0b">更多...</a><br /></td></tr>
+<tr class="separator:a6c4d5b783a36df0968baff39b508ec0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a39a6c98b69fb6d8ca1462b5e200864db"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#a7762439da1bf04d0bed1010a735511f3">IsReal</a> T&gt; </td></tr>
 <tr class="memitem:a39a6c98b69fb6d8ca1462b5e200864db"><td class="memTemplItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a39a6c98b69fb6d8ca1462b5e200864db">dl::Math::AlignF</a> (T x, T align)</td></tr>
 <tr class="memdesc:a39a6c98b69fb6d8ca1462b5e200864db"><td class="mdescLeft">&#160;</td><td class="mdescRight">RGP资源下标转方向  <a href="namespacedl_1_1_math.html#a39a6c98b69fb6d8ca1462b5e200864db">更多...</a><br /></td></tr>
@@ -230,7 +233,7 @@
 <tr class="separator:a30cec7b226756e813b19eca19cb38746"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad699b22e62a2f8bf8703c164fccf40e4"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:ad699b22e62a2f8bf8703c164fccf40e4"><td class="memTemplItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#ad699b22e62a2f8bf8703c164fccf40e4">dl::Math::IsValidRect</a> (const std::array&lt; T, 4 &gt; &amp;rect)</td></tr>
-<tr class="memdesc:ad699b22e62a2f8bf8703c164fccf40e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">&zwj;**  <a href="namespacedl_1_1_math.html#ad699b22e62a2f8bf8703c164fccf40e4">更多...</a><br /></td></tr>
+<tr class="memdesc:ad699b22e62a2f8bf8703c164fccf40e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断 矩形 是否有效  <a href="namespacedl_1_1_math.html#ad699b22e62a2f8bf8703c164fccf40e4">更多...</a><br /></td></tr>
 <tr class="separator:ad699b22e62a2f8bf8703c164fccf40e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a78be92833ccac20156fdf129563f244c"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:a78be92833ccac20156fdf129563f244c"><td class="memTemplItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a78be92833ccac20156fdf129563f244c">dl::Math::IsRectInSize</a> (const std::array&lt; T, 4 &gt; &amp;rect, const Size &amp;size)</td></tr>
@@ -248,6 +251,9 @@
 <tr class="memitem:adbd4f647071ac06d6308428d50ba7d54"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#adbd4f647071ac06d6308428d50ba7d54">dl::Math::IsDotInQuad</a> (const Position &amp;dot, const Quad &amp;quad)</td></tr>
 <tr class="memdesc:adbd4f647071ac06d6308428d50ba7d54"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断点是否在凸四边形内  <a href="namespacedl_1_1_math.html#adbd4f647071ac06d6308428d50ba7d54">更多...</a><br /></td></tr>
 <tr class="separator:adbd4f647071ac06d6308428d50ba7d54"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a267c9aeadb50488d8f0a3e8fe9d885f8"><td class="memItemLeft" align="right" valign="top">constexpr Position&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#a267c9aeadb50488d8f0a3e8fe9d885f8">dl::Math::CreatePositionByRatioGoldW</a> (Float w)</td></tr>
+<tr class="memdesc:a267c9aeadb50488d8f0a3e8fe9d885f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">按宽生成黄金比例大小  <a href="namespacedl_1_1_math.html#a267c9aeadb50488d8f0a3e8fe9d885f8">更多...</a><br /></td></tr>
+<tr class="separator:a267c9aeadb50488d8f0a3e8fe9d885f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 变量</h2></td></tr>
@@ -257,6 +263,12 @@
 <tr class="memitem:a489312a13766a274d4a6cb497f788b06"><td class="memItemLeft" align="right" valign="top">constexpr Float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_numbers.html#a489312a13766a274d4a6cb497f788b06">dl::Numbers::GRAVITY</a> = 9.8_f</td></tr>
 <tr class="memdesc:a489312a13766a274d4a6cb497f788b06"><td class="mdescLeft">&#160;</td><td class="mdescRight">地球重力加速度（赤道最小）  <a href="namespacedl_1_1_numbers.html#a489312a13766a274d4a6cb497f788b06">更多...</a><br /></td></tr>
 <tr class="separator:a489312a13766a274d4a6cb497f788b06"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1075e2c18e33762256edcb857d9478a1"><td class="memItemLeft" align="right" valign="top">constexpr Float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_numbers.html#a1075e2c18e33762256edcb857d9478a1">dl::Numbers::EULER</a> = 2.718281828459045_f</td></tr>
+<tr class="memdesc:a1075e2c18e33762256edcb857d9478a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">自然常数  <a href="namespacedl_1_1_numbers.html#a1075e2c18e33762256edcb857d9478a1">更多...</a><br /></td></tr>
+<tr class="separator:a1075e2c18e33762256edcb857d9478a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add20a4590c12a565e0ceb1304aa1fb11"><td class="memItemLeft" align="right" valign="top">constexpr Float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_numbers.html#add20a4590c12a565e0ceb1304aa1fb11">dl::Numbers::RATIO_GOLD</a> = 0.618033988749894_f</td></tr>
+<tr class="memdesc:add20a4590c12a565e0ceb1304aa1fb11"><td class="mdescLeft">&#160;</td><td class="mdescRight">黄金比例  <a href="namespacedl_1_1_numbers.html#add20a4590c12a565e0ceb1304aa1fb11">更多...</a><br /></td></tr>
+<tr class="separator:add20a4590c12a565e0ceb1304aa1fb11"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aac05b119f1bdc7c211f75cb83e943c02"><td class="memItemLeft" align="right" valign="top">constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_math.html#aac05b119f1bdc7c211f75cb83e943c02">dl::Math::ARRAY_POW2</a> []</td></tr>
 <tr class="memdesc:aac05b119f1bdc7c211f75cb83e943c02"><td class="mdescLeft">&#160;</td><td class="mdescRight">2的整数次幂列表  <a href="namespacedl_1_1_math.html#aac05b119f1bdc7c211f75cb83e943c02">更多...</a><br /></td></tr>
 <tr class="separator:aac05b119f1bdc7c211f75cb83e943c02"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -290,7 +302,7 @@
 <p>向上取2的幂次 </p>
 <dl class="section note"><dt>注解</dt><dd>常量表达式 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00141">141</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00153">153</a> 行定义.</p>
 
 </div>
 </div>
@@ -310,7 +322,7 @@
       </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00156">156</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00168">168</a> 行定义.</p>
 
 </div>
 </div>

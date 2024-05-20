@@ -88,20 +88,27 @@ Public 类型</h2></td></tr>
 Public 成员函数</h2></td></tr>
 <tr class="memitem:a1d57af036590ec06bd24b39e939064e5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_log_system.html#a1d57af036590ec06bd24b39e939064e5">LogSystem</a> ()</td></tr>
 <tr class="separator:a1d57af036590ec06bd24b39e939064e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4178db16c7c12d2192b950a17fa6fc37"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structdl_1_1_log_system_1_1_setting.html">Setting</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_log_system.html#a4178db16c7c12d2192b950a17fa6fc37">GetSetting</a> ()</td></tr>
-<tr class="memdesc:a4178db16c7c12d2192b950a17fa6fc37"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回当前设置  <a href="classdl_1_1_log_system.html#a4178db16c7c12d2192b950a17fa6fc37">更多...</a><br /></td></tr>
-<tr class="separator:a4178db16c7c12d2192b950a17fa6fc37"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0688621d703fc22741e095f97fb849b9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_log_system.html#a0688621d703fc22741e095f97fb849b9">SetLevelLimit</a> (<a class="el" href="classdl_1_1_log_system.html#ab1bf7c6f38c373304054d7288a627f37">Level</a> level)</td></tr>
-<tr class="memdesc:a0688621d703fc22741e095f97fb849b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置日志输出等级（大于自己不输出）  <a href="classdl_1_1_log_system.html#a0688621d703fc22741e095f97fb849b9">更多...</a><br /></td></tr>
-<tr class="separator:a0688621d703fc22741e095f97fb849b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a66c0457f978e5968065ce782b62b1a24"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_log_system.html#ab1bf7c6f38c373304054d7288a627f37">Level</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_log_system.html#a66c0457f978e5968065ce782b62b1a24">GetLevelLimit</a> ()</td></tr>
-<tr class="separator:a66c0457f978e5968065ce782b62b1a24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e25e28e482cda1bf7c3e7c54fbe3f92"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structdl_1_1_log_system_1_1_setting.html">Setting</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_log_system.html#a4e25e28e482cda1bf7c3e7c54fbe3f92">GetSetting</a> ()</td></tr>
+<tr class="memdesc:a4e25e28e482cda1bf7c3e7c54fbe3f92"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回当前设置  <a href="classdl_1_1_log_system.html#a4e25e28e482cda1bf7c3e7c54fbe3f92">更多...</a><br /></td></tr>
+<tr class="separator:a4e25e28e482cda1bf7c3e7c54fbe3f92"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79f802f9aa0c4234522e0b0985241de1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_log_system.html#a79f802f9aa0c4234522e0b0985241de1">SetLogFile</a> (std::string_view path, std::string_view name={})</td></tr>
+<tr class="memdesc:a79f802f9aa0c4234522e0b0985241de1"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置日志文件路径（非线程安全）  <a href="classdl_1_1_log_system.html#a79f802f9aa0c4234522e0b0985241de1">更多...</a><br /></td></tr>
+<tr class="separator:a79f802f9aa0c4234522e0b0985241de1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeda915c01471fb8080236eedf8d6c560"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_log_system.html#aeda915c01471fb8080236eedf8d6c560">GetLogFile</a> ()</td></tr>
+<tr class="separator:aeda915c01471fb8080236eedf8d6c560"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a336294ce8f97714613080bb488f0a468"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_log_system.html#a336294ce8f97714613080bb488f0a468">PushLevelLimit</a> (<a class="el" href="classdl_1_1_log_system.html#ab1bf7c6f38c373304054d7288a627f37">Level</a> level)</td></tr>
+<tr class="memdesc:a336294ce8f97714613080bb488f0a468"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置日志输出等级  <a href="classdl_1_1_log_system.html#a336294ce8f97714613080bb488f0a468">更多...</a><br /></td></tr>
+<tr class="separator:a336294ce8f97714613080bb488f0a468"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7b203f4c59ab082188a825da89dd168"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_log_system.html#aa7b203f4c59ab082188a825da89dd168">PopLevelLimit</a> ()</td></tr>
+<tr class="separator:aa7b203f4c59ab082188a825da89dd168"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1befb45df867771ae986096c62e0a7a7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_log_system.html#a1befb45df867771ae986096c62e0a7a7">IsLevelLimit</a> (<a class="el" href="classdl_1_1_log_system.html#ab1bf7c6f38c373304054d7288a627f37">Level</a> level)</td></tr>
-<tr class="memdesc:a1befb45df867771ae986096c62e0a7a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查等级是否被限制输出  <a href="classdl_1_1_log_system.html#a1befb45df867771ae986096c62e0a7a7">更多...</a><br /></td></tr>
 <tr class="separator:a1befb45df867771ae986096c62e0a7a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9bdfa8d92d18775f80e60305ed9beaca"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_log_system.html#a9bdfa8d92d18775f80e60305ed9beaca">IsLevelMsgBox</a> (<a class="el" href="classdl_1_1_log_system.html#ab1bf7c6f38c373304054d7288a627f37">Level</a> level)</td></tr>
 <tr class="memdesc:a9bdfa8d92d18775f80e60305ed9beaca"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查等级是否可以弹窗（小于等于自己）  <a href="classdl_1_1_log_system.html#a9bdfa8d92d18775f80e60305ed9beaca">更多...</a><br /></td></tr>
 <tr class="separator:a9bdfa8d92d18775f80e60305ed9beaca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef920792f225422ce7aeb616f141747b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_log_system.html#aef920792f225422ce7aeb616f141747b">SetLevelMsgBox</a> (<a class="el" href="classdl_1_1_log_system.html#ab1bf7c6f38c373304054d7288a627f37">Level</a> level)</td></tr>
+<tr class="memdesc:aef920792f225422ce7aeb616f141747b"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置弹窗等级（小于等于自己才弹，越小越严重）  <a href="classdl_1_1_log_system.html#aef920792f225422ce7aeb616f141747b">更多...</a><br /></td></tr>
+<tr class="separator:aef920792f225422ce7aeb616f141747b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae7f791d7e98a3f483d687481e72296d2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_log_system.html#ae7f791d7e98a3f483d687481e72296d2">Push</a> (const <a class="el" href="structdl_1_1_log_system_1_1_setting.html">Setting</a> &amp;setting)</td></tr>
 <tr class="memdesc:ae7f791d7e98a3f483d687481e72296d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">入栈设置  <a href="classdl_1_1_log_system.html#ae7f791d7e98a3f483d687481e72296d2">更多...</a><br /></td></tr>
 <tr class="separator:ae7f791d7e98a3f483d687481e72296d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -111,6 +118,8 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a131de73670d8dd8fc1683504878db458"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_log_system.html#a131de73670d8dd8fc1683504878db458">Pop</a> ()</td></tr>
 <tr class="memdesc:a131de73670d8dd8fc1683504878db458"><td class="mdescLeft">&#160;</td><td class="mdescRight">出栈设置  <a href="classdl_1_1_log_system.html#a131de73670d8dd8fc1683504878db458">更多...</a><br /></td></tr>
 <tr class="separator:a131de73670d8dd8fc1683504878db458"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61ab234e67cf054b58427a26d4fc310e"><td class="memItemLeft" align="right" valign="top">std::mutex &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_log_system.html#a61ab234e67cf054b58427a26d4fc310e">GetMutex</a> ()</td></tr>
+<tr class="separator:a61ab234e67cf054b58427a26d4fc310e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 静态 Public 成员函数</h2></td></tr>
@@ -120,7 +129,7 @@ Public 成员函数</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock">
-<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00035">35</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00036">36</a> 行定义.</p>
 </div><h2 class="groupheader">成员枚举类型说明</h2>
 <a id="ab1bf7c6f38c373304054d7288a627f37" name="ab1bf7c6f38c373304054d7288a627f37"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab1bf7c6f38c373304054d7288a627f37">&#9670;&#160;</a></span>Level</h2>
@@ -154,7 +163,7 @@ Public 成员函数</h2></td></tr>
 <tr><td class="fieldname"><a id="ab1bf7c6f38c373304054d7288a627f37a291554596c183e837f0a6bec3767c891" name="ab1bf7c6f38c373304054d7288a627f37a291554596c183e837f0a6bec3767c891"></a>PAUSE&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00039">39</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00040">40</a> 行定义.</p>
 
 </div>
 </div>
@@ -177,8 +186,8 @@ Public 成员函数</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">成员函数说明</h2>
-<a id="a66c0457f978e5968065ce782b62b1a24" name="a66c0457f978e5968065ce782b62b1a24"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a66c0457f978e5968065ce782b62b1a24">&#9670;&#160;</a></span>GetLevelLimit()</h2>
+<a id="aeda915c01471fb8080236eedf8d6c560" name="aeda915c01471fb8080236eedf8d6c560"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeda915c01471fb8080236eedf8d6c560">&#9670;&#160;</a></span>GetLogFile()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -187,7 +196,7 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classdl_1_1_log_system.html#ab1bf7c6f38c373304054d7288a627f37">Level</a> dl::LogSystem::GetLevelLimit </td>
+          <td class="memname">std::string dl::LogSystem::GetLogFile </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -200,12 +209,12 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00067">67</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00075">75</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a4178db16c7c12d2192b950a17fa6fc37" name="a4178db16c7c12d2192b950a17fa6fc37"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4178db16c7c12d2192b950a17fa6fc37">&#9670;&#160;</a></span>GetSetting()</h2>
+<a id="a61ab234e67cf054b58427a26d4fc310e" name="a61ab234e67cf054b58427a26d4fc310e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61ab234e67cf054b58427a26d4fc310e">&#9670;&#160;</a></span>GetMutex()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -214,7 +223,34 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structdl_1_1_log_system_1_1_setting.html">Setting</a> &amp; dl::LogSystem::GetSetting </td>
+          <td class="memname">std::mutex &amp; dl::LogSystem::GetMutex </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00144">144</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a4e25e28e482cda1bf7c3e7c54fbe3f92" name="a4e25e28e482cda1bf7c3e7c54fbe3f92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e25e28e482cda1bf7c3e7c54fbe3f92">&#9670;&#160;</a></span>GetSetting()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structdl_1_1_log_system_1_1_setting.html">Setting</a> &amp; dl::LogSystem::GetSetting </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -229,7 +265,7 @@ Public 成员函数</h2></td></tr>
 
 <p>返回当前设置 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00060">60</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00061">61</a> 行定义.</p>
 
 </div>
 </div>
@@ -257,9 +293,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>检查等级是否被限制输出 </p>
-
-<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00070">70</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00094">94</a> 行定义.</p>
 
 </div>
 </div>
@@ -289,7 +323,7 @@ Public 成员函数</h2></td></tr>
 
 <p>检查等级是否可以弹窗（小于等于自己） </p>
 
-<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00076">76</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00103">103</a> 行定义.</p>
 
 </div>
 </div>
@@ -319,7 +353,7 @@ Public 成员函数</h2></td></tr>
 
 <p>日志等级转字符串 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00104">104</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00149">149</a> 行定义.</p>
 
 </div>
 </div>
@@ -348,7 +382,34 @@ Public 成员函数</h2></td></tr>
 
 <p>出栈设置 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00096">96</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00138">138</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aa7b203f4c59ab082188a825da89dd168" name="aa7b203f4c59ab082188a825da89dd168"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7b203f4c59ab082188a825da89dd168">&#9670;&#160;</a></span>PopLevelLimit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::LogSystem::PopLevelLimit </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00089">89</a> 行定义.</p>
 
 </div>
 </div>
@@ -377,8 +438,15 @@ Public 成员函数</h2></td></tr>
 </div><div class="memdoc">
 
 <p>入栈设置 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">setting</td><td>设置 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>必须调用Pop出栈设置 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00082">82</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00119">119</a> 行定义.</p>
 
 </div>
 </div>
@@ -407,13 +475,20 @@ Public 成员函数</h2></td></tr>
 </div><div class="memdoc">
 
 <p>入栈设置 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">level</td><td>等级 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>必须调用Pop出栈设置 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00088">88</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00130">130</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a0688621d703fc22741e095f97fb849b9" name="a0688621d703fc22741e095f97fb849b9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0688621d703fc22741e095f97fb849b9">&#9670;&#160;</a></span>SetLevelLimit()</h2>
+<a id="a336294ce8f97714613080bb488f0a468" name="a336294ce8f97714613080bb488f0a468"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a336294ce8f97714613080bb488f0a468">&#9670;&#160;</a></span>PushLevelLimit()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -422,7 +497,7 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void dl::LogSystem::SetLevelLimit </td>
+          <td class="memname">void dl::LogSystem::PushLevelLimit </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classdl_1_1_log_system.html#ab1bf7c6f38c373304054d7288a627f37">Level</a>&#160;</td>
           <td class="paramname"><em>level</em></td><td>)</td>
@@ -436,9 +511,84 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>设置日志输出等级（大于自己不输出） </p>
+<p>设置日志输出等级 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">level</td><td>限制等级 大于自己不输出 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>必须调用PopLevelLimit出栈 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00066">66</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00084">84</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aef920792f225422ce7aeb616f141747b" name="aef920792f225422ce7aeb616f141747b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef920792f225422ce7aeb616f141747b">&#9670;&#160;</a></span>SetLevelMsgBox()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::LogSystem::SetLevelMsgBox </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_log_system.html#ab1bf7c6f38c373304054d7288a627f37">Level</a>&#160;</td>
+          <td class="paramname"><em>level</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置弹窗等级（小于等于自己才弹，越小越严重） </p>
+
+<p class="definition">在文件 <a class="el" href="dl__log_8h_source.html">dl_log.h</a> 第 <a class="el" href="dl__log_8h_source.html#l00108">108</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a79f802f9aa0c4234522e0b0985241de1" name="a79f802f9aa0c4234522e0b0985241de1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79f802f9aa0c4234522e0b0985241de1">&#9670;&#160;</a></span>SetLogFile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::LogSystem::SetLogFile </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置日志文件路径（非线程安全） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">path</td><td>日志文件夹（为空时不生成） </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">name</td><td>日志名（为空时自动取名） </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>请在Engine::Init后 调用一次 </dd></dl>
 
 </div>
 </div>

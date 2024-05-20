@@ -76,6 +76,9 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:aac489b1daef14436834c2c78ab727e06"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdl_1_1_stream_output.html#aac489b1daef14436834c2c78ab727e06">Write64</a> (const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> *data)</td></tr>
 <tr class="memdesc:aac489b1daef14436834c2c78ab727e06"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入一个类型以64位，对于在64位平台的大小不一致，所以特殊处理  <a href="classdl_1_1_stream_output.html#aac489b1daef14436834c2c78ab727e06">更多...</a><br /></td></tr>
 <tr class="separator:aac489b1daef14436834c2c78ab727e06"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d9d25e5b36b9ee18aea3e8e09ba3b08"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_stream_output.html#a2d9d25e5b36b9ee18aea3e8e09ba3b08">WriteCString</a> (const char *str)</td></tr>
+<tr class="memdesc:a2d9d25e5b36b9ee18aea3e8e09ba3b08"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入C风格字符串  <a href="classdl_1_1_stream_output.html#a2d9d25e5b36b9ee18aea3e8e09ba3b08">更多...</a><br /></td></tr>
+<tr class="separator:a2d9d25e5b36b9ee18aea3e8e09ba3b08"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6551e589dc6aaed4ea4b5c7249d6f179"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </td></tr>
 <tr class="memitem:a6551e589dc6aaed4ea4b5c7249d6f179"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdl_1_1_stream_output.html#a6551e589dc6aaed4ea4b5c7249d6f179">Write</a> (const std::list&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; *container)</td></tr>
 <tr class="separator:a6551e589dc6aaed4ea4b5c7249d6f179"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -108,13 +111,16 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a03a942b55f78ef607c2545f644144b91"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_stream_output.html#a03a942b55f78ef607c2545f644144b91">SetPos</a> (size_t pos)</td></tr>
 <tr class="memdesc:a03a942b55f78ef607c2545f644144b91"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 流位置，如果内存不够会扩大  <a href="classdl_1_1_stream_output.html#a03a942b55f78ef607c2545f644144b91">更多...</a><br /></td></tr>
 <tr class="separator:a03a942b55f78ef607c2545f644144b91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0afcefdd7a34cb1ecbd5d53e63632c1e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_stream_output.html#a0afcefdd7a34cb1ecbd5d53e63632c1e">Compress</a> (<a class="el" href="namespacedl_1_1_memory.html#aa643ad8b151b6299043afaed769ce838">Memory::CompressMode</a> mode)</td></tr>
+<tr class="memdesc:a0afcefdd7a34cb1ecbd5d53e63632c1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">压缩当前内存  <a href="classdl_1_1_stream_output.html#a0afcefdd7a34cb1ecbd5d53e63632c1e">更多...</a><br /></td></tr>
+<tr class="separator:a0afcefdd7a34cb1ecbd5d53e63632c1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aabf888aff506e82a5a3651d9ee50c1a7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_stream_output.html#aabf888aff506e82a5a3651d9ee50c1a7">SetDelete</a> (bool d)</td></tr>
 <tr class="memdesc:aabf888aff506e82a5a3651d9ee50c1a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记内存已经被移走所有权，析构函数不再释放  <a href="classdl_1_1_stream_output.html#aabf888aff506e82a5a3651d9ee50c1a7">更多...</a><br /></td></tr>
 <tr class="separator:aabf888aff506e82a5a3651d9ee50c1a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock">
-<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00027">27</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00028">28</a> 行定义.</p>
 </div><h2 class="groupheader">构造及析构函数说明</h2>
 <a id="a61a45abb54485d0ff58e5d92a0fbdea8" name="a61a45abb54485d0ff58e5d92a0fbdea8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a61a45abb54485d0ff58e5d92a0fbdea8">&#9670;&#160;</a></span>StreamOutput()</h2>
@@ -167,6 +173,26 @@ Public 成员函数</h2></td></tr>
 </div><div class="memdoc">
 
 <p>清除数据（移动head标记到内存最开始） </p>
+
+</div>
+</div>
+<a id="a0afcefdd7a34cb1ecbd5d53e63632c1e" name="a0afcefdd7a34cb1ecbd5d53e63632c1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0afcefdd7a34cb1ecbd5d53e63632c1e">&#9670;&#160;</a></span>Compress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::StreamOutput::Compress </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacedl_1_1_memory.html#aa643ad8b151b6299043afaed769ce838">Memory::CompressMode</a>&#160;</td>
+          <td class="paramname"><em>mode</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>压缩当前内存 </p>
 
 </div>
 </div>
@@ -244,7 +270,7 @@ Public 成员函数</h2></td></tr>
 
 <p>返回 流位置 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00133">133</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00141">141</a> 行定义.</p>
 
 </div>
 </div>
@@ -304,7 +330,7 @@ Public 成员函数</h2></td></tr>
 
 <p>标记内存已经被移走所有权，析构函数不再释放 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00144">144</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00156">156</a> 行定义.</p>
 
 </div>
 </div>
@@ -354,7 +380,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00059">59</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00067">67</a> 行定义.</p>
 
 </div>
 </div>
@@ -384,7 +410,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00088">88</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00096">96</a> 行定义.</p>
 
 </div>
 </div>
@@ -412,7 +438,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00078">78</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00086">86</a> 行定义.</p>
 
 </div>
 </div>
@@ -442,7 +468,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00099">99</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00107">107</a> 行定义.</p>
 
 </div>
 </div>
@@ -472,7 +498,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00069">69</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00077">77</a> 行定义.</p>
 
 </div>
 </div>
@@ -504,7 +530,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#a743a4510f291e356fc67efa0b37
 
 <p>写入一个对象 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00042">42</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00043">43</a> 行定义.</p>
 
 </div>
 </div>
@@ -566,7 +592,37 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>写入一个类型以64位，对于在64位平台的大小不一致，所以特殊处理 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00052">52</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00053">53</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2d9d25e5b36b9ee18aea3e8e09ba3b08" name="a2d9d25e5b36b9ee18aea3e8e09ba3b08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d9d25e5b36b9ee18aea3e8e09ba3b08">&#9670;&#160;</a></span>WriteCString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::StreamOutput::WriteCString </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>str</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>写入C风格字符串 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__stream__output_8h_source.html">dl_stream_output.h</a> 第 <a class="el" href="dl__stream__output_8h_source.html#l00061">61</a> 行定义.</p>
 
 </div>
 </div>

@@ -51,6 +51,7 @@
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#pub-types">Public 类型</a> &#124;
 <a href="#pub-methods">Public 成员函数</a> &#124;
 <a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
 <a href="classdl_1_1_u_i_1_1_tree-members.html">所有成员列表</a>  </div>
@@ -63,15 +64,27 @@
 
 <p><code>#include &lt;<a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:ae19106e6a2144031e23ecdcbf4181c49"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </td></tr>
+<tr class="memitem:ae19106e6a2144031e23ecdcbf4181c49"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#ae19106e6a2144031e23ecdcbf4181c49">CbSetContent</a> = std::function&lt; void(<a class="el" href="classdl_1_1_u_i_1_1_panel.html">UI::Panel</a> *panel, const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v)&gt;</td></tr>
+<tr class="separator:ae19106e6a2144031e23ecdcbf4181c49"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b212d0a5398003f277aa908ede720b5"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a4b212d0a5398003f277aa908ede720b5">CbSetPosition</a> = std::function&lt; void(<a class="el" href="classdl_1_1_u_i_1_1_panel.html">UI::Panel</a> *panel, size_t y, size_t extra)&gt;</td></tr>
+<tr class="separator:a4b212d0a5398003f277aa908ede720b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
+<tr class="memitem:a5aa14ec5db2f39c6857a43283ffaf2fa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a5aa14ec5db2f39c6857a43283ffaf2fa">SetCallbackSetPosition</a> (<a class="el" href="classdl_1_1_u_i_1_1_tree.html#a4b212d0a5398003f277aa908ede720b5">CbSetPosition</a> func)</td></tr>
+<tr class="memdesc:a5aa14ec5db2f39c6857a43283ffaf2fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置位置回调  <a href="classdl_1_1_u_i_1_1_tree.html#a5aa14ec5db2f39c6857a43283ffaf2fa">更多...</a><br /></td></tr>
+<tr class="separator:a5aa14ec5db2f39c6857a43283ffaf2fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a36f2776d821b0c396c54d67fc993259b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a36f2776d821b0c396c54d67fc993259b">Update</a> ()</td></tr>
 <tr class="separator:a36f2776d821b0c396c54d67fc993259b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a830cde80f7a069860a6acb5f395fb89b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a830cde80f7a069860a6acb5f395fb89b">Render</a> ()</td></tr>
 <tr class="separator:a830cde80f7a069860a6acb5f395fb89b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a60e4da19f8b90676c810ac895c0e0a41"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </td></tr>
-<tr class="memitem:a60e4da19f8b90676c810ac895c0e0a41"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a60e4da19f8b90676c810ac895c0e0a41">Set</a> (const <a class="el" href="classdl_1_1_n_tree.html">NTree</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; &amp;tree, std::function&lt; void(const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v, <a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *panel)&gt; func)</td></tr>
-<tr class="separator:a60e4da19f8b90676c810ac895c0e0a41"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1e547ce3b57a912ce878c6b6c50d950"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </td></tr>
+<tr class="memitem:aa1e547ce3b57a912ce878c6b6c50d950"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#aa1e547ce3b57a912ce878c6b6c50d950">Refresh</a> (const <a class="el" href="classdl_1_1_n_tree.html">NTree</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; &amp;tree, <a class="el" href="classdl_1_1_u_i_1_1_tree.html#ae19106e6a2144031e23ecdcbf4181c49">CbSetContent</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; cb)</td></tr>
+<tr class="memdesc:aa1e547ce3b57a912ce878c6b6c50d950"><td class="mdescLeft">&#160;</td><td class="mdescRight">按树构建ui  <a href="classdl_1_1_u_i_1_1_tree.html#aa1e547ce3b57a912ce878c6b6c50d950">更多...</a><br /></td></tr>
+<tr class="separator:aa1e547ce3b57a912ce878c6b6c50d950"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae68285ab86015e6aba021dd8b1524005"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#ae68285ab86015e6aba021dd8b1524005">Clear</a> ()</td></tr>
 <tr class="separator:ae68285ab86015e6aba021dd8b1524005"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0b5d15410c428fb19490be66f3ec5fe0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a0b5d15410c428fb19490be66f3ec5fe0">IsPickup</a> ()</td></tr>
@@ -107,8 +120,43 @@ Public 成员函数</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock"><p >ui树 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00023">23</a> 行定义.</p>
-</div><h2 class="groupheader">构造及析构函数说明</h2>
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00024">24</a> 行定义.</p>
+</div><h2 class="groupheader">成员类型定义说明</h2>
+<a id="ae19106e6a2144031e23ecdcbf4181c49" name="ae19106e6a2144031e23ecdcbf4181c49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae19106e6a2144031e23ecdcbf4181c49">&#9670;&#160;</a></span>CbSetContent</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classdl_1_1_u_i_1_1_tree.html#ae19106e6a2144031e23ecdcbf4181c49">dl::UI::Tree::CbSetContent</a> =  std::function&lt;void(<a class="el" href="classdl_1_1_u_i_1_1_panel.html">UI::Panel</a>* panel, const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; v)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00028">28</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a4b212d0a5398003f277aa908ede720b5" name="a4b212d0a5398003f277aa908ede720b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b212d0a5398003f277aa908ede720b5">&#9670;&#160;</a></span>CbSetPosition</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classdl_1_1_u_i_1_1_tree.html#a4b212d0a5398003f277aa908ede720b5">dl::UI::Tree::CbSetPosition</a> =  std::function&lt;void(<a class="el" href="classdl_1_1_u_i_1_1_panel.html">UI::Panel</a>* panel, size_t y, size_t extra)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00029">29</a> 行定义.</p>
+
+</div>
+</div>
+<h2 class="groupheader">构造及析构函数说明</h2>
 <a id="a8bb6c8434484e4b9e83b515f2e760067" name="a8bb6c8434484e4b9e83b515f2e760067"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8bb6c8434484e4b9e83b515f2e760067">&#9670;&#160;</a></span>~Tree()</h2>
 
@@ -132,7 +180,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00109">109</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00150">150</a> 行定义.</p>
 
 </div>
 </div>
@@ -187,7 +235,7 @@ Public 成员函数</h2></td></tr>
 </dl>
 <dl class="section note"><dt>注解</dt><dd>背景用于裁剪 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00031">31</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00036">36</a> 行定义.</p>
 
 </div>
 </div>
@@ -214,7 +262,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00104">104</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00145">145</a> 行定义.</p>
 
 </div>
 </div>
@@ -241,7 +289,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00106">106</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00147">147</a> 行定义.</p>
 
 </div>
 </div>
@@ -270,7 +318,7 @@ Public 成员函数</h2></td></tr>
 
 <p>返回选中元素 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00081">81</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00122">122</a> 行定义.</p>
 
 </div>
 </div>
@@ -299,7 +347,7 @@ Public 成员函数</h2></td></tr>
 
 <p>返回选中下标 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00074">74</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00115">115</a> 行定义.</p>
 
 </div>
 </div>
@@ -326,7 +374,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00056">56</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00097">97</a> 行定义.</p>
 
 </div>
 </div>
@@ -361,7 +409,56 @@ Public 成员函数</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00064">64</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00105">105</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aa1e547ce3b57a912ce878c6b6c50d950" name="aa1e547ce3b57a912ce878c6b6c50d950"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1e547ce3b57a912ce878c6b6c50d950">&#9670;&#160;</a></span>Refresh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::UI::Tree::Refresh </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_n_tree.html">NTree</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>tree</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#ae19106e6a2144031e23ecdcbf4181c49">CbSetContent</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt;&#160;</td>
+          <td class="paramname"><em>cb</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>按树构建ui </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">tree</td><td>树 </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cb</td><td>单个元素构建回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00067">67</a> 行定义.</p>
 
 </div>
 </div>
@@ -388,37 +485,25 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00043">43</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00058">58</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a60e4da19f8b90676c810ac895c0e0a41" name="a60e4da19f8b90676c810ac895c0e0a41"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a60e4da19f8b90676c810ac895c0e0a41">&#9670;&#160;</a></span>Set()</h2>
+<a id="a5aa14ec5db2f39c6857a43283ffaf2fa" name="a5aa14ec5db2f39c6857a43283ffaf2fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5aa14ec5db2f39c6857a43283ffaf2fa">&#9670;&#160;</a></span>SetCallbackSetPosition()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void dl::UI::Tree::Set </td>
+          <td class="memname">void dl::UI::Tree::SetCallbackSetPosition </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="classdl_1_1_n_tree.html">NTree</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; &amp;&#160;</td>
-          <td class="paramname"><em>tree</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a4b212d0a5398003f277aa908ede720b5">CbSetPosition</a>&#160;</td>
+          <td class="paramname"><em>func</em></td><td>)</td>
           <td></td>
-          <td class="paramtype">std::function&lt; void(const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v, <a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *panel)&gt;&#160;</td>
-          <td class="paramname"><em>func</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -428,7 +513,16 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00049">49</a> 行定义.</p>
+<p>设置位置回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">func</td><td>位置回调函数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>index[0]为x深度，index[i]为子元素下标 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00048">48</a> 行定义.</p>
 
 </div>
 </div>
@@ -458,7 +552,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>设置绘制顺序 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00087">87</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00128">128</a> 行定义.</p>
 
 </div>
 </div>
@@ -488,7 +582,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>设置大小 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00098">98</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00139">139</a> 行定义.</p>
 
 </div>
 </div>
@@ -515,7 +609,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00038">38</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00053">53</a> 行定义.</p>
 
 </div>
 </div>

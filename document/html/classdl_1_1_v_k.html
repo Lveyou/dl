@@ -124,6 +124,9 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:ad4b4c6c7a25941745a2691f46e36013f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#ad4b4c6c7a25941745a2691f46e36013f">CopyBufferToImage</a> (VkBuffer buffer, VkImage image, uint32_t width, uint32_t height)</td></tr>
 <tr class="memdesc:ad4b4c6c7a25941745a2691f46e36013f"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制缓冲区 到 图像  <a href="classdl_1_1_v_k.html#ad4b4c6c7a25941745a2691f46e36013f">更多...</a><br /></td></tr>
 <tr class="separator:ad4b4c6c7a25941745a2691f46e36013f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a74bab350d0cf83af2a85e9f534e185c7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#a74bab350d0cf83af2a85e9f534e185c7">CopyBufferToImageMulti</a> (const std::array&lt; VkBuffer, <a class="el" href="namespacedl.html#a2876b1e22c1cdfe2c90f19cedc9fec76">NUM_MIPMAP_2D</a> &gt; &amp;vec_buffer, VkImage image, const std::array&lt; <a class="el" href="namespacedl.html#a08d600d694b7c8c76d0e32ff8f2db5fc">Size</a>, <a class="el" href="namespacedl.html#a2876b1e22c1cdfe2c90f19cedc9fec76">NUM_MIPMAP_2D</a> &gt; &amp;vec_size)</td></tr>
+<tr class="memdesc:a74bab350d0cf83af2a85e9f534e185c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制缓冲区 到 图像（mipmap）  <a href="classdl_1_1_v_k.html#a74bab350d0cf83af2a85e9f534e185c7">更多...</a><br /></td></tr>
+<tr class="separator:a74bab350d0cf83af2a85e9f534e185c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a76f040f94a0674f7112c2a6f13d0e124"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </td></tr>
 <tr class="memitem:a76f040f94a0674f7112c2a6f13d0e124"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#a76f040f94a0674f7112c2a6f13d0e124">CreateVertexBufferGPU</a> (const std::vector&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; &amp;vertices, VkBuffer &amp;vertexBuffer, VkDeviceMemory &amp;vertexBufferMemory)</td></tr>
 <tr class="memdesc:a76f040f94a0674f7112c2a6f13d0e124"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建顶点缓冲（CPU不可访问，用于模型）  <a href="classdl_1_1_v_k.html#a76f040f94a0674f7112c2a6f13d0e124">更多...</a><br /></td></tr>
@@ -201,18 +204,18 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a1db9ae269c2dba7375b6ed9481d5e01e"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#a1db9ae269c2dba7375b6ed9481d5e01e">CreateTexture</a> (std::string_view path_name)</td></tr>
 <tr class="memdesc:a1db9ae269c2dba7375b6ed9481d5e01e"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建Texture  <a href="classdl_1_1_v_k.html#a1db9ae269c2dba7375b6ed9481d5e01e">更多...</a><br /></td></tr>
 <tr class="separator:a1db9ae269c2dba7375b6ed9481d5e01e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a955638ff13f67290715987b275beafc0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#a955638ff13f67290715987b275beafc0">CreateCanvas</a> (size_t id, <a class="el" href="namespacedl.html#a086c9e9efef8145c8a9455646dfd85f4">Image</a> *image)</td></tr>
-<tr class="memdesc:a955638ff13f67290715987b275beafc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建Canvas（2d管线资源）  <a href="classdl_1_1_v_k.html#a955638ff13f67290715987b275beafc0">更多...</a><br /></td></tr>
-<tr class="separator:a955638ff13f67290715987b275beafc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad546fbcb2641622e8475ea14cbb632ef"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#ad546fbcb2641622e8475ea14cbb632ef">CreateCanvas</a> (size_t id, const std::array&lt; <a class="el" href="namespacedl.html#a086c9e9efef8145c8a9455646dfd85f4">Image</a> *, <a class="el" href="namespacedl.html#a2876b1e22c1cdfe2c90f19cedc9fec76">NUM_MIPMAP_2D</a> &gt; &amp;vec_image)</td></tr>
+<tr class="memdesc:ad546fbcb2641622e8475ea14cbb632ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建Canvas（2d管线资源）  <a href="classdl_1_1_v_k.html#ad546fbcb2641622e8475ea14cbb632ef">更多...</a><br /></td></tr>
+<tr class="separator:ad546fbcb2641622e8475ea14cbb632ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa873b1725b397f9598668d419372c1a2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structdl_1_1_v_k_1_1_canvas.html">Canvas</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#aa873b1725b397f9598668d419372c1a2">GetCanvas</a> (size_t id)</td></tr>
 <tr class="separator:aa873b1725b397f9598668d419372c1a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a43b10d224aadd7606502b6939e848e3f"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#a43b10d224aadd7606502b6939e848e3f">GetCanvasSize</a> ()</td></tr>
 <tr class="separator:a43b10d224aadd7606502b6939e848e3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a289ea48d62ddd7d0962fee73d5756f1c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structdl_1_1_texture.html">Texture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#a289ea48d62ddd7d0962fee73d5756f1c">CreateTexture2D</a> (<a class="el" href="namespacedl.html#a086c9e9efef8145c8a9455646dfd85f4">Image</a> *image)</td></tr>
-<tr class="memdesc:a289ea48d62ddd7d0962fee73d5756f1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">真正的创建一个2d管线纹理  <a href="classdl_1_1_v_k.html#a289ea48d62ddd7d0962fee73d5756f1c">更多...</a><br /></td></tr>
-<tr class="separator:a289ea48d62ddd7d0962fee73d5756f1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a220569b39366b7fc3437d054eed77e43"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structdl_1_1_texture.html">Texture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#a220569b39366b7fc3437d054eed77e43">CreateTexture2D</a> (const std::array&lt; <a class="el" href="namespacedl.html#a086c9e9efef8145c8a9455646dfd85f4">Image</a> *, <a class="el" href="namespacedl.html#a2876b1e22c1cdfe2c90f19cedc9fec76">NUM_MIPMAP_2D</a> &gt; &amp;vec_image)</td></tr>
+<tr class="memdesc:a220569b39366b7fc3437d054eed77e43"><td class="mdescLeft">&#160;</td><td class="mdescRight">真正的创建一个2d管线纹理  <a href="classdl_1_1_v_k.html#a220569b39366b7fc3437d054eed77e43">更多...</a><br /></td></tr>
+<tr class="separator:a220569b39366b7fc3437d054eed77e43"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0160fd8c4e9de3c14dcd11177991771c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#a0160fd8c4e9de3c14dcd11177991771c">UpdateTexture2D</a> (<a class="el" href="structdl_1_1_texture.html">Texture</a> tex, const <a class="el" href="namespacedl.html#addbd62b5d5b38067e6da21c98b1abae3">PointU</a> &amp;xy, <a class="el" href="namespacedl.html#a086c9e9efef8145c8a9455646dfd85f4">Image</a> *image, const <a class="el" href="namespacedl.html#a6c49d19afd05d648b637350ed4e64552">RectU</a> &amp;rect)</td></tr>
-<tr class="memdesc:a0160fd8c4e9de3c14dcd11177991771c"><td class="mdescLeft">&#160;</td><td class="mdescRight">更新纹理区域  <a href="classdl_1_1_v_k.html#a0160fd8c4e9de3c14dcd11177991771c">更多...</a><br /></td></tr>
+<tr class="memdesc:a0160fd8c4e9de3c14dcd11177991771c"><td class="mdescLeft">&#160;</td><td class="mdescRight">更新纹理区域（自动生成mipmap）  <a href="classdl_1_1_v_k.html#a0160fd8c4e9de3c14dcd11177991771c">更多...</a><br /></td></tr>
 <tr class="separator:a0160fd8c4e9de3c14dcd11177991771c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a88e651da84e9d7ab4210fbe06e989718"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#a88e651da84e9d7ab4210fbe06e989718">ScreenShot</a> (std::string_view path_name)</td></tr>
 <tr class="separator:a88e651da84e9d7ab4210fbe06e989718"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -247,6 +250,14 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:a8b7c2b6adf81f9be52e44d4312f29758"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2ccb72abc4fa611dc3062c1465104cbe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#a2ccb72abc4fa611dc3062c1465104cbe">GfxPushTriangle</a> (const <a class="el" href="structdl_1_1_vertex_gfx.html">VertexGfx</a> &amp;v0, const <a class="el" href="structdl_1_1_vertex_gfx.html">VertexGfx</a> &amp;v1, const <a class="el" href="structdl_1_1_vertex_gfx.html">VertexGfx</a> &amp;v2)</td></tr>
 <tr class="separator:a2ccb72abc4fa611dc3062c1465104cbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af473a3d931084f3ae6199eb5a6c855d7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_coor.html">Coor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#af473a3d931084f3ae6199eb5a6c855d7">GetRootCoor</a> (size_t index)</td></tr>
+<tr class="separator:af473a3d931084f3ae6199eb5a6c855d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25f109ec4f3677448b6a28385a8cf7da"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#a25f109ec4f3677448b6a28385a8cf7da">GetMulModelSize</a> ()</td></tr>
+<tr class="separator:a25f109ec4f3677448b6a28385a8cf7da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4dbc129d92b9a804ba465e424fd7db17"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classdl_1_1_model.html">Model</a> * &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#a4dbc129d92b9a804ba465e424fd7db17">GetMulModel</a> (size_t i)</td></tr>
+<tr class="separator:a4dbc129d92b9a804ba465e424fd7db17"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a350716ae8e942a098acb296e34e678d9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_v_k.html#a350716ae8e942a098acb296e34e678d9">AddMulModel</a> (std::vector&lt; <a class="el" href="classdl_1_1_model.html">Model</a> * &gt; &amp;vec)</td></tr>
+<tr class="separator:a350716ae8e942a098acb296e34e678d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 静态 Public 成员函数</h2></td></tr>
@@ -262,7 +273,7 @@ Public 成员函数</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock">
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00130">130</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00136">136</a> 行定义.</p>
 </div><h2 class="groupheader">成员类型定义说明</h2>
 <a id="a1e421aea81d4ce56c91e79b9fca1456e" name="a1e421aea81d4ce56c91e79b9fca1456e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1e421aea81d4ce56c91e79b9fca1456e">&#9670;&#160;</a></span>Viewport</h2>
@@ -276,7 +287,7 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00179">179</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00188">188</a> 行定义.</p>
 
 </div>
 </div>
@@ -305,7 +316,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00295">295</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00309">309</a> 行定义.</p>
 
 </div>
 </div>
@@ -332,11 +343,39 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01070">1070</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01029">1029</a> 行定义.</p>
 
 </div>
 </div>
 <h2 class="groupheader">成员函数说明</h2>
+<a id="a350716ae8e942a098acb296e34e678d9" name="a350716ae8e942a098acb296e34e678d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a350716ae8e942a098acb296e34e678d9">&#9670;&#160;</a></span>AddMulModel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::VK::AddMulModel </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="classdl_1_1_model.html">Model</a> * &gt; &amp;&#160;</td>
+          <td class="paramname"><em>vec</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01424">1424</a> 行定义.</p>
+
+</div>
+</div>
 <a id="a218ecf6caf191f2a01851c0dd4423cfc" name="a218ecf6caf191f2a01851c0dd4423cfc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a218ecf6caf191f2a01851c0dd4423cfc">&#9670;&#160;</a></span>BeginSingleTimeCommands()</h2>
 
@@ -404,7 +443,7 @@ Public 成员函数</h2></td></tr>
 
 <p>调试回调函数 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00332">332</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00346">346</a> 行定义.</p>
 
 </div>
 </div>
@@ -486,6 +525,42 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
+<a id="a74bab350d0cf83af2a85e9f534e185c7" name="a74bab350d0cf83af2a85e9f534e185c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74bab350d0cf83af2a85e9f534e185c7">&#9670;&#160;</a></span>CopyBufferToImageMulti()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::VK::CopyBufferToImageMulti </td>
+          <td>(</td>
+          <td class="paramtype">const std::array&lt; VkBuffer, <a class="el" href="namespacedl.html#a2876b1e22c1cdfe2c90f19cedc9fec76">NUM_MIPMAP_2D</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>vec_buffer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">VkImage&#160;</td>
+          <td class="paramname"><em>image</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a08d600d694b7c8c76d0e32ff8f2db5fc">Size</a>, <a class="el" href="namespacedl.html#a2876b1e22c1cdfe2c90f19cedc9fec76">NUM_MIPMAP_2D</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>vec_size</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>复制缓冲区 到 图像（mipmap） </p>
+
+</div>
+</div>
 <a id="a5241be631a097eec5a85e00e86152a8a" name="a5241be631a097eec5a85e00e86152a8a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5241be631a097eec5a85e00e86152a8a">&#9670;&#160;</a></span>CreateBuffer()</h2>
 
@@ -534,8 +609,8 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
-<a id="a955638ff13f67290715987b275beafc0" name="a955638ff13f67290715987b275beafc0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a955638ff13f67290715987b275beafc0">&#9670;&#160;</a></span>CreateCanvas()</h2>
+<a id="ad546fbcb2641622e8475ea14cbb632ef" name="ad546fbcb2641622e8475ea14cbb632ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad546fbcb2641622e8475ea14cbb632ef">&#9670;&#160;</a></span>CreateCanvas()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -549,8 +624,8 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="namespacedl.html#a086c9e9efef8145c8a9455646dfd85f4">Image</a> *&#160;</td>
-          <td class="paramname"><em>image</em>&#160;</td>
+          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a086c9e9efef8145c8a9455646dfd85f4">Image</a> *, <a class="el" href="namespacedl.html#a2876b1e22c1cdfe2c90f19cedc9fec76">NUM_MIPMAP_2D</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>vec_image</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -612,7 +687,7 @@ Public 成员函数</h2></td></tr>
 
 <p>验证层代理函数 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00346">346</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00360">360</a> 行定义.</p>
 
 </div>
 </div>
@@ -783,7 +858,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <dd>
 小于65535个顶点，使用16位 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00443">443</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00463">463</a> 行定义.</p>
 
 </div>
 </div>
@@ -813,7 +888,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>创建一个材质（检查重复） </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00511">511</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00531">531</a> 行定义.</p>
 
 </div>
 </div>
@@ -900,8 +975,8 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 </div>
 </div>
-<a id="a289ea48d62ddd7d0962fee73d5756f1c" name="a289ea48d62ddd7d0962fee73d5756f1c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a289ea48d62ddd7d0962fee73d5756f1c">&#9670;&#160;</a></span>CreateTexture2D()</h2>
+<a id="a220569b39366b7fc3437d054eed77e43" name="a220569b39366b7fc3437d054eed77e43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a220569b39366b7fc3437d054eed77e43">&#9670;&#160;</a></span>CreateTexture2D()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -909,8 +984,8 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="structdl_1_1_texture.html">Texture</a> dl::VK::CreateTexture2D </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacedl.html#a086c9e9efef8145c8a9455646dfd85f4">Image</a> *&#160;</td>
-          <td class="paramname"><em>image</em></td><td>)</td>
+          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a086c9e9efef8145c8a9455646dfd85f4">Image</a> *, <a class="el" href="namespacedl.html#a2876b1e22c1cdfe2c90f19cedc9fec76">NUM_MIPMAP_2D</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>vec_image</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1000,7 +1075,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>创建顶点缓冲（CPU可访问，用于2d管线） </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00422">422</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00442">442</a> 行定义.</p>
 
 </div>
 </div>
@@ -1048,7 +1123,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>创建顶点缓冲（CPU不可访问，用于模型） </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00391">391</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00411">411</a> 行定义.</p>
 
 </div>
 </div>
@@ -1078,7 +1153,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>删除模型 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00537">537</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00557">557</a> 行定义.</p>
 
 </div>
 </div>
@@ -1124,7 +1199,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>验证层代理函数 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00358">358</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00372">372</a> 行定义.</p>
 
 </div>
 </div>
@@ -1182,7 +1257,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00878">878</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00837">837</a> 行定义.</p>
 
 </div>
 </div>
@@ -1344,7 +1419,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回当前相机 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01058">1058</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01017">1017</a> 行定义.</p>
 
 </div>
 </div>
@@ -1372,7 +1447,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00617">617</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00637">637</a> 行定义.</p>
 
 </div>
 </div>
@@ -1399,7 +1474,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00624">624</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00644">644</a> 行定义.</p>
 
 </div>
 </div>
@@ -1426,7 +1501,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00508">508</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00528">528</a> 行定义.</p>
 
 </div>
 </div>
@@ -1446,6 +1521,61 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </div><div class="memdoc">
 
 <p>最大msaa采样数 </p>
+
+</div>
+</div>
+<a id="a4dbc129d92b9a804ba465e424fd7db17" name="a4dbc129d92b9a804ba465e424fd7db17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4dbc129d92b9a804ba465e424fd7db17">&#9670;&#160;</a></span>GetMulModel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="classdl_1_1_model.html">Model</a> * &gt; &amp; dl::VK::GetMulModel </td>
+          <td>(</td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>i</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01420">1420</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a25f109ec4f3677448b6a28385a8cf7da" name="a25f109ec4f3677448b6a28385a8cf7da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25f109ec4f3677448b6a28385a8cf7da">&#9670;&#160;</a></span>GetMulModelSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t dl::VK::GetMulModelSize </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01419">1419</a> 行定义.</p>
 
 </div>
 </div>
@@ -1475,7 +1605,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回 推送常量 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00554">554</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00574">574</a> 行定义.</p>
 
 </div>
 </div>
@@ -1504,7 +1634,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回 下一个可用推送常量 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00549">549</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00569">569</a> 行定义.</p>
 
 </div>
 </div>
@@ -1533,7 +1663,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回绘制信息 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01047">1047</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01006">1006</a> 行定义.</p>
 
 </div>
 </div>
@@ -1560,7 +1690,25 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01052">1052</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01011">1011</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af473a3d931084f3ae6199eb5a6c855d7" name="af473a3d931084f3ae6199eb5a6c855d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af473a3d931084f3ae6199eb5a6c855d7">&#9670;&#160;</a></span>GetRootCoor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdl_1_1_coor.html">Coor</a> * dl::VK::GetRootCoor </td>
+          <td>(</td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -1589,7 +1737,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回可用蒙皮id（注意设置不可用） </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00579">579</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00599">599</a> 行定义.</p>
 
 </div>
 </div>
@@ -1616,7 +1764,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01393">1393</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01362">1362</a> 行定义.</p>
 
 </div>
 </div>
@@ -1644,7 +1792,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01411">1411</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01380">1380</a> 行定义.</p>
 
 </div>
 </div>
@@ -1682,7 +1830,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01422">1422</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01391">1391</a> 行定义.</p>
 
 </div>
 </div>
@@ -1726,7 +1874,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01434">1434</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01403">1403</a> 行定义.</p>
 
 </div>
 </div>
@@ -1753,7 +1901,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01402">1402</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01371">1371</a> 行定义.</p>
 
 </div>
 </div>
@@ -1783,7 +1931,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>格式含有模板通道 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00503">503</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00523">523</a> 行定义.</p>
 
 </div>
 </div>
@@ -1832,7 +1980,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>释放操作起始 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01064">1064</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l01023">1023</a> 行定义.</p>
 
 </div>
 </div>
@@ -1926,7 +2074,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00699">699</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00658">658</a> 行定义.</p>
 
 </div>
 </div>
@@ -1955,7 +2103,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>设置帧缓冲大小发生变化 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00329">329</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00343">343</a> 行定义.</p>
 
 </div>
 </div>
@@ -1985,7 +2133,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>设置蒙皮id可用 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00590">590</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00610">610</a> 行定义.</p>
 
 </div>
 </div>
@@ -2015,7 +2163,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>设置蒙皮id占用（描述符创建时就已经映射） </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00596">596</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00616">616</a> 行定义.</p>
 
 </div>
 </div>
@@ -2102,9 +2250,6 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void dl::VK::UpdateTexture2D </td>
@@ -2136,16 +2281,9 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
           <td></td><td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p>更新纹理区域 </p>
-
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00635">635</a> 行定义.</p>
+<p>更新纹理区域（自动生成mipmap） </p>
 
 </div>
 </div>
@@ -2185,7 +2323,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>更新骨骼ubo（实例id) </p>
 
-<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00565">565</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__vk_8h_source.html">dl_vk.h</a> 第 <a class="el" href="dl__vk_8h_source.html#l00585">585</a> 行定义.</p>
 
 </div>
 </div>

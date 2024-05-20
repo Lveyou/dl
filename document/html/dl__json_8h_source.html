@@ -64,62 +64,72 @@
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="namespacedl_1_1_json.html">   21</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl_1_1_json.html">dl::Json</a></div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>{</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="namespacedl_1_1_json.html#a68ca7aa7e9839470f5d9e8e298317dc1">   28</a></span><a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a> <a class="code hl_function" href="namespacedl_1_1_json.html#a68ca7aa7e9839470f5d9e8e298317dc1">Parse</a>(std::string_view path_name);</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="namespacedl_1_1_json.html#ac024ca8f71dc5f2ea2e16a8081793fa7">   34</a></span><a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a> <a class="code hl_function" href="namespacedl_1_1_json.html#a68ca7aa7e9839470f5d9e8e298317dc1">Parse</a>(<a class="code hl_typedef" href="namespacedl.html#acbb20533c47695726894703bb2b110fd">BufferView</a> buf);</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="namespacedl_1_1_json.html#acbbd917ab95107f695018bc2521394c1">   41</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="namespacedl_1_1_json.html#acbbd917ab95107f695018bc2521394c1">Get</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j, <span class="keyword">const</span> std::string&amp; name, <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; t)</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>{</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keyword">auto</span> iter = j.find(name);</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordflow">if</span> (iter == j.end())</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">try</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    {</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        t = *iter;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    }</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">catch</span> (nlohmann::detail::exception&amp;)</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    {</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    }</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="namespacedl_1_1_json.html#a003ab718d16e45da8775b115111d0f18">   61</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="namespacedl_1_1_json.html#a003ab718d16e45da8775b115111d0f18">GetLog</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j, <span class="keyword">const</span> std::string&amp; name, <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; t)</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>{</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keyword">auto</span> iter = j.find(name);</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordflow">if</span> (iter == j.end())</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    {</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <a class="code hl_define" href="dl__log_8h.html#abc86a6b34614cb6484cdf935d9350abd">log_err</a>(<span class="stringliteral">&quot;json取值失败：{}&quot;</span>, name);</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordflow">try</span></div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    {</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        t = *iter;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    }</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordflow">catch</span> (nlohmann::detail::exception&amp; e)</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    {</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <a class="code hl_define" href="dl__log_8h.html#abc86a6b34614cb6484cdf935d9350abd">log_err</a>(<span class="stringliteral">&quot;json取值失败（{}）: {}&quot;</span>, name, e.what());</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    }</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>}</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>}</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keyword">extern</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="namespacedl_1_1_json.html#a7e8a7c7b4d763a6b223f85af19488aa0">g_bJsonLog</a>;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="namespacedl_1_1_json.html#a0516787231cd338f04ac52bbe29ce0a5">   30</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespacedl_1_1_json.html#a0516787231cd338f04ac52bbe29ce0a5">SetLog</a>(<span class="keywordtype">bool</span> open);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structdl_1_1_json_1_1_disable_log.html">   32</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structdl_1_1_json_1_1_disable_log.html">DisableLog</a></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>{</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structdl_1_1_json_1_1_disable_log.html#a2eb86d9190892198e349004c71cc64d9">   34</a></span>    <a class="code hl_function" href="structdl_1_1_json_1_1_disable_log.html#a2eb86d9190892198e349004c71cc64d9">DisableLog</a>() { <a class="code hl_function" href="namespacedl_1_1_json.html#a0516787231cd338f04ac52bbe29ce0a5">SetLog</a>(<span class="keyword">false</span>); }</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structdl_1_1_json_1_1_disable_log.html#ae382e1749fba2be16bcb969b0d027b36">   35</a></span>    <a class="code hl_function" href="structdl_1_1_json_1_1_disable_log.html#ae382e1749fba2be16bcb969b0d027b36">~DisableLog</a>() { <a class="code hl_function" href="namespacedl_1_1_json.html#a0516787231cd338f04ac52bbe29ce0a5">SetLog</a>(<span class="keyword">true</span>); }</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>};</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="namespacedl_1_1_json.html#a68ca7aa7e9839470f5d9e8e298317dc1">   42</a></span><a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a> <a class="code hl_function" href="namespacedl_1_1_json.html#a68ca7aa7e9839470f5d9e8e298317dc1">Parse</a>(std::string_view path_name);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="namespacedl_1_1_json.html#ac024ca8f71dc5f2ea2e16a8081793fa7">   48</a></span><a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a> <a class="code hl_function" href="namespacedl_1_1_json.html#a68ca7aa7e9839470f5d9e8e298317dc1">Parse</a>(<a class="code hl_typedef" href="namespacedl.html#acbb20533c47695726894703bb2b110fd">BufferView</a> buf);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="namespacedl_1_1_json.html#acbbd917ab95107f695018bc2521394c1">   54</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="namespacedl_1_1_json.html#acbbd917ab95107f695018bc2521394c1">Get</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j, <span class="keyword">const</span> std::string&amp; name, <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; t)</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>{</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keyword">auto</span> iter = j.find(name);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordflow">if</span> (iter == j.end())</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordflow">if</span>(<a class="code hl_variable" href="namespacedl_1_1_json.html#a7e8a7c7b4d763a6b223f85af19488aa0">g_bJsonLog</a>)</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>            <a class="code hl_define" href="dl__log_8h.html#abc86a6b34614cb6484cdf935d9350abd">log_err</a>(<span class="stringliteral">&quot;json取值失败：{}&quot;</span>, name);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordflow">try</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        t = *iter;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    }</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordflow">catch</span> (nlohmann::detail::exception&amp; e)</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    {</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="namespacedl_1_1_json.html#a7e8a7c7b4d763a6b223f85af19488aa0">g_bJsonLog</a>)</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            <a class="code hl_define" href="dl__log_8h.html#abc86a6b34614cb6484cdf935d9350abd">log_err</a>(<span class="stringliteral">&quot;json取值失败（{}）: {}&quot;</span>, name, e.what());</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    }</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>}</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="namespacedl_1_1_json.html#ad4750c923757075896a59bbcf2e81766">   78</a></span><span class="keyword">inline</span> std::string <a class="code hl_function" href="namespacedl_1_1_json.html#ad4750c923757075896a59bbcf2e81766">Dump</a>(<a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j)</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>{</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordflow">return</span> j.dump(4);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>}</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="namespacedl_1_1_json.html#a810c1c58a440c884122bc6beae129f8b">   85</a></span><span class="keyword">inline</span> std::string <a class="code hl_function" href="namespacedl_1_1_json.html#ad4750c923757075896a59bbcf2e81766">Dump</a>(<a class="code hl_typedef" href="namespacedl.html#acbb20533c47695726894703bb2b110fd">BufferView</a> buf)</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>{</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a> j = <a class="code hl_function" href="namespacedl_1_1_json.html#a68ca7aa7e9839470f5d9e8e298317dc1">Parse</a>(buf);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordflow">if</span> (j.is_null())</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacedl_1_1_json.html#ad4750c923757075896a59bbcf2e81766">Dump</a>(j);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>}</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>}</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
 <div class="ttc" id="adl__buffer_8h_html"><div class="ttname"><a href="dl__buffer_8h.html">dl_buffer.h</a></div><div class="ttdoc">表示一段内存</div></div>
 <div class="ttc" id="adl__json_8h_html_ab701e3ac61a85b337ec5c1abaad6742d"><div class="ttname"><a href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a></div><div class="ttdeci">nlohmann::json json</div><div class="ttdef"><b>Definition:</b> <a href="dl__json_8h_source.html#l00019">dl_json.h:19</a></div></div>
 <div class="ttc" id="adl__log_8h_html"><div class="ttname"><a href="dl__log_8h.html">dl_log.h</a></div><div class="ttdoc">日志系统</div></div>
-<div class="ttc" id="adl__log_8h_html_abc86a6b34614cb6484cdf935d9350abd"><div class="ttname"><a href="dl__log_8h.html#abc86a6b34614cb6484cdf935d9350abd">log_err</a></div><div class="ttdeci">#define log_err(...)</div><div class="ttdef"><b>Definition:</b> <a href="dl__log_8h_source.html#l00196">dl_log.h:196</a></div></div>
+<div class="ttc" id="adl__log_8h_html_abc86a6b34614cb6484cdf935d9350abd"><div class="ttname"><a href="dl__log_8h.html#abc86a6b34614cb6484cdf935d9350abd">log_err</a></div><div class="ttdeci">#define log_err(...)</div><div class="ttdef"><b>Definition:</b> <a href="dl__log_8h_source.html#l00243">dl_log.h:243</a></div></div>
 <div class="ttc" id="anamespacedl_1_1_json_html"><div class="ttname"><a href="namespacedl_1_1_json.html">dl::Json</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__json_8h_source.html#l00021">dl_json.h:22</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_json_html_a003ab718d16e45da8775b115111d0f18"><div class="ttname"><a href="namespacedl_1_1_json.html#a003ab718d16e45da8775b115111d0f18">dl::Json::GetLog</a></div><div class="ttdeci">bool GetLog(const json &amp;j, const std::string &amp;name, T &amp;t)</div><div class="ttdoc">从json返回值，不存在则返回false，打印日志</div><div class="ttdef"><b>Definition:</b> <a href="dl__json_8h_source.html#l00061">dl_json.h:61</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_json_html_a0516787231cd338f04ac52bbe29ce0a5"><div class="ttname"><a href="namespacedl_1_1_json.html#a0516787231cd338f04ac52bbe29ce0a5">dl::Json::SetLog</a></div><div class="ttdeci">void SetLog(bool open)</div><div class="ttdoc">设置是否提示输出日志（请直接使用DisableLog来关闭后，自动恢复）</div></div>
 <div class="ttc" id="anamespacedl_1_1_json_html_a68ca7aa7e9839470f5d9e8e298317dc1"><div class="ttname"><a href="namespacedl_1_1_json.html#a68ca7aa7e9839470f5d9e8e298317dc1">dl::Json::Parse</a></div><div class="ttdeci">json Parse(std::string_view path_name)</div><div class="ttdoc">从 文件 构建json对象</div></div>
-<div class="ttc" id="anamespacedl_1_1_json_html_acbbd917ab95107f695018bc2521394c1"><div class="ttname"><a href="namespacedl_1_1_json.html#acbbd917ab95107f695018bc2521394c1">dl::Json::Get</a></div><div class="ttdeci">bool Get(const json &amp;j, const std::string &amp;name, T &amp;t)</div><div class="ttdoc">从json返回值，不存在则返回false，并且不进行任何操作</div><div class="ttdef"><b>Definition:</b> <a href="dl__json_8h_source.html#l00041">dl_json.h:41</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_json_html_a7e8a7c7b4d763a6b223f85af19488aa0"><div class="ttname"><a href="namespacedl_1_1_json.html#a7e8a7c7b4d763a6b223f85af19488aa0">dl::Json::g_bJsonLog</a></div><div class="ttdeci">bool g_bJsonLog</div></div>
+<div class="ttc" id="anamespacedl_1_1_json_html_acbbd917ab95107f695018bc2521394c1"><div class="ttname"><a href="namespacedl_1_1_json.html#acbbd917ab95107f695018bc2521394c1">dl::Json::Get</a></div><div class="ttdeci">bool Get(const json &amp;j, const std::string &amp;name, T &amp;t)</div><div class="ttdoc">从json返回值，不存在则返回false，打印日志</div><div class="ttdef"><b>Definition:</b> <a href="dl__json_8h_source.html#l00054">dl_json.h:54</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_json_html_ad4750c923757075896a59bbcf2e81766"><div class="ttname"><a href="namespacedl_1_1_json.html#ad4750c923757075896a59bbcf2e81766">dl::Json::Dump</a></div><div class="ttdeci">std::string Dump(json &amp;j)</div><div class="ttdoc">dump</div><div class="ttdef"><b>Definition:</b> <a href="dl__json_8h_source.html#l00078">dl_json.h:78</a></div></div>
 <div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::KeyCode::T</a></div><div class="ttdeci">@ T</div></div>
 <div class="ttc" id="anamespacedl_html_acbb20533c47695726894703bb2b110fd"><div class="ttname"><a href="namespacedl.html#acbb20533c47695726894703bb2b110fd">dl::BufferView</a></div><div class="ttdeci">std::span&lt; std::byte &gt; BufferView</div><div class="ttdef"><b>Definition:</b> <a href="dl__buffer_8h_source.html#l00022">dl_buffer.h:22</a></div></div>
+<div class="ttc" id="astructdl_1_1_json_1_1_disable_log_html"><div class="ttname"><a href="structdl_1_1_json_1_1_disable_log.html">dl::Json::DisableLog</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__json_8h_source.html#l00032">dl_json.h:33</a></div></div>
+<div class="ttc" id="astructdl_1_1_json_1_1_disable_log_html_a2eb86d9190892198e349004c71cc64d9"><div class="ttname"><a href="structdl_1_1_json_1_1_disable_log.html#a2eb86d9190892198e349004c71cc64d9">dl::Json::DisableLog::DisableLog</a></div><div class="ttdeci">DisableLog()</div><div class="ttdef"><b>Definition:</b> <a href="dl__json_8h_source.html#l00034">dl_json.h:34</a></div></div>
+<div class="ttc" id="astructdl_1_1_json_1_1_disable_log_html_ae382e1749fba2be16bcb969b0d027b36"><div class="ttname"><a href="structdl_1_1_json_1_1_disable_log.html#ae382e1749fba2be16bcb969b0d027b36">dl::Json::DisableLog::~DisableLog</a></div><div class="ttdeci">~DisableLog()</div><div class="ttdef"><b>Definition:</b> <a href="dl__json_8h_source.html#l00035">dl_json.h:35</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

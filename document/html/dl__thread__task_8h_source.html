@@ -1,0 +1,182 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>dl: dl/io/dl_thread_task.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">dl
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.5 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>首页</span></a></li>
+      <li><a href="pages.html"><span>相关页面</span></a></li>
+      <li><a href="namespaces.html"><span>命名空间</span></a></li>
+      <li><a href="annotated.html"><span>类</span></a></li>
+      <li class="current"><a href="files.html"><span>文件</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>文件列表</span></a></li>
+      <li><a href="globals.html"><span>文件成员</span></a></li>
+    </ul>
+  </div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_8618662f707661daa8368f9a64c30c2e.html">io</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">dl_thread_task.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="dl__thread__task_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;mutex&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="namespacedl.html#a7114047f78bb869b67366f78278d4b1d">   20</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespacedl.html#a7114047f78bb869b67366f78278d4b1d">QueueMode</a></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        <a class="code hl_enumvalue" href="namespacedl.html#a7114047f78bb869b67366f78278d4b1dac589858dbe1d06c46544266ae4cd2c6f">FIFO</a>,</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        <a class="code hl_enumvalue" href="namespacedl.html#a7114047f78bb869b67366f78278d4b1da4787a7e2a00b208cf9f769b3fff22e33">FILO</a>,</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    };</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="classdl_1_1_multi_thread_task.html">   28</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_multi_thread_task.html">MultiThreadTask</a></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>{</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classdl_1_1_multi_thread_task.html#acfdb729146b1e20cf49767a39cfdee72">   32</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classdl_1_1_multi_thread_task.html#acfdb729146b1e20cf49767a39cfdee72">FnDoTask</a> = std::function&lt;void(<span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp;)&gt;;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classdl_1_1_multi_thread_task.html#aeb0514206edd9cc8baecdb4a2abea4f0">   34</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_multi_thread_task.html#aeb0514206edd9cc8baecdb4a2abea4f0">Init</a>(<a class="code hl_typedef" href="classdl_1_1_multi_thread_task.html#acfdb729146b1e20cf49767a39cfdee72">FnDoTask</a> fn_do_task,</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <a class="code hl_enumeration" href="namespacedl.html#a7114047f78bb869b67366f78278d4b1d">QueueMode</a> mode = <a class="code hl_enumvalue" href="namespacedl.html#a7114047f78bb869b67366f78278d4b1dac589858dbe1d06c46544266ae4cd2c6f">QueueMode::FIFO</a>, </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordtype">size_t</span> thread_num = (<span class="keywordtype">size_t</span>)std::thread::hardware_concurrency())</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        _mutexTask.lock();</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        _vecTaskTemp.clear();</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        _vecTask.clear();</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        _mutexTask.unlock();</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        _fnDoTask = fn_do_task;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        _bEnd = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        _mode = mode;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        _allThread.resize(thread_num);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _allThread)</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            iter = <a class="code hl_variable" href="namespacedl.html#afb7a900e63fbd2314217c9c9c12fbccb">g_thread</a>-&gt;<a class="code hl_function" href="classdl_1_1_thread_manager.html#a8fc808adb1bd9a8785aefa8820bf29e5">Create</a>();</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>            iter-&gt;<a class="code hl_function" href="classdl_1_1_thread.html#a0cee5242e0f809ead1c08f0324b2ddcc">Start</a>(std::bind(&amp;MultiThreadTask::_thread_task, <span class="keyword">this</span>), <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    }</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classdl_1_1_multi_thread_task.html#a4cf016464cc1d9a8c995497c078bb357">   57</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_multi_thread_task.html#a4cf016464cc1d9a8c995497c078bb357">AddTask</a>(<span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; task)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordflow">if</span> (_mutexTask.try_lock())</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            _vecTask.splice(_vecTask.begin(), _vecTaskTemp);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            _vecTask.push_back(task);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            _mutexTask.unlock();</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        }</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        _vecTaskTemp.push_back(task);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="classdl_1_1_multi_thread_task.html#a6932777222ccaca0178ac2af9c7778a0">   71</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_multi_thread_task.html#a6932777222ccaca0178ac2af9c7778a0">ClearTask</a>()</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    {</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        _mutexTask.lock();</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        _vecTaskTemp.clear();</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        _vecTask.clear();</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        _mutexTask.unlock();</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    }</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classdl_1_1_multi_thread_task.html#a17dbfe517b3076359253df568c5471ac">   79</a></span>    <a class="code hl_function" href="classdl_1_1_multi_thread_task.html#a17dbfe517b3076359253df568c5471ac">~MultiThreadTask</a>()</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        _bEnd = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _allThread)</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>            <span class="keyword">delete</span> iter;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        }</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    }</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    std::list&lt;T&gt; _vecTaskTemp; <span class="comment">// 当前任务临时队列</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    std::list&lt;T&gt; _vecTask; <span class="comment">// 当前任务</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    std::mutex _mutexTask;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <a class="code hl_typedef" href="classdl_1_1_multi_thread_task.html#acfdb729146b1e20cf49767a39cfdee72">FnDoTask</a> _fnDoTask;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    std::vector&lt;Thread*&gt; _allThread;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    std::atomic_bool _bEnd;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <a class="code hl_enumeration" href="namespacedl.html#a7114047f78bb869b67366f78278d4b1d">QueueMode</a> _mode;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordtype">void</span> _thread_task()</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    {</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">while</span> (!_bEnd)</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        {</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            std::this_thread::sleep_for(std::chrono::milliseconds(1));</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            _mutexTask.lock();</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>            <span class="keywordflow">if</span> (_vecTask.empty())</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>            {</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>                _mutexTask.unlock();</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>            }</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>            <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> task;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>            <span class="keywordflow">if</span> (_mode == <a class="code hl_enumvalue" href="namespacedl.html#a7114047f78bb869b67366f78278d4b1dac589858dbe1d06c46544266ae4cd2c6f">QueueMode::FIFO</a>)</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>            {</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>                task = _vecTask.front();</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>                _vecTask.pop_front();</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>            }</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>            <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>            {</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>                task = _vecTask.back();</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>                _vecTask.pop_back();</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>            }</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>            _mutexTask.unlock();</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            _fnDoTask(task);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        }</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    }</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>};</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>}</div>
+<div class="ttc" id="aclassdl_1_1_multi_thread_task_html"><div class="ttname"><a href="classdl_1_1_multi_thread_task.html">dl::MultiThreadTask</a></div><div class="ttdoc">多线程任务</div><div class="ttdef"><b>Definition:</b> <a href="dl__thread__task_8h_source.html#l00028">dl_thread_task.h:29</a></div></div>
+<div class="ttc" id="aclassdl_1_1_multi_thread_task_html_a17dbfe517b3076359253df568c5471ac"><div class="ttname"><a href="classdl_1_1_multi_thread_task.html#a17dbfe517b3076359253df568c5471ac">dl::MultiThreadTask::~MultiThreadTask</a></div><div class="ttdeci">~MultiThreadTask()</div><div class="ttdef"><b>Definition:</b> <a href="dl__thread__task_8h_source.html#l00079">dl_thread_task.h:79</a></div></div>
+<div class="ttc" id="aclassdl_1_1_multi_thread_task_html_a4cf016464cc1d9a8c995497c078bb357"><div class="ttname"><a href="classdl_1_1_multi_thread_task.html#a4cf016464cc1d9a8c995497c078bb357">dl::MultiThreadTask::AddTask</a></div><div class="ttdeci">void AddTask(const T &amp;task)</div><div class="ttdoc">添加任务</div><div class="ttdef"><b>Definition:</b> <a href="dl__thread__task_8h_source.html#l00057">dl_thread_task.h:57</a></div></div>
+<div class="ttc" id="aclassdl_1_1_multi_thread_task_html_a6932777222ccaca0178ac2af9c7778a0"><div class="ttname"><a href="classdl_1_1_multi_thread_task.html#a6932777222ccaca0178ac2af9c7778a0">dl::MultiThreadTask::ClearTask</a></div><div class="ttdeci">void ClearTask()</div><div class="ttdoc">清除所有任务</div><div class="ttdef"><b>Definition:</b> <a href="dl__thread__task_8h_source.html#l00071">dl_thread_task.h:71</a></div></div>
+<div class="ttc" id="aclassdl_1_1_multi_thread_task_html_acfdb729146b1e20cf49767a39cfdee72"><div class="ttname"><a href="classdl_1_1_multi_thread_task.html#acfdb729146b1e20cf49767a39cfdee72">dl::MultiThreadTask::FnDoTask</a></div><div class="ttdeci">std::function&lt; void(const T &amp;)&gt; FnDoTask</div><div class="ttdef"><b>Definition:</b> <a href="dl__thread__task_8h_source.html#l00032">dl_thread_task.h:32</a></div></div>
+<div class="ttc" id="aclassdl_1_1_multi_thread_task_html_aeb0514206edd9cc8baecdb4a2abea4f0"><div class="ttname"><a href="classdl_1_1_multi_thread_task.html#aeb0514206edd9cc8baecdb4a2abea4f0">dl::MultiThreadTask::Init</a></div><div class="ttdeci">void Init(FnDoTask fn_do_task, QueueMode mode=QueueMode::FIFO, size_t thread_num=(size_t) std::thread::hardware_concurrency())</div><div class="ttdef"><b>Definition:</b> <a href="dl__thread__task_8h_source.html#l00034">dl_thread_task.h:34</a></div></div>
+<div class="ttc" id="aclassdl_1_1_thread_html_a0cee5242e0f809ead1c08f0324b2ddcc"><div class="ttname"><a href="classdl_1_1_thread.html#a0cee5242e0f809ead1c08f0324b2ddcc">dl::Thread::Start</a></div><div class="ttdeci">void Start(std::function&lt; void(void *)&gt; func, void *user_data)</div><div class="ttdef"><b>Definition:</b> <a href="dl__thread_8h_source.html#l00030">dl_thread.h:30</a></div></div>
+<div class="ttc" id="aclassdl_1_1_thread_manager_html_a8fc808adb1bd9a8785aefa8820bf29e5"><div class="ttname"><a href="classdl_1_1_thread_manager.html#a8fc808adb1bd9a8785aefa8820bf29e5">dl::ThreadManager::Create</a></div><div class="ttdeci">Thread * Create()</div><div class="ttdef"><b>Definition:</b> <a href="dl__thread_8h_source.html#l00089">dl_thread.h:89</a></div></div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00017">dl_array2.h:18</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::KeyCode::T</a></div><div class="ttdeci">@ T</div></div>
+<div class="ttc" id="anamespacedl_html_a7114047f78bb869b67366f78278d4b1d"><div class="ttname"><a href="namespacedl.html#a7114047f78bb869b67366f78278d4b1d">dl::QueueMode</a></div><div class="ttdeci">QueueMode</div><div class="ttdef"><b>Definition:</b> <a href="dl__thread__task_8h_source.html#l00020">dl_thread_task.h:21</a></div></div>
+<div class="ttc" id="anamespacedl_html_a7114047f78bb869b67366f78278d4b1da4787a7e2a00b208cf9f769b3fff22e33"><div class="ttname"><a href="namespacedl.html#a7114047f78bb869b67366f78278d4b1da4787a7e2a00b208cf9f769b3fff22e33">dl::QueueMode::FILO</a></div><div class="ttdeci">@ FILO</div></div>
+<div class="ttc" id="anamespacedl_html_a7114047f78bb869b67366f78278d4b1dac589858dbe1d06c46544266ae4cd2c6f"><div class="ttname"><a href="namespacedl.html#a7114047f78bb869b67366f78278d4b1dac589858dbe1d06c46544266ae4cd2c6f">dl::QueueMode::FIFO</a></div><div class="ttdeci">@ FIFO</div></div>
+<div class="ttc" id="anamespacedl_html_afb7a900e63fbd2314217c9c9c12fbccb"><div class="ttname"><a href="namespacedl.html#afb7a900e63fbd2314217c9c9c12fbccb">dl::g_thread</a></div><div class="ttdeci">ThreadManager * g_thread</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+</small></address>
+</body>
+</html>

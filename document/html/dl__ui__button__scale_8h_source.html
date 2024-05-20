@@ -1,0 +1,145 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>dl: dl/ui/dl_ui_button_scale.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">dl
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.5 -->
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>首页</span></a></li>
+      <li><a href="pages.html"><span>相关页面</span></a></li>
+      <li><a href="namespaces.html"><span>命名空间</span></a></li>
+      <li><a href="annotated.html"><span>类</span></a></li>
+      <li class="current"><a href="files.html"><span>文件</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>文件列表</span></a></li>
+      <li><a href="globals.html"><span>文件成员</span></a></li>
+    </ul>
+  </div>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_4abfab93245d32d76245ca9307c069b4.html">ui</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">dl_ui_button_scale.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="dl__ui__button__scale_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#ifndef DL_DISABLE_RENDER</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="dl__ui__button__base_8h.html">ui/dl_ui_button_base.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="dl__sprite_8h.html">render/dl_sprite.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="dl__text_8h.html">render/dl_text.h</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="dl__ui__panel_8h.html">ui/dl_ui_panel.h</a>&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl_1_1_u_i.html">dl::UI</a></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>{</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">class </span>Panel;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_button_scale.html">   24</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_u_i_1_1_button_scale.html">ButtonScale</a> : <span class="keyword">public</span> <a class="code hl_class" href="classdl_1_1_u_i_1_1_button.html">Button</a></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>{</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_button_scale.html#a307954caa6b0ec822e13bd140d05af37">   32</a></span>    <span class="keyword">static</span> <a class="code hl_class" href="classdl_1_1_u_i_1_1_button_scale.html">ButtonScale</a>* <a class="code hl_function" href="classdl_1_1_u_i_1_1_button_scale.html#a307954caa6b0ec822e13bd140d05af37">Create</a>(<a class="code hl_class" href="classdl_1_1_u_i_1_1_panel.html">Panel</a>* panel, <span class="keywordtype">float</span> min = 1.0f, <span class="keywordtype">float</span> max = 1.2f, <span class="keywordtype">float</span> dt = 1.0f);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_button_scale.html#a63f9a496f5ad535e696bee074a2cefc1">   34</a></span>    <span class="keyword">virtual</span> <a class="code hl_class" href="classdl_1_1_u_i_1_1_button_scale.html">ButtonScale</a>* <a class="code hl_function" href="classdl_1_1_u_i_1_1_button_scale.html#a63f9a496f5ad535e696bee074a2cefc1">Clone</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_button_scale.html#a4f585292aa57b4fdc61c18ede7f5c54b">   36</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_button_scale.html#a4f585292aa57b4fdc61c18ede7f5c54b">IsPickup</a>()<span class="keyword"> override</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="keywordflow">return</span> _panel-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#ae779d0e5bdebba3a96a20b2519d3e482">IsPickup</a>();</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    }</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_button_scale.html#a50fe579cd3678a2914a13faa0a1a4405">   40</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_button_scale.html#a50fe579cd3678a2914a13faa0a1a4405">SetOrder</a>(<span class="keywordtype">float</span> order)<span class="keyword"> override</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        _panel-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#a39ca07bc3bf2c60f1c899dd3ba5d610c">SetOrder</a>(<a class="code hl_function" href="namespacedl_1_1_math.html#a2bae19c3ef6fe4dd56cbbcf6e5017011">Math::OffsetOrder</a>(order, 0, 0, 0));</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    }</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_button_scale.html#a687a87f3dbab47039b46a3b8d7fa589f">   44</a></span>    <span class="keyword">virtual</span> <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> <a class="code hl_function" href="classdl_1_1_u_i_1_1_button_scale.html#a687a87f3dbab47039b46a3b8d7fa589f">GetSize</a>()<span class="keyword"> override </span>{ <span class="keywordflow">return</span> <a class="code hl_function" href="namespacedl.html#ac7ec82fe38568ce5550f0973f48e24ee">toPosition</a>(_panel-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#a4812acb67c3c4219b478d1c854993e13">GetSize</a>()); }</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_button_scale.html#a1757fa9e1efaa8df9475cdea9f401b08">   45</a></span>    <span class="keyword">virtual</span> <a class="code hl_typedef" href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">Position</a> <a class="code hl_function" href="classdl_1_1_u_i_1_1_button_scale.html#a1757fa9e1efaa8df9475cdea9f401b08">GetAnchor</a>()<span class="keyword"> override </span>{ <span class="keywordflow">return</span> {}; }</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_button_scale.html#aff27c16847ce7141b7ad5e2ee1347890">   47</a></span>    <a class="code hl_function" href="classdl_1_1_u_i_1_1_button_scale.html#aff27c16847ce7141b7ad5e2ee1347890">~ButtonScale</a>();</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_class" href="classdl_1_1_u_i_1_1_button_scale.html">ButtonScale</a>() : _cur{ 1.0f } </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    {}</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordtype">void</span> _init()</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    {</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        _panel-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#a99fa07a799ab00a8defad6775fbb3c8f">SetAutoRun</a>(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        _panel-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#a754ad1e1a0afec51526edfa4e1beab13">SetAutoCoor</a>(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        _update_coor();</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    }</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordtype">void</span> _update_coor()</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        _panel-&gt;<a class="code hl_function" href="classdl_1_1_u_i_1_1_panel.html#a0e09e9810a9c10f0656f30e0c3866f92">GetCoorRef</a>()-&gt;<a class="code hl_function" href="classdl_1_1_coor.html#a411d31e37f28e6217a7cb30142a35845">SetParent</a>(<a class="code hl_variable" href="classdl_1_1_u_i_1_1_button.html#ace722e6b2fa08460b413eeaa284d2485">_coor</a>);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    }</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    Panel* _panel;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordtype">float</span> _min;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordtype">float</span> _max;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordtype">float</span> _dt;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordtype">float</span> _cur;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> UpdateChild(<a class="code hl_enumeration" href="classdl_1_1_u_i_1_1_button.html#a89df3846f8f036a5a577a9296b40a749">State</a> state_pre, <a class="code hl_enumeration" href="classdl_1_1_u_i_1_1_button.html#a89df3846f8f036a5a577a9296b40a749">State</a> state) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> RenderChild(<a class="code hl_enumeration" href="classdl_1_1_u_i_1_1_button.html#a89df3846f8f036a5a577a9296b40a749">State</a> state_pre, <a class="code hl_enumeration" href="classdl_1_1_u_i_1_1_button.html#a89df3846f8f036a5a577a9296b40a749">State</a> state)<span class="keyword"> override</span>{}</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>};</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>}</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a411d31e37f28e6217a7cb30142a35845"><div class="ttname"><a href="classdl_1_1_coor.html#a411d31e37f28e6217a7cb30142a35845">dl::Coor::SetParent</a></div><div class="ttdeci">void SetParent(Coor *coor)</div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_button_html"><div class="ttname"><a href="classdl_1_1_u_i_1_1_button.html">dl::UI::Button</a></div><div class="ttdoc">按钮(Button、Switch、Radio）</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__button__base_8h_source.html#l00028">dl_ui_button_base.h:29</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_button_html_a89df3846f8f036a5a577a9296b40a749"><div class="ttname"><a href="classdl_1_1_u_i_1_1_button.html#a89df3846f8f036a5a577a9296b40a749">dl::UI::Button::State</a></div><div class="ttdeci">State</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__button__base_8h_source.html#l00031">dl_ui_button_base.h:32</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_button_html_ace722e6b2fa08460b413eeaa284d2485"><div class="ttname"><a href="classdl_1_1_u_i_1_1_button.html#ace722e6b2fa08460b413eeaa284d2485">dl::UI::Button::_coor</a></div><div class="ttdeci">Coor * _coor</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__button__base_8h_source.html#l00158">dl_ui_button_base.h:158</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_button_scale_html"><div class="ttname"><a href="classdl_1_1_u_i_1_1_button_scale.html">dl::UI::ButtonScale</a></div><div class="ttdoc">缩放按钮（注意精灵没有Coor）</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__button__scale_8h_source.html#l00024">dl_ui_button_scale.h:25</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_button_scale_html_a1757fa9e1efaa8df9475cdea9f401b08"><div class="ttname"><a href="classdl_1_1_u_i_1_1_button_scale.html#a1757fa9e1efaa8df9475cdea9f401b08">dl::UI::ButtonScale::GetAnchor</a></div><div class="ttdeci">virtual Position GetAnchor() override</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__button__scale_8h_source.html#l00045">dl_ui_button_scale.h:45</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_button_scale_html_a307954caa6b0ec822e13bd140d05af37"><div class="ttname"><a href="classdl_1_1_u_i_1_1_button_scale.html#a307954caa6b0ec822e13bd140d05af37">dl::UI::ButtonScale::Create</a></div><div class="ttdeci">static ButtonScale * Create(Panel *panel, float min=1.0f, float max=1.2f, float dt=1.0f)</div><div class="ttdoc">缩放按钮</div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_button_scale_html_a4f585292aa57b4fdc61c18ede7f5c54b"><div class="ttname"><a href="classdl_1_1_u_i_1_1_button_scale.html#a4f585292aa57b4fdc61c18ede7f5c54b">dl::UI::ButtonScale::IsPickup</a></div><div class="ttdeci">virtual bool IsPickup() override</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__button__scale_8h_source.html#l00036">dl_ui_button_scale.h:36</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_button_scale_html_a50fe579cd3678a2914a13faa0a1a4405"><div class="ttname"><a href="classdl_1_1_u_i_1_1_button_scale.html#a50fe579cd3678a2914a13faa0a1a4405">dl::UI::ButtonScale::SetOrder</a></div><div class="ttdeci">virtual void SetOrder(float order) override</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__button__scale_8h_source.html#l00040">dl_ui_button_scale.h:40</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_button_scale_html_a63f9a496f5ad535e696bee074a2cefc1"><div class="ttname"><a href="classdl_1_1_u_i_1_1_button_scale.html#a63f9a496f5ad535e696bee074a2cefc1">dl::UI::ButtonScale::Clone</a></div><div class="ttdeci">virtual ButtonScale * Clone() override</div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_button_scale_html_a687a87f3dbab47039b46a3b8d7fa589f"><div class="ttname"><a href="classdl_1_1_u_i_1_1_button_scale.html#a687a87f3dbab47039b46a3b8d7fa589f">dl::UI::ButtonScale::GetSize</a></div><div class="ttdeci">virtual Position GetSize() override</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__button__scale_8h_source.html#l00044">dl_ui_button_scale.h:44</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_button_scale_html_aff27c16847ce7141b7ad5e2ee1347890"><div class="ttname"><a href="classdl_1_1_u_i_1_1_button_scale.html#aff27c16847ce7141b7ad5e2ee1347890">dl::UI::ButtonScale::~ButtonScale</a></div><div class="ttdeci">~ButtonScale()</div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html">dl::UI::Panel</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__panel_8h_source.html#l00061">dl_ui_panel.h:62</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html_a0e09e9810a9c10f0656f30e0c3866f92"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html#a0e09e9810a9c10f0656f30e0c3866f92">dl::UI::Panel::GetCoorRef</a></div><div class="ttdeci">Coor * GetCoorRef()</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__panel_8h_source.html#l00236">dl_ui_panel.h:236</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html_a39ca07bc3bf2c60f1c899dd3ba5d610c"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html#a39ca07bc3bf2c60f1c899dd3ba5d610c">dl::UI::Panel::SetOrder</a></div><div class="ttdeci">void SetOrder(float order)</div><div class="ttdoc">设置order</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__panel_8h_source.html#l00162">dl_ui_panel.h:162</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html_a4812acb67c3c4219b478d1c854993e13"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html#a4812acb67c3c4219b478d1c854993e13">dl::UI::Panel::GetSize</a></div><div class="ttdeci">Size GetSize()</div><div class="ttdoc">返回大小</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__panel_8h_source.html#l00381">dl_ui_panel.h:381</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html_a754ad1e1a0afec51526edfa4e1beab13"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html#a754ad1e1a0afec51526edfa4e1beab13">dl::UI::Panel::SetAutoCoor</a></div><div class="ttdeci">void SetAutoCoor(bool auto_coor)</div><div class="ttdoc">设置是否自动调整位置</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__panel_8h_source.html#l00147">dl_ui_panel.h:147</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html_a99fa07a799ab00a8defad6775fbb3c8f"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html#a99fa07a799ab00a8defad6775fbb3c8f">dl::UI::Panel::SetAutoRun</a></div><div class="ttdeci">void SetAutoRun(bool auto_run)</div><div class="ttdoc">设置是否自动执行</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__panel_8h_source.html#l00152">dl_ui_panel.h:152</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html_ae779d0e5bdebba3a96a20b2519d3e482"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html#ae779d0e5bdebba3a96a20b2519d3e482">dl::UI::Panel::IsPickup</a></div><div class="ttdeci">bool IsPickup()</div><div class="ttdoc">是否被鼠标选中（任意子元素、子面板被选中）</div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__panel_8h_source.html#l00427">dl_ui_panel.h:427</a></div></div>
+<div class="ttc" id="adl__sprite_8h_html"><div class="ttname"><a href="dl__sprite_8h.html">dl_sprite.h</a></div><div class="ttdoc">2d绘图元素</div></div>
+<div class="ttc" id="adl__text_8h_html"><div class="ttname"><a href="dl__text_8h.html">dl_text.h</a></div><div class="ttdoc">文本绘制</div></div>
+<div class="ttc" id="adl__ui__button__base_8h_html"><div class="ttname"><a href="dl__ui__button__base_8h.html">dl_ui_button_base.h</a></div><div class="ttdoc">UI系统之按钮基类</div></div>
+<div class="ttc" id="adl__ui__panel_8h_html"><div class="ttname"><a href="dl__ui__panel_8h.html">dl_ui_panel.h</a></div><div class="ttdoc">ui之panel</div></div>
+<div class="ttc" id="anamespacedl_1_1_math_html_a2bae19c3ef6fe4dd56cbbcf6e5017011"><div class="ttname"><a href="namespacedl_1_1_math.html#a2bae19c3ef6fe4dd56cbbcf6e5017011">dl::Math::OffsetOrder</a></div><div class="ttdeci">constexpr float OffsetOrder(float order, int u=1, int v=0, int w=0)</div><div class="ttdoc">偏移order</div><div class="ttdef"><b>Definition:</b> <a href="dl__math_8h_source.html#l00502">dl_math.h:502</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_u_i_html"><div class="ttname"><a href="namespacedl_1_1_u_i.html">dl::UI</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__ui__background_8h_source.html#l00020">dl_ui_background.h:21</a></div></div>
+<div class="ttc" id="anamespacedl_html_ac7ec82fe38568ce5550f0973f48e24ee"><div class="ttname"><a href="namespacedl.html#ac7ec82fe38568ce5550f0973f48e24ee">dl::toPosition</a></div><div class="ttdeci">constexpr std::array&lt; Position::value_type, N &gt; toPosition(const std::array&lt; T, N &gt; &amp;a)</div><div class="ttdoc">转换到Position，已知长度</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__convert_8h_source.html#l00036">dl_type_convert.h:36</a></div></div>
+<div class="ttc" id="anamespacedl_html_ad409f6c31bd4012baedfc1a1b40ff3e8"><div class="ttname"><a href="namespacedl.html#ad409f6c31bd4012baedfc1a1b40ff3e8">dl::Position</a></div><div class="ttdeci">Position2 Position</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__def_8h_source.html#l00043">dl_type_def.h:43</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+</small></address>
+</body>
+</html>

@@ -92,6 +92,7 @@ var menudata={children:[
 {text:"r",url:"namespacemembers_vars.html#index_r"},
 {text:"s",url:"namespacemembers_vars.html#index_s"},
 {text:"t",url:"namespacemembers_vars.html#index_t"},
+{text:"u",url:"namespacemembers_vars.html#index_u"},
 {text:"v",url:"namespacemembers_vars.html#index_v"},
 {text:"w",url:"namespacemembers_vars.html#index_w"},
 {text:"y",url:"namespacemembers_vars.html#index_y"},
@@ -110,7 +111,8 @@ var menudata={children:[
 {text:"s",url:"namespacemembers_type.html#index_s"},
 {text:"t",url:"namespacemembers_type.html#index_t"},
 {text:"u",url:"namespacemembers_type.html#index_u"}]},
-{text:"枚举",url:"namespacemembers_enum.html"}]}]},
+{text:"枚举",url:"namespacemembers_enum.html"},
+{text:"枚举值",url:"namespacemembers_eval.html"}]}]},
 {text:"类",url:"annotated.html",children:[
 {text:"类列表",url:"annotated.html"},
 {text:"类索引",url:"classes.html"},
@@ -171,11 +173,14 @@ var menudata={children:[
 {text:"a",url:"functions_vars_a.html#index_a"},
 {text:"b",url:"functions_vars_b.html#index_b"},
 {text:"c",url:"functions_vars_c.html#index_c"},
+{text:"k",url:"functions_vars_k.html#index_k"},
 {text:"m",url:"functions_vars_m.html#index_m"},
 {text:"n",url:"functions_vars_n.html#index_n"},
-{text:"s",url:"functions_vars_s.html#index_s"}]},
+{text:"s",url:"functions_vars_s.html#index_s"},
+{text:"v",url:"functions_vars_v.html#index_v"}]},
 {text:"类型定义",url:"functions_type.html"},
 {text:"枚举",url:"functions_enum.html"},
+{text:"枚举值",url:"functions_eval.html"},
 {text:"相关函数",url:"functions_rela.html",children:[
 {text:"a",url:"functions_rela.html#index_a"},
 {text:"b",url:"functions_rela.html#index_b"},
@@ -186,6 +191,7 @@ var menudata={children:[
 {text:"n",url:"functions_rela.html#index_n"},
 {text:"p",url:"functions_rela.html#index_p"},
 {text:"s",url:"functions_rela.html#index_s"},
+{text:"t",url:"functions_rela.html#index_t"},
 {text:"v",url:"functions_rela.html#index_v"}]}]}]},
 {text:"文件",url:"files.html",children:[
 {text:"文件列表",url:"files.html"},
@@ -196,7 +202,8 @@ var menudata={children:[
 {text:"j",url:"globals.html#index_j"},
 {text:"l",url:"globals.html#index_l"},
 {text:"o",url:"globals.html#index_o"},
-{text:"p",url:"globals.html#index_p"}]},
+{text:"p",url:"globals.html#index_p"},
+{text:"t",url:"globals.html#index_t"}]},
 {text:"函数",url:"globals_func.html"},
 {text:"变量",url:"globals_vars.html"},
 {text:"类型定义",url:"globals_type.html"},
@@ -204,4 +211,5 @@ var menudata={children:[
 {text:"d",url:"globals_defs.html#index_d"},
 {text:"i",url:"globals_defs.html#index_i"},
 {text:"l",url:"globals_defs.html#index_l"},
-{text:"p",url:"globals_defs.html#index_p"}]}]}]}]}
+{text:"p",url:"globals_defs.html#index_p"},
+{text:"t",url:"globals_defs.html#index_t"}]}]}]}]}

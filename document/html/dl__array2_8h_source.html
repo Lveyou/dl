@@ -117,13 +117,19 @@
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    {</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">return</span> _data.end();</div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    }</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    std::array&lt;T, W * H&gt; _data;</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    std::array&lt;T*, H&gt; _ptrLine;</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>};</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>}</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#ad2f9085fe5d1e526959f9b0fdb5f0595">   89</a></span>    <a class="code hl_function" href="classdl_1_1_array2.html#ad2f9085fe5d1e526959f9b0fdb5f0595">Array2</a>()</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    {</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j = 0; j &lt; <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196">H</a>; ++j)</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            _ptrLine[j] = &amp;_data[j * <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276">W</a>];</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    }</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    std::array&lt;T, W * H&gt; _data;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    std::array&lt;T*, H&gt; _ptrLine;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>};</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>}</div>
 <div class="ttc" id="aclassdl_1_1_array2_html"><div class="ttname"><a href="classdl_1_1_array2.html">dl::Array2</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00021">dl_array2.h:22</a></div></div>
 <div class="ttc" id="aclassdl_1_1_array2_html_a2db4fd51a49f2ae48a810ca7c1578f50"><div class="ttname"><a href="classdl_1_1_array2.html#a2db4fd51a49f2ae48a810ca7c1578f50">dl::Array2::Fill</a></div><div class="ttdeci">void Fill(const T &amp;v)</div><div class="ttdoc">填充值</div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00044">dl_array2.h:44</a></div></div>
 <div class="ttc" id="aclassdl_1_1_array2_html_a2fac0734b9025780eb8b5202837259fc"><div class="ttname"><a href="classdl_1_1_array2.html#a2fac0734b9025780eb8b5202837259fc">dl::Array2::end</a></div><div class="ttdeci">auto end()</div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00084">dl_array2.h:84</a></div></div>
@@ -134,6 +140,7 @@
 <div class="ttc" id="aclassdl_1_1_array2_html_aaa7a2f95debf007472907884cbd7972d"><div class="ttname"><a href="classdl_1_1_array2.html#aaa7a2f95debf007472907884cbd7972d">dl::Array2::GetData</a></div><div class="ttdeci">T * GetData()</div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00055">dl_array2.h:55</a></div></div>
 <div class="ttc" id="aclassdl_1_1_array2_html_abdcb9fc74c214c8f870e0c98585874a5"><div class="ttname"><a href="classdl_1_1_array2.html#abdcb9fc74c214c8f870e0c98585874a5">dl::Array2::GetBuffer</a></div><div class="ttdeci">std::byte * GetBuffer()</div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00050">dl_array2.h:50</a></div></div>
 <div class="ttc" id="aclassdl_1_1_array2_html_ad2ec76ac7d4f6c27b1dc2ca209a870c4"><div class="ttname"><a href="classdl_1_1_array2.html#ad2ec76ac7d4f6c27b1dc2ca209a870c4">dl::Array2::GetWidth</a></div><div class="ttdeci">unsigned GetWidth()</div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00060">dl_array2.h:60</a></div></div>
+<div class="ttc" id="aclassdl_1_1_array2_html_ad2f9085fe5d1e526959f9b0fdb5f0595"><div class="ttname"><a href="classdl_1_1_array2.html#ad2f9085fe5d1e526959f9b0fdb5f0595">dl::Array2::Array2</a></div><div class="ttdeci">Array2()</div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00089">dl_array2.h:89</a></div></div>
 <div class="ttc" id="aclassdl_1_1_array2_html_ae0be8050171e7ddefcb4876b1fa1fc53"><div class="ttname"><a href="classdl_1_1_array2.html#ae0be8050171e7ddefcb4876b1fa1fc53">dl::Array2::operator[]</a></div><div class="ttdeci">const T * operator[](std::size_t j) const</div><div class="ttdoc">返回第j行</div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00035">dl_array2.h:35</a></div></div>
 <div class="ttc" id="aclassdl_1_1_array2_html_af05858c3e98de89ff9b31e2af4d74c5b"><div class="ttname"><a href="classdl_1_1_array2.html#af05858c3e98de89ff9b31e2af4d74c5b">dl::Array2::GetSize</a></div><div class="ttdeci">Size GetSize()</div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00070">dl_array2.h:70</a></div></div>
 <div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00017">dl_array2.h:18</a></div></div>

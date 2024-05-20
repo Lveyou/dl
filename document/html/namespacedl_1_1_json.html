@@ -49,13 +49,23 @@
 </div><!-- top -->
 <div class="header">
   <div class="summary">
-<a href="#func-members">函数</a>  </div>
+<a href="#nested-classes">类</a> &#124;
+<a href="#func-members">函数</a> &#124;
+<a href="#var-members">变量</a>  </div>
   <div class="headertitle"><div class="title">dl::Json 命名空间参考</div></div>
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdl_1_1_json_1_1_disable_log.html">DisableLog</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
+<tr class="memitem:a0516787231cd338f04ac52bbe29ce0a5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_json.html#a0516787231cd338f04ac52bbe29ce0a5">SetLog</a> (bool open)</td></tr>
+<tr class="memdesc:a0516787231cd338f04ac52bbe29ce0a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置是否提示输出日志（请直接使用DisableLog来关闭后，自动恢复）  <a href="namespacedl_1_1_json.html#a0516787231cd338f04ac52bbe29ce0a5">更多...</a><br /></td></tr>
+<tr class="separator:a0516787231cd338f04ac52bbe29ce0a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a68ca7aa7e9839470f5d9e8e298317dc1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_json.html#a68ca7aa7e9839470f5d9e8e298317dc1">Parse</a> (std::string_view path_name)</td></tr>
 <tr class="memdesc:a68ca7aa7e9839470f5d9e8e298317dc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">从 文件 构建json对象  <a href="namespacedl_1_1_json.html#a68ca7aa7e9839470f5d9e8e298317dc1">更多...</a><br /></td></tr>
 <tr class="separator:a68ca7aa7e9839470f5d9e8e298317dc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -64,14 +74,81 @@
 <tr class="separator:ac024ca8f71dc5f2ea2e16a8081793fa7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acbbd917ab95107f695018bc2521394c1"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </td></tr>
 <tr class="memitem:acbbd917ab95107f695018bc2521394c1"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_json.html#acbbd917ab95107f695018bc2521394c1">Get</a> (const <a class="el" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a> &amp;j, const std::string &amp;name, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;t)</td></tr>
-<tr class="memdesc:acbbd917ab95107f695018bc2521394c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">从json返回值，不存在则返回false，并且不进行任何操作  <a href="namespacedl_1_1_json.html#acbbd917ab95107f695018bc2521394c1">更多...</a><br /></td></tr>
+<tr class="memdesc:acbbd917ab95107f695018bc2521394c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">从json返回值，不存在则返回false，打印日志  <a href="namespacedl_1_1_json.html#acbbd917ab95107f695018bc2521394c1">更多...</a><br /></td></tr>
 <tr class="separator:acbbd917ab95107f695018bc2521394c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a003ab718d16e45da8775b115111d0f18"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </td></tr>
-<tr class="memitem:a003ab718d16e45da8775b115111d0f18"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_json.html#a003ab718d16e45da8775b115111d0f18">GetLog</a> (const <a class="el" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a> &amp;j, const std::string &amp;name, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;t)</td></tr>
-<tr class="memdesc:a003ab718d16e45da8775b115111d0f18"><td class="mdescLeft">&#160;</td><td class="mdescRight">从json返回值，不存在则返回false，打印日志  <a href="namespacedl_1_1_json.html#a003ab718d16e45da8775b115111d0f18">更多...</a><br /></td></tr>
-<tr class="separator:a003ab718d16e45da8775b115111d0f18"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4750c923757075896a59bbcf2e81766"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_json.html#ad4750c923757075896a59bbcf2e81766">Dump</a> (<a class="el" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a> &amp;j)</td></tr>
+<tr class="memdesc:ad4750c923757075896a59bbcf2e81766"><td class="mdescLeft">&#160;</td><td class="mdescRight">dump  <a href="namespacedl_1_1_json.html#ad4750c923757075896a59bbcf2e81766">更多...</a><br /></td></tr>
+<tr class="separator:ad4750c923757075896a59bbcf2e81766"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a810c1c58a440c884122bc6beae129f8b"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_json.html#a810c1c58a440c884122bc6beae129f8b">Dump</a> (<a class="el" href="namespacedl.html#acbb20533c47695726894703bb2b110fd">BufferView</a> buf)</td></tr>
+<tr class="memdesc:a810c1c58a440c884122bc6beae129f8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">dump  <a href="namespacedl_1_1_json.html#a810c1c58a440c884122bc6beae129f8b">更多...</a><br /></td></tr>
+<tr class="separator:a810c1c58a440c884122bc6beae129f8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:a7e8a7c7b4d763a6b223f85af19488aa0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_json.html#a7e8a7c7b4d763a6b223f85af19488aa0">g_bJsonLog</a></td></tr>
+<tr class="separator:a7e8a7c7b4d763a6b223f85af19488aa0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">函数说明</h2>
+<a id="a810c1c58a440c884122bc6beae129f8b" name="a810c1c58a440c884122bc6beae129f8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a810c1c58a440c884122bc6beae129f8b">&#9670;&#160;</a></span>Dump() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string dl::Json::Dump </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacedl.html#acbb20533c47695726894703bb2b110fd">BufferView</a>&#160;</td>
+          <td class="paramname"><em>buf</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>dump </p>
+
+<p class="definition">在文件 <a class="el" href="dl__json_8h_source.html">dl_json.h</a> 第 <a class="el" href="dl__json_8h_source.html#l00085">85</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad4750c923757075896a59bbcf2e81766" name="ad4750c923757075896a59bbcf2e81766"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4750c923757075896a59bbcf2e81766">&#9670;&#160;</a></span>Dump() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string dl::Json::Dump </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a> &amp;&#160;</td>
+          <td class="paramname"><em>j</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>dump </p>
+
+<p class="definition">在文件 <a class="el" href="dl__json_8h_source.html">dl_json.h</a> 第 <a class="el" href="dl__json_8h_source.html#l00078">78</a> 行定义.</p>
+
+</div>
+</div>
 <a id="acbbd917ab95107f695018bc2521394c1" name="acbbd917ab95107f695018bc2521394c1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acbbd917ab95107f695018bc2521394c1">&#9670;&#160;</a></span>Get()</h2>
 
@@ -106,49 +183,9 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
       </table>
 </div><div class="memdoc">
 
-<p>从json返回值，不存在则返回false，并且不进行任何操作 </p>
-
-<p class="definition">在文件 <a class="el" href="dl__json_8h_source.html">dl_json.h</a> 第 <a class="el" href="dl__json_8h_source.html#l00041">41</a> 行定义.</p>
-
-</div>
-</div>
-<a id="a003ab718d16e45da8775b115111d0f18" name="a003ab718d16e45da8775b115111d0f18"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a003ab718d16e45da8775b115111d0f18">&#9670;&#160;</a></span>GetLog()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">bool dl::Json::GetLog </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a> &amp;&#160;</td>
-          <td class="paramname"><em>j</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
-          <td class="paramname"><em>name</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td>
-          <td class="paramname"><em>t</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
 <p>从json返回值，不存在则返回false，打印日志 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__json_8h_source.html">dl_json.h</a> 第 <a class="el" href="dl__json_8h_source.html#l00061">61</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__json_8h_source.html">dl_json.h</a> 第 <a class="el" href="dl__json_8h_source.html#l00054">54</a> 行定义.</p>
 
 </div>
 </div>
@@ -191,6 +228,49 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>从 文件 构建json对象 </p>
 <dl class="section note"><dt>注解</dt><dd>失败返回null，并输出日志 </dd></dl>
+
+</div>
+</div>
+<a id="a0516787231cd338f04ac52bbe29ce0a5" name="a0516787231cd338f04ac52bbe29ce0a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0516787231cd338f04ac52bbe29ce0a5">&#9670;&#160;</a></span>SetLog()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::Json::SetLog </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>open</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置是否提示输出日志（请直接使用DisableLog来关闭后，自动恢复） </p>
+
+</div>
+</div>
+<h2 class="groupheader">变量说明</h2>
+<a id="a7e8a7c7b4d763a6b223f85af19488aa0" name="a7e8a7c7b4d763a6b223f85af19488aa0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e8a7c7b4d763a6b223f85af19488aa0">&#9670;&#160;</a></span>g_bJsonLog</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool dl::Json::g_bJsonLog</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
