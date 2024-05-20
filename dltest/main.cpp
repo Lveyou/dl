@@ -184,6 +184,7 @@ int Main()
 	Test();
 
 	g_factory->SetPath("image/", "model/", "binary/", "temp/");
+	//g_factory->SetReleaseMode();
 	g_audio->Init("sound/config.json");
 	g_time->SetFPS(60);
 	g_system->SetFuncInit(Init);

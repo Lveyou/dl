@@ -191,6 +191,13 @@ bool Delete(std::string_view path_name, bool all = false);
 void DeleteContent(std::string_view path_name);
 
 /**
+* @brief 重命名文件
+* @param[in] src 路径名称
+* @param[in] tar 修改为
+*/
+bool Rename(std::string_view src, std::string_view tar);
+
+/**
 * @brief 从路径搜索文件
 * @param[in] path 字符串
 * @param[in] file_name 文件名
@@ -241,7 +248,7 @@ std::string GetStem(std::string_view path_name);
 std::string GetFolderName(std::string_view path_name);
 /**
 * @brief 返回文件所在路径
-* @param[in] path_name
+* @param[in] path_name 必须传入右斜杠
 * @note a/b返回a/，a/b/返回a/b/，a/b/c.txt返回a/b/
 */
 std::string GetFilePath(std::string_view path_name);
@@ -261,7 +268,7 @@ std::string GetRelative(std::string_view path_name, std::string_view path_base);
 /**
 * @brief 创建目录
 * @param[in] path 路径
-* @retval 目录存在返回真
+* @retval 目录存在也返回真
 */
 bool CreateFolder(std::string_view path);
 

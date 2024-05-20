@@ -241,7 +241,7 @@ void System::Start(std::string_view json_window, std::string_view json_path)
 		if (j.is_null())
 			return;
 		
-		//g_factory->SetPath(j["image"], j["model"], j["binary"], j["temp"]);
+		g_factory->SetPath(j["image"], j["model"], j["binary"], j["temp"]);
 		//删除输出目录
 		bool delete_binary = false;
 		bool delete_2d = false;
@@ -249,9 +249,8 @@ void System::Start(std::string_view json_window, std::string_view json_path)
 		Json::Get(j, "delete_binary", delete_binary);
 		Json::Get(j, "delete_2d", delete_2d);
 		Json::Get(j, "delete_3d", delete_3d);
-		//g_factory->DeleteBinary(delete_binary, delete_2d, delete_3d);
-
-		//g_audio->SetPath(j["audio"]);
+		g_factory->DeleteBinary(delete_binary, delete_2d, delete_3d);
+		g_audio->SetPath(j["audio"]);
 	};
 
 	ParamWindow param_window;

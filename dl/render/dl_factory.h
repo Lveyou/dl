@@ -64,6 +64,13 @@ public:
 		_strPathBinary = path_binary;
 		_strPathTemp = path_temp;
 	}
+	/**
+	* @brief 设置发布模式，使用binary资源
+	*/
+	void SetReleaseMode()
+	{
+		_bUseBinary = true;
+	}
 
 	/**
 	* @brief 加载模型文件
@@ -341,6 +348,7 @@ private:
 	std::string _strPathBinary;	//输出 根目录
 	std::string _strPathTemp;	//临时 根目录
 	bool _bSetPath;
+	bool _bUseBinary;	// 是否使用输出目录
 	std::size_t _idTemp;//临时文件使用id
 
 	//颜色tag
