@@ -980,4 +980,25 @@ std::string GetRelative(std::string_view path_name, std::string_view path_base)
 	return {};
 }
 
+bool Rename(std::string_view src, std::string_view tar)
+{
+	try
+	{
+		std::filesystem::path p_src{ CastU8StringView(src) };
+		std::filesystem::path p_tar{ CastU8StringView(tar) };
+		
+		std::filesystem::rename(p_src, p_tar);
+		return true;
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err("{}", e.what());
+	}
+	catch (...)
+	{
+		log_err("未知异常！");
+	}
+	return false;
+}
+
 }

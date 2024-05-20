@@ -867,13 +867,14 @@ void Factory::_save_cache()
 void Factory::_load_sprite()
 {
 	assert(_bSetPath);
-	//cache目录创建
+	// cache目录创建
 	const std::string PATH_CACHE = GetPathBinary2D();
 	File::CreateFolder(PATH_CACHE);
 
 
-	//如果文件没有修改，则尝试从out目录加载纹理
-	if (!File::CheckPathFileModified(_strPathImage, PATH_CACHE + "file.cache", true))
+	// 如果文件没有修改（或发布模式），则尝试从out目录加载纹理
+	if (_bUseBinary 
+		|| !File::CheckPathFileModified(_strPathImage, PATH_CACHE + "file.cache", true))
 	{
 		if (_imp->_load_sprite_info(PATH_CACHE + "sprite.cache"))
 		{//加载成功，才不进行后面的注册操作
@@ -906,6 +907,11 @@ void Factory::_load_sprite()
 			}
 			log_msg("从缓存目录读取2d资源完成：{}", PATH_CACHE);
 			_imp->_numTexStatic = tex_size;//记录2d静态纹理数量
+			return;
+		}
+		if (_bUseBinary)
+		{
+			log_err("从缓存目录读取2d资源失败：{}", PATH_CACHE);
 			return;
 		}
 	}
@@ -1160,8 +1166,9 @@ void Factory::_load_sprite()
 	log_msg("读取2d资源从：{}，并生成到：{}", _strPathImage, PATH_CACHE);
 	_imp->_numTexStatic = id_tex;//记录2d静态纹理数量
 }
-Factory::Factory():
-	_bSetPath{false},
+Factory::Factory() :
+	_bSetPath{ false },
+	_bUseBinary{ false },
 	_idTemp{0}
 {
 	_imp = new FactoryImp;
