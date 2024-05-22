@@ -121,9 +121,15 @@ Image* createImageWebp(BufferView buf)
 
 bool saveImage(const Image* img, std::string_view path_name)
 {
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+	return stbi_write_png(CodeCvt::Utf8ToMultiByte(path_name).c_str(),
+		img->GetWidth(), img->GetHeight(),
+		4, img->GetBuffer(), 0);
+#else
 	return stbi_write_png(std::string{ path_name }.c_str(),
 		img->GetWidth(), img->GetHeight(),
 		4, img->GetBuffer(), 0);
+#endif
 }
 
 
