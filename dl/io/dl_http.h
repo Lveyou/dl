@@ -8,6 +8,7 @@
 * @date		24-02-01
 *
 * @note		基于curl
+*			TODO https依赖openssl，多线程使用会有内存泄漏
 */
 #pragma once
 
