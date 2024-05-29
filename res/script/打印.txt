@@ -1,0 +1,4 @@
+print "hello dl!"
+_x = 1
+print _x
+print "dl脚本语言"
