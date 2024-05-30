@@ -35,7 +35,7 @@ Graphics* g_gfx;
 UI::SceneManager* g_scene;
 #endif
 
-Script::Manager* g_script; 
+ScriptSystem* g_script; 
 #ifndef DL_DISABLE_AUDIO
 Audio* g_audio;
 #endif
@@ -89,7 +89,7 @@ void Engine::Init()
 #endif
 	//g_lang = new Language;
 	g_physics = _param._useFreetype ? new Physics : nullptr;
-	g_script = new Script::Manager;
+	g_script = new ScriptSystem;
 #ifndef DL_DISABLE_AUDIO
 	g_audio = new Audio(_param._useAudio);
 #endif

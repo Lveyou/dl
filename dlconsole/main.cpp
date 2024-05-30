@@ -21,31 +21,32 @@ int main()
 	/*Thread* t = g_thread->Create();
 	t->Start(client_send, nullptr);*/
 
-	{
-		Server server;
-		if (!server.Accept())
-		{
-			log_err("服务器Accept失败！");
-			return -1;
-		}
-		server.Run();
+	//{
+	//	Server server;
+	//	if (!server.Accept())
+	//	{
+	//		log_err("服务器Accept失败！");
+	//		return -1;
+	//	}
+	//	server.Run();
 
-		Client client;
-		if (!client.Connent())
-		{
-			log_err("客户端Connect失败！");
-			return -1;
-		}
+	//	Client client;
+	//	if (!client.Connent())
+	//	{
+	//		log_err("客户端Connect失败！");
+	//		return -1;
+	//	}
 
-		size_t i = 0;
-		while (i++ < 10)
-		{
-			log_info("客户端发送！");
-			client.Send(CreateBufferView("Hello dl!"));
-			std::this_thread::sleep_for(std::chrono::seconds(1));
-		}
-	}
+	//	size_t i = 0;
+	//	while (i++ < 10)
+	//	{
+	//		log_info("客户端发送！");
+	//		client.Send(CreateBufferView("Hello dl!"));
+	//		std::this_thread::sleep_for(std::chrono::seconds(1));
+	//	}
+	//}
 	
+	g_script->Execute()
 
 	Engine::Release();
 	return 0;

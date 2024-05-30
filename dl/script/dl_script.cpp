@@ -1,231 +1,157 @@
 #include "dl_script.h"
 
+#include <cassert>
 
+#include "io/dl_log.h"
 
-namespace dl::Script
+namespace dl
 {
-void log_script(std::string_view str)
-{
-	log_msg0(str);
-}
-
-int Script_print(const std::vector<Variable>& param)
-{
-	if (param.size() < 1)
-		return -1;
-	log_script(param[0].GetString());
-	return 0;
-}
-
-Manager::Manager()
-{
-	RegisterFuntion("print", Script_print);
-}
-
-struct Word
-{
-	enum Flag
+	enum class ScriptLogType
 	{
-		NORMAL,
-		STRING,
+		E_info,
+		E_err,		// ÓÃ»§´íÎó
+		E_damage,	// ÒıÇæbug
+		E_compile,
 	};
-	Word():
-		_flag{Flag::NORMAL}
-	{}
-	Word(Flag flag, std::string_view str) :
-		_flag{ flag },
-		_str{ std::string{str} }
-	{}
-	Flag _flag;
-	std::string _str;
-};
 
-void Manager::Call(std::string_view str)
-{
-	constexpr bool SHOW_LOG = true;
-	if (SHOW_LOG)
+	void dl_script_print(ScriptLogType type, std::string_view str)
 	{
-		log_test("{:=^32}", "å¼€å§‹æ‰§è¡Œè„šæœ¬");
-		log_test("æºï¼š\n{}", str);
-	}
-	std::vector<Segment> vec_seg;
-	
-
-	std::size_t beg = 0;
-	std::size_t end = 0;
-	std::vector<Word> vec_word;
-
-	enum class State
-	{
-		FREE,// ç©ºé—²
-		NORMAL,// å•è¯åŒ¹é…
-		STRING,// å­—ç¬¦ä¸²
-	};
-	State state = State::FREE;
-
-	// æ„é€ å½“å‰
-	auto fn_string = [&]() {
-#if DL_PLATFORM == DL_PLATFORM_WIN32
-		return std::string_view{ str.begin() + beg, str.begin() + end };
-#else
-		return std::string_view{ str.begin(), end - beg };
-#endif
-		};
-	// æ„é€ word
-	auto fn_make_word = [&](Word::Flag flag) {
-		std::string_view word = fn_string();
-		if (!word.empty())
+		switch (type)
 		{
-			if (SHOW_LOG)
-			{
-				log_test("åŒ¹é…åˆ°flag{}ï¼š[{}]", (int)flag, word);
-			}
-			vec_word.push_back({ flag, word });
-		}
-		};
-	// å•è¡Œå®Œæˆ
-	auto fn_line = [&]() {
-		if (SHOW_LOG)
-		{
-			log_test("å•è¡Œå®Œæˆï¼Œè¯æ•°é‡ {}", vec_word.size());
-		}
-		if (vec_word.empty())
-		{
-			log_warn("ç©ºè¡Œï¼");
-			return;
-		}
-		std::vector<Variable> vec_var;
-		for (Word& word : vec_word)
-		{
-			if (SHOW_LOG)
-			{
-				log_test("{}: {}", (int)word._flag, word._str);
-			}
-			if (word._flag == Word::STRING)
-				vec_var.push_back({ word._str });
-			else
-			{
-				vec_var.push_back({ 0, word._str });
-			}
-		}
-		vec_seg.push_back({});
-		Segment& seg = vec_seg.back();
-
-		// é¦–å­—
-		std::string_view word0 = vec_word[0]._str;
-		if (word0.empty())
-		{
-			log_warn("é¦–å­—ä¸ºç©ºï¼");
-			return;
-		}
-		//
-		if (word0[0] == '_')
-		{// å±€éƒ¨å˜é‡
-			seg._type = Segment::Type::SET_VARIABLE;
-			seg._varName = vec_word[0]._str;
-			seg._vecParam = { vec_var.begin() + 1, vec_var.end() };
-		}
-		else
-		{
-			auto iter = _allGlobalVar.find(std::string{word0});
-			if (iter == _allGlobalVar.end())
-			{
-
-			}
-			else
-			{
-				Variable& var = iter->second;
-				seg._type = Segment::Type::CALL_FUNCTION;
-				seg._varName = vec_word[0]._str;
-				seg._vecParam = { vec_var.begin() + 1, vec_var.end() };
-			}
-		}
-		vec_word.clear();
-		};
-
-	while (true)
-	{
-		char ch = str[end];
-		switch (state)
-		{
-		case State::FREE:
-		{
-			if (ch == ' ' || ch == '\t' || ch == '\n')
-			{
-				++beg;
-				++end;
-			}
-			else
-			{
-				state = State::NORMAL;
-				++end;
-			}
-		}
-		break;
-		case State::NORMAL:
-		{
-			if (ch == ' ' || ch == '\t' || ch == '\n')
-			{
-				fn_make_word(Word::Flag::NORMAL);
-				if(ch == '\n')
-					fn_line(); // è§£æå•è¡Œ
-				++end;
-				beg = end;
-			}
-			else if (ch == '\'' || ch == '\"')
-			{
-				state = State::STRING;
-				++beg;
-				++end;
-			}
-			else
-				++end;
-		}
-		break;
-		case State::STRING:
-		{
-			if (ch == '\'' || ch == '\"')
-			{
-				fn_make_word(Word::Flag::STRING);
-
-				++end;
-				beg = end; 
-				state = State::NORMAL;
-			}
-			else
-				++end;
-		}
-		break;
+		case dl::ScriptLogType::E_info:
+			log_msg("dl_script:¡¾ÌáÊ¾¡¿ {}", str);
+			break;
+		case dl::ScriptLogType::E_err:
+			log_warn("dl_script:¡¾´íÎó¡¿ {}", str);
+			break;
+		case dl::ScriptLogType::E_damage:
+			log_err("dl_script:¡¾ÑÏÖØ´íÎó¡¿ {}", str);
+			break;
+		case dl::ScriptLogType::E_compile:
+			log_err("dl_script:¡¾±àÒë´íÎó¡¿ {}", str);
+			break;
 		default:
+			assert(0);
 			break;
 		}
+	}
+	void dl_script_damage(std::string_view str)
+	{
+		log_err("dl_script:¡¾ÑÏÖØ´íÎó¡¿{}", str);
+	}
+#define dl_script_err log_err
 
-		if (end >= str.size())
+	ScriptBlock ScriptSystem::Compile(std::string_view src)
+	{
+		ScriptBlock ret;
+
+
+	}
+
+	void ScriptVM::Execute(const ScriptBlock& block)
+	{
+		dl_script_print(ScriptLogType::E_info, fmt::format("¿ªÊ¼Ö´ĞĞ´úÂë¿é£º{}", block._name));
+
+		size_t cur = 0;
+		while (cur < block._allSeg.size())
 		{
-			fn_make_word(Word::Flag::NORMAL);
-			fn_line();
-			break;
+			const ScriptSegment& seg = block._allSeg[cur];
+			switch (seg._type)
+			{
+			case ScriptSegmentType::E_expr:
+				_exec_expr(seg._expr);
+				break;
+			case ScriptSegmentType::E_if:
+				break;
+			case ScriptSegmentType::E_ifelse:
+				break;
+			case ScriptSegmentType::E_else:
+				break;
+			case ScriptSegmentType::E_while:
+				break;
+			case ScriptSegmentType::E_for:
+				break;
+			default:
+				dl_script_print(ScriptLogType::E_damage, fmt::format("Î´Öª´úÂë¶ÎÀàĞÍ£º{}ĞĞ£¬{}", seg._lineNumber, seg._type));
+				return;
+			} 
 		}
 	}
 
-	if (SHOW_LOG)
+	/*switch (seg._expr._op)
 	{
-		log_test("{:=^32}", "è¯æ³•åˆ†æå®Œæˆ");
-	}
-	for (auto& iter : vec_seg)
+	case ScriptExprOperator::E_add:
+		break;
+	case ScriptExprOperator::E_sub:
+		break;
+	case ScriptExprOperator::E_mul:
+		break;
+	case ScriptExprOperator::E_div:
+		break;
+	default:
+		dl_script_print(ScriptLogType::E_compile, fmt::format("Î´Öª²Ù×÷·û£º{}", block._name));
+		break;
+	}*/
+	void ScriptVM::_exec_expr(const ScriptExpr& expr)
 	{
-		Execute(iter);
-	}
-}
+		const std::vector<ScriptVar>& vec_var = expr._allVar;
+		std::stack<size_t> stack_var;
+		ScriptVar var_ret;
 
-void Manager::Test()
-{
-	Call(R"(
-	print "hello lve!"
-	_x = 1
-	print _x
-)"
-	);
-}
+
+		for (size_t i = 0; i < vec_var.size(); ++i)
+		{
+			const ScriptVar& var = vec_var[i];
+			if (var._type == ScriptVarType::E_operator)
+			{
+				ScriptOperator& op = _get_var_operator(var);
+				switch (op)
+				{
+				case ScriptOperator::E_add:
+					var_ret = _op_add(vec_var, stack_var);
+					break;
+				case ScriptOperator::E_sub:
+					break;
+				case ScriptOperator::E_mul:
+					break;
+				case ScriptOperator::E_div:
+					break;
+				default:
+					dl_script_print(ScriptLogType::E_damage, fmt::format("Î´Öª²Ù×÷·û£º{}", (int)op));
+					break;
+				}
+			}
+		}
+	}
+
+	constexpr ScriptIndex
+
+	ScriptVar ScriptVM::_op_add(const std::vector<ScriptVar>& vec_var, std::stack<size_t>& stack_var)
+	{
+		if (stack_var.size() < 2)
+		{
+			dl_script_print(ScriptLogType::E_damage, fmt::format("²Ù×÷ÊıÁ¿²»Æ¥Åä£ºadd£¬{}", 2));
+			return { ScriptVarType::E_null };
+		}
+		ScriptIndex v0 = stack_var.top();
+		stack_var.pop();
+		ScriptIndex v1 = stack_var.top();
+		stack_var.pop();
+
+		const ScriptVar& var0 = vec_var[v0];
+		const ScriptVar& var1 = vec_var[v1];
+
+		if (var0._type != var1._type)
+		{
+			dl_script_print(ScriptLogType::E_damage, fmt::format("²Ù×÷ÀàĞÍ²»Æ¥Åä£ºadd£¬{}, {}", var0._type, var1._type));
+			stack_var.push(-1);
+			return { ScriptVarType::E_null };
+		}
+
+		ScriptVar ret;
+		ret._type = var0._type;
+		ret._index = (ScriptIndex)-1;
+		return ret;
+	}
 
 }
