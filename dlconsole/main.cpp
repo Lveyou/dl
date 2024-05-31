@@ -46,7 +46,15 @@ int main()
 	//	}
 	//}
 	
-	g_script->Execute()
+	ScriptBlock block = g_script->Compile(R"(
+print "hello dl!"
+a = 1
+b = 2
+print a + b
+	)");
+
+	ScriptVM vm;
+	vm.Execute(block);
 
 	Engine::Release();
 	return 0;

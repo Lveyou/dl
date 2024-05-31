@@ -18,6 +18,7 @@
 #include <string>
 #include <cassert>
 #include <stack>
+#include <variant>
 
 namespace dl
 {
@@ -25,6 +26,8 @@ namespace dl
 	using ScriptInt = int64_t;
 	using ScriptFloat = double;
 	using ScriptString = std::string;
+
+	constexpr ScriptIndex SCRIPT_INDEX_NAG_1 = (ScriptIndex)-1;
 
 	//! 变量类型
 	enum class ScriptVarType : ScriptIndex
@@ -43,25 +46,67 @@ namespace dl
 		E_max
 	};
 
-	//! 变量
+	//! 操作类型
+	enum class ScriptOperator : ScriptIndex
+	{
+		E_assign,	// 赋值
+		E_add,	//
+		E_sub,
+		E_mul,
+		E_div, 
+	};
+
+	//! 变量（大小严格控制）
 	struct ScriptVar
 	{
+	public:
+		ScriptVar()
+		{
+			_type = ScriptVarType::E_null;
+		}
+		ScriptVar(ScriptInt v)
+		{
+			_type = ScriptVarType::E_int;
+			*(ScriptInt*)&_value = *(ScriptInt*)&v;
+		}
+		ScriptVar(ScriptFloat v)
+		{
+			_type = ScriptVarType::E_float;
+			*(ScriptFloat*)&_value = *(ScriptFloat*)&v;
+		}
+		ScriptVar(ScriptOperator v)
+		{
+			_type = ScriptVarType::E_operator;
+			*(ScriptVarType*)&_value = *(ScriptVarType*)&v;
+		}
+
+		ScriptInt ToInt() const
+		{
+			assert(_type == ScriptVarType::E_int);
+			return *(ScriptInt*)&_value;
+		}
+		ScriptFloat ToFloat() const
+		{
+			assert(_type == ScriptVarType::E_float);
+			return *(ScriptFloat*)&_value;
+		}
+		ScriptOperator ToOperator() const
+		{
+			assert(_type == ScriptVarType::E_operator);
+			return *(ScriptOperator*)&_value;
+		}
+
+		std::string_view GetTypeString() const;
+	public:
 		ScriptVarType _type;
-		ScriptIndex _index;
+		uint8_t _indexVarSpace;// 所在变量空间
+		uint64_t _value;
 	};
 	
 	using ScriptVector = std::vector<ScriptVar>;
 	using ScriptTable = std::unordered_map<std::string, ScriptVar>;
 	using ScriptFunction = std::function<int(ScriptVector)>;
 
-	//! 操作类型
-	enum class ScriptOperator : ScriptIndex
-	{
-		E_add,
-		E_sub,
-		E_mul,
-		E_div,
-	};
 	//! 后缀表达式
 	struct ScriptExpr
 	{
@@ -72,44 +117,14 @@ namespace dl
 	//! 变量空间
 	struct ScriptVarSpace
 	{
-		std::vector<ScriptInt> _vecInt;
-		std::vector<ScriptFloat> _vecFloat;
 		std::vector<ScriptString> _vecString;
 		std::vector<ScriptTable> _vecClass;
 		std::vector<ScriptVector> _vecVector;
 		std::vector<ScriptTable> _vecTable;
 		std::vector<ScriptFunction> _vecFunction;
-		std::vector<void*> _vecUserdata;
 		std::vector<ScriptExpr> _vecExpr;
-		std::vector<ScriptOperator> _vecOperator;
 	};
-	
-	//! 控制语句
-	struct ScriptControlIf
-	{
-		ScriptExpr _cond;
-		ScriptSegment _seg;
-	};
-	struct ScriptControlIfElse
-	{
-		ScriptExpr _cond;
-		ScriptSegment _seg;
-	};
-	struct ScriptControlElse
-	{
-		ScriptExpr _cond;
-		ScriptSegment _seg;
-	};
-	struct ScriptControlFor
-	{
-		std::array<ScriptExpr, 3> _cond;
-		ScriptSegment _seg;
-	};
-	struct ScriptControlWhile
-	{
-		ScriptExpr _cond;
-		ScriptSegment _seg;
-	};
+
 
 	enum class ScriptSegmentType : ScriptIndex
 	{
@@ -137,6 +152,34 @@ namespace dl
 		std::string _name;
 	};
 
+
+	//! 控制语句
+	struct ScriptControlIf
+	{
+		ScriptExpr _cond;
+		ScriptSegment _seg;
+	};
+	struct ScriptControlIfElse
+	{
+		ScriptExpr _cond;
+		ScriptSegment _seg;
+	};
+	struct ScriptControlElse
+	{
+		ScriptExpr _cond;
+		ScriptSegment _seg;
+	};
+	struct ScriptControlFor
+	{
+		std::array<ScriptExpr, 3> _cond;
+		ScriptSegment _seg;
+	};
+	struct ScriptControlWhile
+	{
+		ScriptExpr _cond;
+		ScriptSegment _seg;
+	};
+
 	//! 虚拟机
 	class ScriptVM
 	{
@@ -148,13 +191,17 @@ namespace dl
 
 		void _exec_expr(const ScriptExpr& expr);
 
-		ScriptOperator& _get_var_operator(const ScriptVar& var)
+		ScriptOperator* _get_var_operator(const ScriptVar& var)
 		{
 			assert(var._type == ScriptVarType::E_operator);
-			return _varGlobal->_vecOperator[var._index];
+			return (ScriptOperator*)&var._value;
+			/*if(var._indexVarSpace == SCRIPT_INDEX_NAG_1)
+				return _varGlobal->_vecOperator[var._index];
+			return _varGlobal->_vecOperator[var._index];*/
 		}
 
 		ScriptVar _op_add(const std::vector<ScriptVar>& vec_var, std::stack<size_t>& stack_var);
+		ScriptVar _op_assign(const std::vector<ScriptVar>& vec_var, std::stack<size_t>& stack_var);
 	};
 
 	//! 管理器
@@ -162,6 +209,15 @@ namespace dl
 	{
 	public:
 		ScriptBlock Compile(std::string_view src);
+
+		//! 是否关键字
+		bool IsKeyword(std::string_view str);
+		//! 是否变量
+		bool IsVariable(std::string_view str);
+		//! 字符串转操作符变量
+		ScriptVar String2Operator(std::string_view str);
+
+		ScriptSystem();
 	private:
 		// 关键字
 		std::unordered_map<std::string, int> _allKeyword;
