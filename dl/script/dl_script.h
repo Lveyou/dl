@@ -135,10 +135,23 @@ namespace dl
 		E_while,
 		E_for,
 	};
+	enum class ScriptWordType : ScriptIndex
+	{
+		ESW_assign,		// 赋值
+		ESW_
+	};
 
-	//! 代码段
+	//! 语句（执行最小单位）
+	struct ScriptWord
+	{
+		ScriptWordType _type;
+		ScriptVar _var;
+	};
+
+	//! 代码段（包含单独作用域）
 	struct ScriptSegment
 	{
+		std::vector<>
 		ScriptSegmentType _type;
 		ScriptExpr _expr;
 		size_t _lineNumber; // 行号
@@ -146,9 +159,7 @@ namespace dl
 	//! 代码块
 	struct ScriptBlock
 	{
-		std::vector<ScriptVarSpace> _allVarSpace;
 		std::vector<ScriptSegment> _allSeg;
-		size_t _cur; // 当前位置
 		std::string _name;
 	};
 
@@ -178,6 +189,12 @@ namespace dl
 	{
 		ScriptExpr _cond;
 		ScriptSegment _seg;
+	};
+
+	//! 代码段运行时
+	struct ScriptSegmentRT
+	{
+
 	};
 
 	//! 虚拟机

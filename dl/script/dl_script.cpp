@@ -378,7 +378,7 @@ namespace dl
 				ScriptOperator* op = _get_var_operator(var);
 				switch (*op)
 				{
-				case ScriptOperator::E_add:
+				case ScriptOperator::E_assign:
 					var_ret = _op_assign(vec_var, stack_var);
 					break;
 				case ScriptOperator::E_add:
@@ -426,6 +426,7 @@ namespace dl
 			}
 			else if(var1._type == ScriptVarType::E_float)
 			{
+				stack_var.push((size_t)-1);
 				return ScriptVar((ScriptFloat)var0.ToInt() + var1.ToFloat());
 			}
 			else
@@ -437,10 +438,12 @@ namespace dl
 		{
 			if (var1._type == ScriptVarType::E_int)
 			{
+				stack_var.push((size_t)-1);
 				return ScriptVar(var0.ToInt() + (ScriptFloat)var1.ToInt());
 			}
 			else if (var1._type == ScriptVarType::E_float)
 			{
+				stack_var.push((size_t)-1);
 				return ScriptVar(var0.ToInt() + var1.ToFloat());
 			}
 			else
@@ -460,7 +463,31 @@ namespace dl
 
 	dl::ScriptVar ScriptVM::_op_assign(const std::vector<ScriptVar>& vec_var, std::stack<size_t>& stack_var)
 	{
+		if (stack_var.size() < 2)
+		{
+			script_print(ScriptLogType::E_damage, fmt::format("操作数量不匹配：assign，{}", 2));
+			return {};
+		}
+		ScriptIndex v0 = stack_var.top();
+		stack_var.pop();
+		ScriptIndex v1 = stack_var.top();
+		stack_var.pop();
 
+		const ScriptVar& var0 = vec_var[v0];
+		const ScriptVar& var1 = vec_var[v1];
+
+		if (var0._type != ScriptVarType::E_null
+			&& var0._type != var1._type)
+		{
+			goto error;
+		}
+		
+		
+		return {};
+	error:
+		script_print(ScriptLogType::E_damage,
+			fmt::format("不能执行操作：assign，{}, {}", var0.GetTypeString(), var1.GetTypeString()));
+		return {};
 	}
 
 	std::string_view ScriptVar::GetTypeString() const
