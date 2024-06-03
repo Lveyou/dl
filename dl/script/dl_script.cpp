@@ -151,11 +151,11 @@ namespace dl
 					std::string_view t1 = vec_token[1]._str;
 					std::string_view t2 = vec_token[2]._str;
 					seg._type = ScriptSegmentType::E_expr;
-					seg._expr._allVar.resize(3);
-					seg._expr._allVar[0] = ScriptVar(String::toInt64(t0));
-					seg._expr._allVar[1] = ScriptVar(String::toInt64(t2));
+					seg._expr._allToken.resize(3);
+					seg._expr._allToken[0] = MakeExprToken(t0);
+					seg._expr._allToken[1] = MakeExprToken(t2);
 					//if(g_script->IsVariable(t0))
-					seg._expr._allVar[2] = String2Operator(t1);
+					seg._expr._allToken[2] = MakeExprToken(t1);
 				}
 			}
 			//
@@ -285,7 +285,7 @@ namespace dl
 		return true;
 	}
 
-	dl::ScriptVar ScriptSystem::String2Operator(std::string_view str)
+	dl::ScriptOperator ScriptSystem::String2Operator(std::string_view str)
 	{
 		if (str == "=")
 			return ScriptOperator::E_assign;
@@ -298,6 +298,14 @@ namespace dl
 		if (str == "/")
 			return ScriptOperator::E_div;
 		return {};
+	}
+
+	dl::ScriptVar ScriptSystem::OpAdd(const ScriptVar& v0, const ScriptVar& v1)
+	{
+		if (v0._type == ScriptVarType::E_int)
+		{
+			ScriptInt vv0 = v0.ToInt();
+		}
 	}
 
 	ScriptSystem::ScriptSystem()
@@ -365,24 +373,24 @@ namespace dl
 	}*/
 	void ScriptVM::_exec_expr(const ScriptExpr& expr)
 	{
-		const std::vector<ScriptVar>& vec_var = expr._allVar;
+		const std::vector<ScriptExprToken>& vec_token = expr._allToken;
 		std::stack<size_t> stack_var;
 		ScriptVar var_ret;
 
 
-		for (size_t i = 0; i < vec_var.size(); ++i)
+		for (size_t i = 0; i < vec_token.size(); ++i)
 		{
-			const ScriptVar& var = vec_var[i];
-			if (var._type == ScriptVarType::E_operator)
+			const ScriptExprToken& token = vec_token[i];
+			if (token._type == ScriptExprTokenType::ESET_operator)
 			{
-				ScriptOperator* op = _get_var_operator(var);
-				switch (*op)
+				ScriptOperator op = token._value.ToOperator();
+				switch (op)
 				{
-				case ScriptOperator::E_assign:
-					var_ret = _op_assign(vec_var, stack_var);
+				case dl::ScriptOperator::E_assign:
+					var_ret = _op_assign(vec_token, stack_var);
 					break;
 				case ScriptOperator::E_add:
-					var_ret = _op_add(vec_var, stack_var);
+					var_ret = _op_add(vec_token, stack_var);
 					break;
 				case ScriptOperator::E_sub:
 					//break;
@@ -402,7 +410,7 @@ namespace dl
 		}
 	}
 
-	ScriptVar ScriptVM::_op_add(const std::vector<ScriptVar>& vec_var, std::stack<size_t>& stack_var)
+	ScriptVar ScriptVM::_op_add(const std::vector<ScriptExprToken>& vec_token, std::stack<size_t>& stack_var)
 	{
 		if (stack_var.size() < 2)
 		{
@@ -414,24 +422,25 @@ namespace dl
 		ScriptIndex v1 = stack_var.top();
 		stack_var.pop();
 
-		const ScriptVar& var0 = vec_var[v0];
-		const ScriptVar& var1 = vec_var[v1];
+		const ScriptExprToken& var0 = vec_token[v0];
+		const ScriptExprToken& var1 = vec_token[v1];
 
-		if (var0._type == ScriptVarType::E_int)
+		if(var0._type == ScriptExprTokenType::ESET_literal)
 		{
-			if (var1._type == ScriptVarType::E_int)
+			if (var1._type == ScriptExprTokenType::ESET_literal)
 			{
 				stack_var.push((size_t)-1);
-				return ScriptVar(var0.ToInt() + var1.ToInt());
+				return g_script->OpAdd(var0._value, var1._value);
 			}
-			else if(var1._type == ScriptVarType::E_float)
+			else if(var1._type == ScriptExprTokenType::ESET_variable)
 			{
 				stack_var.push((size_t)-1);
 				return ScriptVar((ScriptFloat)var0.ToInt() + var1.ToFloat());
 			}
 			else
 			{
-				goto error;
+				script_print(ScriptLogType::E_damage, fmt::format("右操作数不是变量或字面量：add，{}", var1._str));
+				return {};
 			}
 		}
 		else if (var0._type == ScriptVarType::E_float)
@@ -461,7 +470,7 @@ namespace dl
 		return {};
 	}
 
-	dl::ScriptVar ScriptVM::_op_assign(const std::vector<ScriptVar>& vec_var, std::stack<size_t>& stack_var)
+	dl::ScriptVar ScriptVM::_op_assign(const std::vector<ScriptExprToken>& vec_var, std::stack<size_t>& stack_var)
 	{
 		if (stack_var.size() < 2)
 		{

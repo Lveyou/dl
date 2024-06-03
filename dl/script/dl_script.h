@@ -29,7 +29,7 @@ namespace dl
 
 	constexpr ScriptIndex SCRIPT_INDEX_NAG_1 = (ScriptIndex)-1;
 
-	//! 变量类型
+	//! 变量类型（用户层面）
 	enum class ScriptVarType : ScriptIndex
 	{
 		E_null,			// 空
@@ -41,7 +41,6 @@ namespace dl
 		E_table,		// 表
 		E_function,		// 函数
 		E_userdata,		// 指针
-		E_expr,			// 表达式
 		E_operator,		// 操作符
 		E_max
 	};
@@ -77,7 +76,7 @@ namespace dl
 		ScriptVar(ScriptOperator v)
 		{
 			_type = ScriptVarType::E_operator;
-			*(ScriptVarType*)&_value = *(ScriptVarType*)&v;
+			*(ScriptOperator*)&_value = *(ScriptOperator*)&v;
 		}
 
 		ScriptInt ToInt() const
@@ -107,10 +106,25 @@ namespace dl
 	using ScriptTable = std::unordered_map<std::string, ScriptVar>;
 	using ScriptFunction = std::function<int(ScriptVector)>;
 
+	enum class ScriptExprTokenType
+	{
+		ESET_variable,	// 变量
+		ESET_literal,	// 字面量
+		ESET_operator,	// 
+	};
+
+	//! 表达式token
+	struct ScriptExprToken
+	{
+		ScriptExprTokenType _type;	// 类别
+		std::string _str;			// 字符串内容
+		ScriptVar _value;			// 值
+	};
+
 	//! 后缀表达式
 	struct ScriptExpr
 	{
-		std::vector<ScriptVar> _allVar;
+		std::vector<ScriptExprToken> _allToken;
 	};
 
 
@@ -135,23 +149,23 @@ namespace dl
 		E_while,
 		E_for,
 	};
-	enum class ScriptWordType : ScriptIndex
-	{
-		ESW_assign,		// 赋值
-		ESW_
-	};
+	//enum class ScriptWordType : ScriptIndex
+	//{
+	//	ESW_assign,		// 赋值
+	//	ESW_
+	//};
 
-	//! 语句（执行最小单位）
-	struct ScriptWord
-	{
-		ScriptWordType _type;
-		ScriptVar _var;
-	};
+	////! 语句（执行最小单位）
+	//struct ScriptWord
+	//{
+	//	ScriptWordType _type;
+	//	ScriptVar _var;
+	//};
 
 	//! 代码段（包含单独作用域）
 	struct ScriptSegment
 	{
-		std::vector<>
+		//std::vector<>
 		ScriptSegmentType _type;
 		ScriptExpr _expr;
 		size_t _lineNumber; // 行号
@@ -194,7 +208,7 @@ namespace dl
 	//! 代码段运行时
 	struct ScriptSegmentRT
 	{
-
+		//std::
 	};
 
 	//! 虚拟机
@@ -208,17 +222,9 @@ namespace dl
 
 		void _exec_expr(const ScriptExpr& expr);
 
-		ScriptOperator* _get_var_operator(const ScriptVar& var)
-		{
-			assert(var._type == ScriptVarType::E_operator);
-			return (ScriptOperator*)&var._value;
-			/*if(var._indexVarSpace == SCRIPT_INDEX_NAG_1)
-				return _varGlobal->_vecOperator[var._index];
-			return _varGlobal->_vecOperator[var._index];*/
-		}
 
-		ScriptVar _op_add(const std::vector<ScriptVar>& vec_var, std::stack<size_t>& stack_var);
-		ScriptVar _op_assign(const std::vector<ScriptVar>& vec_var, std::stack<size_t>& stack_var);
+		ScriptVar _op_add(const std::vector<ScriptExprToken>& vec_var, std::stack<size_t>& stack_var);
+		ScriptVar _op_assign(const std::vector<ScriptExprToken>& vec_var, std::stack<size_t>& stack_var);
 	};
 
 	//! 管理器
@@ -229,10 +235,54 @@ namespace dl
 
 		//! 是否关键字
 		bool IsKeyword(std::string_view str);
+
+		
+
 		//! 是否变量
 		bool IsVariable(std::string_view str);
+
+		//! 返回token类型
+		ScriptExprTokenType GetTokenType(std::string_view str)
+		{
+			if (IsKeyword(str))
+				return ScriptExprTokenType::ESET_operator;
+			else if (IsVariable(str))
+				return ScriptExprTokenType::ESET_variable;
+			else
+				return ScriptExprTokenType::ESET_literal;
+		}
+
+		ScriptExprToken MakeExprToken(std::string_view str)
+		{
+			ScriptExprToken ret;
+			ret._type = GetTokenType(str);
+			switch (ret._type)
+			{
+			case dl::ScriptExprTokenType::ESET_variable:
+				ret._str = str;
+				break;
+			case dl::ScriptExprTokenType::ESET_literal:
+				ret._str = str;
+				break;
+			case dl::ScriptExprTokenType::ESET_operator:
+				ret._str = str;
+				ret._value = String2Operator(str);
+				break;
+			default:
+				break;
+			}
+			return ret;
+		}
+
+
+		bool CheckToken(ScriptExprTokenType type);
+
 		//! 字符串转操作符变量
-		ScriptVar String2Operator(std::string_view str);
+		ScriptOperator String2Operator(std::string_view str);
+
+		//------------------------------------算术运算--------------------------------
+		ScriptVar OpAdd(const ScriptVar& v0, const ScriptVar& v1);
+
 
 		ScriptSystem();
 	private:
