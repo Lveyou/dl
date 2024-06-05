@@ -284,7 +284,7 @@ namespace dl
 		ScriptVar OpAdd(const ScriptVar& v0, const ScriptVar& v1);
 
 
-		ScriptSystem();
+		ScriptSystem() {};
 	private:
 		// 关键字
 		std::unordered_map<std::string, int> _allKeyword;
