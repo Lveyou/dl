@@ -119,6 +119,11 @@ namespace dl
 		ScriptExprTokenType _type;	// 类别
 		std::string _str;			// 字符串内容
 		ScriptVar _value;			// 值
+
+		std::string GetTypeString() const
+		{
+			return "expr_token";
+		}
 	};
 
 	//! 后缀表达式
@@ -222,9 +227,9 @@ namespace dl
 
 		void _exec_expr(const ScriptExpr& expr);
 
-
 		ScriptVar _op_add(const std::vector<ScriptExprToken>& vec_var, std::stack<size_t>& stack_var);
 		ScriptVar _op_assign(const std::vector<ScriptExprToken>& vec_var, std::stack<size_t>& stack_var);
+
 	};
 
 	//! 管理器
@@ -284,7 +289,7 @@ namespace dl
 		ScriptVar OpAdd(const ScriptVar& v0, const ScriptVar& v1);
 
 
-		ScriptSystem() {};
+		ScriptSystem();
 	private:
 		// 关键字
 		std::unordered_map<std::string, int> _allKeyword;
