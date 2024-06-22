@@ -98,8 +98,8 @@ namespace dl
 		std::string_view GetTypeString() const;
 	public:
 		ScriptVarType _type;
-		uint8_t _indexVarSpace;// 所在变量空间
-		uint64_t _value;
+		uint8_t _indexVarSpace;	// 所在变量空间
+		uint64_t _value;		// 基础类型直接存储
 	};
 	
 	using ScriptVector = std::vector<ScriptVar>;
@@ -117,8 +117,8 @@ namespace dl
 	struct ScriptExprToken
 	{
 		ScriptExprTokenType _type;	// 类别
-		std::string _str;			// 字符串内容
-		ScriptVar _value;			// 值
+		std::string _str;			// 字符串内容（变量使用）
+		ScriptVar _value;			// 值（表达式用、字面量）
 
 		std::string GetTypeString() const
 		{
@@ -180,6 +180,7 @@ namespace dl
 	{
 		std::vector<ScriptSegment> _allSeg;
 		std::string _name;
+		ScriptVarSpace _varSpaceIiteral;
 	};
 
 
@@ -222,14 +223,21 @@ namespace dl
 	public:
 		void Execute(const ScriptBlock& block);
 	private:
+		// 当前执行代码块
+		const ScriptBlock* _block;
+		// 名字 -> 变量（变量）
+		std::unordered_map<std::string, ScriptVar> _allVar;
+		// 实际变量内存
 		ScriptVarSpace* _varGlobal;
 		std::vector<ScriptVarSpace*> _varLocal;
 
 		void _exec_expr(const ScriptExpr& expr);
 
-		ScriptVar _op_add(const std::vector<ScriptExprToken>& vec_var, std::stack<size_t>& stack_var);
-		ScriptVar _op_assign(const std::vector<ScriptExprToken>& vec_var, std::stack<size_t>& stack_var);
+		ScriptVar _op_add(const std::vector<ScriptExprToken>& vec_var, std::stack<ScriptIndex>& stack_var);
+		ScriptVar _op_assign(const std::vector<ScriptExprToken>& vec_var, std::stack<ScriptIndex>& stack_var);
 
+		// 获取（新建）变量
+		ScriptVar _get_variable(const ScriptExprToken& var0);
 	};
 
 	//! 管理器
@@ -237,6 +245,9 @@ namespace dl
 	{
 	public:
 		ScriptBlock Compile(std::string_view src);
+
+		//! 
+		bool IsOperator(std::string_view str);
 
 		//! 是否关键字
 		bool IsKeyword(std::string_view str);
@@ -247,38 +258,13 @@ namespace dl
 		bool IsVariable(std::string_view str);
 
 		//! 返回token类型
-		ScriptExprTokenType GetTokenType(std::string_view str)
-		{
-			if (IsKeyword(str))
-				return ScriptExprTokenType::ESET_operator;
-			else if (IsVariable(str))
-				return ScriptExprTokenType::ESET_variable;
-			else
-				return ScriptExprTokenType::ESET_literal;
-		}
+		ScriptExprTokenType GetTokenType(std::string_view str);
 
-		ScriptExprToken MakeExprToken(std::string_view str)
-		{
-			ScriptExprToken ret;
-			ret._type = GetTokenType(str);
-			switch (ret._type)
-			{
-			case dl::ScriptExprTokenType::ESET_variable:
-				ret._str = str;
-				break;
-			case dl::ScriptExprTokenType::ESET_literal:
-				ret._str = str;
-				break;
-			case dl::ScriptExprTokenType::ESET_operator:
-				ret._str = str;
-				ret._value = String2Operator(str);
-				break;
-			default:
-				break;
-			}
-			return ret;
-		}
+		//! 生成表达式token
+		ScriptExprToken MakeExprToken(std::string_view str, ScriptBlock& block);
 
+		//! 生成字面量
+		ScriptVar MakeLiteral(std::string_view str);
 
 		bool CheckToken(ScriptExprTokenType type);
 
@@ -293,6 +279,7 @@ namespace dl
 	private:
 		// 关键字
 		std::unordered_map<std::string, int> _allKeyword;
+		std::unordered_map<std::string, int> _allOperator;
 		// 变量空间池
 		std::list<ScriptVarSpace*> _listVarSpaceFree;
 	};
