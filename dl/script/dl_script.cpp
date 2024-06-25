@@ -113,9 +113,19 @@ namespace dl
 			vec_seg.push_back({});
 			ScriptSegment& seg = vec_seg.back();
 
+
+			// 例：print a + b
+
+			// 1、函数视为变量
+			// 2、若变量后不是操作符，则添加 call 视为函数调用
+			// 3、检查是否合法中缀表达式
 			size_t i = 0;
+			std::vector<ScriptExprToken> vec_mid;
+
 			for (Token& token : vec_token)
 			{
+				ScriptExprToken expr = MakeExprToken(token._str, ret);
+				vec_mid.push_back(expr);
 				//script_print(ScriptLogType::E_debug, fmt::format("{}: {}", (int)token._type, token._str));
 				//if (i == 0)
 				//{
@@ -129,37 +139,59 @@ namespace dl
 				//}
 				//seg._expr._allVar.push_back(token.)
 			}
+			vec_token.clear();
+
+			// 4、转为后缀表达式
+			std::stack<ScriptExprToken> s;
+			for (ScriptExprToken& expr : vec_mid)
+			{
+				// 从左到右扫描中缀表达式的每个字符。如果遇到操作数（如数字），则直接将其输出。
+				if (expr._type != ScriptExprTokenType::ESET_operator)
+				{
+					s.push(expr);
+				}
+				else
+				{
+					/*如果遇到操作符，根据其优先级进行处理：
+						如果栈为空或该操作符的优先级高于栈顶的操作符，直接将其压入栈中。
+						如果该操作符的优先级低于栈顶的操作符，则将栈顶的操作符弹出并输出，直到栈顶的操作符优先级小于或等于当前操作符。
+						然后将当前操作符压入栈中。*/
+					//if (s.empty() || s.top().
+				}
+			}
+
+
 			
 
 			// 首token
-			std::string_view t0 = vec_token[0]._str;
-			size_t num_token = vec_token.size();
-			if (t0.empty())
-			{
-				script_print(ScriptLogType::E_compile, fmt::format("首字为空！"));
-				return;
-			}
-			bool is_keyword = g_script->IsKeyword(t0);
-			if (is_keyword)
-			{
+			//std::string_view t0 = vec_token[0]._str;
+			//size_t num_token = vec_token.size();
+			//if (t0.empty())
+			//{
+			//	script_print(ScriptLogType::E_compile, fmt::format("首字为空！"));
+			//	return;
+			//}
+			//bool is_keyword = g_script->IsKeyword(t0);
+			//if (is_keyword)
+			//{
 
-			}
-			else
-			{
-				if (num_token > 2)
-				{
-					std::string_view t1 = vec_token[1]._str;
-					std::string_view t2 = vec_token[2]._str;
-					seg._type = ScriptSegmentType::E_expr;
-					seg._expr._allToken.resize(3);
-					seg._expr._allToken[0] = MakeExprToken(t0, ret);
-					seg._expr._allToken[1] = MakeExprToken(t2, ret);
-					//if(g_script->IsVariable(t0))
-					seg._expr._allToken[2] = MakeExprToken(t1, ret);
-				}
-			}
+			//}
+			//else
+			//{
+			//	if (num_token > 2)
+			//	{
+			//		std::string_view t1 = vec_token[1]._str;
+			//		std::string_view t2 = vec_token[2]._str;
+			//		seg._type = ScriptSegmentType::E_expr;
+			//		seg._expr._allToken.resize(3);
+			//		seg._expr._allToken[0] = MakeExprToken(t0, ret);
+			//		seg._expr._allToken[1] = MakeExprToken(t2, ret);
+			//		//if(g_script->IsVariable(t0))
+			//		seg._expr._allToken[2] = MakeExprToken(t1, ret);
+			//	}
+			//}
 			//
-			vec_token.clear();
+			//vec_token.clear();
 			};
 
 		while (true)
