@@ -25,16 +25,19 @@ namespace dl
 	using ScriptIndex = uint32_t;
 	using ScriptInt = int64_t;
 	using ScriptFloat = double;
-	using ScriptString = std::string; 
+	using ScriptString = std::string;
+	using ScriptIndexVS = uint8_t; // 变量空间下标
 	
 	struct ScriptVar;
+	class ScriptVM;
 
 	using ScriptVector = std::vector<ScriptVar>;
 	using ScriptTable = std::unordered_map<std::string, ScriptVar>;
-	using ScriptParam = const ScriptVector&;
-	using ScriptFunction = std::function<int(ScriptParam)>;
+	using ScriptParam = ScriptVector;
+	using ScriptFunction = std::function<int(ScriptVM&, const ScriptParam&)>;
 
 	constexpr ScriptIndex SCRIPT_INDEX_NAG_1 = (ScriptIndex)-1;
+	constexpr ScriptIndexVS SCRIPT_INDEX_VS_NAG_1 = (ScriptIndexVS)-1;
 
 	//! 变量类型（用户层面）
 	enum class ScriptVarType : ScriptIndex
@@ -70,25 +73,20 @@ namespace dl
 		{
 			_type = ScriptVarType::E_null;
 		}
-		ScriptVar(ScriptInt v)
+		void FromInt(ScriptInt v)
 		{
 			_type = ScriptVarType::E_int;
 			*(ScriptInt*)&_value = *(ScriptInt*)&v;
 		}
-		ScriptVar(ScriptFloat v)
+		void FromFloat(ScriptFloat v)
 		{
 			_type = ScriptVarType::E_float;
 			*(ScriptFloat*)&_value = *(ScriptFloat*)&v;
 		}
-		ScriptVar(ScriptOperator v)
+		void FromOperator(ScriptOperator v)
 		{
 			_type = ScriptVarType::E_operator;
 			*(ScriptOperator*)&_value = *(ScriptOperator*)&v;
-		}
-		ScriptVar(ScriptFunction v)
-		{
-			_type = ScriptVarType::E_function;
-			*(ScriptFunction*)&_value = *(ScriptFunction*)&v;
 		}
 
 
@@ -107,26 +105,36 @@ namespace dl
 			assert(_type == ScriptVarType::E_operator);
 			return *(ScriptOperator*)&_value;
 		}
-		ScriptFunction ToFunction() const
-		{
-			assert(_type == ScriptVarType::E_function);
-			return *(ScriptFunction*)&_value;
-		}
-		ScriptVector ToVector() const
-		{
-			assert(_type == ScriptVarType::E_vector);
-			return *(ScriptVector*)&_value;
-		}
+
 		ScriptVarType GetType() const { return _type; }
 		std::string_view GetTypeString() const;
 	public:
 		ScriptVarType _type;
-		uint8_t _indexVarSpace;	// 所在变量空间
-		uint64_t _value;		// 基础类型直接存储
+		ScriptIndexVS _indexVarSpace;	// 所在变量空间
+		uint64_t _value;		// 基础类型直接存储（或变量下标）
 	};
 
-	std::string to_string(const ScriptVar& var);
-
+	// 初步token（文本解析）
+	struct ScriptToken
+	{
+		enum Type
+		{
+			NORMAL,
+			STRING,
+			LBRACE,	// 括号类
+			RBRACE,
+		};
+		ScriptToken() :
+			_type{ Type::NORMAL }
+		{}
+		ScriptToken(Type type, std::string_view str) :
+			_type{ type },
+			_str{ std::string{str} }
+		{}
+		Type _type;
+		std::string _str;
+	};
+	//! 表达式token类型
 	enum class ScriptExprTokenType
 	{
 		ESET_variable,	// 变量
@@ -134,7 +142,7 @@ namespace dl
 		ESET_operator,	// 
 	};
 
-	//! 表达式token
+	//! 表达式token（指向真实变量）
 	struct ScriptExprToken
 	{
 		ScriptExprTokenType _type;	// 类别
@@ -153,16 +161,35 @@ namespace dl
 		std::vector<ScriptExprToken> _allToken;
 	};
 
-
 	//! 变量空间
 	struct ScriptVarSpace
 	{
+		ScriptIndexVS _index;	// 自己下标 0全局变量
 		std::vector<ScriptString> _vecString;
 		std::vector<ScriptTable> _vecClass;
 		std::vector<ScriptVector> _vecVector;
 		std::vector<ScriptTable> _vecTable;
 		std::vector<ScriptFunction> _vecFunction;
 		std::vector<ScriptExpr> _vecExpr;
+
+		ScriptVar AddString(std::string_view v)
+		{
+			ScriptVar ret;
+			ret._type = ScriptVarType::E_string;
+			ret._indexVarSpace = _index;
+			ret._value = _vecString.size();
+			_vecString.push_back(std::string{ v });
+			return ret;
+		}
+		ScriptVar AddFunction(ScriptFunction v)
+		{
+			ScriptVar ret;
+			ret._type = ScriptVarType::E_function;
+			ret._indexVarSpace = _index;
+			ret._value = _vecFunction.size();
+			_vecFunction.push_back(v);
+			return ret;
+		}
 	};
 
 
@@ -175,23 +202,10 @@ namespace dl
 		E_while,
 		E_for,
 	};
-	//enum class ScriptWordType : ScriptIndex
-	//{
-	//	ESW_assign,		// 赋值
-	//	ESW_
-	//};
-
-	////! 语句（执行最小单位）
-	//struct ScriptWord
-	//{
-	//	ScriptWordType _type;
-	//	ScriptVar _var;
-	//};
 
 	//! 代码段（包含单独作用域）
 	struct ScriptSegment
 	{
-		//std::vector<>
 		ScriptSegmentType _type;
 		ScriptExpr _expr;
 		size_t _lineNumber; // 行号
@@ -201,7 +215,8 @@ namespace dl
 	{
 		std::vector<ScriptSegment> _allSeg;
 		std::string _name;
-		ScriptVarSpace _varSpaceIiteral;
+		// 字面量是编译器固定的，不可修改，全局可见，所以单独处理
+		ScriptVarSpace _varSpaceIteral;
 	};
 
 
@@ -244,22 +259,51 @@ namespace dl
 		friend class ScriptSystem;
 	public:
 		void Execute(const ScriptBlock& block);
+
+		// 变量转字符串
+		std::string Variable2String(const ScriptVar& var);
+
+		ScriptVM();
 	private:
 		// 当前执行代码块
 		const ScriptBlock* _block;
 		// 名字 -> 变量（变量）
 		std::unordered_map<std::string, ScriptVar> _allVar;
-		// 实际变量内存
-		ScriptVarSpace* _varGlobal;
-		std::vector<ScriptVarSpace*> _varLocal;
+		// 全局变量空间（包含字面量，字面量没有名字）
+		ScriptVarSpace _varSpaceGlobal;
+		// 变量空间
+		std::vector<ScriptVarSpace*> _allVarSpace;
+		// 函数参数
+		ScriptParam _param;
+
+		//-------------------------------expr------------------------------
+		// 返回值（可变）
+		ScriptExprToken _return;
+		// 操作堆栈
+		std::vector<ScriptIndex> _stackVar;
+		// 当前表达式
+		const ScriptExpr* _expr;
 
 		void _exec_expr(const ScriptExpr& expr);
 
-		ScriptExprToken _op_add(const std::vector<ScriptExprToken>& vec_var, std::vector<ScriptIndex>& stack_var);
-		ScriptExprToken _op_assign(const std::vector<ScriptExprToken>& vec_var, std::vector<ScriptIndex>& stack_var);
+		// 从 操作堆栈 访问
+		const ScriptExprToken& _get_stack_expr_token(size_t i);
+		const ScriptExprToken& _get_stack_expr_token_top(size_t i);
+		ScriptVar& _get_stack_var(size_t i);
+		ScriptVar& _get_stack_var_top(size_t i);
 
-		// 获取（新建）变量
-		ScriptVar _get_variable(const ScriptExprToken& var0);
+		void _stack_pop(size_t i);
+
+		void _op_add();
+		void _op_assign();
+
+		// 获取（新建）变量，新建则在当前变量空间初始化
+		ScriptVar& _get_variable(const ScriptExprToken& var0);
+
+		//------------------------------------变量获取--------------------------------
+		ScriptFunction GetVariableFunction(ScriptVar var);
+		ScriptString GetVariableString(ScriptVar var);
+
 	};
 
 	//! 管理器
@@ -275,31 +319,30 @@ namespace dl
 
 		//! 是否关键字
 		bool IsKeyword(std::string_view str);
-
-		
-
-		//! 是否变量
+		//! 是否变量名
 		bool IsVariable(std::string_view str);
+		//! 是否全局变量名
+		bool IsGlobalVariable(std::string_view str);
 
 		//! 返回token类型
 		ScriptExprTokenType GetTokenType(std::string_view str);
 
-		//! 生成表达式token
-		ScriptExprToken MakeExprToken(std::string_view str, ScriptBlock& block);
+		//! 生成表达式token（字面量是编译器信息，需要生成到block）
+		ScriptExprToken MakeExprToken(ScriptBlock& block, const ScriptToken& token);
 
 		//! 生成字面量
-		ScriptVar MakeLiteral(std::string_view str);
+		ScriptVar MakeLiteral(ScriptBlock& block, const ScriptToken& token);
 
 		//! 注册函数
 		void RegisterFunction(std::string_view name, ScriptFunction func)
 		{
-			auto func1 = func;
-			ScriptVar var{ func };
+			ScriptVar var = _varSpaceGlobal.AddFunction(func);
 			_allVar[std::string{ name }] = var;
 		}
 		void CopyVariableToVm(ScriptVM& vm)
 		{
 			vm._allVar = _allVar;
+			vm._varSpaceGlobal = _varSpaceGlobal;
 		}
 
 		bool CheckToken(ScriptExprTokenType type);
@@ -307,9 +350,9 @@ namespace dl
 		//! 字符串转操作符变量
 		ScriptOperator String2Operator(std::string_view str);
 
-		//------------------------------------算术运算--------------------------------
+		//------------------------------------基础运算（不考虑变量）-----------------------
 		ScriptVar OpAdd(const ScriptVar& v0, const ScriptVar& v1);
-
+		void OpAssign(ScriptVar& v0, const ScriptVar& v1);
 
 		ScriptSystem();
 	private:
@@ -319,8 +362,10 @@ namespace dl
 		std::unordered_map<std::string_view, int> _allOperator;
 		// 变量空间池
 		std::list<ScriptVarSpace*> _listVarSpaceFree;
-		// 内置变量
+		// 内置变量（例print）
 		std::unordered_map<std::string, ScriptVar> _allVar;
+		// 内置变量空间（全局）
+		ScriptVarSpace _varSpaceGlobal;
 	};
 
 	extern ScriptSystem* g_script;

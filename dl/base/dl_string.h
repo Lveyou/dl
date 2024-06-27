@@ -123,6 +123,12 @@ std::string to_string_check(BufferView buf);
 std::string to_string_hex(BufferView buf, bool add_tag = false);
 
 
+enum class StringType
+{
+	NORMAL,
+	INTGER,
+	FLOAT
+};
 
 namespace String
 { 
@@ -212,6 +218,30 @@ inline Point2 toPoint2(std::string_view str, char d = ',')
 inline Position toPosition2(std::string_view str, char d = ',')
 {
 	return toPosition<2>(str, d);
+}
+
+/**
+* @brief 返回字符串类型 
+*/
+constexpr StringType GetType(std::string_view str)
+{
+	bool has_dot = false;
+	for (size_t i = 0; i < str.size(); ++i)
+	{
+		const char& ch = str[i];
+		if (std::isdigit(ch))
+			continue;
+		else if (i == 0 && (ch == '+' || ch == '-'))
+			continue;
+		else if (!has_dot && ch == '.')
+		{
+			has_dot = true;
+			continue;
+		}
+		else
+			return StringType::NORMAL;
+	}
+	return has_dot ? StringType::FLOAT : StringType::INTGER;
 }
 
 /**

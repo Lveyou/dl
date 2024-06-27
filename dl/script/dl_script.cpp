@@ -9,6 +9,7 @@ namespace dl
 {
 	enum class ScriptLogType
 	{
+		E_print,	// 调用打印
 		E_debug,
 		E_info,
 		E_err,		// 用户错误
@@ -20,45 +21,30 @@ namespace dl
 	{
 		switch (type)
 		{
+		case ScriptLogType::E_print:
+			log_info("script：{}", str);
+			break;
 		case ScriptLogType::E_debug:
-			log_msg("script:【调试】 {}", str);
+			log_msg("script：【调试】 {}", str);
 			break;
 		case ScriptLogType::E_info:
-			log_msg("script:【提示】 {}", str);
+			log_msg("script：【提示】 {}", str);
 			break;
 		case ScriptLogType::E_err:
-			log_warn("script:【错误】 {}", str);
+			log_warn("script：【错误】 {}", str);
 			break;
 		case ScriptLogType::E_damage:
-			log_err("script:【严重错误】 {}", str);
+			log_err("script：【严重错误】 {}", str);
 			break;
 		case ScriptLogType::E_compile:
-			log_err("script:【编译错误】 {}", str);
+			log_err("script：【编译错误】 {}", str);
 			break;
 		default:
 			assert(0);
 			break;
 		}
 	}
-	struct Token
-	{
-		enum Type
-		{
-			NORMAL,
-			STRING,
-			LBRACE,	// 括号类
-			RBRACE,
-		};
-		Token() :
-			_type{ Type::NORMAL }
-		{}
-		Token(Type type, std::string_view str) :
-			_type{ type },
-			_str{ std::string{str} }
-		{}
-		Type _type;
-		std::string _str;
-	};
+	
 
 	ScriptBlock ScriptSystem::Compile(std::string_view src)
 	{
@@ -66,11 +52,14 @@ namespace dl
 		script_print(ScriptLogType::E_debug, fmt::format("源：\n{}", src));
 
 		ScriptBlock ret;
+		ret._name = src;
+		ret._varSpaceIteral._index = SCRIPT_INDEX_VS_NAG_1;
+
 		std::vector<ScriptSegment>& vec_seg = ret._allSeg;
 
 		std::size_t beg = 0;
 		std::size_t end = 0;
-		std::vector<Token> vec_token;
+		std::vector<ScriptToken> vec_token;
 
 		// 括号层级
 		size_t level_brace = 0;
@@ -92,7 +81,7 @@ namespace dl
 #endif
 			};
 		// 构造word
-		auto fn_make_word = [&](Token::Type type) {
+		auto fn_make_word = [&](ScriptToken::Type type) {
 			std::string_view word = fn_string();
 			if (!word.empty())
 			{
@@ -122,105 +111,86 @@ namespace dl
 			size_t i = 0;
 			std::vector<ScriptExprToken> vec_mid;
 
-			for (Token& token : vec_token)
+			// token 转 表达式
+			for (ScriptToken& token : vec_token)
 			{
-				ScriptExprToken expr = MakeExprToken(token._str, ret);
+				ScriptExprToken expr = MakeExprToken(ret, token);
 				vec_mid.push_back(expr);
-				//script_print(ScriptLogType::E_debug, fmt::format("{}: {}", (int)token._type, token._str));
-				//if (i == 0)
-				//{
-				//	if (token._str == "if")
-				//	{
-				//	}
-				//	else
-				//	{// 变量
-
-				//	}
-				//}
-				//seg._expr._allVar.push_back(token.)
 			}
 			vec_token.clear();
 
 			// 4、转为后缀表达式
+
+			// 初始化：创建一个空栈用于存放运算符，以及一个空列表或向量用于存放最终的后缀表达式。
 			std::vector<ScriptExprToken>& vec_out = seg._expr._allToken;
 			std::stack<ScriptExprToken> s;
+			// 遍历中缀表达式：从左到右遍历中缀表达式的每一个元素。
 			for (ScriptExprToken& expr : vec_mid)
 			{
-				// 从左到右扫描中缀表达式的每个字符。如果遇到操作数（如数字），则直接将其输出。
+				// 如果当前元素是操作数（如数字、变量等非运算符），直接将其添加到后缀表达式的列表中。
 				if (expr._type != ScriptExprTokenType::ESET_operator)
 				{
 					vec_out.push_back(expr);
 				}
+				else if (s.empty())
+				{// 如果栈为空或者当前运算符的优先级高于栈顶运算符，将当前运算符压入栈中。
+					s.push(expr);
+				}
 				else
 				{
-					/*如果遇到操作符，根据其优先级进行处理：
-						如果栈为空或该操作符的优先级高于栈顶的操作符，直接将其压入栈中。
-						如果该操作符的优先级低于栈顶的操作符，则将栈顶的操作符弹出并输出，直到栈顶的操作符优先级小于或等于当前操作符。
-						然后将当前操作符压入栈中。*/
-					if (s.empty())
-					{
-						s.push(expr);
-						continue;;
-					}
 					ScriptExprToken& expr_top = s.top();
-					if (GetOperatorPriority(expr._str) < GetOperatorPriority(expr_top._str))
+					int p_new = GetOperatorPriority(expr._str);
+					int p_top = GetOperatorPriority(expr_top._str);
+
+					if (p_new < p_top)
 					{
 						s.push(expr);
-						break;
 					}
-					while (true)
+					else if (p_new == p_top)
 					{
 						vec_out.push_back(expr_top);
 						s.pop();
-						
-						if(s.empty())
-							break;
-						ScriptExprToken& expr_top = s.top();
-						if (GetOperatorPriority(expr_top._str) >= GetOperatorPriority(expr._str))
+						s.push(expr);
+					}
+					else
+					{
+						while (true)
 						{
-							break;
+							vec_out.push_back(expr_top);
+							s.pop();
+
+							if (s.empty())
+								break;
+							ScriptExprToken& expr_top = s.top();
+							p_top = GetOperatorPriority(expr_top._str);
+							if (p_top > p_new)
+								break;
 						}
-					} 
-					vec_out.push_back(expr);
+						s.push(expr);
+					}
 				}
 			}
+			// 处理剩余栈内运算符：
+			// 遍历结束后，如果栈中还有剩余的运算符，将它们全部弹出并追加到后缀表达式的末尾。
+			// 这是因为这些运算符没有遇到更低优先级的运算符，按照运算符的顺序应该在表达式的最后。
 			while (!s.empty())
 			{
 				vec_out.push_back(s.top());
 				s.pop();
 			}
+
+			/*注意事项：
+				需要定义一个函数来确定每个运算符的优先级。
+				空格和括号在实际处理时可能需要特殊考虑，尤其是处理括号时，遇到左括号直接入栈，遇到右括号则弹出栈顶运算符直到遇到左括号对应的符号。
+				对于一元运算符，如负号 - 作为负数标志或逻辑非 !，需要特别处理规则，确保正确识别其作用。*/
+
+			// 打印
+			script_print(ScriptLogType::E_debug, "中缀表达式为：");
+			for (ScriptExprToken& expr : vec_out)
+			{
+				script_print(ScriptLogType::E_debug, expr._str);
+			}
 			int x = 3;
-			
-
-			// 首token
-			//std::string_view t0 = vec_token[0]._str;
-			//size_t num_token = vec_token.size();
-			//if (t0.empty())
-			//{
-			//	script_print(ScriptLogType::E_compile, fmt::format("首字为空！"));
-			//	return;
-			//}
-			//bool is_keyword = g_script->IsKeyword(t0);
-			//if (is_keyword)
-			//{
-
-			//}
-			//else
-			//{
-			//	if (num_token > 2)
-			//	{
-			//		std::string_view t1 = vec_token[1]._str;
-			//		std::string_view t2 = vec_token[2]._str;
-			//		seg._type = ScriptSegmentType::E_expr;
-			//		seg._expr._allToken.resize(3);
-			//		seg._expr._allToken[0] = MakeExprToken(t0, ret);
-			//		seg._expr._allToken[1] = MakeExprToken(t2, ret);
-			//		//if(g_script->IsVariable(t0))
-			//		seg._expr._allToken[2] = MakeExprToken(t1, ret);
-			//	}
-			//}
-			//
-			//vec_token.clear();
 			};
 
 		while (true)
@@ -246,7 +216,7 @@ namespace dl
 			{// 普通字符则继续，
 				if (ch == ' ' || ch == '\t' || ch == '\n')
 				{
-					fn_make_word(Token::Type::NORMAL);
+					fn_make_word(ScriptToken::Type::NORMAL);
 					if (ch == '\n' && level_brace == 0)
 					{
 						fn_segment(); // 解析代码段
@@ -262,12 +232,12 @@ namespace dl
 				}
 				else if (ch == '(' || ch == '{' || ch == '[')
 				{
-					fn_make_word(Token::Type::LBRACE);
+					fn_make_word(ScriptToken::Type::LBRACE);
 					++level_brace;
 				}
 				else if (ch == ')' || ch == '}' || ch == ']')
 				{
-					fn_make_word(Token::Type::RBRACE);
+					fn_make_word(ScriptToken::Type::RBRACE);
 					if (level_brace == 0)
 					{
 						script_print(ScriptLogType::E_compile, fmt::format("括号数量不匹配，右括号数量过多！"));
@@ -291,7 +261,7 @@ namespace dl
 			{
 				if (ch == '\'' || ch == '\"')
 				{
-					fn_make_word(Token::Type::STRING);
+					fn_make_word(ScriptToken::Type::STRING);
 
 					++end;
 					beg = end;
@@ -307,7 +277,7 @@ namespace dl
 
 			if (end >= src.size())
 			{
-				fn_make_word(Token::Type::NORMAL);
+				fn_make_word(ScriptToken::Type::NORMAL);
 				if(!vec_token.empty())
 					fn_segment();
 				break;
@@ -360,6 +330,13 @@ namespace dl
 		return true;
 	}
 
+	bool ScriptSystem::IsGlobalVariable(std::string_view str)
+	{
+		return str.size() > 2
+			&& str[0] == 'g'
+			&& str[1] == '_';
+	}
+
 	dl::ScriptExprTokenType ScriptSystem::GetTokenType(std::string_view str)
 	{
 		if (IsOperator(str))
@@ -370,22 +347,22 @@ namespace dl
 			return ScriptExprTokenType::ESET_literal;
 	}
 
-	dl::ScriptExprToken ScriptSystem::MakeExprToken(std::string_view str, ScriptBlock& block)
+	dl::ScriptExprToken ScriptSystem::MakeExprToken(ScriptBlock& block, const ScriptToken& token)
 	{
 		ScriptExprToken ret;
-		ret._type = GetTokenType(str);
+		ret._type = GetTokenType(token._str);
 		switch (ret._type)
 		{
 		case dl::ScriptExprTokenType::ESET_variable:
-			ret._str = str;
+			ret._str = token._str;
 			break;
 		case dl::ScriptExprTokenType::ESET_literal:
-			ret._str = str;
-			ret._value = {};//block String2Literal(str);
+			ret._str = token._str;
+			ret._value = MakeLiteral(block, token);
 			break;
 		case dl::ScriptExprTokenType::ESET_operator:
-			ret._str = str;
-			ret._value = String2Operator(str);
+			ret._str = token._str;
+			ret._value.FromOperator(String2Operator(token._str));
 			break;
 		default:
 			break;
@@ -393,12 +370,32 @@ namespace dl
 		return ret;
 	}
 
-	dl::ScriptVar ScriptSystem::MakeLiteral(std::string_view str)
+	ScriptVar ScriptSystem::MakeLiteral(ScriptBlock& block, const ScriptToken& token)
 	{
-		return {};
+		ScriptVar ret;
+		if (token._type == ScriptToken::STRING)
+			ret = block._varSpaceIteral.AddString(token._str);
+		else
+		{// 字面量类型有限 数字、字符串、表
+			StringType type = String::GetType(token._str);
+			switch (type)
+			{
+			case StringType::NORMAL:
+				assert(0);
+			case StringType::INTGER:
+				ret.FromInt(std::stoi(token._str));
+				break;
+			case StringType::FLOAT:
+				ret.FromFloat(std::stof(token._str));
+				break;
+			default:
+				assert(0);
+			}
+		}
+		return ret;
 	}
 
-	dl::ScriptOperator ScriptSystem::String2Operator(std::string_view str)
+	ScriptOperator ScriptSystem::String2Operator(std::string_view str)
 	{
 		if (str == "=")
 			return ScriptOperator::E_assign;
@@ -415,20 +412,56 @@ namespace dl
 
 	dl::ScriptVar ScriptSystem::OpAdd(const ScriptVar& v0, const ScriptVar& v1)
 	{
+		ScriptVar ret;
 		if (v0._type == ScriptVarType::E_int)
 		{
 			ScriptInt vv0 = v0.ToInt();
 			if (v1._type == ScriptVarType::E_int)
 			{
 				ScriptInt vv1 = v1.ToInt();
-				return vv0 + vv1;
+				ret.FromInt(vv0 + vv1);
+			}
+		}
+		return ret;
+	}
+
+	void ScriptSystem::OpAssign(ScriptVar& v0, const ScriptVar& v1)
+	{
+		if (v0._type == ScriptVarType::E_null)
+		{
+			v0 = v1;
+		}
+		else if (v0._type == ScriptVarType::E_int)
+		{
+			if (v1._type == ScriptVarType::E_int)
+			{
+				ScriptInt vv1 = v1.ToInt();
+				v0.FromInt(vv1);
+			}
+			else if (v1._type == ScriptVarType::E_float)
+			{
+				ScriptFloat vv1 = v1.ToFloat();
+				v0.FromInt((ScriptInt)vv1);
+			}
+		}
+		else if (v0._type == ScriptVarType::E_float)
+		{
+			if (v1._type == ScriptVarType::E_int)
+			{
+				ScriptInt vv1 = v1.ToInt();
+				v0.FromFloat((ScriptFloat)vv1);
+			}
+			else if (v1._type == ScriptVarType::E_float)
+			{
+				ScriptFloat vv1 = v1.ToFloat();
+				v0.FromFloat(vv1);
 			}
 		}
 	}
 
-	int ex_script_print(ScriptParam param)
+	int ex_script_print(ScriptVM& vm, ScriptParam param)
 	{
-		script_print(ScriptLogType::E_info, dl::to_string(param[0]));
+		script_print(ScriptLogType::E_print, vm.Variable2String(param[0]));
 		return 0;
 	}
 
@@ -454,6 +487,8 @@ namespace dl
 		_allOperator["/"] = 10;
 		_allOperator["="] = 20;
 
+		_varSpaceGlobal._index = 0;
+
 		RegisterFunction("print", ex_script_print);
 	}
 
@@ -461,12 +496,16 @@ namespace dl
 	{
 		script_print(ScriptLogType::E_info, fmt::format("开始执行代码块：{}", block._name));
 		
+		// 记录代码块
 		_block = &block;
 
 		size_t cur = 0;
 		while (cur < block._allSeg.size())
 		{
 			const ScriptSegment& seg = block._allSeg[cur];
+			ScriptVarSpace* var_space = new ScriptVarSpace;
+			var_space->_index = _allVarSpace.size();
+			_allVarSpace.push_back(var_space);
 			switch (seg._type)
 			{
 			case ScriptSegmentType::E_expr:
@@ -486,35 +525,27 @@ namespace dl
 				script_print(ScriptLogType::E_damage, fmt::format("未知代码段类型：{}行，{}", seg._lineNumber, (int)seg._type));
 				return;
 			} 
+			delete _allVarSpace.back();
+			_allVarSpace.pop_back();
 			++cur;
 		}
+		// 变量空间出栈
 		_block = nullptr;
 		script_print(ScriptLogType::E_info, fmt::format("完成执行代码块：{}", block._name));
 	}
 
-	/*switch (seg._expr._op)
+	ScriptVM::ScriptVM()
 	{
-	case ScriptExprOperator::E_add:
-		break;
-	case ScriptExprOperator::E_sub:
-		break;
-	case ScriptExprOperator::E_mul:
-		break;
-	case ScriptExprOperator::E_div:
-		break;
-	default:
-		script_print(ScriptLogType::E_compile, fmt::format("未知操作符：{}", block._name));
-		break;
-	}*/
+		g_script->CopyVariableToVm(*this);
+		_allVarSpace.push_back(&_varSpaceGlobal);
+		_param.resize(16);
+	}
+
 	void ScriptVM::_exec_expr(const ScriptExpr& expr)
 	{
-		const std::vector<ScriptExprToken>& vec_token = expr._allToken;
-		std::vector<ScriptIndex> stack_var;
-		ScriptExprToken var_ret;
-
-		auto fn_get_stack = [&](size_t i) {
-			return stack_var[i] == SCRIPT_INDEX_NAG_1 ? var_ret : vec_token[stack_var[i]];
-			};
+		_expr = &expr;
+		_stackVar.clear();
+		const std::vector<ScriptExprToken>& vec_token = _expr->_allToken;
 
 		for (size_t i = 0; i < vec_token.size(); ++i)
 		{
@@ -525,10 +556,10 @@ namespace dl
 				switch (op)
 				{
 				case ScriptOperator::E_assign:
-					var_ret = _op_assign(vec_token, stack_var);
+					_op_assign();
 					break;
 				case ScriptOperator::E_add:
-					var_ret = _op_add(vec_token, stack_var);
+					_op_add();
 					break;
 				case ScriptOperator::E_sub:
 					//break;
@@ -543,105 +574,122 @@ namespace dl
 			}
 			else
 			{
-				stack_var.push_back((ScriptIndex)i);
+				_stackVar.push_back((ScriptIndex)i);
 			}
 		}
 		// 剩余栈处理
-		if (stack_var.size() == 0)
+		if (_stackVar.size() == 0)
 			;
-		if (stack_var.size() == 2)
+		if (_stackVar.size() == 1)
+			;
+		else if (_stackVar.size() == 2)
 		{
-			const ScriptExprToken& t0 = fn_get_stack(0);
-			const ScriptExprToken& t1 = fn_get_stack(1);
-			ScriptVar var0 = _get_variable(t0);
-			ScriptVar var1 = _get_variable(t1);
-			ScriptFunction func = var0.ToFunction();
-			func(var1.ToVector());
+			ScriptVar& var0 = _get_stack_var(0);
+			ScriptVar& var1 = _get_stack_var(1);
+			_stack_pop(2);
+			ScriptFunction func = GetVariableFunction(var0);
+			_param[0] = var1;
+			func(*this, _param);
 		}
 		else
 			assert(0);
 		int a = 3;
 	}
 
-	ScriptExprToken ScriptVM::_op_add(const std::vector<ScriptExprToken>& vec_token, std::vector<ScriptIndex>& stack_var)
+	const ScriptExprToken& ScriptVM::_get_stack_expr_token(size_t i)
 	{
-		if (stack_var.size() < 2)
+		if(i >= _stackVar.size())
 		{
-			script_print(ScriptLogType::E_damage, fmt::format("操作数量不匹配：add，{}", 2));
-			return {};
+			script_print(ScriptLogType::E_damage, "stack越界！");
+			return _return;
 		}
-		ScriptIndex v0 = stack_var.back();
-		stack_var.pop_back();
-		ScriptIndex v1 = stack_var.back();
-		stack_var.pop_back();
-
-		const ScriptExprToken& var0 = vec_token[v1];
-		const ScriptExprToken& var1 = vec_token[v0];
-
-		if (var0._type != ScriptExprTokenType::ESET_literal
-			&& var0._type != ScriptExprTokenType::ESET_variable)
-			goto error;
-		if (var1._type != ScriptExprTokenType::ESET_literal
-			&& var1._type != ScriptExprTokenType::ESET_variable)
-			goto error;
-
-		{
-			ScriptExprToken ret;
-			stack_var.push_back(SCRIPT_INDEX_NAG_1);
-			ret._type = ScriptExprTokenType::ESET_variable;
-			ret._value = g_script->OpAdd(var0._value, var1._value);
-			return ret;
-		}
-	error:
-		script_print(ScriptLogType::E_damage, 
-			fmt::format("不能执行操作：add，{}, {}", var0.GetTypeString(), var1.GetTypeString()));
-		return {};
+		if (_stackVar[i] == SCRIPT_INDEX_NAG_1)
+			return _return;
+		else
+			return _expr->_allToken[_stackVar[i]];
 	}
 
-	ScriptExprToken ScriptVM::_op_assign(const std::vector<ScriptExprToken>& vec_token, std::vector<ScriptIndex>& stack_var)
+	const ScriptExprToken& ScriptVM::_get_stack_expr_token_top(size_t i)
 	{
-		if (stack_var.size() < 2)
-		{
-			script_print(ScriptLogType::E_damage, fmt::format("操作数量不匹配：assign，{}", 2));
-			return {};
-		}
-		ScriptIndex v1 = stack_var.back();
-		stack_var.pop_back();
-		ScriptIndex v0 = stack_var.back();
-		stack_var.pop_back();
+		i = _stackVar.size() - i - 1;
+		return _get_stack_expr_token(i);
+	}
 
-		const ScriptExprToken& t0 = vec_token[v0];
-		const ScriptExprToken& t1 = vec_token[v1];
+	dl::ScriptVar& ScriptVM::_get_stack_var(size_t i)
+	{
+		return _get_variable(_get_stack_expr_token(i));
+	}
 
-		if (t0._type != ScriptExprTokenType::ESET_variable)
+
+	dl::ScriptVar& ScriptVM::_get_stack_var_top(size_t i)
+	{
+		i = _stackVar.size() - i - 1;
+		return _get_stack_var(i);
+	}
+
+	void ScriptVM::_stack_pop(size_t i)
+	{
+		i = _stackVar.size() - i;
+		if (i > _stackVar.size())
 		{
-			goto error;
+			script_print(ScriptLogType::E_damage, "stack数量不足！");
+			return;
 		}
+		_stackVar.resize(i);
+	}
+
+	void ScriptVM::_op_add()
+	{
+		ScriptVar& var0 = _get_stack_var_top(1);
+		ScriptVar& var1 = _get_stack_var_top(0);
+		_stack_pop(2);
+
+		_stackVar.push_back(SCRIPT_INDEX_NAG_1);
+		_return._type = ScriptExprTokenType::ESET_variable;
+		_return._value = g_script->OpAdd(var0, var1);
+		_return._str = {};
+	}
+
+	void ScriptVM::_op_assign()
+	{
+		const ScriptExprToken& t0 = _get_stack_expr_token_top(1);
+		ScriptVar& var0 = _get_stack_var_top(1);
+		ScriptVar& var1 = _get_stack_var_top(0);
+		_stack_pop(2);
+
+		g_script->OpAssign(var0, var1);
 		
-		{
-			ScriptVar var0 = _get_variable(t0);
-			ScriptVar var1 = _get_variable(t1);
-			var0 = var1;
-			return t0;
-		}
-	error:
-		script_print(ScriptLogType::E_damage,
-			fmt::format("不能执行操作：assign，{}, {}", t0.GetTypeString(), t1.GetTypeString()));
-		return {};
+		_stackVar.push_back(SCRIPT_INDEX_NAG_1);
+		_return._type = ScriptExprTokenType::ESET_variable;
+		_return._value = var0;
+		_return._str = t0._str;
 	}
 
-	dl::ScriptVar ScriptVM::_get_variable(const ScriptExprToken& t)
+	ScriptVar& ScriptVM::_get_variable(const ScriptExprToken& t)
 	{
 		if (t._type == ScriptExprTokenType::ESET_literal)
 		{// 字面量
-			return t._value;
+			static ScriptVar ret;
+			ret = t._value;
+			return ret;
 		}
-
+		// 空名变量视为返回值
+		if (t._str.empty())
+		{
+			return _return._value;
+		}
 		auto iter = _allVar.find(t._str);
 		if (iter == _allVar.end())
 		{
 			// 新建
 			ScriptVar& var = _allVar[t._str];
+			if (g_script->IsGlobalVariable(t._str))
+				var._indexVarSpace = 0;
+			else
+			{
+				assert(_allVarSpace.size() > 1);
+				var._indexVarSpace = _allVarSpace.size() - 1;
+			}
 			return var;
 		}
 		return _allVar[t._str];
@@ -659,6 +707,55 @@ namespace dl
 		//		var0.
 		//	}
 		//}
+	}
+
+	dl::ScriptFunction ScriptVM::GetVariableFunction(ScriptVar var)
+	{
+		if(var._indexVarSpace == SCRIPT_INDEX_VS_NAG_1)
+			return _block->_varSpaceIteral._vecFunction[var._value];
+		if (var._indexVarSpace >= _allVarSpace.size())
+		{
+			script_print(ScriptLogType::E_damage, "变量错误！");
+			return {};
+		}
+		return _allVarSpace[var._indexVarSpace]->_vecFunction[var._value];
+	}
+
+	dl::ScriptString ScriptVM::GetVariableString(ScriptVar var)
+	{
+		if (var._indexVarSpace == SCRIPT_INDEX_VS_NAG_1)
+			return _block->_varSpaceIteral._vecString[var._value];
+		if (var._indexVarSpace >= _allVarSpace.size())
+		{
+			script_print(ScriptLogType::E_damage, "变量错误！");
+			return {};
+		}
+		return _allVarSpace[var._indexVarSpace]->_vecString[var._value];
+	}
+
+	std::string ScriptVM::Variable2String(const ScriptVar& var)
+	{
+		switch (var.GetType())
+		{
+		case ScriptVarType::E_null:
+			return "null";
+		case ScriptVarType::E_int:
+			return std::to_string(var.ToInt());
+		case ScriptVarType::E_float:
+			return std::to_string(var.ToFloat());
+		case ScriptVarType::E_string:
+			return GetVariableString(var);
+		case ScriptVarType::E_class:
+		case ScriptVarType::E_vector:
+		case ScriptVarType::E_table:
+		case ScriptVarType::E_function:
+		case ScriptVarType::E_userdata:
+		case ScriptVarType::E_operator:
+		case ScriptVarType::E_max:
+		default:
+			break;
+		}
+		assert(0);
 	}
 
 	std::string_view ScriptVar::GetTypeString() const
@@ -693,28 +790,6 @@ namespace dl
 		}
 	}
 
-	std::string to_string(const ScriptVar& var)
-	{
-		switch (var.GetType())
-		{
-		case ScriptVarType::E_null:
-			return "null";
-		case ScriptVarType::E_int:
-			return std::to_string(var.ToInt());
-		case ScriptVarType::E_float:
-			return std::to_string(var.ToFloat());
-		case ScriptVarType::E_string:
-		case ScriptVarType::E_class:
-		case ScriptVarType::E_vector:
-		case ScriptVarType::E_table:
-		case ScriptVarType::E_function:
-		case ScriptVarType::E_userdata:
-		case ScriptVarType::E_operator:
-		case ScriptVarType::E_max:
-		default:
-			break;
-		}
-		assert(0);
-	}
+	
 
 }
