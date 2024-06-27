@@ -25,7 +25,14 @@ namespace dl
 	using ScriptIndex = uint32_t;
 	using ScriptInt = int64_t;
 	using ScriptFloat = double;
-	using ScriptString = std::string;
+	using ScriptString = std::string; 
+	
+	struct ScriptVar;
+
+	using ScriptVector = std::vector<ScriptVar>;
+	using ScriptTable = std::unordered_map<std::string, ScriptVar>;
+	using ScriptParam = const ScriptVector&;
+	using ScriptFunction = std::function<int(ScriptParam)>;
 
 	constexpr ScriptIndex SCRIPT_INDEX_NAG_1 = (ScriptIndex)-1;
 
@@ -78,6 +85,12 @@ namespace dl
 			_type = ScriptVarType::E_operator;
 			*(ScriptOperator*)&_value = *(ScriptOperator*)&v;
 		}
+		ScriptVar(ScriptFunction v)
+		{
+			_type = ScriptVarType::E_function;
+			*(ScriptFunction*)&_value = *(ScriptFunction*)&v;
+		}
+
 
 		ScriptInt ToInt() const
 		{
@@ -94,17 +107,25 @@ namespace dl
 			assert(_type == ScriptVarType::E_operator);
 			return *(ScriptOperator*)&_value;
 		}
-
+		ScriptFunction ToFunction() const
+		{
+			assert(_type == ScriptVarType::E_function);
+			return *(ScriptFunction*)&_value;
+		}
+		ScriptVector ToVector() const
+		{
+			assert(_type == ScriptVarType::E_vector);
+			return *(ScriptVector*)&_value;
+		}
+		ScriptVarType GetType() const { return _type; }
 		std::string_view GetTypeString() const;
 	public:
 		ScriptVarType _type;
 		uint8_t _indexVarSpace;	// 所在变量空间
 		uint64_t _value;		// 基础类型直接存储
 	};
-	
-	using ScriptVector = std::vector<ScriptVar>;
-	using ScriptTable = std::unordered_map<std::string, ScriptVar>;
-	using ScriptFunction = std::function<int(ScriptVector)>;
+
+	std::string to_string(const ScriptVar& var);
 
 	enum class ScriptExprTokenType
 	{
@@ -220,6 +241,7 @@ namespace dl
 	//! 虚拟机
 	class ScriptVM
 	{
+		friend class ScriptSystem;
 	public:
 		void Execute(const ScriptBlock& block);
 	private:
@@ -233,8 +255,8 @@ namespace dl
 
 		void _exec_expr(const ScriptExpr& expr);
 
-		ScriptVar _op_add(const std::vector<ScriptExprToken>& vec_var, std::stack<ScriptIndex>& stack_var);
-		ScriptVar _op_assign(const std::vector<ScriptExprToken>& vec_var, std::stack<ScriptIndex>& stack_var);
+		ScriptExprToken _op_add(const std::vector<ScriptExprToken>& vec_var, std::vector<ScriptIndex>& stack_var);
+		ScriptExprToken _op_assign(const std::vector<ScriptExprToken>& vec_var, std::vector<ScriptIndex>& stack_var);
 
 		// 获取（新建）变量
 		ScriptVar _get_variable(const ScriptExprToken& var0);
@@ -246,8 +268,10 @@ namespace dl
 	public:
 		ScriptBlock Compile(std::string_view src);
 
-		//! 
+		//! 是否操作符
 		bool IsOperator(std::string_view str);
+		//! 
+		int GetOperatorPriority(std::string_view str);
 
 		//! 是否关键字
 		bool IsKeyword(std::string_view str);
@@ -266,6 +290,18 @@ namespace dl
 		//! 生成字面量
 		ScriptVar MakeLiteral(std::string_view str);
 
+		//! 注册函数
+		void RegisterFunction(std::string_view name, ScriptFunction func)
+		{
+			auto func1 = func;
+			ScriptVar var{ func };
+			_allVar[std::string{ name }] = var;
+		}
+		void CopyVariableToVm(ScriptVM& vm)
+		{
+			vm._allVar = _allVar;
+		}
+
 		bool CheckToken(ScriptExprTokenType type);
 
 		//! 字符串转操作符变量
@@ -278,10 +314,13 @@ namespace dl
 		ScriptSystem();
 	private:
 		// 关键字
-		std::unordered_map<std::string, int> _allKeyword;
-		std::unordered_map<std::string, int> _allOperator;
+		std::unordered_map<std::string_view, int> _allKeyword;
+		// 操作符、优先级（越小越优先）
+		std::unordered_map<std::string_view, int> _allOperator;
 		// 变量空间池
 		std::list<ScriptVarSpace*> _listVarSpaceFree;
+		// 内置变量
+		std::unordered_map<std::string, ScriptVar> _allVar;
 	};
 
 	extern ScriptSystem* g_script;
