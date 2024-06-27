@@ -16,7 +16,7 @@ set(DL_VULKAN_DIR D:/VulkanSDK/1.3.268.0)
 #set(DL_VULKAN_DIR D:/VulkanSDK/1.3.250.0)
 message("------------------dl option------------------")
 # 设为true禁用绘图
-if(false)
+if(true)
     set(DL_DISABLE_RENDER true)
     set(DL_DISABLE_AUDIO true)
     set(DL_DISABLE_OPENSSL false)
