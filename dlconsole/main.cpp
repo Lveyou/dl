@@ -52,7 +52,8 @@ a = 1
 b = 2
 print a + b
 c = 3
-print a + b + c
+print a + b * c
+print(a+b)*c
 	)");
 
 	ScriptVM vm;

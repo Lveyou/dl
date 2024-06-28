@@ -123,6 +123,7 @@ namespace dl
 			STRING,
 			LBRACE,	// 括号类
 			RBRACE,
+			OPERATOR,// 操作符
 		};
 		ScriptToken() :
 			_type{ Type::NORMAL }
@@ -131,9 +132,13 @@ namespace dl
 			_type{ type },
 			_str{ std::string{str} }
 		{}
+
 		Type _type;
 		std::string _str;
 	};
+
+	std::string_view to_string(ScriptToken::Type type);
+
 	//! 表达式token类型
 	enum class ScriptExprTokenType
 	{
@@ -294,7 +299,7 @@ namespace dl
 
 		void _stack_pop(size_t i);
 
-		void _op_add();
+		void _op_arithmetic(ScriptOperator op);
 		void _op_assign();
 
 		// 获取（新建）变量，新建则在当前变量空间初始化
@@ -314,7 +319,10 @@ namespace dl
 
 		//! 是否操作符
 		bool IsOperator(std::string_view str);
-		//! 
+		//! 是否可能为操作符内容（变量名不可能出现）
+		bool IsMaybeOperator(char ch);
+
+		//! 返回操作符优先级，越大越优先
 		int GetOperatorPriority(std::string_view str);
 
 		//! 是否关键字
@@ -351,7 +359,7 @@ namespace dl
 		ScriptOperator String2Operator(std::string_view str);
 
 		//------------------------------------基础运算（不考虑变量）-----------------------
-		ScriptVar OpAdd(const ScriptVar& v0, const ScriptVar& v1);
+		ScriptVar OpArithmetic(ScriptOperator op, const ScriptVar& v0, const ScriptVar& v1);
 		void OpAssign(ScriptVar& v0, const ScriptVar& v1);
 
 		ScriptSystem();

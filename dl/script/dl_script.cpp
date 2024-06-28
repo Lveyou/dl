@@ -69,6 +69,7 @@ namespace dl
 			FREE,// 空闲
 			NORMAL,// 单词匹配
 			STRING,// 字符串
+			SYMBOL,// 符号
 		};
 		State state = State::FREE;
 
@@ -91,8 +92,6 @@ namespace dl
 			};
 		// 一段完成
 		auto fn_segment = [&]() {
-			script_print(ScriptLogType::E_debug, fmt::format("代码段完成，词数量 {}", vec_token.size()));
-
 			if (vec_token.empty())
 			{
 				log_warn("空代码段！");
@@ -142,7 +141,7 @@ namespace dl
 					int p_new = GetOperatorPriority(expr._str);
 					int p_top = GetOperatorPriority(expr_top._str);
 
-					if (p_new < p_top)
+					if (p_new > p_top)
 					{
 						s.push(expr);
 					}
@@ -163,7 +162,7 @@ namespace dl
 								break;
 							ScriptExprToken& expr_top = s.top();
 							p_top = GetOperatorPriority(expr_top._str);
-							if (p_top > p_new)
+							if (p_top >= p_new)
 								break;
 						}
 						s.push(expr);
@@ -186,11 +185,19 @@ namespace dl
 
 			// 打印
 			script_print(ScriptLogType::E_debug, "中缀表达式为：");
+			std::string str;
 			for (ScriptExprToken& expr : vec_out)
 			{
-				script_print(ScriptLogType::E_debug, expr._str);
+				str += expr._str;
+				str += ' ';
 			}
-			int x = 3;
+			if (!str.empty())
+				str.pop_back();
+			script_print(ScriptLogType::E_debug, str);
+
+
+			script_print(ScriptLogType::E_debug, 
+				fmt::format("代码段完成，词数量 {}", vec_token.size()));
 			};
 
 		while (true)
@@ -232,7 +239,12 @@ namespace dl
 				}
 				else if (ch == '(' || ch == '{' || ch == '[')
 				{
+					fn_make_word(ScriptToken::Type::NORMAL);
+					beg = end;
+					++end;
 					fn_make_word(ScriptToken::Type::LBRACE);
+					beg = end;
+					++end;
 					++level_brace;
 				}
 				else if (ch == ')' || ch == '}' || ch == ']')
@@ -253,6 +265,11 @@ namespace dl
 						++end;
 					--level_brace;
 				}
+				else if (g_script->IsMaybeOperator(ch))
+				{
+					state = State::SYMBOL;
+					++end;
+				}
 				else
 					++end;
 			}
@@ -269,6 +286,24 @@ namespace dl
 				}
 				else
 					++end;
+			}
+			break;
+			case State::SYMBOL:
+			{
+				std::string_view word{ src.data() + beg, src.data() + end };
+				bool valid = g_script->IsOperator(word);
+				if (!valid)
+				{
+					script_print(ScriptLogType::E_compile, 
+						fmt::format("不是合法的操作符：{}", word));
+					return {};
+				}
+				script_print(ScriptLogType::E_debug, fmt::format("匹配到token{}：[{}]",
+					(int)ScriptToken::Type::OPERATOR, word));
+				vec_token.push_back({ ScriptToken::Type::OPERATOR, word });
+				++end;
+				beg = end;
+				state = State::NORMAL;
 			}
 			break;
 			default:
@@ -292,6 +327,17 @@ namespace dl
 	bool ScriptSystem::IsOperator(std::string_view str)
 	{
 		return _allOperator.contains(str);
+	}
+
+	bool ScriptSystem::IsMaybeOperator(char ch)
+	{
+		return (ch == '!')
+			|| (ch >= 35 && ch <= 47)
+			|| (ch == ':')
+			|| (ch >= 60 && ch <= 64)
+			|| (ch >= 91 && ch <= 94)
+			|| (ch == '|')
+			|| (ch == '~');
 	}
 
 	int ScriptSystem::GetOperatorPriority(std::string_view str)
@@ -410,7 +456,7 @@ namespace dl
 		return {};
 	}
 
-	dl::ScriptVar ScriptSystem::OpAdd(const ScriptVar& v0, const ScriptVar& v1)
+	dl::ScriptVar ScriptSystem::OpArithmetic(ScriptOperator op, const ScriptVar& v0, const ScriptVar& v1)
 	{
 		ScriptVar ret;
 		if (v0._type == ScriptVarType::E_int)
@@ -419,7 +465,26 @@ namespace dl
 			if (v1._type == ScriptVarType::E_int)
 			{
 				ScriptInt vv1 = v1.ToInt();
-				ret.FromInt(vv0 + vv1);
+				ScriptInt vv_ret;
+				switch (op)
+				{
+				case dl::ScriptOperator::E_add:
+					vv_ret = vv0 + vv1;
+					break;
+				case dl::ScriptOperator::E_sub:
+					vv_ret = vv0 - vv1;
+					break;
+				case dl::ScriptOperator::E_mul:
+					vv_ret = vv0 * vv1;
+					break;
+				case dl::ScriptOperator::E_div:
+					vv_ret = vv0 / vv1;
+					break;
+				default:
+					assert(0);
+					break;
+				}
+				ret.FromInt(vv_ret);
 			}
 		}
 		return ret;
@@ -559,13 +624,13 @@ namespace dl
 					_op_assign();
 					break;
 				case ScriptOperator::E_add:
-					_op_add();
-					break;
 				case ScriptOperator::E_sub:
-					//break;
 				case ScriptOperator::E_mul:
-					//break;
 				case ScriptOperator::E_div:
+					_op_arithmetic(op);
+					break;
+					//break;
+					//break;
 					//break;
 				default:
 					script_print(ScriptLogType::E_damage, fmt::format("未知操作符：{}", (int)op));
@@ -638,15 +703,15 @@ namespace dl
 		_stackVar.resize(i);
 	}
 
-	void ScriptVM::_op_add()
-	{
+	void ScriptVM::_op_arithmetic(ScriptOperator op)
+{
 		ScriptVar& var0 = _get_stack_var_top(1);
 		ScriptVar& var1 = _get_stack_var_top(0);
 		_stack_pop(2);
 
 		_stackVar.push_back(SCRIPT_INDEX_NAG_1);
 		_return._type = ScriptExprTokenType::ESET_variable;
-		_return._value = g_script->OpAdd(var0, var1);
+		_return._value = g_script->OpArithmetic(op, var0, var1);
 		_return._str = {};
 	}
 
@@ -790,6 +855,23 @@ namespace dl
 		}
 	}
 
+	std::string_view to_string(ScriptToken::Type type)
+	{
+		switch (type)
+		{
+		case dl::ScriptToken::NORMAL:
+			return "普通";
+		case dl::ScriptToken::STRING:
+			return "字符串";
+		case dl::ScriptToken::LBRACE:
+			return "左括号";
+		case dl::ScriptToken::RBRACE:
+			return "右括号";
+		default:
+			break;
+		}
+		return "错误";
+	}
 	
 
 }
