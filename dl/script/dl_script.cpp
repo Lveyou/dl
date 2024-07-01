@@ -249,6 +249,12 @@ namespace dl
 				}
 				else if (ch == ')' || ch == '}' || ch == ']')
 				{
+					if (beg + 1 > end)
+					{
+						fn_make_word(ScriptToken::Type::NORMAL);
+						beg = end;
+						++end;
+					}
 					fn_make_word(ScriptToken::Type::RBRACE);
 					if (level_brace == 0)
 					{
@@ -257,9 +263,8 @@ namespace dl
 					}
 					else if (level_brace == 1)
 					{
-						fn_segment();
-						++end;
 						beg = end;
+						++end;
 					}
 					else
 						++end;
@@ -267,8 +272,13 @@ namespace dl
 				}
 				else if (g_script->IsMaybeOperator(ch))
 				{
-					state = State::SYMBOL;
+					if (beg != end)
+					{
+						fn_make_word(ScriptToken::Type::NORMAL);
+						++beg;
+					}
 					++end;
+					state = State::SYMBOL;
 				}
 				else
 					++end;
@@ -301,8 +311,8 @@ namespace dl
 				script_print(ScriptLogType::E_debug, fmt::format("匹配到token{}：[{}]",
 					(int)ScriptToken::Type::OPERATOR, word));
 				vec_token.push_back({ ScriptToken::Type::OPERATOR, word });
-				++end;
 				beg = end;
+				++end;
 				state = State::NORMAL;
 			}
 			break;

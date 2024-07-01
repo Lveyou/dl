@@ -46,13 +46,17 @@ int main()
 	//	}
 	//}
 	
+//	ScriptBlock block = g_script->Compile(R"(
+//print "hello dl!"
+//a = 1
+//b = 2
+//print a + b
+//c = 3
+//print a + b * c
+//print(a+b)*c
+//	)");
+
 	ScriptBlock block = g_script->Compile(R"(
-print "hello dl!"
-a = 1
-b = 2
-print a + b
-c = 3
-print a + b * c
 print(a+b)*c
 	)");
 
