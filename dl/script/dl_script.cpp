@@ -7,6 +7,9 @@
 
 namespace dl
 {
+	constexpr int SCRIPT_OPERATOR_PRIORITY_PARENTHESES_L = 100;
+	constexpr int SCRIPT_OPERATOR_PRIORITY_PARENTHESES_R = 101;
+
 	enum class ScriptLogType
 	{
 		E_print,	// 调用打印
@@ -143,27 +146,55 @@ namespace dl
 
 					if (p_new > p_top)
 					{
-						s.push(expr);
+						if(expr._str != ")")
+							s.push(expr);
+						else
+						{// 右小括号，出栈一直出到遇到第一个左括号
+							while (true)
+							{
+								ScriptExprToken& expr_top = s.top();
+								if (expr_top._str != "(")
+								{
+									vec_out.push_back(expr_top);
+									s.pop();
+								}
+								else
+								{
+									s.pop();
+									break;
+								}
+							}
+						}
 					}
 					else if (p_new == p_top)
 					{
-						vec_out.push_back(expr_top);
-						s.pop();
-						s.push(expr);
-					}
-					else
-					{
-						while (true)
+						if (expr._str == "(")
+							s.push(expr); // 左括号直接入栈
+						else
 						{
 							vec_out.push_back(expr_top);
 							s.pop();
+							s.push(expr);
+						}
+					}
+					else
+					{
+						if (expr_top._str != "(")
+						{
+							while (true)
+							{
+								vec_out.push_back(expr_top);
+								s.pop();
 
-							if (s.empty())
-								break;
-							ScriptExprToken& expr_top = s.top();
-							p_top = GetOperatorPriority(expr_top._str);
-							if (p_top >= p_new)
-								break;
+								if (s.empty())
+									break;
+								ScriptExprToken& expr_top = s.top();
+								if(expr_top._str == "(")
+									break;
+								p_top = GetOperatorPriority(expr_top._str);
+								if (p_top >= p_new)
+									break;
+							}
 						}
 						s.push(expr);
 					}
@@ -561,6 +592,8 @@ namespace dl
 		_allOperator["*"] = 10;
 		_allOperator["/"] = 10;
 		_allOperator["="] = 20;
+		_allOperator["("] = SCRIPT_OPERATOR_PRIORITY_PARENTHESES_L;
+		_allOperator[")"] = SCRIPT_OPERATOR_PRIORITY_PARENTHESES_R;
 
 		_varSpaceGlobal._index = 0;
 
