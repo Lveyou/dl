@@ -317,6 +317,9 @@ namespace dl
 	public:
 		ScriptBlock Compile(std::string_view src);
 
+		//! 预处理代码
+		std::string Preprocess(std::string_view src);
+
 		//! 是否操作符
 		bool IsOperator(std::string_view str);
 		//! 是否可能为操作符内容（变量名不可能出现）
