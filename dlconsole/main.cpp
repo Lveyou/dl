@@ -56,14 +56,20 @@ int main()
 //print(a+b)*c
 //	)");
 
+//	ScriptBlock block = g_script->Compile(R"(
+//a = 1
+//b = 2
+//c = 3
+//print a+b*c
+//d = 4
+//e = 5
+//print a+((b+c)*d)*e
+//	)");
+
 	ScriptBlock block = g_script->Compile(R"(
-a = 1
-b = 2
-c = 3
-print a+b*c
-d = 4
-e = 5
-print a+((b+c)*d)*e
+a = "hello"
+b = "dl"
+print a+" "+b+"!"
 	)");
 
 	ScriptVM vm;

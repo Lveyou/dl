@@ -244,6 +244,16 @@ constexpr StringType GetType(std::string_view str)
 	return has_dot ? StringType::FLOAT : StringType::INTGER;
 }
 
+inline std::string AddQuotes(std::string_view str, char quotes = '\"')
+{
+	std::string ret;
+	ret.reserve(str.size() + 2);
+	ret += quotes;
+	ret += str;
+	ret += quotes;
+	return ret;
+}
+
 /**
 * @brief 返回不能作为文件名的字符
 */

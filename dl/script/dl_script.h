@@ -37,7 +37,9 @@ namespace dl
 	using ScriptFunction = std::function<int(ScriptVM&, const ScriptParam&)>;
 
 	constexpr ScriptIndex SCRIPT_INDEX_NAG_1 = (ScriptIndex)-1;
-	constexpr ScriptIndexVS SCRIPT_INDEX_VS_NAG_1 = (ScriptIndexVS)-1;
+	constexpr ScriptIndexVS SCRIPT_INDEX_VS_0 = 0;	// 全局空间
+	constexpr ScriptIndexVS SCRIPT_INDEX_VS_NAG_1 = (ScriptIndexVS)-1;	// 返回值
+	constexpr ScriptIndexVS SCRIPT_INDEX_VS_NAG_2 = (ScriptIndexVS)-2;	// 临时变量
 
 	//! 变量类型（用户层面）
 	enum class ScriptVarType : ScriptIndex
@@ -64,6 +66,7 @@ namespace dl
 		E_mul,
 		E_div, 
 	};
+	std::string_view to_string(ScriptOperator op);
 
 	//! 变量（大小严格控制）
 	struct ScriptVar
@@ -212,7 +215,7 @@ namespace dl
 	struct ScriptSegment
 	{
 		ScriptSegmentType _type;
-		ScriptExpr _expr;
+		std::vector<ScriptExpr> _allExpr;
 		size_t _lineNumber; // 行号
 	};
 	//! 代码块
@@ -288,8 +291,11 @@ namespace dl
 		std::vector<ScriptIndex> _stackVar;
 		// 当前表达式
 		const ScriptExpr* _expr;
+		// 临时变量空间
+		ScriptVarSpace _varSpaceTemp; //todo清理
 
 		void _exec_expr(const ScriptExpr& expr);
+		void _clear_expr();
 
 		// 从 操作堆栈 访问
 		const ScriptExprToken& _get_stack_expr_token(size_t i);
@@ -362,8 +368,8 @@ namespace dl
 		ScriptOperator String2Operator(std::string_view str);
 
 		//------------------------------------基础运算（不考虑变量）-----------------------
-		ScriptVar OpArithmetic(ScriptOperator op, const ScriptVar& v0, const ScriptVar& v1);
-		void OpAssign(ScriptVar& v0, const ScriptVar& v1);
+		ScriptVar OpArithmetic(ScriptVM& vm, ScriptOperator op, const ScriptVar& v0, const ScriptVar& v1);
+		void OpAssign(ScriptVM& vm, ScriptVar& v0, const ScriptVar& v1);
 
 		ScriptSystem();
 	private:
