@@ -113,7 +113,7 @@ void Client::_thread_run(void* p)
 		Buffer& buf = c->_listSend.front();
 		MsgHead head;
 		head._magic = NETWORK_MESSAGE_TAG;
-		head._size = buf.size();
+		head._size = (uint32_t)buf.size();
 		head._check = 0;
 		head._compress = 0;
 

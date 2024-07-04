@@ -73,7 +73,7 @@ public:
 
 			FileInfo& f = all_file[File::GetRelative(iter, p._src)];
 			f._offset = s.GetPos();
-			f._size = buf.size();
+			f._size = (uint32_t)buf.size();
 			f._crc = crc;
 
 			s.Write(&buf);
@@ -87,9 +87,9 @@ public:
 		head._type = ARCHIVER_TYPE;
 		head._version = ARCHIVER_VERSION;
 		head._modeCompress = p._compressMode;
-		head._sizeFileList = s1.GetPos();
+		head._sizeFileList = (uint32_t)s1.GetPos();
 		s1.Compress(p._compressMode);
-		head._sizeFileListCompress = s1.GetPos();
+		head._sizeFileListCompress = (uint32_t)s1.GetPos();
 		head._sizeFileBlock = s.GetPos();
 
 		s.Compress(p._compressMode);

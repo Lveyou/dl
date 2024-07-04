@@ -743,7 +743,7 @@ namespace dl
 		{
 			const ScriptSegment& seg = block._allSeg[cur];
 			ScriptVarSpace* var_space = new ScriptVarSpace;
-			var_space->_index = _allVarSpace.size();
+			var_space->_index = (ScriptIndexVS)_allVarSpace.size();
 			_allVarSpace.push_back(var_space);
 
 			size_t cur_expr = 0;
@@ -941,7 +941,7 @@ namespace dl
 			else
 			{
 				assert(_allVarSpace.size() > 1);
-				var._indexVarSpace = _allVarSpace.size() - 1;
+				var._indexVarSpace = (ScriptIndexVS)_allVarSpace.size() - 1;
 			}
 			return var;
 		}
@@ -1013,6 +1013,7 @@ namespace dl
 			break;
 		}
 		assert(0);
+		return "error_variable";
 	}
 
 	std::string_view ScriptVar::GetTypeString() const
