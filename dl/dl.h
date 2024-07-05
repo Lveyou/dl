@@ -32,6 +32,7 @@
 #include <misc/dl_code_writer.h>
 
 #include <script/dl_script.h>
+#include <script/dl_script_test.h>
 
 #include <dl_ui.h>
 

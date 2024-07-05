@@ -224,8 +224,8 @@ auto find_equal(C& container)
 
 
 /**
-	* @brief 隔n个元素就插入1个分割符，首尾不会出现分割符
-	* @remarks { "1234567890", ',', 3} -> 123,456,789,0
+* @brief 隔n个元素就插入1个分割符，首尾不会出现分割符
+* @remarks { "1234567890", ',', 3} -> 123,456,789,0
 */
 template<typename T, typename V>
 T insert_per_num(const T& container, V v, size_t per_num)
@@ -252,6 +252,7 @@ T insert_per_num(const T& container, V v, size_t per_num)
 
 	return ret;
 }
+
 
 /**
 	* @brief 从后面往前，隔n个元素就插入1个值，首尾不会出现分割符

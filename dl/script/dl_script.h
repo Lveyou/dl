@@ -166,8 +166,24 @@ namespace dl
 	//! 后缀表达式
 	struct ScriptExpr
 	{
-		std::vector<ScriptExprToken> _allToken;
+		std::vector<ScriptExprToken> _allToken; 
+		size_t _lineNumber; // 行号（0开始）
+		std::string _strRaw;// 源代码，调试用
 	};
+
+	inline std::string to_string(const ScriptExpr& expr)
+	{
+		if (expr._allToken.empty())
+			return {};
+		std::string ret;
+		for (size_t i = 0; i < expr._allToken.size() - 1; ++i)
+		{
+			ret += expr._allToken[i]._str;
+			ret += ' ';
+		}
+		ret += expr._allToken[expr._allToken.size() - 1]._str;
+		return ret;
+	}
 
 	//! 变量空间
 	struct ScriptVarSpace
@@ -216,15 +232,16 @@ namespace dl
 	{
 		ScriptSegmentType _type;
 		std::vector<ScriptExpr> _allExpr;
-		size_t _lineNumber; // 行号
 	};
 	//! 代码块
 	struct ScriptBlock
 	{
 		std::vector<ScriptSegment> _allSeg;
-		std::string _name;
 		// 字面量是编译器固定的，不可修改，全局可见，所以单独处理
 		ScriptVarSpace _varSpaceIteral;
+		std::vector<std::string> _vecSource;// 不包含换行
+
+		std::string GetSource(bool line_number = true, bool header = true, bool footer = true) const;
 	};
 
 
@@ -270,6 +287,11 @@ namespace dl
 
 		// 变量转字符串
 		std::string Variable2String(const ScriptVar& var);
+		// 变量转bool
+		bool Variable2Bool(const ScriptVar& var);
+
+		// 中断执行（内部调用）
+		void Throw() { _bThrow = true; }
 
 		ScriptVM();
 	private:
@@ -293,6 +315,8 @@ namespace dl
 		const ScriptExpr* _expr;
 		// 临时变量空间
 		ScriptVarSpace _varSpaceTemp; //todo清理
+		// 出现异常
+		bool _bThrow;
 
 		void _exec_expr(const ScriptExpr& expr);
 		void _clear_expr();
@@ -323,8 +347,9 @@ namespace dl
 	public:
 		ScriptBlock Compile(std::string_view src);
 
-		//! 预处理代码
+		//! 预处理代码（行号不变）
 		std::string Preprocess(std::string_view src);
+		void PreprocessLineNumber(ScriptBlock& block, std::string_view src);
 
 		//! 是否操作符
 		bool IsOperator(std::string_view str);
