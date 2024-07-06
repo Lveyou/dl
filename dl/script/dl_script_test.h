@@ -38,6 +38,31 @@ print a+" "+b+"!"
 a = 1
 assert a == 1
 assert a == 0
+)";	
+	// 作用域
+	constexpr std::string_view SCRIPT_TEST_SCOPE = R"(
+a = 1
+{
+	b = 2
+	print a
+	print b
+	print c
+}
+{
+	c = 3
+	print a
+	print b
+	print c
+}
+print a
+print b
+print c
+)";
+	// vector
+	constexpr std::string_view SCRIPT_TEST_VECTOR = R"(
+a = 13
+vec = { 1,3, 5, 7 ,9 ,11}
+print vec
 )";
 
 	inline void TestScript(std::string_view str)
@@ -54,5 +79,7 @@ assert a == 0
 		TestScript(SCRIPT_TEST_EXPR);
 		TestScript(SCRIPT_TEST_STRING);
 		TestScript(SCRIPT_TEST_ASSERT);
+		TestScript(SCRIPT_TEST_SCOPE);
+		TestScript(SCRIPT_TEST_VECTOR);
 	}
 }

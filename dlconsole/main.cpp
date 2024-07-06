@@ -45,8 +45,8 @@ int main()
 	//		std::this_thread::sleep_for(std::chrono::seconds(1));
 	//	}
 	//}
-	
-	TestScript(SCRIPT_TEST_ASSERT);
+
+	TestScript(SCRIPT_TEST_SCOPE);
 
 	Engine::Release();
 	return 0;

@@ -36,9 +36,9 @@ namespace dl
 	using ScriptParam = ScriptVector;
 	using ScriptFunction = std::function<int(ScriptVM&, const ScriptParam&)>;
 
-	constexpr ScriptIndex SCRIPT_INDEX_NAG_1 = (ScriptIndex)-1;
+	constexpr ScriptIndex SCRIPT_INDEX_NAG_1 = (ScriptIndex)-1;	// 返回值
 	constexpr ScriptIndexVS SCRIPT_INDEX_VS_0 = 0;	// 全局空间
-	constexpr ScriptIndexVS SCRIPT_INDEX_VS_NAG_1 = (ScriptIndexVS)-1;	// 返回值
+	constexpr ScriptIndexVS SCRIPT_INDEX_VS_NAG_1 = (ScriptIndexVS)-1;	// 字面量
 	constexpr ScriptIndexVS SCRIPT_INDEX_VS_NAG_2 = (ScriptIndexVS)-2;	// 临时变量
 
 	//! 变量类型（用户层面）
@@ -113,7 +113,7 @@ namespace dl
 		std::string_view GetTypeString() const;
 	public:
 		ScriptVarType _type;
-		ScriptIndexVS _indexVarSpace;	// 所在变量空间
+		ScriptIndexVS _indexVarSpace;	// 所在变量空间（基础类型需要释放，也需要标记）
 		uint64_t _value;		// 基础类型直接存储（或变量下标）
 	};
 
@@ -124,8 +124,6 @@ namespace dl
 		{
 			NORMAL,
 			STRING,
-			LBRACE,	// 括号类
-			RBRACE,
 			OPERATOR,// 操作符
 		};
 		ScriptToken() :
@@ -186,15 +184,15 @@ namespace dl
 	}
 
 	//! 变量空间
-	struct ScriptVarSpace
+	class ScriptVarSpace
 	{
-		ScriptIndexVS _index;	// 自己下标 0全局变量
-		std::vector<ScriptString> _vecString;
-		std::vector<ScriptTable> _vecClass;
-		std::vector<ScriptVector> _vecVector;
-		std::vector<ScriptTable> _vecTable;
-		std::vector<ScriptFunction> _vecFunction;
-		std::vector<ScriptExpr> _vecExpr;
+	public:
+		ScriptVarSpace(ScriptIndexVS index, size_t level) :
+			_index{ index },
+			_level{ level }
+		{}
+		ScriptIndexVS GetIndex() const { return _index; }
+		size_t GetLevel() const { return _level; }
 
 		ScriptVar AddString(std::string_view v)
 		{
@@ -214,6 +212,24 @@ namespace dl
 			_vecFunction.push_back(v);
 			return ret;
 		}
+
+		const ScriptString& GetString(size_t i) const
+		{
+			return _vecString[i];
+		}
+		const ScriptFunction& GetFunction(size_t i) const
+		{
+			return _vecFunction[i];
+		}
+	private:
+		ScriptIndexVS _index;	// 自己下标 0全局变量
+		size_t _level;
+		std::vector<ScriptString> _vecString;
+		std::vector<ScriptTable> _vecClass;
+		std::vector<ScriptVector> _vecVector;
+		std::vector<ScriptTable> _vecTable;
+		std::vector<ScriptFunction> _vecFunction;
+		std::vector<ScriptExpr> _vecExpr;
 	};
 
 
@@ -225,17 +241,24 @@ namespace dl
 		E_else,
 		E_while,
 		E_for,
+		E_vector,
+		E_table,
 	};
 
 	//! 代码段（包含单独作用域）
 	struct ScriptSegment
 	{
 		ScriptSegmentType _type;
+		size_t _level; // 层级（作用域）
 		std::vector<ScriptExpr> _allExpr;
 	};
 	//! 代码块
 	struct ScriptBlock
 	{
+		ScriptBlock() :
+			_varSpaceIteral{ SCRIPT_INDEX_VS_NAG_1, 0 }
+		{}
+
 		std::vector<ScriptSegment> _allSeg;
 		// 字面量是编译器固定的，不可修改，全局可见，所以单独处理
 		ScriptVarSpace _varSpaceIteral;
@@ -305,6 +328,8 @@ namespace dl
 		std::vector<ScriptVarSpace*> _allVarSpace;
 		// 函数参数
 		ScriptParam _param;
+		// 字面量
+		ScriptVar _varIiteral;
 
 		//-------------------------------expr------------------------------
 		// 返回值（可变）
@@ -334,6 +359,8 @@ namespace dl
 
 		// 获取（新建）变量，新建则在当前变量空间初始化
 		ScriptVar& _get_variable(const ScriptExprToken& var0);
+		// 移除变量空间后，从变量表中移除
+		void _delete_var_space(ScriptVarSpace* vs);
 
 		//------------------------------------变量获取--------------------------------
 		ScriptFunction GetVariableFunction(ScriptVar var);

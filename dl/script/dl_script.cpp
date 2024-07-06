@@ -55,8 +55,6 @@ namespace dl
 		script_print(ScriptLogType::E_debug, fmt::format("源：\n{}", src_raw));
 
 		ScriptBlock ret;
-		ret._varSpaceIteral._index = SCRIPT_INDEX_VS_NAG_1;
-
 
 		// 预处理
 		g_script->PreprocessLineNumber(ret, src_raw);
@@ -280,9 +278,16 @@ namespace dl
 
 			script_print(ScriptLogType::E_debug, 
 				fmt::format("表达式完成，词数量 {}", vec_out.size()));
-			};
-		vec_seg.push_back({});
-		ScriptSegment& seg = vec_seg.back();
+		};
+		size_t seg_level = 0;
+		ScriptSegment seg;
+		auto fn_segment = [&]() {
+			seg._level = seg_level;
+			vec_seg.push_back(seg);
+			script_print(ScriptLogType::E_debug,
+				fmt::format("==========代码段完成，表达式数量 {}", seg._allExpr.size()));
+			seg._allExpr.clear();
+		};
 		while (true)
 		{
 			// end为当前字符
@@ -330,39 +335,37 @@ namespace dl
 					++beg;
 					++end;
 				}
-				/*else if (ch == '(' || ch == '{' || ch == '[')
+				else if (ch == '{')
 				{
-					fn_make_word(ScriptToken::Type::NORMAL);
-					beg = end;
-					++end;
-					fn_make_word(ScriptToken::Type::LBRACE);
-					beg = end;
-					++end;
-					++level_brace;
-				}
-				else if (ch == ')' || ch == '}' || ch == ']')
-				{
-					if (beg + 1 > end)
+					if (beg != end)
 					{
 						fn_make_word(ScriptToken::Type::NORMAL);
-						beg = end;
-						++end;
 					}
-					fn_make_word(ScriptToken::Type::RBRACE);
-					if (level_brace == 0)
+					++end;
+					beg = end;
+					seg._type = ScriptSegmentType::E_expr;
+					fn_segment();
+					++seg_level;
+					state = State::FREE;
+				}
+				else if (ch == '}')
+				{
+					if (beg != end)
 					{
-						script_print(ScriptLogType::E_compile, fmt::format("括号数量不匹配，右括号数量过多！"));
+						fn_make_word(ScriptToken::Type::NORMAL);
+					}
+					++end;
+					beg = end;
+					seg._type = ScriptSegmentType::E_expr;
+					fn_segment();
+					state = State::FREE;
+					if (seg_level == 0)
+					{
+						script_print(ScriptLogType::E_compile, fmt::format("{}", "花括号数量不匹配！"));
 						return {};
 					}
-					else if (level_brace == 1)
-					{
-						beg = end;
-						++end;
-					}
-					else
-						++end;
-					--level_brace;
-				}*/
+					--seg_level;
+				}
 				else if (g_script->IsMaybeOperator(ch))
 				{
 					if (beg != end)
@@ -414,6 +417,8 @@ namespace dl
 				fn_make_word(ScriptToken::Type::NORMAL);
 				if(!vec_token.empty())
 					fn_expr(seg);
+				seg._type = ScriptSegmentType::E_expr;
+				fn_segment();
 				break;
 			}
 		}
@@ -582,6 +587,7 @@ namespace dl
 			ret = block._varSpaceIteral.AddString(token._str);
 		else
 		{// 字面量类型有限 数字、字符串、表
+			ret._indexVarSpace = SCRIPT_INDEX_VS_NAG_1;
 			StringType type = String::GetType(token._str);
 			switch (type)
 			{
@@ -682,9 +688,9 @@ namespace dl
 	{
 		if (v0._type == ScriptVarType::E_null)
 		{
-			v0 = v1;
+			v0._type = v1._type;
 		}
-		else if (v0._type == ScriptVarType::E_int)
+		if (v0._type == ScriptVarType::E_int)
 		{
 			if (v1._type == ScriptVarType::E_int)
 			{
@@ -729,7 +735,8 @@ namespace dl
 		return 0;
 	}
 
-	ScriptSystem::ScriptSystem()
+	ScriptSystem::ScriptSystem():
+		_varSpaceGlobal{0, 0}
 	{
 		_allKeyword["function"] = 0;
 		_allKeyword["param"] = 0;
@@ -751,10 +758,9 @@ namespace dl
 		_allOperator["*"] = 20;
 		_allOperator["/"] = 20;
 		_allOperator["="] = 30;
+		_allOperator[","] = 50;
 		_allOperator["("] = SCRIPT_OPERATOR_PRIORITY_PARENTHESES_L;
 		_allOperator[")"] = SCRIPT_OPERATOR_PRIORITY_PARENTHESES_R;
-
-		_varSpaceGlobal._index = 0;
 
 		RegisterFunction("print", ex_script_print);
 		RegisterFunction("assert", ex_script_assert);
@@ -771,8 +777,22 @@ namespace dl
 		while (cur < block._allSeg.size())
 		{
 			const ScriptSegment& seg = block._allSeg[cur];
-			ScriptVarSpace* var_space = new ScriptVarSpace;
-			var_space->_index = (ScriptIndexVS)_allVarSpace.size();
+
+			// 出栈变量空间，直到层级小于自己
+			while (true)
+			{
+				if(_allVarSpace.size() == 1)
+					break;
+				ScriptVarSpace* vs_top = _allVarSpace.back();
+				if(vs_top->GetLevel() <= seg._level)
+					break;
+				_delete_var_space(vs_top);
+				delete vs_top;
+				_allVarSpace.pop_back();
+			}
+
+			ScriptVarSpace* var_space = new ScriptVarSpace(
+				(ScriptIndexVS)_allVarSpace.size(), seg._level);
 			_allVarSpace.push_back(var_space);
 
 			size_t cur_expr = 0;
@@ -808,15 +828,20 @@ namespace dl
 				++cur_expr;
 				_clear_expr();
 			}
-			delete _allVarSpace.back();
-			_allVarSpace.pop_back();
+			
 			++cur;
 			if (_bThrow)
 			{
 				break;
 			}
 		}
-		// 变量空间出栈
+
+		assert(_allVarSpace.size() > 1);
+		for (size_t i = 1; i < _allVarSpace.size(); ++i)
+		{
+			delete _allVarSpace[i];
+		}
+
 		_block = nullptr;
 		if(_bThrow)
 			script_print(ScriptLogType::E_info, fmt::format("执行代码块出错：\n{}", block.GetSource()));
@@ -824,13 +849,14 @@ namespace dl
 			script_print(ScriptLogType::E_info, fmt::format("执行代码块完成：\n{}", block.GetSource()));
 	}
 
-	ScriptVM::ScriptVM():
-		_bThrow{false}
+	ScriptVM::ScriptVM() :
+		_bThrow{ false },
+		_varSpaceGlobal{ 0 , 0 },
+		_varSpaceTemp{ SCRIPT_INDEX_VS_NAG_2 , 0 }
 	{
 		g_script->CopyVariableToVm(*this);
 		_allVarSpace.push_back(&_varSpaceGlobal);
 		_param.resize(16);
-		_varSpaceTemp._index = SCRIPT_INDEX_VS_NAG_2;
 	}
 
 	void ScriptVM::_exec_expr(const ScriptExpr& expr)
@@ -966,9 +992,8 @@ namespace dl
 	{
 		if (t._type == ScriptExprTokenType::ESET_literal)
 		{// 字面量
-			static ScriptVar ret;
-			ret = t._value;
-			return ret;
+			_varIiteral = t._value;
+			return _varIiteral;
 		}
 		// 空名变量视为返回值
 		if (t._str.empty())
@@ -990,48 +1015,46 @@ namespace dl
 			return var;
 		}
 		return _allVar[t._str];
+	}
 
-		//if (var0._type == ScriptExprTokenType::ESET_literal)
-		//{
-		//	//
-		//	return {};
-		//}
-		//else if (var0._type == ScriptExprTokenType::ESET_variable)
-		//{
-		//	if (var0._str.size() > 2
-		//		&& var0._str[0] == 'g' && var0._str[1] == '_')
-		//	{
-		//		var0.
-		//	}
-		//}
+	void ScriptVM::_delete_var_space(ScriptVarSpace* vs)
+	{
+		for (auto iter = _allVar.begin(); iter != _allVar.end();)
+		{
+			if (iter->second._indexVarSpace == vs->GetIndex())
+				iter = _allVar.erase(iter);
+			else
+				++iter;
+		}
+		int x = 3;
 	}
 
 	dl::ScriptFunction ScriptVM::GetVariableFunction(ScriptVar var)
 	{
 		if(var._indexVarSpace == SCRIPT_INDEX_VS_NAG_1)
-			return _block->_varSpaceIteral._vecFunction[var._value];
+			return _block->_varSpaceIteral.GetFunction(var._value);
 		if (var._indexVarSpace == SCRIPT_INDEX_VS_NAG_2)
-			return _varSpaceTemp._vecFunction[var._value];
+			return _varSpaceTemp.GetFunction(var._value);
 		if (var._indexVarSpace >= _allVarSpace.size())
 		{
 			script_print(ScriptLogType::E_damage, "变量错误！");
 			return {};
 		}
-		return _allVarSpace[var._indexVarSpace]->_vecFunction[var._value];
+		return _allVarSpace[var._indexVarSpace]->GetFunction(var._value);
 	}
 
 	dl::ScriptString ScriptVM::GetVariableString(ScriptVar var)
 	{
 		if (var._indexVarSpace == SCRIPT_INDEX_VS_NAG_1)
-			return _block->_varSpaceIteral._vecString[var._value];
+			return _block->_varSpaceIteral.GetString(var._value);
 		if (var._indexVarSpace == SCRIPT_INDEX_VS_NAG_2)
-			return _varSpaceTemp._vecString[var._value];
+			return _varSpaceTemp.GetString(var._value);
 		if (var._indexVarSpace >= _allVarSpace.size())
 		{
 			script_print(ScriptLogType::E_damage, "变量错误！");
 			return {};
 		}
-		return _allVarSpace[var._indexVarSpace]->_vecString[var._value];
+		return _allVarSpace[var._indexVarSpace]->GetString(var._value);
 	}
 
 	std::string ScriptVM::Variable2String(const ScriptVar& var)
@@ -1082,7 +1105,9 @@ namespace dl
 		default:
 			break;
 		}
-		assert(0);
+		script_print(ScriptLogType::E_err,
+			fmt::format("变量类型不支持转换bool：{}", var.GetTypeString()));
+		return false;
 	}
 
 	std::string_view ScriptVar::GetTypeString() const
@@ -1145,10 +1170,10 @@ namespace dl
 			return "普通";
 		case dl::ScriptToken::STRING:
 			return "字符串";
-		case dl::ScriptToken::LBRACE:
-			return "左括号";
-		case dl::ScriptToken::RBRACE:
-			return "右括号";
+		//case dl::ScriptToken::LBRACE:
+		//	return "左括号";
+		//case dl::ScriptToken::RBRACE:
+		//	return "右括号";
 		default:
 			break;
 		}
@@ -1165,7 +1190,7 @@ namespace dl
 		for (size_t i = 0; i < _vecSource.size(); ++i)
 		{
 			if (line_number)
-				ret += fmt::format("{: >5}.|", i + 1);
+				ret += fmt::format("{: >6}.|", i + 1);
 			ret += _vecSource[i];
 			ret += "\n";
 		}
