@@ -46,34 +46,7 @@ int main()
 	//	}
 	//}
 	
-//	ScriptBlock block = g_script->Compile(R"(
-//print "hello dl!"
-//a = 1
-//b = 2
-//print a + b
-//c = 3
-//print a + b * c
-//print(a+b)*c
-//	)");
-
-//	ScriptBlock block = g_script->Compile(R"(
-//a = 1
-//b = 2
-//c = 3
-//print a+b*c
-//d = 4
-//e = 5
-//print a+((b+c)*d)*e
-//	)");
-
-	ScriptBlock block = g_script->Compile(R"(
-a = "hello"
-b = "dl"
-print a+" "+b+"!"
-	)");
-
-	ScriptVM vm;
-	vm.Execute(block);
+	TestScript(SCRIPT_TEST_ASSERT);
 
 	Engine::Release();
 	return 0;
