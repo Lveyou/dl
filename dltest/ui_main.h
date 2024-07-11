@@ -24,6 +24,7 @@
 #include "ui_actor.h"
 #include "ui_audio.h"
 #include "ui_crypto.h"
+#include "ui_game.h"
 using namespace dl;
 
 class UIMain : public UI::Scene
@@ -45,7 +46,7 @@ public:
 		_panel->AddCpt(createComponents());
 
 		std::array menu = {
-			"gfx", "sprite", "actor", "text", "gui", "audio", "crypto"
+			"gfx", "sprite", "actor", "text", "gui", "audio", "crypto", "game"
 		};
 		for(auto& iter : menu)
 		{
@@ -170,6 +171,12 @@ private:
 			_uiInfo._txtTitle->SetString("Crypto 加密算法");
 			_uiInfo._txtInfo->SetString("加密算法");
 			g_scene->Add("child", new UICrypto);
+		}
+		else if (_selectName == "game")
+		{
+			_uiInfo._txtTitle->SetString("Games");
+			_uiInfo._txtInfo->SetString("小游戏");
+			g_scene->Add("child", new UIGame);
 		}
 	}
 

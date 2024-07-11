@@ -79,6 +79,11 @@ public:
 		return Integer(0, 1) == 1;
 	}
 
+	static int Int(int min, int max)
+	{
+		return Integer(min, max);
+	}
+
 	/**
 	* @brief 从容器随机选择一个
 	* @param[in] container 容器（不能为空）
