@@ -30,6 +30,8 @@ public:
 
 	bool _check_click(Point pt, int value);
 	void _create_list();
+	bool _create_All_num(std::vector<numNode>& vec, size_t data = 1);
+	bool _random_remove(std::vector<numNode>& vec, int rmnum);
 private:
 	UI::Panel* _panel;
 	UI::Panel* _panelMenu;

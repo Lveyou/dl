@@ -100,13 +100,18 @@ void UIGame::Render()
 			if (_vecNum[i].x == x && _vecNum[i].y == y && _check_click({x, y}, _cur_value))
 			{
 				_vecNum[i].data = _cur_value;
-				_vecNum[i].txt->SetString(std::to_string(_cur_value));
-				_vecNum[i].txt->SetPositionAlign({ (float)x * 60 + 30, (float)y * 60 + 30 }, Align::CC);
+// 				_vecNum[i].txt->SetString(std::to_string(_cur_value));
+// 				_vecNum[i].txt->SetPositionAlign({ (float)x * 60 + 30, (float)y * 60 + 30 }, Align::CC);
 			}
 		}
 	}
 	for (size_t i = 0; i < _vecNum.size(); ++i)
 	{
+		if (_vecNum[i].data != -1)
+		{
+			_vecNum[i].txt->SetString(std::to_string(_vecNum[i].data));
+			_vecNum[i].txt->SetPositionAlign({ float(_vecNum[i].x) * 60 + 30, float(_vecNum[i].y) * 60 + 30 }, Align::CC);
+		}
 		_vecNum[i].txt->Render();
 	}
 }
@@ -159,22 +164,34 @@ void UIGame::_create_list()
 		num.txt->SetFontSize(20);
 		_vecNum.push_back(num);
 	}
-	auto fun = [&](std::vector<numNode>& vec) 
+	_create_All_num(_vecNum, Random::Int(1, 9));
+}
+
+bool UIGame::_create_All_num(std::vector<numNode>& vec, size_t data)
+{
+	for (size_t i = 0; i < vec.size(); ++i)
 	{
-		for (size_t x = 0; x < vec.size(); ++x)
+		if (_vecNum[i].data == -1)
 		{
-			bool can = false;
-			while (!can)
+			for (; data < 10; ++data)
 			{
-				int ret = Random::Int(1, 9);
-				if (_check_click({ vec[x].x, vec[x].y }, ret))
+				if (_check_click({ vec[i].x, vec[i].y }, data))
 				{
-					_vecNum[x].data = ret;
-					can = true;
+					_vecNum[i].data = data;
+					if (_create_All_num(_vecNum))
+					{
+						return true;
+					}
+					_vecNum[i].data = -1;
 				}
 			}
+			return false;
 		}
-		return true;
-	};
-	fun(_vecNum);
+	}
+	return true;
+}
+
+bool UIGame::_random_remove(std::vector<numNode>& vec, int rmnum)
+{
+
 }
