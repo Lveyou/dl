@@ -133,6 +133,13 @@ public:
 			iter.second->_render();
 	}
 
+	Scene* Get(const std::string& name)
+	{
+		if (_allScene.find(name) != _allScene.end())
+			return _allScene[name];
+		return nullptr;
+	}
+
 	~SceneManager()
 	{
 		for (auto& iter : _allScene)

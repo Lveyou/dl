@@ -165,6 +165,7 @@ void UIGame::_create_list()
 		_vecNum.push_back(num);
 	}
 	_create_All_num(_vecNum, Random::Int(1, 9));
+	_random_remove(_vecNum, 20);
 }
 
 bool UIGame::_create_All_num(std::vector<numNode>& vec, size_t data)
@@ -193,5 +194,15 @@ bool UIGame::_create_All_num(std::vector<numNode>& vec, size_t data)
 
 bool UIGame::_random_remove(std::vector<numNode>& vec, int rmnum)
 {
-
+	int num = 0;
+	while (num < rmnum)
+	{
+		int rdnum = Random::Int(0, 80);
+		if (vec[rdnum].data != -1)
+		{
+			vec[rdnum].data = -1;
+			++num;
+		}
+	}
+	return true;
 }
