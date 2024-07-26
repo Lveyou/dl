@@ -29,11 +29,11 @@ public:
 	}
 
 	// 检测格子是否有效，可否点击
-	bool _check_click(Point pt, int value);
+	bool _check_vaild(Point pt, int value);
 	// 创建默认数独列表
-	void _create_list();
+	void _create_sudu();
 	// 生成数独数据
-	bool _create_All_num(std::vector<numNode>& vec, size_t data = 1);
+	bool _create_all_num(std::vector<numNode>& vec, size_t data = 1);
 	// 随机删除数独数据
 	bool _random_remove(std::vector<numNode>& vec, int rmnum);
 private:

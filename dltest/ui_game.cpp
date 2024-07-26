@@ -116,7 +116,7 @@ void UIGame::Render()
 	}
 }
 
-bool UIGame::_check_click(Point pt, int value)
+bool UIGame::_check_vaild(Point pt, int value)
 {
 	int start = 9 * pt[1];
 	bool is = false;
@@ -151,7 +151,7 @@ bool UIGame::_check_click(Point pt, int value)
 	return true;
 }
 
-void UIGame::_create_list()
+void UIGame::_create_sudu()
 {
 	for (int i = 0; i < 81; ++i)
 	{
@@ -165,10 +165,10 @@ void UIGame::_create_list()
 		_vecNum.push_back(num);
 	}
 	_create_All_num(_vecNum, Random::Int(1, 9));
-	_random_remove(_vecNum, 20);
+	_random_remove(_vecNum, 40);
 }
 
-bool UIGame::_create_All_num(std::vector<numNode>& vec, size_t data)
+bool UIGame::_create_all_num(std::vector<numNode>& vec, size_t data)
 {
 	for (size_t i = 0; i < vec.size(); ++i)
 	{
