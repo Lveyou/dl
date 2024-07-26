@@ -66,7 +66,7 @@ UIGame::UIGame()
 	}
 	_panelMenu = panel_menu;
 
-	_create_list();
+	_create_sudu();
 }
 
 void UIGame::Update()
@@ -97,7 +97,7 @@ void UIGame::Render()
 		int y = pos[1] / 60.0;
 		for (size_t i = 0; i < _vecNum.size(); ++i)
 		{
-			if (_vecNum[i].x == x && _vecNum[i].y == y && _check_click({x, y}, _cur_value))
+			if (_vecNum[i].x == x && _vecNum[i].y == y && _check_vaild({x, y}, _cur_value))
 			{
 				_vecNum[i].data = _cur_value;
 // 				_vecNum[i].txt->SetString(std::to_string(_cur_value));
@@ -164,7 +164,7 @@ void UIGame::_create_sudu()
 		num.txt->SetFontSize(20);
 		_vecNum.push_back(num);
 	}
-	_create_All_num(_vecNum, Random::Int(1, 9));
+	_create_all_num(_vecNum, Random::Int(1, 9));
 	_random_remove(_vecNum, 40);
 }
 
@@ -176,10 +176,10 @@ bool UIGame::_create_all_num(std::vector<numNode>& vec, size_t data)
 		{
 			for (; data < 10; ++data)
 			{
-				if (_check_click({ vec[i].x, vec[i].y }, data))
+				if (_check_vaild({ vec[i].x, vec[i].y }, data))
 				{
 					_vecNum[i].data = data;
-					if (_create_All_num(_vecNum))
+					if (_create_all_num(_vecNum))
 					{
 						return true;
 					}
