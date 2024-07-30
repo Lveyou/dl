@@ -193,5 +193,5 @@ bool UIGame::_create_All_num(std::vector<numNode>& vec, size_t data)
 
 bool UIGame::_random_remove(std::vector<numNode>& vec, int rmnum)
 {
-
+	return false;
 }
