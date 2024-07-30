@@ -22,7 +22,7 @@ namespace dl
 struct Vertex
 {
 	Position3 _pos;
-	Position3 _uv;
+	Position2 _uv;
 	Position3 _normal;
 	Position3 _tangent;
 	static VkVertexInputBindingDescription getBindingDescription()

@@ -155,7 +155,7 @@ public:
 			{
 				std::string fmt = File::GetExtension(path_name);
 				std::string name = fmt::format("{}{}{}.{}", path, tag, i, fmt);
-				File::Copy(path_name, name);
+				File::Copy(path_name, name, File::CopyMode::OVERRIDE);
 				map_out[path_name] = name;
 				//返回path_name前，先记录到表
 				path_name = name;

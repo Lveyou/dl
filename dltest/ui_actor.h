@@ -11,6 +11,7 @@ public:
 		_bControl{ false }
 	{
 		_act = g_factory->CreateActor("room");
+		_act1 = g_factory->CreateActor("drone");
 	}
 	~UIActor()
 	{}
@@ -25,10 +26,12 @@ public:
 		else
 			g_system->SetCursorMode(System::CursorMode::NORMAL);
 
-		_act->Render();
+		//_act->Render();
+		_act1->Render();
 	}
 
 private:
 	gcActor _act;
+	gcActor _act1;
 	bool _bControl;
 };

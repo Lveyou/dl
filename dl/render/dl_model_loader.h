@@ -70,9 +70,9 @@ public:
 		if (ext == "obj")
 			return _load_obj(path_name);
 		else if (ext == "glb")
-			return _load_gltf(path_name, true);
+			return _load_gltf(path_name, res_name, true);
 		else if (ext == "gltf")
-			return _load_gltf(path_name, false);
+			return _load_gltf(path_name, res_name, false);
 		log_err("不支持的模型格式：{}", path_name);
 		return {};
 	}
@@ -246,18 +246,19 @@ private:
 		log_msg("解析obj模型完成：v{}，i{}", mo_vertices.size(), mo_indices.size());
 		return ret;
 	}
-	std::vector<ModelObject*> _load_gltf(std::string_view path_name, bool is_glb)
+	std::vector<ModelObject*> _load_gltf(
+		std::string_view path_name, std::string_view res_name, bool is_glb)
 	{
 		tinygltf::Model model;
 		tinygltf::TinyGLTF loader;
 		std::string err;
 		std::string warn;
 		
-		bool ret;
+		bool load_ok;
 		if(is_glb)
-			ret = loader.LoadBinaryFromFile(&model, &err, &warn, std::string{ path_name });
+			load_ok = loader.LoadBinaryFromFile(&model, &err, &warn, std::string{ path_name });
 		else
-			ret = loader.LoadASCIIFromFile(&model, &err, &warn, std::string{ path_name });
+			load_ok = loader.LoadASCIIFromFile(&model, &err, &warn, std::string{ path_name });
 
 
 		if (!warn.empty()) 
@@ -266,14 +267,170 @@ private:
 		if (!err.empty())
 			log_err("{}", err);
 
-		if (!ret)
+		if (!load_ok)
 		{
 			log_err("解析gltf格式失败：{}", err);
 			return {};
 		}
 
+		// 只生成一个ModelObject
+		std::vector<ModelObject*> ret;
+		ModelObject* model_object = new ModelObject;
+		std::vector<Vertex>& mo_vertices = model_object->_allVertex;
+		std::vector<uint32_t>& mo_indices = model_object->_allIndex;
+		std::vector<ModelObjectMaterial>& mo_material = model_object->_allMaterial;
+		ret.push_back(model_object);
 
-		return {};
+		//------------------获取材质-------------------
+		mo_material.resize(model.materials.size());
+		for (size_t i = 0; i < model.materials.size(); ++i)
+		{
+			tinygltf::Material& m = model.materials[i];
+			log_info("材质：{}，{}", i, m.name);
+			tinygltf::PbrMetallicRoughness& pbr = m.pbrMetallicRoughness;
+
+			ModelObjectMaterial& material = mo_material[i];
+			material._materialName = m.name;
+
+			material._material._diffuseAlbedo = { 
+				(float)pbr.baseColorFactor[0],
+				(float)pbr.baseColorFactor[1],
+				(float)pbr.baseColorFactor[2], 1.0f };
+			material._material._fresnelR0 = { 
+				(float)pbr.metallicFactor, (float)pbr.metallicFactor, (float)pbr.metallicFactor };
+			material._material._roughness = (float)pbr.roughnessFactor;
+
+			// 纹理导出
+			auto fn_texture = [&](int index, std::string_view tag) {
+				if (index == -1)
+					return std::string{};
+				tinygltf::Image& img = model.images[index];
+				if (!img.uri.empty())
+					return img.uri;
+
+				std::string path_name = fmt::format("{}{}{}#{}.png",
+					File::PathTemp(), res_name, tag, i);
+				stbi_write_png(CodeCvt::Utf8ToMultiByte(path_name).c_str(),
+					img.width, img.height,
+					4, img.image.data(), 0);
+
+				return path_name;
+				};
+			material._pathTexDiffuse = fn_texture(pbr.baseColorTexture.index, "");
+			material._pathTexNormal = fn_texture(m.normalTexture.index, "_normal");
+		}
+
+		// 按材质划分
+		struct PrimData
+		{
+			std::vector<Vertex> _allVertex;
+			std::vector<uint32_t> _allIndex;
+		};
+		std::unordered_map<int, PrimData> map_material;
+
+		for (tinygltf::Mesh& mesh : model.meshes)
+		{
+			for (tinygltf::Primitive& prim : mesh.primitives)
+			{
+				PrimData& prim_data = map_material[prim.material];
+
+				size_t index_count;
+
+				// 索引
+				{
+					tinygltf::Accessor accessor = model.accessors[prim.indices];
+					tinygltf::BufferView buf_view = model.bufferViews[accessor.bufferView];
+					tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
+					int byte_stride = accessor.ByteStride(buf_view);
+					assert(byte_stride == 4);
+
+					unsigned char* p = buf.data.data() + buf_view.byteOffset;
+					uint32_t index_offset = prim_data._allVertex.size();
+					for (size_t i = 0; i < accessor.count; ++i)
+					{
+						uint32_t index = *(uint32_t*)p; 
+						prim_data._allIndex.push_back(index_offset + index);
+						p += byte_stride;
+					}
+					index_count = accessor.count;
+				}
+
+				// 顶点
+				for (auto& attr : prim.attributes)
+				{
+					tinygltf::Accessor accessor = model.accessors[attr.second];
+					tinygltf::BufferView buf_view = model.bufferViews[accessor.bufferView];
+					tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
+					int byte_stride = accessor.ByteStride(buf_view);
+
+					int size = 1;
+					if (accessor.type != TINYGLTF_TYPE_SCALAR) {
+						size = accessor.type;
+					}
+
+					int attr_type;
+					std::string attr_name = attr.first;
+					if (attr_name == "POSITION")
+						attr_type = 0;
+					else if (attr_name == "NORMAL")
+						attr_type = 1;
+					else if (attr_name == "TEXCOORD_0")
+						attr_type = 2;
+					else if (attr_name == "TANGENT")
+						attr_type = 3;
+					else
+						assert(0);
+
+					unsigned char* p = buf.data.data() + buf_view.byteOffset;
+					for (size_t i = 0; i < accessor.count; ++i)
+					{
+						Vertex v;
+						switch (attr_type)
+						{
+						case 0:
+							v._pos = *(Position3*)p;
+							break;
+						case 1:
+							v._normal = *(Position3*)p;
+							break;
+						case 2:
+							v._uv = *(Position2*)p;
+							break;
+						case 3:
+							v._tangent = *(Position3*)p;
+							break;
+						default:
+							break;
+						}
+						prim_data._allVertex.push_back(v);
+						p += byte_stride;
+					}
+				}
+			}
+		}
+		// 按材质生成sub
+		for (auto& iter : map_material)
+		{
+			size_t material_id = iter.first;
+			PrimData& prim_data = iter.second;
+
+			ModelObjectSub sub;
+			sub._range._offsetIndex = mo_indices.size();
+			sub._range._countTriangle = prim_data._allIndex.size() / 3;
+			sub._indexMaterial = material_id;
+			model_object->_allSub.push_back(sub);
+
+			for (uint32_t i : prim_data._allIndex)
+			{
+				mo_indices.push_back(i + mo_vertices.size());
+			}
+			for (Vertex& v : prim_data._allVertex)
+			{
+				mo_vertices.push_back(v);
+			}
+		}
+
+		return ret;
 	}
 };
 

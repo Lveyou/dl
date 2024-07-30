@@ -769,7 +769,7 @@ BoneAnimation* FactoryImp::_create_model_bone_animation(std::string_view name)
 	}
 	//现在只有一个model
 	std::vector<Model*>& mul_model = g_vk->GetMulModel(iter->second);
-	assert(mul_model.size() == 1);
+	//assert(mul_model.size() == 1);
 	Model* model = mul_model[0];
 	if (!model->_boneData)
 		return nullptr;

@@ -1048,6 +1048,8 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 
 	//--------------------------------3d---------------------------------------
 	//3d
+	_renderInfo._numActor = 0;
+	_renderInfo._numDrawCall = 0;
 	for (std::vector<Model*>& mul : _allMulModel)
 	{
 		for (Model* model : mul)
@@ -2254,8 +2256,10 @@ void VK::RenderModel(VkCommandBuffer command_buffer, Model* model)
 				(uint32_t)(sub._range._countTriangle * 3), 1,
 				(uint32_t)(sub._range._offsetIndex), 0, 0);
 
+			++_renderInfo._numDrawCall;
 			int pause = 3;
 		}
+		++_renderInfo._numActor;
 	}
 	//清空
 	model->_mulNode.clear();
