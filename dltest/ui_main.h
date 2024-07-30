@@ -176,6 +176,7 @@ private:
 		{
 			_uiInfo._txtTitle->SetString("Games");
 			_uiInfo._txtInfo->SetString("小游戏");
+			g_scene->Del("main");
 			g_scene->Add("child", new UIGame);
 		}
 	}

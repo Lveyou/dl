@@ -54,6 +54,24 @@ UIGame::UIGame()
 			UI::Manager::ButtonStyle::LONG);
 		btn8->SetMode(UI::ButtonMode::RADIO);
 		btn8->SetString("9");
+		UI::ButtonSprite* btncj = g_ui->CreateButtonSpriteDefault(
+			UI::Manager::ButtonStyle::LONG);
+		btncj->SetMode(UI::ButtonMode::RADIO);
+		btncj->SetString("初级");
+		UI::ButtonSprite* btnzj = g_ui->CreateButtonSpriteDefault(
+			UI::Manager::ButtonStyle::LONG);
+		btnzj->SetMode(UI::ButtonMode::RADIO);
+		btnzj->SetString("中级");
+		UI::ButtonSprite* btngj = g_ui->CreateButtonSpriteDefault(
+			UI::Manager::ButtonStyle::LONG);
+		btngj->SetMode(UI::ButtonMode::RADIO);
+		btngj->SetString("高级");
+		UI::ButtonSprite* btntj = g_ui->CreateButtonSpriteDefault(
+			UI::Manager::ButtonStyle::LONG);
+		btntj->SetMode(UI::ButtonMode::RADIO);
+		btntj->SetString("特级");
+
+
 		panel_menu->Add(btn);
 		panel_menu->Add(btn1);
 		panel_menu->Add(btn2);
@@ -63,16 +81,43 @@ UIGame::UIGame()
 		panel_menu->Add(btn6);
 		panel_menu->Add(btn7);
 		panel_menu->Add(btn8);
+		panel_menu->Add(btncj);
+		panel_menu->Add(btnzj);
+		panel_menu->Add(btngj);
+		panel_menu->Add(btntj);
 	}
 	_panelMenu = panel_menu;
 
-	_create_list();
+	_create_sudu();
 }
 
 void UIGame::Update()
 {
 	_panel->Update(); 
 	std::size_t i = _panelMenu->GetSelectIndex();
+	if (i > 8 && i != -1)
+	{
+		switch (i)
+		{
+		case 9:
+			_remove_num = 20;
+			break;
+		case 10:
+			_remove_num = 35;
+			break;
+		case 11:
+			_remove_num = 50;
+			break;
+		case 12:
+			_remove_num = 65;
+			break;
+		default:
+			break;
+		}
+		_recreate_sudu();
+		_panelMenu->SetSelect(-1);
+		return;
+	}
 	_cur_value = i + 1;
 }
 
@@ -97,11 +142,20 @@ void UIGame::Render()
 		int y = pos[1] / 60.0;
 		for (size_t i = 0; i < _vecNum.size(); ++i)
 		{
-			if (_vecNum[i].x == x && _vecNum[i].y == y && _check_click({x, y}, _cur_value))
+			if (_vecNum[i].isInit)
+				continue;
+			if (_vecNum[i].x == x && _vecNum[i].y == y)
 			{
-				_vecNum[i].data = _cur_value;
-// 				_vecNum[i].txt->SetString(std::to_string(_cur_value));
-// 				_vecNum[i].txt->SetPositionAlign({ (float)x * 60 + 30, (float)y * 60 + 30 }, Align::CC);
+				if (_vecNum[i].data == _cur_value)
+				{
+					_vecNum[i].data = -1;
+					break;
+				}
+				if (_check_vaild({ x, y }, _cur_value))
+				{
+					_vecNum[i].data = _cur_value;
+					break;
+				}
 			}
 		}
 	}
@@ -112,11 +166,13 @@ void UIGame::Render()
 			_vecNum[i].txt->SetString(std::to_string(_vecNum[i].data));
 			_vecNum[i].txt->SetPositionAlign({ float(_vecNum[i].x) * 60 + 30, float(_vecNum[i].y) * 60 + 30 }, Align::CC);
 		}
+		else
+			_vecNum[i].txt->SetString("");
 		_vecNum[i].txt->Render();
 	}
 }
 
-bool UIGame::_check_click(Point pt, int value)
+bool UIGame::_check_vaild(Point pt, int value)
 {
 	int start = 9 * pt[1];
 	bool is = false;
@@ -151,7 +207,7 @@ bool UIGame::_check_click(Point pt, int value)
 	return true;
 }
 
-void UIGame::_create_list()
+void UIGame::_create_sudu()
 {
 	for (int i = 0; i < 81; ++i)
 	{
@@ -162,12 +218,15 @@ void UIGame::_create_list()
 		num.txt = g_factory->CreateTextDefault();
 		num.txt->GetCoor()->SetParent(_coor);
 		num.txt->SetFontSize(20);
+		num.isInit = false;
 		_vecNum.push_back(num);
 	}
-	_create_All_num(_vecNum, Random::Int(1, 9));
+	Random::SetSeed(g_time->GetTimeStamp());
+	_create_all_num(_vecNum, Random::Int(1, 9));
+	_random_remove(_vecNum, _remove_num);
 }
 
-bool UIGame::_create_All_num(std::vector<numNode>& vec, size_t data)
+bool UIGame::_create_all_num(std::vector<numNode>& vec, size_t data)
 {
 	for (size_t i = 0; i < vec.size(); ++i)
 	{
@@ -175,10 +234,11 @@ bool UIGame::_create_All_num(std::vector<numNode>& vec, size_t data)
 		{
 			for (; data < 10; ++data)
 			{
-				if (_check_click({ vec[i].x, vec[i].y }, data))
+				if (_check_vaild({ vec[i].x, vec[i].y }, data))
 				{
 					_vecNum[i].data = data;
-					if (_create_All_num(_vecNum))
+					_vecNum[i].isInit = true;
+					if (_create_all_num(_vecNum))
 					{
 						return true;
 					}
@@ -193,5 +253,29 @@ bool UIGame::_create_All_num(std::vector<numNode>& vec, size_t data)
 
 bool UIGame::_random_remove(std::vector<numNode>& vec, int rmnum)
 {
-	return false;
+	int num = 0;
+	while (num < rmnum)
+	{
+		int rdnum = Random::Int(0, 80);
+		if (vec[rdnum].data != -1)
+		{
+			_vecNum[rdnum].isInit = false;
+			vec[rdnum].data = -1;
+			++num;
+		}
+	}
+	return true;
+}
+
+void UIGame::_recreate_sudu()
+{
+	for (size_t i = 0; i < _vecNum.size(); ++i)
+	{
+		_vecNum[i].data = -1;
+		_vecNum[i].txt->SetString("");
+		_vecNum[i].isInit = false;
+	}
+	Random::SetSeed(g_time->GetTimeStamp());
+	_create_all_num(_vecNum, Random::Int(1, 9));
+	_random_remove(_vecNum, _remove_num);
 }
