@@ -141,6 +141,7 @@ void Init()
 {
 	g_factory->LoadModel("viking_room.obj", "room");
 	g_factory->LoadModel("assault_drone.glb", "drone");
+	g_factory->LoadModel("AK-47.glb", "ak47");
 	g_ui->SetStandardSize({ 800, 600 });
 	g_ui->RegisterAll("ui/");
 	g_scene->Add("main", new UIMain);

@@ -326,99 +326,121 @@ private:
 			std::vector<Vertex> _allVertex;
 			std::vector<uint32_t> _allIndex;
 		};
-		std::unordered_map<int, PrimData> map_material;
+		std::vector<PrimData> map_material;
+		map_material.resize(model.materials.size());
 
 		for (tinygltf::Mesh& mesh : model.meshes)
 		{
 			for (tinygltf::Primitive& prim : mesh.primitives)
 			{
 				PrimData& prim_data = map_material[prim.material];
-
-				size_t index_count;
+				size_t vertex_offset = prim_data._allVertex.size();
 
 				// 索引
 				{
 					tinygltf::Accessor accessor = model.accessors[prim.indices];
 					tinygltf::BufferView buf_view = model.bufferViews[accessor.bufferView];
 					tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
+
 					int byte_stride = accessor.ByteStride(buf_view);
+					unsigned char* p = buf.data.data() + buf_view.byteOffset + accessor.byteOffset;
+
 					assert(byte_stride == 4);
 
-					unsigned char* p = buf.data.data() + buf_view.byteOffset;
-					uint32_t index_offset = prim_data._allVertex.size();
 					for (size_t i = 0; i < accessor.count; ++i)
 					{
 						uint32_t index = *(uint32_t*)p; 
-						prim_data._allIndex.push_back(index_offset + index);
+						prim_data._allIndex.push_back(vertex_offset + index);
 						p += byte_stride;
 					}
-					index_count = accessor.count;
 				}
-
-				// 顶点
-				for (auto& attr : prim.attributes)
+				// 位置
+				auto iter_pos = prim.attributes.find("POSITION");
+				if(iter_pos != prim.attributes.end())
 				{
-					tinygltf::Accessor accessor = model.accessors[attr.second];
+					tinygltf::Accessor accessor = model.accessors[iter_pos->second];
 					tinygltf::BufferView buf_view = model.bufferViews[accessor.bufferView];
 					tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
+
+					prim_data._allVertex.resize(vertex_offset + accessor.count);
+
 					int byte_stride = accessor.ByteStride(buf_view);
+					unsigned char* p = buf.data.data() + buf_view.byteOffset + accessor.byteOffset;
 
-					int size = 1;
-					if (accessor.type != TINYGLTF_TYPE_SCALAR) {
-						size = accessor.type;
-					}
-
-					int attr_type;
-					std::string attr_name = attr.first;
-					if (attr_name == "POSITION")
-						attr_type = 0;
-					else if (attr_name == "NORMAL")
-						attr_type = 1;
-					else if (attr_name == "TEXCOORD_0")
-						attr_type = 2;
-					else if (attr_name == "TANGENT")
-						attr_type = 3;
-					else
-						assert(0);
-
-					unsigned char* p = buf.data.data() + buf_view.byteOffset;
 					for (size_t i = 0; i < accessor.count; ++i)
 					{
-						Vertex v;
-						switch (attr_type)
-						{
-						case 0:
-							v._pos = *(Position3*)p;
-							break;
-						case 1:
-							v._normal = *(Position3*)p;
-							break;
-						case 2:
-							v._uv = *(Position2*)p;
-							break;
-						case 3:
-							v._tangent = *(Position3*)p;
-							break;
-						default:
-							break;
-						}
-						prim_data._allVertex.push_back(v);
+						Vertex& v = prim_data._allVertex[vertex_offset + i];
+						v._pos = *(Position3*)p;
+						p += byte_stride;
+					}
+				}
+				// uv
+				auto iter_uv = prim.attributes.find("TEXCOORD_0");
+				if (iter_uv != prim.attributes.end())
+				{
+					tinygltf::Accessor accessor = model.accessors[iter_uv->second];
+					tinygltf::BufferView buf_view = model.bufferViews[accessor.bufferView];
+					tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
+
+					int byte_stride = accessor.ByteStride(buf_view);
+					unsigned char* p = buf.data.data() + buf_view.byteOffset + accessor.byteOffset;
+
+					for (size_t i = 0; i < accessor.count; ++i)
+					{
+						Vertex& v = prim_data._allVertex[vertex_offset + i];
+						v._uv = *(Position2*)p;
+						p += byte_stride;
+					}
+				}
+				// normal
+				auto iter_normal = prim.attributes.find("NORMAL");
+				if (iter_normal != prim.attributes.end())
+				{
+					tinygltf::Accessor accessor = model.accessors[iter_normal->second];
+					tinygltf::BufferView buf_view = model.bufferViews[accessor.bufferView];
+					tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
+
+					int byte_stride = accessor.ByteStride(buf_view);
+					unsigned char* p = buf.data.data() + buf_view.byteOffset + accessor.byteOffset;
+
+					for (size_t i = 0; i < accessor.count; ++i)
+					{
+						Vertex& v = prim_data._allVertex[vertex_offset + i];
+						v._normal = *(Position3*)p;
+						p += byte_stride;
+					}
+				}
+				// TANGENT
+				auto iter_tangent = prim.attributes.find("TANGENT");
+				if (iter_tangent != prim.attributes.end())
+				{
+					tinygltf::Accessor accessor = model.accessors[iter_tangent->second];
+					tinygltf::BufferView buf_view = model.bufferViews[accessor.bufferView];
+					tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
+
+					int byte_stride = accessor.ByteStride(buf_view);
+					unsigned char* p = buf.data.data() + buf_view.byteOffset + accessor.byteOffset;
+
+					for (size_t i = 0; i < accessor.count; ++i)
+					{
+						Vertex& v = prim_data._allVertex[vertex_offset + i];
+						v._tangent = *(Position3*)p;
 						p += byte_stride;
 					}
 				}
 			}
 		}
-		// 按材质生成sub
-		for (auto& iter : map_material)
-		{
-			size_t material_id = iter.first;
-			PrimData& prim_data = iter.second;
+		// 按材质生成sub（这里假设 material id连续，且从0开始）
+		model_object->_allSub.resize(map_material.size() + 1);
 
-			ModelObjectSub sub;
+		for (size_t i = 0; i < map_material.size(); ++i)
+		{
+			PrimData& prim_data = map_material[i];
+
+			ModelObjectSub& sub = model_object->_allSub[i + 1];
 			sub._range._offsetIndex = mo_indices.size();
 			sub._range._countTriangle = prim_data._allIndex.size() / 3;
-			sub._indexMaterial = material_id;
-			model_object->_allSub.push_back(sub);
+			sub._indexMaterial = i;
 
 			for (uint32_t i : prim_data._allIndex)
 			{

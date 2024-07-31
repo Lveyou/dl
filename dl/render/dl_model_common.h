@@ -17,24 +17,25 @@ namespace dl
 //模型三角形范围
 struct ModelTriangleRange
 {
+	size_t _countTriangle;
+	size_t _offsetIndex;
+
 	ModelTriangleRange() :
 		_countTriangle{ 0 },
 		_offsetIndex{ 0 }
 	{}
 
-	size_t _countTriangle;
-	size_t _offsetIndex;
 };
 
 //子模型（对于Model类）
 struct ModelSub
 {
+	ModelTriangleRange _range;
+	size_t _idPrimitive;//0代表默认
+
 	ModelSub() :
 		_idPrimitive{ 0 }
 	{}
-
-	ModelTriangleRange _range;
-	size_t _idPrimitive;//0代表默认
 };
 
 }
