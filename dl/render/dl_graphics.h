@@ -70,7 +70,15 @@ public:
 
 	void Triangle2D(const Position2& p0, const Position2& p1, const Position2& p2);
 	void Quad2D(const Position2& p0, const Position2& p1, const Position2& p2, const Position2& p3);
+	void Quad2D(const dl::Quad& quad)
+	{
+		Quad2D(quad[0], quad[1], quad[2], quad[3]);
+	}
 	void QuadSolid2D(const Position2& p0, const Position2& p1, const Position2& p2, const Position2& p3);
+	void QuadSolid2D(const dl::Quad& quad)
+	{
+		QuadSolid2D(quad[0], quad[1], quad[2], quad[3]);
+	}
 
 	//! 矩形
 	void Rectangle2D(const Position2& p0, const Position2& p1);
@@ -79,6 +87,16 @@ public:
 
 	//! 绘制Coor
 	void RenderCoor(Coor* coor, bool to_parent = true);
+
+	/**
+	* @brief 带粗度线条
+	* @param[in] p0 起点
+	* @param[in] p1 终点
+	* @param[in] width 线条宽度
+	* @param[in] round 圆角两端
+	*/
+	void StrokeLine(const Position2& p0, const Position2& p1,
+		Float width = 1.0_f, bool round = false);
 
 	//------------------------------参数设置--------------------------------
 	//! 设置变换
@@ -95,7 +113,6 @@ public:
 		assert(col.size() <= _col.size());
 		Each::Copy(_col, col);
 	}
-	//! _bUseCoor为真时使用
 	void SetZ(float z)
 	{
 		_z = z;

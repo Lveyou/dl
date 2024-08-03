@@ -123,18 +123,53 @@ void UIGame::Update()
 
 void UIGame::Render()
 {
+	constexpr Position POS_LT = { 20.0, 20.0 };
+	constexpr Float LENGTH_GRID = 60;
+	constexpr Position SIZE_GRID = toLonger(LENGTH_GRID);
+	constexpr Position SIZE_BOARD = SIZE_GRID * 9.0_f;
+	constexpr Float WIDTH_GRID_LINE_0 = 4;
+	constexpr Float WIDTH_GRID_LINE_1 = 2;
+	constexpr float ORDER_BOARD = 0.5f;
+	constexpr float ORDER_GRID_LINE_0 = Math::OffsetOrder(ORDER_BOARD, -1);
+	constexpr float ORDER_GRID_LINE_1 = Math::OffsetOrder(ORDER_BOARD, -2);
+
+
+
 	_coor->SetScale(g_ui->GetScale());
-	_coor->SetPosition({ 20.0, 20.0 });
+	_coor->SetPosition(POS_LT);
+
+	// 棋盘背景
+	g_gfx->SetColor(createColor(0xeeeeeeff));
+	g_gfx->SetZ(ORDER_BOARD);
+	g_gfx->RectangleSolid2D({}, SIZE_BOARD);
+
+	// 网格线条（大）
+	g_gfx->SetColor(createColor(0x0000aaff));
+	g_gfx->SetZ(ORDER_GRID_LINE_0);
+	for (size_t i = 0; i < 4; ++i)
+	{
+		float y = LENGTH_GRID * 3 * i;
+		g_gfx->StrokeLine({ 0 , y }, { LENGTH_GRID * 9, y }, WIDTH_GRID_LINE_0);
+	}
+	for (size_t i = 0; i < 4; ++i)
+	{
+		float x = LENGTH_GRID * 3 * i;
+		g_gfx->StrokeLine({ x , 0 }, { x, LENGTH_GRID * 9 }, WIDTH_GRID_LINE_0);
+	}
+	// 网格线条（小）
+	g_gfx->SetColor(createColor(0x000077ff));
+	g_gfx->SetZ(ORDER_GRID_LINE_1);
 	for (int i = 0; i < 10; ++i)
 	{
-		float cur = 60 * i;
-		g_gfx->Line2D({0 , cur }, { 540, cur });
+		float y = LENGTH_GRID * i;
+		g_gfx->StrokeLine({0 , y }, { LENGTH_GRID * 9, y }, WIDTH_GRID_LINE_1);
 	}
 	for (int i = 0; i < 10; ++i)
 	{
-		float cur = 60 * i;
-		g_gfx->Line2D({ cur, 0 }, { cur, 540 });
+		float x = LENGTH_GRID * i;
+		g_gfx->StrokeLine({ x, 0 }, { x, LENGTH_GRID * 9 }, WIDTH_GRID_LINE_1);
 	}
+
 	if (g_input->KeyDown(MouseCode::LEFT))
 	{
 		Position pos = _coor->WorldToThis(toPosition(g_input->GetCursorPosition()));
@@ -217,7 +252,7 @@ void UIGame::_create_sudu()
 		num.y = i / 9;
 		num.txt = g_factory->CreateTextDefault();
 		num.txt->GetCoor()->SetParent(_coor);
-		num.txt->SetFontSize(20);
+		num.txt->SetFontSize(32);
 		num.isInit = false;
 		_vecNum.push_back(num);
 	}
@@ -260,6 +295,7 @@ bool UIGame::_random_remove(std::vector<numNode>& vec, int rmnum)
 		if (vec[rdnum].data != -1)
 		{
 			_vecNum[rdnum].isInit = false;
+			_vecNum[rdnum].txt->SetColor(createColor(0x00aa00ff));
 			vec[rdnum].data = -1;
 			++num;
 		}
@@ -273,6 +309,7 @@ void UIGame::_recreate_sudu()
 	{
 		_vecNum[i].data = -1;
 		_vecNum[i].txt->SetString("");
+		_vecNum[i].txt->SetColor(ColorDef::BLACK);
 		_vecNum[i].isInit = false;
 	}
 	Random::SetSeed(g_time->GetTimeStamp());

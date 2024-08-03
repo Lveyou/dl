@@ -257,6 +257,16 @@ void Graphics::RenderCoor(Coor* coor, bool to_parent)
 	
 }
 
+void Graphics::StrokeLine(const Position2& p0, const Position2& p1, Float width /*= 1.0_f*/, bool round /*= false*/)
+{
+	dl::Quad q = createQuad(p0, p1, width);
+	QuadSolid2D(q);
+	if (round)
+	{
+		
+	}
+}
+
 //void Graphics::SetMatrix(Coor* coor)
 //{
 //	Matrix4 m_t = Mat::CreateTranslation(toLonger(coor->GetPosition()));
