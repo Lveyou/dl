@@ -243,7 +243,7 @@ private:
 				++i;
 			}
 		}
-		log_msg("解析obj模型完成：v{}，i{}", mo_vertices.size(), mo_indices.size());
+		log_msg("解析obj模型完成：v_{}，i_{}", mo_vertices.size(), mo_indices.size());
 		return ret;
 	}
 	std::vector<ModelObject*> _load_gltf(
@@ -253,7 +253,9 @@ private:
 		tinygltf::TinyGLTF loader;
 		std::string err;
 		std::string warn;
-		
+
+		log_info("开始加载gltf文件：{}，{}", res_name, path_name);
+
 		bool load_ok;
 		if(is_glb)
 			load_ok = loader.LoadBinaryFromFile(&model, &err, &warn, std::string{ path_name });
@@ -272,6 +274,8 @@ private:
 			log_err("解析gltf格式失败：{}", err);
 			return {};
 		}
+		log_info("子模型数：{}", model.meshes.size());
+		log_info("材质数：{}", model.materials.size());
 
 		// 只生成一个ModelObject
 		std::vector<ModelObject*> ret;
@@ -451,7 +455,7 @@ private:
 				mo_vertices.push_back(v);
 			}
 		}
-
+		log_msg("解析gltf模型完成：v_{}，i_{}", mo_vertices.size(), mo_indices.size());
 		return ret;
 	}
 };

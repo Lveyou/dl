@@ -19,7 +19,8 @@
 #include "math/dl_transform.h"
 #include "render/dl_rigid_body.h"
 
-namespace dl{
+namespace dl
+{
 
 class BoneAnimation;
 
