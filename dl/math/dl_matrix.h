@@ -216,6 +216,10 @@ public:
 	{
 		return _d[i];
 	}
+	T& At(size_t i)
+	{
+		return _d[i];
+	}
 private:
 	union
 	{
@@ -279,7 +283,7 @@ std::array<T, M> operator*(const Matrix<T, M, N>& a, const std::array<T, N>& v)
 namespace Mat
 {
 /**
-* @brief 创建平移矩阵
+* @brief 创建单位矩阵
 */
 inline Matrix4 CreateIdentity()
 {

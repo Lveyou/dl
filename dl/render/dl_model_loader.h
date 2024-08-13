@@ -278,12 +278,22 @@ private:
 		log_info("材质数：{}", model.materials.size());
 
 		// 只生成一个ModelObject
+		bool has_bone = !model.animations.empty();
+
 		std::vector<ModelObject*> ret;
 		ModelObject* model_object = new ModelObject;
 		std::vector<Vertex>& mo_vertices = model_object->_allVertex;
+		std::vector<VertexBone>& mo_vertices_bone = model_object->_allVertexBone;
 		std::vector<uint32_t>& mo_indices = model_object->_allIndex;
 		std::vector<ModelObjectMaterial>& mo_material = model_object->_allMaterial;
 		ret.push_back(model_object);
+
+		//记录mesh到世界变换矩阵
+		std::unordered_map<int, Matrix4> map_mesh_2_world =
+			_get_node_to_world(model);
+
+		model_object->_boneData = has_bone ? new BoneData : nullptr;
+		BoneData* bone_data = model_object->_boneData;
 
 		//------------------获取材质-------------------
 		mo_material.resize(model.materials.size());
@@ -324,10 +334,139 @@ private:
 			material._pathTexNormal = fn_texture(m.normalTexture.index, "_normal");
 		}
 
+		//------------------获取骨骼与动画-------------------
+		if (has_bone)
+		{
+			// 读取Node关系（Node和网格无关，只是层次关系，如果它是骨骼，则同名）
+			bone_data->_allNodeParent.resize(model.nodes.size(), -1);
+			for (size_t i = 0; i < model.nodes.size(); ++i)
+			{
+				// 子节点指向自己
+				for (size_t j = 0; j < model.nodes[i].children.size(); ++j)
+				{
+					bone_data->_allNodeParent[model.nodes[i].children[j]] = (int)i;
+				}
+			}
+			//父节点必须在前面
+#ifndef NDEBUG
+			for (size_t i = 0; i < bone_data->_allNodeParent.size(); ++i)
+			{
+				if (bone_data->_allNodeParent[i] != -1
+					&& bone_data->_allNodeParent[i] >= i)
+				{//如果 父id 大于等于 自己
+					log_err("节点关系错误：自己{}先于父节点{}出现",
+						i, bone_data->_allNodeParent[i]);
+				}
+			}
+#endif
+			bone_data->_allBoneOffset.resize(bone_data->_allNodeParent.size(), Mat::CreateIdentity());
+
+			//读取动画
+			for (size_t i = 0; i < model.animations.size(); ++i)
+			{
+				const tinygltf::Animation& ani = model.animations[i];
+				
+				std::string ani_name = ani.name;
+				if (ani_name.empty())
+				{
+					ani_name = format("{}#{}", res_name, i);
+					log_msg("动画名为空，生成名字为：{}", ani_name);
+				}
+				log_info("#{}{:=^32}动画", i, ani_name);
+				log_info("动画通道数：{}", ani.channels.size());
+
+				// 添加一个AnimationClip
+				AnimationClip& ani_clip = bone_data->_allAnimation[ani_name];
+				// 以node的大小，而不是NumChannels
+				ani_clip._allBoneKeyFrameMulti.resize(bone_data->_allNodeParent.size());
+				ani_clip._t0 = std::numeric_limits<FloatTime>::max();
+				ani_clip._t1 = std::numeric_limits<FloatTime>::min();
+
+				for (size_t j = 0; j < ani.channels.size(); ++j)
+				{
+					const tinygltf::AnimationChannel& chn = ani.channels[j];
+					// 写入对应 node的关键帧信息
+					BoneKeyFrameMulti& all_key_frame =
+						ani_clip._allBoneKeyFrameMulti[chn.target_node];
+
+					if (chn.target_path == "translation")
+						all_key_frame._type = BoneKeyFrameMulti::PathType::TRANSLATION;
+					else if (chn.target_path == "rotation")
+						all_key_frame._type = BoneKeyFrameMulti::PathType::ROATATION;
+					else if (chn.target_path == "scale")
+						all_key_frame._type = BoneKeyFrameMulti::PathType::SCALING;
+					else if (chn.target_path == "weights")
+					{
+
+					}
+					else
+						assert(0);
+
+					// input为时间
+					std::vector<float> all_time;
+					{
+						const tinygltf::AnimationSampler& sampler = ani.samplers[chn.sampler];
+						const tinygltf::Accessor& accessor = model.accessors[sampler.input];
+						tinygltf::BufferView& buf_view = model.bufferViews[accessor.bufferView];
+						tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
+						assert(accessor.componentType == TINYGLTF_COMPONENT_TYPE_FLOAT);
+
+						float* p = (float*)(buf.data.data() + buf_view.byteOffset + accessor.byteOffset);
+
+						for (size_t i = 0; i < accessor.count; ++i)
+						{
+							if (p[i] < ani_clip._t0)
+								ani_clip._t0 = p[i];
+							else if (p[i] > ani_clip._t1)
+								ani_clip._t1 = p[i];
+							all_time.push_back(p[i]);
+						}
+					}
+					// input为变换
+					{
+						const tinygltf::AnimationSampler& sampler = ani.samplers[chn.sampler];
+						const tinygltf::Accessor& accessor = model.accessors[sampler.output];
+						tinygltf::BufferView& buf_view = model.bufferViews[accessor.bufferView];
+						tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
+						assert(accessor.componentType == TINYGLTF_COMPONENT_TYPE_FLOAT);
+
+						float* p = (float*)(buf.data.data() + buf_view.byteOffset + accessor.byteOffset);
+
+						switch (accessor.type)
+						{
+						case TINYGLTF_TYPE_VEC3:
+							for (size_t i = 0; i < accessor.count; ++i)
+							{
+								BoneKeyFrame key;
+								key._t = all_time[i];
+								key._translation = *(Position3*)p;
+								all_key_frame._allKeyFrame.push_back(key);
+							}
+							break;
+						case TINYGLTF_TYPE_VEC4:
+							for (size_t i = 0; i < accessor.count; ++i)
+							{
+								BoneKeyFrame key;
+								key._t = all_time[i];
+								key._roationQuat = *(Position4*)p;
+								all_key_frame._allKeyFrame.push_back(key);
+							}
+							break;
+						default:
+							assert(0);
+							break;
+						}
+					}
+				}
+			}
+			int pause = 3;
+		}
+
 		// 按材质划分
 		struct PrimData
 		{
 			std::vector<Vertex> _allVertex;
+			std::vector<VertexBone> _allVertexBone;
 			std::vector<uint32_t> _allIndex;
 		};
 		std::vector<PrimData> map_material;
@@ -338,7 +477,13 @@ private:
 			for (tinygltf::Primitive& prim : mesh.primitives)
 			{
 				PrimData& prim_data = map_material[prim.material];
-				size_t vertex_offset = prim_data._allVertex.size();
+				size_t vertex_offset;
+
+				if (!has_bone)
+					vertex_offset = prim_data._allVertex.size();
+				else
+					vertex_offset = prim_data._allVertexBone.size();
+
 
 				// 索引
 				{
@@ -348,15 +493,27 @@ private:
 
 					int byte_stride = accessor.ByteStride(buf_view);
 					unsigned char* p = buf.data.data() + buf_view.byteOffset + accessor.byteOffset;
-
-					assert(byte_stride == 4);
-
-					for (size_t i = 0; i < accessor.count; ++i)
+					
+					if (accessor.componentType == TINYGLTF_COMPONENT_TYPE_UNSIGNED_INT)
 					{
-						uint32_t index = *(uint32_t*)p; 
-						prim_data._allIndex.push_back(vertex_offset + index);
-						p += byte_stride;
+						for (size_t i = 0; i < accessor.count; ++i)
+						{
+							uint32_t index = *(uint32_t*)p;
+							prim_data._allIndex.push_back((uint32_t)(vertex_offset + index));
+							p += byte_stride;
+						}
 					}
+					else if (accessor.componentType == TINYGLTF_COMPONENT_TYPE_UNSIGNED_SHORT)
+					{
+						for (size_t i = 0; i < accessor.count; ++i)
+						{
+							uint16_t index = *(uint16_t*)p;
+							prim_data._allIndex.push_back((uint32_t)(vertex_offset + index));
+							p += byte_stride;
+						}
+					}
+					else
+						assert(0);
 				}
 				// 位置
 				auto iter_pos = prim.attributes.find("POSITION");
@@ -366,16 +523,31 @@ private:
 					tinygltf::BufferView buf_view = model.bufferViews[accessor.bufferView];
 					tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
 
-					prim_data._allVertex.resize(vertex_offset + accessor.count);
+					if (!has_bone)
+						prim_data._allVertex.resize(vertex_offset + accessor.count);
+					else
+						prim_data._allVertexBone.resize(vertex_offset + accessor.count);
 
 					int byte_stride = accessor.ByteStride(buf_view);
 					unsigned char* p = buf.data.data() + buf_view.byteOffset + accessor.byteOffset;
 
-					for (size_t i = 0; i < accessor.count; ++i)
+					if (!has_bone)
 					{
-						Vertex& v = prim_data._allVertex[vertex_offset + i];
-						v._pos = *(Position3*)p;
-						p += byte_stride;
+						for (size_t i = 0; i < accessor.count; ++i)
+						{
+							Vertex& v = prim_data._allVertex[vertex_offset + i];
+							v._pos = *(Position3*)p;
+							p += byte_stride;
+						}
+					}
+					else
+					{
+						for (size_t i = 0; i < accessor.count; ++i)
+						{
+							VertexBone& v = prim_data._allVertexBone[vertex_offset + i];
+							v._pos = *(Position3*)p;
+							p += byte_stride;
+						}
 					}
 				}
 				// uv
@@ -389,11 +561,23 @@ private:
 					int byte_stride = accessor.ByteStride(buf_view);
 					unsigned char* p = buf.data.data() + buf_view.byteOffset + accessor.byteOffset;
 
-					for (size_t i = 0; i < accessor.count; ++i)
+					if (!has_bone)
 					{
-						Vertex& v = prim_data._allVertex[vertex_offset + i];
-						v._uv = *(Position2*)p;
-						p += byte_stride;
+						for (size_t i = 0; i < accessor.count; ++i)
+						{
+							Vertex& v = prim_data._allVertex[vertex_offset + i];
+							v._uv = *(Position2*)p;
+							p += byte_stride;
+						}
+					}
+					else
+					{
+						for (size_t i = 0; i < accessor.count; ++i)
+						{
+							VertexBone& v = prim_data._allVertexBone[vertex_offset + i];
+							v._uv = *(Position2*)p;
+							p += byte_stride;
+						}
 					}
 				}
 				// normal
@@ -407,11 +591,23 @@ private:
 					int byte_stride = accessor.ByteStride(buf_view);
 					unsigned char* p = buf.data.data() + buf_view.byteOffset + accessor.byteOffset;
 
-					for (size_t i = 0; i < accessor.count; ++i)
+					if (!has_bone)
 					{
-						Vertex& v = prim_data._allVertex[vertex_offset + i];
-						v._normal = *(Position3*)p;
-						p += byte_stride;
+						for (size_t i = 0; i < accessor.count; ++i)
+						{
+							Vertex& v = prim_data._allVertex[vertex_offset + i];
+							v._normal = *(Position3*)p;
+							p += byte_stride;
+						}
+					}
+					else
+					{
+						for (size_t i = 0; i < accessor.count; ++i)
+						{
+							VertexBone& v = prim_data._allVertexBone[vertex_offset + i];
+							v._normal = *(Position3*)p;
+							p += byte_stride;
+						}
 					}
 				}
 				// TANGENT
@@ -425,11 +621,72 @@ private:
 					int byte_stride = accessor.ByteStride(buf_view);
 					unsigned char* p = buf.data.data() + buf_view.byteOffset + accessor.byteOffset;
 
-					for (size_t i = 0; i < accessor.count; ++i)
+					if (!has_bone)
 					{
-						Vertex& v = prim_data._allVertex[vertex_offset + i];
-						v._tangent = *(Position3*)p;
-						p += byte_stride;
+						for (size_t i = 0; i < accessor.count; ++i)
+						{
+							Vertex& v = prim_data._allVertex[vertex_offset + i];
+							v._tangent = *(Position3*)p;
+							p += byte_stride;
+						}
+					}
+					else
+					{
+						for (size_t i = 0; i < accessor.count; ++i)
+						{
+							VertexBone& v = prim_data._allVertexBone[vertex_offset + i];
+							v._tangent = *(Position3*)p;
+							p += byte_stride;
+						}
+					}
+				}
+				// COLOR TODO
+				if (has_bone)
+				{
+					// JOINTS_0
+					auto iter_joints = prim.attributes.find("JOINTS_0");
+					if (iter_joints != prim.attributes.end())
+					{
+						tinygltf::Accessor accessor = model.accessors[iter_joints->second];
+						tinygltf::BufferView buf_view = model.bufferViews[accessor.bufferView];
+						tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
+
+						int byte_stride = accessor.ByteStride(buf_view);
+						unsigned char* p = buf.data.data() + buf_view.byteOffset + accessor.byteOffset;
+
+						assert(accessor.type == TINYGLTF_TYPE_VEC4);
+						assert(accessor.componentType == TINYGLTF_COMPONENT_TYPE_UNSIGNED_SHORT);
+
+						for (size_t i = 0; i < accessor.count; ++i)
+						{
+							VertexBone& v = prim_data._allVertexBone[vertex_offset + i];
+							v._boneID[0] = (uint8_t)*(unsigned short*)(p + 0);
+							v._boneID[1] = (uint8_t) * (unsigned short*)(p + 1);
+							v._boneID[2] = (uint8_t) * (unsigned short*)(p + 2);
+							v._boneID[3] = (uint8_t) * (unsigned short*)(p + 3);
+							p += byte_stride;
+						}
+					}
+					// WEIGHTS_0
+					auto iter_weights = prim.attributes.find("WEIGHTS_0");
+					if (iter_weights != prim.attributes.end())
+					{
+						tinygltf::Accessor accessor = model.accessors[iter_weights->second];
+						tinygltf::BufferView buf_view = model.bufferViews[accessor.bufferView];
+						tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
+
+						int byte_stride = accessor.ByteStride(buf_view);
+						unsigned char* p = buf.data.data() + buf_view.byteOffset + accessor.byteOffset;
+
+						assert(accessor.type == TINYGLTF_TYPE_VEC4);
+						assert(accessor.componentType == TINYGLTF_COMPONENT_TYPE_FLOAT);
+
+						for (size_t i = 0; i < accessor.count; ++i)
+						{
+							VertexBone& v = prim_data._allVertexBone[vertex_offset + i];
+							v._boneWeight = *(Position3*)p;
+							p += byte_stride;
+						}
 					}
 				}
 			}
@@ -446,17 +703,148 @@ private:
 			sub._range._countTriangle = prim_data._allIndex.size() / 3;
 			sub._indexMaterial = i;
 
-			for (uint32_t i : prim_data._allIndex)
+			if (!has_bone)
 			{
-				mo_indices.push_back(i + mo_vertices.size());
+				for (uint32_t i : prim_data._allIndex)
+				{
+					mo_indices.push_back((int)(i + mo_vertices.size()));
+				}
+				for (Vertex& v : prim_data._allVertex)
+				{
+					mo_vertices.push_back(v);
+				}
 			}
-			for (Vertex& v : prim_data._allVertex)
+			else
 			{
-				mo_vertices.push_back(v);
+				for (uint32_t i : prim_data._allIndex)
+				{
+					mo_indices.push_back((int)(i + mo_vertices_bone.size()));
+				}
+				for (VertexBone& v : prim_data._allVertexBone)
+				{
+					mo_vertices_bone.push_back(v);
+				}
 			}
 		}
-		log_msg("解析gltf模型完成：v_{}，i_{}", mo_vertices.size(), mo_indices.size());
+
+
+		if (has_bone)
+		{//读取蒙皮
+			assert(model.skins.size() <= 1);
+			for (size_t i = 0; i < model.skins.size(); ++i)
+			{
+				const tinygltf::Skin& skin = model.skins[i];
+
+				log_info("蒙皮，下标，骨架，骨骼：{}，{}，{}，{}",
+					skin.name, i, skin.skeleton, skin.joints.size());
+				// 记录偏移矩阵
+				const tinygltf::Accessor& accessor = model.accessors[skin.inverseBindMatrices];
+				tinygltf::BufferView& buf_view = model.bufferViews[accessor.bufferView];
+				tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
+				assert(accessor.componentType == TINYGLTF_COMPONENT_TYPE_FLOAT);
+
+				double* p = (double*)(buf.data.data() + buf_view.byteOffset + accessor.byteOffset);
+				bone_data->_allBoneOffset.resize(accessor.count);
+				for (size_t k = 0; k < accessor.count; ++k)
+				{
+					bone_data->_allBoneOffset[k] = _mat4_cast(p);
+				}
+			}
+		}
+
+		//记录到父节点矩阵
+		if (has_bone)
+		{
+			bone_data->_allNodeTrans2Parent.resize(model_object->_boneData->_allNodeParent.size());
+			for (size_t i = 0; i < bone_data->_allNodeParent.size(); ++i)
+			{
+				int parent_node = bone_data->_allNodeParent[i];
+				if (parent_node == -1)
+					bone_data->_allNodeTrans2Parent[i] = Mat::CreateIdentity();
+				else
+				{
+					bone_data->_allNodeTrans2Parent[i] = _mat4_cast(
+						model.nodes[parent_node].matrix);
+				}
+			}
+		}
+
+		if (!has_bone)
+		{
+			assert(mo_vertices_bone.empty());
+		}
+		else
+		{
+			assert(mo_vertices.empty());
+			assert(bone_data->_allNodeParent.size() 
+				== bone_data->_allNodeTrans2Parent.size());
+		}
+
+		
+
+		log_msg("解析gltf模型完成：v_{}，i_{}", 
+			!has_bone ? mo_vertices.size() : mo_vertices_bone.size(),
+			mo_indices.size());
 		return ret;
+	}
+
+	//
+	std::unordered_map<int, Matrix4> _get_node_to_world(const tinygltf::Model& model)
+	{
+		std::unordered_map<int, Matrix4> ret;
+
+		Matrix4 mat;
+		mat.Identity();
+		const tinygltf::Scene& scene = model.scenes[model.defaultScene];
+
+		for (size_t i = 0; i < scene.nodes.size(); ++i)
+		{
+			_process_node(model, ret, scene, scene.nodes[i], mat);
+		}
+		return ret;
+	}
+
+	Matrix4 _mat4_cast(const std::vector<double>& matrix)
+	{
+		if (matrix.empty())
+			return Mat::CreateIdentity();
+		Matrix4 ret;
+		for (size_t i = 0; i < 16; ++i)
+		{
+			ret.At(i) = (Float)matrix[i];
+		}
+		return ret;
+	}
+	Matrix4 _mat4_cast(double* p)
+	{
+		Matrix4 ret;
+		for (size_t i = 0; i < 16; ++i)
+		{
+			ret.At(i) = (Float)p[i];
+		}
+		return ret;
+	}
+
+	//递归遍历node
+	void _process_node(const tinygltf::Model& model,
+		std::unordered_map<int, Matrix4>& ret, 
+		const tinygltf::Scene& scene, int node, Matrix4& par_to_world)
+	{
+		const tinygltf::Node& nn = model.nodes[node];
+		//assimp是左边先变换
+		Matrix4 this_to_world = par_to_world * _mat4_cast(nn.matrix);
+
+		//如果node有mesh，则记录到世界的变换
+		if (nn.mesh > -1)
+		{
+			ret[nn.mesh] = this_to_world;
+		}
+
+		//继续遍历所有子节点（广度优先）
+		for (size_t i = 0; i < nn.children.size(); ++i)
+		{
+			_process_node(model, ret, scene, nn.children[i], this_to_world);
+		}
 	}
 };
 
