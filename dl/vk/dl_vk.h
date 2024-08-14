@@ -83,7 +83,7 @@ struct Texture
 // frame数量
 constexpr size_t NUM_MAX_FRAME_IN_FLIGHT = 2;
 // 最大图元数
-constexpr size_t NUM_MAX_PRIMITIVE = 128;
+constexpr size_t NUM_MAX_PRIMITIVE = 1024;
 // 最大描述符数量，应该是最大图元数 * frame * 2
 constexpr size_t NUM_MAX_DESCRIPTOR_POOL = NUM_MAX_FRAME_IN_FLIGHT * NUM_MAX_PRIMITIVE * 2;
 // 最大材质数（ubMaterial）

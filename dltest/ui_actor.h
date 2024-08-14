@@ -10,15 +10,15 @@ public:
 	UIActor() :
 		_bControl{ false }
 	{
-		_act = g_factory->CreateActor("room");
-		_act1 = g_factory->CreateActor("drone");
-		_act2 = g_factory->CreateActor("ak47");
-		_act3 = g_factory->CreateActor("man");
+		//_vecAct.push_back(g_factory->CreateActor("room"));
+		//_vecAct.push_back(g_factory->CreateActor("drone"));
+		//_vecAct.push_back(g_factory->CreateActor("ak47"));
+		_vecAct.push_back(g_factory->CreateActor("man"));
+		_vecAct.push_back(g_factory->CreateActor("dog"));
+		//_vecAct.push_back(g_factory->CreateActor("soldier"));
+		//_vecAct.push_back(g_factory->CreateActor("axis"));
 
-		_act->GetTrans()->SetTranslation({ 0, 0, 0 });
-		_act1->GetTrans()->SetTranslation({ 50, 0, 0 });
-		_act2->GetTrans()->SetTranslation({ 200, 0, 0 });
-		_act3->GetTrans()->SetTranslation({ 300, 0, 0 });
+		_cur = 0;
 	}
 	~UIActor()
 	{}
@@ -33,18 +33,35 @@ public:
 		else
 			g_system->SetCursorMode(System::CursorMode::NORMAL);
 
-		_act->Render();
-		_act1->Update();
-		_act1->Render();
-		_act2->Render();
-		_act3->Update();
-		_act3->Render();
+		if (g_input->KeyDown(KeyCode::KEY1))
+			_cur = 0;
+		else if (g_input->KeyDown(KeyCode::KEY2))
+			_cur = 1;
+		else if (g_input->KeyDown(KeyCode::KEY3))
+			_cur = 2;
+		else if (g_input->KeyDown(KeyCode::KEY4))
+			_cur = 3;
+		else if (g_input->KeyDown(KeyCode::KEY5))
+			_cur = 4;
+		else if (g_input->KeyDown(KeyCode::KEY6))
+			_cur = 5;
+		else if (g_input->KeyDown(KeyCode::KEY7))
+			_cur = 6;
+		else if (g_input->KeyDown(KeyCode::KEY8))
+			_cur = 7;
+		else if (g_input->KeyDown(KeyCode::KEY9))
+			_cur = 8;
+
+		if (_cur < _vecAct.size())
+		{
+			if (_vecAct[_cur]->HasAni())
+				_vecAct[_cur]->Update();
+			_vecAct[_cur]->Render();
+		}
 	}
 
 private:
-	gcActor _act;
-	gcActor _act1;
-	gcActor _act2;
-	gcActor _act3;
+	std::vector<gcActor> _vecAct;
 	bool _bControl;
+	size_t _cur;
 };
