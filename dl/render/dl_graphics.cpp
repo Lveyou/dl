@@ -109,6 +109,22 @@ void Graphics::PolygonSolid(const std::vector<Position3>& vec_pos)
 		}, true);
 }
 
+void Graphics::PolygonRegular(Float radius, unsigned n, const Position3& center)
+{
+	std::vector<Position3> mul_vertex;
+
+	Float a = Math::PI(2, n);
+	for (unsigned i = 0; i < n; ++i)
+	{
+		Float x = radius * cos(i * a);
+		Float y = radius * sin(i * a);
+		mul_vertex.push_back({ center[0] + x, center[1] + y });
+	}
+	for_couple(mul_vertex, [&](const Position3& p0, const Position3& p1) {
+		Line(p0, p1);
+		}, true);
+}
+
 void Graphics::Love()
 {
 	//f(x)=(0.64*sqrt(abs(x))-0.8+1.2^abs(x)*cos(200*x))*sqrt(cos(x))
@@ -234,6 +250,11 @@ void Graphics::RectangleSolid2D(const Position2& p0, const Position2& p1)
 	QuadSolid2D(p0, { p1[0], p0[1] }, p1, { p0[0], p1[1] });
 }
 
+void Graphics::Circle(const Position2& p0, Float radius, unsigned num_vertex)
+{
+	//PolygonRegular();
+}
+
 void Graphics::RenderCoor(Coor* coor, bool to_parent)
 {
 	SetCoor(coor);
@@ -263,7 +284,7 @@ void Graphics::StrokeLine(const Position2& p0, const Position2& p1, Float width 
 	QuadSolid2D(q);
 	if (round)
 	{
-		
+
 	}
 }
 

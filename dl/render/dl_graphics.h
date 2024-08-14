@@ -61,6 +61,8 @@ public:
 			Line(p0, p1);
 			}, true);
 	}*/
+	//！正多边形
+	void PolygonRegular(Float radius, unsigned n, const Position3& center);
 	//-----------------------------其余------------------------------
 	void Love();
 	//-----------------------------2d------------------------------
@@ -84,6 +86,8 @@ public:
 	void Rectangle2D(const Position2& p0, const Position2& p1);
 	//! 矩形填充
 	void RectangleSolid2D(const Position2& p0, const Position2& p1);
+	//! 绘制圆
+	void Circle(const Position2& p0, Float radius, unsigned num_vertex = 16);
 
 	//! 绘制Coor
 	void RenderCoor(Coor* coor, bool to_parent = true);

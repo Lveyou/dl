@@ -19,6 +19,7 @@
 #include <cassert>
 #include <stack>
 #include <variant>
+#include <array>
 
 namespace dl
 {
