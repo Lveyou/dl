@@ -40,13 +40,21 @@ struct BoneKeyFrame
 //! 多个节点关键帧组成的一个骨架
 struct BoneKeyFrameMulti
 {
-	//关键帧插值
+	//! 插值类型
+	enum class PathType
+	{
+		TRANSLATION,
+		ROATATION,
+		SCALING,
+	};
+
+	// 关键帧插值
 	void Interpolate(FloatTime t, Matrix4& mat)
 	{
-		//没有关键帧直接返回（保持不变）
+		// 没有关键帧直接返回（保持不变）
 		if (_allKeyFrame.empty())
 			return;
-		//变换顺序为SRT
+		// 变换顺序为SRT
 		mat.Identity();
 
 		if (t <= _allKeyFrame.front()._t)
@@ -89,7 +97,7 @@ struct BoneKeyFrameMulti
 			}
 		}
 	}
-
+	PathType _type;
 	std::vector<BoneKeyFrame> _allKeyFrame;
 };
 //! 动画片段，包含多个骨骼
@@ -239,21 +247,21 @@ public:
 		}
 	}
 private:
-	std::vector<int> _allNodeParent;//Node的父Node，下标为node_id
-	std::vector<Matrix4> _allNodeTrans2Parent;//Node到父Node的矩阵
-	std::vector<Matrix4> _allBoneOffset;//偏移矩阵
-	std::unordered_map<std::string, AnimationClip> _allAnimation;//动画片段
+	std::vector<int> _allNodeParent;// Node的父Node，下标为node_id
+	std::vector<Matrix4> _allNodeTrans2Parent;// Node到父Node的矩阵
+	std::vector<Matrix4> _allBoneOffset;// 偏移矩阵
+	std::unordered_map<std::string, AnimationClip> _allAnimation;// 动画片段
 };
 
 //! 骨骼动画实例
 class BoneAnimation
 {
 public:
-	BoneData* _skinndeData;//弱引用
-	std::vector<Matrix4> _finalTrans;//某时间点的最终变换
-	std::string _clipName;//当前动画名称
-	FloatTime _t;//时间点
-	size_t _id;//骨骼实例下标（不是ub下标）
+	BoneData* _skinndeData;// 弱引用
+	std::vector<Matrix4> _finalTrans;// 某时间点的最终变换
+	std::string _clipName;// 当前动画名称
+	FloatTime _t;// 时间点
+	size_t _id;// 骨骼实例下标（不是ub下标）
 
 	BoneAnimation() :
 		_skinndeData{ nullptr },

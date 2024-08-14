@@ -91,7 +91,7 @@ constexpr size_t NUM_MAX_MATERIAL = 50;
 // 最大骨骼实例（ubBone）
 constexpr size_t NUM_MAX_BONE = 128;
 // 单个实例最大骨骼数（ubBone[96]）与shader一致
-constexpr size_t NUM_MAX_BONE_TRANS = 96;
+constexpr size_t NUM_MAX_BONE_TRANS = 1024;
 
 // 最大drawcall数（2d）
 constexpr size_t NUM_MAX_DRAW_CALL_2D = 100;

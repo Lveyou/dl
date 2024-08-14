@@ -176,8 +176,10 @@ void log_imp(std::string_view str, const std::source_location location)
 		using namespace std::literals;
 		if (Erase::TailFromLast(s1, '('))
 			s1.pop_back();
+		Erase::AllSub(s1, "class "s);
 		Erase::AllSub(s1, "void"s);
 		Erase::AllSub(s1, "__cdecl"s);
+		//Erase::Range(",std::allocator<", ">")
 		s += fmt::format("|{:^48}", s1);
 	}
 	// 长字符串单独输出到一行
