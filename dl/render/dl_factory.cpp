@@ -765,7 +765,7 @@ BoneAnimation* FactoryImp::_create_model_bone_animation(std::string_view name)
 	if (iter == _mapName2Model.end())
 	{
 		log_err("未知模型名称: {}", name);
-		return 0;
+		return nullptr;
 	}
 	//现在只有一个model
 	std::vector<Model*>& mul_model = g_vk->GetMulModel(iter->second);
@@ -782,7 +782,7 @@ BoneAnimation* FactoryImp::_create_model_bone_animation(std::string_view name)
 	}
 	BoneAnimation* ret = new BoneAnimation;
 	ret->_skinndeData = bone_data;
-	ret->_finalTrans.resize(bone_data->_allNodeParent.size());
+	ret->_finalTrans.resize(bone_data->_allNodeParent.size(), Mat::CreateIdentity());
 	ret->_clipName = bone_data->_allAnimation.begin()->first;
 	ret->_id = g_vk->GetUboBoneFree();
 	if (ret->_id == -1)

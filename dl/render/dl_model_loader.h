@@ -394,7 +394,11 @@ private:
 							Vertex& v = mo_vertices[vertex_offset + i];
 							v._pos = *(Position3*)p;
 							// 没有骨骼则变换到世界
-							v._pos = toShorter(map_mesh_2_world[id_mesh] * toLonger(v._pos, 1.0f));
+							assert(map_mesh_2_world.contains((int)id_mesh));
+							v._pos = toShorter(map_mesh_2_world[(int)id_mesh] * toLonger(v._pos, 1.0f));
+							v._normal = {};
+							v._tangent = {};
+							v._uv = {};
 							p += byte_stride;
 						}
 					}
@@ -405,6 +409,11 @@ private:
 						{
 							VertexBone& v = mo_vertices_bone[vertex_offset + i];
 							v._pos = *(Position3*)p;
+							v._normal = {};
+							v._tangent = {};
+							v._uv = {};
+							v._boneID = {};
+							v._boneWeight = {};
 							p += byte_stride;
 						}
 					}
@@ -558,7 +567,7 @@ private:
 						for (size_t i = 0; i < accessor.count; ++i)
 						{
 							VertexBone& v = mo_vertices_bone[vertex_offset + i];
-							v._boneWeight = *(Position3*)p;
+							v._boneWeight = *(Position4*)p;
 							p += byte_stride;
 						}
 					}
@@ -590,15 +599,15 @@ private:
 			while (!all_node.empty())
 			{
 				// 栈顶
-				int node_parent = all_node.front();
+				int node_top = all_node.front();
 				all_node.pop_front();
 				// 当前节点记录矩阵
-				const tinygltf::Node& nn = model.nodes[node_parent];
-				bone_data->_allNodeTrans2Parent[node_parent] = _mat4_cast(model.nodes[node_parent].matrix);
+				const tinygltf::Node& nn = model.nodes[node_top];
+				bone_data->_allNodeTrans2Parent[node_top] = _get_node_to_parent(model, node_top);
 				// 添加子节点
 				for (size_t i = 0; i < nn.children.size(); ++i)
 				{
-					bone_data->_allNodeParent[nn.children[i]] = node_parent;
+					bone_data->_allNodeParent[nn.children[i]] = node_top;
 					all_node.push_back(nn.children[i]);
 				}
 			}
@@ -620,7 +629,7 @@ private:
 			{
 				const tinygltf::Skin& skin = model.skins[i];
 
-				log_info("蒙皮，下标，骨架，骨骼：{}，{}，{}，{}",
+				log_info("蒙皮，下标，根节点，骨骼数量：{}，{}，{}，{}",
 					skin.name, i, skin.skeleton, skin.joints.size());
 				// 记录偏移矩阵
 				const tinygltf::Accessor& accessor = model.accessors[skin.inverseBindMatrices];
@@ -628,20 +637,22 @@ private:
 				tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
 				assert(accessor.componentType == TINYGLTF_COMPONENT_TYPE_FLOAT);
 
-				double* p = (double*)(buf.data.data() + buf_view.byteOffset + accessor.byteOffset);
+				float* p = (float*)(buf.data.data() + buf_view.byteOffset + accessor.byteOffset);
 				bone_data->_allBoneOffset.resize(accessor.count);
 				for (size_t i = 0; i < accessor.count; ++i)
 				{
 					bone_data->_allBoneOffset[i] = _mat4_cast(p);
 					p += 16;
 				}
+
 				assert(accessor.count == skin.joints.size());
 				// node -> bone
 				bone_data->_allNode2Bone.resize(bone_data->_allNodeParent.size(), -1);
 				for (size_t i = 0; i < skin.joints.size(); ++i)
 				{
-					bone_data->_allNode2Bone[skin.joints[i]] = i;
+					bone_data->_allNode2Bone[skin.joints[i]] = (int)i;
 				}
+				int a = 3;
 			}
 			//读取动画
 			for (size_t i = 0; i < model.animations.size(); ++i)
@@ -697,11 +708,12 @@ private:
 
 						for (size_t i = 0; i < accessor.count; ++i)
 						{
-							if (p[i] < ani_clip._t0)
-								ani_clip._t0 = p[i];
-							else if (p[i] > ani_clip._t1)
-								ani_clip._t1 = p[i];
-							all_time.push_back(p[i]);
+							if (*p < ani_clip._t0)
+								ani_clip._t0 = *p;
+							else if (*p > ani_clip._t1)
+								ani_clip._t1 = *p;
+							all_time.push_back(*p);
+							++p;
 						}
 					}
 					// input为变换
@@ -721,7 +733,7 @@ private:
 							{
 								ModelAnimationKeyFrame key;
 								key._t = all_time[i];
-								key._translation = *(Position3*)p;
+								key._transform = *(Position4*)p;
 								all_key_frame._allKeyFrame.push_back(key);
 								p += 3;
 							}
@@ -731,7 +743,7 @@ private:
 							{
 								ModelAnimationKeyFrame key;
 								key._t = all_time[i];
-								key._roationQuat = *(Position4*)p;
+								key._transform = *(Position4*)p;
 								all_key_frame._allKeyFrame.push_back(key);
 								p += 4;
 							}
@@ -815,10 +827,43 @@ private:
 		return ret;
 	}
 
+	Position3 _vec3_cast(const std::vector<double>& vec3)
+	{
+		if (vec3.size() != 3)
+		{
+			assert(0);
+			return {};
+		}
+		Position3 ret;
+		for (size_t i = 0; i < 3; ++i)
+		{
+			ret[i] = (Float)vec3[i];
+		}
+		return ret;
+	}
+	Position4 _vec4_cast(const std::vector<double>& vec4)
+	{
+		if (vec4.size() != 4)
+		{
+			assert(0);
+			return {};
+		}
+		Position4 ret;
+		for (size_t i = 0; i < 4; ++i)
+		{
+			ret[i] = (Float)vec4[i];
+		}
+		return ret;
+	}
+	
+
 	Matrix4 _mat4_cast(const std::vector<double>& matrix)
 	{
-		if (matrix.empty())
+		if (matrix.size() != 16)
+		{
+			//assert(0);
 			return Mat::CreateIdentity();
+		}
 		Matrix4 ret;
 		for (size_t i = 0; i < 16; ++i)
 		{
@@ -826,7 +871,7 @@ private:
 		}
 		return ret;
 	}
-	Matrix4 _mat4_cast(double* p)
+	Matrix4 _mat4_cast(float* p)
 	{
 		Matrix4 ret;
 		for (size_t i = 0; i < 16; ++i)
@@ -842,8 +887,7 @@ private:
 		const tinygltf::Scene& scene, int node, Matrix4& par_to_world)
 	{
 		const tinygltf::Node& nn = model.nodes[node];
-		//assimp是左边先变换
-		Matrix4 this_to_world = par_to_world * _mat4_cast(nn.matrix);
+		Matrix4 this_to_world = par_to_world * _get_node_to_parent(model, node);
 
 		//如果node有mesh，则记录到世界的变换
 		if (nn.mesh > -1)
@@ -856,6 +900,23 @@ private:
 		{
 			_process_node(model, ret, scene, nn.children[i], this_to_world);
 		}
+	}
+
+	Matrix4 _get_node_to_parent(const tinygltf::Model& model, int node)
+	{
+		const tinygltf::Node& nn = model.nodes[node];
+		if (nn.matrix.size() == 16)
+			return _mat4_cast(nn.matrix);
+
+		Matrix4 mat = Mat::CreateIdentity();
+		// srt
+		if (nn.translation.size() == 3)
+			mat *= Mat::CreateTranslation(_vec3_cast(nn.translation));
+		if (nn.rotation.size() == 4)
+			mat *= Mat::CreateRotation(_vec4_cast(nn.rotation));
+		if (nn.scale.size() == 3)
+			mat *= Mat::CreateTranslation(_vec3_cast(nn.scale));
+		return mat;
 	}
 };
 

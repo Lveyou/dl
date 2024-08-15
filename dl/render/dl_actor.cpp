@@ -21,8 +21,6 @@ void Actor::Update(FloatTime dt /*= 0*/)
 	if (dt == 0)
 		dt = g_time->GetDelta();
 	_boneAnimation->Update(dt);
-
-	g_vk->UpdateUboBone(_boneAnimation->_id, _boneAnimation->_finalTrans);
 }
 
 
@@ -60,6 +58,9 @@ void Actor::Render()
 
 		for (auto& iter : mul_model)
 			iter->_mulNode.push_back({ id, id_bone });
+
+		if(id_bone != -1)
+			g_vk->UpdateUboBone(id_bone, _boneAnimation->_finalTrans);
 		return;
 	}
 }

@@ -25,15 +25,11 @@ struct ModelAnimationKeyFrame
 {
 	ModelAnimationKeyFrame() :
 		_t(-1.0f),//负数代表无效
-		_translation{},
-		_roationQuat{ 1.0f, 0.0f, 0.0f, 0.0f },
-		_scaling{ 1.0f, 1.0f, 1.0f }
+		_transform{}
 	{}
 
 	FloatTime _t;
-	Position3 _translation;
-	Position4 _roationQuat;
-	Position3 _scaling;
+	Position4 _transform;
 };
 
 
@@ -49,53 +45,30 @@ struct ModelAnimationChannel
 	};
 
 	// 关键帧插值
-	void Interpolate(FloatTime t, Matrix4& mat)
+	bool Interpolate(FloatTime t, Position3& v_t, Position4& v_r, Position3& v_s)
 	{
 		// 没有关键帧直接返回（保持不变）
 		if (_allKeyFrame.empty())
-			return;
-		// 变换顺序为SRT
-		mat.Identity();
-
-		if (t <= _allKeyFrame.front()._t)
+			return false;
+		for (size_t i = 0; i < _allKeyFrame.size() - 1; ++i)
 		{
-			ModelAnimationKeyFrame& key_frame = _allKeyFrame.front();
-			Matrix4 mat_t = Mat::CreateTranslation(key_frame._translation);
-			Matrix4 mat_r = Mat::CreateRotation(key_frame._roationQuat);
-			Matrix4 mat_s = Mat::CreateScaling(key_frame._scaling);
-			mat = mat_t * mat_r * mat_s;
-		}
-		else if (t >= _allKeyFrame.back()._t)
-		{
-			ModelAnimationKeyFrame& key_frame = _allKeyFrame.back();
-			Matrix4 mat_t = Mat::CreateTranslation(key_frame._translation);
-			Matrix4 mat_r = Mat::CreateRotation(key_frame._roationQuat);
-			Matrix4 mat_s = Mat::CreateScaling(key_frame._scaling);
-			mat = mat_t * mat_r * mat_s;
-		}
-		else
-		{
-			for (size_t i = 0; i < _allKeyFrame.size() - 1; ++i)
-			{//[0, n-1)
-				ModelAnimationKeyFrame& kf_0 = _allKeyFrame[i];
-				ModelAnimationKeyFrame& kf_1 = _allKeyFrame[i + 1];
-				//找到时间范围内
-				if (t >= kf_0._t && t <= kf_1._t)
-				{
-					FloatTime percent = (t - kf_0._t) / (kf_1._t - kf_0._t);
+			// [0, n-1)
+			ModelAnimationKeyFrame& kf_0 = _allKeyFrame[i];
+			ModelAnimationKeyFrame& kf_1 = _allKeyFrame[i + 1];
+			if (t >= kf_0._t && t <= kf_1._t)
+			{
+				FloatTime percent = (t - kf_0._t) / (kf_1._t - kf_0._t);
 
-					Position3 t = Each::Lerp(kf_0._translation, kf_1._translation, percent);
-					Position4 r = Math::Slerp(kf_0._roationQuat, kf_1._roationQuat, percent);
-					Position3 s = Each::Lerp(kf_0._scaling, kf_1._scaling, percent);
-
-					Matrix4 mat_t = Mat::CreateTranslation(t);
-					Matrix4 mat_r = Mat::CreateRotation(r);
-					Matrix4 mat_s = Mat::CreateScaling(s);
-					mat = mat_t * mat_r * mat_s;
-					break;
-				}
+				if (_type == PathType::TRANSLATION)
+					v_t = Each::Lerp(*(Position3*)&kf_0._transform, *(Position3*)&kf_1._transform, percent);
+				else if(_type == PathType::ROATATION)
+					v_r = Math::Slerp(kf_0._transform, kf_1._transform, percent);
+				else if (_type == PathType::SCALING)
+					v_s = Each::Lerp(*(Position3*)&kf_0._transform, *(Position3*)&kf_1._transform, percent);
+				return true;
 			}
 		}
+		return false;
 	}
 	PathType _type;
 	std::vector<ModelAnimationKeyFrame> _allKeyFrame;
@@ -112,11 +85,34 @@ public:
 		return _t1;
 	}
 	//插值
-	void Interpolate(FloatTime t, std::vector<Matrix4>& bone_trans)
+	void Interpolate(FloatTime t, std::vector<Matrix4>& node_trans)
 	{
+		std::vector<char> node_v;
+		std::vector<Position3> node_t;
+		std::vector<Position4> node_r;
+		std::vector<Position3> node_s;
+		node_v.resize(node_trans.size());
+		node_t.resize(node_trans.size());
+		node_r.resize(node_trans.size(), { 1.0_f, 0, 0, 0 });
+		node_s.resize(node_trans.size(), { 1.0_f, 1.0_f, 1.0_f });
+
 		for (size_t i = 0; i < _allModelAnimation.size(); ++i)
 		{
-			_allModelAnimation[i].Interpolate(t, bone_trans[i]);
+			if (_allModelAnimation[i].Interpolate(t, node_t[i], node_r[i], node_s[i]))
+				node_v[i] = 1;
+		}
+		// 变换顺序为SRT
+		for (size_t i = 0; i < node_trans.size(); ++i)
+		{
+			if (node_v[i])
+			{
+				Matrix4 mat_t = Mat::CreateTranslation(node_t[i]);
+				Matrix4 mat_r = Mat::CreateRotation(node_r[i]);
+				Matrix4 mat_s = Mat::CreateScaling(node_s[i]);
+				node_trans[i] = mat_t * mat_r * mat_s;
+			}
+			else
+				node_trans[i] = Mat::CreateIdentity();
 		}
 	}
 };
@@ -152,13 +148,13 @@ public:
 		std::vector<Matrix4> trans_to_parent = _allNodeTrans2Parent;
 
 		// 根据动画进行插值
-		auto clip = _allAnimation.find(std::string{ clip_name });
-		clip->second.Interpolate(t, trans_to_parent);
+		auto iter = _allAnimation.find(std::string{ clip_name });
+		ModelAnimation& clip = iter->second;
+		clip.Interpolate(t, trans_to_parent);
 
-		// 将节点变换到根空间
-		std::vector<Matrix4> trans_to_root(num_node);
 
 		// 计算trans_to_root
+		std::vector<Matrix4> trans_to_root(num_node);
 		for (size_t i = 0; i < num_node; ++i)
 		{
 			// 父节点下标
@@ -176,7 +172,7 @@ public:
 			}
 		}
 
-		//计算最终矩阵
+		// 计算最终矩阵
 		for (size_t i = 0; i < num_node; ++i)
 		{
 			if (_allNode2Bone[i] == -1)
@@ -184,7 +180,7 @@ public:
 				final_trans[i] = trans_to_root[i];
 			}
 			else
-			{
+			{// 先使用偏移矩阵，转到局部空间，再使用动画插值后的矩阵，转换到世界矩阵
 				Matrix4& mat_offset = _allBoneOffset[_allNode2Bone[i]];
 				Matrix4& mat_to_root = trans_to_root[i];
 				final_trans[i] = mat_to_root * mat_offset;
@@ -309,13 +305,8 @@ public:
 		_t += dt;
 		if (_t > _skinndeData->GetClipEndTime(_clipName))
 			_t = 0;
-		if(true)
-			_skinndeData->GetFinalTrans(_clipName, _t, _finalTrans);
-		else
-		{
-			for (auto& iter : _finalTrans)
-				iter.Identity();
-		}
+
+		_skinndeData->GetFinalTrans(_clipName, _t, _finalTrans);
 	}
 };
 

@@ -113,11 +113,11 @@ void Graphics::PolygonRegular(Float radius, unsigned n, const Position3& center)
 {
 	std::vector<Position3> mul_vertex;
 
-	Float a = Math::PI(2, n);
+	Float a = (Float)Math::PI(2u, n);
 	for (unsigned i = 0; i < n; ++i)
 	{
-		Float x = radius * cos(i * a);
-		Float y = radius * sin(i * a);
+		Float x = radius * std::cos(i * a);
+		Float y = radius * std::sin(i * a);
 		mul_vertex.push_back({ center[0] + x, center[1] + y });
 	}
 	for_couple(mul_vertex, [&](const Position3& p0, const Position3& p1) {

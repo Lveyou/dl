@@ -2643,7 +2643,7 @@ dl::Coor* VK::GetRootCoor(size_t index)
 	if (coor == nullptr)
 	{
 		coor = Coor::Create();
-		coor->_rootIndex = index;
+		coor->_rootIndex = (int)index;
 	}
 
 	return coor;

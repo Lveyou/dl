@@ -64,8 +64,8 @@ struct VertexBone
 	Position2 _uv;
 	Position3 _normal;
 	Position3 _tangent;
-	Position3 _boneWeight;
-	uint8_t _boneID[NUM_BONE];
+	Position4 _boneWeight;
+	std::array<uint8_t, NUM_BONE> _boneID;
 	static VkVertexInputBindingDescription getBindingDescription()
 	{
 		VkVertexInputBindingDescription bindingDescription{};
@@ -95,7 +95,7 @@ struct VertexBone
 		attributeDescriptions[3].offset = offsetof(VertexBone, _tangent);
 		attributeDescriptions[4].binding = 0;
 		attributeDescriptions[4].location = 4;
-		attributeDescriptions[4].format = VK_FORMAT_R32G32B32_SFLOAT;
+		attributeDescriptions[4].format = VK_FORMAT_R32G32B32A32_SFLOAT;
 		attributeDescriptions[4].offset = offsetof(VertexBone, _boneWeight);
 		attributeDescriptions[5].binding = 0;
 		attributeDescriptions[5].location = 5;

@@ -12,7 +12,7 @@ public:
 	{
 		//_vecAct.push_back(g_factory->CreateActor("room"));
 		//_vecAct.push_back(g_factory->CreateActor("drone"));
-		//_vecAct.push_back(g_factory->CreateActor("ak47"));
+		_vecAct.push_back(g_factory->CreateActor("ak47"));
 		_vecAct.push_back(g_factory->CreateActor("man"));
 		_vecAct.push_back(g_factory->CreateActor("dog"));
 		//_vecAct.push_back(g_factory->CreateActor("soldier"));
@@ -54,7 +54,7 @@ public:
 
 		if (_cur < _vecAct.size())
 		{
-			if (_vecAct[_cur]->HasAni())
+			if (_vecAct[_cur]->HasAni() && g_input->KeyState(KeyCode::LEFT_CONTROL))
 				_vecAct[_cur]->Update();
 			_vecAct[_cur]->Render();
 		}
