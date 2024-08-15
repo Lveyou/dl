@@ -7,11 +7,7 @@
 * @author	lveyou
 * @date		22-09-02
 *
-* @note		由于Assimp库过于庞大，我们只在windows平台使用动态链接库
-* @note		Assimp默认为右手坐标系（+X 指向右侧，+Y 指向上方，+Z 指向屏幕外朝向观看者）
-* @note		逆时针顶点绕序为正面
-* @note		行优先矩阵
-* @note		以上为旧注释，将来只支持gltf
+* @note		支持obj、gltf
 */
 #pragma once
 
@@ -529,10 +525,11 @@ private:
 							for (size_t i = 0; i < accessor.count; ++i)
 							{
 								VertexBone& v = mo_vertices_bone[vertex_offset + i];
-								v._boneID[0] = (uint8_t)*(unsigned char*)(p + 0);
-								v._boneID[1] = (uint8_t)*(unsigned char*)(p + 1);
-								v._boneID[2] = (uint8_t)*(unsigned char*)(p + 2);
-								v._boneID[3] = (uint8_t)*(unsigned char*)(p + 3);
+								v._boneID = { 
+									(uint8_t)*(p + 0),
+									(uint8_t)*(p + 1),
+									(uint8_t)*(p + 2),
+									(uint8_t)*(p + 3)};
 								p += byte_stride;
 							}
 						}
@@ -541,10 +538,11 @@ private:
 							for (size_t i = 0; i < accessor.count; ++i)
 							{
 								VertexBone& v = mo_vertices_bone[vertex_offset + i];
-								v._boneID[0] = (uint8_t)*(unsigned short*)(p + 0);
-								v._boneID[1] = (uint8_t)*(unsigned short*)(p + 1);
-								v._boneID[2] = (uint8_t)*(unsigned short*)(p + 2);
-								v._boneID[3] = (uint8_t)*(unsigned short*)(p + 3);
+								v._boneID = { 
+									(uint8_t)*((uint16_t*)p + 0),
+									(uint8_t)*((uint16_t*)p + 1),
+									(uint8_t)*((uint16_t*)p + 2),
+									(uint8_t)*((uint16_t*)p + 3)};
 								p += byte_stride;
 							}
 						}
@@ -646,13 +644,23 @@ private:
 				}
 
 				assert(accessor.count == skin.joints.size());
+				//
+				std::vector<int> bone_2_node;
+				bone_2_node.resize(skin.joints.size());
 				// node -> bone
 				bone_data->_allNode2Bone.resize(bone_data->_allNodeParent.size(), -1);
 				for (size_t i = 0; i < skin.joints.size(); ++i)
 				{
 					bone_data->_allNode2Bone[skin.joints[i]] = (int)i;
+					bone_2_node[i] = skin.joints[i];
 				}
 				int a = 3;
+
+				for (VertexBone& v : mo_vertices_bone)
+				{
+					for (uint8_t& id : v._boneID)
+						id = bone_2_node[id];
+				}
 			}
 			//读取动画
 			for (size_t i = 0; i < model.animations.size(); ++i)
@@ -671,7 +679,7 @@ private:
 				// 添加一个AnimationClip
 				ModelAnimation& ani_clip = bone_data->_allAnimation[ani_name];
 				// 以node的大小
-				ani_clip._allModelAnimation.resize(bone_data->_allNodeParent.size());
+				ani_clip._allModelAnimationChannel.resize(bone_data->_allNodeParent.size());
 				ani_clip._t0 = std::numeric_limits<FloatTime>::max();
 				ani_clip._t1 = std::numeric_limits<FloatTime>::min();
 
@@ -680,7 +688,7 @@ private:
 					const tinygltf::AnimationChannel& chn = ani.channels[j];
 					// 写入对应 node的关键帧信息
 					ModelAnimationChannel& all_key_frame =
-						ani_clip._allModelAnimation[chn.target_node];
+						ani_clip._allModelAnimationChannel[chn.target_node];
 
 					if (chn.target_path == "translation")
 						all_key_frame._type = ModelAnimationChannel::PathType::TRANSLATION;
@@ -759,7 +767,7 @@ private:
 
 
 		//子网格合并
-		if (true)
+		if (false)
 		{//合并网格连续，且材质相同的项
 			std::vector<ModelObjectSub> vec_sub;
 			ModelObjectSub* pre = nullptr;
@@ -861,7 +869,7 @@ private:
 	{
 		if (matrix.size() != 16)
 		{
-			//assert(0);
+			assert(0);
 			return Mat::CreateIdentity();
 		}
 		Matrix4 ret;

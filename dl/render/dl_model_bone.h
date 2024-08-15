@@ -78,7 +78,7 @@ struct ModelAnimation
 {
 	FloatTime _t0;
 	FloatTime _t1;
-	std::vector<ModelAnimationChannel> _allModelAnimation;
+	std::vector<ModelAnimationChannel> _allModelAnimationChannel;
 public:
 	FloatTime GetClipEndTime()
 	{
@@ -96,9 +96,9 @@ public:
 		node_r.resize(node_trans.size(), { 1.0_f, 0, 0, 0 });
 		node_s.resize(node_trans.size(), { 1.0_f, 1.0_f, 1.0_f });
 
-		for (size_t i = 0; i < _allModelAnimation.size(); ++i)
+		for (size_t i = 0; i < _allModelAnimationChannel.size(); ++i)
 		{
-			if (_allModelAnimation[i].Interpolate(t, node_t[i], node_r[i], node_s[i]))
+			if (_allModelAnimationChannel[i].Interpolate(t, node_t[i], node_r[i], node_s[i]))
 				node_v[i] = 1;
 		}
 		// 变换顺序为SRT
@@ -125,17 +125,10 @@ class BoneData
 	friend class BoneAnimation;
 	friend class Actor;
 public:
-	//偏移矩阵先初始化
-	size_t GetBoneSize() { return _allBoneOffset.size(); }
 	FloatTime GetClipEndTime(std::string_view cilp_name)
 	{
 		auto clip = _allAnimation.find(std::string{ cilp_name });
 		return clip->second.GetClipEndTime();
-	}
-	//返回偏移矩阵（单位矩阵才是静止状态）
-	std::vector<Matrix4> GetBoneOffset()
-	{
-		return _allBoneOffset;
 	}
 
 	// 或许可以缓存常用时刻的变换
@@ -204,11 +197,11 @@ public:
 			s.Write(&name);
 			s.Write(&clip._t0);
 			s.Write(&clip._t1);
-			size_t size1 = clip._allModelAnimation.size();
+			size_t size1 = clip._allModelAnimationChannel.size();
 			s.Write(&size1);
 			for (size_t i = 0; i < size1; ++i)
 			{
-				const ModelAnimationChannel& kf_mul = clip._allModelAnimation[i];
+				const ModelAnimationChannel& kf_mul = clip._allModelAnimationChannel[i];
 				s.Write(&kf_mul._type);
 				size_t size2 = kf_mul._allKeyFrame.size();
 				s.Write(&size2);
@@ -238,10 +231,10 @@ public:
 			s.Read(&clip._t1);
 			size_t size1;
 			s.Read(&size1);
-			clip._allModelAnimation.resize(size1);
+			clip._allModelAnimationChannel.resize(size1);
 			for (size_t i = 0; i < size1; ++i)
 			{
-				ModelAnimationChannel& kf_mul = clip._allModelAnimation[i];
+				ModelAnimationChannel& kf_mul = clip._allModelAnimationChannel[i];
 				s.Read(&kf_mul._type);
 				size_t size2;
 				s.Read(&size2);
