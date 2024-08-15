@@ -20,6 +20,18 @@
 namespace dl
 {
 
+// 就是bone的变换信息
+struct Joint
+{
+	Position3 _t;
+	Position4 _r;
+	Position3 _s;
+	Joint() :
+		_t{},
+		_r{ 1,0,0,0 },
+		_s{ 1,1,1 }
+	{}
+};
 //! 动画关键帧（不变量）
 struct ModelAnimationKeyFrame
 {
@@ -45,32 +57,61 @@ struct ModelAnimationChannel
 	};
 
 	// 关键帧插值
-	bool Interpolate(FloatTime t, Position3& v_t, Position4& v_r, Position3& v_s)
+	void Interpolate(FloatTime t, Joint& joint)
 	{
 		// 没有关键帧直接返回（保持不变）
 		if (_allKeyFrame.empty())
-			return false;
-		for (size_t i = 0; i < _allKeyFrame.size() - 1; ++i)
-		{
-			// [0, n-1)
-			ModelAnimationKeyFrame& kf_0 = _allKeyFrame[i];
-			ModelAnimationKeyFrame& kf_1 = _allKeyFrame[i + 1];
-			if (t >= kf_0._t && t <= kf_1._t)
-			{
-				FloatTime percent = (t - kf_0._t) / (kf_1._t - kf_0._t);
+			return;
 
-				if (_type == PathType::TRANSLATION)
-					v_t = Each::Lerp(*(Position3*)&kf_0._transform, *(Position3*)&kf_1._transform, percent);
-				else if(_type == PathType::ROATATION)
-					v_r = Math::Slerp(kf_0._transform, kf_1._transform, percent);
-				else if (_type == PathType::SCALING)
-					v_s = Each::Lerp(*(Position3*)&kf_0._transform, *(Position3*)&kf_1._transform, percent);
-				return true;
+		int idx = -1;
+		if (t < _allKeyFrame.front()._t)
+			idx = 0;
+		else if (t > _allKeyFrame.back()._t)
+			idx = _allKeyFrame.size() - 2;
+		else
+		{
+			for (size_t i = 0; i < _allKeyFrame.size() - 1; ++i)
+			{
+				// [0, n-1)
+				ModelAnimationKeyFrame& kf_0 = _allKeyFrame[i];
+				ModelAnimationKeyFrame& kf_1 = _allKeyFrame[i + 1];
+				if (t >= kf_0._t && t <= kf_1._t)
+				{
+					idx = i;
+					break;
+				}
 			}
 		}
-		return false;
+		if (idx == -1)
+			return;
+
+		ModelAnimationKeyFrame& kf_0 = _allKeyFrame[idx];
+		ModelAnimationKeyFrame& kf_1 = _allKeyFrame[idx + 1];
+		FloatTime percent = (t - kf_0._t) / (kf_1._t - kf_0._t);
+
+		if (_type == PathType::TRANSLATION)
+		{
+			joint._t = Each::Lerp(
+				*(Position3*)&kf_0._transform, 
+				*(Position3*)&kf_1._transform, percent);
+		}
+		else if (_type == PathType::ROATATION)
+		{
+			joint._r = Math::Slerp(kf_0._transform, kf_1._transform, percent);
+		}
+		else if (_type == PathType::SCALING)
+		{
+			joint._s = Each::Lerp(
+				*(Position3*)&kf_0._transform,
+				*(Position3*)&kf_1._transform, percent);
+		}
+		else
+		{
+			assert(0);
+		}
 	}
 	PathType _type;
+	int _boneId;
 	std::vector<ModelAnimationKeyFrame> _allKeyFrame;
 };
 //! 动画，包含多个动画通道
@@ -85,34 +126,15 @@ public:
 		return _t1;
 	}
 	//插值
-	void Interpolate(FloatTime t, std::vector<Matrix4>& node_trans)
+	void InterpolateAll(FloatTime t, std::vector<Joint>& all_joint)
 	{
-		std::vector<char> node_v;
-		std::vector<Position3> node_t;
-		std::vector<Position4> node_r;
-		std::vector<Position3> node_s;
-		node_v.resize(node_trans.size());
-		node_t.resize(node_trans.size());
-		node_r.resize(node_trans.size(), { 1.0_f, 0, 0, 0 });
-		node_s.resize(node_trans.size(), { 1.0_f, 1.0_f, 1.0_f });
-
+		// 一个通道只会平移、旋转、缩放其中一种
+		// 多个通道影响同一个bone，需要相矩阵乘起来
 		for (size_t i = 0; i < _allModelAnimationChannel.size(); ++i)
 		{
-			if (_allModelAnimationChannel[i].Interpolate(t, node_t[i], node_r[i], node_s[i]))
-				node_v[i] = 1;
-		}
-		// 变换顺序为SRT
-		for (size_t i = 0; i < node_trans.size(); ++i)
-		{
-			if (node_v[i])
-			{
-				Matrix4 mat_t = Mat::CreateTranslation(node_t[i]);
-				Matrix4 mat_r = Mat::CreateRotation(node_r[i]);
-				Matrix4 mat_s = Mat::CreateScaling(node_s[i]);
-				node_trans[i] = mat_t * mat_r * mat_s;
-			}
-			else
-				node_trans[i] = Mat::CreateIdentity();
+			ModelAnimationChannel& channel = _allModelAnimationChannel[i];
+			if(channel._boneId != -1)
+				channel.Interpolate(t, all_joint[channel._boneId]);
 		}
 	}
 };
@@ -138,32 +160,42 @@ public:
 		// 骨骼数量
 		size_t num_bone = _allBoneOffset.size();
 
-		// 变换到父节点的矩阵
-		std::vector<Matrix4> trans_to_parent = _allBoneTrans2Parent;
+		// 变换到父骨骼的矩阵
+		std::vector<Matrix4> trans_to_parent;
+		trans_to_parent.resize(num_bone);
+
+		std::vector<Joint> all_joint;
+		all_joint.resize(num_bone);
 
 		// 根据动画进行插值
 		auto iter = _allAnimation.find(std::string{ clip_name });
 		ModelAnimation& clip = iter->second;
-		clip.Interpolate(t, trans_to_parent);
+		clip.InterpolateAll(t, all_joint);
 
+		//
+		for (size_t i = 0; i < all_joint.size(); ++i)
+		{
+			Joint& joint = all_joint[i];
+			Matrix4 mat_t = Mat::CreateTranslation(joint._t);
+			Matrix4 mat_r = Mat::CreateRotation(joint._r);
+			Matrix4 mat_s = Mat::CreateScaling(joint._s);
+			trans_to_parent[i] = mat_t * mat_r * mat_s;
+		}
 
 		// 计算trans_to_root
-		std::vector<Matrix4> trans_to_root(num_bone);
-		for (size_t i = 0; i < num_bone; ++i)
+		std::vector<Matrix4> trans_to_root;
+		trans_to_root.resize(num_bone);
+
+		trans_to_root[0] = trans_to_parent[0];
+		for (size_t i = 1; i < num_bone; ++i)
 		{
-			// 父节点下标
+			// 自己到父
+			Matrix4& mat_to_parent = trans_to_parent[i];
+			// 父骨骼 到 根 的矩阵
 			int index_parent = _allBoneParent[i];
-			if(index_parent == -1)// 指向-1为根节点，无需计算
-				trans_to_root[i] = trans_to_parent[i];
-			else
-			{
-				//自己到父
-				Matrix4& mat_to_parent = trans_to_parent[i];
-				//父骨骼 到 根 的矩阵
-				Matrix4& parent_to_root = trans_to_root[index_parent];
-				//自己到根的矩阵 = 自己到父，再父到根
-				trans_to_root[i] = parent_to_root * mat_to_parent;
-			}
+			Matrix4& mat_parent_to_root = trans_to_root[index_parent];
+			// 自己到根的矩阵 = 自己到父，再父到根
+			trans_to_root[i] = mat_parent_to_root * mat_to_parent;
 		}
 
 		// 计算最终矩阵
@@ -172,8 +204,9 @@ public:
 			// 先使用偏移矩阵，转到局部空间，再使用动画插值后的矩阵，转换到世界矩阵
 			Matrix4& mat_offset = _allBoneOffset[i];
 			Matrix4& mat_to_root = trans_to_root[i];
-			final_trans[i] = mat_to_root * mat_offset;
+			final_trans[i] =  mat_to_root * mat_offset;
 		}
+		//_root2Model *
 	}
 
 	void Save(StreamOutput& s)
@@ -197,6 +230,7 @@ public:
 			{
 				const ModelAnimationChannel& kf_mul = clip._allModelAnimationChannel[i];
 				s.Write(&kf_mul._type);
+				s.Write(&kf_mul._boneId);
 				size_t size2 = kf_mul._allKeyFrame.size();
 				s.Write(&size2);
 				for (size_t j = 0; j < size2; ++j)
@@ -229,6 +263,7 @@ public:
 			{
 				ModelAnimationChannel& kf_mul = clip._allModelAnimationChannel[i];
 				s.Read(&kf_mul._type);
+				s.Read(&kf_mul._boneId);
 				size_t size2;
 				s.Read(&size2);
 				kf_mul._allKeyFrame.resize(size2);
@@ -244,6 +279,7 @@ private:
 	std::vector<Matrix4> _allBoneTrans2Parent;// Bone到父Bone的矩阵
 	std::vector<Matrix4> _allBoneOffset;// Bone偏移矩阵
 	std::unordered_map<std::string, ModelAnimation> _allAnimation;// 动画片段
+	Matrix4 _root2Model;
 };
 
 //! 骨骼动画实例

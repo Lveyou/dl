@@ -25,14 +25,14 @@ void Test()
 {
 	//String::TestSplit();
 
-	Tool::Archiver::Param p;
-	p._bCrc = true;
-	p._compressMode = Memory::E_ZIP;
-	p._out = "temp/test.dat";
-	p._src = "G:/dl/document/";
-	Tool::Archiver::Compress(p);
+	//Tool::Archiver::Param p;
+	//p._bCrc = true;
+	//p._compressMode = Memory::E_ZIP;
+	//p._out = "temp/test.dat";
+	//p._src = "G:/dl/document/";
+	//Tool::Archiver::Compress(p);
 
-	Tool::Archiver::Dempress(p._out, "temp/test/");
+	//Tool::Archiver::Dempress(p._out, "temp/test/");
 	/*{
 		DB::Sqlite* s = DB::Sqlite::Create();
 		s->Open("test.db");
