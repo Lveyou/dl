@@ -580,47 +580,8 @@ private:
 		
 		if (has_bone)
 		{
-			// 读取Node关系（可能没有骨骼，动画直接控制节点）
-			bone_data->_allNodeParent.resize(model.nodes.size(), -1);
-			bone_data->_allNodeTrans2Parent.resize(model.nodes.size(), Mat::CreateIdentity());
-
-			// 只处理默认场景
-			const tinygltf::Scene& scene = model.scenes[model.defaultScene];
-
-			// 记录节点关系
-			std::list<int> all_node;
-			for (size_t i = 0; i < scene.nodes.size(); ++i)
-			{
-				bone_data->_allNodeParent[scene.nodes[i]] = -1;
-				all_node.push_back(scene.nodes[i]);
-			}
-			while (!all_node.empty())
-			{
-				// 栈顶
-				int node_top = all_node.front();
-				all_node.pop_front();
-				// 当前节点记录矩阵
-				const tinygltf::Node& nn = model.nodes[node_top];
-				bone_data->_allNodeTrans2Parent[node_top] = _get_node_to_parent(model, node_top);
-				// 添加子节点
-				for (size_t i = 0; i < nn.children.size(); ++i)
-				{
-					bone_data->_allNodeParent[nn.children[i]] = node_top;
-					all_node.push_back(nn.children[i]);
-				}
-			}
-			//父节点必须在前面
-#ifndef NDEBUG
-			for (size_t i = 0; i < bone_data->_allNodeParent.size(); ++i)
-			{
-				if (bone_data->_allNodeParent[i] != -1
-					&& bone_data->_allNodeParent[i] >= i)
-				{//如果 父id 大于等于 自己
-					log_err("节点关系错误：自己{}先于父节点{}出现",
-						i, bone_data->_allNodeParent[i]);
-				}
-			}
-#endif
+			// node -> bone
+			std::vector<int> node_2_bone;
 			//读取蒙皮（只支持一个）
 			//assert(model.skins.size() <= 1);
 			for (size_t i = 0; i < model.skins.size() && i < 1; ++i)
@@ -644,23 +605,48 @@ private:
 				}
 
 				assert(accessor.count == skin.joints.size());
-				//
-				std::vector<int> bone_2_node;
-				bone_2_node.resize(skin.joints.size());
 				// node -> bone
-				bone_data->_allNode2Bone.resize(bone_data->_allNodeParent.size(), -1);
+				node_2_bone.resize(bone_data->_allBoneParent.size(), -1);
 				for (size_t i = 0; i < skin.joints.size(); ++i)
 				{
-					bone_data->_allNode2Bone[skin.joints[i]] = (int)i;
-					bone_2_node[i] = skin.joints[i];
+					node_2_bone[skin.joints[i]] = (int)i;
 				}
-				int a = 3;
 
-				for (VertexBone& v : mo_vertices_bone)
+				// 读取Bone关系
+				bone_data->_allBoneParent.resize(accessor.count, -1);
+				bone_data->_allBoneTrans2Parent.resize(accessor.count, Mat::CreateIdentity());
+
+				// 记录节点关系
+				std::list<int> all_node;
+				bone_data->_allBoneParent[skin.skeleton] = -1;
+				all_node.push_back(skin.skeleton);
+				while (!all_node.empty())
 				{
-					for (uint8_t& id : v._boneID)
-						id = bone_2_node[id];
+					// 栈顶
+					int node_top = all_node.front();
+					all_node.pop_front();
+					// 当前节点记录矩阵
+					const tinygltf::Node& nn = model.nodes[node_top];
+					bone_data->_allBoneTrans2Parent[node_top] = _get_node_to_parent(model, node_top);
+					// 添加子节点
+					for (size_t i = 0; i < nn.children.size(); ++i)
+					{
+						bone_data->_allBoneParent[nn.children[i]] = node_top;
+						all_node.push_back(nn.children[i]);
+					}
 				}
+				//父节点必须在前面
+#ifndef NDEBUG
+				for (size_t i = 0; i < bone_data->_allBoneParent.size(); ++i)
+				{
+					if (bone_data->_allBoneParent[i] != -1
+						&& bone_data->_allBoneParent[i] >= i)
+					{//如果 父id 大于等于 自己
+						log_err("节点关系错误：自己{}先于父节点{}出现",
+							i, bone_data->_allBoneParent[i]);
+					}
+				}
+#endif
 			}
 			//读取动画
 			for (size_t i = 0; i < model.animations.size(); ++i)
@@ -678,15 +664,20 @@ private:
 
 				// 添加一个AnimationClip
 				ModelAnimation& ani_clip = bone_data->_allAnimation[ani_name];
-				// 以node的大小
-				ani_clip._allModelAnimationChannel.resize(bone_data->_allNodeParent.size());
+				// 以bone的大小
+				ani_clip._allModelAnimationChannel.resize(bone_data->_allBoneOffset.size());
 				ani_clip._t0 = std::numeric_limits<FloatTime>::max();
 				ani_clip._t1 = std::numeric_limits<FloatTime>::min();
 
 				for (size_t j = 0; j < ani.channels.size(); ++j)
 				{
 					const tinygltf::AnimationChannel& chn = ani.channels[j];
-					// 写入对应 node的关键帧信息
+					/*int bone_id = node_2_bone[chn.target_node];
+					if(bone_id == -1)
+						continue;*/
+					if(chn.target_node >= ani_clip._allModelAnimationChannel.size())
+						continue;
+					// 写入对应 bone的关键帧信息（以bone为下标）
 					ModelAnimationChannel& all_key_frame =
 						ani_clip._allModelAnimationChannel[chn.target_node];
 
@@ -703,10 +694,10 @@ private:
 					else
 						assert(0);
 
+					const tinygltf::AnimationSampler& sampler = ani.samplers[chn.sampler];
 					// input为时间
 					std::vector<float> all_time;
 					{
-						const tinygltf::AnimationSampler& sampler = ani.samplers[chn.sampler];
 						const tinygltf::Accessor& accessor = model.accessors[sampler.input];
 						tinygltf::BufferView& buf_view = model.bufferViews[accessor.bufferView];
 						tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
@@ -726,7 +717,6 @@ private:
 					}
 					// input为变换
 					{
-						const tinygltf::AnimationSampler& sampler = ani.samplers[chn.sampler];
 						const tinygltf::Accessor& accessor = model.accessors[sampler.output];
 						tinygltf::BufferView& buf_view = model.bufferViews[accessor.bufferView];
 						tinygltf::Buffer& buf = model.buffers[buf_view.buffer];
@@ -767,7 +757,7 @@ private:
 
 
 		//子网格合并
-		if (false)
+		if (true)
 		{//合并网格连续，且材质相同的项
 			std::vector<ModelObjectSub> vec_sub;
 			ModelObjectSub* pre = nullptr;
@@ -808,8 +798,8 @@ private:
 		else
 		{
 			assert(mo_vertices.empty());
-			assert(bone_data->_allNodeParent.size() 
-				== bone_data->_allNodeTrans2Parent.size());
+			assert(bone_data->_allBoneParent.size() 
+				== bone_data->_allBoneTrans2Parent.size());
 		}
 
 

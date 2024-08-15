@@ -54,7 +54,7 @@ public:
 
 		if (_cur < _vecAct.size())
 		{
-			if (_vecAct[_cur]->HasAni() && g_input->KeyState(KeyCode::LEFT_CONTROL))
+			if (_vecAct[_cur]->HasAni() && g_input->KeyState(KeyCode::SPACE))
 				_vecAct[_cur]->Update();
 			_vecAct[_cur]->Render();
 		}

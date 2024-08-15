@@ -782,7 +782,7 @@ BoneAnimation* FactoryImp::_create_model_bone_animation(std::string_view name)
 	}
 	BoneAnimation* ret = new BoneAnimation;
 	ret->_skinndeData = bone_data;
-	ret->_finalTrans.resize(bone_data->_allNodeParent.size(), Mat::CreateIdentity());
+	ret->_finalTrans.resize(bone_data->_allBoneOffset.size(), Mat::CreateIdentity());
 	ret->_clipName = bone_data->_allAnimation.begin()->first;
 	ret->_id = g_vk->GetUboBoneFree();
 	if (ret->_id == -1)

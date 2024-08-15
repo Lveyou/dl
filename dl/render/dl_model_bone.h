@@ -135,10 +135,11 @@ public:
 	void GetFinalTrans(std::string_view clip_name, FloatTime t,
 		std::vector<Matrix4>& final_trans)
 	{
-		// 节点数量
-		size_t num_node = _allNodeParent.size();
+		// 骨骼数量
+		size_t num_bone = _allBoneOffset.size();
+
 		// 变换到父节点的矩阵
-		std::vector<Matrix4> trans_to_parent = _allNodeTrans2Parent;
+		std::vector<Matrix4> trans_to_parent = _allBoneTrans2Parent;
 
 		// 根据动画进行插值
 		auto iter = _allAnimation.find(std::string{ clip_name });
@@ -147,11 +148,11 @@ public:
 
 
 		// 计算trans_to_root
-		std::vector<Matrix4> trans_to_root(num_node);
-		for (size_t i = 0; i < num_node; ++i)
+		std::vector<Matrix4> trans_to_root(num_bone);
+		for (size_t i = 0; i < num_bone; ++i)
 		{
 			// 父节点下标
-			int index_parent = _allNodeParent[i];
+			int index_parent = _allBoneParent[i];
 			if(index_parent == -1)// 指向-1为根节点，无需计算
 				trans_to_root[i] = trans_to_parent[i];
 			else
@@ -166,27 +167,20 @@ public:
 		}
 
 		// 计算最终矩阵
-		for (size_t i = 0; i < num_node; ++i)
+		for (size_t i = 0; i < num_bone; ++i)
 		{
-			if (_allNode2Bone[i] == -1)
-			{
-				final_trans[i] = trans_to_root[i];
-			}
-			else
-			{// 先使用偏移矩阵，转到局部空间，再使用动画插值后的矩阵，转换到世界矩阵
-				Matrix4& mat_offset = _allBoneOffset[_allNode2Bone[i]];
-				Matrix4& mat_to_root = trans_to_root[i];
-				final_trans[i] = mat_to_root * mat_offset;
-			}
+			// 先使用偏移矩阵，转到局部空间，再使用动画插值后的矩阵，转换到世界矩阵
+			Matrix4& mat_offset = _allBoneOffset[i];
+			Matrix4& mat_to_root = trans_to_root[i];
+			final_trans[i] = mat_to_root * mat_offset;
 		}
 	}
 
 	void Save(StreamOutput& s)
 	{
-		s.Write(&_allNodeParent);
-		s.Write(&_allNodeTrans2Parent);
+		s.Write(&_allBoneParent);
+		s.Write(&_allBoneTrans2Parent);
 		s.Write(&_allBoneOffset);
-		s.Write(&_allNode2Bone);
 
 		size_t size = _allAnimation.size();
 		s.Write(&size);
@@ -215,10 +209,9 @@ public:
 	}
 	void Load(StreamInput& s)
 	{
-		s.Read(&_allNodeParent);
-		s.Read(&_allNodeTrans2Parent);
+		s.Read(&_allBoneParent);
+		s.Read(&_allBoneTrans2Parent);
 		s.Read(&_allBoneOffset);
-		s.Read(&_allNode2Bone);
 
 		size_t size;
 		s.Read(&size);
@@ -247,10 +240,9 @@ public:
 		}
 	}
 private:
-	std::vector<int> _allNodeParent;// Node的父Node
-	std::vector<Matrix4> _allNodeTrans2Parent;// Node到父Node的矩阵
+	std::vector<int> _allBoneParent;// Bone的父Bone
+	std::vector<Matrix4> _allBoneTrans2Parent;// Bone到父Bone的矩阵
 	std::vector<Matrix4> _allBoneOffset;// Bone偏移矩阵
-	std::vector<int> _allNode2Bone;// Node使用哪一个Bone（Joint）
 	std::unordered_map<std::string, ModelAnimation> _allAnimation;// 动画片段
 };
 
@@ -259,7 +251,7 @@ class BoneAnimation
 {
 public:
 	BoneData* _skinndeData;// 弱引用
-	std::vector<Matrix4> _finalTrans;// 某时间点的最终变换
+	std::vector<Matrix4> _finalTrans;// 某时间点的最终变换（仅骨骼）
 	std::string _clipName;// 当前动画名称
 	FloatTime _t;// 时间点
 	size_t _id;// 骨骼实例下标（不是ub下标）
