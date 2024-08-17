@@ -12,9 +12,11 @@ public:
 	{
 		//_vecAct.push_back(g_factory->CreateActor("room"));
 		//_vecAct.push_back(g_factory->CreateActor("drone"));
+
 		_vecAct.push_back(g_factory->CreateActor("ak47"));
 		_vecAct.push_back(g_factory->CreateActor("man"));
 		_vecAct.push_back(g_factory->CreateActor("dog"));
+		_vecAct.push_back(g_factory->CreateActor("helmet"));
 		//_vecAct.push_back(g_factory->CreateActor("soldier"));
 		//_vecAct.push_back(g_factory->CreateActor("axis"));
 
@@ -58,6 +60,12 @@ public:
 				_vecAct[_cur]->Update();
 			_vecAct[_cur]->Render();
 		}
+		g_gfx->SetColor(ColorDef::AXIS_X);
+		g_gfx->Line({}, { 100, 0, 0 });
+		g_gfx->SetColor(ColorDef::AXIS_Y);
+		g_gfx->Line({}, { 0, 100, 0 });
+		g_gfx->SetColor(ColorDef::AXIS_Z);
+		g_gfx->Line({}, { 0, 0, 100 });
 	}
 
 private:

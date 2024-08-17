@@ -266,6 +266,11 @@ namespace ColorDef
 	constexpr Color GRAY_DARK = { 0.25f, 0.25f, 0.25f, 1.0f };
 
 	constexpr Color CLEAR_SCREEN = { 0.0f, 0.2f, 0.4f, 1.0f };//!< 清屏颜色
+
+	//https://www.color.org/chardata/rgb/BT709.xalter
+	constexpr Color AXIS_X = { 0.64f, 0.30f, 0.15f, 1.0f };
+	constexpr Color AXIS_Y = { 0.33f, 0.60f, 0.06f, 1.0f };
+	constexpr Color AXIS_Z = { 0.03f, 0.10f, 0.79f, 1.0f };
 };
 
 

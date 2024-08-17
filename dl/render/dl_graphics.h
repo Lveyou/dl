@@ -39,6 +39,10 @@ public:
 	void Line(const Position3& p0, const Position3& p1);
 	void TriangleSolid(const Position3& p0, const Position3& p1, const Position3& p2);
 
+	void Dot2D(const Position2& p);
+	void Line2D(const Position2& p0, const Position2& p1);
+	void TriangleSolid2D(const Position2& p0, const Position2& p1, const Position2& p2);
+
 	//-----------------------------拓展------------------------------
 	//! 三角形
 	void Triangle(const Position3& p0, const Position3& p1, const Position3& p2);
@@ -66,10 +70,6 @@ public:
 	//-----------------------------其余------------------------------
 	void Love();
 	//-----------------------------2d------------------------------
-	void Dot2D(const Position2& p);
-	void Line2D(const Position2& p0, const Position2& p1);
-	void TriangleSolid2D(const Position2& p0, const Position2& p1, const Position2& p2);
-
 	void Triangle2D(const Position2& p0, const Position2& p1, const Position2& p2);
 	void Quad2D(const Position2& p0, const Position2& p1, const Position2& p2, const Position2& p3);
 	void Quad2D(const dl::Quad& quad)

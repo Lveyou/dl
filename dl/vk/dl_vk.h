@@ -128,7 +128,7 @@ constexpr bool ENABLE_VALIDATION_LAYERS = false;
 constexpr size_t NUM_MAX_ACTOR = 10240;
 
 // gfx种类数量
-constexpr std::size_t NUM_GFX = 3;
+constexpr std::size_t NUM_GFX = 6;
 
 // 持久映射2d ubo（效率似乎差不多）
 constexpr bool USE_MAPPED_2D_UBO = false;
@@ -295,14 +295,14 @@ public:
 		};
 		VkPipelineLayout _pipelineLayout;				//管线布局
 		// 点、线、实心三角形（半透明x2）
-		std::array<VkPipeline, NUM_GFX * 2> _vecGraphicsPipeline;// 图形管线
+		std::array<VkPipeline, NUM_GFX> _vecGraphicsPipeline;// 图形管线
 		VkDescriptorSetLayout _descriptorSetLayout;		//描述符集合布局
 		std::vector<VkBuffer> _uniformBuffers;				//统一缓冲
 		std::vector<VkDeviceMemory> _uniformBuffersMemory;	//统一缓冲内存
 		VkDescriptorPool _descriptorPool;				//描述符池
 		std::vector<VkDescriptorSet> _descriptorSets;	//所有描述符集
 
-		// 点、线、三角形（半透明x2）
+		// 点、线、三角形、2d点、2d线、2d三角形（半透明x2)
 		std::array<VertexBuffer, NUM_GFX * 2> _arrVB;
 	};
 
@@ -1404,6 +1404,42 @@ public:
 	{
 		bool opaque = isColorOpaque(v0._color) && isColorOpaque(v1._color) && isColorOpaque(v2._color);
 		VertexBuffer& vb = _gfx._arrVB[2 + !opaque * NUM_GFX];
+		if (vb._index == vb._num)
+		{
+			log_err0("超过上限！");
+			return;
+		}
+		vb._vertex[vb._index++] = v0;
+		vb._vertex[vb._index++] = v1;
+		vb._vertex[vb._index++] = v2;
+	}
+	void GfxPushDot2D(const VertexGfx& v)
+	{
+		bool opaque = isColorOpaque(v._color);
+		VertexBuffer& vb = _gfx._arrVB[0 + !opaque * NUM_GFX + NUM_GFX];
+		if (vb._index == vb._num)
+		{
+			log_err0("超过上限！");
+			return;
+		}
+		vb._vertex[vb._index++] = v;
+	}
+	void GfxPushLine2D(const VertexGfx& v0, const VertexGfx& v1)
+	{
+		bool opaque = isColorOpaque(v0._color) && isColorOpaque(v1._color);
+		VertexBuffer& vb = _gfx._arrVB[1 + !opaque * NUM_GFX + NUM_GFX];
+		if (vb._index == vb._num)
+		{
+			log_err0("超过上限！");
+			return;
+		}
+		vb._vertex[vb._index++] = v0;
+		vb._vertex[vb._index++] = v1;
+	}
+	void GfxPushTriangle2D(const VertexGfx& v0, const VertexGfx& v1, const VertexGfx& v2)
+	{
+		bool opaque = isColorOpaque(v0._color) && isColorOpaque(v1._color) && isColorOpaque(v2._color);
+		VertexBuffer& vb = _gfx._arrVB[2 + !opaque * NUM_GFX + NUM_GFX];
 		if (vb._index == vb._num)
 		{
 			log_err0("超过上限！");

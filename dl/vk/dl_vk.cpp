@@ -1130,18 +1130,17 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	vkCmdSetScissor(command_buffer, 0, 1, &scissor);
 	
 	// 绑定顶点缓冲区
-	for (std::size_t i = 0; i < 3; ++i)
+	for (size_t i = 0; i < 3; ++i)
 	{
 		// 绑定管线
 		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _gfx._vecGraphicsPipeline[i]);
 		vkCmdBindDescriptorSets(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS,
-			_gfx._pipelineLayout, 0, 1, &_gfx._descriptorSets[0], 0, nullptr);
+			_gfx._pipelineLayout, 0, 1, &_gfx._descriptorSets[_currentFrame], 0, nullptr);
 		VertexBuffer& vb = _gfx._arrVB[i];
 		VkBuffer vertexBuffers[] = { vb._vertexBuffer };
 		VkDeviceSize offsets[] = { 0 };
 		vkCmdBindVertexBuffers(command_buffer, 0, 1, vertexBuffers, offsets);
 
-		//绘制
 		// 绘制
 		vkCmdDraw(command_buffer, (uint32_t)vb._index, 1, 0, 0);
 	}
@@ -1165,7 +1164,7 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	vkCmdSetScissor(command_buffer, 0, 1, &scissor);
 
 	//绑定顶点缓冲区
-	for (std::size_t i = 3; i < 6; ++i)
+	for (size_t i = 3; i < 6; ++i)
 	{
 		//绑定管线
 		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _gfx._vecGraphicsPipeline[i]);
@@ -2057,11 +2056,21 @@ void VK::_update_uniform_buffer(uint32_t currentImage)
 
 	ubo._viewProj = mat_proj * mat_view;
 
+	// 3d
+	{
+		void* data;
+		vkMapMemory(_device, _uniformBuffersMemory[currentImage], 0, sizeof(ubo), 0, &data);
+		memcpy(data, &ubo, sizeof(ubo));
+		vkUnmapMemory(_device, _uniformBuffersMemory[currentImage]);
+	}
 
-	void* data;
-	vkMapMemory(_device, _uniformBuffersMemory[currentImage], 0, sizeof(ubo), 0, &data);
-	memcpy(data, &ubo, sizeof(ubo));
-	vkUnmapMemory(_device, _uniformBuffersMemory[currentImage]);
+	// 3d gfx
+	{
+		void* data;
+		vkMapMemory(_device, _gfx._uniformBuffersMemory[_currentFrame], 0, sizeof(ubo), 0, &data);
+		memcpy(data, &ubo, sizeof(ubo));
+		vkUnmapMemory(_device, _gfx._uniformBuffersMemory[_currentFrame]);
+	}
 }
 
 
@@ -2901,10 +2910,10 @@ void VK::_create_gfx()
 	//4.统一缓冲
 	VkDeviceSize bufferSize = sizeof(VKGfx::UBO);
 
-	_gfx._uniformBuffers.resize(NUM_MAX_FRAME_IN_FLIGHT);
-	_gfx._uniformBuffersMemory.resize(NUM_MAX_FRAME_IN_FLIGHT);
+	_gfx._uniformBuffers.resize(NUM_MAX_FRAME_IN_FLIGHT * 2);
+	_gfx._uniformBuffersMemory.resize(NUM_MAX_FRAME_IN_FLIGHT * 2);
 
-	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; i++)
+	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT * 2; i++)
 	{
 		CreateBuffer(bufferSize,
 			VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT,
@@ -2945,7 +2954,7 @@ void VK::_create_gfx()
 	}
 
 	//填充描述符
-	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; i++)
+	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; ++i)
 	{
 		size_t index = 0 * NUM_MAX_FRAME_IN_FLIGHT + i;
 		//ubo
@@ -3589,16 +3598,21 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 	}
 	else
 	{
-		void* data;
-		vkMapMemory(_device, _2d._uniformBuffersMemory[_currentFrame], 0, sizeof(ubo), 0, &data);
-		memcpy(data, &ubo, sizeof(ubo));
-		vkUnmapMemory(_device, _2d._uniformBuffersMemory[_currentFrame]);
+		{
+			void* data;
+			vkMapMemory(_device, _2d._uniformBuffersMemory[_currentFrame], 0, sizeof(ubo), 0, &data);
+			memcpy(data, &ubo, sizeof(ubo));
+			vkUnmapMemory(_device, _2d._uniformBuffersMemory[_currentFrame]);
+		}
 
-		// 暂时与2d一样
-		void* data1;
-		vkMapMemory(_device, _gfx._uniformBuffersMemory[_currentFrame], 0, sizeof(ubo), 0, &data1);
-		memcpy(data1, &ubo, sizeof(ubo));
-		vkUnmapMemory(_device, _gfx._uniformBuffersMemory[_currentFrame]);
+		// 2d gfx
+		/*{
+			void* data;
+			vkMapMemory(_device, _gfx._uniformBuffersMemory[_currentFrame + NUM_GFX / 2], 0, sizeof(ubo), 0, &data);
+			memcpy(data, &ubo, sizeof(ubo));
+			vkUnmapMemory(_device, _gfx._uniformBuffersMemory[_currentFrame + NUM_GFX / 2]);
+		}*/
+		
 	}
 }
 
