@@ -106,7 +106,7 @@ public:
 		Transform* t = GetParent();
 		while (t)
 		{
-			mat *= t->GetMatrix();
+			mat = t->GetMatrix() * mat;
 			t = t->GetParent();
 		}
 

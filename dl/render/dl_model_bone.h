@@ -208,7 +208,7 @@ public:
 		std::vector<Matrix4> trans_to_root;
 		trans_to_root.resize(num_bone);
 
-		trans_to_root[0] = trans_to_parent[0];
+		trans_to_root[0] = Mat::CreateIdentity();// trans_to_parent[0];
 		for (size_t i = 1; i < num_bone; ++i)
 		{
 			// 自己到父
@@ -229,9 +229,9 @@ public:
 			// 顶点本身处于模型坐标系
 			// 模型坐标系 -> 对应骨骼坐标系
 			// 骨骼坐标系 -> 根坐标系（动画插值计算）
-			// 根坐标系 -> 模型坐标系
 			final_trans[i] = mat_to_root * mat_offset;
 		}
+		//_model2root * 
 		//_root2Model *
 	}
 
@@ -240,6 +240,8 @@ public:
 		s.Write(&_allBoneParent);
 		s.Write(&_allBoneJoint);
 		s.Write(&_allBoneOffset);
+		s.Write(&_root2Model);
+		s.Write(&_model2root);
 
 		size_t size = _allAnimation.size();
 		s.Write(&size);
@@ -272,6 +274,8 @@ public:
 		s.Read(&_allBoneParent);
 		s.Read(&_allBoneJoint);
 		s.Read(&_allBoneOffset);
+		s.Read(&_root2Model);
+		s.Read(&_model2root);
 
 		size_t size;
 		s.Read(&size);

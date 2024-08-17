@@ -566,6 +566,10 @@ private:
 						{
 							VertexBone& v = mo_vertices_bone[vertex_offset + i];
 							v._boneWeight = *(Position4*)p;
+							if (Every::Zero(v._boneWeight))
+							{
+								v._boneWeight[0] = 1.0_f;
+							}
 							p += byte_stride;
 						}
 					}
@@ -852,17 +856,16 @@ private:
 	Matrix4 _get_node_to_parent(const tinygltf::Model& model, int node)
 	{
 		const tinygltf::Node& nn = model.nodes[node];
-		if (nn.matrix.size() == 16)
-			return _mat4_cast(nn.matrix);
 
 		Matrix4 mat = Mat::CreateIdentity();
-		// srt
 		if (nn.translation.size() == 3)
 			mat *= Mat::CreateTranslation(_vec3_cast(nn.translation));
 		if (nn.rotation.size() == 4)
 			mat *= Mat::CreateRotation(_vec4_cast(nn.rotation));
 		if (nn.scale.size() == 3)
-			mat *= Mat::CreateTranslation(_vec3_cast(nn.scale));
+			mat *= Mat::CreateScaling(_vec3_cast(nn.scale));
+		if (nn.matrix.size() == 16)
+			mat *= _mat4_cast(nn.matrix);
 		return mat;
 	}
 	//递归遍历node
