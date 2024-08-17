@@ -26,11 +26,14 @@ struct Joint
 	Position3 _t;
 	Position4 _r;
 	Position3 _s;
+	Matrix4 _mat;
 	Joint() :
 		_t{},
-		_r{ 1,0,0,0 },
+		_r{ 0,0,0,1 },
 		_s{ 1,1,1 }
-	{}
+	{
+		_mat = Mat::CreateIdentity();
+	}
 };
 //! 动画关键帧（不变量）
 struct ModelAnimationKeyFrame
@@ -63,11 +66,31 @@ struct ModelAnimationChannel
 		if (_allKeyFrame.empty())
 			return;
 
+		ModelAnimationKeyFrame& kf_front = _allKeyFrame.front();
+		ModelAnimationKeyFrame& kf_back = _allKeyFrame.back();
 		int idx = -1;
-		if (t < _allKeyFrame.front()._t)
-			idx = 0;
-		else if (t > _allKeyFrame.back()._t)
-			idx = _allKeyFrame.size() - 2;
+		if (t < kf_front._t)
+		{
+			ModelAnimationKeyFrame& kf = kf_front;
+			if (_type == PathType::TRANSLATION)
+				joint._t = *(Position3*)&kf._transform;
+			else if (_type == PathType::ROATATION)
+				joint._r = kf._transform;
+			else if (_type == PathType::SCALING)
+				joint._s = *(Position3*)&kf._transform;
+			return;
+		}
+		else if (t > kf_back._t)
+		{
+			ModelAnimationKeyFrame& kf = kf_back;
+			if (_type == PathType::TRANSLATION)
+				joint._t = *(Position3*)&kf._transform;
+			else if (_type == PathType::ROATATION)
+				joint._r = kf._transform;
+			else if (_type == PathType::SCALING)
+				joint._s = *(Position3*)&kf._transform;
+			return;
+		}
 		else
 		{
 			for (size_t i = 0; i < _allKeyFrame.size() - 1; ++i)
@@ -164,8 +187,7 @@ public:
 		std::vector<Matrix4> trans_to_parent;
 		trans_to_parent.resize(num_bone);
 
-		std::vector<Joint> all_joint;
-		all_joint.resize(num_bone);
+		std::vector<Joint> all_joint = _allBoneJoint;
 
 		// 根据动画进行插值
 		auto iter = _allAnimation.find(std::string{ clip_name });
@@ -179,7 +201,7 @@ public:
 			Matrix4 mat_t = Mat::CreateTranslation(joint._t);
 			Matrix4 mat_r = Mat::CreateRotation(joint._r);
 			Matrix4 mat_s = Mat::CreateScaling(joint._s);
-			trans_to_parent[i] = mat_t * mat_r * mat_s;
+			trans_to_parent[i] = mat_t * mat_r * mat_s * joint._mat;
 		}
 
 		// 计算trans_to_root
@@ -201,10 +223,14 @@ public:
 		// 计算最终矩阵
 		for (size_t i = 0; i < num_bone; ++i)
 		{
-			// 先使用偏移矩阵，转到局部空间，再使用动画插值后的矩阵，转换到世界矩阵
 			Matrix4& mat_offset = _allBoneOffset[i];
 			Matrix4& mat_to_root = trans_to_root[i];
-			final_trans[i] =  mat_to_root * mat_offset;
+
+			// 顶点本身处于模型坐标系
+			// 模型坐标系 -> 对应骨骼坐标系
+			// 骨骼坐标系 -> 根坐标系（动画插值计算）
+			// 根坐标系 -> 模型坐标系
+			final_trans[i] = mat_to_root * mat_offset;
 		}
 		//_root2Model *
 	}
@@ -212,7 +238,7 @@ public:
 	void Save(StreamOutput& s)
 	{
 		s.Write(&_allBoneParent);
-		s.Write(&_allBoneTrans2Parent);
+		s.Write(&_allBoneJoint);
 		s.Write(&_allBoneOffset);
 
 		size_t size = _allAnimation.size();
@@ -244,7 +270,7 @@ public:
 	void Load(StreamInput& s)
 	{
 		s.Read(&_allBoneParent);
-		s.Read(&_allBoneTrans2Parent);
+		s.Read(&_allBoneJoint);
 		s.Read(&_allBoneOffset);
 
 		size_t size;
@@ -276,10 +302,11 @@ public:
 	}
 private:
 	std::vector<int> _allBoneParent;// Bone的父Bone
-	std::vector<Matrix4> _allBoneTrans2Parent;// Bone到父Bone的矩阵
+	std::vector<Joint> _allBoneJoint;// Bone到父Bone的变换
 	std::vector<Matrix4> _allBoneOffset;// Bone偏移矩阵
 	std::unordered_map<std::string, ModelAnimation> _allAnimation;// 动画片段
 	Matrix4 _root2Model;
+	Matrix4 _model2root;
 };
 
 //! 骨骼动画实例

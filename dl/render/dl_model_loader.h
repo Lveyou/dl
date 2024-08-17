@@ -615,13 +615,15 @@ private:
 				}
 				// 根节点到模型坐标
 				const tinygltf::Node& node_root = model.nodes[skin.skeleton];
-				bone_data->_root2Model = _get_node_to_parent(model, skin.skeleton);
+				bone_data->_root2Model = node_2_world[skin.skeleton];
+				bone_data->_model2root = Mat::GetInverse(bone_data->_root2Model);
 
 				// 读取Bone关系
 				bone_data->_allBoneParent.resize(accessor.count, -1);
-				bone_data->_allBoneTrans2Parent.resize(accessor.count, Mat::CreateIdentity());
+				bone_data->_allBoneJoint.resize(accessor.count);
 
 				// 记录节点关系
+				assert(node_2_bone[skin.skeleton] == 0);
 				std::list<int> all_node;
 				bone_data->_allBoneParent[node_2_bone[skin.skeleton]] = -1;
 				all_node.push_back(skin.skeleton);
@@ -630,10 +632,10 @@ private:
 					// 队首
 					int node_top = all_node.front();
 					all_node.pop_front();
-					// 当前节点记录矩阵
+					// 记录骨骼矩阵
 					const tinygltf::Node& nn = model.nodes[node_top];
-					bone_data->_allBoneTrans2Parent[node_2_bone[node_top]] =
-						_get_node_to_parent(model, node_top);
+					bone_data->_allBoneJoint[node_2_bone[node_top]] =
+						_get_node_joint(model, node_top);
 					// 添加子节点到队尾
 					for (size_t i = 0; i < nn.children.size(); ++i)
 					{
@@ -801,7 +803,7 @@ private:
 		{
 			assert(mo_vertices.empty());
 			assert(bone_data->_allBoneParent.size() 
-				== bone_data->_allBoneTrans2Parent.size());
+				== bone_data->_allBoneJoint.size());
 		}
 
 
@@ -820,17 +822,52 @@ private:
 
 		Matrix4 mat;
 		mat.Identity();
-		const tinygltf::Scene& scene = model.scenes[model.defaultScene];
+		const tinygltf::Scene& scene = 
+			model.scenes[model.defaultScene > -1 ? model.defaultScene : 0];
 
 		for (size_t i = 0; i < scene.nodes.size(); ++i)
 		{
-			_process_node(model, scene, scene.nodes[i], mat, node_2_world, mesh_2_node);
+			_process_node(model, scene.nodes[i], mat, node_2_world, mesh_2_node);
 		}
 	}
 
+	Joint _get_node_joint(const tinygltf::Model& model, int node)
+	{
+		Joint ret;
+		const tinygltf::Node& nn = model.nodes[node];
+
+		if (nn.translation.size() == 3)
+			ret._t = _vec3_cast(nn.translation);
+		if (nn.rotation.size() == 4)
+			ret._r = _vec4_cast(nn.rotation);
+		if (nn.scale.size() == 3)
+			ret._s = _vec3_cast(nn.scale);
+		// 官方示例是都读了的
+		if (nn.matrix.size() == 16)
+			ret._mat = _mat4_cast(nn.matrix);
+
+		return ret;
+	}
+
+	Matrix4 _get_node_to_parent(const tinygltf::Model& model, int node)
+	{
+		const tinygltf::Node& nn = model.nodes[node];
+		if (nn.matrix.size() == 16)
+			return _mat4_cast(nn.matrix);
+
+		Matrix4 mat = Mat::CreateIdentity();
+		// srt
+		if (nn.translation.size() == 3)
+			mat *= Mat::CreateTranslation(_vec3_cast(nn.translation));
+		if (nn.rotation.size() == 4)
+			mat *= Mat::CreateRotation(_vec4_cast(nn.rotation));
+		if (nn.scale.size() == 3)
+			mat *= Mat::CreateTranslation(_vec3_cast(nn.scale));
+		return mat;
+	}
 	//递归遍历node
 	void _process_node(const tinygltf::Model& model,
-		const tinygltf::Scene& scene, int node, Matrix4& par_to_world,
+		int node, Matrix4& par_to_world,
 		std::vector<Matrix4>& node_2_world, std::vector<int>& mesh_2_node)
 	{
 		const tinygltf::Node& nn = model.nodes[node];
@@ -843,7 +880,7 @@ private:
 		//继续遍历所有子节点（广度优先）
 		for (size_t i = 0; i < nn.children.size(); ++i)
 		{
-			_process_node(model, scene, nn.children[i], this_to_world,
+			_process_node(model, nn.children[i], this_to_world,
 				node_2_world, mesh_2_node);
 		}
 	}
@@ -902,22 +939,6 @@ private:
 		return ret;
 	}
 
-	Matrix4 _get_node_to_parent(const tinygltf::Model& model, int node)
-	{
-		const tinygltf::Node& nn = model.nodes[node];
-		if (nn.matrix.size() == 16)
-			return _mat4_cast(nn.matrix);
-
-		Matrix4 mat = Mat::CreateIdentity();
-		// srt
-		if (nn.translation.size() == 3)
-			mat *= Mat::CreateTranslation(_vec3_cast(nn.translation));
-		if (nn.rotation.size() == 4)
-			mat *= Mat::CreateRotation(_vec4_cast(nn.rotation));
-		if (nn.scale.size() == 3)
-			mat *= Mat::CreateTranslation(_vec3_cast(nn.scale));
-		return mat;
-	}
 };
 
 ModelLoader* g_modelLoader;
