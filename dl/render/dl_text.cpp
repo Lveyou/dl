@@ -118,6 +118,8 @@ std::size_t Text::Pos2Index(const Position& pos)
 	for (size_t i = 0; i < _allNode.size(); ++i)
 	{
 		TextNode& node = _allNode[i];
+		if (!node._spr)
+			continue;
 		Position p = node._spr->GetCoor()->ParentToThis(pos);
 		if (Math::IsDotInQuad(pos, node._spr->GetQuad()))
 			return i;
@@ -132,6 +134,33 @@ dl::Position Text::Index2Pos(size_t i)
 	if (i >= _allNode.size())
 		return _coor->ThisToParent(_allNode.back().GetRightTop());
 	return _coor->ThisToParent(_allNode[i].GetLeftTop());
+}
+
+size_t Text::Pos2IndexOutRange(const Position& pos)
+{
+	size_t ret = Pos2Index(pos);
+	if (ret != -1)
+		return ret;
+
+	// 找到距离最近的
+	float dis_min = std::numeric_limits<float>::max();
+	for (size_t i = 0; i < _allNode.size(); ++i)
+	{
+		TextNode& node = _allNode[i];
+		if (!node._spr)
+			continue;
+		Position p = node._spr->GetCoor()->ParentToThis(pos);
+		Quad quad = node._spr->GetQuad();
+		Position center = (quad[0] + quad[2]) / 2_f;
+
+		Float dis = Math::DistancePow2(p, center);
+		if (dis < dis_min)
+		{
+			dis_min = dis;
+			ret = i;
+		}
+	}
+	return ret;
 }
 
 Text::~Text()

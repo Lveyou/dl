@@ -89,8 +89,11 @@ public:
 		if (g_input->KeyDown(MouseCode::LEFT))
 		{// 输入框都是按下就响应
 			bool focus = IsPickup();
-			SetFocus(focus);
+ 			SetFocus(focus);
 		}
+
+		if(IsFocus())
+			_update();
 	}
 
 	void Render()
@@ -101,6 +104,9 @@ public:
 		if(IsFocus()
 			&& _timerCursor.Run(g_time->GetDelta()))
 			_sprCursor->Render();
+
+		for (gcSprite& spr : _vecSprSelect)
+			spr->Render();
 
 		_bChange = false;
 	}
@@ -175,7 +181,8 @@ private:
 		_maxSize{ 0 },
 		_iCursor{ 0 },
 		_iBeg{ 0 },
-		_iEnd{ 0 }
+		_iEnd{ 0 },
+		_bChangeSelect{ false }
 	{
 		_init_cpt();
 	}
@@ -196,6 +203,7 @@ private:
 
 	TimerReverse _timerCursor;
 	bool _bChange;		// 内容发生改变（单帧有效）
+	bool _bChangeSelect;// 拖拽中
 
 	Panel* _panel;
 	gcText _txt;
@@ -247,6 +255,8 @@ private:
 			return true;
 		return false;
 	}
+
+	void _update();
 };
 }
 

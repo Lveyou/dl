@@ -289,6 +289,13 @@ public:
 	*/
 	Position Index2Pos(size_t i);
 
+	/**
+	* @brief 返回所在位置（在父坐标系）的字符下标
+	* @param[in] pos 自己坐标系
+	* @note 超出位置，返回行尾
+	*/
+	size_t Pos2IndexOutRange(const Position& pos);
+
 	~Text();
 private:
 	Text();

@@ -12,12 +12,13 @@ void EditBox::_init()
 	_strTip = "在这里输入内容……";
 
 	_colCursor = ColorDef::GREEN;
-	_colSelect = ColorDef::BLUE;
+	_colSelect = createColor(ColorDef::WHITE, 0.5f);
 
 	_timerCursor.Set(0.5, true);
 
 	_panel->SetAutoRun(false);
 	_panel->SetAutoCoor(false);
+	_panel->SetPickupMode(Panel::E_ELEMENT);
 
 	_txt = g_factory->CreateTextDefault();
 	_txt->GetCoor()->SetParent(_panel->GetCoor());
@@ -148,6 +149,7 @@ void EditBox::_refresh_select()
 			//RoundVec2(p0);
 			//RoundVec2(p1);
 			gcSprite spr = g_factory->CreateSpriteDefault(_colSelect);
+			spr->SetCoor(_panel->GetCoor());
 			spr->SetQuad(createQuad(p0, { p1[0], p1[1] + _txt->GetFontSize() + 2.0f }));
 			_vecSprSelect.push_back(spr);
 			p0 = Cursor2Pos(i + 1);
@@ -157,6 +159,7 @@ void EditBox::_refresh_select()
 	//RoundVec2(p0);
 	//RoundVec2(p1);
 	gcSprite spr = g_factory->CreateSpriteDefault(_colSelect);
+	spr->SetCoor(_panel->GetCoor());
 	spr->SetQuad(createQuad(p0, { p1[0], p1[1] + _txt->GetFontSize() + 2.0f }));
 	_vecSprSelect.push_back(spr);
 }
@@ -220,6 +223,40 @@ void EditBox::_on_enter()
 	if (_bSingleLine)
 		return;
 	_on_char('\n');
+}
+
+void EditBox::_update()
+{
+	if (!_bChangeSelect)
+	{
+		if (g_input->KeyDown(MouseCode::LEFT))
+		{
+			_bChangeSelect = true;
+			Point xy = g_input->GetCursorPosition();
+			Position pos = _txt->GetCoor()->WorldToThis(toPosition(xy));
+			_iCursor = Pos2Cursor(pos);
+			_refresh_cursor();
+			_iBeg = _iCursor;
+			_iEnd = _iBeg;
+			_refresh_select();
+		}
+	}
+	else
+	{
+		if (g_input->KeyUp(MouseCode::LEFT))
+		{
+			_bChangeSelect = false;
+		}
+		else if (g_input->KeyState(MouseCode::LEFT))
+		{
+			Point xy = g_input->GetCursorPosition();
+			Position pos = _txt->GetCoor()->WorldToThis(toPosition(xy));
+			_iCursor = Pos2Cursor(pos);
+			_refresh_cursor();
+			_iEnd = _iCursor;
+			_refresh_select();
+		}
+	}
 }
 
 }
