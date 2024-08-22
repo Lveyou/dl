@@ -153,21 +153,27 @@ public:
 		_col.Set(mul_col);
 		_refresh_txt();
 	}
+
+	void DeleteSelect();
+
 	Coor* GetCoor() { return _panel->GetCoor(); }
 	std::string GetString()
 	{
 		return CodeCvt::Utf32ToUtf8(_str);
 	}
+	std::string GetStringSelect();
 	gcText GetText() { return _txt; }
 
 	Components* GetCpt() { return &_cpt; }
 
 	void _on_char(char32_t ch);
-	void _on_backspace();// 退格
-	void _on_enter();// 回车
+	void _on_backspace();		// 退格
+	void _on_delete();			// 删除
+	void _on_enter();			// 回车
 	void _on_string(std::string_view str);//
-	void _on_left();// 左移光标
-	void _on_right();// 右移光标
+	void _on_left();			// 左移光标
+	void _on_right();			// 右移光标
+	void _on_select_all();		// 全选
 
 	void _on_focus(bool focus);
 
@@ -246,6 +252,7 @@ private:
 	void _refresh_cursor();
 	void _refresh_select();
 
+	// 未刷新重建
 	void _limit_range();   // 限制光标、选中为合法范围
 	void _delete_select();
 

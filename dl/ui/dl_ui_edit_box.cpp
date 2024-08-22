@@ -49,29 +49,6 @@ void EditBox::_on_char(char32_t ch)
 	_refresh_select();
 }
 
-void EditBox::_on_backspace()
-{
-	if (_str.empty())
-		return;
-	if (_iBeg == _iEnd)
-	{
-		if (_iCursor > 0)
-		{
-			_str.erase(_iCursor - 1, 1);
-			--_iCursor;
-			_bChange = true;
-		}
-	}
-	else
-	{
-		_delete_select();
-	}
-
-	_refresh_txt();
-	_refresh_cursor();
-	_refresh_select();
-}
-
 void EditBox::_on_string(std::string_view str)
 {
 	log_test0(str);
@@ -107,6 +84,14 @@ void EditBox::SetSingleLine(bool single_line)
 	{
 		_txt->SetMaxW(_panel->GetSize()[0]);
 	}
+}
+
+void EditBox::DeleteSelect()
+{
+	_delete_select();
+	_refresh_txt();
+	_refresh_cursor();
+	_refresh_select();
 }
 
 void EditBox::_refresh_txt(bool* focus)
@@ -200,6 +185,51 @@ void EditBox::_on_focus(bool focus)
 	_refresh_txt(&focus);
 }
 
+void EditBox::_on_backspace()
+{
+	if (_str.empty())
+		return;
+	if (_iBeg == _iEnd)
+	{
+		if (_iCursor > 0)
+		{
+			_str.erase(_iCursor - 1, 1);
+			--_iCursor;
+			_bChange = true;
+		}
+	}
+	else
+	{
+		_delete_select();
+	}
+
+	_refresh_txt();
+	_refresh_cursor();
+	_refresh_select();
+}
+
+void EditBox::_on_delete()
+{
+	if (_str.empty())
+		return;
+	if (_iBeg == _iEnd)
+	{
+		if (_iCursor < _str.size())
+		{
+			_str.erase(_iCursor, 1);
+			_bChange = true;
+		}
+	}
+	else
+	{
+		_delete_select();
+	}
+
+	_refresh_txt();
+	_refresh_cursor();
+	_refresh_select();
+}
+
 void EditBox::_on_left()
 {
 	if (_iCursor == 0)
@@ -223,6 +253,13 @@ void EditBox::_on_enter()
 	if (_bSingleLine)
 		return;
 	_on_char('\n');
+}
+
+void EditBox::_on_select_all()
+{
+	_iBeg = 0;
+	_iEnd = _str.size();
+	_refresh_select();
 }
 
 void EditBox::_update()
@@ -257,6 +294,15 @@ void EditBox::_update()
 			_refresh_select();
 		}
 	}
+}
+
+std::string EditBox::GetStringSelect()
+{
+	if (_iBeg == _iEnd)
+		return {};
+	size_t i_min = std::min(_iBeg, _iEnd);
+	size_t i_max = std::max(_iBeg, _iEnd);
+	return CodeCvt::Utf32ToUtf8({ _str.begin() + i_min, _str.begin() + i_max });
 }
 
 }
