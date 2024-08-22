@@ -121,31 +121,31 @@ void EditBox::_refresh_select()
 	_limit_range();
 	//CCLOG("%d, %d", _iBeg, _iEnd);
 	_vecSprSelect.clear();
+	if (_iBeg == _iEnd)
+		return;
 	size_t i_min = std::min(_iBeg, _iEnd);
 	size_t i_max = std::max(_iBeg, _iEnd);
-
+	
 	Position p0 = Cursor2Pos(i_min);
-	for (size_t i = i_min; i < i_max; ++i)
+	for (size_t i = i_min + 1; i < i_max; ++i)
 	{
-		// 遇到换行
-		if (_str[i] == '\n')
-		{
-			Position p1 = Cursor2Pos(i);
-			//RoundVec2(p0);
-			//RoundVec2(p1);
+		Position p1 = Cursor2Pos(i);
+		if (p1[1] != p0[1])
+		{// y变了，开启新行
+			Position p_last = Cursor2Pos(i - 1);
+			Position size_last = _txt->GetNodeSize(i - 1);
 			gcSprite spr = g_factory->CreateSpriteDefault(_colSelect);
 			spr->SetCoor(_panel->GetCoor());
-			spr->SetQuad(createQuad(p0, { p1[0], p1[1] + _txt->GetFontSize() + 2.0f }));
+			spr->SetQuad(createQuad(p0, p_last + size_last));
 			_vecSprSelect.push_back(spr);
-			p0 = Cursor2Pos(i + 1);
+			p0 = Cursor2Pos(i);
 		}
 	}
-	Position p1 = Cursor2Pos(i_max);
-	//RoundVec2(p0);
-	//RoundVec2(p1);
+	Position p_last = Cursor2Pos(i_max - 1);
+	Position size_last = _txt->GetNodeSize(i_max - 1);
 	gcSprite spr = g_factory->CreateSpriteDefault(_colSelect);
 	spr->SetCoor(_panel->GetCoor());
-	spr->SetQuad(createQuad(p0, { p1[0], p1[1] + _txt->GetFontSize() + 2.0f }));
+	spr->SetQuad(createQuad(p0, p_last + size_last));
 	_vecSprSelect.push_back(spr);
 }
 

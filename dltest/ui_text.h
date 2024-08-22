@@ -45,5 +45,11 @@ public:
 			txt->SetString("标签文本（颜色）\n[c_red]红色\n[c_green]绿色\n[c_blue]蓝色");
 			panel->Add(txt);
 		}
+		{
+			UI::Text* txt = g_ui->CreateTextDefault();
+			txt->GetText()->SetFormat(true);
+			txt->SetString("标签文本（背景）\n带[b_red]背景颜色[b]的文本");
+			panel->Add(txt);
+		}
 	}
 };

@@ -69,7 +69,9 @@ public:
 			_lbx->SetItemData(vec_str);
 		}
 		{
-			_edt = g_ui->CreateEditBoxDefault();
+			_edt = g_ui->CreateEditBoxDefault(false);
+			_edt->GetText()->SetFontSize(8);
+			_edt->SetString("ASCII 由电报码发展而来。第一版标准发布于1963年 ，1967年经历了一次主要修订[5][6]，最后一次更新则是在1986年，至今为止共定义了128个字符；其中33个字符无法显示（一些终端提供了扩展，使得这些字符可显示为诸如笑脸、扑克牌花式等8-bit符号），且这33个字符多数都已是陈废的控制字符。控制字符的用途主要是用来操控已经处理过的文字。在33个字符之外的是95个可显示的字符。用键盘敲下空白键所产生的空白字符也算1个可显示字符（显示为空白）。");
 		}
 		{
 			_tree = g_ui->CreateTreeDefault();
