@@ -41,13 +41,13 @@ struct TextNode
 	gcSprite _sprOutline;
 	gcSprite _sprShadow;
 	Float _advance;
-	Float _advance1;//现在\t使用它作为真正长度，而advance为设置的宽度比如2.0
+	Float _advance1;// 现在\t使用它作为真正长度，而advance为设置的宽度比如2.0
 	
 	Float _lineH;// 单行高度
 	Float _ascent;// 基线之上的高度
 	unsigned _shadow;
 
-	Quad _quad[3];
+	Quad _quad[3];// 原始大小
 	Position _xy;
 
 	TextNode() :
@@ -280,21 +280,28 @@ public:
 	bool IsPickup();
 
 	/**
-	* @brief 返回所在位置（在父坐标系）的字符下标
-	* @param[in] pos 自己坐标系
+	* @brief 返回所在位置（本地坐标系）的字符下标
+	* @param[in] pos 位置
 	*/
 	size_t Pos2Index(const Position& pos);
 	/**
-	* @brief 下标转到 字符位置（在父坐标系）
+	* @brief 下标转到 字符位置（本地坐标系）
 	*/
 	Position Index2Pos(size_t i);
 
 	/**
-	* @brief 返回所在位置（在父坐标系）的字符下标
-	* @param[in] pos 自己坐标系
-	* @note 超出位置，返回行尾
+	* @brief 返回所在位置（本地坐标系）的字符下标
+	* @param[in] pos 位置
+	* @note 超出位置，返回行尾。
 	*/
 	size_t Pos2IndexOutRange(const Position& pos);
+
+	/**
+	* @brief 返回所在位置（本地坐标系）的光标下标
+	* @param[in] pos 位置
+	* @note 超出位置，返回行尾。选中字符右侧，返回值+1
+	*/
+	size_t Pos2CursorIndex(const Position& pos);
 
 	~Text();
 private:

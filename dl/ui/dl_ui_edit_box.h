@@ -118,7 +118,8 @@ public:
 	*/
 	size_t Pos2Cursor(const Position& pos)
 	{
-		return _txt->Pos2Index(pos);
+		Position p = _txt->GetCoor()->ParentToThis(pos);
+		return _txt->Pos2CursorIndex(p);
 	}
 	/**
 	* @brief 下标 -> 本地坐标
@@ -126,7 +127,8 @@ public:
 	*/
 	Position Cursor2Pos(size_t i)
 	{
-		return _txt->Index2Pos(i);
+		Position p = _txt->Index2Pos(i);
+		return _txt->GetCoor()->ThisToParent(p);
 	}
 
 

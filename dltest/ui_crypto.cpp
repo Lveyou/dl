@@ -181,11 +181,8 @@ void UICrypto::_run_xor()
 				edt_a_16->SetString(to_string_hex(buf));
 
 				Crypto::EncryptXor(buf);
+				
 				edt_b->SetString(str);
-				/*if (CodeCvt::Utf8::Check(str))
-					
-				else
-					edt_b->SetString("异或后非字符串");*/
 				edt_b_16->SetString(to_string_hex(buf));
 			}
 		};

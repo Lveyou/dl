@@ -233,7 +233,7 @@ void EditBox::_update()
 		{
 			_bChangeSelect = true;
 			Point xy = g_input->GetCursorPosition();
-			Position pos = _txt->GetCoor()->WorldToThis(toPosition(xy));
+			Position pos = GetCoor()->WorldToThis(toPosition(xy));
 			_iCursor = Pos2Cursor(pos);
 			_refresh_cursor();
 			_iBeg = _iCursor;
@@ -250,7 +250,7 @@ void EditBox::_update()
 		else if (g_input->KeyState(MouseCode::LEFT))
 		{
 			Point xy = g_input->GetCursorPosition();
-			Position pos = _txt->GetCoor()->WorldToThis(toPosition(xy));
+			Position pos = GetCoor()->WorldToThis(toPosition(xy));
 			_iCursor = Pos2Cursor(pos);
 			_refresh_cursor();
 			_iEnd = _iCursor;

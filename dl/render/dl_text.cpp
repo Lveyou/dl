@@ -120,7 +120,6 @@ std::size_t Text::Pos2Index(const Position& pos)
 		TextNode& node = _allNode[i];
 		if (!node._spr)
 			continue;
-		Position p = node._spr->GetCoor()->ParentToThis(pos);
 		if (Math::IsDotInQuad(pos, node._spr->GetQuad()))
 			return i;
 	}
@@ -130,18 +129,21 @@ std::size_t Text::Pos2Index(const Position& pos)
 dl::Position Text::Index2Pos(size_t i)
 {
 	if (_allNode.empty())
-		return _coor->ThisToParent({});
+		return {};
 	if (i >= _allNode.size())
-		return _coor->ThisToParent(_allNode.back().GetRightTop());
-	return _coor->ThisToParent(_allNode[i].GetLeftTop());
+	{
+		TextNode& node = _allNode.back();
+		if (node._ch == '\n')
+			return { 0, node._xy[1] };
+		else
+			return _allNode.back().GetRightTop();
+	}
+	return _allNode[i].GetLeftTop();
 }
 
 size_t Text::Pos2IndexOutRange(const Position& pos)
 {
-	size_t ret = Pos2Index(pos);
-	if (ret != -1)
-		return ret;
-
+	size_t ret = -1;
 	// 找到距离最近的
 	float dis_min = std::numeric_limits<float>::max();
 	for (size_t i = 0; i < _allNode.size(); ++i)
@@ -149,16 +151,50 @@ size_t Text::Pos2IndexOutRange(const Position& pos)
 		TextNode& node = _allNode[i];
 		if (!node._spr)
 			continue;
-		Position p = node._spr->GetCoor()->ParentToThis(pos);
 		Quad quad = node._spr->GetQuad();
 		Position center = (quad[0] + quad[2]) / 2_f;
 
-		Float dis = Math::DistancePow2(p, center);
+		Float dis = Math::DistancePow2(pos, center);
 		if (dis < dis_min)
 		{
 			dis_min = dis;
 			ret = i;
 		}
+	}
+	return ret;
+}
+
+size_t Text::Pos2CursorIndex(const Position& pos)
+{
+	size_t ret = Pos2Index(pos);
+	if (ret == -1)
+	{
+		// 找到距离最近的
+		float dis_min = std::numeric_limits<float>::max();
+		for (size_t i = 0; i < _allNode.size(); ++i)
+		{
+			TextNode& node = _allNode[i];
+			if (!node._spr)
+				continue;
+			Quad quad = node._spr->GetQuad();
+			Position center = (quad[0] + quad[2]) / 2_f;
+
+			Float dis = Math::DistancePow2(pos, center);
+			if (dis < dis_min)
+			{
+				dis_min = dis;
+				ret = i;
+			}
+		}
+	}
+	// 中间偏移
+	if (ret != -1 && _allNode[ret]._ch != '\n')
+	{
+		TextNode& node = _allNode[ret];
+		Quad quad = node._spr->GetQuad();
+		Position center = (quad[0] + quad[2]) / 2_f;
+		if (pos[0] > center[0])
+			++ret;
 	}
 	return ret;
 }
@@ -209,9 +245,18 @@ void Text::_refresh_string()
 		return;
 	}
 
-
+	// 空白字符也生成精灵，用于拾取定位等
 	auto fn_write_char = [&](size_t id, unsigned size, unsigned outline, unsigned shadow, char32_t ch, const Color& col, const Color& col_outline, const Color& col_shadow)
 	{
+			auto fn_make_special = [&](TextNode& node, const Size& size) {
+				node._quad[0] = createQuad(size, false);
+				node._quad[0] += toPosition(0, -(float)size[1]);
+				gcSprite spr = g_factory->CreateSpriteDefault();
+				spr->SetCoor(_coor);
+				spr->SetColor(ColorDef::NONE);
+				spr->SetQuad(node._quad[0]);
+				node._spr = spr;
+				};
 		//特殊字符处理
 		if (ch == U' ')
 		{
@@ -219,7 +264,8 @@ void Text::_refresh_string()
 			node._ch = ch;
 			node._lineH = (Float)size;
 			node._ascent = (Float)size;
-			node._advance = (Float)(size / 2);
+			node._advance = (Float)(size / 2u);
+			fn_make_special(node, Size{ size / 2u, size });
 			_allNode.push_back(node);
 			return;
 		}
@@ -230,6 +276,7 @@ void Text::_refresh_string()
 			node._lineH = (Float)size;
 			node._ascent = (Float)size;
 			node._advance = 2;
+			fn_make_special(node, Size{ size * 2u, size });
 			_allNode.push_back(node);
 			return;
 		}
@@ -240,6 +287,7 @@ void Text::_refresh_string()
 			node._lineH = (Float)size;
 			node._ascent = (Float)size;
 			node._advance = 0;
+			fn_make_special(node, Size{ size, size });
 			_allNode.push_back(node);
 			return;
 		}
@@ -498,7 +546,7 @@ void Text::_refresh_string()
 
 void Text::_update_layout()
 {
-	//第一遍处理，生成每行
+	// 第一遍处理，生成每行
 	struct Line
 	{
 		size_t _beg;// 前闭后开
@@ -516,11 +564,12 @@ void Text::_update_layout()
 	for (size_t cur = 0; cur < _allNode.size(); ++cur)
 	{
 		auto& node = _allNode[cur];
-		//update_layout会多次调用，注意不能随便改变node的内容
+		// update_layout会多次调用，注意不能随便改变node的内容
 		if (node._ch == '\n')
 		{
-			vec_line.push_back({ beg, cur, sx, max_h, max_base });
-			beg = cur;
+			// 换行符在当前行
+			vec_line.push_back({ beg, cur + 1, sx, max_h, max_base });
+			beg = cur + 1;
 			sx = 0;
 			max_h = (Float)_fontSizeReal[TextParam::NORMAL];
 			max_base = 0;
