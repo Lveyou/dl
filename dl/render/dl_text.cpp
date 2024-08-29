@@ -149,6 +149,14 @@ dl::Position Text::GetNodeSize(size_t i)
 	return Position{ node._advance, node._lineH } * _coor->GetScale();
 }
 
+unsigned Text::GetNodeFontSize(size_t i)
+{
+	if (i >= _allNode.size())
+		return _fontSize[TextParam::NORMAL];
+	TextNode& node = _allNode[i];
+	return node._lineH * _coor->GetScale()[1];
+}
+
 size_t Text::Pos2IndexOutRange(const Position& pos)
 {
 	size_t ret = -1;

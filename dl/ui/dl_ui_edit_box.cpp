@@ -38,7 +38,7 @@ void EditBox::SetFocus(bool focus)
 
 void EditBox::_on_char(char32_t ch)
 {
-	log_test0(CodeCvt::Utf32ToUtf8(std::u32string{ ch }));
+	//log_test0(CodeCvt::Utf32ToUtf8(std::u32string{ ch }));
 
 	_str.insert(_iCursor, 1, ch);
 	++_iCursor;
@@ -113,6 +113,13 @@ void EditBox::_refresh_cursor()
 
 	Position pos = Cursor2Pos(_iCursor);
 	//RoundVec2(pos);
+
+	size_t i = _iCursor;
+	if (i >= _txt->GetString().size())
+		i = _txt->GetString().size() - 1;
+	unsigned font_size = _txt->GetNodeFontSize(i);
+
+	_sprCursor->SetQuad(createQuad(toPosition(1.0f, font_size), false));
 	_sprCursor->GetCoor()->SetPosition(pos);
 }
 

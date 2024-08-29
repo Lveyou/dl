@@ -303,6 +303,10 @@ public:
 	* @brief 获取某个字的包围盒大小
 	*/
 	Position GetNodeSize(size_t i);
+	/**
+	* @brief 获取某个字的字体大小
+	*/
+	unsigned GetNodeFontSize(size_t i);
 
 	/**
 	* @brief 返回所在位置（本地坐标系）的字符下标
