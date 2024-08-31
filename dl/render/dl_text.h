@@ -21,7 +21,7 @@
 
 #include "base/dl_color.h"
 #include "base/dl_array_enum.h"
-#include "dl_sprite.h"
+#include "render/dl_sprite.h"
 
 namespace dl
 {
@@ -40,19 +40,21 @@ struct TextNode
 	gcSprite _spr;
 	gcSprite _sprOutline;
 	gcSprite _sprShadow;
+	gcSprite _sprBg; // 默认没有
 	Float _advance;
-	Float _advance1;//现在\t使用它作为真正长度，而advance为设置的宽度比如2.0
+	Float _advance1;// 现在\t使用它作为真正长度，而advance为设置的宽度比如2.0
 	
 	Float _lineH;// 单行高度
 	Float _ascent;// 基线之上的高度
 	unsigned _shadow;
 
-	Quad _quad[3];
+	Quad _quad[4];// 原始大小
 	Position _xy;
 
 	TextNode() :
 		_advance1{ 0 },
-		_shadow{ 0 }
+		_shadow{ 0 },
+		_xy{}
 	{
 	}
 
@@ -64,6 +66,8 @@ struct TextNode
 			_quad[1] = _sprOutline->GetQuad();
 		if (_sprShadow)
 			_quad[2] = _sprShadow->GetQuad();
+		if (_sprBg)
+			_quad[3] = _sprBg->GetQuad();
 	}
 
 	void Set(Float x, Float y)
@@ -75,6 +79,8 @@ struct TextNode
 			_sprOutline->SetQuad(_quad[1] + Position{ x, y });
 		if (_sprShadow)
 			_sprShadow->SetQuad(_quad[2] + Position{ x + _shadow, y + _shadow });
+		if (_sprBg)
+			_sprBg->SetQuad(_quad[3] + Position{ x, y });
 	}
 
 	Position GetLeftTop()
@@ -84,6 +90,10 @@ struct TextNode
 	Position GetRightTop()
 	{
 		return _xy + Position{ _advance, -_ascent };
+	}
+	Position GetRightDown()
+	{
+		return _xy + Position{ _advance, _lineH - _ascent };
 	}
 };
 
@@ -203,6 +213,7 @@ public:
 	* @remarks [l]				左中括号
 	* @remarks [r]				右中括号
 	* @remarks [n_2]			换行		换行2次，默认为1次
+	* @remarks [b_white]		背景颜色	白色		
 	* @remarks 特殊的 [c]、[f] 还原到字体本身颜色和字体
 	*/
 	bool SetString(std::string_view str);
@@ -280,14 +291,36 @@ public:
 	bool IsPickup();
 
 	/**
-	* @brief 返回所在位置（在父坐标系）的字符下标
-	* @param[in] pos 自己坐标系
+	* @brief 返回所在位置（本地坐标系）的字符下标
+	* @param[in] pos 位置
 	*/
 	size_t Pos2Index(const Position& pos);
 	/**
-	* @brief 下标转到 字符位置（在父坐标系）
+	* @brief 下标转到 字符位置（本地坐标系、左上角）
 	*/
 	Position Index2Pos(size_t i);
+	/**
+	* @brief 获取某个字的包围盒大小
+	*/
+	Position GetNodeSize(size_t i);
+	/**
+	* @brief 获取某个字的字体大小
+	*/
+	unsigned GetNodeFontSize(size_t i);
+
+	/**
+	* @brief 返回所在位置（本地坐标系）的字符下标
+	* @param[in] pos 位置
+	* @note 超出位置，返回行尾。
+	*/
+	size_t Pos2IndexOutRange(const Position& pos);
+
+	/**
+	* @brief 返回所在位置（本地坐标系）的光标下标
+	* @param[in] pos 位置
+	* @note 超出位置，返回行尾。选中字符右侧，返回值+1
+	*/
+	size_t Pos2CursorIndex(const Position& pos);
 
 	~Text();
 private:

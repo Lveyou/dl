@@ -118,7 +118,8 @@ std::size_t Text::Pos2Index(const Position& pos)
 	for (size_t i = 0; i < _allNode.size(); ++i)
 	{
 		TextNode& node = _allNode[i];
-		Position p = node._spr->GetCoor()->ParentToThis(pos);
+		if (!node._spr)
+			continue;
 		if (Math::IsDotInQuad(pos, node._spr->GetQuad()))
 			return i;
 	}
@@ -128,10 +129,83 @@ std::size_t Text::Pos2Index(const Position& pos)
 dl::Position Text::Index2Pos(size_t i)
 {
 	if (_allNode.empty())
-		return _coor->ThisToParent({});
+		return {};
 	if (i >= _allNode.size())
-		return _coor->ThisToParent(_allNode.back().GetRightTop());
-	return _coor->ThisToParent(_allNode[i].GetLeftTop());
+	{
+		TextNode& node = _allNode.back();
+		if (node._ch == '\n')
+			return { 0, node._xy[1] };
+		else
+			return _allNode.back().GetRightTop();
+	}
+	return _allNode[i].GetLeftTop();
+}
+
+dl::Position Text::GetNodeSize(size_t i)
+{
+	if (i >= _allNode.size())
+		return {};
+	TextNode& node = _allNode[i];
+	return Position{ node._advance, node._lineH } * _coor->GetScale();
+}
+
+unsigned Text::GetNodeFontSize(size_t i)
+{
+	if (i >= _allNode.size())
+		return _fontSize[TextParam::NORMAL];
+	TextNode& node = _allNode[i];
+	return node._lineH * _coor->GetScale()[1];
+}
+
+size_t Text::Pos2IndexOutRange(const Position& pos)
+{
+	size_t ret = -1;
+	// 找到距离最近的，且行距离优先
+	float dx_min = std::numeric_limits<float>::max();
+	int dy_min = std::numeric_limits<int>::max();// 最近匹配行
+	for (size_t i = 0; i < _allNode.size(); ++i)
+	{
+		TextNode& node = _allNode[i];
+		Position lt = node.GetLeftTop();
+		int dy = 1 + (lt[1] - pos[1]) / _fontSize[TextParam::NORMAL];
+		if (dy < 0)
+			continue;
+		if (dy < dy_min)
+		{
+			dy_min = dy;
+			dx_min = std::abs(pos[0] - lt[0]);
+			ret = i;
+		}
+		else if(dy == dy_min)
+		{
+			Float dx = std::abs(pos[0] - lt[0]);
+			if (dx < dx_min)
+			{
+				dx_min = dx;
+				ret = i;
+			}
+		}
+	}
+	return ret;
+}
+
+size_t Text::Pos2CursorIndex(const Position& pos)
+{
+	size_t ret = Pos2Index(pos);
+	if (ret == -1)
+	{
+		ret = Pos2IndexOutRange(pos);
+	}
+	// 中间偏移
+	if (ret != -1 && _allNode[ret]._ch != '\n')
+	{
+		TextNode& node = _allNode[ret];
+		Quad quad = node._spr->GetQuad();
+		Position center = (quad[0] + quad[2]) / 2_f;
+		if (pos[0] > center[0])
+			++ret;
+	}
+	return ret;
 }
 
 Text::~Text()
@@ -148,11 +222,13 @@ void Text::_update_order()
 	for (auto& iter : _allNode)
 	{
 		if (iter._spr)
-			iter._spr->SetOrder(Math::OffsetOrder(_order, 0, 0, -3));
+			iter._spr->SetOrder(Math::OffsetOrder(_order, 0, 0, -4));
 		if (iter._sprOutline)
-			iter._sprOutline->SetOrder(Math::OffsetOrder(_order, 0, 0, -2));
+			iter._sprOutline->SetOrder(Math::OffsetOrder(_order, 0, 0, -3));
 		if (iter._sprShadow)
-			iter._sprShadow->SetOrder(Math::OffsetOrder(_order, 0, 0, -1));
+			iter._sprShadow->SetOrder(Math::OffsetOrder(_order, 0, 0, -2));
+		if (iter._sprBg)
+			iter._sprBg->SetOrder(Math::OffsetOrder(_order, 0, 0, -1));
 	}
 }
 
@@ -180,9 +256,20 @@ void Text::_refresh_string()
 		return;
 	}
 
-
-	auto fn_write_char = [&](size_t id, unsigned size, unsigned outline, unsigned shadow, char32_t ch, const Color& col, const Color& col_outline, const Color& col_shadow)
+	// 空白字符也生成精灵，用于拾取定位等
+	auto fn_write_char = [&](size_t id, unsigned size, unsigned outline, unsigned shadow, 
+		char32_t ch, const Color& col, const Color& col_outline, const Color& col_shadow,
+		const Color& col_bg = ColorDef::NONE)
 	{
+			auto fn_make_special = [&](TextNode& node, const Size& size) {
+				node._quad[0] = createQuad(size, false);
+				node._quad[0] += toPosition(0, -(float)size[1]);
+				gcSprite spr = g_factory->CreateSpriteDefault();
+				spr->SetCoor(_coor);
+				spr->SetColor(ColorDef::NONE);
+				spr->SetQuad(node._quad[0]);
+				node._spr = spr;
+				};
 		//特殊字符处理
 		if (ch == U' ')
 		{
@@ -190,7 +277,8 @@ void Text::_refresh_string()
 			node._ch = ch;
 			node._lineH = (Float)size;
 			node._ascent = (Float)size;
-			node._advance = (Float)(size / 2);
+			node._advance = (Float)(size / 2u);
+			fn_make_special(node, Size{ size / 2u, size });
 			_allNode.push_back(node);
 			return;
 		}
@@ -201,6 +289,7 @@ void Text::_refresh_string()
 			node._lineH = (Float)size;
 			node._ascent = (Float)size;
 			node._advance = 2;
+			fn_make_special(node, Size{ size * 2u, size });
 			_allNode.push_back(node);
 			return;
 		}
@@ -211,6 +300,7 @@ void Text::_refresh_string()
 			node._lineH = (Float)size;
 			node._ascent = (Float)size;
 			node._advance = 0;
+			fn_make_special(node, Size{ size, size });
 			_allNode.push_back(node);
 			return;
 		}
@@ -220,14 +310,12 @@ void Text::_refresh_string()
 
 		spr->SetCoor(_coor);
 		spr->SetColor(col);
-		//spr->SetOrder(_order);
 
 
 		if (outline > 0)
 		{
 			spr_outline->SetCoor(_coor);
 			spr_outline->SetColor(col_outline);
-			//spr_outline->SetOrder(_order);
 		}
 
 		if (shadow > 0)
@@ -247,6 +335,15 @@ void Text::_refresh_string()
 		node._spr = spr;
 		node._sprOutline = spr_outline;
 		node._sprShadow = spr_shadow;
+
+		gcSprite& spr_bg = node._sprBg;
+		if (col_bg != ColorDef::NONE)
+		{
+			spr_bg = g_factory->CreateSpriteDefault(col_bg);
+			spr_bg->SetQuad(createQuad(node.GetLeftTop(), node.GetRightDown()));
+			spr_bg->SetCoor(_coor);
+		}
+
 		node.RecordQuad();
 
 		_allNode.push_back(node);
@@ -284,6 +381,7 @@ void Text::_refresh_string()
 		Color cur_color = _col[TextParam::NORMAL];//当前颜色
 		Color cur_color_outline = _col[TextParam::OUTLINE];//当前颜色
 		Color cur_color_shadow = _col[TextParam::SHADOW];//当前颜色
+		Color cur_color_bg = ColorDef::NONE;
 
 		size_t cur_font_id = _fontId;//当前字体
 		unsigned cur_font_size = _fontSizeReal[TextParam::NORMAL];
@@ -312,7 +410,10 @@ void Text::_refresh_string()
 					state = FlagState::FLAG;
 				else
 				{//以当前状态写入一个字符
-					fn_write_char(cur_font_id, cur_font_size, cur_font_ouline, cur_font_shadow, ch, cur_color, cur_color_outline, cur_color_shadow);
+					fn_write_char(cur_font_id, 
+						cur_font_size, cur_font_ouline, cur_font_shadow,
+						ch, cur_color, cur_color_outline, cur_color_shadow,
+						cur_color_bg);
 				}
 				break;
 			case FlagState::FLAG:
@@ -337,6 +438,10 @@ void Text::_refresh_string()
 							cur_color = _col[TextParam::NORMAL];
 							cur_color_outline = _col[TextParam::OUTLINE];
 							cur_color_shadow = _col[TextParam::SHADOW];
+						}
+						else if (str_flag[0] == L'b')
+						{
+							cur_color_bg = ColorDef::NONE;
 						}
 						else if (str_flag[0] == L'n')
 						{
@@ -424,6 +529,14 @@ void Text::_refresh_string()
 								node._lineH = g_freetype->GetProperty(cur_font_id, cur_font_size).GetLinespace();
 								_allNode.push_back(node);
 							}
+							else if (str_flag[0] == L'b')
+							{
+								std::vector<std::wstring> vec;//b、背景颜色
+								split_no_empty(str_flag, L'_', vec);
+
+								if (vec.size() > 1)
+									cur_color_bg = g_factory->GetColor(CodeCvt::WideCharToUtf8(vec[1].c_str()));
+							}
 						}
 					}
 
@@ -469,7 +582,7 @@ void Text::_refresh_string()
 
 void Text::_update_layout()
 {
-	//第一遍处理，生成每行
+	// 第一遍处理，生成每行
 	struct Line
 	{
 		size_t _beg;// 前闭后开
@@ -487,11 +600,12 @@ void Text::_update_layout()
 	for (size_t cur = 0; cur < _allNode.size(); ++cur)
 	{
 		auto& node = _allNode[cur];
-		//update_layout会多次调用，注意不能随便改变node的内容
+		// update_layout会多次调用，注意不能随便改变node的内容
 		if (node._ch == '\n')
 		{
-			vec_line.push_back({ beg, cur, sx, max_h, max_base });
-			beg = cur;
+			// 换行符在当前行
+			vec_line.push_back({ beg, cur + 1, sx, max_h, max_base });
+			beg = cur + 1;
 			sx = 0;
 			max_h = (Float)_fontSizeReal[TextParam::NORMAL];
 			max_base = 0;
@@ -694,6 +808,8 @@ void Text::Render()
 			iter._sprOutline->Render();
 		if (iter._spr)
 			iter._spr->Render();
+		if (iter._sprBg)
+			iter._sprBg->Render();
 	}
 }
 

@@ -701,25 +701,33 @@ void Manager::_on_key(int action, bool ctrl)
 {
 	if (!_edtFocus)
 		return;
+	KeyCode act = (KeyCode)action;
 	if (ctrl)
 	{
-		if ((KeyCode)action == KeyCode::C)
+		if (act == KeyCode::X)
 		{
-			g_system->SetClipboardString(_edtFocus->GetString());
+			g_system->SetClipboardString(_edtFocus->GetStringSelect());
+			_edtFocus->DeleteSelect();
 		}
-		else if ((KeyCode)action == KeyCode::V)
+		else if (act == KeyCode::C)
+			g_system->SetClipboardString(_edtFocus->GetStringSelect());
+		else if (act == KeyCode::V)
 			_edtFocus->_on_string(g_system->GetClipboardString());
+		else if (act == KeyCode::A)
+			_edtFocus->_on_select_all();
 	}
 	else
 	{
-		if ((KeyCode)action == KeyCode::BACKSPACE)
+		if (act == KeyCode::BACKSPACE)
 			_edtFocus->_on_backspace();
-		else if ((KeyCode)action == KeyCode::LEFT)
+		else if (act == KeyCode::DELETE)
+			_edtFocus->_on_delete();
+		else if (act == KeyCode::LEFT)
 			_edtFocus->_on_left();
-		else if ((KeyCode)action == KeyCode::RIGHT)
+		else if (act == KeyCode::RIGHT)
 			_edtFocus->_on_right();
-		else if ((KeyCode)action == KeyCode::ENTER
-			|| (KeyCode)action == KeyCode::KP_ENTER)
+		else if (act == KeyCode::ENTER
+			|| act == KeyCode::KP_ENTER)
 			_edtFocus->_on_enter();
 	}
 }

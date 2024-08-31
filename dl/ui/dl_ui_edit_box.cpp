@@ -12,12 +12,13 @@ void EditBox::_init()
 	_strTip = "在这里输入内容……";
 
 	_colCursor = ColorDef::GREEN;
-	_colSelect = ColorDef::BLUE;
+	_colSelect = createColor(ColorDef::WHITE, 0.5f);
 
 	_timerCursor.Set(0.5, true);
 
 	_panel->SetAutoRun(false);
 	_panel->SetAutoCoor(false);
+	_panel->SetPickupMode(Panel::E_ELEMENT);
 
 	_txt = g_factory->CreateTextDefault();
 	_txt->GetCoor()->SetParent(_panel->GetCoor());
@@ -37,34 +38,11 @@ void EditBox::SetFocus(bool focus)
 
 void EditBox::_on_char(char32_t ch)
 {
-	log_test0(CodeCvt::Utf32ToUtf8(std::u32string{ ch }));
+	//log_test0(CodeCvt::Utf32ToUtf8(std::u32string{ ch }));
 
 	_str.insert(_iCursor, 1, ch);
 	++_iCursor;
 	_bChange = true;
-
-	_refresh_txt();
-	_refresh_cursor();
-	_refresh_select();
-}
-
-void EditBox::_on_backspace()
-{
-	if (_str.empty())
-		return;
-	if (_iBeg == _iEnd)
-	{
-		if (_iCursor > 0)
-		{
-			_str.erase(_iCursor - 1, 1);
-			--_iCursor;
-			_bChange = true;
-		}
-	}
-	else
-	{
-		_delete_select();
-	}
 
 	_refresh_txt();
 	_refresh_cursor();
@@ -108,6 +86,14 @@ void EditBox::SetSingleLine(bool single_line)
 	}
 }
 
+void EditBox::DeleteSelect()
+{
+	_delete_select();
+	_refresh_txt();
+	_refresh_cursor();
+	_refresh_select();
+}
+
 void EditBox::_refresh_txt(bool* focus)
 {
 	bool f = focus ? *focus : IsFocus();
@@ -127,6 +113,13 @@ void EditBox::_refresh_cursor()
 
 	Position pos = Cursor2Pos(_iCursor);
 	//RoundVec2(pos);
+
+	size_t i = _iCursor;
+	if (i >= _txt->GetString().size())
+		i = _txt->GetString().size() - 1;
+	unsigned font_size = _txt->GetNodeFontSize(i);
+
+	_sprCursor->SetQuad(createQuad(toPosition(1.0f, font_size), false));
 	_sprCursor->GetCoor()->SetPosition(pos);
 }
 
@@ -135,29 +128,31 @@ void EditBox::_refresh_select()
 	_limit_range();
 	//CCLOG("%d, %d", _iBeg, _iEnd);
 	_vecSprSelect.clear();
+	if (_iBeg == _iEnd)
+		return;
 	size_t i_min = std::min(_iBeg, _iEnd);
 	size_t i_max = std::max(_iBeg, _iEnd);
-
+	
 	Position p0 = Cursor2Pos(i_min);
-	for (size_t i = i_min; i < i_max; ++i)
+	for (size_t i = i_min + 1; i < i_max; ++i)
 	{
-		// 遇到换行
-		if (_str[i] == '\n')
-		{
-			Position p1 = Cursor2Pos(i);
-			//RoundVec2(p0);
-			//RoundVec2(p1);
+		Position p1 = Cursor2Pos(i);
+		if (p1[1] != p0[1])
+		{// y变了，开启新行
+			Position p_last = Cursor2Pos(i - 1);
+			Position size_last = _txt->GetNodeSize(i - 1);
 			gcSprite spr = g_factory->CreateSpriteDefault(_colSelect);
-			spr->SetQuad(createQuad(p0, { p1[0], p1[1] + _txt->GetFontSize() + 2.0f }));
+			spr->SetCoor(_panel->GetCoor());
+			spr->SetQuad(createQuad(p0, p_last + size_last));
 			_vecSprSelect.push_back(spr);
-			p0 = Cursor2Pos(i + 1);
+			p0 = Cursor2Pos(i);
 		}
 	}
-	Position p1 = Cursor2Pos(i_max);
-	//RoundVec2(p0);
-	//RoundVec2(p1);
+	Position p_last = Cursor2Pos(i_max - 1);
+	Position size_last = _txt->GetNodeSize(i_max - 1);
 	gcSprite spr = g_factory->CreateSpriteDefault(_colSelect);
-	spr->SetQuad(createQuad(p0, { p1[0], p1[1] + _txt->GetFontSize() + 2.0f }));
+	spr->SetCoor(_panel->GetCoor());
+	spr->SetQuad(createQuad(p0, p_last + size_last));
 	_vecSprSelect.push_back(spr);
 }
 
@@ -197,6 +192,51 @@ void EditBox::_on_focus(bool focus)
 	_refresh_txt(&focus);
 }
 
+void EditBox::_on_backspace()
+{
+	if (_str.empty())
+		return;
+	if (_iBeg == _iEnd)
+	{
+		if (_iCursor > 0)
+		{
+			_str.erase(_iCursor - 1, 1);
+			--_iCursor;
+			_bChange = true;
+		}
+	}
+	else
+	{
+		_delete_select();
+	}
+
+	_refresh_txt();
+	_refresh_cursor();
+	_refresh_select();
+}
+
+void EditBox::_on_delete()
+{
+	if (_str.empty())
+		return;
+	if (_iBeg == _iEnd)
+	{
+		if (_iCursor < _str.size())
+		{
+			_str.erase(_iCursor, 1);
+			_bChange = true;
+		}
+	}
+	else
+	{
+		_delete_select();
+	}
+
+	_refresh_txt();
+	_refresh_cursor();
+	_refresh_select();
+}
+
 void EditBox::_on_left()
 {
 	if (_iCursor == 0)
@@ -220,6 +260,56 @@ void EditBox::_on_enter()
 	if (_bSingleLine)
 		return;
 	_on_char('\n');
+}
+
+void EditBox::_on_select_all()
+{
+	_iBeg = 0;
+	_iEnd = _str.size();
+	_refresh_select();
+}
+
+void EditBox::_update()
+{
+	if (!_bChangeSelect)
+	{
+		if (g_input->KeyDown(MouseCode::LEFT))
+		{
+			_bChangeSelect = true;
+			Point xy = g_input->GetCursorPosition();
+			Position pos = GetCoor()->WorldToThis(toPosition(xy));
+			_iCursor = Pos2Cursor(pos);
+			_refresh_cursor();
+			_iBeg = _iCursor;
+			_iEnd = _iBeg;
+			_refresh_select();
+		}
+	}
+	else
+	{
+		if (g_input->KeyUp(MouseCode::LEFT))
+		{
+			_bChangeSelect = false;
+		}
+		else if (g_input->KeyState(MouseCode::LEFT))
+		{
+			Point xy = g_input->GetCursorPosition();
+			Position pos = GetCoor()->WorldToThis(toPosition(xy));
+			_iCursor = Pos2Cursor(pos);
+			_refresh_cursor();
+			_iEnd = _iCursor;
+			_refresh_select();
+		}
+	}
+}
+
+std::string EditBox::GetStringSelect()
+{
+	if (_iBeg == _iEnd)
+		return {};
+	size_t i_min = std::min(_iBeg, _iEnd);
+	size_t i_max = std::max(_iBeg, _iEnd);
+	return CodeCvt::Utf32ToUtf8({ _str.begin() + i_min, _str.begin() + i_max });
 }
 
 }

@@ -433,6 +433,14 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 		return 0;
 	}
 
+	// 排除控制字符
+	if ((info._ch >= 0 && info._ch <= 31)
+		|| info._ch == 127)
+	{
+		fn_failed();
+		return 0;
+	}
+
 	FactoryImp::CharSprite& char_spr = _imp->_hashCharImage[info];
 	FactoryImp::CharSprite::Data& d0 = char_spr._data[0];
 	FactoryImp::CharSprite::Data& d1 = char_spr._data[1];
