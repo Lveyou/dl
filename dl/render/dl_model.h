@@ -14,7 +14,7 @@
 #include <vulkan/vulkan.h>
 
 #include "dl_model_common.h"
-#include "dl_model_bone.h"
+#include "dl_model_data.h"
 
 
 namespace dl
@@ -41,7 +41,7 @@ private:
 	std::vector<ModelSub> _allSub;		//子模型数据
 	std::vector<Node> _mulNode; //实例矩阵（每个actor有一个）
 	
-	BoneData* _boneData;//骨骼数据
+	ModelData* _modelData;
 };
 
 }

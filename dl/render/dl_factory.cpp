@@ -147,7 +147,7 @@ gcActor Factory::CreateActor(std::string_view name)
 	act->_idModel = _imp->_get_model_id(name);
 	act->_trans = Transform::Create();
 	act->_color = nullptr;
-	act->_boneAnimation = _imp->_create_model_bone_animation(name);
+	act->_modelAnimationInstance = _imp->_create_model_bone_animation(name);
 	act->_rigidBody = nullptr;
 
 	return act;
@@ -759,7 +759,7 @@ bool FactoryImp::_load_sprite_info(std::string_view path_name)
 	return true;
 }
 
-BoneAnimation* FactoryImp::_create_model_bone_animation(std::string_view name)
+ModelAnimationInstance* FactoryImp::_create_model_bone_animation(std::string_view name)
 {
 	auto iter = _mapName2Model.find(std::string{ name });
 	if (iter == _mapName2Model.end())
@@ -771,20 +771,20 @@ BoneAnimation* FactoryImp::_create_model_bone_animation(std::string_view name)
 	std::vector<Model*>& mul_model = g_vk->GetMulModel(iter->second);
 	//assert(mul_model.size() == 1);
 	Model* model = mul_model[0];
-	if (!model->_boneData)
+	if (!model->_modelData)
 		return nullptr;
-	BoneData* bone_data = model->_boneData;
+	ModelData* bone_data = model->_modelData;
 	//存在骨骼动画，则生成实例
 	if (bone_data->_allAnimation.empty())
 	{
 		log_warn("模型没有任何动画，但存在骨骼绑定：{}", name);
 		return nullptr;
 	}
-	BoneAnimation* ret = new BoneAnimation;
+	ModelAnimationInstance* ret = new ModelAnimationInstance;
 	ret->_skinndeData = bone_data;
-	ret->_finalTrans.resize(bone_data->_allBoneOffset.size(), Mat::CreateIdentity());
+	//ret->_finalTrans.resize(bone_data->_allBoneOffset.size(), Mat::CreateIdentity());
 	//ret->_skinndeData->_root2Model);
-	ret->_clipName = bone_data->_allAnimation.begin()->first;
+	//ret->_clipName = bone_data->_allAnimation.begin()->first;
 	ret->_id = g_vk->GetUboBoneFree();
 	if (ret->_id == -1)
 	{

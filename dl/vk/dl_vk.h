@@ -91,7 +91,7 @@ constexpr size_t NUM_MAX_MATERIAL = 50;
 // 最大骨骼实例（ubBone）
 constexpr size_t NUM_MAX_BONE = 128;
 // 单个实例最大骨骼数（ubBone[96]）与shader一致
-constexpr size_t NUM_MAX_BONE_TRANS = 1024;
+constexpr size_t NUM_MAX_JOINT = 256;
 
 // 最大drawcall数（2d）
 constexpr size_t NUM_MAX_DRAW_CALL_2D = 100;
@@ -149,7 +149,7 @@ public:
 	//! 骨骼
 	struct UboBone
 	{
-		Matrix4 _trans[NUM_MAX_BONE_TRANS];
+		Matrix4 _trans[NUM_MAX_JOINT];
 	};
 
 	//图元，单次draw call，多个实例共享的
@@ -562,7 +562,7 @@ public:
 		vkDestroyBuffer(_device, model->_vertexBuffer, nullptr);
 		vkFreeMemory(_device, model->_vertexBufferMemory, nullptr);
 
-		delete model->_boneData;
+		delete model->_modelData;
 		delete model;
 	}
 	//! 返回 下一个可用推送常量
@@ -584,7 +584,7 @@ public:
 	//! 更新骨骼ubo（实例id)
 	void UpdateUboBone(size_t id, std::vector<Matrix4>& trans)
 	{
-		assert(trans.size() <= NUM_MAX_BONE_TRANS);
+		assert(trans.size() <= NUM_MAX_JOINT);
 
 		size_t size = sizeof(Matrix4) * trans.size();
 		size_t index = id * NUM_MAX_FRAME_IN_FLIGHT + _currentFrame;

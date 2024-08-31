@@ -22,7 +22,7 @@
 namespace dl
 {
 
-class BoneAnimation;
+class ModelAnimationInstance;
 
 //! 3D绘图对象
 class Actor
@@ -41,7 +41,7 @@ public:
 	/**
 	* @brief 是否含有动画
 	*/
-	bool HasAni() { return _boneAnimation; }
+	bool HasAni() { return _modelAnimationInstance; }
 	/**
 	* @brief 返回动画数量
 	*/
@@ -76,7 +76,7 @@ private:
 	size_t _idModel;
 	Transform* _trans;//变换，必然存在
 	Color* _color;//没有代表白色
-	BoneAnimation* _boneAnimation;//蒙皮骨骼动画
+	ModelAnimationInstance* _modelAnimationInstance;//蒙皮骨骼动画
 	RigidBody* _rigidBody;//刚体
 
 	bool _no_bone_animation();

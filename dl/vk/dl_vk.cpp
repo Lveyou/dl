@@ -2181,9 +2181,9 @@ size_t VK::CreatePrimitive(ModelObjectMaterial& m)
 Model* VK::CreateModel(ModelObject* object)
 {
 	Model* model = new Model;
-	model->_boneData = object->_boneData;
+	model->_modelData = object->_modelData;
 	//顶点缓冲
-	if (object->_boneData)
+	if (object->_modelData)
 	{
 		CreateVertexBufferGPU(
 			object->_allVertexBone, model->_vertexBuffer, model->_vertexBufferMemory);
@@ -2224,8 +2224,8 @@ void VK::RenderModel(VkCommandBuffer command_buffer, Model* model)
 		//debug_info(format("模型尚未使用：{}", (unsigned)model));
 		return;
 	}
-	VkPipeline& pipe = model->_boneData ? _graphicsPipelineBone : _graphicsPipeline;
-	VkPipelineLayout& pipe_layout = model->_boneData ? _pipelineLayoutBone : _pipelineLayout;
+	VkPipeline& pipe = model->_modelData ? _graphicsPipelineBone : _graphicsPipeline;
+	VkPipelineLayout& pipe_layout = model->_modelData ? _pipelineLayoutBone : _pipelineLayout;
 
 	//绑定管线
 	vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, pipe);
@@ -2245,7 +2245,7 @@ void VK::RenderModel(VkCommandBuffer command_buffer, Model* model)
 		vkCmdPushConstants(command_buffer, pipe_layout, VK_SHADER_STAGE_VERTEX_BIT,
 			0, sizeof(PushConstantData), &_allPushConstant[node._idPerObject]);
 		//绑定描述符表（ub骨骼）
-		if (model->_boneData)
+		if (model->_modelData)
 		{
 			uint32_t offset = (uint32_t)(node._idBone * NUM_MAX_FRAME_IN_FLIGHT
 				+ _currentFrame);

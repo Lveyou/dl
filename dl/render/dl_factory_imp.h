@@ -20,7 +20,7 @@
 
 namespace dl{
 class Model;
-class BoneAnimation;
+class ModelAnimationInstance;
 class FactoryImp
 {
 public:
@@ -37,7 +37,7 @@ public:
 		return iter->second;
 	}
 	//创建 模型蒙皮动画实例，没有返回nullptr
-	BoneAnimation* _create_model_bone_animation(std::string_view name);
+	ModelAnimationInstance* _create_model_bone_animation(std::string_view name);
 
 	std::unordered_map<std::string, std::size_t> _mapName2Model;//模型名字 -> id
 	ModelCache _modelCache;//模型缓存信息

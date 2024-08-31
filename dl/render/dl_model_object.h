@@ -21,7 +21,7 @@
 #include "memory/dl_stream_input.h"
 #include "memory/dl_stream_output.h"
 #include "render/dl_model_common.h"
-#include "render/dl_model_bone.h"
+#include "render/dl_model_data.h"
 
 namespace dl
 {
@@ -76,7 +76,7 @@ public:
 
 	void Load(std::string_view path_name)
 	{
-		StreamInput s;
+		/*StreamInput s;
 		if (!s.LoadFromFile(path_name, true))
 		{
 			log_warn("文件加载失败：{}", path_name );
@@ -104,14 +104,14 @@ public:
 			_boneData->Load(s);
 		}
 		else
-			_boneData = nullptr;
+			_boneData = nullptr;*/
 	}
 
 	//保存到文件
 	void SaveToFile(std::string_view path_name)
 	{
-		StreamOutput s;
-			
+		/*StreamOutput s;
+
 		s.Write(&_allVertex);
 		s.Write(&_allVertexBone);
 		s.Write(&_allIndex);
@@ -131,7 +131,7 @@ public:
 			_boneData->Save(s);
 		}
 
-		s.Save(path_name, true);
+		s.Save(path_name, true);*/
 	}
 
 	bool IsHaveTexture()
@@ -178,7 +178,7 @@ public:
 		}
 	}
 	ModelObject() :
-		_boneData{ nullptr }
+		_modelData{ nullptr }
 	{}
 private:
 	std::vector<ModelObjectSub> _allSub;
@@ -187,11 +187,10 @@ private:
 	std::vector<VertexBone> _allVertexBone;//顶点缓存（有骨骼动画时使用）
 	std::vector<uint32_t> _allIndex;//索引缓存
 
-	//所有材质（对于assimp来说，似乎总会至少有一个DefaultMaterial，但我们不使用它）
+	// 所有材质
 	std::vector<ModelObjectMaterial> _allMaterial;
 
-	//所有骨骼（转移给Model，不用删除）
-	BoneData* _boneData;//骨骼数据
+	ModelData* _modelData;
 };
 
 }

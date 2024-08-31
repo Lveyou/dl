@@ -2,7 +2,7 @@
 
 #ifndef DL_DISABLE_RENDER
 #include "system/dl_time.h"
-#include "render/dl_model_bone.h"
+#include "render/dl_model_data.h"
 #include "vk/dl_vk.h"
 #include "dl_physics.h"
 
@@ -11,7 +11,7 @@ namespace dl
 
 void Actor::Update(FloatTime dt /*= 0*/)
 {
-	if (!_boneAnimation)
+	if (!_modelAnimationInstance)
 	{
 		log_warn0("角色没有蒙皮动画，不需要调用Update！");
 		return;
@@ -20,7 +20,7 @@ void Actor::Update(FloatTime dt /*= 0*/)
 	//更新对应位置ubo
 	if (dt == 0)
 		dt = g_time->GetDelta();
-	_boneAnimation->Update(dt);
+	_modelAnimationInstance->Update(dt);
 }
 
 
@@ -37,7 +37,7 @@ void Actor::Render()
 	std::vector<Model*>& mul_model = g_vk->GetMulModel(_idModel);
 
 	//ub骨骼id
-	size_t id_bone = _boneAnimation ? _boneAnimation->_id : -1;
+	size_t id_bone = _modelAnimationInstance ? _modelAnimationInstance->_id : -1;
 
 	{
 		size_t id = g_vk->GetPushConstantNext();
@@ -60,7 +60,7 @@ void Actor::Render()
 			iter->_mulNode.push_back({ id, id_bone });
 
 		if(id_bone != -1)
-			g_vk->UpdateUboBone(id_bone, _boneAnimation->_finalTrans);
+			g_vk->UpdateUboBone(id_bone, _modelAnimationInstance->_finalTrans);
 		return;
 	}
 }
@@ -68,9 +68,9 @@ void Actor::Render()
 
 size_t Actor::GetAniSize()
 {
-	if (!_boneAnimation)
+	if (!_modelAnimationInstance)
 		return 0;
-	BoneData* bone_data = _boneAnimation->_skinndeData;
+	ModelData* bone_data = _modelAnimationInstance->_skinndeData;
 	return bone_data->_allAnimation.size();
 }
 
@@ -78,28 +78,26 @@ std::string Actor::GetAniName(size_t i)
 {
 	if (_no_bone_animation())
 		return {};
-	BoneData* bone_data = _boneAnimation->_skinndeData;
+	ModelData* bone_data = _modelAnimationInstance->_skinndeData;
 	if (i >= bone_data->_allAnimation.size())
 	{
 		log_warn("动画下标越界：{}/{}", i, bone_data->_allAnimation.size());
 		return {};
 	}
-	auto iter = bone_data->_allAnimation.begin();
-	advance(iter, i);
-	return iter->first;
+	return bone_data->_allAnimation[i]._name;
 }
 void Actor::SwitchAni(std::string_view name)
 {
 	if (_no_bone_animation())
 		return;
-	_boneAnimation->Set(name, -1.0f);
+	//_modelAnimationInstance->Set(name, -1.0f);
 }
 
 std::string Actor::GetAniCurrent()
 {
 	if (_no_bone_animation())
 		return {};
-	return _boneAnimation->_clipName;
+	return _modelAnimationInstance->_clipName;
 }
 
 void Actor::CreateRigidBody()
@@ -111,13 +109,13 @@ void Actor::CreateRigidBody()
 Actor::~Actor()
 {
 	delete _rigidBody;
-	delete _boneAnimation;
+	delete _modelAnimationInstance;
 	delete _trans;
 }
 
 bool Actor::_no_bone_animation()
 {
-	if (!_boneAnimation)
+	if (!_modelAnimationInstance)
 	{
 		log_err0("角色不存在骨骼动画！");
 		return true;
