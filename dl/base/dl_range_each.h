@@ -31,6 +31,21 @@ std::array<T, N> Min(const std::array<T, N>& a, const std::array<T, N>& b)
 }
 
 /**
+* @brief 取两者最大值为新元素
+* @note 类型长度一致，所以用array
+*/
+template<typename T, size_t N>
+std::array<T, N> Max(const std::array<T, N>& a, const std::array<T, N>& b)
+{
+	std::array<T, N> ret;
+	for (size_t i = 0; i < N; ++i)
+	{
+		ret[i] = (std::max)(a[i], b[i]);
+	}
+	return ret;
+}
+
+/**
 * @brief 限制元素到 前闭后开区间（过大自动减1）
 * @note 不能是浮点型
 */

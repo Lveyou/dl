@@ -48,6 +48,7 @@ namespace dl
 	// 模型节点
 	struct ModelNode
 	{
+		int skinIndex;
 		ModelNode* _parent; // 父节点
 		ModelMesh* _mesh;	// 网格
 		ModelSkin* _skin; // 蒙皮
@@ -80,10 +81,28 @@ namespace dl
 	struct ModelSkin
 	{
 		std::string name;
+		ModelNode* skeletonRoot = nullptr;
 		std::vector<Matrix4> _allOffsetMatrix; // 偏移矩阵（世界坐标系->节点）
 		std::vector<ModelNode*> _allJoint;
 	};
-
+	//
+	struct BoundingBox {
+		Position3 min;
+		Position3 max;
+		bool valid = false;
+		BoundingBox();
+		BoundingBox(Position3 min, Position3 max);
+		BoundingBox getAABB(Matrix4 m);
+	};
+	struct ModelPrimitive
+	{
+		uint32_t firstIndex;
+		uint32_t indexCount;
+		uint32_t vertexCount;
+		uint32_t material;
+		bool hasIndices;
+		BoundingBox bb;
+	};
 
 	// 模型网格
 	struct ModelMesh
@@ -94,12 +113,10 @@ namespace dl
 			std::vector<Matrix4> _allMatJoint;
 		};
 		Runtime _rt;
+		std::vector<ModelPrimitive*> primitives;
+		BoundingBox bb;
 	};
-	//
-	struct ModelPrimitive
-	{
-
-	};
+	
 
 	// 动画关键帧（不变量）
 	struct ModelAnimationKeyFrame
@@ -263,6 +280,7 @@ namespace dl
 		std::vector<ModelNode*> _allNodeChild; // 子节点
 		std::vector<ModelNode*> _allNode; // 所有节点
 		std::vector<ModelAnimation> _allAnimation; // 所有动画
+		std::vector<ModelSkin*> _allSkin; // 所有蒙皮
 
 		struct Runtime
 		{

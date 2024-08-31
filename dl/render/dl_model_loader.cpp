@@ -4,6 +4,176 @@
 namespace dl
 {
 
+	std::vector<ModelObject*> ModelLoader::_load_obj(std::string_view path_name)
+	{
+		std::string str_path = std::string{ path_name };
+		std::string str_base = String::EraseFilename(path_name);
+
+		const char* filename = str_path.c_str();
+		const char* basepath = str_base.c_str();
+		bool triangulate = true;
+
+		log_info("开始加载obj文件：{}，{}", filename, basepath);
+
+		tinyobj::attrib_t attrib; // 所有的数据放在这里
+		std::vector<tinyobj::shape_t> shapes;// 子模型
+		std::vector<tinyobj::material_t> materials;
+
+		std::string warn;
+		std::string err;
+
+		bool b_read = tinyobj::LoadObj(&attrib, &shapes, &materials, &warn, &err, filename,
+			basepath, triangulate);
+
+		// 打印错误
+		if (!warn.empty())
+			log_warn("{}", warn);
+
+		if (!err.empty())
+			log_warn("{}", err);
+
+		if (!b_read)
+		{
+			log_err("读取obj文件失败：{}", path_name);
+			return {};
+		}
+		log_info("顶点数：{}", attrib.vertices.size() / 3);
+		log_info("法线数：{}", attrib.normals.size() / 3);
+		log_info("UV数：{}", attrib.texcoords.size() / 2);
+		log_info("子模型数：{}", shapes.size());
+		log_info("材质数：{}", materials.size());
+
+		// 读取配置
+		bool is_axis_up_z = false;
+		{
+			Json::DisableLog l;
+			json j = Json::Parse(String::ReplaceExtension(path_name, "json"));
+			if (!j.is_null())
+			{
+				std::string str;
+				if (Json::Get(j, "axis_up", str))
+				{
+					if (str == "z")
+						is_axis_up_z = true;
+				}
+			}
+		}
+
+		// obj只有一个ModelObject
+		std::vector<ModelObject*> ret;
+		ModelObject* model_object = new ModelObject;
+		std::vector<Vertex>& mo_vertices = model_object->_allVertex;
+		std::vector<uint32_t>& mo_indices = model_object->_allIndex;
+		std::vector<ModelObjectMaterial>& mo_material = model_object->_allMaterial;
+		ret.push_back(model_object);
+
+		//------------------获取材质-------------------
+		mo_material.resize(materials.size());
+		for (size_t i = 0; i < materials.size(); ++i)
+		{
+			tinyobj::material_t m = materials[i];
+			log_info("材质：{}，{}", i, m.name);
+
+			ModelObjectMaterial& material = mo_material[i];
+			material._materialName = m.name;
+
+			material._material._diffuseAlbedo = { m.diffuse[0], m.diffuse[1], m.diffuse[2], 1.0f };
+			material._material._fresnelR0 = { m.specular[0], m.specular[1], m.specular[2] };
+			material._material._roughness = ShininessToRoughness(m.shininess);
+
+			if (!m.diffuse_texname.empty())
+				material._pathTexDiffuse = str_base + m.diffuse_texname;
+			if (!m.normal_texname.empty())// 注意这里凹凸贴图（bump_texname）更常见
+				material._pathTexNormal = str_base + m.normal_texname;
+		}
+
+		//------------------获取模型-------------------
+		// 按 材质 放入面的顶点
+		std::vector<std::vector<tinyobj::index_t>> all_sub;
+		all_sub.resize(1 + materials.size());// 0为默认
+
+		for (size_t i = 0; i < shapes.size(); i++)
+		{// 每一个子shape
+			tinyobj::shape_t& shape = shapes[i];
+			size_t num_index = shape.mesh.indices.size();
+			size_t num_face = shape.mesh.num_face_vertices.size();
+			log_info("读取子模型：{}，{}", i, shape.name);
+			log_info("索引数：{}；面数：{}", num_index, num_face);
+
+			//当前mesh下标（每个面递增3）
+			size_t index_offset = 0;
+			//每一个面
+			for (size_t j = 0; j < num_face; ++j)
+			{
+				int index_mat = shape.mesh.material_ids[j];//每个面的材质
+				std::vector<tinyobj::index_t>& sub_idx = all_sub[1 + index_mat];
+				sub_idx.push_back(shape.mesh.indices[index_offset + 0]);
+				if (!is_axis_up_z)
+				{
+					sub_idx.push_back(shape.mesh.indices[index_offset + 1]);
+					sub_idx.push_back(shape.mesh.indices[index_offset + 2]);
+				}
+				else
+				{
+					sub_idx.push_back(shape.mesh.indices[index_offset + 2]);
+					sub_idx.push_back(shape.mesh.indices[index_offset + 1]);
+				}
+				index_offset += 3;
+			}
+		}
+		//生成子模型，并填入顶点
+		std::unordered_map<tinyobj::index_t, size_t, hash_idx, equal_idx>
+			uniqueVertices;//避免重复插入顶点
+		size_t i = 0;
+		size_t j = 0;
+		for (std::vector<tinyobj::index_t>& sub_idx : all_sub)
+		{
+			ModelObjectSub sub;
+			sub._range._offsetIndex = i;
+			sub._range._countTriangle = sub_idx.size() / 3;
+			sub._indexMaterial = j - 1;
+			++j;
+			model_object->_allSub.push_back(sub);
+
+			for (tinyobj::index_t& idx : sub_idx)
+			{
+				auto iter = uniqueVertices.find(idx);
+				if (iter == uniqueVertices.end())
+				{
+					Vertex v;
+					//v
+					v._pos[0] = attrib.vertices[idx.vertex_index * 3 + 0];
+					if (!is_axis_up_z)
+					{
+						v._pos[1] = attrib.vertices[idx.vertex_index * 3 + 1];
+						v._pos[2] = attrib.vertices[idx.vertex_index * 3 + 2];
+					}
+					else
+					{
+						v._pos[1] = attrib.vertices[idx.vertex_index * 3 + 2];
+						v._pos[2] = attrib.vertices[idx.vertex_index * 3 + 1];
+					}
+
+					// vt
+					v._uv[0] = attrib.texcoords[idx.texcoord_index * 2 + 0];
+					v._uv[1] = attrib.texcoords[idx.texcoord_index * 2 + 1];
+					v._uv[1] = 1.0f - v._uv[1];
+
+					uniqueVertices[idx] = mo_vertices.size();
+					mo_indices.push_back((uint32_t)mo_vertices.size());
+					mo_vertices.push_back(v);
+				}
+				else
+				{
+					mo_indices.push_back((uint32_t)iter->second);
+				}
+				++i;
+			}
+		}
+		log_msg("解析obj模型完成：v_{}，i_{}", mo_vertices.size(), mo_indices.size());
+		return ret;
+	}
+
 	std::vector<ModelObject*> ModelLoader::_load_gltf(std::string_view path_name, std::string_view res_name, bool is_glb)
 	{
 		tinygltf::Model model;
@@ -45,8 +215,8 @@ namespace dl
 		std::vector<ModelObjectMaterial>& mo_material = model_object->_allMaterial;
 		ret.push_back(model_object);
 
-		_gltf_load_material();
-		_gltf_load_scene(model);
+		_gltf_load_material(model, res_name, mo_material);
+		_gltf_load_scene(model, model_object->_modelData);
 
 		//子网格合并
 		if (false)
@@ -99,142 +269,144 @@ namespace dl
 		return ret;
 	}
 
-	void ModelLoader::_gltf_load_material()
+	void ModelLoader::_gltf_load_material(const tinygltf::Model& model, 
+		std::string_view res_name,
+		std::vector<ModelObjectMaterial>& mo_material)
 	{
-		//mo_material.resize(model.materials.size());
-		//for (size_t i = 0; i < model.materials.size(); ++i)
-		//{
-		//	tinygltf::Material& m = model.materials[i];
-		//	log_info("材质：{}，{}", i, m.name);
-		//	tinygltf::PbrMetallicRoughness& pbr = m.pbrMetallicRoughness;
+		mo_material.resize(model.materials.size());
+		for (size_t i = 0; i < model.materials.size(); ++i)
+		{
+			const tinygltf::Material& m = model.materials[i];
+			log_info("材质：{}，{}", i, m.name);
+			const tinygltf::PbrMetallicRoughness& pbr = m.pbrMetallicRoughness;
 
-		//	ModelObjectMaterial& material = mo_material[i];
-		//	material._materialName = m.name;
+			ModelObjectMaterial& material = mo_material[i];
+			material._materialName = m.name;
 
-		//	material._material._diffuseAlbedo = {
-		//		(float)pbr.baseColorFactor[0],
-		//		(float)pbr.baseColorFactor[1],
-		//		(float)pbr.baseColorFactor[2], 1.0f };
-		//	material._material._fresnelR0 = {
-		//		(float)pbr.metallicFactor, (float)pbr.metallicFactor, (float)pbr.metallicFactor };
-		//	material._material._roughness = (float)pbr.roughnessFactor;
+			material._material._diffuseAlbedo = {
+				(float)pbr.baseColorFactor[0],
+				(float)pbr.baseColorFactor[1],
+				(float)pbr.baseColorFactor[2], 1.0f };
+			material._material._fresnelR0 = {
+				(float)pbr.metallicFactor, (float)pbr.metallicFactor, (float)pbr.metallicFactor };
+			material._material._roughness = (float)pbr.roughnessFactor;
 
-		//	// 纹理导出
-		//	auto fn_texture = [&](int index, std::string_view tag) {
-		//		if (index == -1)
-		//			return std::string{};
-		//		tinygltf::Image& img = model.images[index];
-		//		if (!img.uri.empty())
-		//			return img.uri;
+			// 纹理导出
+			auto fn_texture = [&](int index, std::string_view tag) {
+				if (index == -1)
+					return std::string{};
+				const tinygltf::Image& img = model.images[index];
+				if (!img.uri.empty())
+					return img.uri;
 
-		//		std::string path_name = fmt::format("{}{}{}#{}.png",
-		//			File::PathTemp(), res_name, tag, i);
-		//		stbi_write_png(CodeCvt::Utf8ToMultiByte(path_name).c_str(),
-		//			img.width, img.height,
-		//			4, img.image.data(), 0);
+				std::string path_name = fmt::format("{}{}{}#{}.png",
+					File::PathTemp(), res_name, tag, i);
+				stbi_write_png(CodeCvt::Utf8ToMultiByte(path_name).c_str(),
+					img.width, img.height,
+					4, img.image.data(), 0);
 
-		//		return path_name;
-		//		};
-		//	material._pathTexDiffuse = fn_texture(pbr.baseColorTexture.index, "");
-		//	material._pathTexNormal = fn_texture(m.normalTexture.index, "_normal");
-		//}
-		for (tinygltf::Material& mat : gltfModel.materials) {
-			vkglTF::Material material{};
-			material.doubleSided = mat.doubleSided;
-			if (mat.values.find("baseColorTexture") != mat.values.end()) {
-				material.baseColorTexture = &textures[mat.values["baseColorTexture"].TextureIndex()];
-				material.texCoordSets.baseColor = mat.values["baseColorTexture"].TextureTexCoord();
-			}
-			if (mat.values.find("metallicRoughnessTexture") != mat.values.end()) {
-				material.metallicRoughnessTexture = &textures[mat.values["metallicRoughnessTexture"].TextureIndex()];
-				material.texCoordSets.metallicRoughness = mat.values["metallicRoughnessTexture"].TextureTexCoord();
-			}
-			if (mat.values.find("roughnessFactor") != mat.values.end()) {
-				material.roughnessFactor = static_cast<float>(mat.values["roughnessFactor"].Factor());
-			}
-			if (mat.values.find("metallicFactor") != mat.values.end()) {
-				material.metallicFactor = static_cast<float>(mat.values["metallicFactor"].Factor());
-			}
-			if (mat.values.find("baseColorFactor") != mat.values.end()) {
-				material.baseColorFactor = glm::make_vec4(mat.values["baseColorFactor"].ColorFactor().data());
-			}
-			if (mat.additionalValues.find("normalTexture") != mat.additionalValues.end()) {
-				material.normalTexture = &textures[mat.additionalValues["normalTexture"].TextureIndex()];
-				material.texCoordSets.normal = mat.additionalValues["normalTexture"].TextureTexCoord();
-			}
-			if (mat.additionalValues.find("emissiveTexture") != mat.additionalValues.end()) {
-				material.emissiveTexture = &textures[mat.additionalValues["emissiveTexture"].TextureIndex()];
-				material.texCoordSets.emissive = mat.additionalValues["emissiveTexture"].TextureTexCoord();
-			}
-			if (mat.additionalValues.find("occlusionTexture") != mat.additionalValues.end()) {
-				material.occlusionTexture = &textures[mat.additionalValues["occlusionTexture"].TextureIndex()];
-				material.texCoordSets.occlusion = mat.additionalValues["occlusionTexture"].TextureTexCoord();
-			}
-			if (mat.additionalValues.find("alphaMode") != mat.additionalValues.end()) {
-				tinygltf::Parameter param = mat.additionalValues["alphaMode"];
-				if (param.string_value == "BLEND") {
-					material.alphaMode = Material::ALPHAMODE_BLEND;
-				}
-				if (param.string_value == "MASK") {
-					material.alphaCutoff = 0.5f;
-					material.alphaMode = Material::ALPHAMODE_MASK;
-				}
-			}
-			if (mat.additionalValues.find("alphaCutoff") != mat.additionalValues.end()) {
-				material.alphaCutoff = static_cast<float>(mat.additionalValues["alphaCutoff"].Factor());
-			}
-			if (mat.additionalValues.find("emissiveFactor") != mat.additionalValues.end()) {
-				material.emissiveFactor = glm::vec4(glm::make_vec3(mat.additionalValues["emissiveFactor"].ColorFactor().data()), 1.0);
-			}
-
-			// Extensions
-			if (mat.extensions.find("KHR_materials_pbrSpecularGlossiness") != mat.extensions.end()) {
-				auto ext = mat.extensions.find("KHR_materials_pbrSpecularGlossiness");
-				if (ext->second.Has("specularGlossinessTexture")) {
-					auto index = ext->second.Get("specularGlossinessTexture").Get("index");
-					material.extension.specularGlossinessTexture = &textures[index.Get<int>()];
-					auto texCoordSet = ext->second.Get("specularGlossinessTexture").Get("texCoord");
-					material.texCoordSets.specularGlossiness = texCoordSet.Get<int>();
-					material.pbrWorkflows.specularGlossiness = true;
-					material.pbrWorkflows.metallicRoughness = false;
-				}
-				if (ext->second.Has("diffuseTexture")) {
-					auto index = ext->second.Get("diffuseTexture").Get("index");
-					material.extension.diffuseTexture = &textures[index.Get<int>()];
-				}
-				if (ext->second.Has("diffuseFactor")) {
-					auto factor = ext->second.Get("diffuseFactor");
-					for (uint32_t i = 0; i < factor.ArrayLen(); i++) {
-						auto val = factor.Get(i);
-						material.extension.diffuseFactor[i] = val.IsNumber() ? (float)val.Get<double>() : (float)val.Get<int>();
-					}
-				}
-				if (ext->second.Has("specularFactor")) {
-					auto factor = ext->second.Get("specularFactor");
-					for (uint32_t i = 0; i < factor.ArrayLen(); i++) {
-						auto val = factor.Get(i);
-						material.extension.specularFactor[i] = val.IsNumber() ? (float)val.Get<double>() : (float)val.Get<int>();
-					}
-				}
-			}
-
-			if (mat.extensions.find("KHR_materials_unlit") != mat.extensions.end()) {
-				material.unlit = true;
-			}
-
-			if (mat.extensions.find("KHR_materials_emissive_strength") != mat.extensions.end()) {
-				auto ext = mat.extensions.find("KHR_materials_emissive_strength");
-				if (ext->second.Has("emissiveStrength")) {
-					auto value = ext->second.Get("emissiveStrength");
-					material.emissiveStrength = (float)value.Get<double>();
-				}
-			}
-
-			material.index = static_cast<uint32_t>(materials.size());
-			materials.push_back(material);
+				return path_name;
+				};
+			material._pathTexDiffuse = fn_texture(pbr.baseColorTexture.index, "");
+			material._pathTexNormal = fn_texture(m.normalTexture.index, "_normal");
 		}
-		// Push a default material at the end of the list for meshes with no material assigned
-		materials.push_back(Material());
+		//for (tinygltf::Material& mat : gltfModel.materials) {
+		//	vkglTF::Material material{};
+		//	material.doubleSided = mat.doubleSided;
+		//	if (mat.values.find("baseColorTexture") != mat.values.end()) {
+		//		material.baseColorTexture = &textures[mat.values["baseColorTexture"].TextureIndex()];
+		//		material.texCoordSets.baseColor = mat.values["baseColorTexture"].TextureTexCoord();
+		//	}
+		//	if (mat.values.find("metallicRoughnessTexture") != mat.values.end()) {
+		//		material.metallicRoughnessTexture = &textures[mat.values["metallicRoughnessTexture"].TextureIndex()];
+		//		material.texCoordSets.metallicRoughness = mat.values["metallicRoughnessTexture"].TextureTexCoord();
+		//	}
+		//	if (mat.values.find("roughnessFactor") != mat.values.end()) {
+		//		material.roughnessFactor = static_cast<float>(mat.values["roughnessFactor"].Factor());
+		//	}
+		//	if (mat.values.find("metallicFactor") != mat.values.end()) {
+		//		material.metallicFactor = static_cast<float>(mat.values["metallicFactor"].Factor());
+		//	}
+		//	if (mat.values.find("baseColorFactor") != mat.values.end()) {
+		//		material.baseColorFactor = glm::make_vec4(mat.values["baseColorFactor"].ColorFactor().data());
+		//	}
+		//	if (mat.additionalValues.find("normalTexture") != mat.additionalValues.end()) {
+		//		material.normalTexture = &textures[mat.additionalValues["normalTexture"].TextureIndex()];
+		//		material.texCoordSets.normal = mat.additionalValues["normalTexture"].TextureTexCoord();
+		//	}
+		//	if (mat.additionalValues.find("emissiveTexture") != mat.additionalValues.end()) {
+		//		material.emissiveTexture = &textures[mat.additionalValues["emissiveTexture"].TextureIndex()];
+		//		material.texCoordSets.emissive = mat.additionalValues["emissiveTexture"].TextureTexCoord();
+		//	}
+		//	if (mat.additionalValues.find("occlusionTexture") != mat.additionalValues.end()) {
+		//		material.occlusionTexture = &textures[mat.additionalValues["occlusionTexture"].TextureIndex()];
+		//		material.texCoordSets.occlusion = mat.additionalValues["occlusionTexture"].TextureTexCoord();
+		//	}
+		//	if (mat.additionalValues.find("alphaMode") != mat.additionalValues.end()) {
+		//		tinygltf::Parameter param = mat.additionalValues["alphaMode"];
+		//		if (param.string_value == "BLEND") {
+		//			material.alphaMode = Material::ALPHAMODE_BLEND;
+		//		}
+		//		if (param.string_value == "MASK") {
+		//			material.alphaCutoff = 0.5f;
+		//			material.alphaMode = Material::ALPHAMODE_MASK;
+		//		}
+		//	}
+		//	if (mat.additionalValues.find("alphaCutoff") != mat.additionalValues.end()) {
+		//		material.alphaCutoff = static_cast<float>(mat.additionalValues["alphaCutoff"].Factor());
+		//	}
+		//	if (mat.additionalValues.find("emissiveFactor") != mat.additionalValues.end()) {
+		//		material.emissiveFactor = glm::vec4(glm::make_vec3(mat.additionalValues["emissiveFactor"].ColorFactor().data()), 1.0);
+		//	}
+
+		//	// Extensions
+		//	if (mat.extensions.find("KHR_materials_pbrSpecularGlossiness") != mat.extensions.end()) {
+		//		auto ext = mat.extensions.find("KHR_materials_pbrSpecularGlossiness");
+		//		if (ext->second.Has("specularGlossinessTexture")) {
+		//			auto index = ext->second.Get("specularGlossinessTexture").Get("index");
+		//			material.extension.specularGlossinessTexture = &textures[index.Get<int>()];
+		//			auto texCoordSet = ext->second.Get("specularGlossinessTexture").Get("texCoord");
+		//			material.texCoordSets.specularGlossiness = texCoordSet.Get<int>();
+		//			material.pbrWorkflows.specularGlossiness = true;
+		//			material.pbrWorkflows.metallicRoughness = false;
+		//		}
+		//		if (ext->second.Has("diffuseTexture")) {
+		//			auto index = ext->second.Get("diffuseTexture").Get("index");
+		//			material.extension.diffuseTexture = &textures[index.Get<int>()];
+		//		}
+		//		if (ext->second.Has("diffuseFactor")) {
+		//			auto factor = ext->second.Get("diffuseFactor");
+		//			for (uint32_t i = 0; i < factor.ArrayLen(); i++) {
+		//				auto val = factor.Get(i);
+		//				material.extension.diffuseFactor[i] = val.IsNumber() ? (float)val.Get<double>() : (float)val.Get<int>();
+		//			}
+		//		}
+		//		if (ext->second.Has("specularFactor")) {
+		//			auto factor = ext->second.Get("specularFactor");
+		//			for (uint32_t i = 0; i < factor.ArrayLen(); i++) {
+		//				auto val = factor.Get(i);
+		//				material.extension.specularFactor[i] = val.IsNumber() ? (float)val.Get<double>() : (float)val.Get<int>();
+		//			}
+		//		}
+		//	}
+
+		//	if (mat.extensions.find("KHR_materials_unlit") != mat.extensions.end()) {
+		//		material.unlit = true;
+		//	}
+
+		//	if (mat.extensions.find("KHR_materials_emissive_strength") != mat.extensions.end()) {
+		//		auto ext = mat.extensions.find("KHR_materials_emissive_strength");
+		//		if (ext->second.Has("emissiveStrength")) {
+		//			auto value = ext->second.Get("emissiveStrength");
+		//			material.emissiveStrength = (float)value.Get<double>();
+		//		}
+		//	}
+
+		//	material.index = static_cast<uint32_t>(materials.size());
+		//	materials.push_back(material);
+		//}
+		//// Push a default material at the end of the list for meshes with no material assigned
+		//materials.push_back(Material());
 	}
 
 	void ModelLoader::_gltf_get_node_prop(const tinygltf::Model& model, const tinygltf::Node& node,
@@ -275,7 +447,7 @@ namespace dl
 		{
 			_gltf_get_node_prop(model, model.nodes[scene.nodes[i]], vertex_count, index_count);
 		}
-		loader_info._vertexBuffer = new Vertex[vertex_count];
+		loader_info._vertexBuffer = new VertexBone[vertex_count];
 		loader_info._indexBuffer = new uint32_t[index_count];
 
 		// 读取节点
@@ -289,17 +461,17 @@ namespace dl
 		// 读取蒙皮
 		_gltf_load_skin(model);
 
-		for (ModelNode* model_node : linearNodes)
+		for (ModelNode* model_node : data->_allNode)
 		{
 			// Assign skins
 			if (model_node->skinIndex > -1)
 			{
-				model_node->skin = skins[model_node->skinIndex];
+				model_node->_skin = data->_allSkin[model_node->skinIndex];
 			}
 			// Initial pose
-			if (model_node->mesh)
+			if (model_node->_mesh)
 			{
-				model_node->update();
+				model_node->Update();
 			}
 		}
 	}
@@ -310,19 +482,18 @@ namespace dl
 		const tinygltf::Node& nn = model.nodes[node];
 
 		ModelNode* model_node = new ModelNode;
-		model_node._parent = model_node_parent;
-		model_node._trans2Parent = _gltf_get_node_trans(model, node);
+		model_node->_parent = model_node_parent;
 
 		for (size_t i = 0; i < nn.children.size(); ++i)
 		{
-			_gltf_load_node(model, nn.children[i], model_node_parent, loader_info);
+			_gltf_load_node(model, nn.children[i], model_node_parent, loader_info, data);
 		}
 
 		// 读取mesh
 		if (nn.mesh > -1)
 		{
-			const tinygltf::Mesh& mesh = model.meshes[node.mesh];
-			ModelMesh* model_mesh = new Mesh;
+			const tinygltf::Mesh& mesh = model.meshes[nn.mesh];
+			ModelMesh* model_mesh = new ModelMesh;
 
 			for (size_t j = 0; j < mesh.primitives.size(); j++)
 			{
@@ -361,8 +532,8 @@ namespace dl
 					const tinygltf::Accessor& accessor_pos = model.accessors[primitive.attributes.find("POSITION")->second];
 					const tinygltf::BufferView& view_pos = model.bufferViews[accessor_pos.bufferView];
 					buffer_pos = reinterpret_cast<const float*>(&(model.buffers[view_pos.buffer].data[accessor_pos.byteOffset + view_pos.byteOffset]));
-					pos_min = glm::vec3(accessor_pos.minValues[0], accessor_pos.minValues[1], accessor_pos.minValues[2]);
-					pos_max = glm::vec3(accessor_pos.maxValues[0], accessor_pos.maxValues[1], accessor_pos.maxValues[2]);
+					pos_min = _vec3_cast(accessor_pos.minValues);
+					pos_max = _vec3_cast(accessor_pos.maxValues);
 					vertex_count = static_cast<uint32_t>(accessor_pos.count);
 					stride_pos = accessor_pos.ByteStride(view_pos) ? (accessor_pos.ByteStride(view_pos) / sizeof(float)) : tinygltf::GetNumComponentsInType(TINYGLTF_TYPE_VEC3);
 
@@ -420,26 +591,26 @@ namespace dl
 
 					has_skin = (buffer_joint && buffer_weight);
 
-					for (size_t i = 0; v < accessor_pos.count; ++i)
+					for (size_t i = 0; i < accessor_pos.count; ++i)
 					{
-						Vertex& v = loader_info._vertexBuffer[loader_info._vertexPos];
-						v._pos = *(Position3*)(&buffer_pos[v * stride_pos]);
+						VertexBone& v = loader_info._vertexBuffer[loader_info._vertexPos];
+						v._pos = _vec3_cast(&buffer_pos[i * stride_pos]);
 						if (!buffer_normal)
 							v._normal = {};
 						else
-							v._normal = *(Position3*)(&buffer_normal[v * stride_normal]);
+							v._normal = _vec3_cast(&buffer_normal[i * stride_normal]);
 						if (!buffer_uv0)
 							v._uv0 = {};
 						else
-							v._uv0 = *(Position2*)&buffer_uv0[v * stride_uv0];
+							v._uv0 = _vec2_cast(&buffer_uv0[i * stride_uv0]);
 						if (!buffer_uv1)
 							v._uv1 = {};
 						else
-							v._uv1 = *(Position2*)&buffer_uv1[v * stride_uv1];
+							v._uv1 = _vec2_cast(&buffer_uv1[i * stride_uv1]);
 						if (!buffer_color)
-							v._color = {1, 1, 1, 1};
+							v._color = { 1, 1, 1, 1 };
 						else
-							v._color = *(Position4*)&buffer_color[v * stride_color0];
+							v._color = _vec4_cast(&buffer_color[i * stride_color0]);
 					
 						if (!has_skin)
 						{
@@ -452,15 +623,15 @@ namespace dl
 							case TINYGLTF_COMPONENT_TYPE_UNSIGNED_SHORT: 
 							{
 								const uint16_t* buf = static_cast<const uint16_t*>(buffer_joint);
-								for(size_t i = 0; i < NUM_BONE; ++i)
-									v._joint0[i] = buf[v * stride_joint][i];
+								for(size_t j = 0; j < NUM_BONE; ++j)
+									v._joint0[j] = buf[i * stride_joint + j];
 								break;
 							}
 							case TINYGLTF_COMPONENT_TYPE_UNSIGNED_BYTE: 
 							{
 								const uint8_t* buf = static_cast<const uint8_t*>(buffer_joint);
-								for (size_t i = 0; i < NUM_BONE; ++i)
-									v._joint0[i] = (uint16_t)buf[v * stride_joint][i];
+								for (size_t j = 0; j < NUM_BONE; ++j)
+									v._joint0[j] = (uint16_t)buf[i * stride_joint + j];
 								break;
 							}
 							default:
@@ -472,9 +643,10 @@ namespace dl
 						if (!has_skin)
 							v._weight0 = {};
 						else
-							v._weight0 = *(Position4*)(&buffer_weight[v * stride_weight]);
+							v._weight0 = *(Position4*)(&buffer_weight[i * stride_weight]);
 						
-						if (Every::Zero(v._weight0)) {
+						if (Every::Zero(v._weight0)) 
+						{
 							v._weight0[0] = 1.0_f;
 						}
 						++loader_info._vertexPos;
@@ -526,9 +698,16 @@ namespace dl
 						return;
 					}
 				}
-				ModelPrimitive* model_primitive = new Primitive(index_start, index_count, 
-					vertex_count, primitive.material > -1 ? materials[primitive.material] : materials.back());
-				model_primitive->setBoundingBox(pos_min, pos_max);
+				ModelPrimitive* model_primitive = new ModelPrimitive;
+				model_primitive->firstIndex = index_start;
+				model_primitive->indexCount = index_count;
+				model_primitive->vertexCount = vertex_count;
+				model_primitive->material = primitive.material;// > -1 ?
+					//materials[primitive.material] : materials.back();
+				model_primitive->hasIndices = index_count > 0;
+				model_primitive->bb.min = pos_min;
+				model_primitive->bb.max = pos_max;
+				model_primitive->bb.valid = true;
 				model_mesh->primitives.push_back(model_primitive);
 			}
 			// Mesh BB from BBs of primitives
@@ -539,24 +718,24 @@ namespace dl
 					model_mesh->bb = p->bb;
 					model_mesh->bb.valid = true;
 				}
-				model_mesh->bb.min = glm::min(newMesh->bb.min, p->bb.min);
-				model_mesh->bb.max = glm::max(newMesh->bb.max, p->bb.max);
+				model_mesh->bb.min = Each::Min(model_mesh->bb.min, p->bb.min);
+				model_mesh->bb.max = Each::Max(model_mesh->bb.max, p->bb.max);
 			}
-			model_node->mesh = model_mesh;
+			model_node->_mesh = model_mesh;
 		}
 		if (model_node_parent) {
-			model_node_parent->children.push_back(model_node);
+			model_node_parent->_allChild.push_back(model_node);
 		}
 		else {
-			nodes.push_back(model_node);
+			data->_allNodeChild.push_back(model_node);
 		}
-		linearNodes.push_back(model_node);
+		data->_allNode.push_back(model_node);
 	}
 
-	void ModelLoader::_load_skin(tinygltf::Model& gltfModel)
+	void ModelLoader::_gltf_load_skin(const tinygltf::Model& gltfModel, ModelData* data)
 	{
-		for (tinygltf::Skin& source : gltfModel.skins) {
-			Skin* newSkin = new Skin{};
+		for (const tinygltf::Skin& source : gltfModel.skins) {
+			ModelSkin* newSkin = new ModelSkin;
 			newSkin->name = source.name;
 
 			// Find skeleton root node
@@ -568,7 +747,7 @@ namespace dl
 			for (int jointIndex : source.joints) {
 				Node* node = nodeFromIndex(jointIndex);
 				if (node) {
-					newSkin->joints.push_back(nodeFromIndex(jointIndex));
+					newSkin->_allJoint.push_back(nodeFromIndex(jointIndex));
 				}
 			}
 
@@ -580,15 +759,15 @@ namespace dl
 				newSkin->inverseBindMatrices.resize(accessor.count);
 				memcpy(newSkin->inverseBindMatrices.data(), &buffer.data[accessor.byteOffset + bufferView.byteOffset], accessor.count * sizeof(glm::mat4));
 			}
-
-			skins.push_back(newSkin);
+			data->_allSkin.push_back(newSkin);
 		}
 	}
 
-	void ModelLoader::_gltf_load_animation(tinygltf::Model& gltfModel)
+	void ModelLoader::_gltf_load_animation(const tinygltf::Model& model)
 	{
-		for (tinygltf::Animation& anim : gltfModel.animations) {
-			vkglTF::Animation animation{};
+		for (const tinygltf::Animation& anim : gltfModel.animations)
+		{
+			ModelAnimation animation{};
 			animation.name = anim.name;
 			if (anim.name.empty()) {
 				animation.name = std::to_string(animations.size());
@@ -596,7 +775,7 @@ namespace dl
 
 			// Samplers
 			for (auto& samp : anim.samplers) {
-				vkglTF::AnimationSampler sampler{};
+				ModelAnimationSampler sampler{};
 
 				if (samp.interpolation == "LINEAR") {
 					sampler.interpolation = AnimationSampler::InterpolationType::LINEAR;
@@ -676,7 +855,7 @@ namespace dl
 
 			// Channels
 			for (auto& source : anim.channels) {
-				vkglTF::AnimationChannel channel{};
+				ModelAnimationChannel channel{};
 
 				if (source.target_path == "rotation") {
 					channel.path = AnimationChannel::PathType::ROTATION;
@@ -702,6 +881,76 @@ namespace dl
 
 			animations.push_back(animation);
 		}
+	}
+
+	dl::Position3 ModelLoader::_vec3_cast(const std::vector<double>& vec3)
+	{
+		if (vec3.size() != 3)
+		{
+			assert(0);
+			return {};
+		}
+		Position3 ret;
+		for (size_t i = 0; i < 3; ++i)
+		{
+			ret[i] = (Float)vec3[i];
+		}
+		return ret;
+	}
+
+
+	dl::Position4 ModelLoader::_vec4_cast(const std::vector<double>& vec4)
+	{
+		if (vec4.size() != 4)
+		{
+			assert(0);
+			return {};
+		}
+		Position4 ret;
+		for (size_t i = 0; i < 4; ++i)
+		{
+			ret[i] = (Float)vec4[i];
+		}
+		return ret;
+	}
+
+	dl::Position2 ModelLoader::_vec2_cast(const float* p)
+	{
+		return { p[0], p[1] };
+	}
+	dl::Position3 ModelLoader::_vec3_cast(const float* p)
+	{
+		return { p[0], p[1], p[2] };
+	}
+
+	dl::Position4 ModelLoader::_vec4_cast(const float* p)
+	{
+		return { p[0], p[1], p[2],[3] };
+	}
+
+	dl::Matrix4 ModelLoader::_mat4_cast(const std::vector<double>& matrix)
+	{
+		if (matrix.size() != 16)
+		{
+			assert(0);
+			return Mat::CreateIdentity();
+		}
+		Matrix4 ret;
+		for (size_t i = 0; i < 16; ++i)
+		{
+			ret.At(i) = (Float)matrix[i];
+		}
+		return ret;
+	}
+
+	dl::Matrix4 ModelLoader::_mat4_cast(float* p)
+	{
+		Matrix4 ret;
+		for (size_t i = 0; i < 16; ++i)
+		{
+			ret.At(i) = (Float)p[i];
+		}
+		return ret;
 	}
 
 }
