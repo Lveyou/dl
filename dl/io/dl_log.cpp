@@ -150,8 +150,9 @@ void log_imp(std::string_view str, const std::source_location location)
 	{
 		SetColorTime();
 		// 此种格式才能在vs里跳转
-		std::string s = fmt::format("{}({}):",
-			String::CvtPathSeparator(location.file_name()), location.line());
+		std::string s = fmt::format("{}({},{}):",
+			String::CvtPathSeparator(location.file_name()),
+			location.line(), location.column());
 		Output(fmt::format("{:.<48}", s));
 	}
 	// 时间戳

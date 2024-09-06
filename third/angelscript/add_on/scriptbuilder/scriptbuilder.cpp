@@ -4,7 +4,11 @@
 #ifdef _WIN32
 #include <windows.h> // MultiByteToWideChar()
 #endif
-using namespace std;
+
+//using namespace std;
+using std::set;
+using std::map;
+using std::vector;
 
 #include <stdio.h>
 #if defined(_MSC_VER) && !defined(_WIN32_WCE) && !defined(__S3E__)

@@ -34,6 +34,7 @@
 
 #include <script/dl_script.h>
 #include <script/dl_script_test.h>
+#include <script/dl_as.h>
 
 #include <dl_ui.h>
 

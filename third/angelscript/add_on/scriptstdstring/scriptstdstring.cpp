@@ -8,7 +8,10 @@
 	#include <locale.h> // setlocale()
 #endif
 
-using namespace std;
+//using namespace std;
+using std::string;
+using std::unordered_map;
+using std::ostringstream;
 
 // This macro is used to avoid warnings about unused variables.
 // Usually where the variables are only used in debug mode.
@@ -334,6 +337,11 @@ static string AddBoolString(bool b, const string &str)
 	ostringstream stream;
 	stream << (b ? "true" : "false");
 	return stream.str() + str;
+}
+
+static string AddStringString(const string& str0, const string& str1)
+{
+	return str0 + str1;
 }
 #endif
 
@@ -773,7 +781,7 @@ void RegisterStdString_Native(asIScriptEngine *engine)
 	// Need to use a wrapper for operator== otherwise gcc 4.7 fails to compile
 	r = engine->RegisterObjectMethod("string", "bool opEquals(const string &in) const", asFUNCTIONPR(StringEquals, (const string &, const string &), bool), asCALL_CDECL_OBJFIRST); assert( r >= 0 );
 	r = engine->RegisterObjectMethod("string", "int opCmp(const string &in) const", asFUNCTION(StringCmp), asCALL_CDECL_OBJFIRST); assert( r >= 0 );
-	r = engine->RegisterObjectMethod("string", "string opAdd(const string &in) const", asFUNCTIONPR(operator +, (const string &, const string &), string), asCALL_CDECL_OBJFIRST); assert( r >= 0 );
+	r = engine->RegisterObjectMethod("string", "string opAdd(const string &in) const", asFUNCTIONPR(AddStringString, (const string &, const string &), string), asCALL_CDECL_OBJFIRST); assert( r >= 0 );
 
 	// The string length can be accessed through methods or through virtual property
 	// TODO: Register as size() for consistency with other types

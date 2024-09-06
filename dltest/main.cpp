@@ -23,6 +23,11 @@ CodeWriter::Segment* s;
 
 void Test()
 {
+	AngelScript* as = new AngelScript;
+	as->LoadFile("as/初始.txt", "test");
+	as->Excute("test");
+	delete as;
+
 	//String::TestSplit();
 
 	//Tool::Archiver::Param p;
