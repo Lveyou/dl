@@ -13,10 +13,10 @@ public:
 		//_vecAct.push_back(g_factory->CreateActor("room"));
 		//_vecAct.push_back(g_factory->CreateActor("drone"));
 
-		_vecAct.push_back(g_factory->CreateActor("ak47"));
+		/*_vecAct.push_back(g_factory->CreateActor("ak47"));
 		_vecAct.push_back(g_factory->CreateActor("man"));
 		_vecAct.push_back(g_factory->CreateActor("dog"));
-		_vecAct.push_back(g_factory->CreateActor("helmet"));
+		_vecAct.push_back(g_factory->CreateActor("helmet"));*/
 		//_vecAct.push_back(g_factory->CreateActor("soldier"));
 		//_vecAct.push_back(g_factory->CreateActor("axis"));
 

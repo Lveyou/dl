@@ -48,6 +48,7 @@ namespace dl
 	// 模型节点
 	struct ModelNode
 	{
+		int _index;
 		int skinIndex;
 		ModelNode* _parent; // 父节点
 		ModelMesh* _mesh;	// 网格

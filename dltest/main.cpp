@@ -147,10 +147,10 @@ void Init()
 	//g_factory->LoadModel("viking_room.obj", "room");
 	//g_factory->LoadModel("assault_drone.glb", "drone");
 	// 
-	g_factory->LoadModel("AK-47.glb", "ak47");
+	/*g_factory->LoadModel("AK-47.glb", "ak47");
 	g_factory->LoadModel("Cesium_Man.glb", "man");
 	g_factory->LoadModel("dog.glb", "dog");
-	g_factory->LoadModel("DamagedHelmet.gltf", "helmet");
+	g_factory->LoadModel("DamagedHelmet.gltf", "helmet");*/
 	//g_factory->LoadModel("Soldier.glb", "soldier");
 	//g_factory->LoadModel("axis.glb", "axis");
 

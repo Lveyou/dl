@@ -11,9 +11,7 @@
 */
 #pragma once
 
-#define TINYOBJLOADER_IMPLEMENTATION
 #include <tiny_obj_loader.h>
-#define TINYGLTF_IMPLEMENTATION
 #include <tiny_gltf.h>
 
 #include "io/dl_json.h"
@@ -99,34 +97,13 @@ private:
 	void _gltf_load_node(const tinygltf::Model& model, int node,
 		ModelNode* model_node_parent, LoaderInfo& loader_info, ModelData* data);
 	// 读取蒙皮
-	void _gltf_load_skin(const tinygltf::Model& model);
+	void _gltf_load_skin(const tinygltf::Model& model, ModelData* data);
 	// 读取动画
-	void _gltf_load_animation(const tinygltf::Model& model);
+	void _gltf_load_animation(const tinygltf::Model& model, ModelData* data);
 
-	ModelNode* findNode(ModelNode* parent, uint32_t index) {
-		ModelNode* nodeFound = nullptr;
-		if (parent->index == index) {
-			return parent;
-		}
-		for (auto& child : parent->children) {
-			nodeFound = findNode(child, index);
-			if (nodeFound) {
-				break;
-			}
-		}
-		return nodeFound;
-	}
+	ModelNode* findNode(ModelData* data, ModelNode* parent, uint32_t index);
 
-	ModelNode* nodeFromIndex(uint32_t index) {
-		ModelNode* nodeFound = nullptr;
-		for (auto& node : nodes) {
-			nodeFound = findNode(node, index);
-			if (nodeFound) {
-				break;
-			}
-		}
-		return nodeFound;
-	}
+	ModelNode* nodeFromIndex(ModelData* data, uint32_t index);
 
 	Position3 _vec3_cast(const std::vector<double>& vec3);
 	Position4 _vec4_cast(const std::vector<double>& vec4);
@@ -139,6 +116,6 @@ private:
 
 };
 
-ModelLoader* g_modelLoader;
+extern ModelLoader* g_modelLoader;
 
 }

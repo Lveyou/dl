@@ -1,8 +1,13 @@
 #include "dl_model_loader.h"
 
+#define TINYOBJLOADER_IMPLEMENTATION
+#include <tiny_obj_loader.h>
+#define TINYGLTF_IMPLEMENTATION
+#include <tiny_gltf.h>
 
 namespace dl
 {
+	ModelLoader* g_modelLoader;
 
 	std::vector<ModelObject*> ModelLoader::_load_obj(std::string_view path_name)
 	{
@@ -456,10 +461,10 @@ namespace dl
 		}
 		// 读取动画
 		if (model.animations.size() > 0) {
-			_gltf_load_animation(model);
+			_gltf_load_animation(model, data);
 		}
 		// 读取蒙皮
-		_gltf_load_skin(model);
+		_gltf_load_skin(model, data);
 
 		for (ModelNode* model_node : data->_allNode)
 		{
@@ -740,14 +745,14 @@ namespace dl
 
 			// Find skeleton root node
 			if (source.skeleton > -1) {
-				newSkin->skeletonRoot = nodeFromIndex(source.skeleton);
+				newSkin->skeletonRoot = nodeFromIndex(data, source.skeleton);
 			}
 
 			// Find joint nodes
 			for (int jointIndex : source.joints) {
-				Node* node = nodeFromIndex(jointIndex);
+				ModelNode* node = nodeFromIndex(data, jointIndex);
 				if (node) {
-					newSkin->_allJoint.push_back(nodeFromIndex(jointIndex));
+					newSkin->_allJoint.push_back(nodeFromIndex(data, jointIndex));
 				}
 			}
 
@@ -756,21 +761,21 @@ namespace dl
 				const tinygltf::Accessor& accessor = gltfModel.accessors[source.inverseBindMatrices];
 				const tinygltf::BufferView& bufferView = gltfModel.bufferViews[accessor.bufferView];
 				const tinygltf::Buffer& buffer = gltfModel.buffers[bufferView.buffer];
-				newSkin->inverseBindMatrices.resize(accessor.count);
-				memcpy(newSkin->inverseBindMatrices.data(), &buffer.data[accessor.byteOffset + bufferView.byteOffset], accessor.count * sizeof(glm::mat4));
+				newSkin->_allOffsetMatrix.resize(accessor.count);
+				memcpy(newSkin->_allOffsetMatrix.data(), &buffer.data[accessor.byteOffset + bufferView.byteOffset], accessor.count * sizeof(Matrix4));
 			}
 			data->_allSkin.push_back(newSkin);
 		}
 	}
 
-	void ModelLoader::_gltf_load_animation(const tinygltf::Model& model)
+	void ModelLoader::_gltf_load_animation(const tinygltf::Model& model, ModelData* data)
 	{
-		for (const tinygltf::Animation& anim : gltfModel.animations)
+		for (const tinygltf::Animation& anim : model.animations)
 		{
 			ModelAnimation animation{};
-			animation.name = anim.name;
+			animation._name = anim.name;
 			if (anim.name.empty()) {
-				animation.name = std::to_string(animations.size());
+				animation._name = std::to_string(data->_allAnimation.size());
 			}
 
 			// Samplers
@@ -778,20 +783,20 @@ namespace dl
 				ModelAnimationSampler sampler{};
 
 				if (samp.interpolation == "LINEAR") {
-					sampler.interpolation = AnimationSampler::InterpolationType::LINEAR;
+					sampler.interpolation = ModelAnimationSampler::InterpolationType::LINEAR;
 				}
 				if (samp.interpolation == "STEP") {
-					sampler.interpolation = AnimationSampler::InterpolationType::STEP;
+					sampler.interpolation = ModelAnimationSampler::InterpolationType::STEP;
 				}
 				if (samp.interpolation == "CUBICSPLINE") {
-					sampler.interpolation = AnimationSampler::InterpolationType::CUBICSPLINE;
+					sampler.interpolation = ModelAnimationSampler::InterpolationType::CUBICSPLINE;
 				}
 
 				// Read sampler input time values
 				{
-					const tinygltf::Accessor& accessor = gltfModel.accessors[samp.input];
-					const tinygltf::BufferView& bufferView = gltfModel.bufferViews[accessor.bufferView];
-					const tinygltf::Buffer& buffer = gltfModel.buffers[bufferView.buffer];
+					const tinygltf::Accessor& accessor = model.accessors[samp.input];
+					const tinygltf::BufferView& bufferView = model.bufferViews[accessor.bufferView];
+					const tinygltf::Buffer& buffer = model.buffers[bufferView.buffer];
 
 					assert(accessor.componentType == TINYGLTF_COMPONENT_TYPE_FLOAT);
 
@@ -813,9 +818,9 @@ namespace dl
 
 				// Read sampler output T/R/S values 
 				{
-					const tinygltf::Accessor& accessor = gltfModel.accessors[samp.output];
-					const tinygltf::BufferView& bufferView = gltfModel.bufferViews[accessor.bufferView];
-					const tinygltf::Buffer& buffer = gltfModel.buffers[bufferView.buffer];
+					const tinygltf::Accessor& accessor = model.accessors[samp.output];
+					const tinygltf::BufferView& bufferView = model.bufferViews[accessor.bufferView];
+					const tinygltf::Buffer& buffer = model.buffers[bufferView.buffer];
 
 					assert(accessor.componentType == TINYGLTF_COMPONENT_TYPE_FLOAT);
 
@@ -823,9 +828,9 @@ namespace dl
 
 					switch (accessor.type) {
 					case TINYGLTF_TYPE_VEC3: {
-						const glm::vec3* buf = static_cast<const glm::vec3*>(dataPtr);
+						const Position3* buf = (Position3*)dataPtr;
 						for (size_t index = 0; index < accessor.count; index++) {
-							sampler.outputsVec4.push_back(glm::vec4(buf[index], 0.0f));
+							sampler.outputsVec4.push_back(toLonger(buf[index], 0.0f));
 							sampler.outputs.push_back(buf[index][0]);
 							sampler.outputs.push_back(buf[index][1]);
 							sampler.outputs.push_back(buf[index][2]);
@@ -833,7 +838,7 @@ namespace dl
 						break;
 					}
 					case TINYGLTF_TYPE_VEC4: {
-						const glm::vec4* buf = static_cast<const glm::vec4*>(dataPtr);
+						const Position4* buf = (Position4*)dataPtr;
 						for (size_t index = 0; index < accessor.count; index++) {
 							sampler.outputsVec4.push_back(buf[index]);
 							sampler.outputs.push_back(buf[index][0]);
@@ -850,7 +855,7 @@ namespace dl
 					}
 				}
 
-				animation.samplers.push_back(sampler);
+				animation._allSampler.push_back(sampler);
 			}
 
 			// Channels
@@ -858,29 +863,56 @@ namespace dl
 				ModelAnimationChannel channel{};
 
 				if (source.target_path == "rotation") {
-					channel.path = AnimationChannel::PathType::ROTATION;
+					channel.path = ModelAnimationChannel::PathType::ROTATION;
 				}
 				if (source.target_path == "translation") {
-					channel.path = AnimationChannel::PathType::TRANSLATION;
+					channel.path = ModelAnimationChannel::PathType::TRANSLATION;
 				}
 				if (source.target_path == "scale") {
-					channel.path = AnimationChannel::PathType::SCALE;
+					channel.path = ModelAnimationChannel::PathType::SCALE;
 				}
 				if (source.target_path == "weights") {
 					std::cout << "weights not yet supported, skipping channel" << std::endl;
 					continue;
 				}
 				channel.samplerIndex = source.sampler;
-				channel.node = nodeFromIndex(source.target_node);
+				channel.node = nodeFromIndex(data, source.target_node);
 				if (!channel.node) {
 					continue;
 				}
 
-				animation.channels.push_back(channel);
+				animation._allChannel.push_back(channel);
 			}
 
-			animations.push_back(animation);
+			data->_allAnimation.push_back(animation);
 		}
+	}
+
+	dl::ModelNode* ModelLoader::findNode(ModelData* data, ModelNode* parent, uint32_t index)
+	{
+		ModelNode* nodeFound = nullptr;
+		if (parent->_index == index) {
+			return parent;
+		}
+		for (auto& child : parent->_allChild) {
+			nodeFound = findNode(data, child, index);
+			if (nodeFound) {
+				break;
+			}
+		}
+		return nodeFound;
+	}
+
+	dl::ModelNode* ModelLoader::nodeFromIndex(ModelData* data, uint32_t index)
+	{
+		ModelNode* nodeFound = nullptr;
+		for (auto& node : data->_allNode) {
+			nodeFound = findNode(data, node, index);
+			if (nodeFound) {
+				break;
+			}
+		}
+		return nodeFound;
 	}
 
 	dl::Position3 ModelLoader::_vec3_cast(const std::vector<double>& vec3)
@@ -925,7 +957,7 @@ namespace dl
 
 	dl::Position4 ModelLoader::_vec4_cast(const float* p)
 	{
-		return { p[0], p[1], p[2],[3] };
+		return { p[0], p[1], p[2], p[3] };
 	}
 
 	dl::Matrix4 ModelLoader::_mat4_cast(const std::vector<double>& matrix)
