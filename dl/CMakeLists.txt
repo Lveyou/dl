@@ -154,6 +154,10 @@ if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 target_link_libraries(${PROJECT_NAME} PRIVATE ODE)
 endif()
 
+#angelscript
+include_directories(${CMAKE_SOURCE_DIR}/third/angelscript/add_on)
+target_link_libraries(${PROJECT_NAME} PRIVATE angelscript)
+
 # curl
 if (NOT DL_DISABLE_CURL)
 	if (CMAKE_SYSTEM_NAME MATCHES "Windows")

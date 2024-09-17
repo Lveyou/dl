@@ -117,6 +117,8 @@ if (NOT CMAKE_SYSTEM_NAME MATCHES "Windows")
 message("------------------iconv 文本编码转换库-----------")
 #add_subdirectory ("third/libiconv")
 endif()
+message("------------------angelscript 脚本语言库-----------")
+add_subdirectory ("third/angelscript/angelscript/projects/cmake")
 
 message("------------------其余库以其他形式链接----------")
 message("------------------nlohmann-json json库---------")
