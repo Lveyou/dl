@@ -1130,12 +1130,16 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	vkCmdSetScissor(command_buffer, 0, 1, &scissor);
 	
 	// 绑定顶点缓冲区
-	for (size_t i = 0; i < 3; ++i)
+	for (size_t i = 0; i < NUM_GFX_HALF; ++i)
 	{
+		size_t index = _currentFrame;
+		if(i >= NUM_GFX_QUAD)
+			index += NUM_MAX_FRAME_IN_FLIGHT;
 		// 绑定管线
-		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _gfx._vecGraphicsPipeline[i]);
+		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS,
+			_gfx._vecGraphicsPipeline[i % NUM_GFX_HALF]);
 		vkCmdBindDescriptorSets(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS,
-			_gfx._pipelineLayout, 0, 1, &_gfx._descriptorSets[_currentFrame], 0, nullptr);
+			_gfx._pipelineLayout, 0, 1, &_gfx._descriptorSets[index], 0, nullptr);
 		VertexBuffer& vb = _gfx._arrVB[i];
 		VkBuffer vertexBuffers[] = { vb._vertexBuffer };
 		VkDeviceSize offsets[] = { 0 };
@@ -1164,12 +1168,16 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	vkCmdSetScissor(command_buffer, 0, 1, &scissor);
 
 	//绑定顶点缓冲区
-	for (size_t i = 3; i < 6; ++i)
+	for (size_t i = NUM_GFX_HALF; i < NUM_GFX; ++i)
 	{
+		size_t index = _currentFrame;
+		if (i >= NUM_GFX_HALF + NUM_GFX_QUAD)
+			index += NUM_MAX_FRAME_IN_FLIGHT;
 		//绑定管线
-		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _gfx._vecGraphicsPipeline[i]);
+		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS,
+			_gfx._vecGraphicsPipeline[NUM_GFX_QUAD + (i - NUM_GFX_HALF) % 3]);
 		vkCmdBindDescriptorSets(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS,
-			_gfx._pipelineLayout, 0, 1, &_gfx._descriptorSets[0], 0, nullptr);
+			_gfx._pipelineLayout, 0, 1, &_gfx._descriptorSets[index], 0, nullptr);
 		VertexBuffer& vb = _gfx._arrVB[i];
 		VkBuffer vertexBuffers[] = { vb._vertexBuffer };
 		VkDeviceSize offsets[] = { 0 };
@@ -2898,7 +2906,7 @@ void VK::_create_gfx()
 		return;
 	}
 
-	//资源释放
+	// 资源释放
 	vkDestroyShaderModule(_device, fragShaderModule, nullptr);
 	vkDestroyShaderModule(_device, vertShaderModule, nullptr);
 	vertShaderCode.clear();
@@ -2907,37 +2915,37 @@ void VK::_create_gfx()
 	fragShaderCode.shrink_to_fit();
 
 
-	//4.统一缓冲
+	// 4.统一缓冲
+	constexpr size_t num = NUM_MAX_FRAME_IN_FLIGHT * 2;
 	VkDeviceSize bufferSize = sizeof(VKGfx::UBO);
 
-	_gfx._uniformBuffers.resize(NUM_MAX_FRAME_IN_FLIGHT * 2);
-	_gfx._uniformBuffersMemory.resize(NUM_MAX_FRAME_IN_FLIGHT * 2);
+	_gfx._uniformBuffers.resize(num);
+	_gfx._uniformBuffersMemory.resize(num);
 
-	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT * 2; i++)
+	for (size_t i = 0; i < num; i++)
 	{
 		CreateBuffer(bufferSize,
 			VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT,
 			VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT,
 			_gfx._uniformBuffers[i], _gfx._uniformBuffersMemory[i]);
 	}
-	//5.描述符池
+	// 5.描述符池
 	std::array<VkDescriptorPoolSize, 1> poolSizes{};
 	poolSizes[0].type = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
-	poolSizes[0].descriptorCount = (uint32_t)NUM_MAX_FRAME_IN_FLIGHT;
+	poolSizes[0].descriptorCount = (uint32_t)num;
 
 	VkDescriptorPoolCreateInfo poolInfo{};
 	poolInfo.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO;
 	poolInfo.poolSizeCount = (uint32_t)poolSizes.size();
 	poolInfo.pPoolSizes = poolSizes.data();
-	poolInfo.maxSets = (uint32_t)(poolSizes.size() * NUM_MAX_FRAME_IN_FLIGHT);
+	poolInfo.maxSets = (uint32_t)(poolSizes.size() * num);
 
 	if (vkCreateDescriptorPool(_device, &poolInfo, nullptr, &_gfx._descriptorPool) != VK_SUCCESS)
 	{
 		log_err0("创建描述符池失败！");
 		return;
 	}
-	//6.分配描述符
-	size_t num = NUM_MAX_FRAME_IN_FLIGHT;
+	// 6.分配描述符（2d和3d需要不同变换）
 
 	std::vector<VkDescriptorSetLayout> layouts(num, _gfx._descriptorSetLayout);
 	VkDescriptorSetAllocateInfo allocInfo{};
@@ -2954,9 +2962,9 @@ void VK::_create_gfx()
 	}
 
 	//填充描述符
-	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; ++i)
+	for (size_t i = 0; i < num; ++i)
 	{
-		size_t index = 0 * NUM_MAX_FRAME_IN_FLIGHT + i;
+		size_t index = 0 * num + i;
 		//ubo
 		VkDescriptorBufferInfo bufferInfo{};
 		bufferInfo.buffer = _gfx._uniformBuffers[i];
@@ -2994,7 +3002,7 @@ void VK::_delete_gfx()
 	}
 	
 	//ub
-	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; i++)
+	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT * 2; i++)
 	{
 		vkDestroyBuffer(_device, _gfx._uniformBuffers[i], nullptr);
 		vkFreeMemory(_device, _gfx._uniformBuffersMemory[i], nullptr);
@@ -3606,12 +3614,13 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 		}
 
 		// 2d gfx
-		/*{
+		{
 			void* data;
-			vkMapMemory(_device, _gfx._uniformBuffersMemory[_currentFrame + NUM_GFX / 2], 0, sizeof(ubo), 0, &data);
+			vkMapMemory(_device, _gfx._uniformBuffersMemory[_currentFrame + NUM_MAX_FRAME_IN_FLIGHT],
+				0, sizeof(ubo), 0, &data);
 			memcpy(data, &ubo, sizeof(ubo));
-			vkUnmapMemory(_device, _gfx._uniformBuffersMemory[_currentFrame + NUM_GFX / 2]);
-		}*/
+			vkUnmapMemory(_device, _gfx._uniformBuffersMemory[_currentFrame + NUM_MAX_FRAME_IN_FLIGHT]);
+		}
 		
 	}
 }

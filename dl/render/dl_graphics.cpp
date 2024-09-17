@@ -162,38 +162,35 @@ void Graphics::Love()
 
 void Graphics::Dot2D(const Position2& p)
 {
-	if (!_coor)
-		Dot(toLonger(p, _z));
-	else
-	{
-		Position2 pt = _coor->ThisToWorld(p);
-		Dot(toLonger(pt, _z));
-	}
+	std::array<VertexGfx, 1> v;
+	v[0]._color = _col[_colIndex[0]];
+	v[0]._pos = toLonger(_coor ? _coor->ThisToWorld(p) : p, _z);
+
+	g_vk->GfxPushDot2D(v[0]);
 }
 
 void Graphics::Line2D(const Position2& p0, const Position2& p1)
 {
-	if (!_coor)
-		Line(toLonger(p0, _z), toLonger(p1, _z));
-	else
-	{
-		Position2 pt0 = _coor->ThisToWorld(p0);
-		Position2 pt1 = _coor->ThisToWorld(p1);
-		Line(toLonger(pt0, _z), toLonger(pt1, _z));
-	}
+	std::array<VertexGfx, 2> v;
+	v[0]._color = _col[_colIndex[0]];
+	v[1]._color = _col[_colIndex[1]];
+	v[0]._pos = toLonger(_coor ? _coor->ThisToWorld(p0) : p0, _z);
+	v[1]._pos = toLonger(_coor ? _coor->ThisToWorld(p1) : p1, _z);
+
+	g_vk->GfxPushLine2D(v[0], v[1]);
 }
 
 void Graphics::TriangleSolid2D(const Position2& p0, const Position2& p1, const Position2& p2)
 {
-	if (!_coor)
-		TriangleSolid(toLonger(p0, _z), toLonger(p1, _z), toLonger(p2, _z));
-	else
-	{
-		Position2 pt0 = _coor->ThisToWorld(p0);
-		Position2 pt1 = _coor->ThisToWorld(p1);
-		Position2 pt2 = _coor->ThisToWorld(p2);
-		TriangleSolid(toLonger(pt0, _z), toLonger(pt1, _z), toLonger(pt2, _z));
-	}
+	std::array<VertexGfx, 3> v;
+	v[0]._color = _col[_colIndex[0]];
+	v[1]._color = _col[_colIndex[1]];
+	v[2]._color = _col[_colIndex[2]];
+	v[0]._pos = toLonger(_coor ? _coor->ThisToWorld(p0) : p0, _z);
+	v[1]._pos = toLonger(_coor ? _coor->ThisToWorld(p1) : p1, _z);
+	v[2]._pos = toLonger(_coor ? _coor->ThisToWorld(p2) : p2, _z);
+
+	g_vk->GfxPushTriangle2D(v[0], v[1], v[2]);
 }
 
 void Graphics::Triangle2D(const Position2& p0, const Position2& p1, const Position2& p2)

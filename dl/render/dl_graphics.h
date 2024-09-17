@@ -69,6 +69,8 @@ public:
 	void PolygonRegular(Float radius, unsigned n, const Position3& center);
 	//-----------------------------其余------------------------------
 	void Love();
+
+
 	//-----------------------------2d------------------------------
 	void Triangle2D(const Position2& p0, const Position2& p1, const Position2& p2);
 	void Quad2D(const Position2& p0, const Position2& p1, const Position2& p2, const Position2& p3);
