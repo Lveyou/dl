@@ -48,7 +48,7 @@ public:
 			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
 				UI::Manager::ButtonStyle::LONG);
 			btn->SetMode(UI::ButtonMode::RADIO);
-			btn->SetString("圆形（circle）");
+			btn->SetString("正多边形（circle）");
 			panel_menu->Add(btn);
 		}
 		{
@@ -119,8 +119,15 @@ public:
 		}
 		else if (i == 4)
 		{
-			g_gfx->SetColor({ ColorDef::RED, ColorDef::GREEN });
-			//g_gfx->C();
+			std::vector<Color> vec_color;
+			unsigned n = 33;
+			for (unsigned i = 0; i < n; ++i)
+			{
+				vec_color.push_back(colorLerp((float)i / 32));
+			}
+			g_gfx->SetColor(vec_color);
+			g_gfx->PolygonRegular2D({}, 64, 32);
+			g_gfx->PolygonRegularSolid2D({200, 0}, 64, 32);
 		}
 		else if (i == 5)
 		{

@@ -26,11 +26,13 @@ public:
 	Graphics() :
 		_z{0},
 		_tsf{ nullptr },
-		_coor{ nullptr }
+		_coor{ nullptr },
+		_colorDefault{ ColorDef::WHITE }
 	{
+		_col.resize(4);
 		for (auto& iter : _col)
 		{
-			iter = ColorDef::RED;
+			iter = _colorDefault;
 		}
 		_reset_col_index();
 	}
@@ -52,21 +54,12 @@ public:
 	void QuadSolid(const Position3& p0, const Position3& p1, const Position3& p2, const Position3& p3);
 	//! 矩形
 	void Rectangle(const Position3& p0, const Position3& p1);
-	//! 矩形填充
+	//! 矩形 填充
 	void RectangleSolid(const Position3& p0, const Position3& p1);
 	//! 多边形
 	void Polygon(const std::vector<Position3>& vec_pos);
 	//! 多边形 填充（不支持复杂形状，完美绘制需要扫描线之类的算法）
 	void PolygonSolid(const std::vector<Position3>& vec_pos);
-	//! 正多边形
-	/*void Polygon(const std::vector<Position3>& vec_pos)
-	{
-		for_couple(vec_pos, [&](const Position3& p0, const Position3& p1) {
-			Line(p0, p1);
-			}, true);
-	}*/
-	//！正多边形
-	void PolygonRegular(Float radius, unsigned n, const Position3& center);
 	//-----------------------------其余------------------------------
 	void Love();
 
@@ -88,8 +81,15 @@ public:
 	void Rectangle2D(const Position2& p0, const Position2& p1);
 	//! 矩形填充
 	void RectangleSolid2D(const Position2& p0, const Position2& p1);
-	//! 绘制圆
-	void Circle(const Position2& p0, Float radius, unsigned num_vertex = 16);
+
+	//! 多边形
+	void Polygon2D(const std::vector<Position2>& vec_pos);
+	//! 多边形 填充（不支持复杂形状，完美绘制需要扫描线之类的算法）
+	void PolygonSolid2D(const std::vector<Position2>& vec_pos);
+	//！正多边形
+	void PolygonRegular2D(const Position2& pos, Float r, unsigned n);
+	//！正多边形 填充
+	void PolygonRegularSolid2D(const Position2& pos, Float r, unsigned n);
 
 	//! 绘制Coor
 	void RenderCoor(Coor* coor, bool to_parent = true);
@@ -116,8 +116,7 @@ public:
 	}
 	void SetColor(const std::vector<Color>& col)
 	{
-		assert(col.size() <= _col.size());
-		Each::Copy(_col, col);
+		_col = col;
 	}
 	void SetZ(float z)
 	{
@@ -127,12 +126,25 @@ private:
 	Transform* _tsf;
 	Coor* _coor;
 	float _z;// 2d的z
-	std::array<Color, 4> _col;
-	std::array<size_t, 4> _colIndex;
+	std::vector<Color> _col; // 至少4个，超过需要判断越界
+	Color _colorDefault;
+	std::array<size_t, 3> _colIndex;
 
 	void _reset_col_index()
 	{
 		Fill::Sequence(_colIndex, 0);
+	}
+
+	Color _get_color(size_t i)
+	{
+		assert(i < _colIndex.size());
+		if(_colIndex[i] >= _col.size())
+			return _colorDefault;
+		return _col[_colIndex[i]];
+	}
+	Position3 _get_pos_2d(Position2 pos)
+	{
+		return toLonger(_coor ? _coor->ThisToWorld(pos) : pos, _z);
 	}
 };
 

@@ -113,6 +113,27 @@ inline bool isColorOpaque(const Color& col)
 {
 	return col[3] == 1.0f;
 }
+/**
+* @brief 颜色插值
+*/
+inline Color colorLerp(float cur)
+{
+	cur *= 6.0f;
+	Color col;
+	if (cur < 1.0f)
+		col = { 1.0f, 0.0f, cur, 1.0f };
+	else if (cur < 2.0f)
+		col = { 2.0f - cur, 0.0f, 1.0f, 1.0f };
+	else if (cur < 3.0f)
+		col = { 0.0f, cur - 2.0f, 1.0f, 1.0f };
+	else if (cur < 4.0f)
+		col = { 0.0f, 1.0f, 4.0f - cur, 1.0f };
+	else if (cur < 5.0f)
+		col = { cur - 4.0f, 1.0f, 0.0f, 1.0f };
+	else
+		col = { 1.0f, 6.0f - cur, 0.0f, 1.0f };
+	return col;
+}
 
 inline Color operator""_c(unsigned long long x)
 {
@@ -255,6 +276,8 @@ namespace ColorDef
 	constexpr Color YELLOW = { 1.0f, 1.0f, 0.0f, 1.0f };
 	constexpr Color PURPLE = { 1.0f, 0.0f, 1.0f, 1.0f };
 	constexpr Color CYAN = { 0.0f, 1.0f, 1.0f, 1.0f };
+
+	constexpr Color ORAGEN = { 1.0f, 0.5f, 0.0f, 1.0f };
 
 	constexpr Color DISABLE = { 0.298f, 0.298f, 0.298f, 1.0f };
 	constexpr Color TEXT_BG = { 0.0f, 0.0f, 0.0f, 0.5f }; //!< 文本背景，半透明黑色

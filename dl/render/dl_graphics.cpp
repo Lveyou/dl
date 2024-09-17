@@ -10,7 +10,7 @@ namespace dl
 void Graphics::Dot(const Position3& p)
 {
 	std::array<VertexGfx, 1> v;
-	v[0]._color = _col[_colIndex[0]];
+	v[0]._color = _get_color(0);
 	v[0]._pos = p;
 
 	g_vk->GfxPushDot(v[0]);
@@ -19,8 +19,8 @@ void Graphics::Dot(const Position3& p)
 void Graphics::Line(const Position3& p0, const Position3& p1)
 {
 	std::array<VertexGfx, 2> v;
-	v[0]._color = _col[_colIndex[0]];
-	v[1]._color = _col[_colIndex[1]];
+	v[0]._color = _get_color(0);
+	v[1]._color = _get_color(1);
 	v[0]._pos = p0;
 	v[1]._pos = p1;
 
@@ -30,9 +30,9 @@ void Graphics::Line(const Position3& p0, const Position3& p1)
 void Graphics::TriangleSolid(const Position3& p0, const Position3& p1, const Position3& p2)
 {
 	std::array<VertexGfx, 3> v;
-	v[0]._color = _col[_colIndex[0]];
-	v[1]._color = _col[_colIndex[1]];
-	v[2]._color = _col[_colIndex[2]];
+	v[0]._color = _get_color(0);
+	v[1]._color = _get_color(1);
+	v[2]._color = _get_color(2);
 	v[0]._pos = p0;
 	v[1]._pos = p1;
 	v[2]._pos = p2;
@@ -100,28 +100,11 @@ void Graphics::Polygon(const std::vector<Position3>& vec_pos)
 		Line(p0, p1);
 		}, true);
 }
-
 void Graphics::PolygonSolid(const std::vector<Position3>& vec_pos)
 {
 	Position3 center = Accumulate::Add(vec_pos) / (Float)vec_pos.size();
 	for_couple(vec_pos, [&](const Position3& p0, const Position3& p1) {
 		TriangleSolid(center, p0, p1);
-		}, true);
-}
-
-void Graphics::PolygonRegular(Float radius, unsigned n, const Position3& center)
-{
-	std::vector<Position3> mul_vertex;
-
-	Float a = (Float)Math::PI(2u, n);
-	for (unsigned i = 0; i < n; ++i)
-	{
-		Float x = radius * std::cos(i * a);
-		Float y = radius * std::sin(i * a);
-		mul_vertex.push_back({ center[0] + x, center[1] + y });
-	}
-	for_couple(mul_vertex, [&](const Position3& p0, const Position3& p1) {
-		Line(p0, p1);
 		}, true);
 }
 
@@ -163,8 +146,8 @@ void Graphics::Love()
 void Graphics::Dot2D(const Position2& p)
 {
 	std::array<VertexGfx, 1> v;
-	v[0]._color = _col[_colIndex[0]];
-	v[0]._pos = toLonger(_coor ? _coor->ThisToWorld(p) : p, _z);
+	v[0]._color = _get_color(0);
+	v[0]._pos = _get_pos_2d(p);
 
 	g_vk->GfxPushDot2D(v[0]);
 }
@@ -172,10 +155,10 @@ void Graphics::Dot2D(const Position2& p)
 void Graphics::Line2D(const Position2& p0, const Position2& p1)
 {
 	std::array<VertexGfx, 2> v;
-	v[0]._color = _col[_colIndex[0]];
-	v[1]._color = _col[_colIndex[1]];
-	v[0]._pos = toLonger(_coor ? _coor->ThisToWorld(p0) : p0, _z);
-	v[1]._pos = toLonger(_coor ? _coor->ThisToWorld(p1) : p1, _z);
+	v[0]._color = _get_color(0);
+	v[1]._color = _get_color(1);
+	v[0]._pos = _get_pos_2d(p0);
+	v[1]._pos = _get_pos_2d(p1);
 
 	g_vk->GfxPushLine2D(v[0], v[1]);
 }
@@ -183,12 +166,12 @@ void Graphics::Line2D(const Position2& p0, const Position2& p1)
 void Graphics::TriangleSolid2D(const Position2& p0, const Position2& p1, const Position2& p2)
 {
 	std::array<VertexGfx, 3> v;
-	v[0]._color = _col[_colIndex[0]];
-	v[1]._color = _col[_colIndex[1]];
-	v[2]._color = _col[_colIndex[2]];
-	v[0]._pos = toLonger(_coor ? _coor->ThisToWorld(p0) : p0, _z);
-	v[1]._pos = toLonger(_coor ? _coor->ThisToWorld(p1) : p1, _z);
-	v[2]._pos = toLonger(_coor ? _coor->ThisToWorld(p2) : p2, _z);
+	v[0]._color =_get_color(0);
+	v[1]._color =_get_color(1);
+	v[2]._color =_get_color(2);
+	v[0]._pos = _get_pos_2d(p0);
+	v[1]._pos = _get_pos_2d(p1);
+	v[2]._pos = _get_pos_2d(p2);
 
 	g_vk->GfxPushTriangle2D(v[0], v[1], v[2]);
 }
@@ -247,9 +230,62 @@ void Graphics::RectangleSolid2D(const Position2& p0, const Position2& p1)
 	QuadSolid2D(p0, { p1[0], p0[1] }, p1, { p0[0], p1[1] });
 }
 
-void Graphics::Circle(const Position2& p0, Float radius, unsigned num_vertex)
+void Graphics::Polygon2D(const std::vector<Position2>& vec_pos)
 {
-	//PolygonRegular();
+	for_couple(vec_pos, [&](const Position2& p0, const Position2& p1) {
+		Line2D(p0, p1);
+		}, true);
+}
+
+void Graphics::PolygonSolid2D(const std::vector<Position2>& vec_pos)
+{
+	Position2 center = Accumulate::Add(vec_pos) / (Float)vec_pos.size();
+	for_couple(vec_pos, [&](const Position2& p0, const Position2& p1) {
+		TriangleSolid2D(center, p0, p1);
+		}, true);
+}
+
+void Graphics::PolygonRegular2D(const Position2& pos, Float r, unsigned n)
+{
+	std::vector<Position2> mul_vertex;
+
+	Float a = (Float)Math::PI(2u, n);
+	for (unsigned i = 0; i < n; ++i)
+	{
+		Float x = r * std::cos(i * a);
+		Float y = r * std::sin(i * a);
+		mul_vertex.push_back({ pos[0] + x, pos[1] + y });
+	}
+
+	size_t i = 0;
+	for_couple(mul_vertex, [&](const Position2& p0, const Position2& p1) {
+		_colIndex[0] = i + 0;
+		_colIndex[1] = i + 1;
+		Line2D(p0, p1);
+		++i;
+		}, true);
+}
+
+
+void Graphics::PolygonRegularSolid2D(const Position2& pos, Float r, unsigned n)
+{
+	std::vector<Position2> mul_vertex;
+
+	Float a = (Float)Math::PI(2u, n);
+	for (unsigned i = 0; i < n; ++i)
+	{
+		Float x = r * std::cos(i * a);
+		Float y = r * std::sin(i * a);
+		mul_vertex.push_back({ pos[0] + x, pos[1] + y });
+	}
+	size_t i = 0;
+	for_couple(mul_vertex, [&](const Position2& p0, const Position2& p1) {
+		_colIndex[0] = -1;
+		_colIndex[1] = i + 0;
+		_colIndex[2] = i + 1;
+		TriangleSolid2D(pos, p0, p1);
+		++i;
+		}, true);
 }
 
 void Graphics::RenderCoor(Coor* coor, bool to_parent)
@@ -284,6 +320,24 @@ void Graphics::StrokeLine(const Position2& p0, const Position2& p1, Float width 
 
 	}
 }
+
+//void Graphics::_set_color_index(size_t a)
+//{
+//	_colIndex[0] = a < _col.size() ? a : -1;
+//}
+//
+//void Graphics::_set_color_index(size_t a, size_t b)
+//{
+//	_colIndex[0] = a < _col.size() ? a : -1;
+//	_colIndex[1] = b < _col.size() ? b : -1;
+//}
+//
+//void Graphics::_set_color_index(size_t a, size_t b, size_t c)
+//{
+//	_colIndex[0] = a < _col.size() ? a : -1;
+//	_colIndex[1] = b < _col.size() ? b : -1;
+//	_colIndex[2] = c < _col.size() ? c : -1;
+//}
 
 //void Graphics::SetMatrix(Coor* coor)
 //{
