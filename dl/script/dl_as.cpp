@@ -10,6 +10,8 @@
 
 namespace dl
 {
+AngelScript* g_as;
+
 void as_print(const std::string& msg)
 {
 	log_msg0(msg);
@@ -24,7 +26,8 @@ void as_message_callback(const asSMessageInfo* msg, void* param)
 		log_err("{}({},{}): {}", msg->section, msg->row, msg->col, msg->message);
 }
 
-AngelScript::AngelScript()
+AngelScript::AngelScript() :
+	_fileExt{ "as" }
 {
 	// 初始化引擎
 	_engine = asCreateScriptEngine();
@@ -45,37 +48,54 @@ AngelScript::AngelScript()
 	r = _engine->RegisterGlobalFunction("void print(const string &in)", asFUNCTION(as_print), asCALL_CDECL); assert(r >= 0);
 }
 
-void AngelScript::LoadFile(std::string_view path_name, std::string_view name_module)
+void AngelScript::Init(std::string_view path, std::string_view file_ext, std::string_view name_prefix)
 {
+
+}
+
+void AngelScript::SetPathRoot(std::string_view path)
+{
+	_pathRoot = path;
+}
+
+void AngelScript::LoadModule(std::string_view module_name)
+{
+	std::string real_path = fmt::format("{}{}.{}", _pathRoot, module_name, _fileExt);
+
 	CScriptBuilder builder;
-	int r = builder.StartNewModule(_engine, name_module.data());
+	int r = builder.StartNewModule(_engine, module_name.data());
 	if (r < 0)
 	{
 		log_err("StartNewModule失败！");
 		return;
 	}
-	r = builder.AddSectionFromFile(path_name.data());
+	r = builder.AddSectionFromFile(real_path.data());
 	if (r < 0)
 	{
-		// The builder wasn't able to load the file. Maybe the file
-		// has been removed, or the wrong name was given, or some
-		// preprocessing commands are incorrectly written.
-		log_err("脚本错误！");
+		log_err("文件或预处理错误！");
 		return;
 	}
 	r = builder.BuildModule();
 	if (r < 0)
 	{
-		// An error occurred. Instruct the script writer to fix the 
-		// compilation errors that were listed in the output stream.
-		printf("Please correct the errors in the script and try again.\n");
+		printf("编译错误！");
 		return;
 	}
 }
 
-void AngelScript::Excute(std::string_view name_module)
+void AngelScript::UnloadModule(std::string_view module_name)
 {
-	asIScriptModule* mod = _engine->GetModule(name_module.data());
+
+}
+
+void AngelScript::ExcuteModule(std::string_view module_name)
+{
+	asIScriptModule* mod = _engine->GetModule(module_name.data());
+	if (!mod)
+	{
+		log_err("module不存在：", module_name);
+		return;
+	}
 	asIScriptFunction* func = mod->GetFunctionByDecl("void main()");
 	if (func == 0)
 	{
@@ -88,7 +108,6 @@ void AngelScript::Excute(std::string_view name_module)
 	int r = ctx->Execute();
 	if (r != asEXECUTION_FINISHED)
 	{
-		// The execution didn't complete as expected. Determine what happened.
 		if (r == asEXECUTION_EXCEPTION)
 		{
 			log_err("脚本出现异常：{}", ctx->GetExceptionString());

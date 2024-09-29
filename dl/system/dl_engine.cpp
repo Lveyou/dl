@@ -13,6 +13,7 @@
 #include "dl_system.h"
 #include "ui/dl_ui_manager.h"
 #include "script/dl_script.h"
+#include "script/dl_as.h"
 #include "render/dl_graphics.h"
 #include "render/dl_action.h"
 #include "io/dl_net.h"
@@ -22,6 +23,7 @@
 #include "ui/dl_ui_scene.h"
 #include "io/dl_http.h"
 #include "misc/dl_language.h"
+#include "misc/dl_mod.h"
 
 
 namespace dl
@@ -90,6 +92,8 @@ void Engine::Init()
 	//g_lang = new Language;
 	g_physics = _param._useFreetype ? new Physics : nullptr;
 	g_script = new ScriptSystem;
+	g_as = new AngelScript;
+	g_mod = new ModManager;
 #ifndef DL_DISABLE_AUDIO
 	g_audio = new Audio(_param._useAudio);
 #endif
@@ -113,7 +117,9 @@ void Engine::Release()
 	delete g_lang;
 	delete g_http;
 	delete g_action;
-	delete g_net;
+	delete g_net; 
+	delete g_mod;
+	delete g_as;
 	delete g_script;
 #ifndef DL_DISABLE_RENDER
 	delete g_scene;

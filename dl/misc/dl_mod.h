@@ -20,12 +20,24 @@ class Mod
 {
 	friend class ModManager;
 public:
+	enum class State
+	{
+		ERR,		// 错误
+		DISABLE,	// 未启用
+		NORMAL,		// 正常
+	};
 	Mod();
 private:
+	//-------------------------config-------------------------
+	uint64_t _uid;
 	std::string _name;
 	std::string _author;
 	std::string _versionType;
 	std::array<size_t, 3> _versionCode;
+
+	size_t _id;
+	State _state;
+	std::string _pathRoot;// 根目录
 
 	bool _load_config(json& j);
 };
@@ -36,9 +48,12 @@ public:
 	/**
 	* @brief 加载模组
 	* @param[in] path 路径
+	* @note 无效会创建空Mod
 	*/
 	void LoadMod(std::string_view path);
 private:
 	std::vector<Mod> _allMod;
 };
+
+extern ModManager* g_mod;
 }
