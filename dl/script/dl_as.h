@@ -7,13 +7,17 @@
 * @author	lveyou
 * @date		24-09-06
 *
-* @note		
+* @note		例如 res/script/、as、mod
+*			在 res/script/ui/main.as的脚本，模块名为 mod:ui/main
 */
 #pragma once
 
 #include <string>
+#include <unordered_map>
 
 #include <angelscript.h>
+
+#include "dl_io.h"
 
 namespace dl
 {
@@ -27,37 +31,121 @@ public:
 
 	AngelScript();
 	/**
-	* @brief 初始化设置加载根路径、模块名前缀
-	* @param[in] path_root 加载根路径
-	* @param[in] file_ext 文件后缀
-	* @param[in] name_prefix 模块名前缀
-	* @note 例如 res/script/、as、game
-	*	在 res/script/ui/main.as的脚本，模块名为game:main
+	* @brief 设置加载根路径
 	*/
-	void Init(std::string_view path, std::string_view file_ext, std::string_view name_prefix);
+	void SetPathRoot(std::string_view str);
+	void SetFileExt(std::string_view str);
+	void SetNamePrefix(std::string_view str);
 
 	/**
 	* @brief 加载模块
-	* @param[in] name 模块名
+	* @param[in] path_name 路径
+	* @param[in] name 模块名（为空自动生成）
 	*/
-	void LoadModule(std::string_view name);
+	void LoadModule(std::string_view path_name, std::string_view name = {});
 	/**
 	* @brief 卸载模块
 	* @param[in] name 模块名
 	*/
 	void UnloadModule(std::string_view name);
 	/**
+	* @brief 获取模块函数
+	* @param[in] name 模块名
+	* @param[in] func_decl 函数声明
+	*/
+	asIScriptFunction* GetModuleFunction(std::string_view name, std::string_view func_decl);
+
+	/**
 	* @brief 执行模块
 	* @param[in] name 模块名
 	*/
 	void ExcuteModule(std::string_view name);
+	/**
+	* @brief 执行模块
+	* @param[in] name 模块名
+	* @param[in] func_decl 函数声明
+	* @param[out] ret 返回值
+	* @param[in] ... 参数
+	*/
+	template <typename T, typename ...Args>
+	bool ExcuteFunction(std::string_view name, std::string_view func_decl, T& ret, Args&&... args)
+	{
+		asIScriptFunction* func = GetModuleFunction(name, func_decl);
+		if (func == 0)
+			return false;
+
+		asIScriptContext* ctx = _engine->CreateContext();
+		ctx->Prepare(func);
+
+		if (!_set_arg_imp(ctx, sizeof...(Args), std::forward<Args>(args)...))
+		{
+			log_err("参数设置失败：{} -> {}", name, func_decl);
+			return false;
+		}
+
+		int r = ctx->Execute();
+		if (r != asEXECUTION_FINISHED)
+		{
+			if (r == asEXECUTION_EXCEPTION)
+			{
+				log_err("脚本出现异常：{}", ctx->GetExceptionString());
+			}
+			ctx->Release();
+			return false;
+		}
+		ctx->Release();
+		return true;
+	}
+
+	asIScriptEngine* GetEngine();
 
 	~AngelScript();
 private:
 	asIScriptEngine* _engine;
-	std::string _pathRoot; // 根路径（可修改）
-	std::string _fileExt; // 脚本文件后缀（可修改）
+	std::string _pathRoot;	// 根路径
+	std::string _fileExt;	// 脚本文件后缀
+	std::string _namePrefix;// 模块前缀
 	std::unordered_map<std::string, ModuleInfo> _allModule;
+
+	bool _set_arg_imp(asIScriptContext* ctx, size_t num)
+	{
+		return true;
+	}
+
+	template <typename T, typename ...Args>
+	bool _set_arg_imp(asIScriptContext* ctx, size_t num, T&& param, Args&&... args)
+	{
+		size_t i = num - sizeof...(Args) - 1;
+		auto p = std::forward<T>(param);
+		int r = -1;
+
+		if constexpr (std::is_integral<T>::value)
+		{
+			if constexpr (sizeof(T) == 1)
+				r = ctx->SetArgByte(i, p);
+			else if constexpr (sizeof(T) == 2)
+				r = ctx->SetArgWord(i, p);
+			else if constexpr (sizeof(T) == 4)
+				r = ctx->SetArgDWord(i, p);
+			else if constexpr (sizeof(T) == 8)
+				r = ctx->SetArgQWord(i, p);
+			else
+				static_assert(0);
+		}
+		else if constexpr (std::is_floating_point<T>::value)
+		{
+
+		}
+		else
+		{
+			ctx->SetArgObject(i, &p);
+		}
+		// 
+		if (r == -1)
+			return false;
+		return _set_arg_imp(ctx, num, std::forward<Args>(args)...);
+	}
+
 };
 
 extern AngelScript* g_as;

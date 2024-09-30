@@ -13,6 +13,7 @@
 
 #ifndef DL_DISABLE_RENDER
 #include "render/dl_factory.h"
+#include "render/dl_graphics.h"
 
 namespace dl::Tool
 {

@@ -23,11 +23,6 @@ CodeWriter::Segment* s;
 
 void Test()
 {
-	AngelScript* as = new AngelScript;
-	as->LoadFile("as/初始.txt", "test");
-	as->Excute("test");
-	delete as;
-
 	//String::TestSplit();
 
 	//Tool::Archiver::Param p;
@@ -154,9 +149,31 @@ void Init()
 	//g_factory->LoadModel("Soldier.glb", "soldier");
 	//g_factory->LoadModel("axis.glb", "axis");
 
+	// 脚本加载
+	{
+		g_as->SetPathRoot("as/");
+		std::vector<std::string> vec;
+		File::GetPathFileAll("as/", vec, {}, false);
+		for (auto& iter : vec)
+		{
+			g_as->LoadModule(iter);
+		}
+	}
+	// mod加载
+	{
+		std::vector<std::string> vec;
+		File::GetPathFileAll("mod/", vec, {}, false);
+		for (auto& iter : vec)
+		{
+			g_mod->LoadMod(iter);
+		}
+	}
+
 	g_ui->SetStandardSize({ 800, 600 });
 	g_ui->RegisterAll("ui/");
 	g_scene->Add("main", new UIMain);
+
+
 }
 
 void Run()

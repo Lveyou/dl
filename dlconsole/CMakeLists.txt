@@ -36,6 +36,8 @@ include_directories(${CMAKE_SOURCE_DIR}/third/json)
 include_directories(${CMAKE_SOURCE_DIR}/third/tinyxml2)
 # asio
 include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)
+# angelscript
+include_directories(${CMAKE_SOURCE_DIR}/third/angelscript/angelscript/include)
 
 # 资源文件夹
 set(DL_PATH_RES ${CMAKE_SOURCE_DIR}/res)

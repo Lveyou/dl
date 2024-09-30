@@ -43,7 +43,7 @@ namespace dl::File
 /**
 * @brief 获取文件夹所有文件
 * @param[in] path 路径
-* @param[out] ret 返回的文件名（相对于path）
+* @param[out] ret 返回的文件名
 * @param[in] regex 正则表达式，例如 .(png|jpg)$
 * @param[in] recursion 递归文件夹
 * @retval 返回绝对路径

@@ -705,10 +705,10 @@ inline bool IsRelativePath(std::string_view path_name)
 /**
 * @brief 返回真实路径、资源名
 * @param[in] path_root 资源根目录
-* @param[in] path_name 绝对路径 或 资源路径
+* @param[in] path_name 绝对路径 或 资源路径（相对path_root）
 * @param[out] path_real 文件路径（可直接加载）
 * @param[out] res_name 资源名
-* @param[in] name 手动命名
+* @param[in] name 手动命名（绝对路径时传入）
 * @note 由路径斜杠变为点（.），因为斜杠不能作为文件夹名称
 */
 bool GetPathAndRes(
@@ -729,8 +729,8 @@ std::string GetResName(
 
 /**
 * @brief 相对路径转换，去除./和../
-* @param[in] path 路径
 * @param[in] path_cur 当前路径
+* @param[in] path 路径
 * @note 此函数不操作文件目录，只是通过当前路径来转换
 */
 std::string CvtRelativePath(std::string path_cur, std::string_view path);
