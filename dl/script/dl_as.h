@@ -124,9 +124,9 @@ private:
 	}
 
 	template <typename T, typename ...Args>
-	bool _set_arg_imp(asIScriptContext* ctx, size_t num, T&& param, Args&&... args)
+	bool _set_arg_imp(asIScriptContext* ctx, unsigned num, T&& param, Args&&... args)
 	{
-		size_t i = num - sizeof...(Args) - 1;
+		asUINT i = num - sizeof...(Args) - 1;
 		auto p = std::forward<T>(param);
 		int r = -1;
 

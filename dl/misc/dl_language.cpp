@@ -12,6 +12,7 @@ Language::Language() :
 	_typeCur(Type::E_ENGLISH)
 {
 	_data.resize(1);
+	_allLang = { "English", "简体中文" };
 }
 
 void Language::LoadXlsx(std::string_view path_name)
@@ -127,7 +128,7 @@ std::vector<std::string_view> Language::GetTagNameAll(std::string_view tag, std:
 
 const std::vector<std::string>& Language::GetLangAll()
 {
-	return { "English", "简体中文" };
+	return _allLang;
 }
 
 Language::~Language()

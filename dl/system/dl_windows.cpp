@@ -35,7 +35,7 @@ namespace dl::Win32
 		std::string gbk_cmd = dl::CodeCvt::Utf8ToMultiByte(cmd);
 		std::string gbk_path = dl::CodeCvt::Utf8ToMultiByte(work_path);
 		HINSTANCE h = ShellExecuteA(NULL, "open", gbk_exe.c_str(), gbk_cmd.c_str(), gbk_path.c_str(), SW_SHOW);
-		if ((int)h <= 32)
+		if ((uint64_t)h <= 32)
 		{
 			log_err("打开失败：{}，{}", url, cmd);
 			return false;

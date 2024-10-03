@@ -154,7 +154,7 @@ bool DecodeHan256(const std::wstring& str, Buffer& buf)
 
 uint32_t HashCrc32(BufferView buf, uint32_t crc)
 {
-	return crc32((uLong)crc, (Bytef*)buf.data(), buf.size());
+	return crc32((uLong)crc, (Bytef*)buf.data(), (uInt)buf.size());
 }
 
 #ifndef DL_DISABLE_OPENSSL
@@ -162,14 +162,14 @@ std::string EncodeBase64(BufferView buf)
 {
 	std::string ret;
 	ret.resize(buf.size() * 4 / 3 + 3);
-	int i = EVP_EncodeBlock((unsigned char*)ret.data(), (unsigned char*)buf.data(), buf.size());
+	int i = EVP_EncodeBlock((unsigned char*)ret.data(), (unsigned char*)buf.data(), (int)buf.size());
 	return ret;
 }
 
 bool DecodeBase64(std::string_view str, Buffer& buf)
 {
 	buf.resize(str.size() * 3 / 4);
-	int i = EVP_DecodeBlock((unsigned char*)buf.data(), (unsigned char*)str.data(), str.size());
+	int i = EVP_DecodeBlock((unsigned char*)buf.data(), (unsigned char*)str.data(), (int)str.size());
 	if (i == -1)
 	{
 		log_warn("解码失败！");

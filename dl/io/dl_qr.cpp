@@ -16,9 +16,9 @@ namespace dl::QR
 
 		Image* ret = createImage(Fill::Size<2>(qr.getSize()), ColorDef::WHITE);
 		
-		for (unsigned y = 0; y < qr.getSize(); ++y)
+		for (unsigned y = 0; y < (unsigned)qr.getSize(); ++y)
 		{
-			for (unsigned x = 0; x < qr.getSize(); ++x)
+			for (unsigned x = 0; x < (unsigned)qr.getSize(); ++x)
 			{
 				if (qr.getModule((int)x, (int)y))
 					ret->Set(y, x, 0xff000000);

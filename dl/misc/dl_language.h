@@ -84,6 +84,7 @@ public:
 private:
 	std::vector<MulTag> _data;
 	Type _typeCur;
+	std::vector<std::string> _allLang;
 };
 
 extern Language* g_lang;

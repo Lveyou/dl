@@ -154,7 +154,7 @@ unsigned Text::GetNodeFontSize(size_t i)
 	if (i >= _allNode.size())
 		return _fontSize[TextParam::NORMAL];
 	TextNode& node = _allNode[i];
-	return node._lineH * _coor->GetScale()[1];
+	return (unsigned)(node._lineH * _coor->GetScale()[1]);
 }
 
 size_t Text::Pos2IndexOutRange(const Position& pos)
@@ -167,7 +167,7 @@ size_t Text::Pos2IndexOutRange(const Position& pos)
 	{
 		TextNode& node = _allNode[i];
 		Position lt = node.GetLeftTop();
-		int dy = 1 + (lt[1] - pos[1]) / _fontSize[TextParam::NORMAL];
+		int dy = (int)(1 + (lt[1] - pos[1]) / _fontSize[TextParam::NORMAL]);
 		if (dy < 0)
 			continue;
 		if (dy < dy_min)
