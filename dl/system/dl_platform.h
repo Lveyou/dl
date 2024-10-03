@@ -39,4 +39,10 @@ consteval bool is_x64()
 	return sizeof(void*) == 8;
 }
 
+#if defined(__LP64__) || defined(__amd64__) || defined(__x86_64__) || defined(_M_X64) || defined(__aarch64__) || defined(_M_ARM64)
+#ifndef DL_X64
+#define DL_X64
+#endif
+#endif
+
 #define DL_ENDIAN_LITTLE can-not-use

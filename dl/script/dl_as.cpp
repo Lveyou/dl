@@ -4,6 +4,7 @@
 #include <scriptbuilder/scriptbuilder.h>
 
 #include "script/dl_as_register.h"
+#include "system/dl_platform.h"
 
 
 namespace dl
@@ -24,8 +25,8 @@ AngelScript::AngelScript() :
 
 	
 	//
-	as_register_base(_engine);
-	as_register_ui(_engine);
+	as_register_base(this);
+	as_register_ui(this);
 }
 
 void AngelScript::SetPathRoot(std::string_view str)
@@ -100,18 +101,48 @@ void AngelScript::UnloadModule(std::string_view name)
 
 }
 
+static void Pointer_construct(void** p, asINT64 a)
+{
+	new(p) uint64_t(a);
+}
+static asINT64 Pointer_opConvInt(void* p)
+{
+	return (asINT64)p;
+}
+
+int AngelScript::RegisterPointer(std::string_view name)
+{
+	//int r = _engine->RegisterObjectType(name.data(), sizeof(void*),
+	//	asOBJ_VALUE | asOBJ_POD | asOBJ_APP_PRIMITIVE);
+	//assert(r >= 0);
+	//// 整形 -> 指针
+	//r = _engine->RegisterObjectBehaviour(name.data(), asBEHAVE_CONSTRUCT,
+	//	"void f(int64)",
+	//	asFUNCTION(Pointer_construct), asCALL_CDECL_OBJFIRST);
+	//assert(r >= 0);
+	//// 指针 -> 整形
+	//r = _engine->RegisterObjectMethod(name.data(), "int64 opConv()",
+	//	asFUNCTIONPR(Pointer_opConvInt, (void*), asINT64), asCALL_CDECL_OBJLAST);
+	//assert(r >= 0);
+
+	int r = _engine->RegisterObjectType(name.data(), 0,
+		asOBJ_REF | asOBJ_NOCOUNT);
+	assert(r >= 0);
+	return r;
+}
+
 asIScriptFunction* AngelScript::GetModuleFunction(std::string_view name, std::string_view func_decl)
 {
 	asIScriptModule* mod = _engine->GetModule(name.data());
 	if (!mod)
 	{
-		log_err("module不存在：", name);
+		log_err("module不存在：{}", name);
 		return nullptr;
 	}
 	asIScriptFunction* func = mod->GetFunctionByDecl(func_decl.data());
 	if (func == 0)
 	{
-		log_err("函数不存在：", func_decl);
+		log_err("函数不存在：{}", func_decl);
 		return nullptr;
 	}
 	return func;

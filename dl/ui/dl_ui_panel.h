@@ -77,6 +77,9 @@ public:
 	{
 		AddCpt(p->GetCpt());
 	}
+	//! 脚本导出使用
+	void Add(Text* p) { AddCpt(p->GetCpt()); }
+
 	/**
 	* @brief 添加一个Element
 	*/

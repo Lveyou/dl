@@ -74,6 +74,7 @@ public:
 		if(_txt->SetString(str))
 			_refresh_element_data();
 	}
+
 	/**
 	* @brief 返回文本对象，注意在大小变化后，不会更新ui的元素数据
 	* @note 优先使用SetString设置内容，或手动调用RefreshElementData

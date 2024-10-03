@@ -48,6 +48,14 @@ public:
 	* @param[in] name 模块名
 	*/
 	void UnloadModule(std::string_view name);
+
+	/**
+	* @brief 注册指针类型
+	* @param[in] name 模块名
+	*/
+	int RegisterPointer(std::string_view name);
+
+
 	/**
 	* @brief 获取模块函数
 	* @param[in] name 模块名
@@ -93,11 +101,12 @@ public:
 			ctx->Release();
 			return false;
 		}
+		ret = _get_return<T>(ctx);
 		ctx->Release();
 		return true;
 	}
 
-	asIScriptEngine* GetEngine();
+	asIScriptEngine* GetEngine() { return _engine; }
 
 	~AngelScript();
 private:
@@ -107,6 +116,8 @@ private:
 	std::string _namePrefix;// 模块前缀
 	std::unordered_map<std::string, ModuleInfo> _allModule;
 
+
+	// 设置参数
 	bool _set_arg_imp(asIScriptContext* ctx, size_t num)
 	{
 		return true;
@@ -132,18 +143,66 @@ private:
 			else
 				static_assert(0);
 		}
+		else if constexpr (std::is_pointer<T>::value)
+		{
+			if constexpr (sizeof(T) == 4)
+				r = ctx->SetArgDWord(i, p);
+			else if constexpr (sizeof(T) == 8)
+				r = ctx->SetArgQWord(i, p);
+			else
+				static_assert(0);
+		}
 		else if constexpr (std::is_floating_point<T>::value)
 		{
-
+			if constexpr (sizeof(T) == 4)
+				r = ctx->SetArgFloat(i, p);
+			else if constexpr (sizeof(T) == 8)
+				r = ctx->SetArgDouble(i, p);
+			else
+				static_assert(0);
 		}
 		else
 		{
-			ctx->SetArgObject(i, &p);
+			r = ctx->SetArgObject(i, &p);
 		}
 		// 
 		if (r == -1)
 			return false;
 		return _set_arg_imp(ctx, num, std::forward<Args>(args)...);
+	}
+
+	// 返回值
+	template <typename T>
+	T _get_return(asIScriptContext* ctx)
+	{
+		if constexpr (std::is_integral<T>::value)
+		{
+			if constexpr (sizeof(T) == 1)
+				return ctx->GetReturnByte();
+			else if constexpr (sizeof(T) == 2)
+				return ctx->GetReturnWord();
+			else if constexpr (sizeof(T) == 4)
+				return ctx->GetReturnDWord();
+			else if constexpr (sizeof(T) == 8)
+				return ctx->GetReturnQWord();
+			else
+				static_assert(0);
+		}
+		else if constexpr (std::is_pointer<T>::value)
+		{
+			return (T)ctx->GetReturnObject();
+		}
+		else if constexpr (std::is_floating_point<T>::value)
+		{
+			if constexpr (sizeof(T) == 4)
+				return ctx->GetReturnFloat();
+			else if constexpr (sizeof(T) == 8)
+				return ctx->GetReturnDouble();
+			else
+				static_assert(0);
+		}
+		else
+			static_assert(0);
 	}
 
 };

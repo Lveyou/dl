@@ -11,11 +11,11 @@
 */
 #pragma once
 
-#include <angelscript.h>
-
 namespace dl
 {
-	void as_register_base(asIScriptEngine* eng);
-	void as_register_ui(asIScriptEngine* eng);
+	class AngelScript;
+
+	void as_register_base(AngelScript* as);
+	void as_register_ui(AngelScript* as);
 
 }
