@@ -134,7 +134,11 @@ void Test()
 	/*std::string str = File::GetString("script/test.txt");
 	g_script->Call(str);*/
 
-	
+//const int a = 0;
+//int* p = (int*)&a;
+//*p = 1;
+//int x = a;
+//int y = 3;
 }
 
 void Init()

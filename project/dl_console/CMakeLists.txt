@@ -1,5 +1,5 @@
 ﻿cmake_minimum_required (VERSION 3.12)
-project ("dlconsole")
+project ("dl_console")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/source-charset:utf-8>")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:utf-8>")
 
@@ -49,7 +49,7 @@ else()
 endif()
 
 # 目标文件夹
-set(DL_PATH_TEST ${CMAKE_BINARY_DIR}/dlconsole/${CMAKE_CONFIGURATION_TYPES})
+set(DL_PATH_TEST ${CMAKE_BINARY_DIR}/project/dl_console/${CMAKE_CONFIGURATION_TYPES})
 
 # 复制文件
 add_custom_command(TARGET ${PROJECT_NAME}
@@ -65,7 +65,7 @@ add_custom_command(TARGET ${PROJECT_NAME}
 endif()
 
     
-install(TARGETS dlconsole
+install(TARGETS dl_console
     ARCHIVE DESTINATION ${CMAKE_INSTALL_PREFIX}/bin)
 
-install(DIRECTORY ../res/ DESTINATION bin)
+install(DIRECTORY ${CMAKE_SOURCE_DIR}/res/ DESTINATION bin)

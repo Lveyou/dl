@@ -138,6 +138,6 @@ message("------------------解析dl-----------------------")
 
 add_subdirectory ("dl")
 if(NOT DL_DISABLE_RENDER)
-add_subdirectory ("dltest")
+add_subdirectory ("project/dl_test")
 endif()
-add_subdirectory ("dlconsole")
+add_subdirectory ("project/dl_console")
