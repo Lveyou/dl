@@ -31,6 +31,8 @@ public:
 	};
 	static void Init();
 	static void Release();
+	static Param& GetParamRef() { return _param; }
+private:
 	static Param _param;
 };
 	

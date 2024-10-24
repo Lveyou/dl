@@ -588,8 +588,8 @@ void VK::_create_render_pass()
 void VK::_create_graphics_pipeline()
 {
 	//加载shader文件
-	Buffer vertShaderCode = File::GetBuffer("shader/vert.spv");
-	Buffer fragShaderCode = File::GetBuffer("shader/frag.spv");
+	Buffer vertShaderCode = File::GetBuffer("dl/shader/vert.spv");
+	Buffer fragShaderCode = File::GetBuffer("dl/shader/frag.spv");
 	//创建shader模块
 	VkShaderModule vertShaderModule = CreateShaderModule(vertShaderCode);
 	VkShaderModule fragShaderModule = CreateShaderModule(fragShaderCode);
@@ -760,8 +760,8 @@ void VK::_create_graphics_pipeline()
 void VK::_create_graphics_pipeline_bone()
 {
 	//加载shader文件
-	Buffer vertShaderCode = File::GetBuffer("shader/vert_bone.spv");
-	Buffer fragShaderCode = File::GetBuffer("shader/frag_bone.spv");
+	Buffer vertShaderCode = File::GetBuffer("dl/shader/vert_bone.spv");
+	Buffer fragShaderCode = File::GetBuffer("dl/shader/frag_bone.spv");
 	//创建shader模块
 	VkShaderModule vertShaderModule = CreateShaderModule(vertShaderCode);
 	VkShaderModule fragShaderModule = CreateShaderModule(fragShaderCode);
@@ -2319,8 +2319,8 @@ void VK::_create_2d()
 	}
 	//1.管线
 	//加载shader文件
-	Buffer vertShaderCode = File::GetBuffer("shader/vert_2d.spv");
-	Buffer fragShaderCode = File::GetBuffer("shader/frag_2d.spv");
+	Buffer vertShaderCode = File::GetBuffer("dl/shader/vert_2d.spv");
+	Buffer fragShaderCode = File::GetBuffer("dl/shader/frag_2d.spv");
 	//创建shader模块
 	VkShaderModule vertShaderModule = CreateShaderModule(vertShaderCode);
 	VkShaderModule fragShaderModule = CreateShaderModule(fragShaderCode);
@@ -2695,8 +2695,8 @@ void VK::_create_gfx()
 	}
 	//1.管线
 	//加载shader文件
-	Buffer vertShaderCode = File::GetBuffer("shader/vert_gfx.spv");
-	Buffer fragShaderCode = File::GetBuffer("shader/frag_gfx.spv");
+	Buffer vertShaderCode = File::GetBuffer("dl/shader/vert_gfx.spv");
+	Buffer fragShaderCode = File::GetBuffer("dl/shader/frag_gfx.spv");
 	//创建shader模块
 	VkShaderModule vertShaderModule = CreateShaderModule(vertShaderCode);
 	VkShaderModule fragShaderModule = CreateShaderModule(fragShaderCode);
