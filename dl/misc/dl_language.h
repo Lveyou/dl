@@ -99,7 +99,7 @@ inline std::string_view lang(std::string_view tag, std::string_view name)
 }
 
 /**
-* @brief 返回一个语言配置的字符串，传入 @menu.start
+* @brief 返回一个语言配置的字符串，传入 menu.start
 * @retval 失败返回特定字符串，并输出错误
 */
 std::string_view lang(std::string_view tag_name);
