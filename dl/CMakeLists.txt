@@ -148,6 +148,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE FLAC++)
 # openal
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenAL)
 endif()
+target_link_libraries(${PROJECT_NAME} PRIVATE rtmidi)
 
 # ode
 if (CMAKE_SYSTEM_NAME MATCHES "Windows")

@@ -24,6 +24,7 @@
 #include "io/dl_http.h"
 #include "misc/dl_language.h"
 #include "misc/dl_mod.h"
+#include "system/dl_midi.h"
 
 
 namespace dl
@@ -101,6 +102,7 @@ void Engine::Init()
 	g_action = _param._useAction ? new ActionManager : nullptr;
 	g_http = _param._useHttp ? new Http : nullptr;
 	g_lang = _param._useLanguage ? new Language : nullptr;
+	g_midi = _param._useMidi ? new Midi : nullptr;
 }
 #ifndef DL_DISABLE_AUDIO
 void ReleaseAudio()
@@ -114,6 +116,7 @@ void Engine::Release()
 #ifndef DL_DISABLE_AUDIO
 	MemoryPool::GetPoolList<Sound>().SetCallbackDelete(ReleaseAudio);
 #endif
+	delete g_midi;
 	delete g_lang;
 	delete g_http;
 	delete g_action;
