@@ -28,6 +28,7 @@ public:
 		bool _useScene = true;
 		bool _useHttp = true;
 		bool _useLanguage = true;
+		bool _useMidi = true;
 	};
 	static void Init();
 	static void Release();

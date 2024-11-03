@@ -8,6 +8,8 @@ class UIAudio : public UI::Scene
 public:
 	UIAudio()
 	{
+		g_midi->Play(CreateBufferView(File::GetBuffer("sound/waltz.mid")));
+
 		UI::Panel* panel = CreatePanel("root");
 		panel->SetPosScale({ 0.0f, 0.0f });
 		panel->SetPosPixel(POS_CONTENT);
