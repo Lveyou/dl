@@ -135,10 +135,15 @@ message("------------------tinyobjloader obj格式库-----------")
 message("------------------tinygltf gltf格式库-----------")
 
 message("------------------解析dl-----------------------")
-
 add_subdirectory ("dl")
 if(NOT DL_DISABLE_RENDER)
-add_subdirectory ("project/dl_test")
+    message("------------------解析dl_test-----------------------")
+    add_subdirectory ("project/dl_test")
 endif()
+message("------------------解析dl_console-----------------------")
 add_subdirectory ("project/dl_console")
-add_subdirectory ("project/dl_editor")
+
+if(EXISTS ${CMAKE_SOURCE_DIR}/project/dl_editor/CMakeLists.txt)
+    message("------------------解析dl_editor-----------------------")
+    add_subdirectory ("project/dl_editor")
+endif()
