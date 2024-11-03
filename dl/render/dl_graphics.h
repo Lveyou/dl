@@ -24,7 +24,7 @@ class Graphics
 {
 public:
 	Graphics() :
-		_z{0},
+		_order{0},
 		_tsf{ nullptr },
 		_coor{ nullptr },
 		_colorDefault{ ColorDef::WHITE }
@@ -118,14 +118,19 @@ public:
 	{
 		_col = col;
 	}
+	[[deprecated]]
 	void SetZ(float z)
 	{
-		_z = z;
+		_order = z;
+	}	
+	void SetOrder(float order)
+	{
+		_order = order;
 	}
 private:
 	Transform* _tsf;
 	Coor* _coor;
-	float _z;// 2d的z
+	float _order;// 2d的z
 	std::vector<Color> _col; // 至少4个，超过需要判断越界
 	Color _colorDefault;
 	std::array<size_t, 3> _colIndex;
@@ -144,7 +149,7 @@ private:
 	}
 	Position3 _get_pos_2d(Position2 pos)
 	{
-		return toLonger(_coor ? _coor->ThisToWorld(pos) : pos, _z);
+		return toLonger(_coor ? _coor->ThisToWorld(pos) : pos, _order);
 	}
 };
 

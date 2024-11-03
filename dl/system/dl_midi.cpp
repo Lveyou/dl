@@ -52,12 +52,12 @@ namespace dl
 					message[1] = 64;
 					message[2] = 91;
 					_out->sendMessage(&message);
-					std::this_thread::sleep_for(std::chrono::milliseconds(1000)); 
+					std::this_thread::sleep_for(std::chrono::milliseconds(500)); 
 					message[0] = 128;
 					message[1] = 70;
 					message[2] = 40;
 					_out->sendMessage(&message);
-					std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+					std::this_thread::sleep_for(std::chrono::milliseconds(500));
 				}*/
 				
 				//Sleep(500); // Platform-dependent ... see example in tests directory.
