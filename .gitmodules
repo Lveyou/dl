@@ -4,3 +4,6 @@
 [submodule "project/dl_midi"]
 	path = project/dl_midi
 	url = https://gitee.com/lveyou/dl_midi.git
+[submodule "project/dl_chess"]
+	path = project/dl_chess
+	url = https://gitee.com/lveyou/dl_chess.git
