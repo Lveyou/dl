@@ -41,6 +41,7 @@ using Position2 = std::array<Float, 2>;
 using Position3 = std::array<Float, 3>;
 using Position4 = std::array<Float, 4>;
 using Position = Position2;
+using RectF = Position4;
 
 using Triangle = std::array<Position, 3>;
 using Quad = std::array<Position, 4>;
