@@ -44,6 +44,7 @@ public:
 	{
 		SetScale({ scale, scale });
 	}
+	void SetRotate(Float rotate);
 
 	void SetParent(Coor* coor);
 

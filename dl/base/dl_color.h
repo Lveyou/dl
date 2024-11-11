@@ -9,7 +9,7 @@
 *
 * @note		基于float类型，4个通道，顺序为 rgba，缩写col
 * @note		从书写的角度，32位色RGBA表示0xRRGGBBAA。
-* @note		?? 而实际在小端平台传递给vulkan时，RGBA的高位是A而不是R，所以我们在内部使用ABGR
+* @note		大写A表示0-255，小写a表示0-1.0
 */
 #pragma once
 
@@ -69,6 +69,14 @@ constexpr Color createColor(uint32_t dw)
 		(dw >> 16 & 255) / 255.0f,
 		(dw >> 8 & 255) / 255.0f,
 		(dw >> 0 & 255) / 255.0f };
+}
+
+/**
+* @brief 创建颜色
+*/
+constexpr Color createColor(uint8_t R, uint8_t G, uint8_t B, uint8_t A)
+{
+	return { R / 255.0f, G / 255.0f, B / 255.0f, A / 255.0f };
 }
 
 /**

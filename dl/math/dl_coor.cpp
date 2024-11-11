@@ -57,6 +57,11 @@ void Coor::SetScale(const Position& scale)
 	_scale = scale;
 }
 
+void Coor::SetRotate(Float rotate)
+{
+	_rotate = rotate;
+}
+
 void Coor::SetParent(Coor* coor)
 {
 	if (this == coor)
