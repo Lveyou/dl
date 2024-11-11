@@ -56,6 +56,11 @@ inline constexpr Quad createQuad(const Rect& rect)
 {
 	return createQuad(toPosition(rect[0], rect[1]), toPosition(rect[2], rect[3]));
 }
+
+inline constexpr Quad createQuad(const RectF& rect)
+{
+	return createQuad({ rect[0], rect[1] }, { rect[2], rect[3] });
+}
 /**
 * @brief 创建一个Quad，通过两点和线条宽度
 */
