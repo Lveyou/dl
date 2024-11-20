@@ -14,7 +14,9 @@ namespace dl
 		RtMidiIn* _in;
 		RtMidiOut* _out;
 
-		MidiImp()
+		MidiImp() :
+			_in{ nullptr },
+			_out{ nullptr }
 		{
 			try {
 				_out = new RtMidiOut;
@@ -73,6 +75,11 @@ namespace dl
 			catch (RtMidiError& error) {
 				log_err("{}", error.getMessage());
 			}
+		}
+		~MidiImp()
+		{
+			delete _in;
+			delete _out;
 		}
 	};
 
