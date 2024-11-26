@@ -33,6 +33,7 @@
 
 #include <misc/dl_code_writer.h>
 #include <misc/dl_mod.h>
+#include <misc/dl_json_config.h>
 
 #include <script/dl_script.h>
 #include <script/dl_script_test.h>

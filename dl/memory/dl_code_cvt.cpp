@@ -318,4 +318,36 @@ std::wstring Utf8ToWideChar(std::string_view str)
 // 	return CvtString("UCS-4-INTERNAL", "UTF-8", (char*)str.c_str(), str.size() * sizeof(wchar_t));
 // }
 // 
+//
+//size_t ANSIExtend::GbkSubIndex(std::string_view str, size_t max)
+//{
+//	// 足够容纳，则全部返回
+//	if (str.size() <= max)
+//		return str.size();
+//
+//	// end为普通字符
+//	if (str[max] > 0)
+//		return max;
+//
+//	// end-1为普通字符
+//	if (str[max - 1] > 0)
+//		return max;
+//
+//	// end-1不为普通字符，end-2为普通字符
+//	if (str[max - 2] > 0)
+//		return max - 1;
+//
+//	// end-1不为普通字符，end-2不为普通字符，end不为普通字符
+//	// 往前遍历，直到普通字符，或者头部
+//	size_t cur = max - 3;
+//	while (true)
+//	{
+//		if (str[cur] > 0)
+//		{
+//			size_t dis = 
+//		}
+//	}
+//	return max - 2;
+//}
+
 }

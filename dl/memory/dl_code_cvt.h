@@ -151,4 +151,23 @@ std::string Utf32ToUtf8(std::u32string_view str);
 //*/
 //string cvt_utf_u8(const utf_string& str);
 
+//
+//namespace ANSIExtend
+//{
+//	/**
+//	* @brief gbk编码截断
+//	* @param[in] str 源字符串
+//	* @param[in] max 最大长度
+//	* @retval 返回应该截断的位置
+//	*/
+//	size_t GbkSubIndex(std::string_view str, size_t max);
+//
+//	inline std::string_view GbkSub(std::string_view str, size_t max)
+//	{
+//		return { str.begin(), str.begin() + GbkSubIndex(str, max) };
+//	}
+//}
+
 }
+
+

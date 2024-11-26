@@ -1,0 +1,28 @@
+{
+    "type": "tagSetting",
+	"name": "设置配置",
+	"desc": "客户端基本配置",
+    "member": {
+        "use_item": {
+            "type": "bool",
+            "value": false
+        },
+        "mail": {
+            "type": "tagMail",
+            "member": {
+                "show_mail": {
+                    "type": "bool",
+                    "value": true,
+                    "name": "邮件显示",
+                    "desc": "邮件按钮是否主界面显示"
+                },
+                "show_in_main": {
+                    "type": "bool",
+                    "name": "主界面显示",
+                    "value": true,
+                    "desc": "是否主界面显示"
+                }
+            }
+        }
+    }
+}
