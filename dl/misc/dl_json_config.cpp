@@ -25,11 +25,16 @@ namespace dl
 				ValueStruct s = v.ToStruct();
 				tab();	str += fmt::format("//! {} {}", s["name"].ToString(), s["desc"].ToString());	endl();
 				tab();	str += fmt::format("struct {}", s["type"].ToString());	endl();
-				tab();	str += "{";	endl(); ++tab_num;
+				tab();	str += "{";	endl(); 
+				++tab_num;
 
-				fn_value(fn_value, s["value"]);
-
-				tab();	str += "}";	endl(); --tab_num;
+				for (auto& iter : s)
+				{
+					fn_value(fn_value, iter.second);
+				}
+				
+				--tab_num;
+				tab();	str += "}";	endl();
 			}
 			else
 			{
@@ -48,6 +53,8 @@ namespace dl
 
 		Node node;
 		node._var = var;
+
+		Json::DisableLog l;
 		Json::Get(j, "name", node._name);
 		Json::Get(j, "desc", node._desc);
 
