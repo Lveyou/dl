@@ -42,11 +42,7 @@ public:
 		if (j.is_null())
 			return false;
 
-		std::string type;
-		if (!Json::Get(j, "type", type))
-			return false;
-
-		//_nodeRoot = _parse_node(j);
+		_root = _parse_node(j, "root");
 		return true;
 	}
 
@@ -54,92 +50,15 @@ public:
 	* @brief 生成C++代码
 	* @note
 	*/
-	std::string GenerateCode() { return "TODO"; }
+	std::string GenerateCode();
 
 private:
-	Node* _nodeRoot;
+	Value _root;
 
-	Node* _parse_node(json& j, std::string_view var)
-	{
-		Node* node = new Node;
-		node->_var = var;
-		Json::Get(j, "name", node->_name);
-		Json::Get(j, "desc", node->_desc);
-		json j_value;
-		std::string type;
-		Json::Get(j, "type", type);
-		node->_value = _parse_value(j_value, type);
-		return node;
-	}
+	//! json、变量名（Node）	->	Value
+	Value _parse_node(json& j, std::string_view var);
 
-	Value _parse_value(json& j, std::string_view type)
-	{
-		Value ret;
-		ValueType value_type = String2ValueType(type);
-
-		try
-		{
-			switch (value_type)
-			{
-			case dl::ValueType::BOOL:
-				ret.FromInt(j.get<bool>());
-				break;
-			case dl::ValueType::CHAR:
-				ret.FromInt(j.get<char>());
-				break;
-			case dl::ValueType::UCHAR:
-				break;
-			case dl::ValueType::SHORT:
-				break;
-			case dl::ValueType::USHORT:
-				break;
-			case dl::ValueType::INT:
-				break;
-			case dl::ValueType::UINT:
-				break;
-			case dl::ValueType::INT64:
-				break;
-			case dl::ValueType::UINT64:
-				break;
-			case dl::ValueType::FLOAT:
-				break;
-			case dl::ValueType::DOUBLE:
-				break;
-			case dl::ValueType::STRUCT:
-			{
-				std::vector<Value> vec_node;
-				for (auto& iter : j)
-				{
-					Node* node = _parse_node(iter, "struct_x");
-					Value v;
-					v.FromPointer(node);
-					vec_node.push_back(v);
-				}
-				ret.FromStruct(vec_node);
-			}
-				break;
-			case dl::ValueType::STRING:
-				break;
-			case dl::ValueType::ARRAY:
-				break;
-			case dl::ValueType::VECTOR:
-				break;
-			case dl::ValueType::MAP:
-				break;
-			case dl::ValueType::NONE:
-			default:
-				assert(0);
-				break;
-			}
-		}
-		catch (nlohmann::detail::exception& e)
-		{
-			log_err("json类型转换失败，请检查配置:（{}）\n"
-			"{}\n"
-			"{}", type, j.dump(4), e.what());
-		}
-			
-		return ret;
-	}
+	//! json、变量类型		->	Value
+	Value _parse_value(json& j, std::string_view type);
 };
 }

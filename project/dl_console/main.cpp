@@ -63,28 +63,15 @@ int main()
 	//str += "};\n";
 	//File::SaveString(str, "E:/logo.h");
 
-	std::string_view str_u8 = R"(老师的咖啡机收到了咖啡机
-		收到冯老师肯德基菲拉斯
+	Value v = 100;
 
-		第三方计算逻辑<><><> < |||\\\; ':"":";????///.,.!@#$%^&*()
-		~
-		`12234567890- = []\{}';\,*/-+
-		鲁大师快捷方式~@@##￥ % …… % …… & *（））—— + “ | ”：L ? > < M《》
-		？？。、。、、《《、、、||||
-		胜多负少
-		水电费垃圾分类第三方
+	log_msg("{}", to_string(v));
 
-		阿斯蒂芬索拉卡到付件啊
-		水电费水电费
-		适得府君书)";
-	std::string str = CodeCvt::Utf8ToMultiByte(str_u8);
-	log_msg0(CodeCvt::MultiByteToUtf8(str));
-	std::string_view str_sub = CodeCvt::ANSIExtend::GbkSub(str, 265);
-
-	log_msg0(CodeCvt::MultiByteToUtf8(str_sub));
 	JsonConfig config;
 	if (config.Load("json_config.json"))
-		config.GenerateCode();
+	{
+		File::SaveString(config.GenerateCode(), "D:/out.h");
+	}
 
 	Engine::Release();
 	return 0;

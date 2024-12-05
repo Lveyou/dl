@@ -2,14 +2,14 @@
     "type": "tagSetting",
 	"name": "设置配置",
 	"desc": "客户端基本配置",
-    "member": {
+    "value": {
         "use_item": {
             "type": "bool",
             "value": false
         },
         "mail": {
             "type": "tagMail",
-            "member": {
+            "value": {
                 "show_mail": {
                     "type": "bool",
                     "value": true,
