@@ -18,28 +18,48 @@ namespace dl
 				str += '\t';
 			};
 
+		auto fn_struct = [&](auto&& fn_value, Value& v)->void {
+			ValueStruct s = v.ToStruct();
+			for (auto& iter : s.GetMemberAll())
+			{
+				fn_value(fn_value, iter.second);
+			}
+			};
 
 		auto fn_value = [&](auto&& fn_value, Value& v)->void {
+			if (v.GetType() == ValueType::NONE)
+				return;
 			if (v.GetType() == ValueType::STRUCT)
 			{
 				ValueStruct s = v.ToStruct();
-				tab();	str += fmt::format("//! {} {}", s["name"].ToString(), s["desc"].ToString());	endl();
-				tab();	str += fmt::format("struct {}", s["type"].ToString());	endl();
-				tab();	str += "{";	endl(); 
-				++tab_num;
-
-				for (auto& iter : s)
+				std::string type = s.GetMember("type").ToString();
+				ValueType v_type = String2ValueType(type);
+				if (v_type == ValueType::NONE)
 				{
-					fn_value(fn_value, iter.second);
+					return;
 				}
-				
-				--tab_num;
-				tab();	str += "}";	endl();
+				else if (v_type == ValueType::STRUCT)
+				{
+					tab();	str += fmt::format("//! {} {}", s["name"].ToString(), s["desc"].ToString());	endl();
+					tab();	str += fmt::format("struct {}", type);	endl();
+					tab();	str += "{";	endl();
+					++tab_num;
+
+					fn_struct(fn_value, s["value"]);
+					--tab_num;
+					tab();	str += "};";	endl();
+				}
+				else
+				{
+					tab();	str += fmt::format("{} {} = {};//! {} {}", 
+						Type2CppType(v_type), s.GetName(), s["value"].GetString(),
+						s["name"].ToString(), s["desc"].ToString());	endl();
+				}
 			}
-			else
+			/*else
 			{
 				tab();	str += v.GetString();	endl();
-			}
+			}*/
 		};
 
 		fn_value(fn_value, _root);
@@ -49,7 +69,6 @@ namespace dl
 
 	dl::Value JsonConfig::_parse_node(json& j, std::string_view var)
 	{
-		ValueStruct s;
 
 		Node node;
 		node._var = var;
@@ -65,7 +84,7 @@ namespace dl
 		Json::Get(j, "value", j_value);
 		node._value = _parse_value(j_value, type);
 
-		s["var"] = var;
+		ValueStruct s{ var };
 		s["type"] = type;
 		s["name"] = node._name;
 		s["desc"] = node._desc;
@@ -105,7 +124,9 @@ namespace dl
 				return j.get<double>();
 			case dl::ValueType::STRUCT:
 			{
-				ValueStruct s;
+				g_value.RegisterStruct(type);
+				ValueStruct s{ type };
+				std::string str = j.dump(4);
 				for (auto& iter : j.items())
 				{
 					Value v = _parse_node(iter.value(), iter.key());

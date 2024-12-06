@@ -16,6 +16,7 @@
 #include <unordered_map>
 
 #include "io/dl_log.h"
+#include "base/dl_string.h"
 
 namespace dl
 {
@@ -55,8 +56,53 @@ namespace dl
 		else
 			return ValueType::STRUCT;
 	}
+
+
 	class Value;
-	using ValueStruct = std::unordered_map<std::string, Value>;
+	using ValueTable = std::unordered_map<std::string, Value, string_hash, std::equal_to<>>;
+
+
+	class ValueSystem
+	{
+	public:
+		void RegisterStruct(std::string_view struct_name, const ValueTable& meta_table = {})
+		{
+			_metaStruct[std::string{ struct_name }] = meta_table;
+		}
+		ValueTable& GetStructMeta(std::string_view struct_name)
+		{
+			return _metaStruct[std::string{ struct_name }];
+		}
+	private:
+		std::unordered_map<std::string, ValueTable, string_hash, std::equal_to<>> _metaStruct;
+	};
+	extern ValueSystem g_value;
+
+	class ValueStruct
+	{
+	public:
+		ValueStruct(std::string_view name) :
+			_name{ name }
+		{
+
+		}
+		Value& operator[](std::string_view key)
+		{
+			return GetMember(key);
+		}
+
+		Value& GetMember(std::string_view key);
+		void AddMember(std::string_view key, Value& v);
+		ValueTable& GetMemberAll() { return _member; }
+
+		std::string GetName() { return _name; }
+		ValueTable& GetMeta() { return g_value.GetStructMeta(_name); }
+	private:
+		std::string _name;
+		ValueTable _member;
+	};
+
+	const ValueStruct NULL_VALUE_STRUCT = {"null struct"};
 
 	// 任意类型
 	class Value
@@ -81,7 +127,7 @@ namespace dl
 
 			std::string* _string;
 			std::vector<Value>* _vector;
-			ValueStruct* _umap;
+			ValueStruct* _struct;
 		};
 	public:
 		Value() :_type{ ValueType::NONE }
@@ -111,7 +157,7 @@ namespace dl
 		Value(const ValueStruct& s)
 		{ 
 			_type = ValueType::STRUCT;
-			_umap = new ValueStruct(s);
+			_struct = new ValueStruct(s);
 		}
 
 		ValueType GetType() { return _type; }
@@ -211,9 +257,9 @@ namespace dl
 			if (_type != ValueType::STRUCT)
 			{
 				_log_cast_failed(ValueType::STRUCT);
-				return {};
+				return NULL_VALUE_STRUCT;
 			}
-			return  *_umap;
+			return *_struct;
 		}
 	private:
 		void _log_cast_failed(ValueType type) const;
@@ -221,52 +267,12 @@ namespace dl
 	};
 
 	
+	//! 类型转字符串
+	std::string_view to_string(ValueType v);
 
-	inline std::string_view to_string(ValueType v)
-	{
-		switch (v)
-		{
-		case dl::ValueType::NONE:
-			break;
-		case dl::ValueType::BOOL:
-			break;
-		case dl::ValueType::CHAR:
-			break;
-		case dl::ValueType::UCHAR:
-			break;
-		case dl::ValueType::SHORT:
-			break;
-		case dl::ValueType::USHORT:
-			break;
-		case dl::ValueType::INT:
-			break;
-		case dl::ValueType::UINT:
-			break;
-		case dl::ValueType::INT64:
-			break;
-		case dl::ValueType::UINT64:
-			break;
-		case dl::ValueType::FLOAT:
-			break;
-		case dl::ValueType::DOUBLE:
-			break;
-		case dl::ValueType::POINTER:
-			break;
-		case dl::ValueType::STRUCT:
-			break;
-		case dl::ValueType::STRING:
-			break;
-		case dl::ValueType::ARRAY:
-			break;
-		case dl::ValueType::VECTOR:
-			break;
-		case dl::ValueType::MAP:
-			break;
-		default:
-			break;
-		}
-		return "void";
-	}
-
+	//! 值转字符串
 	std::string to_string(const Value& v);
+
+	//! 类型转C++类型字符串
+	std::string_view Type2CppType(ValueType v);
 }
