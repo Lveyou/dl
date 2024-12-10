@@ -17,6 +17,7 @@
 
 #include "io/dl_log.h"
 #include "base/dl_string.h"
+#include "io/dl_json.h"
 
 namespace dl
 {
@@ -38,30 +39,18 @@ namespace dl
 		POINTER,
 		STRUCT,
 		STRING,
-		ARRAY,
-		VECTOR,
+		VECTOR,	// 为空时类型不确定
 		MAP,
 	};
 
-	inline ValueType String2ValueType(std::string_view str)
-	{
-		if (str == "int")
-			return ValueType::INT;
-		else if (str == "float")
-			return ValueType::FLOAT;
-		else if (str == "bool")
-			return ValueType::BOOL;
-		else if (str == "string")
-			return ValueType::STRING;
-		else
-			return ValueType::STRUCT;
-	}
+	ValueType String2ValueType(std::string_view str);
+	ValueType String2ValueTypeEx(std::string_view str);
 
 
 	class Value;
 	using ValueTable = std::unordered_map<std::string, Value, string_hash, std::equal_to<>>;
 
-
+	//! 管理器，注册类型
 	class ValueSystem
 	{
 	public:
@@ -78,6 +67,8 @@ namespace dl
 	};
 	extern ValueSystem g_value;
 
+
+	//! 结构体
 	class ValueStruct
 	{
 	public:
@@ -102,7 +93,33 @@ namespace dl
 		ValueTable _member;
 	};
 
-	const ValueStruct NULL_VALUE_STRUCT = {"null struct"};
+	//! 结构体（由于为空时类型丢失，需要成类）
+	class ValueVector
+	{
+	public:
+		ValueVector(ValueType type) :
+			_type{ type }
+		{
+
+		}
+		Value& operator[](size_t i)
+		{
+			return _vec[i];
+		}
+
+
+		ValueType GetType() { return _type; }
+		std::vector<Value>& GetVector() { return _vec; }
+
+		void PushBack(const Value& v) { _vec.push_back(v); }
+	private:
+		ValueType _type;
+		std::vector<Value> _vec;
+	};
+
+
+	const ValueStruct NULL_VALUE_STRUCT = { "null struct" };
+	const ValueVector NULL_VALUE_VECTOR = { ValueType::NONE };
 
 	// 任意类型
 	class Value
@@ -126,7 +143,7 @@ namespace dl
 			void* _pointer;
 
 			std::string* _string;
-			std::vector<Value>* _vector;
+			ValueVector* _vector;
 			ValueStruct* _struct;
 		};
 	public:
@@ -154,6 +171,11 @@ namespace dl
 			_type = ValueType::STRING;
 			_string = new std::string(str);
 		}
+		Value(const ValueVector& vec)
+		{
+			_type = ValueType::VECTOR;
+			_vector = new ValueVector(vec);
+		}
 		Value(const ValueStruct& s)
 		{ 
 			_type = ValueType::STRUCT;
@@ -167,7 +189,10 @@ namespace dl
 			return ToBool();
 		}
 
+		//! 值的显示字符串
 		std::string GetString() const;
+
+		json GetJson() const;
 	public:
 		template <typename T>
 		bool _type_cast(T& ret, ValueType type) const
@@ -213,8 +238,6 @@ namespace dl
 				break;
 			case dl::ValueType::STRING:
 				break;
-			case dl::ValueType::ARRAY:
-				break;
 			case dl::ValueType::VECTOR:
 				break;
 			case dl::ValueType::MAP:
@@ -236,12 +259,84 @@ namespace dl
 				return false;
 			return ret;
 		}
+		char ToChar() const
+		{
+			char ret;
+			if (!_type_cast(ret, ValueType::CHAR))
+				return 0;
+			return ret;
+		}
+		unsigned char ToUChar() const
+		{
+			unsigned char ret;
+			if (!_type_cast(ret, ValueType::UCHAR))
+				return 0;
+			return ret;
+		}
+		short ToShort() const
+		{
+			short ret;
+			if (!_type_cast(ret, ValueType::SHORT))
+				return 0;
+			return ret;
+		}
+		unsigned short ToUShort() const
+		{
+			unsigned short ret;
+			if (!_type_cast(ret, ValueType::USHORT))
+				return 0;
+			return ret;
+		}
 		int ToInt() const
 		{
 			int ret;
 			if (!_type_cast(ret, ValueType::INT))
-				return false;
+				return 0;
 			return ret;
+		}
+		unsigned ToUInt() const
+		{
+			unsigned ret;
+			if (!_type_cast(ret, ValueType::UINT))
+				return 0;
+			return ret;
+		}
+		int64_t ToInt64() const
+		{
+			int64_t ret;
+			if (!_type_cast(ret, ValueType::INT64))
+				return 0;
+			return ret;
+		}
+		uint64_t ToUInt64() const
+		{
+			uint64_t ret;
+			if (!_type_cast(ret, ValueType::UINT64))
+				return 0;
+			return ret;
+		}
+		float ToFloat() const
+		{
+			float ret;
+			if (!_type_cast(ret, ValueType::FLOAT))
+				return 0;
+			return ret;
+		}
+		double ToDouble() const
+		{
+			double ret;
+			if (!_type_cast(ret, ValueType::DOUBLE))
+				return 0;
+			return ret;
+		}
+		void* ToPointer() const
+		{
+			if (_type != ValueType::POINTER)
+			{
+				_log_cast_failed(ValueType::POINTER);
+				return nullptr;
+			}
+			return _pointer;
 		}
 		std::string ToString() const
 		{
@@ -261,6 +356,15 @@ namespace dl
 			}
 			return *_struct;
 		}
+		ValueVector ToVector() const
+		{
+			if (_type != ValueType::VECTOR)
+			{
+				_log_cast_failed(ValueType::VECTOR);
+				return NULL_VALUE_VECTOR;
+			}
+			return *_vector;
+		}
 	private:
 		void _log_cast_failed(ValueType type) const;
 		
@@ -275,4 +379,5 @@ namespace dl
 
 	//! 类型转C++类型字符串
 	std::string_view Type2CppType(ValueType v);
+	std::string Type2CppTypeEx(ValueType v0, ValueType v1);
 }

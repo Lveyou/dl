@@ -1,26 +1,100 @@
 {
-    "type": "tagSetting",
-	"name": "设置配置",
-	"desc": "客户端基本配置",
+    "name": "客户端配置",
+    "desc": "客户端专用的参数设置",
+    "type": "tagConfigSetup",
     "value": {
-        "use_item": {
-            "type": "bool",
-            "value": false
-        },
-        "mail": {
-            "type": "tagMail",
+        "map": {
+            "name": "地图",
+            "desc": "地图参数设置",
+            "type": "tagMap",
             "value": {
-                "show_mail": {
+                "show_no_minimap": {
+                    "name": "小地图提示",
+                    "desc": "是否显示小地图不存在的提示",
                     "type": "bool",
-                    "value": true,
-                    "name": "邮件显示",
-                    "desc": "邮件按钮是否主界面显示"
+                    "value": true
                 },
-                "show_in_main": {
+                "show_marker": {
+                    "name": "地图标记",
+                    "desc": "是否显示地图标记",
                     "type": "bool",
-                    "name": "主界面显示",
-                    "value": true,
-                    "desc": "是否主界面显示"
+                    "value": true
+                },
+                "point_size": {
+                    "name": "地图标点大小",
+                    "desc": "地图上人物、npc、怪物等标点的大小",
+                    "type": "float",
+                    "value": 4
+                }
+            }
+        },
+        "task": {
+            "name": "任务",
+            "desc": "任务参数设置",
+            "type": "tagTask",
+            "value": {
+                "disable_out": {
+                    "name": "任务传走地图限制",
+                    "desc": "做任务时，禁止传走的地图",
+                    "type": "vector<string>",
+                    "value": [
+                        "3","d401"
+                    ]
+                }
+            }
+        },
+        "imagePkg": {
+            "name": "图片包",
+            "desc": "",
+            "type": "tagImagePkg",
+            "value": {
+                "name": {
+                    "name": "包名",
+                    "desc": "",
+                    "type": "string",
+                    "value": ""
+                },
+                "init_px": {
+                    "name": "初始化像素（用于拾取）",
+                    "desc": "",
+                    "type": "bool",
+                    "value": false
+                },
+                "must_not_clear": {
+                    "name": "是否清理",
+                    "desc": "",
+                    "type": "bool",
+                    "value": true
+                },
+                "range": {
+                    "name": "索引范围",
+                    "desc": "",
+                    "type": "array<size_t>",
+                    "value": [
+                    ]
+                }
+            }
+        },
+        "preload": {
+            "name": "预加载",
+            "desc": "预加载参数设置",
+            "type": "tagPreload",
+            "value": {
+                "disable_out": {
+                    "name": "任务传走地图限制",
+                    "desc": "做任务时，禁止传走的地图",
+                    "type": "vector<string>",
+                    "value": [
+                        "3"
+                    ]
+                },
+                "image_pkg": {
+                    "name": "预加载图片",
+                    "desc": "进游戏时就预加载的图片",
+                    "type": "vector<tagImagePkg>",
+                    "value": [
+
+                    ]
                 }
             }
         }

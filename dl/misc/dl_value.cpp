@@ -2,7 +2,49 @@
 
 namespace dl
 {
+
 	ValueSystem g_value;
+
+	dl::ValueType String2ValueType(std::string_view str)
+	{
+		if (str == "bool")
+			return ValueType::BOOL;
+		else if (str == "char")
+			return ValueType::CHAR;
+		else if (str == "uchar")
+			return ValueType::UCHAR;
+		else if (str == "short")
+			return ValueType::SHORT;
+		else if (str == "ushort")
+			return ValueType::USHORT;
+		else if (str == "int")
+			return ValueType::INT;
+		else if (str == "uint")
+			return ValueType::UINT;
+		else if (str == "int64")
+			return ValueType::INT64;
+		else if (str == "uint64")
+			return ValueType::UINT64;
+		else if (str == "float")
+			return ValueType::FLOAT;
+		else if (str == "double")
+			return ValueType::DOUBLE;
+		else if (str == "pointer")
+			return ValueType::POINTER;
+		else if (str == "string")
+			return ValueType::STRING;
+		else if (String::IsBegin(str, "vector<"))
+			return ValueType::VECTOR;
+		else
+			return ValueType::STRUCT;
+	}
+
+
+	dl::ValueType String2ValueTypeEx(std::string_view str)
+	{
+		std::string_view s1 = String::Range(str, '<', '>');
+		return String2ValueType(s1);
+	}
 
 	std::string to_string(const Value& v)
 	{
@@ -43,8 +85,6 @@ namespace dl
 			return "struct";
 		case dl::ValueType::STRING:
 			return "string";
-		case dl::ValueType::ARRAY:
-			return "array";
 		case dl::ValueType::VECTOR:
 			return "vector";
 		case dl::ValueType::MAP:
@@ -89,8 +129,6 @@ namespace dl
 			return "struct";
 		case dl::ValueType::STRING:
 			return "std::string";
-		case dl::ValueType::ARRAY:
-			return "std::array";
 		case dl::ValueType::VECTOR:
 			return "std::vector";
 		case dl::ValueType::MAP:
@@ -99,6 +137,11 @@ namespace dl
 			break;
 		}
 		return "void";
+	}
+
+	std::string Type2CppTypeEx(ValueType v0, ValueType v1)
+	{
+		return fmt::format("{}<{}>", Type2CppType(v0), Type2CppType(v1));
 	}
 
 	std::string Value::GetString() const
@@ -132,11 +175,23 @@ namespace dl
 		case dl::ValueType::STRUCT:
 			return "TODO this is struct!";
 		case dl::ValueType::STRING:
-			return *_string;
-		case dl::ValueType::ARRAY:
-			return "TODO this is array!";
+			return String::AddQuotes(*_string);
 		case dl::ValueType::VECTOR:
-			return "TODO this is vector!";
+		{
+			if (_vector->GetVector().empty())
+				return "{}";
+			std::string ret;
+			ret += '{';
+			for (auto& iter : _vector->GetVector())
+			{
+				ret += ' ';
+				ret += iter.GetString();
+				ret += ',';
+			}
+			ret.pop_back();
+			ret += " }";
+			return ret;
+		}
 		case dl::ValueType::MAP:
 			return "TODO this is map!";
 		case dl::ValueType::NONE:
@@ -145,6 +200,52 @@ namespace dl
 		}return "null";
 	}
 
+
+	json Value::GetJson() const
+	{
+		switch (_type)
+		{
+		case dl::ValueType::BOOL:
+			return ToBool();
+		case dl::ValueType::CHAR:
+			return ToChar();
+		case dl::ValueType::UCHAR:
+			return ToUChar();
+		case dl::ValueType::SHORT:
+			return ToShort();
+		case dl::ValueType::USHORT:
+			return ToUShort();
+		case dl::ValueType::INT:
+			return ToInt();
+		case dl::ValueType::UINT:
+			return ToUInt();
+		case dl::ValueType::INT64:
+			return ToInt64();
+		case dl::ValueType::UINT64:
+			return ToUInt64();
+		case dl::ValueType::FLOAT:
+			return ToFloat();
+		case dl::ValueType::DOUBLE:
+			return ToDouble();
+		case dl::ValueType::STRING:
+			return ToString();
+		case dl::ValueType::VECTOR:
+		{
+			json ret;
+			for (auto& iter : _vector->GetVector())
+				ret.push_back(iter.GetJson());
+			return ret;
+		}
+		case dl::ValueType::POINTER:
+		case dl::ValueType::STRUCT:
+		case dl::ValueType::MAP:
+		case dl::ValueType::NONE:
+		default:
+			break;
+		}
+		_log_cast_failed(_type);
+		return false;
+	}
 
 	void Value::_log_cast_failed(ValueType type) const
 	{

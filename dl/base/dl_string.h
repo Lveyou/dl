@@ -841,6 +841,15 @@ inline bool IsSub(std::string_view str, std::string_view str_sub)
 	return Sub::IsSub(str, str_sub);
 }
 
+inline bool IsBegin(std::string_view str, std::string_view str_sub)
+{
+	return Sub::IsBegin(str, str_sub);
+}
+inline std::string_view Range(std::string_view str, char a, char b)
+{
+	return Sub::Range(str, a, b);
+}
+
 }
 
 }

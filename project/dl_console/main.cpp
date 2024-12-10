@@ -70,7 +70,8 @@ int main()
 	JsonConfig config;
 	if (config.Load("json_config.json"))
 	{
-		File::SaveString(config.GenerateCode(), "D:/out.h");
+		File::SaveString(config.GenerateCode(), "D:/out.h"); 
+		File::SaveString(config.GenerateConfigUser(), "D:/out.json");
 	}
 
 	Engine::Release();

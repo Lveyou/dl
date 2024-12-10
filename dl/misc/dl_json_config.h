@@ -48,9 +48,15 @@ public:
 
 	/**
 	* @brief 生成C++代码
-	* @note
+	* @note	定义、用户配置读写代码
 	*/
 	std::string GenerateCode();
+
+	/**
+	* @brief 生成用户配置
+	* @note
+	*/
+	std::string GenerateConfigUser();
 
 private:
 	Value _root;
