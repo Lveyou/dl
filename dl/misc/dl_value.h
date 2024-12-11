@@ -93,7 +93,7 @@ namespace dl
 		ValueTable _member;
 	};
 
-	//! 结构体（由于为空时类型丢失，需要成类）
+	//! 变长数组（由于为空时类型丢失，需要成类）
 	class ValueVector
 	{
 	public:
@@ -124,7 +124,6 @@ namespace dl
 	// 任意类型
 	class Value
 	{
-		
 	private:
 		ValueType _type;
 		union
@@ -149,6 +148,24 @@ namespace dl
 	public:
 		Value() :_type{ ValueType::NONE }
 		{}
+		/*~Value()
+		{
+			switch (_type)
+			{
+			case dl::ValueType::STRING:
+				delete _string;
+				break;
+			case dl::ValueType::STRUCT:
+				break;
+			case dl::ValueType::VECTOR:
+				break;
+			case dl::ValueType::MAP:
+				break;
+			default:
+				break;
+			}
+		}*/
+		//Value(const Value& b);
 		Value(bool v) { _type = ValueType::BOOL; _bool = v; }
 		Value(char v) { _type = ValueType::CHAR; _char = v; }
 		Value(short v) { _type = ValueType::SHORT; _short = v; }
@@ -161,12 +178,17 @@ namespace dl
 		Value(float v) { _type = ValueType::FLOAT; _float = v; }
 		Value(double v) { _type = ValueType::DOUBLE; _double = v; }
 		Value(void* v) { _type = ValueType::POINTER; _pointer = v; }
+		Value(const char* str)
+		{
+			_type = ValueType::STRING;
+			_string = new std::string(str);
+		}
 		Value(const std::string& str)
 		{
 			_type = ValueType::STRING;
 			_string = new std::string(str);
 		}
-		Value(const std::string_view& str)
+		Value(std::string_view str)
 		{
 			_type = ValueType::STRING;
 			_string = new std::string(str);

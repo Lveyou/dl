@@ -144,6 +144,50 @@ namespace dl
 		return fmt::format("{}<{}>", Type2CppType(v0), Type2CppType(v1));
 	}
 
+	/*Value::Value(const Value& b)
+	{
+		switch (_type)
+		{
+		case dl::ValueType::NONE;
+			break;
+		case dl::ValueType::BOOL:
+			_bool =
+			break;
+		case dl::ValueType::CHAR:
+			break;
+		case dl::ValueType::UCHAR:
+			break;
+		case dl::ValueType::SHORT:
+			break;
+		case dl::ValueType::USHORT:
+			break;
+		case dl::ValueType::INT:
+			break;
+		case dl::ValueType::UINT:
+			break;
+		case dl::ValueType::INT64:
+			break;
+		case dl::ValueType::UINT64:
+			break;
+		case dl::ValueType::FLOAT:
+			break;
+		case dl::ValueType::DOUBLE:
+			break;
+		case dl::ValueType::POINTER:
+			break;
+		case dl::ValueType::STRUCT:
+			break;
+		case dl::ValueType::STRING:
+			break;
+		case dl::ValueType::VECTOR:
+			break;
+		case dl::ValueType::MAP:
+			break;
+		default:
+			break;
+		}
+	}*/
+
 	std::string Value::GetString() const
 	{
 		switch (_type)

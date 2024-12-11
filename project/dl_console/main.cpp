@@ -67,6 +67,9 @@ int main()
 
 	log_msg("{}", to_string(v));
 
+	Value v1 = "nnnnn";
+	log_msg("{}", v1.GetString());
+
 	JsonConfig config;
 	if (config.Load("json_config.json"))
 	{
