@@ -43,7 +43,7 @@
                 }
             }
         },
-        "imagePkg": {
+        "//imagePkg": {
             "name": "图片包",
             "desc": "",
             "type": "tagImagePkg",
@@ -80,15 +80,7 @@
             "desc": "预加载参数设置",
             "type": "tagPreload",
             "value": {
-                "disable_out": {
-                    "name": "任务传走地图限制",
-                    "desc": "做任务时，禁止传走的地图",
-                    "type": "vector<string>",
-                    "value": [
-                        "3"
-                    ]
-                },
-                "image_pkg": {
+                "//image_pkg": {
                     "name": "预加载图片",
                     "desc": "进游戏时就预加载的图片",
                     "type": "vector<tagImagePkg>",
@@ -97,6 +89,92 @@
                     ]
                 }
             }
-        }
+        },
+		"item_info": {
+            "name": "物品信息显示",
+            "desc": "物品悬停时显示的内容控制",
+            "type": "tagItemInfo",
+            "value": {
+                "suit": {
+                    "name": "是否显示套装",
+                    "desc": "是否显示套装",
+                    "type": "bool",
+                    "value": true
+                },
+				"suit_attr": {
+                    "name": "是否显示套装属性",
+                    "desc": "是否显示套装属性",
+                    "type": "bool",
+                    "value": true
+                },
+				"suit_attr_change": {
+                    "name": "套装属性显示优化",
+                    "desc": "套装属性显示优化",
+                    "type": "bool",
+                    "value": false
+                },
+				"source": {
+                    "name": "显示物品来源",
+                    "desc": "显示物品来源",
+                    "type": "bool",
+                    "value": false
+                },
+				"suit_row_num": {
+                    "name": "每行显示套装属性的数量",
+                    "desc": "每行显示套装属性的数量",
+                    "type": "int",
+                    "value": 1
+                },
+				"description": {
+                    "name": "物品底部额外描述",
+                    "desc": "物品底部额外描述",
+                    "type": "string",
+                    "value": ""
+                },
+				"level_enum": {
+                    "name": "物品阶数枚举值",
+                    "desc": "物品阶数枚举值",
+                    "type": "int",
+                    "value": -1
+                },
+				"first_show_condition": {
+                    "name": "使用条件优先显示",
+                    "desc": "使用条件优先显示",
+                    "type": "bool",
+                    "value": false
+                },
+				"first_show_condition": {
+                    "name": "使用条件优先显示",
+                    "desc": "使用条件优先显示",
+                    "type": "bool",
+                    "value": false
+                },
+				"show_daohun": {
+                    "name": "是否显示刀魂属性",
+                    "desc": "是否显示刀魂属性",
+                    "type": "bool",
+                    "value": false
+                }
+            }
+        },
+		"login": {
+            "name": "登录场景",
+            "desc": "登录场景内容控制",
+            "type": "tagLogin",
+            "value": {
+				"real_name": {
+                    "name": "是否开启实名认证",
+                    "desc": "是否开启实名认证",
+                    "type": "bool",
+                    "value": false
+                },
+				"url_register": {
+                    "name": "注册跳转地址",
+                    "desc": "注册跳转地址",
+                    "type": "string",
+                    "value": ""
+                }
+			}
+		}
     }
 }

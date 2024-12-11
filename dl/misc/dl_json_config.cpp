@@ -2,8 +2,7 @@
 
 namespace dl
 {
-
-	std::string JsonConfig::GenerateCode()
+	std::string JsonConfig::GenerateCode(const GenerateParam& param)
 	{
 		std::string str;
 		std::size_t tab_num = 0;// 当前tab数
@@ -17,16 +16,72 @@ namespace dl
 			for (std::size_t i = 0; i < tab_num; ++i)
 				str += '\t';
 			};
+		std::unordered_map<std::string, std::vector<std::string>> rw_data;
 
-		auto fn_struct = [&](auto&& fn_value, Value& v)->void {
+		// 生成读json代码
+		auto fn_read = [&]() {
+			tab();	str += "bool Load(json& j_root)";	endl();
+			tab();	str += "{";	endl();
+			++tab_num;
+
+			for (auto& iter : rw_data)
+			{
+				tab();	str += "{";	endl();
+				++tab_num;
+
+				tab();	str += fmt::format("json j;", iter.first);	endl();
+				tab();	str += fmt::format("Json::Get(j_root, \"{}\", j);", iter.first);	endl();
+				for (auto& iter1 : iter.second)
+				{
+					tab();	str += fmt::format("Json::Get(j, \"{1}\", {0}.{1});", iter.first, iter1);	endl();
+				}
+
+				--tab_num;
+				tab();	str += "}";	endl();
+			}
+
+			tab();	str += "return true;";	endl();
+			--tab_num;
+			tab();	str += "}";	endl();
+			};
+		// 生成写json代码
+		auto fn_write = [&]() {
+			tab();	str += "json Save()";	endl();
+			tab();	str += "{";	endl();
+			++tab_num;
+
+			tab();	str += "json j;";	endl();
+			for (auto& iter : rw_data)
+			{
+				tab();	str += "{";	endl();
+				++tab_num;
+
+				tab();	str += fmt::format("json& j_{} = j[{}];", iter.first, String::AddQuotes(iter.first));	endl();
+
+				for (auto& iter1 : iter.second)
+				{
+					tab();	str += fmt::format("j_{0}[\"{1}\"] = {0}.{1};", iter.first, iter1);	endl();
+				}
+
+
+				--tab_num;
+				tab();	str += "}";	endl();
+			}
+
+			tab();	str += "return j;";	endl();
+			--tab_num;
+			tab();	str += "}";	endl();
+			};
+
+		auto fn_struct = [&](auto&& fn_value, Value& v, std::vector<std::string>& vec)->void {
 			ValueStruct s = v.ToStruct();
 			for (auto& iter : s.GetMemberAll())
 			{
-				fn_value(fn_value, iter.second);
+				fn_value(fn_value, iter.second, vec);
 			}
 			};
 
-		auto fn_value = [&](auto&& fn_value, Value& v)->void {
+		auto fn_value = [&](auto&& fn_value, Value& v, std::vector<std::string>& vec)->void {
 			if (v.GetType() == ValueType::NONE)
 				return;
 			if (v.GetType() == ValueType::STRUCT)
@@ -49,7 +104,14 @@ namespace dl
 					tab();	str += "{";	endl();
 					++tab_num;
 
-					fn_struct(fn_value, s["value"]);
+					fn_struct(fn_value, s["value"], rw_data[s.GetName()]);
+					//
+					if (tab_num == 1)
+					{
+						fn_read();
+						fn_write();
+					}
+
 					--tab_num;
 					tab();	str += fmt::format("}}{};", s.GetName());	endl();
 				}
@@ -59,21 +121,78 @@ namespace dl
 					tab();	str += fmt::format("{} {} = {};//! {}{}{}",
 						Type2CppTypeEx(v_type, v_type_ex), s.GetName(), s["value"].GetString(),
 						str_name, str_div, str_desc);	endl();
+
+					vec.push_back(s.GetName());
 				}
 				else
 				{
 					tab();	str += fmt::format("{} {} = {};//! {}{}{}", 
 						Type2CppType(v_type), s.GetName(), s["value"].GetString(),
 						str_name, str_div, str_desc);	endl();
+
+					vec.push_back(s.GetName());
 				}
 			}
-			/*else
-			{
-				tab();	str += v.GetString();	endl();
-			}*/
 		};
 
-		fn_value(fn_value, _root);
+		// 标头
+		str = 
+fmt::format(R"(/**
+* @file		{0}
+* @brief	客户端自动生成配置代码
+*
+*
+* @version	1.0
+* @author	{1}
+* @date		24-12-11
+*
+* @note		自动生成的配置代码
+*/
+#pragma once
+
+#include <array>
+#include <vector>
+#include <string>
+#include <map>
+
+#include <json.hpp>
+using json = nlohmann::json;
+
+namespace Json
+{{
+/**
+* @brief 从json返回值，不存在则返回false
+*/
+template<typename T>
+bool Get(const json& j, const std::string& name, T& t)
+{{
+	auto iter = j.find(name);
+	if (iter == j.end())
+	{{
+		{2}(std::string("未加载到配置：") + name);
+		return false;
+	}}
+	try
+	{{
+		json v = *iter;
+		if (v.find("value") != v.end())
+			t = v["value"];
+		else
+			t = v;
+		return true;
+	}}
+	catch (nlohmann::detail::exception& e)
+	{{
+		{2}(std::string("配置取值失败：") + name + " " + e.what());
+	}}
+	return false;
+}}
+}}
+
+)", param._filename, param._author, param._logFunction);
+
+
+		fn_value(fn_value, _root, rw_data["root"]);
 		return str;
 	}
 
@@ -122,7 +241,7 @@ namespace dl
 					log_msg("构造 {}", s.GetName());
 					j_this["__name"] = str_name;
 					j_this["__desc"] = str_desc;
-					j_this["type"] = Type2CppType(v_type);
+					j_this["type"] = type;// Type2CppType(v_type);
 					j_this["value"] = s["value"].GetJson();
 				}
 			}
@@ -134,7 +253,6 @@ namespace dl
 
 	dl::Value JsonConfig::_parse_node(json& j, std::string_view var)
 	{
-
 		Node node;
 		node._var = var;
 
@@ -194,6 +312,8 @@ namespace dl
 				std::string str = j.dump(4);
 				for (auto& iter : j.items())
 				{
+					if(String::IsBegin(iter.key(), "//"))
+						continue;
 					Value v = _parse_node(iter.value(), iter.key());
 					s[iter.key()] = v;
 				}

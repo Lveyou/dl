@@ -20,6 +20,13 @@ namespace dl
 class JsonConfig
 {
 public:
+	struct GenerateParam
+	{
+		std::string _filename;
+		std::string _author;
+		std::string _logFunction;
+	};
+
 	struct Node
 	{
 		std::string _var;	// 变量名
@@ -50,7 +57,7 @@ public:
 	* @brief 生成C++代码
 	* @note	定义、用户配置读写代码
 	*/
-	std::string GenerateCode();
+	std::string GenerateCode(const GenerateParam& param);
 
 	/**
 	* @brief 生成用户配置

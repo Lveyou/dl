@@ -70,7 +70,12 @@ int main()
 	JsonConfig config;
 	if (config.Load("json_config.json"))
 	{
-		File::SaveString(config.GenerateCode(), "D:/out.h"); 
+		JsonConfig::GenerateParam param;
+		param._author = "lveyou";
+		param._filename = "MKConfigSetup.h";
+		param._logFunction = "MKJsonAutoLog";
+
+		File::SaveString(config.GenerateCode(param), "D:/out.h");
 		File::SaveString(config.GenerateConfigUser(), "D:/out.json");
 	}
 
