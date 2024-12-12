@@ -70,6 +70,11 @@ int main()
 	Value v1 = "nnnnn";
 	log_msg("{}", v1.GetString());
 
+	std::array<float, 2> xy{ 10,2 };
+
+	Value v2 = xy;
+	log_msg("{}", v2.GetString());
+
 	JsonConfig config;
 	if (config.Load("json_config.json"))
 	{

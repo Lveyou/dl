@@ -220,6 +220,7 @@ namespace dl
 			return "TODO this is struct!";
 		case dl::ValueType::STRING:
 			return String::AddQuotes(*_string);
+		case dl::ValueType::ARRAY:
 		case dl::ValueType::VECTOR:
 		{
 			if (_vector->GetVector().empty())

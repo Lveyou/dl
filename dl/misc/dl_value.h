@@ -39,12 +39,22 @@ namespace dl
 		POINTER,
 		STRUCT,
 		STRING,
+		ARRAY,
 		VECTOR,	// 为空时类型不确定
 		MAP,
 	};
 
 	ValueType String2ValueType(std::string_view str);
 	ValueType String2ValueTypeEx(std::string_view str);
+
+	template<typename T>
+	consteval ValueType ClassType2ValueType()
+	{
+		if constexpr (std::is_same<T, bool>::value)
+			return ValueType::BOOL;
+		else
+			return ValueType::STRUCT;
+	}
 
 
 	class Value;
@@ -202,6 +212,14 @@ namespace dl
 		{ 
 			_type = ValueType::STRUCT;
 			_struct = new ValueStruct(s);
+		}
+		template<typename T, size_t N>
+		Value(const std::array<T, N>& arr)
+		{
+			_type = ValueType::ARRAY;
+			_vector = new ValueVector(ClassType2ValueType<T>());
+			for (size_t i = 0; i < N; ++i)
+				_vector->GetVector().push_back(arr[i]);
 		}
 
 		ValueType GetType() { return _type; }
@@ -386,6 +404,20 @@ namespace dl
 				return NULL_VALUE_VECTOR;
 			}
 			return *_vector;
+		}
+		template<size_t N>
+		std::array<Value, N> ToArray() const
+		{
+			if (_type != ValueType::ARRAY
+				|| N != _vector->GetVector().size())
+			{
+				_log_cast_failed(ValueType::ARRAY);
+				return {};
+			}
+			std::array<Value, N> ret{};
+			for (size_t i = 0; i < N && i < _vector->GetVector().size(); ++i)
+				ret[i] = *(_vector[i]);
+			return ret;
 		}
 	private:
 		void _log_cast_failed(ValueType type) const;
