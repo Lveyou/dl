@@ -506,6 +506,12 @@ inline std::vector<std::string> Split(const std::string& str, char d)
 	split(str, d, ret);
 	return ret;
 }
+inline std::vector<std::string_view> Split(std::string_view str, char d)
+{
+	std::vector<std::string_view> ret;
+	split(str, d, ret);
+	return ret;
+}
 
 /**
 * @brief 分割字符串
@@ -513,6 +519,12 @@ inline std::vector<std::string> Split(const std::string& str, char d)
 inline std::vector<std::string> Split(const std::string& str, const std::string& d)
 {
 	std::vector<std::string> ret;
+	split_sub(str, d, ret);
+	return ret;
+}
+inline std::vector<std::string_view> Split(std::string_view str, std::string_view d)
+{
+	std::vector<std::string_view> ret;
 	split_sub(str, d, ret);
 	return ret;
 }

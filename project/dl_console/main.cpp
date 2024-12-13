@@ -84,7 +84,11 @@ int main()
 		param._logFunction = "MKJsonAutoLog";
 
 		File::SaveString(config.GenerateCode(param), "D:/out.h");
-		File::SaveString(config.GenerateConfigUser(), "D:/out.json");
+
+		std::unordered_map<std::string, std::string> map_type;
+		map_type["uchar"] = "palette";
+		map_type["vector<uchar>"] = "vector<palette>";
+		File::SaveString(config.GenerateConfigUser(map_type), "D:/out.json");
 	}
 
 	Engine::Release();

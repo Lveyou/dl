@@ -49,7 +49,7 @@ public:
 		if (j.is_null())
 			return false;
 
-		_root = _parse_node(j, "root");
+		_root = _parse_node(j, "__root");
 		return true;
 	}
 
@@ -61,9 +61,10 @@ public:
 
 	/**
 	* @brief 生成用户配置
+	* @param[in] map_type 类型替换
 	* @note
 	*/
-	std::string GenerateConfigUser();
+	std::string GenerateConfigUser(const std::unordered_map<std::string, std::string>& map_type = {});
 
 private:
 	Value _root;

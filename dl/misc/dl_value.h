@@ -39,13 +39,27 @@ namespace dl
 		POINTER,
 		STRUCT,
 		STRING,
-		ARRAY,
+		ARRAY,	// 底层为vector，表现为长度固定，有默认值
 		VECTOR,	// 为空时类型不确定
 		MAP,
 	};
 
+	struct ValueTypeInfo
+	{
+		ValueType _type0;
+		ValueType _type1;
+		size_t _length;
+		std::string _strType1;
+
+		ValueTypeInfo() :
+			_type0{ ValueType::NONE },
+			_type1{ ValueType::NONE },
+			_length{ 0 }
+		{}
+	};
+
 	ValueType String2ValueType(std::string_view str);
-	ValueType String2ValueTypeEx(std::string_view str);
+	ValueTypeInfo String2ValueTypeEx(std::string_view str);
 
 	template<typename T>
 	consteval ValueType ClassType2ValueType()
@@ -158,6 +172,7 @@ namespace dl
 	public:
 		Value() :_type{ ValueType::NONE }
 		{}
+		Value(ValueType type);
 		/*~Value()
 		{
 			switch (_type)
@@ -277,6 +292,8 @@ namespace dl
 			case dl::ValueType::STRUCT:
 				break;
 			case dl::ValueType::STRING:
+				break;
+			case dl::ValueType::ARRAY:
 				break;
 			case dl::ValueType::VECTOR:
 				break;
@@ -433,5 +450,5 @@ namespace dl
 
 	//! 类型转C++类型字符串
 	std::string_view Type2CppType(ValueType v);
-	std::string Type2CppTypeEx(ValueType v0, ValueType v1);
+	std::string Type2CppTypeEx(ValueType v0, ValueType v1, size_t length);
 }

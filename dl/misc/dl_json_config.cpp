@@ -30,10 +30,10 @@ namespace dl
 				++tab_num;
 
 				tab();	str += fmt::format("json j;", iter.first);	endl();
-				tab();	str += fmt::format("Json::Get(j_root, \"{}\", j);", iter.first);	endl();
+				tab();	str += fmt::format("Json::AutoGet(j_root, \"{}\", j);", iter.first);	endl();
 				for (auto& iter1 : iter.second)
 				{
-					tab();	str += fmt::format("Json::Get(j, \"{1}\", {0}.{1});", iter.first, iter1);	endl();
+					tab();	str += fmt::format("Json::AutoGet(j, \"{1}\", {0}.{1});", iter.first, iter1);	endl();
 				}
 
 				--tab_num;
@@ -108,6 +108,7 @@ namespace dl
 					//
 					if (tab_num == 1)
 					{
+						rw_data.erase("__root");
 						fn_read();
 						fn_write();
 					}
@@ -115,11 +116,12 @@ namespace dl
 					--tab_num;
 					tab();	str += fmt::format("}}{};", s.GetName());	endl();
 				}
-				else if(v_type == ValueType::VECTOR)
+				else if(v_type == ValueType::VECTOR
+					|| v_type == ValueType::ARRAY)
 				{
-					ValueType v_type_ex = String2ValueTypeEx(type);
+					ValueTypeInfo type_info = String2ValueTypeEx(type);
 					tab();	str += fmt::format("{} {} = {};//! {}{}{}",
-						Type2CppTypeEx(v_type, v_type_ex), s.GetName(), s["value"].GetString(),
+						Type2CppTypeEx(v_type, type_info._type1, type_info._length), s.GetName(), s["value"].GetString(),
 						str_name, str_div, str_desc);	endl();
 
 					vec.push_back(s.GetName());
@@ -164,7 +166,7 @@ namespace Json
 * @brief 从json返回值，不存在则返回false
 */
 template<typename T>
-bool Get(const json& j, const std::string& name, T& t)
+bool AutoGet(const json& j, const std::string& name, T& t)
 {{
 	auto iter = j.find(name);
 	if (iter == j.end())
@@ -176,9 +178,9 @@ bool Get(const json& j, const std::string& name, T& t)
 	{{
 		json v = *iter;
 		if (v.find("value") != v.end())
-			t = v["value"];
+			t = (v["value"]).get<T>();
 		else
-			t = v;
+			t = v.get<T>();
 		return true;
 	}}
 	catch (nlohmann::detail::exception& e)
@@ -192,12 +194,12 @@ bool Get(const json& j, const std::string& name, T& t)
 )", param._filename, param._author, param._logFunction);
 
 
-		fn_value(fn_value, _root, rw_data["root"]);
+		fn_value(fn_value, _root, rw_data["__root"]);
 		return str;
 	}
 
 
-	std::string JsonConfig::GenerateConfigUser()
+	std::string JsonConfig::GenerateConfigUser(const std::unordered_map<std::string, std::string>& map_type)
 	{
 		json j;
 		auto fn_struct = [&](auto&& fn_value, json& j_this, Value& v)->void {
@@ -215,6 +217,7 @@ bool Get(const json& j, const std::string& name, T& t)
 			{
 				ValueStruct s = v.ToStruct();
 				std::string type = s.GetMember("type").ToString();
+
 				ValueType v_type = String2ValueType(type);
 				if (v_type == ValueType::NONE)
 				{
@@ -226,7 +229,7 @@ bool Get(const json& j, const std::string& name, T& t)
 					std::string str_desc = s["desc"].ToString();
 
 					json& j_this = j_parent[s.GetName()];
-					log_msg("构造 {}", s.GetName());
+					//log_msg("构造 {}", s.GetName());
 					j_this["__name"] = str_name;
 					j_this["__desc"] = str_desc;
 
@@ -238,17 +241,27 @@ bool Get(const json& j, const std::string& name, T& t)
 					std::string str_desc = s["desc"].ToString();
 
 					json& j_this = j_parent[s.GetName()];
-					log_msg("构造 {}", s.GetName());
+					//log_msg("构造 {}", s.GetName());
 					j_this["__name"] = str_name;
 					j_this["__desc"] = str_desc;
-					j_this["type"] = type;// Type2CppType(v_type);
+
+
+					// 类型替换
+					std::string out_type;
+					auto iter_type = map_type.find(type);
+					if (iter_type == map_type.end())
+						out_type = type;
+					else
+						out_type = iter_type->second;
+
+					j_this["type"] = out_type;// Type2CppType(v_type);
 					j_this["value"] = s["value"].GetJson();
 				}
 			}
 			};
 
 		fn_value(fn_value, j, _root);
-		return j["root"].dump(4);
+		return j["__root"].dump(4);
 	}
 
 	dl::Value JsonConfig::_parse_node(json& j, std::string_view var)
@@ -322,13 +335,35 @@ bool Get(const json& j, const std::string& name, T& t)
 			break;
 			case dl::ValueType::STRING:
 				return j.get<std::string>();
-			case dl::ValueType::VECTOR:
+			case dl::ValueType::ARRAY:
 			{
-				ValueType type_ex = String2ValueTypeEx(type);
-				ValueVector vec{ type_ex };
+				ValueTypeInfo type_info = String2ValueTypeEx(type);
+				ValueVector vec{ type_info._type1 };
+
+				size_t i = 0;
 				for (auto& iter : j.items())
 				{
-					Value v = _parse_value(iter.value(), String::Range(type, '<', '>'));
+					Value v = _parse_value(iter.value(), type_info._strType1);
+					vec.PushBack(v);
+					++i;
+					if (i >= type_info._length)
+						break;
+				}
+				for (; i < type_info._length; ++i)
+				{
+					Value v{ type_info._type1};
+					vec.PushBack(v);
+				}
+
+				return vec;
+			}
+			case dl::ValueType::VECTOR:
+			{
+				ValueTypeInfo type_info = String2ValueTypeEx(type);
+				ValueVector vec{ type_info._type1 };
+				for (auto& iter : j.items())
+				{
+					Value v = _parse_value(iter.value(), type_info._strType1);
 					vec.PushBack(v);
 				}
 				return vec;

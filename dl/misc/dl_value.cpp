@@ -33,6 +33,8 @@ namespace dl
 			return ValueType::POINTER;
 		else if (str == "string")
 			return ValueType::STRING;
+		else if (String::IsBegin(str, "array<"))
+			return ValueType::ARRAY;
 		else if (String::IsBegin(str, "vector<"))
 			return ValueType::VECTOR;
 		else
@@ -40,10 +42,29 @@ namespace dl
 	}
 
 
-	dl::ValueType String2ValueTypeEx(std::string_view str)
+	ValueTypeInfo String2ValueTypeEx(std::string_view str)
 	{
-		std::string_view s1 = String::Range(str, '<', '>');
-		return String2ValueType(s1);
+		ValueTypeInfo ret;
+		std::vector<std::string_view> vec = String::Split(str, '<');
+		if (vec.size() < 2)
+			return ret;
+		// 记录主类型
+		ret._type0 = String2ValueType(vec[0]);
+		if (vec[1].empty() || vec[1].back() != '>')
+			return ret;
+		vec[1] = vec[1].substr(0, vec[1].size() - 1);
+
+		std::vector<std::string_view> vec1 = String::Split(vec[1], ',');
+		if (vec1.size() > 0)
+		{
+			ret._strType1 = vec1[0];
+			ret._type1 = String2ValueType(vec1[0]);
+		}
+		if (vec1.size() > 1)
+		{
+			ret._length = std::atoi(vec1[1].data());
+		}
+		return ret;
 	}
 
 	std::string to_string(const Value& v)
@@ -85,6 +106,8 @@ namespace dl
 			return "struct";
 		case dl::ValueType::STRING:
 			return "string";
+		case dl::ValueType::ARRAY:
+			return "array";
 		case dl::ValueType::VECTOR:
 			return "vector";
 		case dl::ValueType::MAP:
@@ -129,6 +152,8 @@ namespace dl
 			return "struct";
 		case dl::ValueType::STRING:
 			return "std::string";
+		case dl::ValueType::ARRAY:
+			return "std::array";
 		case dl::ValueType::VECTOR:
 			return "std::vector";
 		case dl::ValueType::MAP:
@@ -139,9 +164,51 @@ namespace dl
 		return "void";
 	}
 
-	std::string Type2CppTypeEx(ValueType v0, ValueType v1)
+	std::string Type2CppTypeEx(ValueType v0, ValueType v1, size_t length)
 	{
-		return fmt::format("{}<{}>", Type2CppType(v0), Type2CppType(v1));
+		if(length == 0)
+			return fmt::format("{}<{}>", Type2CppType(v0), Type2CppType(v1));
+		else
+			return fmt::format("{}<{}, {}>", Type2CppType(v0), Type2CppType(v1), length);
+	}
+
+	Value::Value(ValueType type) :_type{ type }
+	{
+		switch (_type)
+		{
+		case dl::ValueType::BOOL:
+		case dl::ValueType::CHAR:
+		case dl::ValueType::UCHAR:
+		case dl::ValueType::SHORT:
+		case dl::ValueType::USHORT:
+		case dl::ValueType::INT:
+		case dl::ValueType::UINT:
+		case dl::ValueType::INT64:
+		case dl::ValueType::UINT64:
+		case dl::ValueType::FLOAT:
+		case dl::ValueType::DOUBLE:
+		case dl::ValueType::POINTER:
+			_i64 = 0;
+			break;
+		case dl::ValueType::STRUCT:
+			*this = new ValueStruct(NULL_VALUE_STRUCT);
+			break;
+		case dl::ValueType::STRING:
+			*this = new std::string("");
+			break;
+		case dl::ValueType::ARRAY:
+			*this = new ValueVector(NULL_VALUE_VECTOR);
+			break;
+		case dl::ValueType::VECTOR:
+			*this = new ValueVector(NULL_VALUE_VECTOR);
+			break;
+		case dl::ValueType::MAP:
+			break;
+		case dl::ValueType::NONE:
+			break;
+		default:
+			break;
+		}
 	}
 
 	/*Value::Value(const Value& b)
@@ -211,7 +278,12 @@ namespace dl
 		case dl::ValueType::UINT64:
 			return std::to_string(_uint64);
 		case dl::ValueType::FLOAT:
-			return std::to_string(_float);
+		{
+			std::string ret = fmt::format("{:g}", _float);
+			if (Any::Equal(ret, '.'))
+				ret += 'f';
+			return ret;
+		}
 		case dl::ValueType::DOUBLE:
 			return std::to_string(_double);
 		case dl::ValueType::POINTER:
@@ -274,9 +346,16 @@ namespace dl
 			return ToDouble();
 		case dl::ValueType::STRING:
 			return ToString();
+		case dl::ValueType::ARRAY:
+		{
+			json ret = json::array();
+			for (auto& iter : _vector->GetVector())
+				ret.push_back(iter.GetJson());
+			return ret;
+		}
 		case dl::ValueType::VECTOR:
 		{
-			json ret;
+			json ret = json::array();
 			for (auto& iter : _vector->GetVector())
 				ret.push_back(iter.GetJson());
 			return ret;
