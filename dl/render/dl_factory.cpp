@@ -870,7 +870,8 @@ bool FactoryImp::_reg_image(Image* image_src, unsigned border, size_t& id_tex, s
 
 void Factory::_save_cache()
 {
-	_imp->_modelCache.Save(GetPathBinary3D() + NAME_CACHE_MODEL);
+	if(!_imp->_modelCache.Empty())
+		_imp->_modelCache.Save(GetPathBinary3D() + NAME_CACHE_MODEL);
 }
 
 void Factory::_load_sprite()

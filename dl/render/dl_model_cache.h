@@ -95,6 +95,7 @@ public:
 
 		s.Save(path_name);
 	}
+	bool Empty() { return _allModel.empty(); }
 private:
 	//所有模型 文件名 -> node
 	std::unordered_map<std::string, Node> _allModel;

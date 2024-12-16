@@ -114,7 +114,14 @@ namespace dl
 					}
 
 					--tab_num;
-					tab();	str += fmt::format("}}{};", s.GetName());	endl();
+					if (tab_num != 0)
+					{
+						tab();	str += fmt::format("}}{};", s.GetName());	endl();
+					}
+					else
+					{
+						tab();	str += "};";	endl();
+					}
 				}
 				else if(v_type == ValueType::VECTOR
 					|| v_type == ValueType::ARRAY)
