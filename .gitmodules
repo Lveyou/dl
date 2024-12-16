@@ -7,3 +7,6 @@
 [submodule "project/dl_chess"]
 	path = project/dl_chess
 	url = https://gitee.com/lveyou/dl_chess.git
+[submodule "project/dl_config"]
+	path = project/dl_config
+	url = https://gitee.com/lveyou/dl_config
