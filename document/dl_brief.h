@@ -9,45 +9,43 @@
 */
 
 /**
-* @brief 基本原则 
+* @brief 为什么使用标准库？
 * 为开源世界和C++标准做贡献，所以使用标准库。
 */
 
 /**
-* @brief TODO 标准库import错误
-* array、string、stream、numric、sourec_location
+* @brief 为什么不使用C++20模块
+* 我尝试过模块，但编译期支持始终不完善，之好延后
 */
 
 /**
-* @brief 各系统的全局变量接口使用指针，以便控制生命周期
+* @brief 各系统的全局变量接口使用指针，以便控制生命周期，且不占用全局空间
 */
 
 /**
 * @brief	命名风格
-* 全局函数使用小写加下划线命名，例如 calc_n
-* 非泛用型的全局函数只开头小写，例如 createQuad
-* 除了dnd命令空间的全局函数都大写开头，例如Math::SetSeed
-* 宏由于没有名字空间，所以必须dnd开头防止冲突
+* ?? 全局函数使用小写加下划线命名，例如 calc_n
+* ?? 非泛用型的全局函数只开头小写，例如 createQuad
+* 除了dl命令空间的全局函数都大写开头，例如Math::SetSeed
+* 宏由于没有命令空间，所以必须dl开头防止冲突
 * 不需要别处的资源的初始化叫init，而使用别处资源的初始化叫load
-* 缩写之后的单词，当单独存在时可以全部大写。而与其他单词连接时，在末尾时可以大写。其余情况只有首字母大写
-* 例如ID、GetID、IdToName（灵活命名，非强制要求）
+* 缩写只有首字母大写（命名空间除外）
 * Add的含义是添加一个已有对象，而不是创建
-* 除了dnd命名空间，其他都首字母大小，例如dnd::Math，缩写除外比如dnd::UI
+* 除了dl命名空间，其他都首字母大小，例如dnd::Math，缩写除外比如dnd::UI
 * 优先使用枚举类，如果只使用枚举，则使用Struct包含，枚举统一取名为Var（参见LogicType的实现）
 * 冒号（:）作为特殊对象的命令，例如默认精灵、默认音效
 * 对于多个元素，不使用单复数，而是加mul修饰。例如 _mulSpr，它可以是数组，也可以是链表。
 * 加减乘除如下：Addition(add)、Subtraction(sub)、multiplication(mul)、division(div)
-* 求和、求积：sum、product
+* 求和、求积：sum、??
 * func为回调函数，fn为局部lambda函数
 * small <-> large
 */
 
 /**
 * @brief	对象创建与释放
-* 禁止在栈上创建的，通过静态工厂函数Create创建，用户通过delete手动释放资源
 * 特殊物件通过g_factory创建
 * 用户层面，一般情况不出现new关键字
-* 资源名称：由于/需要创建文件，所以使用.为替换/。
+* 资源名称：由于/不能作为文件名，故使用.替换/。
 */
 
 /**
@@ -60,16 +58,16 @@
 /**
 * @brief	常用成员函数命名
 * Refresh代表刷新、Set代表设置。前者含义带有不保存数据。
-* Update为时间片逻辑、Render代表绘制、Run代表前二者合一。
-* Init代表初始化、Load代表加载、Create代表创建一般用于静态函数创建对象。
-* Reset代表重置、Delete代表删除、Clear代表清除、Release代表按钮释放尽量不作其他用途（现在Click用于按钮按下）。
+* Update为时间片逻辑、Render代表绘制、Run代表前二者合一（一般不使用Run）。
+* Init代表初始化、Load代表加载、Create代表创建，一般用于静态函数创建对象。
+* Reset代表重置、Delete代表删除、Clear代表清除、Release代表释放（Delete更表示不可逆的）、Click用于按钮按下）。
 * Clone代表复制，Copy代表复制。前者为新建元素，后者为已有元素复制另外一个元素属性。
 * GetBuffer返回byte流，GetData返回实际类型指针。
 * 
 */
 
 /**
-* @brief	越界时IsOutRange返回真，CheckRange返回假。不过有些代码还没统一命名。
+* @brief	越界时IsOutRange返回真，CheckRange返回假。
 */
 
 /**
@@ -88,13 +86,13 @@
 
 /**
 * @brief	右值引用
-* 右值引用一般用于移动语义，所以“const T&& a”没有实用意义。
+* 右值引用一般用于移动语义，默认不使用移动语义，性能瓶颈再作优化，所以“const T&& a”没有实用意义。
 */
 
 /**
 * @brief	关于文件
-* 由于大部分库都是用C语言的FILE文件句柄，所以我们也用好了，但优先使用文件流。
-* 统一使用UTF-8-BOM编码，因为vs19代码的编码必须是带BOM的
+* 优先使用fstream，由于大部分库都是用C语言的FILE文件句柄，故作兼容。
+* 接口统一使用UTF-8编码，代码内容与代码文件皆使用utf8
 */
 
 /**
@@ -105,9 +103,8 @@
 
 /**
 * @brief	应该优先使用以下基础类型
-* real、natural、zahlen
-* order应该使用float
-* 字节流使用byte
+* int、unsigned、float
+* 字节流使用std::byte
 */
 
 /**
@@ -133,9 +130,9 @@ Jiger:{如果值中有双引号，使用一对双引号来表示原来的一个�
 
 /**
 * @brief	基础定义与算法分类
-* DNDType.h			类型定义、类型转换
-* DNDAlgorithm.h	与类型无关的算法，操作容器的算法
-* DNDMath.h			数学相关、需要输出日志
+* dl_type.h			类型定义、类型转换
+* dl_algorithm.h	与类型无关的算法，操作容器的算法
+* dl_math.h			数学相关、需要输出日志
 */
 
 /**
@@ -167,14 +164,14 @@ int this_is_doxygen_test() {}
 
 
 
-/*! \mainpage DND库
+/*! \mainpage dl库
  *
  * \section intro_sec 介绍
  *
  * 基于C++20、vulkan的工具库。
- * by略游 更新于2022-10-14
+ * by略游 更新于2024-12-23
  *
- * 链接：https://gitee.com/lveyou/dnd
+ * 链接：https://gitee.com/lveyou/dl
  *
  * @image html framework.png "架构图"
  */

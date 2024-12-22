@@ -149,7 +149,10 @@ namespace dl
 	class Value
 	{
 	private:
+		using SharedVector = std::shared_ptr<ValueVector>;
+		using SharedStruct = std::shared_ptr<ValueStruct>;
 		ValueType _type;
+		uint32_t _pad;
 		union
 		{
 			bool _bool;
@@ -166,14 +169,14 @@ namespace dl
 			void* _pointer;
 
 			std::string* _string;
-			ValueVector* _vector;
-			ValueStruct* _struct;
+			SharedVector* _vector;
+			SharedStruct* _struct;
 		};
 	public:
 		Value() :_type{ ValueType::NONE }
 		{}
 		Value(ValueType type);
-		/*~Value()
+		~Value()
 		{
 			switch (_type)
 			{
@@ -181,15 +184,19 @@ namespace dl
 				delete _string;
 				break;
 			case dl::ValueType::STRUCT:
+				delete _struct;
 				break;
 			case dl::ValueType::VECTOR:
+			case dl::ValueType::ARRAY:
+				delete _vector;
 				break;
 			case dl::ValueType::MAP:
+				
 				break;
 			default:
 				break;
 			}
-		}*/
+		}
 		//Value(const Value& b);
 		Value(bool v) { _type = ValueType::BOOL; _bool = v; }
 		Value(char v) { _type = ValueType::CHAR; _char = v; }
@@ -221,20 +228,22 @@ namespace dl
 		Value(const ValueVector& vec)
 		{
 			_type = ValueType::VECTOR;
-			_vector = new ValueVector(vec);
+			_vector = new SharedVector(std::make_shared<ValueVector>(vec));
 		}
 		Value(const ValueStruct& s)
 		{ 
 			_type = ValueType::STRUCT;
-			_struct = new ValueStruct(s);
+			_struct = new SharedStruct(std::make_shared<ValueStruct>(s));
 		}
 		template<typename T, size_t N>
 		Value(const std::array<T, N>& arr)
 		{
 			_type = ValueType::ARRAY;
-			_vector = new ValueVector(ClassType2ValueType<T>());
+			_vector = new SharedVector(std::make_shared<ValueVector>(
+					ClassType2ValueType<T>()));
+
 			for (size_t i = 0; i < N; ++i)
-				_vector->GetVector().push_back(arr[i]);
+				(*_vector)->GetVector().push_back(arr[i]);
 		}
 
 		ValueType GetType() { return _type; }
@@ -411,7 +420,7 @@ namespace dl
 				_log_cast_failed(ValueType::STRUCT);
 				return NULL_VALUE_STRUCT;
 			}
-			return *_struct;
+			return **_struct;
 		}
 		ValueVector ToVector() const
 		{
@@ -420,19 +429,19 @@ namespace dl
 				_log_cast_failed(ValueType::VECTOR);
 				return NULL_VALUE_VECTOR;
 			}
-			return *_vector;
+			return **_vector;
 		}
 		template<size_t N>
 		std::array<Value, N> ToArray() const
 		{
 			if (_type != ValueType::ARRAY
-				|| N != _vector->GetVector().size())
+				|| N != (*_vector)->GetVector().size())
 			{
 				_log_cast_failed(ValueType::ARRAY);
 				return {};
 			}
 			std::array<Value, N> ret{};
-			for (size_t i = 0; i < N && i < _vector->GetVector().size(); ++i)
+			for (size_t i = 0; i < N && i < (*_vector)->GetVector().size(); ++i)
 				ret[i] = *(_vector[i]);
 			return ret;
 		}

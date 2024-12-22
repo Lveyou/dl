@@ -75,6 +75,9 @@ int main()
 	Value v2 = xy;
 	log_msg("{}", v2.GetString());
 
+	g_lua = new LuaScript;
+	delete g_lua;
+
 	Engine::Release();
 	return 0;
 }

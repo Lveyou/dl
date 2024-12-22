@@ -160,6 +160,7 @@ public:
 
 	// 提前初始化，以便使用glfw的一些接口，例如显示器相关
 	void _init_glfw();
+	void _delete_glfw();
 private:
 	SystemImp* _imp;
 	Func _funcInit;

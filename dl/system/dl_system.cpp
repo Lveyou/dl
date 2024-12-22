@@ -225,7 +225,6 @@ void System::Start(const ParamWindow& param)
 	g_vk->Release();
 	delete g_vk;
 	glfwDestroyWindow(_imp->_window);
-	glfwTerminate();
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 	timeEndPeriod(1);
 #endif
@@ -389,6 +388,11 @@ void System::_init_glfw()
 	_imp->_monitor = glfwGetPrimaryMonitor();
 	log_msg("当前显示器：{}", glfwGetMonitorName(_imp->_monitor));
 #endif
+}
+
+void System::_delete_glfw()
+{
+	glfwTerminate();
 }
 
 const RenderInfo2D& System::GetRenderInfo2D()

@@ -122,6 +122,8 @@ message("------------------iconv 文本编码转换库-----------")
 endif()
 message("------------------angelscript 脚本语言库-----------")
 add_subdirectory ("third/angelscript/angelscript/projects/cmake")
+message("------------------lua 脚本语言库-----------")
+add_subdirectory ("third/lua")
 
 message("------------------其余库以其他形式链接----------")
 message("------------------nlohmann-json json库---------")
