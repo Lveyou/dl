@@ -130,6 +130,7 @@ void Engine::Release()
 	delete g_ui;
 	delete g_factory;//先于delete g_vk
 	delete g_input;
+	g_system->_delete_glfw();
 	delete g_system;
 #endif
 	delete g_physics;

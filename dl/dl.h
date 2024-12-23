@@ -38,6 +38,7 @@
 #include <script/dl_script.h>
 #include <script/dl_script_test.h>
 #include <script/dl_as.h>
+#include <script/dl_lua.h>
 
 #include <dl_ui.h>
 

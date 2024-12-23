@@ -295,11 +295,11 @@ namespace dl
 		case dl::ValueType::ARRAY:
 		case dl::ValueType::VECTOR:
 		{
-			if (_vector->GetVector().empty())
+			if ((*_vector)->GetVector().empty())
 				return "{}";
 			std::string ret;
 			ret += '{';
-			for (auto& iter : _vector->GetVector())
+			for (auto& iter : (*_vector)->GetVector())
 			{
 				ret += ' ';
 				ret += iter.GetString();
@@ -349,14 +349,14 @@ namespace dl
 		case dl::ValueType::ARRAY:
 		{
 			json ret = json::array();
-			for (auto& iter : _vector->GetVector())
+			for (auto& iter : (*_vector)->GetVector())
 				ret.push_back(iter.GetJson());
 			return ret;
 		}
 		case dl::ValueType::VECTOR:
 		{
 			json ret = json::array();
-			for (auto& iter : _vector->GetVector())
+			for (auto& iter : (*_vector)->GetVector())
 				ret.push_back(iter.GetJson());
 			return ret;
 		}
