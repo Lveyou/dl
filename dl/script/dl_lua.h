@@ -15,18 +15,20 @@
 #include <string>
 #include <unordered_map>
 
-#include <angelscript.h>
-
 #include "dl_io.h"
 
+struct lua_State;
 namespace dl
 {
 class LuaScript
 {
 public:
-	LuaScript() {}
-	~LuaScript() {}
+	LuaScript();
+	~LuaScript();
+
+	bool DoFile(std::string_view path_name);
 private:
+	lua_State* L;
 };
 
 extern LuaScript* g_lua;

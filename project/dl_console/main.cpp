@@ -76,6 +76,7 @@ int main()
 	log_msg("{}", v2.GetString());
 
 	g_lua = new LuaScript;
+	g_lua->DoFile("main.lua");
 	delete g_lua;
 
 	Engine::Release();
