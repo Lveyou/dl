@@ -161,6 +161,9 @@ public:
 	// 提前初始化，以便使用glfw的一些接口，例如显示器相关
 	void _init_glfw();
 	void _delete_glfw();
+
+	//--------------------------lua----------------------------
+	void lua_SetFuncUpdate(std::string_view str);
 private:
 	SystemImp* _imp;
 	Func _funcInit;
@@ -172,6 +175,11 @@ private:
 	void* _nativeWindow;
 
 	std::vector<std::string> _vecDropFile;
+
+	struct
+	{
+		std::string _funcUpdate;
+	}_lua;
 };
 extern System* g_system;
 }

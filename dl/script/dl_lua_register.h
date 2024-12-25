@@ -14,7 +14,8 @@
 struct lua_State;
 namespace dl
 {
-
 	void lua_register_base(lua_State* L);
+	void lua_register_system(lua_State* L);
+	void lua_register_gfx(lua_State* L);
 
 }

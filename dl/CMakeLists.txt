@@ -160,6 +160,8 @@ include_directories(${CMAKE_SOURCE_DIR}/third/angelscript/add_on)
 target_link_libraries(${PROJECT_NAME} PRIVATE angelscript)
 # lua
 target_link_libraries(${PROJECT_NAME} PRIVATE lua)
+# lua bridge
+target_link_libraries(${PROJECT_NAME} PRIVATE LuaBridge)
 
 # curl
 if (NOT DL_DISABLE_CURL)
@@ -227,8 +229,6 @@ include_directories(${CMAKE_SOURCE_DIR}/third/sqlite)
 include_directories(${CMAKE_SOURCE_DIR}/third/tinyobjloader)
 # tinygltf
 include_directories(${CMAKE_SOURCE_DIR}/third/tinygltf)
-# luaaa
-include_directories(${CMAKE_SOURCE_DIR}/third/luaaa)
 
 if (CMAKE_SYSTEM_NAME MATCHES "Android")
 	find_library(log-lib log)

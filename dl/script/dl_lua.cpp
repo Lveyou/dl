@@ -15,6 +15,8 @@ namespace dl
 		luaL_openlibs(L);
 
 		lua_register_base(L);
+		lua_register_system(L);
+		lua_register_gfx(L);
 	}
 
 	LuaScript::~LuaScript()

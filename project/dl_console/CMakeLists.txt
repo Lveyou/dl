@@ -42,9 +42,10 @@ include_directories(${CMAKE_SOURCE_DIR}/third/tinyxml2)
 include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)
 # angelscript
 include_directories(${CMAKE_SOURCE_DIR}/third/angelscript/angelscript/include)
-# luaaa
-include_directories(${CMAKE_SOURCE_DIR}/third/luaaa)
-
+# lua
+include_directories(${CMAKE_SOURCE_DIR}/third/lua)
+# lua bridge
+include_directories(${CMAKE_SOURCE_DIR}/third/LuaBridge3/Source)
 # vld资源文件夹
 if(CMAKE_CL_64)
     set(DL_PATH_VLD ${CMAKE_SOURCE_DIR}/third/vld/bin/Win64)

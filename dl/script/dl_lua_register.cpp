@@ -1,27 +1,47 @@
 #include "dl_lua_register.h"
 
-#include <luaaa.hpp>
-
 #include "dl_io.h"
+#include "render/dl_graphics.h"
+#include "system/dl_system.h"
+#include "script/dl_lua.h"
 
 namespace dl
 {
-	void lua_log(const std::string& str)
+	void lua_log(std::string_view str)
 	{
 		log(str);
 	}
 
+
 	void lua_register_base(lua_State* L)
 	{
-		/*luaaa::LuaClass<std::string_view> class_string_view(L, "string_view");
-		class_string_view.ctor<const std::string&>();*/
-		/*luaaa::LuaClass< Lua_dl> lua_dl(L, "dl");
-		lua_dl.ctor();
-		lua_dl.def("gfx", g_gfx);
-		lua_dl.fun("log", log);*/
+		luabridge::getGlobalNamespace(L).
+			addFunction("log", lua_log);
+	}
 
-		luaaa::LuaModule m{ L, "dl" };
-		m.fun("log", lua_log);
+	void lua_register_system(lua_State* L)
+	{
+		luabridge::getGlobalNamespace(L)
+			.beginClass<ParamWindow>("ParamWindow")
+			.addConstructor<void (*)()>() // 忽略这个构造会出错……
+			.addProperty("title", &ParamWindow::_strTitle)
+			.endClass();
+
+		luabridge::getGlobalNamespace(L)
+			.beginClass<System>("System")
+			.addFunction("SetFuncRun", &System::lua_SetFuncUpdate)
+			.addFunction("Start", (void(System::*)(const ParamWindow&)) & System::Start)
+			.endClass();
+
+		luabridge::push(L, g_system);
+		lua_setglobal(L, "system");
+
+	}
+
+	void lua_register_gfx(lua_State* L)
+	{
+		/*luaaa::LuaClass<Graphics> c{ L, "gfx"};
+		c.fun("Rectangle2D", &Graphics::Rectangle2D);*/
 	}
 
 }

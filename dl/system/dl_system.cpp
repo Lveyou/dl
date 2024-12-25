@@ -26,6 +26,7 @@
 #include "ui/dl_ui_manager.h"
 #include "system/dl_audio.h"
 #include "ui/dl_ui_scene.h"
+#include "script/dl_lua.h"
 
 namespace dl
 {
@@ -207,6 +208,10 @@ void System::Start(const ParamWindow& param)
 		g_vk->GfxLock();
 		g_scene->_update();
 		if (_funcRun) _funcRun();//帧函数
+		if (!_lua._funcUpdate.empty())
+		{
+			g_lua->ExcuteFunction(_lua._funcUpdate);
+		}
 		g_vk->GfxUnlock();
 
 		g_ui->_render();
@@ -393,6 +398,11 @@ void System::_init_glfw()
 void System::_delete_glfw()
 {
 	glfwTerminate();
+}
+
+void System::lua_SetFuncUpdate(std::string_view str)
+{
+	_lua._funcUpdate = str;
 }
 
 const RenderInfo2D& System::GetRenderInfo2D()

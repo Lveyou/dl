@@ -9,11 +9,17 @@
 *
 * @note		例如 res/script/、as、mod
 *			在 res/script/ui/main.as的脚本，模块名为 mod:ui/main
+* 
+*			直接暴露lua与luabridge
 */
 #pragma once
 
 #include <string>
 #include <unordered_map>
+
+#define LUA_USE_APICHECK
+#include <lua.hpp>
+#include <LuaBridge/LuaBridge.h>
 
 #include "dl_io.h"
 
@@ -26,9 +32,44 @@ public:
 	LuaScript();
 	~LuaScript();
 
+	struct Env
+	{
+		//std::string _funcUpdate;
+	};
+
 	bool DoFile(std::string_view path_name);
+
+	bool ExcuteFunction(std::string_view name)
+	{
+		luabridge::LuaRef v = luabridge::getGlobal(L, name.data());
+		luabridge::LuaResult ret = v();
+		if (ret.hasFailed())
+		{
+			log_warn("{}", ret.errorMessage());
+			return false;
+		}
+		// todo ret
+		return true;
+	}
+	template <typename T, typename ...Args>
+	bool ExcuteFunction(std::string_view name, Args&&... args)
+	{
+		luabridge::LuaRef v = luabridge::getGlobal(L, name.data());
+		luabridge::LuaResult ret = v(args);
+		if (ret.hasFailed())
+		{
+			log_warn("{}", ret.errorMessage());
+			return false;
+		}
+		// todo ret
+		return true;
+	}
+
+	Env& GetEnv() { return _env; }
+	lua_State* GetL() { return L; }
 private:
 	lua_State* L;
+	Env _env;
 };
 
 extern LuaScript* g_lua;
