@@ -2,6 +2,9 @@
 
 #define LUA_USE_APICHECK
 #include <lua.hpp>
+
+#include "dl_lua_register.h"
+
 namespace dl
 {
 	LuaScript* g_lua;
@@ -10,6 +13,8 @@ namespace dl
 	{
 		L = luaL_newstate();
 		luaL_openlibs(L);
+
+		lua_register_base(L);
 	}
 
 	LuaScript::~LuaScript()
@@ -22,7 +27,7 @@ namespace dl
 		int ret = luaL_dofile(L, path_name.data());
 		if (ret)
 		{
-			log_err("lua do file失败！{}", path_name);
+			log_err("lua 执行失败：[{}]：{}", path_name, lua_tostring(L, -1));
 			return false;
 		}
 		return true;

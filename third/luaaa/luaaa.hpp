@@ -797,7 +797,7 @@ namespace LUAAA_NS
     template<typename TRET, typename FTYPE, typename ...ARGS, std::size_t... Ns>
     TRET LuaInvokeImpl(lua_State* state, void* calleePtr, size_t skip, indices<Ns...>)
     {
-        return (*(FTYPE*)(calleePtr))(LuaStack<ARGS>::get(state, Ns + 1 + skip)...);
+        return (*(FTYPE*)(calleePtr))(LuaStack<ARGS>::get(state, (int)(Ns + 1 + skip))...);
     }
 
     template<typename TRET, typename FTYPE, typename ...ARGS>

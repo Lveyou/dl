@@ -227,6 +227,8 @@ include_directories(${CMAKE_SOURCE_DIR}/third/sqlite)
 include_directories(${CMAKE_SOURCE_DIR}/third/tinyobjloader)
 # tinygltf
 include_directories(${CMAKE_SOURCE_DIR}/third/tinygltf)
+# luaaa
+include_directories(${CMAKE_SOURCE_DIR}/third/luaaa)
 
 if (CMAKE_SYSTEM_NAME MATCHES "Android")
 	find_library(log-lib log)
