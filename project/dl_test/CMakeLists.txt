@@ -50,9 +50,8 @@ include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)
 # angelscript
 include_directories(${CMAKE_SOURCE_DIR}/third/angelscript/angelscript/include)
 
-# 资源文件夹
+# dl资源文件夹
 set(DL_PATH_RES ${CMAKE_SOURCE_DIR}/res)
-
 # vld资源文件夹
 if(CMAKE_CL_64)
     set(DL_PATH_VLD ${CMAKE_SOURCE_DIR}/third/vld/bin/Win64)

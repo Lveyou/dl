@@ -46,6 +46,9 @@ include_directories(${CMAKE_SOURCE_DIR}/third/angelscript/angelscript/include)
 include_directories(${CMAKE_SOURCE_DIR}/third/lua)
 # lua bridge
 include_directories(${CMAKE_SOURCE_DIR}/third/LuaBridge3/Source)
+
+# dl资源文件夹
+set(DL_PATH_RES ${CMAKE_SOURCE_DIR}/res)
 # vld资源文件夹
 if(CMAKE_CL_64)
     set(DL_PATH_VLD ${CMAKE_SOURCE_DIR}/third/vld/bin/Win64)
@@ -57,6 +60,9 @@ endif()
 set(PATH_OUT ${CMAKE_BINARY_DIR}/project/${PROJECT_NAME}/${CMAKE_CONFIGURATION_TYPES})
 
 # 复制文件
+add_custom_command(TARGET ${PROJECT_NAME}
+    POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${DL_PATH_RES}/dl ${PATH_OUT}/dl)
 add_custom_command(TARGET ${PROJECT_NAME}
     POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${PATH_RES} ${PATH_OUT})
