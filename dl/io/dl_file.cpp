@@ -442,7 +442,7 @@ bool File::CheckPathFileModified(std::string_view path_name, std::string_view re
 		bool not_match = false;
 
 		std::vector<std::string> mul_file;
-		GetPathFileAll(path_name, mul_file);
+		GetPathFileAll(path_name, mul_file, regex);
 
 		//数量不一致
 		if (list_sl.size() != mul_file.size())
