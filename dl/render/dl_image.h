@@ -84,6 +84,8 @@ inline bool IsSupportFormat(std::string_view str, bool read)
 }
 
 
+constexpr std::string_view REGEX_FORMAT = ".(jpg|png|tag|bmp|psd|gif|hdr|pic)$";
+
 
 /**
 * @brief 计算返回最小包围盒（去除边缘的全透明像素）

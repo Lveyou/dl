@@ -371,7 +371,7 @@ time_t File::GetLastWriteTime(std::string_view path_name)
 }
 
 
-bool File::CheckPathFileModified(std::string_view path_name, std::string_view cache, bool update)
+bool File::CheckPathFileModified(std::string_view path_name, std::string_view regex, std::string_view cache, bool update)
 {
 	log_info("尝试对文件夹进行改动检查：{}，cache：{}", path_name, cache);
 
@@ -390,7 +390,7 @@ bool File::CheckPathFileModified(std::string_view path_name, std::string_view ca
 		std::list<SL> list_sl;
 
 		std::vector<std::string> mul_file;
-		GetPathFileAll(path_name, mul_file);
+		GetPathFileAll(path_name, mul_file, regex);
 
 		//遍历文件夹所有文件，记录{path_name, write_time}
 		for (auto& iter : mul_file)
@@ -486,7 +486,7 @@ bool File::CheckPathFileModified(std::string_view path_name, std::string_view ca
 			Delete(cache);
 
 			//再重建
-			if (CheckPathFileModified(path_name, cache, false) == false)
+			if (CheckPathFileModified(path_name, regex, cache, false) == false)
 				log_err0("此处应该返回真。");
 		}
 		return not_match;

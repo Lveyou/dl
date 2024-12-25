@@ -884,7 +884,7 @@ void Factory::_load_sprite()
 
 	// 如果文件没有修改（或发布模式），则尝试从out目录加载纹理
 	if (_bUseBinary 
-		|| !File::CheckPathFileModified(_strPathImage, PATH_CACHE + "file.cache", true))
+		|| !File::CheckPathFileModified(_strPathImage, Img::REGEX_FORMAT, PATH_CACHE + "file.cache", true))
 	{
 		if (_imp->_load_sprite_info(PATH_CACHE + "sprite.cache"))
 		{//加载成功，才不进行后面的注册操作

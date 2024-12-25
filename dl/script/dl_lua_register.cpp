@@ -5,6 +5,8 @@
 #include "system/dl_system.h"
 #include "script/dl_lua.h"
 
+#include <LuaBridge/Array.h>
+
 namespace dl
 {
 	void lua_log(std::string_view str)
@@ -35,13 +37,17 @@ namespace dl
 
 		luabridge::push(L, g_system);
 		lua_setglobal(L, "system");
-
 	}
 
 	void lua_register_gfx(lua_State* L)
 	{
-		/*luaaa::LuaClass<Graphics> c{ L, "gfx"};
-		c.fun("Rectangle2D", &Graphics::Rectangle2D);*/
+		luabridge::getGlobalNamespace(L)
+			.beginClass<Graphics>("Graphics")
+			.addFunction("Rectangle2D", &Graphics::Rectangle2D)
+			.endClass();
+
+		luabridge::push(L, g_gfx);
+		lua_setglobal(L, "gfx");
 	}
 
 }
