@@ -49,8 +49,8 @@ UIMain::UIMain()
 	_ruler = Tool::Ruler::Create();
 
 
-	g_as->ExcuteFunction("mod管理器", "UI::Panel@ initUI(string)", 
-		_panelMod, std::string{ "dddddddddd" });
+	/*g_as->ExcuteFunction("mod管理器", "UI::Panel@ initUI(string)", 
+		_panelMod, std::string{ "dddddddddd" });*/
 
 	int x = 3;
 }

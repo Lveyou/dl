@@ -24,6 +24,7 @@ public:
 	~Midi();
 
 	void Play(BufferView buf);
+	void PlayC();
 private:
 	MidiImp* _imp;
 };

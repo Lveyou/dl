@@ -151,6 +151,7 @@ public:
 	/**
 	* @brief 创建默认精灵
 	*/
+	[[nodiscard]]
 	gcSprite CreateSpriteDefault(const Color& col = ColorDef::WHITE);
 
 	/**

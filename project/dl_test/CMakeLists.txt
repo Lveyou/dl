@@ -8,7 +8,7 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
 
 # 设置处理
 if (DL_DISABLE_RENDER)
-	message(SEND_ERROR "dl_test必须启动绘图系统，将会编译失败（DL_DISABLE_RENDER）！")
+	message(SEND_ERROR ${PROJECT_NAME}"必须启动绘图系统，将会编译失败（DL_DISABLE_RENDER）！")
 endif()
 
 # dl目录
@@ -49,6 +49,10 @@ include_directories(${CMAKE_SOURCE_DIR}/third/tinyxml2)
 include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)
 # angelscript
 include_directories(${CMAKE_SOURCE_DIR}/third/angelscript/angelscript/include)
+# lua
+include_directories(${CMAKE_SOURCE_DIR}/third/lua)
+# lua bridge
+include_directories(${CMAKE_SOURCE_DIR}/third/LuaBridge3/Source)
 
 # dl资源文件夹
 set(DL_PATH_RES ${CMAKE_SOURCE_DIR}/res)
