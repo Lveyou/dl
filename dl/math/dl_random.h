@@ -84,6 +84,11 @@ public:
 		return Integer(min, max);
 	}
 
+	static unsigned Uint(unsigned min, unsigned max)
+	{
+		return Integer(min, max);
+	}
+
 	/**
 	* @brief 从容器随机选择一个
 	* @param[in] container 容器（不能为空）
