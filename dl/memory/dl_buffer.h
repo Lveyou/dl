@@ -32,7 +32,6 @@ inline BufferView CreateBufferView(char* p, size_t i)
 	return { (std::byte*)p, i };
 }
 //! 创建buffer视图
-template<typename T, size_t N>
 inline BufferView CreateBufferView(unsigned char* p, size_t i)
 {
 	return { (std::byte*)p, i };

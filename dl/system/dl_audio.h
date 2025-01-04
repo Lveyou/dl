@@ -128,6 +128,11 @@ public:
 	void Load(std::string_view name, std::string_view path_name);
 
 	/**
+	* @brief 返回所有加载的音效名
+	*/
+	std::vector<std::string> GetAllSound();
+
+	/**
 	* @brief 创建一个声音
 	* @param[in] name 资源名
 	* @note 不会返回空指针

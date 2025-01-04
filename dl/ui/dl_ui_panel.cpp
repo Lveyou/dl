@@ -362,10 +362,44 @@ void Panel::_refresh_order()
 	}
 }
 
-dl::UI::EditBox* Panel::ExGetEditBox(size_t n)
+dl::UI::ButtonSprite* Panel::ExGetButtonSprite()
 {
-	UI::EditBox* btn = GetElement<UI::EditBox>(n);
-	return dynamic_cast<UI::EditBox*>(btn);
+	auto* btn = GetElement<UI::Button>();
+	auto* ret = dynamic_cast<UI::ButtonSprite*>(btn);
+	if (!ret)
+		log_warn("获取第{}个元素失败！", 0);
+	return ret;
+}
+
+dl::UI::EditBox* Panel::ExGetEditBox(size_t n /*= 0*/)
+{
+	auto ret = GetElement<UI::EditBox>(n);
+	if (!ret)
+		log_warn("获取第{}个元素失败！", n);
+	return ret;
+}
+
+dl::UI::Text* Panel::ExGetText(size_t n /*= 0*/)
+{
+	auto ret = GetElement<UI::Text>(n);
+	if (!ret)
+		log_warn("获取第{}个元素失败！", n);
+	return ret;
+}
+
+void Panel::ExSetString(std::string_view str, size_t n /*= 0*/)
+{
+	UI::Text* txt = ExGetText(n); 
+	if (txt)
+		txt->SetString(str);
+}
+
+void Panel::ExSetButtonSpriteString(std::string_view str, size_t n /*= 0*/)
+{
+	auto btn = ExGetButtonSprite();
+	if (!btn)
+		return;
+	btn->SetString(str);
 }
 
 }

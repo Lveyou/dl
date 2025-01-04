@@ -420,12 +420,6 @@ public:
 		return ret;
 	}
 
-	//! 返回第一个text
-	UI::Text* GetText()
-	{
-		return GetElement<UI::Text>();
-	}
-
 	//! 是否被鼠标选中（任意子元素、子面板被选中）
 	bool IsPickup()
 	{
@@ -485,12 +479,16 @@ public:
 	void OnChangeElementData(Components* cpt);
 
 	//----------------------------------辅助函数-----------------------------
-	UI::ButtonSprite* ExGetButtonSprite()
-	{
-		UI::Button* btn = GetElement<UI::Button>();
-		return dynamic_cast<UI::ButtonSprite*>(btn);
-	}
+	//! 返回第1个按钮
+	UI::ButtonSprite* ExGetButtonSprite();
+	//! 返回第n个列表框
 	UI::EditBox* ExGetEditBox(size_t n = 0);
+	//! 返回第n个text
+	UI::Text* ExGetText(size_t n = 0);
+	//! 设置第n个text内容
+	void ExSetString(std::string_view str, size_t n = 0);
+
+	void ExSetButtonSpriteString(std::string_view str, size_t n = 0);
 private:
 	Panel() :
 		_order{ Z_DEFAULT_UI },

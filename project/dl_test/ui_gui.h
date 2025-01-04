@@ -49,15 +49,14 @@ public:
 
 		{
 			_lbx = g_ui->CreateListBoxDefault();
-			_lbx->SetItemCallback([](UI::Panel* panel, void* p) {
-				UI::ButtonSprite* btn_spr = panel->ExGetButtonSprite();
-				if (!p)
+			_lbx->SetItemCallback([](UI::Panel* item, Value v) {
+				UI::ButtonSprite* btn_spr = item->ExGetButtonSprite();
+				if (v)
 					btn_spr->SetElementDataRunAble(false);
 				else
 				{
 					btn_spr->SetElementDataRunAble(true);
-					std::string& str = *(std::string*)p;
-					btn_spr->SetString(str);
+					btn_spr->SetString(v.ToString());
 				}
 				});
 			_lbx->SetScrollK(1);

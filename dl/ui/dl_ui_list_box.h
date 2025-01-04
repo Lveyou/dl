@@ -15,6 +15,7 @@
 #include "misc/dl_component.h"
 #include "ui/dl_ui_background.h"
 #include "ui/dl_ui_panel.h"
+#include "misc/dl_value.h"
 
 namespace dl::UI
 {
@@ -23,8 +24,6 @@ namespace dl::UI
 	class ListBox
 	{
 	public:
-		//! 单行内容设置回调，p为空表示清空
-		using CbItem = std::function<void(Panel* item, void* p)>;
 		/**
 		* @brief 创建列表框
 		* @param[in] panel 元素模板
@@ -73,7 +72,7 @@ namespace dl::UI
 		{
 		}
 
-		void SetItemCallback(CbItem func)
+		void SetItemCallback(std::function<void(Panel* item, Value v)> func)
 		{
 			_cbItem = func;
 		}
@@ -84,7 +83,7 @@ namespace dl::UI
 			_vecItemData.clear();
 			for (auto& iter : vec)
 			{
-				_vecItemData.push_back(&iter);
+				_vecItemData.push_back(iter);
 			}
 			_refresh_item();
 		}
@@ -113,21 +112,21 @@ namespace dl::UI
 		/**
 		* @brief 返回选中的数据
 		*/
-		void* GetSelect()
+		Value GetSelect()
 		{
 			if (_curSelect >= _vecItemData.size())
-				return nullptr;
+				return {};
 			return _vecItemData[_curSelect];
 		}
 		/**
 		* @brief 返回选中的数据，并且双击
 		*/
-		void* GetSelectClickDouble()
+		Value GetSelectClickDouble()
 		{
 			if (!g_input->ClickDouble())
-				return nullptr;
+				return {};
 			if (_curSelect >= _vecItemData.size())
-				return nullptr;
+				return {};
 			return _vecItemData[_curSelect];
 		}
 
@@ -207,8 +206,8 @@ namespace dl::UI
 		bool _bSelectChange;// 选中此帧被修改
 		std::vector<Panel*> _allItem;
 		std::vector<std::size_t> _vecSelect;// 选中
-		CbItem _cbItem;
-		std::vector<void*> _vecItemData;
+		std::function<void(Panel* item, Value v)> _cbItem;
+		std::vector<Value> _vecItemData;
 		std::list<void*> _listItemData;
 
 		Components _cpt;
@@ -296,7 +295,7 @@ namespace dl::UI
 				}
 				for (size_t i = vec.size(); i < _num; ++i)
 				{
-					_cbItem(_allItem[i], nullptr);
+					_cbItem(_allItem[i], Value{});
 				}
 			}
 			else

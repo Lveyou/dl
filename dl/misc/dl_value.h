@@ -168,7 +168,7 @@ namespace dl
 			double _double;
 			void* _pointer;
 
-			std::string* _string;
+			std::string* _string;	// 除了string需要处理深拷贝，基础类型和智能指针不需要
 			SharedVector* _vector;
 			SharedStruct* _struct;
 		};
@@ -197,7 +197,7 @@ namespace dl
 				break;
 			}
 		}
-		//Value(const Value& b);
+		Value(const Value& b);
 		Value(bool v) { _type = ValueType::BOOL; _bool = v; }
 		Value(char v) { _type = ValueType::CHAR; _char = v; }
 		Value(short v) { _type = ValueType::SHORT; _short = v; }
@@ -250,11 +250,16 @@ namespace dl
 
 		operator bool() const
 		{
-			return ToBool();
+			if (_type == ValueType::NONE)
+				return false;
+			if(_type == ValueType::BOOL)
+				return ToBool();
+			return true;
 		}
 
 		//! 值的显示字符串
-		std::string GetString() const;
+		//! add_quotes 是否给字符串加上双引号
+		std::string GetString(bool add_quotes = true) const;
 
 		json GetJson() const;
 	public:

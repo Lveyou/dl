@@ -211,51 +211,39 @@ namespace dl
 		}
 	}
 
-	/*Value::Value(const Value& b)
+	Value::Value(const Value& b)
 	{
+		_type = b._type;
 		switch (_type)
 		{
-		case dl::ValueType::NONE;
-			break;
+		case dl::ValueType::NONE:
 		case dl::ValueType::BOOL:
-			_bool =
-			break;
 		case dl::ValueType::CHAR:
-			break;
 		case dl::ValueType::UCHAR:
-			break;
 		case dl::ValueType::SHORT:
-			break;
 		case dl::ValueType::USHORT:
-			break;
 		case dl::ValueType::INT:
-			break;
 		case dl::ValueType::UINT:
-			break;
 		case dl::ValueType::INT64:
-			break;
 		case dl::ValueType::UINT64:
-			break;
 		case dl::ValueType::FLOAT:
-			break;
 		case dl::ValueType::DOUBLE:
-			break;
 		case dl::ValueType::POINTER:
-			break;
 		case dl::ValueType::STRUCT:
+		case dl::ValueType::ARRAY:
+		case dl::ValueType::VECTOR:
+		case dl::ValueType::MAP:
+			_i64 = b._i64;
 			break;
 		case dl::ValueType::STRING:
-			break;
-		case dl::ValueType::VECTOR:
-			break;
-		case dl::ValueType::MAP:
+			_string = new std::string(*b._string);
 			break;
 		default:
 			break;
 		}
-	}*/
+	}
 
-	std::string Value::GetString() const
+	std::string Value::GetString(bool add_quotes) const
 	{
 		switch (_type)
 		{
@@ -291,7 +279,7 @@ namespace dl
 		case dl::ValueType::STRUCT:
 			return "TODO this is struct!";
 		case dl::ValueType::STRING:
-			return String::AddQuotes(*_string);
+			return add_quotes ? String::AddQuotes(*_string) : *_string;
 		case dl::ValueType::ARRAY:
 		case dl::ValueType::VECTOR:
 		{

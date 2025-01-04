@@ -142,6 +142,8 @@ Audio::Audio(bool open) :
 }
 
 
+constexpr std::string_view SUPPORT_FORMAT[] = { "wav", "ogg", "flac", "mp3" };
+
 void Audio::Load(std::string_view name, std::string_view path_name)
 {
 	if (!_bOpen)
@@ -155,7 +157,6 @@ void Audio::Load(std::string_view name, std::string_view path_name)
 	
 	//格式检查
 	std::string str_extension = File::GetExtension(path_name);
-	constexpr std::string_view SUPPORT_FORMAT[] = { "wav", "ogg", "flac"};
 
 	if (!Any::Equal(SUPPORT_FORMAT, str_extension))
 	{
@@ -192,6 +193,14 @@ void Audio::Load(std::string_view name, std::string_view path_name)
 			return;
 		}
 	}
+	else if (str_extension == "mp3")
+	{
+		if (!AudioLoader::ReadMp3(path_name, pcm))
+		{
+			log_err("解析mp3文件失败：{}", path_name);
+			return;
+		}
+	}
 	else
 	{
 		log_err("解析格式暂未实现：{}", path_name);
@@ -222,6 +231,8 @@ void Audio::Load(std::string_view name, std::string_view path_name)
 			format = AL_FORMAT_STEREO8;
 		else if (pcm._bitPerSample == 16)
 			format = AL_FORMAT_STEREO16;
+		else
+			format = AL_FORMAT_STEREO16;
 	}
 	assert(format);
 	//填充buff
@@ -237,6 +248,16 @@ void Audio::Load(std::string_view name, std::string_view path_name)
 	_mapName2Buffer[std::string{ name }] = index;
 
 	log_msg("加载音频文件成功：{}，{}，{}", path_name, name, index);
+}
+
+std::vector<std::string> Audio::GetAllSound()
+{
+	std::vector<std::string> ret;
+	for (auto& iter : _mapName2Buffer)
+	{
+		ret.push_back(iter.first);
+	}
+	return ret;
 }
 
 gcSound Audio::Create(std::string_view name)
@@ -269,14 +290,13 @@ gcSound Audio::Create(std::string_view name)
 	return ret;
 }
 
-
 void Audio::_load()
 {
 	if (!_bSetPath)
 		return;
 	// 加载音效文件
 	std::vector<std::string> mul_file;
-	File::GetPathFileAll(_strPath, mul_file, ".(wav|ogg|flac)$");
+	File::GetPathFileAll(_strPath, mul_file, ".(wav|ogg|flac|mp3)$");
 
 	bool load_all = _vecWhitelist.empty();
 	for (std::string& path_name : mul_file)

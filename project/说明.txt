@@ -1,4 +1,8 @@
 dl_test		带绘图的主要示例程序（需要安装VulkanSDK才能编译）
 dl_console	不带绘图和窗口的示例
 dl_editor	编辑器
-dl_game		游戏示例
+-----------------------程序示例-----------------------
+dl_chess	中国象棋
+dl_config	配置生成代码工具
+dl_midi		midi音乐相关
+dl_snake	简单的贪吃蛇游戏

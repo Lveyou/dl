@@ -145,6 +145,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE vorbis)
 target_link_libraries(${PROJECT_NAME} PRIVATE vorbisfile)
 # flac
 target_link_libraries(${PROJECT_NAME} PRIVATE FLAC++)
+# mp3
+include_directories(${CMAKE_SOURCE_DIR}/third/minimp3)
 # openal
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenAL)
 endif()

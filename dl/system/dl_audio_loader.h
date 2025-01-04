@@ -7,7 +7,7 @@
 * @author	lveyou
 * @date		22-08-26
 *
-* @note		支持格式：wav、ogg
+* @note		支持格式：wav、ogg、flac、mp3
 */
 #pragma once
 
@@ -31,6 +31,9 @@ public:
 	static bool ReadWav(std::string_view path_name, PCM& pcm);
 	static bool ReadOgg(std::string_view path_name, PCM& pcm);
 	static bool ReadFlac(std::string_view path_name, PCM& pcm);
+	static bool ReadMp3(std::string_view path_name, PCM& pcm);
+
+	~AudioLoader();
 };
 
 //16字节

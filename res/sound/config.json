@@ -1,7 +1,11 @@
 {
 	"path": "sound/",
 	"whitelist": [
+		"swt_over",
+		"qimeidi",
 		"music_0",
-		"music_1"
+		"music_1",
+		"btn_click",
+		"bgm"
 	]
 }

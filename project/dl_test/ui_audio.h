@@ -8,7 +8,7 @@ class UIAudio : public UI::Scene
 public:
 	UIAudio()
 	{
-		g_midi->Play(CreateBufferView(File::GetBuffer("sound/waltz.mid")));
+		//g_midi->Play(CreateBufferView(File::GetBuffer("sound/waltz.mid")));
 
 		UI::Panel* panel = CreatePanel("root");
 		panel->SetPosScale({ 0.0f, 0.0f });
@@ -20,72 +20,32 @@ public:
 
 
 		{
-			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
-				UI::Manager::ButtonStyle::LONG);
-			btn->SetMode(UI::ButtonMode::RADIO);
-			btn->SetString("music_0");
-			panel_menu->Add(btn);
-		}
-		{
-			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
-				UI::Manager::ButtonStyle::LONG);
-			btn->SetMode(UI::ButtonMode::RADIO);
-			btn->SetString("music_1");
-			panel_menu->Add(btn);
-		}
-
-		_panelMenu = panel_menu;
-
-		_coorRender = Coor::Create(_panelMenu->GetCoorRef());
-		_coorRender->SetPosition({ 200, 150 });
-
-		_snd = g_audio->Create("music_0");
-		if (!_snd)
-		{
-			log_err("音效创建失败：{}", "music_0");
-			_snd = g_audio->CreateDefault();
+			UI::ListBox* lst = g_ui->CreateListBoxDefault(true);
+			lst->SetItemCallback([](UI::Panel* item, Value v) {
+				if (v)
+					item->ExSetButtonSpriteString(v.ToString());
+				else
+					item->ExSetButtonSpriteString({});
+				});
+			_allSound = g_audio->GetAllSound();
+			lst->SetItemData(_allSound);
+			panel->Add(lst);
+			_edt = lst;
 		}
 	}
 
-	void _play_by_name(const char* ctr)
-	{
-		if (ctr == "")
-			return;
-		_snd = g_audio->Create(ctr);
-		if (!_snd)
-		{
-			log_err("音效创建失败：{}", ctr);
-			_snd = g_audio->CreateDefault();
-		}
-		if (_snd && !_snd->IsPlaying())
-			_snd->Play();
-	}
 	virtual void Render() override
 	{
-		g_gfx->RenderCoor(_coorRender, false);
-		g_gfx->SetCoor(_coorRender);
-		std::size_t i = _panelMenu->GetSelectIndex();
-		if (_selectidx != i)
+		if (g_input->ClickDouble())
 		{
-			_snd->Stop();
-			if (i == 0)
-			{
-				_play_by_name("music_0");
-			}
-			else if (i == 1)
-			{
-				_play_by_name("music_1");
-			}
+			snd_play(_edt->GetSelectClickDouble().ToString());
 		}
-		_selectidx = i;
 	}
 	~UIAudio()
 	{
-		delete _coorRender;
 	}
 private:
-	UI::Panel* _panelMenu;
-	Coor* _coorRender;
-	gcSound _snd;
-	size_t _selectidx = -1;
+	std::vector<std::string> _allSound;
+
+	UI::ListBox* _edt;
 };
