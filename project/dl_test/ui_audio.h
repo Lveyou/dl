@@ -38,7 +38,9 @@ public:
 	{
 		if (g_input->ClickDouble())
 		{
-			snd_play(_edt->GetSelectClickDouble().ToString());
+			if (_snd)
+				_snd->Stop();
+			_snd = snd_play(_edt->GetSelectClickDouble().ToString());
 		}
 	}
 	~UIAudio()
@@ -48,4 +50,5 @@ private:
 	std::vector<std::string> _allSound;
 
 	UI::ListBox* _edt;
+	gcSound _snd;
 };
