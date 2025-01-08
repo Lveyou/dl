@@ -10,3 +10,6 @@
 [submodule "project/dl_config"]
 	path = project/dl_config
 	url = https://gitee.com/lveyou/dl_config
+[submodule "project/dl_mir2"]
+	path = project/dl_mir2
+	url = https://gitee.com/lveyou/dl_mir2.git

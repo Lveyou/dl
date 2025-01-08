@@ -3,12 +3,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="generator" content="Doxygen 1.13.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>dl: dl/render/dl_model_common.h 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -26,7 +28,12 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.9.5 -->
+<!-- 制作者 Doxygen 1.13.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
   <div id="navrow1" class="tabs">
     <ul class="tablist">
       <li><a href="index.html"><span>首页</span></a></li>
@@ -42,58 +49,73 @@
       <li><a href="globals.html"><span>文件成员</span></a></li>
     </ul>
   </div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
 <div id="nav-path" class="navpath">
   <ul>
 <li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_fb7736e1c74498e30aec54e277779486.html">render</a></li>  </ul>
 </div>
 </div><!-- top -->
+<div id="doc-content">
 <div class="header">
   <div class="headertitle"><div class="title">dl_model_common.h</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="dl__model__common_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<a href="dl__model__common_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>{</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">//模型三角形范围</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="structdl_1_1_model_triangle_range.html">   18</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structdl_1_1_model_triangle_range.html">ModelTriangleRange</a></div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="structdl_1_1_model_triangle_range.html">   18</a></span><span class="keyword">struct </span><a class="code hl_function" href="structdl_1_1_model_triangle_range.html#a5d400c5967b16b04b813790a95ba491c">ModelTriangleRange</a></div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>{</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="structdl_1_1_model_triangle_range.html#a5d400c5967b16b04b813790a95ba491c">   20</a></span>    <a class="code hl_function" href="structdl_1_1_model_triangle_range.html#a5d400c5967b16b04b813790a95ba491c">ModelTriangleRange</a>() :</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <a class="code hl_variable" href="structdl_1_1_model_triangle_range.html#a7b07822e87b360968939d5413741cd10">_countTriangle</a>{ 0 },</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        <a class="code hl_variable" href="structdl_1_1_model_triangle_range.html#aa4bc3fd60140fe399f03b3ea61522829">_offsetIndex</a>{ 0 }</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    {}</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="structdl_1_1_model_triangle_range.html#a7b07822e87b360968939d5413741cd10">   25</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdl_1_1_model_triangle_range.html#a7b07822e87b360968939d5413741cd10">_countTriangle</a>;</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="structdl_1_1_model_triangle_range.html#aa4bc3fd60140fe399f03b3ea61522829">   26</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdl_1_1_model_triangle_range.html#aa4bc3fd60140fe399f03b3ea61522829">_offsetIndex</a>;</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>};</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">//子模型（对于Model类）</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structdl_1_1_model_sub.html">   30</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structdl_1_1_model_sub.html">ModelSub</a></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>{</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structdl_1_1_model_sub.html#a1957262791b72fb0df94374bde81caab">   32</a></span>    <a class="code hl_function" href="structdl_1_1_model_sub.html#a1957262791b72fb0df94374bde81caab">ModelSub</a>() :</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <a class="code hl_variable" href="structdl_1_1_model_sub.html#a2766964c7a098e7394905d9c4a229643">_idPrimitive</a>{ 0 }</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    {}</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="structdl_1_1_model_triangle_range.html#a7b07822e87b360968939d5413741cd10">   20</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdl_1_1_model_triangle_range.html#a7b07822e87b360968939d5413741cd10">_countTriangle</a>;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="structdl_1_1_model_triangle_range.html#aa4bc3fd60140fe399f03b3ea61522829">   21</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdl_1_1_model_triangle_range.html#aa4bc3fd60140fe399f03b3ea61522829">_offsetIndex</a>;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="}">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structdl_1_1_model_triangle_range.html#a5d400c5967b16b04b813790a95ba491c">   23</a></span>    <a class="code hl_function" href="structdl_1_1_model_triangle_range.html#a5d400c5967b16b04b813790a95ba491c">ModelTriangleRange</a>() :</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        <a class="code hl_variable" href="structdl_1_1_model_triangle_range.html#a7b07822e87b360968939d5413741cd10">_countTriangle</a>{ 0 },</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <a class="code hl_variable" href="structdl_1_1_model_triangle_range.html#aa4bc3fd60140fe399f03b3ea61522829">_offsetIndex</a>{ 0 }</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    {}</div>
+</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>};</div>
+</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">//子模型（对于Model类）</span></div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="};">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structdl_1_1_model_sub.html">   31</a></span><span class="keyword">struct </span><a class="code hl_function" href="structdl_1_1_model_sub.html#a1957262791b72fb0df94374bde81caab">ModelSub</a></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>{</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structdl_1_1_model_sub.html#ad5f061a953debf7d775578debd6069bb">   33</a></span>    <a class="code hl_struct" href="structdl_1_1_model_triangle_range.html">ModelTriangleRange</a> <a class="code hl_variable" href="structdl_1_1_model_sub.html#ad5f061a953debf7d775578debd6069bb">_range</a>;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structdl_1_1_model_sub.html#a2766964c7a098e7394905d9c4a229643">   34</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdl_1_1_model_sub.html#a2766964c7a098e7394905d9c4a229643">_idPrimitive</a>;<span class="comment">//0代表默认</span></div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structdl_1_1_model_sub.html#ad5f061a953debf7d775578debd6069bb">   36</a></span>    <a class="code hl_struct" href="structdl_1_1_model_triangle_range.html">ModelTriangleRange</a> <a class="code hl_variable" href="structdl_1_1_model_sub.html#ad5f061a953debf7d775578debd6069bb">_range</a>;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structdl_1_1_model_sub.html#a2766964c7a098e7394905d9c4a229643">   37</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdl_1_1_model_sub.html#a2766964c7a098e7394905d9c4a229643">_idPrimitive</a>;<span class="comment">//0代表默认</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>};</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>}</div>
-<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00017">dl_array2.h:18</a></div></div>
-<div class="ttc" id="astructdl_1_1_model_sub_html"><div class="ttname"><a href="structdl_1_1_model_sub.html">dl::ModelSub</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__model__common_8h_source.html#l00030">dl_model_common.h:31</a></div></div>
-<div class="ttc" id="astructdl_1_1_model_sub_html_a1957262791b72fb0df94374bde81caab"><div class="ttname"><a href="structdl_1_1_model_sub.html#a1957262791b72fb0df94374bde81caab">dl::ModelSub::ModelSub</a></div><div class="ttdeci">ModelSub()</div><div class="ttdef"><b>Definition:</b> <a href="dl__model__common_8h_source.html#l00032">dl_model_common.h:32</a></div></div>
-<div class="ttc" id="astructdl_1_1_model_sub_html_a2766964c7a098e7394905d9c4a229643"><div class="ttname"><a href="structdl_1_1_model_sub.html#a2766964c7a098e7394905d9c4a229643">dl::ModelSub::_idPrimitive</a></div><div class="ttdeci">size_t _idPrimitive</div><div class="ttdef"><b>Definition:</b> <a href="dl__model__common_8h_source.html#l00037">dl_model_common.h:37</a></div></div>
-<div class="ttc" id="astructdl_1_1_model_sub_html_ad5f061a953debf7d775578debd6069bb"><div class="ttname"><a href="structdl_1_1_model_sub.html#ad5f061a953debf7d775578debd6069bb">dl::ModelSub::_range</a></div><div class="ttdeci">ModelTriangleRange _range</div><div class="ttdef"><b>Definition:</b> <a href="dl__model__common_8h_source.html#l00036">dl_model_common.h:36</a></div></div>
-<div class="ttc" id="astructdl_1_1_model_triangle_range_html"><div class="ttname"><a href="structdl_1_1_model_triangle_range.html">dl::ModelTriangleRange</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__model__common_8h_source.html#l00018">dl_model_common.h:19</a></div></div>
-<div class="ttc" id="astructdl_1_1_model_triangle_range_html_a5d400c5967b16b04b813790a95ba491c"><div class="ttname"><a href="structdl_1_1_model_triangle_range.html#a5d400c5967b16b04b813790a95ba491c">dl::ModelTriangleRange::ModelTriangleRange</a></div><div class="ttdeci">ModelTriangleRange()</div><div class="ttdef"><b>Definition:</b> <a href="dl__model__common_8h_source.html#l00020">dl_model_common.h:20</a></div></div>
-<div class="ttc" id="astructdl_1_1_model_triangle_range_html_a7b07822e87b360968939d5413741cd10"><div class="ttname"><a href="structdl_1_1_model_triangle_range.html#a7b07822e87b360968939d5413741cd10">dl::ModelTriangleRange::_countTriangle</a></div><div class="ttdeci">size_t _countTriangle</div><div class="ttdef"><b>Definition:</b> <a href="dl__model__common_8h_source.html#l00025">dl_model_common.h:25</a></div></div>
-<div class="ttc" id="astructdl_1_1_model_triangle_range_html_aa4bc3fd60140fe399f03b3ea61522829"><div class="ttname"><a href="structdl_1_1_model_triangle_range.html#aa4bc3fd60140fe399f03b3ea61522829">dl::ModelTriangleRange::_offsetIndex</a></div><div class="ttdeci">size_t _offsetIndex</div><div class="ttdef"><b>Definition:</b> <a href="dl__model__common_8h_source.html#l00026">dl_model_common.h:26</a></div></div>
+<div class="foldopen" id="foldopen00036" data-start="{" data-end="}">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structdl_1_1_model_sub.html#a1957262791b72fb0df94374bde81caab">   36</a></span>    <a class="code hl_function" href="structdl_1_1_model_sub.html#a1957262791b72fb0df94374bde81caab">ModelSub</a>() :</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <a class="code hl_variable" href="structdl_1_1_model_sub.html#a2766964c7a098e7394905d9c4a229643">_idPrimitive</a>{ 0 }</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    {}</div>
+</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>};</div>
+</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>}</div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>定义</b> <a href="dl__array2_8h_source.html#l00017">dl_array2.h:18</a></div></div>
+<div class="ttc" id="astructdl_1_1_model_sub_html_a1957262791b72fb0df94374bde81caab"><div class="ttname"><a href="structdl_1_1_model_sub.html#a1957262791b72fb0df94374bde81caab">dl::ModelSub::ModelSub</a></div><div class="ttdeci">ModelSub()</div><div class="ttdef"><b>定义</b> <a href="#l00036">dl_model_common.h:36</a></div></div>
+<div class="ttc" id="astructdl_1_1_model_sub_html_a2766964c7a098e7394905d9c4a229643"><div class="ttname"><a href="structdl_1_1_model_sub.html#a2766964c7a098e7394905d9c4a229643">dl::ModelSub::_idPrimitive</a></div><div class="ttdeci">size_t _idPrimitive</div><div class="ttdef"><b>定义</b> <a href="#l00034">dl_model_common.h:34</a></div></div>
+<div class="ttc" id="astructdl_1_1_model_sub_html_ad5f061a953debf7d775578debd6069bb"><div class="ttname"><a href="structdl_1_1_model_sub.html#ad5f061a953debf7d775578debd6069bb">dl::ModelSub::_range</a></div><div class="ttdeci">ModelTriangleRange _range</div><div class="ttdef"><b>定义</b> <a href="#l00033">dl_model_common.h:33</a></div></div>
+<div class="ttc" id="astructdl_1_1_model_triangle_range_html"><div class="ttname"><a href="structdl_1_1_model_triangle_range.html">dl::ModelTriangleRange</a></div><div class="ttdef"><b>定义</b> <a href="#l00018">dl_model_common.h:19</a></div></div>
+<div class="ttc" id="astructdl_1_1_model_triangle_range_html_a5d400c5967b16b04b813790a95ba491c"><div class="ttname"><a href="structdl_1_1_model_triangle_range.html#a5d400c5967b16b04b813790a95ba491c">dl::ModelTriangleRange::ModelTriangleRange</a></div><div class="ttdeci">ModelTriangleRange()</div><div class="ttdef"><b>定义</b> <a href="#l00023">dl_model_common.h:23</a></div></div>
+<div class="ttc" id="astructdl_1_1_model_triangle_range_html_a7b07822e87b360968939d5413741cd10"><div class="ttname"><a href="structdl_1_1_model_triangle_range.html#a7b07822e87b360968939d5413741cd10">dl::ModelTriangleRange::_countTriangle</a></div><div class="ttdeci">size_t _countTriangle</div><div class="ttdef"><b>定义</b> <a href="#l00020">dl_model_common.h:20</a></div></div>
+<div class="ttc" id="astructdl_1_1_model_triangle_range_html_aa4bc3fd60140fe399f03b3ea61522829"><div class="ttname"><a href="structdl_1_1_model_triangle_range.html#aa4bc3fd60140fe399f03b3ea61522829">dl::ModelTriangleRange::_offsetIndex</a></div><div class="ttdeci">size_t _offsetIndex</div><div class="ttdef"><b>定义</b> <a href="#l00021">dl_model_common.h:21</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1
 </small></address>
+</div><!-- doc-content -->
 </body>
 </html>

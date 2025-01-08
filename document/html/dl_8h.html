@@ -3,12 +3,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="generator" content="Doxygen 1.13.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>dl: dl/dl.h 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -26,7 +28,12 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.9.5 -->
+<!-- 制作者 Doxygen 1.13.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
   <div id="navrow1" class="tabs">
     <ul class="tablist">
       <li><a href="index.html"><span>首页</span></a></li>
@@ -42,11 +49,17 @@
       <li><a href="globals.html"><span>文件成员</span></a></li>
     </ul>
   </div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
 <div id="nav-path" class="navpath">
   <ul>
 <li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li>  </ul>
 </div>
 </div><!-- top -->
+<div id="doc-content">
 <div class="header">
   <div class="headertitle"><div class="title">dl.h 文件参考</div></div>
 </div><!--header-->
@@ -61,23 +74,30 @@
 <code>#include &lt;<a class="el" href="dl__crypto_8h_source.html">memory/dl_crypto.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__stream__input_8h_source.html">memory/dl_stream_input.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__stream__output_8h_source.html">memory/dl_stream_output.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="dl__memory__reuse_8h_source.html">memory/dl_memory_reuse.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__platform_8h_source.html">system/dl_platform.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__time_8h_source.html">system/dl_time.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__engine_8h_source.html">system/dl_engine.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__system_8h_source.html">system/dl_system.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__audio_8h_source.html">system/dl_audio.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="dl__midi_8h_source.html">system/dl_midi.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__thread_8h_source.html">system/dl_thread.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__render_8h_source.html">dl_render.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__code__writer_8h_source.html">misc/dl_code_writer.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="dl__mod_8h_source.html">misc/dl_mod.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="dl__json__config_8h_source.html">misc/dl_json_config.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__script_8h_source.html">script/dl_script.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="dl__script__test_8h_source.html">script/dl_script_test.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="dl__as_8h_source.html">script/dl_as.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="dl__lua_8h_source.html">script/dl_lua.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__ui_8h_source.html">dl_ui.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__tool__debug__info_8h_source.html">tool/dl_tool_debug_info.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__tool__ruler_8h_source.html">tool/dl_tool_ruler.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__tool__archiver_8h_source.html">tool/dl_tool_archiver.h</a>&gt;</code><br />
 </div>
-<p><a href="dl_8h_source.html">浏览源代码.</a></p>
+<p><a href="dl_8h_source.html">浏览该文件的源代码.</a></p>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock"><p >dl游戏引擎 </p>
+<div class="textblock"><p>dl游戏引擎 </p>
 <dl class="section version"><dt>版本</dt><dd>1.0 </dd></dl>
 <dl class="section author"><dt>作者</dt><dd>lveyou </dd></dl>
 <dl class="section date"><dt>日期</dt><dd>23-12-23</dd></dl>
@@ -87,7 +107,8 @@
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1
 </small></address>
+</div><!-- doc-content -->
 </body>
 </html>

@@ -3,12 +3,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="generator" content="Doxygen 1.13.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>dl: dl/render/dl_model_loader.h 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -26,7 +28,12 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.9.5 -->
+<!-- 制作者 Doxygen 1.13.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
   <div id="navrow1" class="tabs">
     <ul class="tablist">
       <li><a href="index.html"><span>首页</span></a></li>
@@ -42,16 +49,21 @@
       <li><a href="globals.html"><span>文件成员</span></a></li>
     </ul>
   </div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
 <div id="nav-path" class="navpath">
   <ul>
 <li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_fb7736e1c74498e30aec54e277779486.html">render</a></li>  </ul>
 </div>
 </div><!-- top -->
+<div id="doc-content">
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">类</a> &#124;
 <a href="#namespaces">命名空间</a> &#124;
-<a href="#define-members">宏定义</a> &#124;
 <a href="#func-members">函数</a> &#124;
 <a href="#var-members">变量</a>  </div>
   <div class="headertitle"><div class="title">dl_model_loader.h 文件参考</div></div>
@@ -60,8 +72,9 @@
 <div class="textblock"><code>#include &lt;tiny_obj_loader.h&gt;</code><br />
 <code>#include &lt;tiny_gltf.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="dl__json_8h_source.html">io/dl_json.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="dl__model__object_8h_source.html">render/dl_model_object.h</a>&quot;</code><br />
 </div>
-<p><a href="dl__model__loader_8h_source.html">浏览源代码.</a></p>
+<p><a href="dl__model__loader_8h_source.html">浏览该文件的源代码.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
@@ -74,63 +87,24 @@
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
 命名空间</h2></td></tr>
-<tr class="memitem:namespacedl"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html">dl</a></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html">dl</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
-宏定义</h2></td></tr>
-<tr class="memitem:af14fac7fbc250522a78849d58d5b0811"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dl__model__loader_8h.html#af14fac7fbc250522a78849d58d5b0811">TINYOBJLOADER_IMPLEMENTATION</a></td></tr>
-<tr class="separator:af14fac7fbc250522a78849d58d5b0811"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac203b64c0edef3702d707aed38ab024a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dl__model__loader_8h.html#ac203b64c0edef3702d707aed38ab024a">TINYGLTF_IMPLEMENTATION</a></td></tr>
-<tr class="separator:ac203b64c0edef3702d707aed38ab024a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:adcf522511431b882946a9cb5130555df"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#adcf522511431b882946a9cb5130555df">dl::ShininessToRoughness</a> (float Ypoint)</td></tr>
+<tr class="memitem:adcf522511431b882946a9cb5130555df" id="r_adcf522511431b882946a9cb5130555df"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#adcf522511431b882946a9cb5130555df">dl::ShininessToRoughness</a> (float Ypoint)</td></tr>
 <tr class="separator:adcf522511431b882946a9cb5130555df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 变量</h2></td></tr>
-<tr class="memitem:a86d07709fca1dec7abbe51bb10449857"><td class="memItemLeft" align="right" valign="top">ModelLoader *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a86d07709fca1dec7abbe51bb10449857">dl::g_modelLoader</a></td></tr>
+<tr class="memitem:a86d07709fca1dec7abbe51bb10449857" id="r_a86d07709fca1dec7abbe51bb10449857"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_model_loader.html">ModelLoader</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a86d07709fca1dec7abbe51bb10449857">dl::g_modelLoader</a></td></tr>
 <tr class="separator:a86d07709fca1dec7abbe51bb10449857"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">宏定义说明</h2>
-<a id="ac203b64c0edef3702d707aed38ab024a" name="ac203b64c0edef3702d707aed38ab024a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac203b64c0edef3702d707aed38ab024a">&#9670;&#160;</a></span>TINYGLTF_IMPLEMENTATION</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define TINYGLTF_IMPLEMENTATION</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">在文件 <a class="el" href="dl__model__loader_8h_source.html">dl_model_loader.h</a> 第 <a class="el" href="dl__model__loader_8h_source.html#l00020">20</a> 行定义.</p>
-
-</div>
-</div>
-<a id="af14fac7fbc250522a78849d58d5b0811" name="af14fac7fbc250522a78849d58d5b0811"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af14fac7fbc250522a78849d58d5b0811">&#9670;&#160;</a></span>TINYOBJLOADER_IMPLEMENTATION</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define TINYOBJLOADER_IMPLEMENTATION</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">在文件 <a class="el" href="dl__model__loader_8h_source.html">dl_model_loader.h</a> 第 <a class="el" href="dl__model__loader_8h_source.html#l00018">18</a> 行定义.</p>
-
-</div>
-</div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1
 </small></address>
+</div><!-- doc-content -->
 </body>
 </html>

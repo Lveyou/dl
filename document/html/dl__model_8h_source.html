@@ -3,12 +3,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="generator" content="Doxygen 1.13.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>dl: dl/render/dl_model.h 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -26,7 +28,12 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.9.5 -->
+<!-- 制作者 Doxygen 1.13.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
   <div id="navrow1" class="tabs">
     <ul class="tablist">
       <li><a href="index.html"><span>首页</span></a></li>
@@ -42,31 +49,38 @@
       <li><a href="globals.html"><span>文件成员</span></a></li>
     </ul>
   </div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
 <div id="nav-path" class="navpath">
   <ul>
 <li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_fb7736e1c74498e30aec54e277779486.html">render</a></li>  </ul>
 </div>
 </div><!-- top -->
+<div id="doc-content">
 <div class="header">
   <div class="headertitle"><div class="title">dl_model.h</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="dl__model_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<a href="dl__model_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;vulkan/vulkan.h&gt;</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="dl__model__common_8h.html">dl_model_common.h</a>&quot;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="dl__model__bone_8h.html">dl_model_bone.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="dl__model__data_8h.html">dl_model_data.h</a>&quot;</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>{</div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classdl_1_1_model.html">   23</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_model.html">Model</a></div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>{</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classdl_1_1_model.html#a62eba73ba8142f6707a225685ab0dbcb">   25</a></span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_v_k.html">VK</a>;</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classdl_1_1_model.html#ae4af50bf1743d112cb2c2c784bea21c8">   26</a></span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_actor.html">Actor</a>;<span class="comment">//添加实例</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classdl_1_1_model.html#aaa5a5a1296341d5d91f60f4d9fde2d1c">   27</a></span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_factory_imp.html">FactoryImp</a>;<span class="comment">//获得蒙皮</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classdl_1_1_model.html#a62eba73ba8142f6707a225685ab0dbcb">   25</a></span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_friend" href="classdl_1_1_model.html#a62eba73ba8142f6707a225685ab0dbcb">VK</a>;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classdl_1_1_model.html#ae4af50bf1743d112cb2c2c784bea21c8">   26</a></span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_friend" href="classdl_1_1_model.html#ae4af50bf1743d112cb2c2c784bea21c8">Actor</a>;<span class="comment">//添加实例</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classdl_1_1_model.html#aaa5a5a1296341d5d91f60f4d9fde2d1c">   27</a></span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_friend" href="classdl_1_1_model.html#aaa5a5a1296341d5d91f60f4d9fde2d1c">FactoryImp</a>;<span class="comment">//获得蒙皮</span></div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">private</span>:</div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="comment">//绘制实例</span></div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keyword">struct </span>Node</div>
@@ -83,22 +97,24 @@
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    std::vector&lt;ModelSub&gt; _allSub;      <span class="comment">//子模型数据</span></div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    std::vector&lt;Node&gt; _mulNode; <span class="comment">//实例矩阵（每个actor有一个）</span></div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_class" href="classdl_1_1_bone_data.html">BoneData</a>* _boneData;<span class="comment">//骨骼数据</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_struct" href="structdl_1_1_model_data.html">ModelData</a>* _modelData;</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>};</div>
+</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>}</div>
-<div class="ttc" id="aclassdl_1_1_actor_html"><div class="ttname"><a href="classdl_1_1_actor.html">dl::Actor</a></div><div class="ttdoc">3D绘图对象</div><div class="ttdef"><b>Definition:</b> <a href="dl__actor_8h_source.html#l00028">dl_actor.h:29</a></div></div>
-<div class="ttc" id="aclassdl_1_1_bone_data_html"><div class="ttname"><a href="classdl_1_1_bone_data.html">dl::BoneData</a></div><div class="ttdoc">骨骼数据（多个骨骼）</div><div class="ttdef"><b>Definition:</b> <a href="dl__model__bone_8h_source.html#l00117">dl_model_bone.h:118</a></div></div>
-<div class="ttc" id="aclassdl_1_1_factory_imp_html"><div class="ttname"><a href="classdl_1_1_factory_imp.html">dl::FactoryImp</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__factory__imp_8h_source.html#l00025">dl_factory_imp.h:26</a></div></div>
-<div class="ttc" id="aclassdl_1_1_model_html"><div class="ttname"><a href="classdl_1_1_model.html">dl::Model</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__model_8h_source.html#l00023">dl_model.h:24</a></div></div>
-<div class="ttc" id="aclassdl_1_1_v_k_html"><div class="ttname"><a href="classdl_1_1_v_k.html">dl::VK</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__vk_8h_source.html#l00136">dl_vk.h:137</a></div></div>
-<div class="ttc" id="adl__model__bone_8h_html"><div class="ttname"><a href="dl__model__bone_8h.html">dl_model_bone.h</a></div><div class="ttdoc">模型之骨骼动画</div></div>
+<div class="ttc" id="aclassdl_1_1_model_html"><div class="ttname"><a href="classdl_1_1_model.html">dl::Model</a></div><div class="ttdef"><b>定义</b> <a href="#l00023">dl_model.h:24</a></div></div>
+<div class="ttc" id="aclassdl_1_1_model_html_a62eba73ba8142f6707a225685ab0dbcb"><div class="ttname"><a href="classdl_1_1_model.html#a62eba73ba8142f6707a225685ab0dbcb">dl::Model::VK</a></div><div class="ttdeci">friend class VK</div><div class="ttdef"><b>定义</b> <a href="#l00025">dl_model.h:25</a></div></div>
+<div class="ttc" id="aclassdl_1_1_model_html_aaa5a5a1296341d5d91f60f4d9fde2d1c"><div class="ttname"><a href="classdl_1_1_model.html#aaa5a5a1296341d5d91f60f4d9fde2d1c">dl::Model::FactoryImp</a></div><div class="ttdeci">friend class FactoryImp</div><div class="ttdef"><b>定义</b> <a href="#l00027">dl_model.h:27</a></div></div>
+<div class="ttc" id="aclassdl_1_1_model_html_ae4af50bf1743d112cb2c2c784bea21c8"><div class="ttname"><a href="classdl_1_1_model.html#ae4af50bf1743d112cb2c2c784bea21c8">dl::Model::Actor</a></div><div class="ttdeci">friend class Actor</div><div class="ttdef"><b>定义</b> <a href="#l00026">dl_model.h:26</a></div></div>
 <div class="ttc" id="adl__model__common_8h_html"><div class="ttname"><a href="dl__model__common_8h.html">dl_model_common.h</a></div><div class="ttdoc">模型类</div></div>
-<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00017">dl_array2.h:18</a></div></div>
+<div class="ttc" id="adl__model__data_8h_html"><div class="ttname"><a href="dl__model__data_8h.html">dl_model_data.h</a></div></div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>定义</b> <a href="dl__array2_8h_source.html#l00017">dl_array2.h:18</a></div></div>
+<div class="ttc" id="astructdl_1_1_model_data_html"><div class="ttname"><a href="structdl_1_1_model_data.html">dl::ModelData</a></div><div class="ttdef"><b>定义</b> <a href="dl__model__data_8h_source.html#l00279">dl_model_data.h:280</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1
 </small></address>
+</div><!-- doc-content -->
 </body>
 </html>

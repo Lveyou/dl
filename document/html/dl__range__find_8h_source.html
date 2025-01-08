@@ -3,12 +3,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="generator" content="Doxygen 1.13.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>dl: dl/base/dl_range_find.h 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -26,7 +28,12 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.9.5 -->
+<!-- 制作者 Doxygen 1.13.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
   <div id="navrow1" class="tabs">
     <ul class="tablist">
       <li><a href="index.html"><span>首页</span></a></li>
@@ -42,23 +49,31 @@
       <li><a href="globals.html"><span>文件成员</span></a></li>
     </ul>
   </div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
 <div id="nav-path" class="navpath">
   <ul>
 <li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_78beb56c8eba7ccc6c64d7863d88a69e.html">base</a></li>  </ul>
 </div>
 </div><!-- top -->
+<div id="doc-content">
 <div class="header">
   <div class="headertitle"><div class="title">dl_range_find.h</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="dl__range__find_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<a href="dl__range__find_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="dl__vector2_8h.html">base/dl_vector2.h</a>&quot;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
+<div class="foldopen" id="foldopen00017" data-start="{" data-end="}">
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="namespacedl_1_1_find.html">   17</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl_1_1_find.html">dl::Find</a></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> V&gt;</div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="}">
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="namespacedl_1_1_find.html#a1be5b401685b30f0e6548e77cb94e695">   24</a></span><span class="keywordtype">size_t</span> <a class="code hl_function" href="namespacedl_1_1_find.html#a1be5b401685b30f0e6548e77cb94e695">FirstIndex</a>(<span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; container, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce">V</a>&amp; v)</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>{</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; container.size(); ++i)</div>
@@ -70,9 +85,11 @@
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    }</div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keywordflow">return</span> -1;</div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>}</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> V&gt;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="namespacedl_1_1_find.html#a2cec059f7716857dbb349a374085ad93">   41</a></span><a class="code hl_typedef" href="namespacedl.html#ac3bc53ee97502b404386abc62fe1ea5c">SizeT</a> <a class="code hl_function" href="namespacedl_1_1_find.html#a1be5b401685b30f0e6548e77cb94e695">FirstIndex</a>(<span class="keyword">const</span> <a class="code hl_class" href="classdl_1_1_vector2.html">Vector2&lt;T&gt;</a>&amp; container, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce">V</a>&amp; v)</div>
+<div class="foldopen" id="foldopen00041" data-start="{" data-end="}">
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="namespacedl_1_1_find.html#a2cec059f7716857dbb349a374085ad93">   41</a></span><a class="code hl_typedef" href="namespacedl.html#a1de5801d7e9242fe4b64e966f646429b">SizeT</a> <a class="code hl_function" href="namespacedl_1_1_find.html#a1be5b401685b30f0e6548e77cb94e695">FirstIndex</a>(<span class="keyword">const</span> <a class="code hl_class" href="classdl_1_1_vector2.html">Vector2&lt;T&gt;</a>&amp; container, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce">V</a>&amp; v)</div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>{</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j = 0; j &lt; container.<a class="code hl_function" href="classdl_1_1_vector2.html#a5d842721297924d25d34da2b799436e2">GetHeight</a>(); ++j)</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    {</div>
@@ -86,8 +103,10 @@
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    }</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordflow">return</span> { -1_zu, -1_zu };</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>}</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> C, <span class="keyword">typename</span> F&gt;</div>
+<div class="foldopen" id="foldopen00061" data-start="{" data-end="}">
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="namespacedl_1_1_find.html#a883cceb9e275c9f790a084e743d0f58f">   61</a></span><span class="keyword">auto</span> <a class="code hl_function" href="namespacedl_1_1_find.html#a883cceb9e275c9f790a084e743d0f58f">FirstYes</a>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">C</a>&amp; container, <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a800618943025315f869e4e1f09471012">F</a> func)</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>{</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : container)</div>
@@ -101,25 +120,28 @@
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> = <span class="keyword">typename</span> V::value_type;</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordflow">return</span> (<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>*)<span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>}</div>
+</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>}</div>
-<div class="ttc" id="aclassdl_1_1_vector2_html"><div class="ttname"><a href="classdl_1_1_vector2.html">dl::Vector2</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__vector2_8h_source.html#l00029">dl_vector2.h:30</a></div></div>
-<div class="ttc" id="aclassdl_1_1_vector2_html_a006912fe8f300a5f908dd572926a0187"><div class="ttname"><a href="classdl_1_1_vector2.html#a006912fe8f300a5f908dd572926a0187">dl::Vector2::GetWidth</a></div><div class="ttdeci">unsigned GetWidth() const</div><div class="ttdef"><b>Definition:</b> <a href="dl__vector2_8h_source.html#l00178">dl_vector2.h:178</a></div></div>
-<div class="ttc" id="aclassdl_1_1_vector2_html_a490d725d5cb4a3bff351c4df0e650836"><div class="ttname"><a href="classdl_1_1_vector2.html#a490d725d5cb4a3bff351c4df0e650836">dl::Vector2::Get</a></div><div class="ttdeci">const T &amp; Get(size_t j, size_t i) const</div><div class="ttdoc">返回第j行 第i个</div><div class="ttdef"><b>Definition:</b> <a href="dl__vector2_8h_source.html#l00106">dl_vector2.h:106</a></div></div>
-<div class="ttc" id="aclassdl_1_1_vector2_html_a5d842721297924d25d34da2b799436e2"><div class="ttname"><a href="classdl_1_1_vector2.html#a5d842721297924d25d34da2b799436e2">dl::Vector2::GetHeight</a></div><div class="ttdeci">unsigned GetHeight() const</div><div class="ttdef"><b>Definition:</b> <a href="dl__vector2_8h_source.html#l00183">dl_vector2.h:183</a></div></div>
+</div>
+<div class="ttc" id="aclassdl_1_1_vector2_html"><div class="ttname"><a href="classdl_1_1_vector2.html">dl::Vector2</a></div><div class="ttdef"><b>定义</b> <a href="dl__vector2_8h_source.html#l00029">dl_vector2.h:30</a></div></div>
+<div class="ttc" id="aclassdl_1_1_vector2_html_a006912fe8f300a5f908dd572926a0187"><div class="ttname"><a href="classdl_1_1_vector2.html#a006912fe8f300a5f908dd572926a0187">dl::Vector2::GetWidth</a></div><div class="ttdeci">unsigned GetWidth() const</div><div class="ttdef"><b>定义</b> <a href="dl__vector2_8h_source.html#l00178">dl_vector2.h:178</a></div></div>
+<div class="ttc" id="aclassdl_1_1_vector2_html_a490d725d5cb4a3bff351c4df0e650836"><div class="ttname"><a href="classdl_1_1_vector2.html#a490d725d5cb4a3bff351c4df0e650836">dl::Vector2::Get</a></div><div class="ttdeci">const T &amp; Get(size_t j, size_t i) const</div><div class="ttdoc">返回第j行 第i个</div><div class="ttdef"><b>定义</b> <a href="dl__vector2_8h_source.html#l00106">dl_vector2.h:106</a></div></div>
+<div class="ttc" id="aclassdl_1_1_vector2_html_a5d842721297924d25d34da2b799436e2"><div class="ttname"><a href="classdl_1_1_vector2.html#a5d842721297924d25d34da2b799436e2">dl::Vector2::GetHeight</a></div><div class="ttdeci">unsigned GetHeight() const</div><div class="ttdef"><b>定义</b> <a href="dl__vector2_8h_source.html#l00183">dl_vector2.h:183</a></div></div>
 <div class="ttc" id="adl__vector2_8h_html"><div class="ttname"><a href="dl__vector2_8h.html">dl_vector2.h</a></div><div class="ttdoc">2维vector</div></div>
-<div class="ttc" id="anamespacedl_1_1_find_html"><div class="ttname"><a href="namespacedl_1_1_find.html">dl::Find</a></div><div class="ttdoc">查找算法</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__find_8h_source.html#l00017">dl_range_find.h:18</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_find_html_a1be5b401685b30f0e6548e77cb94e695"><div class="ttname"><a href="namespacedl_1_1_find.html#a1be5b401685b30f0e6548e77cb94e695">dl::Find::FirstIndex</a></div><div class="ttdeci">size_t FirstIndex(const T &amp;container, const V &amp;v)</div><div class="ttdoc">find，返回下标</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__find_8h_source.html#l00024">dl_range_find.h:24</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_find_html_a883cceb9e275c9f790a084e743d0f58f"><div class="ttname"><a href="namespacedl_1_1_find.html#a883cceb9e275c9f790a084e743d0f58f">dl::Find::FirstYes</a></div><div class="ttdeci">auto FirstYes(C &amp;container, F func)</div><div class="ttdoc">find，返回指针</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__find_8h_source.html#l00061">dl_range_find.h:61</a></div></div>
-<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">dl::KeyCode::C</a></div><div class="ttdeci">@ C</div></div>
-<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce">dl::KeyCode::V</a></div><div class="ttdeci">@ V</div></div>
-<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a800618943025315f869e4e1f09471012"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a800618943025315f869e4e1f09471012">dl::KeyCode::F</a></div><div class="ttdeci">@ F</div></div>
-<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::KeyCode::T</a></div><div class="ttdeci">@ T</div></div>
-<div class="ttc" id="anamespacedl_html_ac3bc53ee97502b404386abc62fe1ea5c"><div class="ttname"><a href="namespacedl.html#ac3bc53ee97502b404386abc62fe1ea5c">dl::SizeT</a></div><div class="ttdeci">std::array&lt; std::size_t, 2 &gt; SizeT</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__def_8h_source.html#l00052">dl_type_def.h:52</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_find_html"><div class="ttname"><a href="namespacedl_1_1_find.html">dl::Find</a></div><div class="ttdoc">查找算法</div><div class="ttdef"><b>定义</b> <a href="#l00017">dl_range_find.h:18</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_find_html_a1be5b401685b30f0e6548e77cb94e695"><div class="ttname"><a href="namespacedl_1_1_find.html#a1be5b401685b30f0e6548e77cb94e695">dl::Find::FirstIndex</a></div><div class="ttdeci">size_t FirstIndex(const T &amp;container, const V &amp;v)</div><div class="ttdoc">find，返回下标</div><div class="ttdef"><b>定义</b> <a href="#l00024">dl_range_find.h:24</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_find_html_a883cceb9e275c9f790a084e743d0f58f"><div class="ttname"><a href="namespacedl_1_1_find.html#a883cceb9e275c9f790a084e743d0f58f">dl::Find::FirstYes</a></div><div class="ttdeci">auto FirstYes(C &amp;container, F func)</div><div class="ttdoc">find，返回指针</div><div class="ttdef"><b>定义</b> <a href="#l00061">dl_range_find.h:61</a></div></div>
+<div class="ttc" id="anamespacedl_html_a1de5801d7e9242fe4b64e966f646429b"><div class="ttname"><a href="namespacedl.html#a1de5801d7e9242fe4b64e966f646429b">dl::SizeT</a></div><div class="ttdeci">std::array&lt; std::size_t, 2 &gt; SizeT</div><div class="ttdef"><b>定义</b> <a href="dl__type__def_8h_source.html#l00053">dl_type_def.h:53</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">dl::KeyCode::C</a></div><div class="ttdeci">@ C</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00103">dl_input.h:103</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce">dl::KeyCode::V</a></div><div class="ttdeci">@ V</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00122">dl_input.h:122</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a800618943025315f869e4e1f09471012"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a800618943025315f869e4e1f09471012">dl::KeyCode::F</a></div><div class="ttdeci">@ F</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00106">dl_input.h:106</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::KeyCode::T</a></div><div class="ttdeci">@ T</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00120">dl_input.h:120</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1
 </small></address>
+</div><!-- doc-content -->
 </body>
 </html>

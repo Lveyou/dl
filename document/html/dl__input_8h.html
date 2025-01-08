@@ -3,12 +3,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="generator" content="Doxygen 1.13.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>dl: dl/io/dl_input.h 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -26,7 +28,12 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.9.5 -->
+<!-- 制作者 Doxygen 1.13.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
   <div id="navrow1" class="tabs">
     <ul class="tablist">
       <li><a href="index.html"><span>首页</span></a></li>
@@ -42,11 +49,17 @@
       <li><a href="globals.html"><span>文件成员</span></a></li>
     </ul>
   </div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
 <div id="nav-path" class="navpath">
   <ul>
 <li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_8618662f707661daa8368f9a64c30c2e.html">io</a></li>  </ul>
 </div>
 </div><!-- top -->
+<div id="doc-content">
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">类</a> &#124;
@@ -64,7 +77,7 @@
 <code>#include &quot;<a class="el" href="dl__array__enum_8h_source.html">base/dl_array_enum.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__math_8h_source.html">math/dl_math.h</a>&quot;</code><br />
 </div>
-<p><a href="dl__input_8h_source.html">浏览源代码.</a></p>
+<p><a href="dl__input_8h_source.html">浏览该文件的源代码.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
@@ -75,12 +88,12 @@
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
 命名空间</h2></td></tr>
-<tr class="memitem:namespacedl"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html">dl</a></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html">dl</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
-<tr class="memitem:a9a9c6f421dcef7f54e6c106f7c57cd27"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27">dl::PadCode</a> { <br />
+<tr class="memitem:a9a9c6f421dcef7f54e6c106f7c57cd27" id="r_a9a9c6f421dcef7f54e6c106f7c57cd27"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27">dl::PadCode</a> { <br />
 &#160;&#160;<a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27afbaedde498cdead4f2780217646e9ba1">dl::UP</a> = 0x0001
 , <a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27ac4e0e4e3118472beeb2ae75827450f1f">dl::DOWN</a> = 0x0002
 , <a class="el" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27a684d325a7303f52e64011467ff5c5758">dl::LEFT</a> = 0x0004
@@ -101,7 +114,7 @@
 <br />
  }</td></tr>
 <tr class="separator:a9a9c6f421dcef7f54e6c106f7c57cd27"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad5deb33d72803411d8e683df50ce8451"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451">dl::MouseCode</a> { <br />
+<tr class="memitem:ad5deb33d72803411d8e683df50ce8451" id="r_ad5deb33d72803411d8e683df50ce8451"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451">dl::MouseCode</a> { <br />
 &#160;&#160;<a class="el" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451a684d325a7303f52e64011467ff5c5758">dl::LEFT</a> = 0
 , <a class="el" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451a21507b40c80068eda19865706fdc2403">dl::RIGHT</a> = 1
 , <a class="el" href="namespacedl.html#ad5deb33d72803411d8e683df50ce8451a43eedd8685eb86592022f8da962e3474">dl::MIDDLE</a> = 2
@@ -116,7 +129,7 @@
 <br />
  }</td></tr>
 <tr class="separator:ad5deb33d72803411d8e683df50ce8451"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a38a0162879cdbfbbe99ba16e7a170132"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132">dl::KeyCode</a> : int { <br />
+<tr class="memitem:a38a0162879cdbfbbe99ba16e7a170132" id="r_a38a0162879cdbfbbe99ba16e7a170132"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132">dl::KeyCode</a> : int { <br />
 &#160;&#160;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a696b031073e74bf2cb98e5ef201d4aa3">dl::UNKNOWN</a> = -1
 , <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a6506ae39fdca9845e3a6de3865183e57">dl::SPACE</a> = 32
 , <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a9df35983f4024e31955de0f1e545e888">dl::APOSTROPHE</a> = 39
@@ -276,14 +289,14 @@
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 变量</h2></td></tr>
-<tr class="memitem:aaff4eed820d780821a2c34da26e47de9"><td class="memItemLeft" align="right" valign="top">constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#aaff4eed820d780821a2c34da26e47de9">dl::NUM_MAX_GAME_PAD</a> = 4</td></tr>
-<tr class="memdesc:aaff4eed820d780821a2c34da26e47de9"><td class="mdescLeft">&#160;</td><td class="mdescRight">手柄数量上限  <a href="namespacedl.html#aaff4eed820d780821a2c34da26e47de9">更多...</a><br /></td></tr>
+<tr class="memitem:aaff4eed820d780821a2c34da26e47de9" id="r_aaff4eed820d780821a2c34da26e47de9"><td class="memItemLeft" align="right" valign="top">constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#aaff4eed820d780821a2c34da26e47de9">dl::NUM_MAX_GAME_PAD</a> = 4</td></tr>
+<tr class="memdesc:aaff4eed820d780821a2c34da26e47de9"><td class="mdescLeft">&#160;</td><td class="mdescRight">手柄数量上限  <br /></td></tr>
 <tr class="separator:aaff4eed820d780821a2c34da26e47de9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1447cf8f17a1e656643df1b48f2e33f9"><td class="memItemLeft" align="right" valign="top">Input *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a1447cf8f17a1e656643df1b48f2e33f9">dl::g_input</a></td></tr>
+<tr class="memitem:a1447cf8f17a1e656643df1b48f2e33f9" id="r_a1447cf8f17a1e656643df1b48f2e33f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_input.html">Input</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a1447cf8f17a1e656643df1b48f2e33f9">dl::g_input</a></td></tr>
 <tr class="separator:a1447cf8f17a1e656643df1b48f2e33f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock"><p >键盘与手柄等按键操作 </p>
+<div class="textblock"><p>键盘与手柄等按键操作 </p>
 <dl class="section version"><dt>版本</dt><dd>1.0 </dd></dl>
 <dl class="section author"><dt>作者</dt><dd>lveyou </dd></dl>
 <dl class="section date"><dt>日期</dt><dd>21-03-30 </dd></dl>
@@ -292,7 +305,8 @@
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1
 </small></address>
+</div><!-- doc-content -->
 </body>
 </html>

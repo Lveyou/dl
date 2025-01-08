@@ -3,12 +3,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="generator" content="Doxygen 1.13.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>dl: dl::UI::Tree类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -26,7 +28,12 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.9.5 -->
+<!-- 制作者 Doxygen 1.13.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
   <div id="navrow1" class="tabs">
     <ul class="tablist">
       <li><a href="index.html"><span>首页</span></a></li>
@@ -44,11 +51,17 @@
       <li><a href="functions.html"><span>类成员</span></a></li>
     </ul>
   </div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
 <div id="nav-path" class="navpath">
   <ul>
 <li class="navelem"><a class="el" href="namespacedl.html">dl</a></li><li class="navelem"><a class="el" href="namespacedl_1_1_u_i.html">UI</a></li><li class="navelem"><a class="el" href="classdl_1_1_u_i_1_1_tree.html">Tree</a></li>  </ul>
 </div>
 </div><!-- top -->
+<div id="doc-content">
 <div class="header">
   <div class="summary">
 <a href="#pub-types">Public 类型</a> &#124;
@@ -60,65 +73,65 @@
 <div class="contents">
 
 <p>ui树  
- <a href="classdl_1_1_u_i_1_1_tree.html#details">更多...</a></p>
+ <a href="#details">更多...</a></p>
 
 <p><code>#include &lt;<a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
-<tr class="memitem:ae19106e6a2144031e23ecdcbf4181c49"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </td></tr>
-<tr class="memitem:ae19106e6a2144031e23ecdcbf4181c49"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#ae19106e6a2144031e23ecdcbf4181c49">CbSetContent</a> = std::function&lt; void(<a class="el" href="classdl_1_1_u_i_1_1_panel.html">UI::Panel</a> *panel, const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v)&gt;</td></tr>
+<tr class="memitem:ae19106e6a2144031e23ecdcbf4181c49" id="r_ae19106e6a2144031e23ecdcbf4181c49"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:ae19106e6a2144031e23ecdcbf4181c49"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ae19106e6a2144031e23ecdcbf4181c49">CbSetContent</a> = std::function&lt;void(<a class="el" href="classdl_1_1_u_i_1_1_panel.html">UI::Panel</a>* panel, const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; v)&gt;</td></tr>
 <tr class="separator:ae19106e6a2144031e23ecdcbf4181c49"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4b212d0a5398003f277aa908ede720b5"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a4b212d0a5398003f277aa908ede720b5">CbSetPosition</a> = std::function&lt; void(<a class="el" href="classdl_1_1_u_i_1_1_panel.html">UI::Panel</a> *panel, size_t y, size_t extra)&gt;</td></tr>
+<tr class="memitem:a4b212d0a5398003f277aa908ede720b5" id="r_a4b212d0a5398003f277aa908ede720b5"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b212d0a5398003f277aa908ede720b5">CbSetPosition</a> = std::function&lt;void(<a class="el" href="classdl_1_1_u_i_1_1_panel.html">UI::Panel</a>* panel, size_t y, size_t extra)&gt;</td></tr>
 <tr class="separator:a4b212d0a5398003f277aa908ede720b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a5aa14ec5db2f39c6857a43283ffaf2fa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a5aa14ec5db2f39c6857a43283ffaf2fa">SetCallbackSetPosition</a> (<a class="el" href="classdl_1_1_u_i_1_1_tree.html#a4b212d0a5398003f277aa908ede720b5">CbSetPosition</a> func)</td></tr>
-<tr class="memdesc:a5aa14ec5db2f39c6857a43283ffaf2fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置位置回调  <a href="classdl_1_1_u_i_1_1_tree.html#a5aa14ec5db2f39c6857a43283ffaf2fa">更多...</a><br /></td></tr>
+<tr class="memitem:a5aa14ec5db2f39c6857a43283ffaf2fa" id="r_a5aa14ec5db2f39c6857a43283ffaf2fa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5aa14ec5db2f39c6857a43283ffaf2fa">SetCallbackSetPosition</a> (<a class="el" href="#a4b212d0a5398003f277aa908ede720b5">CbSetPosition</a> func)</td></tr>
+<tr class="memdesc:a5aa14ec5db2f39c6857a43283ffaf2fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置位置回调  <br /></td></tr>
 <tr class="separator:a5aa14ec5db2f39c6857a43283ffaf2fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a36f2776d821b0c396c54d67fc993259b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a36f2776d821b0c396c54d67fc993259b">Update</a> ()</td></tr>
+<tr class="memitem:a36f2776d821b0c396c54d67fc993259b" id="r_a36f2776d821b0c396c54d67fc993259b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36f2776d821b0c396c54d67fc993259b">Update</a> ()</td></tr>
 <tr class="separator:a36f2776d821b0c396c54d67fc993259b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a830cde80f7a069860a6acb5f395fb89b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a830cde80f7a069860a6acb5f395fb89b">Render</a> ()</td></tr>
+<tr class="memitem:a830cde80f7a069860a6acb5f395fb89b" id="r_a830cde80f7a069860a6acb5f395fb89b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a830cde80f7a069860a6acb5f395fb89b">Render</a> ()</td></tr>
 <tr class="separator:a830cde80f7a069860a6acb5f395fb89b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa1e547ce3b57a912ce878c6b6c50d950"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </td></tr>
-<tr class="memitem:aa1e547ce3b57a912ce878c6b6c50d950"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#aa1e547ce3b57a912ce878c6b6c50d950">Refresh</a> (const <a class="el" href="classdl_1_1_n_tree.html">NTree</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; &amp;tree, <a class="el" href="classdl_1_1_u_i_1_1_tree.html#ae19106e6a2144031e23ecdcbf4181c49">CbSetContent</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; cb)</td></tr>
-<tr class="memdesc:aa1e547ce3b57a912ce878c6b6c50d950"><td class="mdescLeft">&#160;</td><td class="mdescRight">按树构建ui  <a href="classdl_1_1_u_i_1_1_tree.html#aa1e547ce3b57a912ce878c6b6c50d950">更多...</a><br /></td></tr>
+<tr class="memitem:aa1e547ce3b57a912ce878c6b6c50d950" id="r_aa1e547ce3b57a912ce878c6b6c50d950"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:aa1e547ce3b57a912ce878c6b6c50d950"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#aa1e547ce3b57a912ce878c6b6c50d950">Refresh</a> (const <a class="el" href="classdl_1_1_n_tree.html">NTree</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; &amp;tree, <a class="el" href="#ae19106e6a2144031e23ecdcbf4181c49">CbSetContent</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; cb)</td></tr>
+<tr class="memdesc:aa1e547ce3b57a912ce878c6b6c50d950"><td class="mdescLeft">&#160;</td><td class="mdescRight">按树构建ui  <br /></td></tr>
 <tr class="separator:aa1e547ce3b57a912ce878c6b6c50d950"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae68285ab86015e6aba021dd8b1524005"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#ae68285ab86015e6aba021dd8b1524005">Clear</a> ()</td></tr>
+<tr class="memitem:ae68285ab86015e6aba021dd8b1524005" id="r_ae68285ab86015e6aba021dd8b1524005"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae68285ab86015e6aba021dd8b1524005">Clear</a> ()</td></tr>
 <tr class="separator:ae68285ab86015e6aba021dd8b1524005"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0b5d15410c428fb19490be66f3ec5fe0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a0b5d15410c428fb19490be66f3ec5fe0">IsPickup</a> ()</td></tr>
+<tr class="memitem:a0b5d15410c428fb19490be66f3ec5fe0" id="r_a0b5d15410c428fb19490be66f3ec5fe0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b5d15410c428fb19490be66f3ec5fe0">IsPickup</a> ()</td></tr>
 <tr class="separator:a0b5d15410c428fb19490be66f3ec5fe0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a37b7497f08e9ab4a8b1be167794dea2d"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a37b7497f08e9ab4a8b1be167794dea2d">IsSelectChange</a> ()</td></tr>
-<tr class="memdesc:a37b7497f08e9ab4a8b1be167794dea2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">选中状态变更  <a href="classdl_1_1_u_i_1_1_tree.html#a37b7497f08e9ab4a8b1be167794dea2d">更多...</a><br /></td></tr>
+<tr class="memitem:a37b7497f08e9ab4a8b1be167794dea2d" id="r_a37b7497f08e9ab4a8b1be167794dea2d"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37b7497f08e9ab4a8b1be167794dea2d">IsSelectChange</a> ()</td></tr>
+<tr class="memdesc:a37b7497f08e9ab4a8b1be167794dea2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">选中状态变更  <br /></td></tr>
 <tr class="separator:a37b7497f08e9ab4a8b1be167794dea2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a458aa5150d17aad7db9a4cdee7006c6c"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a458aa5150d17aad7db9a4cdee7006c6c">GetSelectIndex</a> ()</td></tr>
-<tr class="memdesc:a458aa5150d17aad7db9a4cdee7006c6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回选中下标  <a href="classdl_1_1_u_i_1_1_tree.html#a458aa5150d17aad7db9a4cdee7006c6c">更多...</a><br /></td></tr>
+<tr class="memitem:a458aa5150d17aad7db9a4cdee7006c6c" id="r_a458aa5150d17aad7db9a4cdee7006c6c"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a458aa5150d17aad7db9a4cdee7006c6c">GetSelectIndex</a> ()</td></tr>
+<tr class="memdesc:a458aa5150d17aad7db9a4cdee7006c6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回选中下标  <br /></td></tr>
 <tr class="separator:a458aa5150d17aad7db9a4cdee7006c6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5880a9be7926ff0f1a965fb1e28b9a60"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a5880a9be7926ff0f1a965fb1e28b9a60">GetSelect</a> ()</td></tr>
-<tr class="memdesc:a5880a9be7926ff0f1a965fb1e28b9a60"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回选中元素  <a href="classdl_1_1_u_i_1_1_tree.html#a5880a9be7926ff0f1a965fb1e28b9a60">更多...</a><br /></td></tr>
+<tr class="memitem:a5880a9be7926ff0f1a965fb1e28b9a60" id="r_a5880a9be7926ff0f1a965fb1e28b9a60"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5880a9be7926ff0f1a965fb1e28b9a60">GetSelect</a> ()</td></tr>
+<tr class="memdesc:a5880a9be7926ff0f1a965fb1e28b9a60"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回选中元素  <br /></td></tr>
 <tr class="separator:a5880a9be7926ff0f1a965fb1e28b9a60"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af4e0a78263384d7031385b16d2dc2193"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#af4e0a78263384d7031385b16d2dc2193">SetOrder</a> (float order)</td></tr>
-<tr class="memdesc:af4e0a78263384d7031385b16d2dc2193"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置绘制顺序  <a href="classdl_1_1_u_i_1_1_tree.html#af4e0a78263384d7031385b16d2dc2193">更多...</a><br /></td></tr>
+<tr class="memitem:af4e0a78263384d7031385b16d2dc2193" id="r_af4e0a78263384d7031385b16d2dc2193"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4e0a78263384d7031385b16d2dc2193">SetOrder</a> (float order)</td></tr>
+<tr class="memdesc:af4e0a78263384d7031385b16d2dc2193"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置绘制顺序  <br /></td></tr>
 <tr class="separator:af4e0a78263384d7031385b16d2dc2193"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac5d1cf647af241ba178969e260fd44e1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#ac5d1cf647af241ba178969e260fd44e1">SetSize</a> (const <a class="el" href="namespacedl.html#a08d600d694b7c8c76d0e32ff8f2db5fc">Size</a> &amp;size)</td></tr>
-<tr class="memdesc:ac5d1cf647af241ba178969e260fd44e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置大小  <a href="classdl_1_1_u_i_1_1_tree.html#ac5d1cf647af241ba178969e260fd44e1">更多...</a><br /></td></tr>
+<tr class="memitem:ac5d1cf647af241ba178969e260fd44e1" id="r_ac5d1cf647af241ba178969e260fd44e1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac5d1cf647af241ba178969e260fd44e1">SetSize</a> (const <a class="el" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> &amp;size)</td></tr>
+<tr class="memdesc:ac5d1cf647af241ba178969e260fd44e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置大小  <br /></td></tr>
 <tr class="separator:ac5d1cf647af241ba178969e260fd44e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abb5412c689b3fb1af089c166a46551bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_coor.html">Coor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#abb5412c689b3fb1af089c166a46551bf">GetCoor</a> ()</td></tr>
+<tr class="memitem:abb5412c689b3fb1af089c166a46551bf" id="r_abb5412c689b3fb1af089c166a46551bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_coor.html">Coor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb5412c689b3fb1af089c166a46551bf">GetCoor</a> ()</td></tr>
 <tr class="separator:abb5412c689b3fb1af089c166a46551bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aee3336513a6c64013dce61e48e081170"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_components.html">Components</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#aee3336513a6c64013dce61e48e081170">GetCpt</a> ()</td></tr>
+<tr class="memitem:aee3336513a6c64013dce61e48e081170" id="r_aee3336513a6c64013dce61e48e081170"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_components.html">Components</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee3336513a6c64013dce61e48e081170">GetCpt</a> ()</td></tr>
 <tr class="separator:aee3336513a6c64013dce61e48e081170"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8bb6c8434484e4b9e83b515f2e760067"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a8bb6c8434484e4b9e83b515f2e760067">~Tree</a> ()</td></tr>
+<tr class="memitem:a8bb6c8434484e4b9e83b515f2e760067" id="r_a8bb6c8434484e4b9e83b515f2e760067"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8bb6c8434484e4b9e83b515f2e760067">~Tree</a> ()</td></tr>
 <tr class="separator:a8bb6c8434484e4b9e83b515f2e760067"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 静态 Public 成员函数</h2></td></tr>
-<tr class="memitem:a44fb1762dc1be3c0f87c2ccca986f5be"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classdl_1_1_u_i_1_1_tree.html">Tree</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a44fb1762dc1be3c0f87c2ccca986f5be">Create</a> (<a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *item)</td></tr>
-<tr class="memdesc:a44fb1762dc1be3c0f87c2ccca986f5be"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建列表框  <a href="classdl_1_1_u_i_1_1_tree.html#a44fb1762dc1be3c0f87c2ccca986f5be">更多...</a><br /></td></tr>
+<tr class="memitem:a44fb1762dc1be3c0f87c2ccca986f5be" id="r_a44fb1762dc1be3c0f87c2ccca986f5be"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classdl_1_1_u_i_1_1_tree.html">Tree</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44fb1762dc1be3c0f87c2ccca986f5be">Create</a> (<a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *item)</td></tr>
+<tr class="memdesc:a44fb1762dc1be3c0f87c2ccca986f5be"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建列表框  <br /></td></tr>
 <tr class="separator:a44fb1762dc1be3c0f87c2ccca986f5be"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock"><p >ui树 </p>
+<div class="textblock"><p>ui树 </p>
 
 <p class="definition">在文件 <a class="el" href="dl__ui__tree_8h_source.html">dl_ui_tree.h</a> 第 <a class="el" href="dl__ui__tree_8h_source.html#l00024">24</a> 行定义.</p>
 </div><h2 class="groupheader">成员类型定义说明</h2>
@@ -128,10 +141,10 @@ Public 成员函数</h2></td></tr>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="classdl_1_1_u_i_1_1_tree.html#ae19106e6a2144031e23ecdcbf4181c49">dl::UI::Tree::CbSetContent</a> =  std::function&lt;void(<a class="el" href="classdl_1_1_u_i_1_1_panel.html">UI::Panel</a>* panel, const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; v)&gt;</td>
+          <td class="memname">using <a class="el" href="#ae19106e6a2144031e23ecdcbf4181c49">dl::UI::Tree::CbSetContent</a> = std::function&lt;void(<a class="el" href="classdl_1_1_u_i_1_1_panel.html">UI::Panel</a>* panel, const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; v)&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -147,7 +160,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="classdl_1_1_u_i_1_1_tree.html#a4b212d0a5398003f277aa908ede720b5">dl::UI::Tree::CbSetPosition</a> =  std::function&lt;void(<a class="el" href="classdl_1_1_u_i_1_1_panel.html">UI::Panel</a>* panel, size_t y, size_t extra)&gt;</td>
+          <td class="memname">using <a class="el" href="#a4b212d0a5398003f277aa908ede720b5">dl::UI::Tree::CbSetPosition</a> = std::function&lt;void(<a class="el" href="classdl_1_1_u_i_1_1_panel.html">UI::Panel</a>* panel, size_t y, size_t extra)&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -169,13 +182,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">dl::UI::Tree::~Tree </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -194,7 +207,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">void dl::UI::Tree::Clear </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -214,14 +227,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">static <a class="el" href="classdl_1_1_u_i_1_1_tree.html">Tree</a> * dl::UI::Tree::Create </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *&#160;</td>
-          <td class="paramname"><em>item</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *</td>          <td class="paramname"><span class="paramname"><em>item</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -251,13 +263,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="classdl_1_1_coor.html">Coor</a> * dl::UI::Tree::GetCoor </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -278,13 +290,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="classdl_1_1_components.html">Components</a> * dl::UI::Tree::GetCpt </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -305,13 +317,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> * dl::UI::Tree::GetSelect </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -334,13 +346,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">std::size_t dl::UI::Tree::GetSelectIndex </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -363,13 +375,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">bool dl::UI::Tree::IsPickup </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -390,13 +402,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">std::size_t dl::UI::Tree::IsSelectChange </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -419,7 +431,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -427,24 +439,17 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">void dl::UI::Tree::Refresh </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="classdl_1_1_n_tree.html">NTree</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; &amp;&#160;</td>
-          <td class="paramname"><em>tree</em>, </td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_n_tree.html">NTree</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>tree</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#ae19106e6a2144031e23ecdcbf4181c49">CbSetContent</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt;&#160;</td>
-          <td class="paramname"><em>cb</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
+          <td class="paramtype"><a class="el" href="#ae19106e6a2144031e23ecdcbf4181c49">CbSetContent</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>cb</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -474,13 +479,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">void dl::UI::Tree::Render </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -501,14 +506,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">void dl::UI::Tree::SetCallbackSetPosition </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classdl_1_1_u_i_1_1_tree.html#a4b212d0a5398003f277aa908ede720b5">CbSetPosition</a>&#160;</td>
-          <td class="paramname"><em>func</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a4b212d0a5398003f277aa908ede720b5">CbSetPosition</a></td>          <td class="paramname"><span class="paramname"><em>func</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -538,14 +542,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">void dl::UI::Tree::SetOrder </td>
           <td>(</td>
-          <td class="paramtype">float&#160;</td>
-          <td class="paramname"><em>order</em></td><td>)</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>order</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -568,14 +571,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">void dl::UI::Tree::SetSize </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#a08d600d694b7c8c76d0e32ff8f2db5fc">Size</a> &amp;&#160;</td>
-          <td class="paramname"><em>size</em></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -598,13 +600,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">void dl::UI::Tree::Update </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -619,7 +621,8 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1
 </small></address>
+</div><!-- doc-content -->
 </body>
 </html>

@@ -3,12 +3,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="generator" content="Doxygen 1.13.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>dl: dl/io/dl_db.h 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -26,7 +28,12 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.9.5 -->
+<!-- 制作者 Doxygen 1.13.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
   <div id="navrow1" class="tabs">
     <ul class="tablist">
       <li><a href="index.html"><span>首页</span></a></li>
@@ -42,16 +49,22 @@
       <li><a href="globals.html"><span>文件成员</span></a></li>
     </ul>
   </div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
 <div id="nav-path" class="navpath">
   <ul>
 <li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_8618662f707661daa8368f9a64c30c2e.html">io</a></li>  </ul>
 </div>
 </div><!-- top -->
+<div id="doc-content">
 <div class="header">
   <div class="headertitle"><div class="title">dl_db.h</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="dl__db_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<a href="dl__db_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;string&gt;</span></div>
@@ -59,16 +72,21 @@
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="dl__vector2_8h.html">base/dl_vector2.h</a>&quot;</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">struct </span>sqlite3;</div>
+<div class="foldopen" id="foldopen00019" data-start="{" data-end="}">
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="namespacedl_1_1_d_b.html">   19</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl_1_1_d_b.html">dl::DB</a></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>{</div>
+<div class="foldopen" id="foldopen00021" data-start="{" data-end="};">
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="classdl_1_1_d_b_1_1_sqlite.html">   21</a></span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_d_b_1_1_sqlite.html">Sqlite</a></div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>{</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="}">
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classdl_1_1_d_b_1_1_sqlite.html#a03f3d6dcb798ad6bde3c64a89bbbd295">   24</a></span>    <span class="keyword">static</span> <a class="code hl_class" href="classdl_1_1_d_b_1_1_sqlite.html">Sqlite</a>* <a class="code hl_function" href="classdl_1_1_d_b_1_1_sqlite.html#a03f3d6dcb798ad6bde3c64a89bbbd295">Create</a>()</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    {</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <a class="code hl_class" href="classdl_1_1_d_b_1_1_sqlite.html">Sqlite</a>* ret = <span class="keyword">new</span> <a class="code hl_class" href="classdl_1_1_d_b_1_1_sqlite.html">Sqlite</a>;</div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <span class="keywordflow">return</span> ret;</div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    }</div>
+</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classdl_1_1_d_b_1_1_sqlite.html#afa965bd968ba20bebded7f3ee49e71f5">   33</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classdl_1_1_d_b_1_1_sqlite.html#afa965bd968ba20bebded7f3ee49e71f5">Open</a>(std::string_view path_name);</div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classdl_1_1_d_b_1_1_sqlite.html#a58876a53c9ae4b23a86c76f48e8e3ac7">   38</a></span>    <a class="code hl_class" href="classdl_1_1_vector2.html">dl::Vector2&lt;std::string&gt;</a> <a class="code hl_function" href="classdl_1_1_d_b_1_1_sqlite.html#a58876a53c9ae4b23a86c76f48e8e3ac7">Exec</a>(std::string_view str);</div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
@@ -76,19 +94,22 @@
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keyword">private</span>:</div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    sqlite3* _data;</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>};</div>
+</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>}</div>
-<div class="ttc" id="aclassdl_1_1_d_b_1_1_sqlite_html"><div class="ttname"><a href="classdl_1_1_d_b_1_1_sqlite.html">dl::DB::Sqlite</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__db_8h_source.html#l00021">dl_db.h:22</a></div></div>
-<div class="ttc" id="aclassdl_1_1_d_b_1_1_sqlite_html_a03f3d6dcb798ad6bde3c64a89bbbd295"><div class="ttname"><a href="classdl_1_1_d_b_1_1_sqlite.html#a03f3d6dcb798ad6bde3c64a89bbbd295">dl::DB::Sqlite::Create</a></div><div class="ttdeci">static Sqlite * Create()</div><div class="ttdef"><b>Definition:</b> <a href="dl__db_8h_source.html#l00024">dl_db.h:24</a></div></div>
+</div>
+<div class="ttc" id="aclassdl_1_1_d_b_1_1_sqlite_html"><div class="ttname"><a href="classdl_1_1_d_b_1_1_sqlite.html">dl::DB::Sqlite</a></div><div class="ttdef"><b>定义</b> <a href="#l00021">dl_db.h:22</a></div></div>
+<div class="ttc" id="aclassdl_1_1_d_b_1_1_sqlite_html_a03f3d6dcb798ad6bde3c64a89bbbd295"><div class="ttname"><a href="classdl_1_1_d_b_1_1_sqlite.html#a03f3d6dcb798ad6bde3c64a89bbbd295">dl::DB::Sqlite::Create</a></div><div class="ttdeci">static Sqlite * Create()</div><div class="ttdef"><b>定义</b> <a href="#l00024">dl_db.h:24</a></div></div>
 <div class="ttc" id="aclassdl_1_1_d_b_1_1_sqlite_html_a58876a53c9ae4b23a86c76f48e8e3ac7"><div class="ttname"><a href="classdl_1_1_d_b_1_1_sqlite.html#a58876a53c9ae4b23a86c76f48e8e3ac7">dl::DB::Sqlite::Exec</a></div><div class="ttdeci">dl::Vector2&lt; std::string &gt; Exec(std::string_view str)</div><div class="ttdoc">执行sql语句</div></div>
 <div class="ttc" id="aclassdl_1_1_d_b_1_1_sqlite_html_aaa7a6ff6ddcf126663133d0cc65d2a1b"><div class="ttname"><a href="classdl_1_1_d_b_1_1_sqlite.html#aaa7a6ff6ddcf126663133d0cc65d2a1b">dl::DB::Sqlite::~Sqlite</a></div><div class="ttdeci">~Sqlite()</div></div>
 <div class="ttc" id="aclassdl_1_1_d_b_1_1_sqlite_html_afa965bd968ba20bebded7f3ee49e71f5"><div class="ttname"><a href="classdl_1_1_d_b_1_1_sqlite.html#afa965bd968ba20bebded7f3ee49e71f5">dl::DB::Sqlite::Open</a></div><div class="ttdeci">bool Open(std::string_view path_name)</div><div class="ttdoc">打开数据库</div></div>
-<div class="ttc" id="aclassdl_1_1_vector2_html"><div class="ttname"><a href="classdl_1_1_vector2.html">dl::Vector2</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__vector2_8h_source.html#l00029">dl_vector2.h:30</a></div></div>
+<div class="ttc" id="aclassdl_1_1_vector2_html"><div class="ttname"><a href="classdl_1_1_vector2.html">dl::Vector2</a></div><div class="ttdef"><b>定义</b> <a href="dl__vector2_8h_source.html#l00029">dl_vector2.h:30</a></div></div>
 <div class="ttc" id="adl__vector2_8h_html"><div class="ttname"><a href="dl__vector2_8h.html">dl_vector2.h</a></div><div class="ttdoc">2维vector</div></div>
-<div class="ttc" id="anamespacedl_1_1_d_b_html"><div class="ttname"><a href="namespacedl_1_1_d_b.html">dl::DB</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__db_8h_source.html#l00019">dl_db.h:20</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_d_b_html"><div class="ttname"><a href="namespacedl_1_1_d_b.html">dl::DB</a></div><div class="ttdef"><b>定义</b> <a href="#l00019">dl_db.h:20</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1
 </small></address>
+</div><!-- doc-content -->
 </body>
 </html>

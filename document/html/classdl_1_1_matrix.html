@@ -3,12 +3,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="generator" content="Doxygen 1.13.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>dl: dl::Matrix&lt; T, M, N &gt; 模板类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -26,7 +28,12 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.9.5 -->
+<!-- 制作者 Doxygen 1.13.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
   <div id="navrow1" class="tabs">
     <ul class="tablist">
       <li><a href="index.html"><span>首页</span></a></li>
@@ -44,11 +51,17 @@
       <li><a href="functions.html"><span>类成员</span></a></li>
     </ul>
   </div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
 <div id="nav-path" class="navpath">
   <ul>
 <li class="navelem"><a class="el" href="namespacedl.html">dl</a></li><li class="navelem"><a class="el" href="classdl_1_1_matrix.html">Matrix</a></li>  </ul>
 </div>
 </div><!-- top -->
+<div id="doc-content">
 <div class="header">
   <div class="summary">
 <a href="#pub-types">Public 类型</a> &#124;
@@ -63,50 +76,52 @@
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
-<tr class="memitem:aa7748e2b5a2d480c8caf2486bfa34afb"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html#aa7748e2b5a2d480c8caf2486bfa34afb">Row</a> = std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;</td></tr>
+<tr class="memitem:aa7748e2b5a2d480c8caf2486bfa34afb" id="r_aa7748e2b5a2d480c8caf2486bfa34afb"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7748e2b5a2d480c8caf2486bfa34afb">Row</a> = std::array&lt;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a>&gt;</td></tr>
 <tr class="separator:aa7748e2b5a2d480c8caf2486bfa34afb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad8415cec4e32bfbcbf4b070445543a08"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html#ad8415cec4e32bfbcbf4b070445543a08">Col</a> = std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a> &gt;</td></tr>
+<tr class="memitem:ad8415cec4e32bfbcbf4b070445543a08" id="r_ad8415cec4e32bfbcbf4b070445543a08"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8415cec4e32bfbcbf4b070445543a08">Col</a> = std::array&lt;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>&gt;</td></tr>
 <tr class="separator:ad8415cec4e32bfbcbf4b070445543a08"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:adc10fe6078a5882926e5e014b87ee6a8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html#adc10fe6078a5882926e5e014b87ee6a8">Matrix</a> ()</td></tr>
+<tr class="memitem:adc10fe6078a5882926e5e014b87ee6a8" id="r_adc10fe6078a5882926e5e014b87ee6a8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc10fe6078a5882926e5e014b87ee6a8">Matrix</a> ()</td></tr>
 <tr class="separator:adc10fe6078a5882926e5e014b87ee6a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aebc4b3dc8b77308873b5af07306d163c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html#aebc4b3dc8b77308873b5af07306d163c">Matrix</a> (const std::array&lt; <a class="el" href="classdl_1_1_matrix.html#aa7748e2b5a2d480c8caf2486bfa34afb">Row</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a> &gt; &amp;mul_fow)</td></tr>
-<tr class="memdesc:aebc4b3dc8b77308873b5af07306d163c"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化  <a href="classdl_1_1_matrix.html#aebc4b3dc8b77308873b5af07306d163c">更多...</a><br /></td></tr>
+<tr class="memitem:aebc4b3dc8b77308873b5af07306d163c" id="r_aebc4b3dc8b77308873b5af07306d163c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aebc4b3dc8b77308873b5af07306d163c">Matrix</a> (const std::array&lt; <a class="el" href="#aa7748e2b5a2d480c8caf2486bfa34afb">Row</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a> &gt; &amp;mul_fow)</td></tr>
+<tr class="memdesc:aebc4b3dc8b77308873b5af07306d163c"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化  <br /></td></tr>
 <tr class="separator:aebc4b3dc8b77308873b5af07306d163c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a692d2c8e9f6243b042a06af7ee873be9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html#a692d2c8e9f6243b042a06af7ee873be9">Matrix</a> (const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> *p)</td></tr>
-<tr class="memdesc:a692d2c8e9f6243b042a06af7ee873be9"><td class="mdescLeft">&#160;</td><td class="mdescRight">传入地址构造，注意矩阵存储方式  <a href="classdl_1_1_matrix.html#a692d2c8e9f6243b042a06af7ee873be9">更多...</a><br /></td></tr>
+<tr class="memitem:a692d2c8e9f6243b042a06af7ee873be9" id="r_a692d2c8e9f6243b042a06af7ee873be9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a692d2c8e9f6243b042a06af7ee873be9">Matrix</a> (const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> *p)</td></tr>
+<tr class="memdesc:a692d2c8e9f6243b042a06af7ee873be9"><td class="mdescLeft">&#160;</td><td class="mdescRight">传入地址构造，注意矩阵存储方式  <br /></td></tr>
 <tr class="separator:a692d2c8e9f6243b042a06af7ee873be9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a82c3ff6088a69e759320927112acd99d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_matrix.html#ad8415cec4e32bfbcbf4b070445543a08">Col</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html#a82c3ff6088a69e759320927112acd99d">operator[]</a> (size_t j)</td></tr>
-<tr class="memdesc:a82c3ff6088a69e759320927112acd99d"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第j列  <a href="classdl_1_1_matrix.html#a82c3ff6088a69e759320927112acd99d">更多...</a><br /></td></tr>
+<tr class="memitem:a82c3ff6088a69e759320927112acd99d" id="r_a82c3ff6088a69e759320927112acd99d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad8415cec4e32bfbcbf4b070445543a08">Col</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82c3ff6088a69e759320927112acd99d">operator[]</a> (size_t j)</td></tr>
+<tr class="memdesc:a82c3ff6088a69e759320927112acd99d"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第j列  <br /></td></tr>
 <tr class="separator:a82c3ff6088a69e759320927112acd99d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0d6f98c236c4564b6cdab2b9351036bd"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classdl_1_1_matrix.html#ad8415cec4e32bfbcbf4b070445543a08">Col</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html#a0d6f98c236c4564b6cdab2b9351036bd">operator[]</a> (size_t j) const</td></tr>
-<tr class="memdesc:a0d6f98c236c4564b6cdab2b9351036bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第j列  <a href="classdl_1_1_matrix.html#a0d6f98c236c4564b6cdab2b9351036bd">更多...</a><br /></td></tr>
+<tr class="memitem:a0d6f98c236c4564b6cdab2b9351036bd" id="r_a0d6f98c236c4564b6cdab2b9351036bd"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="#ad8415cec4e32bfbcbf4b070445543a08">Col</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d6f98c236c4564b6cdab2b9351036bd">operator[]</a> (size_t j) const</td></tr>
+<tr class="memdesc:a0d6f98c236c4564b6cdab2b9351036bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第j列  <br /></td></tr>
 <tr class="separator:a0d6f98c236c4564b6cdab2b9351036bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7a52c617d4903457eaebcec8cae8efa4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_matrix.html">Matrix</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html#a7a52c617d4903457eaebcec8cae8efa4">operator+=</a> (const <a class="el" href="classdl_1_1_matrix.html">Matrix</a> &amp;b)</td></tr>
-<tr class="memdesc:a7a52c617d4903457eaebcec8cae8efa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">矩阵 加 矩阵  <a href="classdl_1_1_matrix.html#a7a52c617d4903457eaebcec8cae8efa4">更多...</a><br /></td></tr>
+<tr class="memitem:a7a52c617d4903457eaebcec8cae8efa4" id="r_a7a52c617d4903457eaebcec8cae8efa4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_matrix.html">Matrix</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a52c617d4903457eaebcec8cae8efa4">operator+=</a> (const <a class="el" href="classdl_1_1_matrix.html">Matrix</a> &amp;b)</td></tr>
+<tr class="memdesc:a7a52c617d4903457eaebcec8cae8efa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">矩阵 加 矩阵  <br /></td></tr>
 <tr class="separator:a7a52c617d4903457eaebcec8cae8efa4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa6bf7f9e4b9e2febf3751c751d74d2af"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_matrix.html">Matrix</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html#aa6bf7f9e4b9e2febf3751c751d74d2af">operator*=</a> (const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v)</td></tr>
-<tr class="memdesc:aa6bf7f9e4b9e2febf3751c751d74d2af"><td class="mdescLeft">&#160;</td><td class="mdescRight">矩阵 乘 值  <a href="classdl_1_1_matrix.html#aa6bf7f9e4b9e2febf3751c751d74d2af">更多...</a><br /></td></tr>
+<tr class="memitem:aa6bf7f9e4b9e2febf3751c751d74d2af" id="r_aa6bf7f9e4b9e2febf3751c751d74d2af"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_matrix.html">Matrix</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6bf7f9e4b9e2febf3751c751d74d2af">operator*=</a> (const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v)</td></tr>
+<tr class="memdesc:aa6bf7f9e4b9e2febf3751c751d74d2af"><td class="mdescLeft">&#160;</td><td class="mdescRight">矩阵 乘 值  <br /></td></tr>
 <tr class="separator:aa6bf7f9e4b9e2febf3751c751d74d2af"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a02fe138dc764572fe03998869281d0bd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_matrix.html">Matrix</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html#a02fe138dc764572fe03998869281d0bd">operator*=</a> (const <a class="el" href="classdl_1_1_matrix.html">Matrix</a> &amp;b)</td></tr>
-<tr class="memdesc:a02fe138dc764572fe03998869281d0bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">矩阵 乘 矩阵  <a href="classdl_1_1_matrix.html#a02fe138dc764572fe03998869281d0bd">更多...</a><br /></td></tr>
+<tr class="memitem:a02fe138dc764572fe03998869281d0bd" id="r_a02fe138dc764572fe03998869281d0bd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_matrix.html">Matrix</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02fe138dc764572fe03998869281d0bd">operator*=</a> (const <a class="el" href="classdl_1_1_matrix.html">Matrix</a> &amp;b)</td></tr>
+<tr class="memdesc:a02fe138dc764572fe03998869281d0bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">矩阵 乘 矩阵  <br /></td></tr>
 <tr class="separator:a02fe138dc764572fe03998869281d0bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af7f569fd33da93293d982663e0b319b4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html#af7f569fd33da93293d982663e0b319b4">Identity</a> ()</td></tr>
-<tr class="memdesc:af7f569fd33da93293d982663e0b319b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">获得行列式的值，Determinant(A)  <a href="classdl_1_1_matrix.html#af7f569fd33da93293d982663e0b319b4">更多...</a><br /></td></tr>
+<tr class="memitem:af7f569fd33da93293d982663e0b319b4" id="r_af7f569fd33da93293d982663e0b319b4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7f569fd33da93293d982663e0b319b4">Identity</a> ()</td></tr>
+<tr class="memdesc:af7f569fd33da93293d982663e0b319b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">获得行列式的值，Determinant(A)  <br /></td></tr>
 <tr class="separator:af7f569fd33da93293d982663e0b319b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aff40594a3549b2b83950f9c29f9e35ae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html#aff40594a3549b2b83950f9c29f9e35ae">Transpose</a> ()</td></tr>
-<tr class="memdesc:aff40594a3549b2b83950f9c29f9e35ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">转置（M不等于N时还需另外实现）  <a href="classdl_1_1_matrix.html#aff40594a3549b2b83950f9c29f9e35ae">更多...</a><br /></td></tr>
+<tr class="memitem:aff40594a3549b2b83950f9c29f9e35ae" id="r_aff40594a3549b2b83950f9c29f9e35ae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff40594a3549b2b83950f9c29f9e35ae">Transpose</a> ()</td></tr>
+<tr class="memdesc:aff40594a3549b2b83950f9c29f9e35ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">转置（M不等于N时还需另外实现）  <br /></td></tr>
 <tr class="separator:aff40594a3549b2b83950f9c29f9e35ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9d862ae2892ee50502b82868ff4e8823"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html#a9d862ae2892ee50502b82868ff4e8823">Dump</a> ()</td></tr>
+<tr class="memitem:a9d862ae2892ee50502b82868ff4e8823" id="r_a9d862ae2892ee50502b82868ff4e8823"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d862ae2892ee50502b82868ff4e8823">Dump</a> ()</td></tr>
 <tr class="separator:a9d862ae2892ee50502b82868ff4e8823"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab14172135acd6f05b4b1167882642ebf"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html#ab14172135acd6f05b4b1167882642ebf">At</a> (size_t i) const</td></tr>
+<tr class="memitem:ab14172135acd6f05b4b1167882642ebf" id="r_ab14172135acd6f05b4b1167882642ebf"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab14172135acd6f05b4b1167882642ebf">At</a> (size_t i) const</td></tr>
 <tr class="separator:ab14172135acd6f05b4b1167882642ebf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a81a0e7b01f2320573c16dcf85376406f" id="r_a81a0e7b01f2320573c16dcf85376406f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81a0e7b01f2320573c16dcf85376406f">At</a> (size_t i)</td></tr>
+<tr class="separator:a81a0e7b01f2320573c16dcf85376406f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 静态 Public 属性</h2></td></tr>
-<tr class="memitem:af1b7e6590c2c33475cf80780e43881d7"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_matrix.html#af1b7e6590c2c33475cf80780e43881d7">MN</a> = <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a> * <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a></td></tr>
+<tr class="memitem:af1b7e6590c2c33475cf80780e43881d7" id="r_af1b7e6590c2c33475cf80780e43881d7"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1b7e6590c2c33475cf80780e43881d7">MN</a> = <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a> * <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a></td></tr>
 <tr class="separator:af1b7e6590c2c33475cf80780e43881d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
@@ -120,10 +135,10 @@ class dl::Matrix&lt; T, M, N &gt;</div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::Col =  std::array&lt;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>&gt;</td>
+          <td class="memname">using <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::Col = std::array&lt;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -138,10 +153,10 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::Row =  std::array&lt;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a>&gt;</td>
+          <td class="memname">using <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::Row = std::array&lt;<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a>&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -157,7 +172,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -165,13 +180,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::Matrix </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -186,7 +201,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -194,14 +209,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::Matrix </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="classdl_1_1_matrix.html#aa7748e2b5a2d480c8caf2486bfa34afb">Row</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a> &gt; &amp;&#160;</td>
-          <td class="paramname"><em>mul_fow</em></td><td>)</td>
+          <td class="paramtype">const std::array&lt; <a class="el" href="#aa7748e2b5a2d480c8caf2486bfa34afb">Row</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mul_fow</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -219,7 +233,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -227,14 +241,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::Matrix </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> *&#160;</td>
-          <td class="paramname"><em>p</em></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> *</td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -246,13 +259,42 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </div>
 </div>
 <h2 class="groupheader">成员函数说明</h2>
-<a id="ab14172135acd6f05b4b1167882642ebf" name="ab14172135acd6f05b4b1167882642ebf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab14172135acd6f05b4b1167882642ebf">&#9670;&#160;</a></span>At()</h2>
+<a id="a81a0e7b01f2320573c16dcf85376406f" name="a81a0e7b01f2320573c16dcf85376406f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81a0e7b01f2320573c16dcf85376406f">&#9670;&#160;</a></span>At() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp; <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::At </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__matrix_8h_source.html">dl_matrix.h</a> 第 <a class="el" href="dl__matrix_8h_source.html#l00219">219</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab14172135acd6f05b4b1167882642ebf" name="ab14172135acd6f05b4b1167882642ebf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab14172135acd6f05b4b1167882642ebf">&#9670;&#160;</a></span>At() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -260,14 +302,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp; <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::At </td>
           <td>(</td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>i</em></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -282,7 +323,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -290,13 +331,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">void <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::Dump </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -311,7 +352,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -319,13 +360,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">void <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::Identity </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -333,7 +374,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <p>获得行列式的值，Determinant(A) </p>
 <dl class="section note"><dt>注解</dt><dd>需要递归余子式</dd></dl>
 <p>获得逆矩阵</p>
-<p >设为单位矩阵 </p>
+<p>设为单位矩阵 </p>
 
 <p class="definition">在文件 <a class="el" href="dl__matrix_8h_source.html">dl_matrix.h</a> 第 <a class="el" href="dl__matrix_8h_source.html#l00160">160</a> 行定义.</p>
 
@@ -345,7 +386,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -353,14 +394,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="classdl_1_1_matrix.html">Matrix</a> &amp; <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::operator*= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="classdl_1_1_matrix.html">Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;&#160;</td>
-          <td class="paramname"><em>b</em></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_matrix.html">Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -382,7 +422,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -390,14 +430,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="classdl_1_1_matrix.html">Matrix</a> &amp; <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::operator*= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td>
-          <td class="paramname"><em>v</em></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -415,7 +454,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -423,14 +462,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="classdl_1_1_matrix.html">Matrix</a> &amp; <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::operator+= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="classdl_1_1_matrix.html">Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;&#160;</td>
-          <td class="paramname"><em>b</em></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_matrix.html">Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -448,22 +486,21 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classdl_1_1_matrix.html#ad8415cec4e32bfbcbf4b070445543a08">Col</a> &amp; <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::operator[] </td>
+          <td class="memname"><a class="el" href="#ad8415cec4e32bfbcbf4b070445543a08">Col</a> &amp; <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::operator[] </td>
           <td>(</td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>j</em></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>j</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -480,22 +517,21 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="classdl_1_1_matrix.html#ad8415cec4e32bfbcbf4b070445543a08">Col</a> &amp; <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::operator[] </td>
+          <td class="memname">const <a class="el" href="#ad8415cec4e32bfbcbf4b070445543a08">Col</a> &amp; <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::operator[] </td>
           <td>(</td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>j</em></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>j</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -512,7 +548,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -520,13 +556,13 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">void <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::Transpose </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -544,15 +580,15 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classdl_1_1_matrix.html#ad8415cec4e32bfbcbf4b070445543a08">Col</a> <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::_col[<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a>]</td>
+          <td class="memname"><a class="el" href="#ad8415cec4e32bfbcbf4b070445543a08">Col</a> <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::_col[<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a>]</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__matrix_8h_source.html">dl_matrix.h</a> 第 <a class="el" href="dl__matrix_8h_source.html#l00222">222</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__matrix_8h_source.html">dl_matrix.h</a> 第 <a class="el" href="dl__matrix_8h_source.html#l00226">226</a> 行定义.</p>
 
 </div>
 </div>
@@ -562,15 +598,15 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::_d[<a class="el" href="classdl_1_1_matrix.html#af1b7e6590c2c33475cf80780e43881d7">MN</a>]</td>
+          <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::_d[<a class="el" href="#af1b7e6590c2c33475cf80780e43881d7">MN</a>]</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__matrix_8h_source.html">dl_matrix.h</a> 第 <a class="el" href="dl__matrix_8h_source.html#l00223">223</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__matrix_8h_source.html">dl_matrix.h</a> 第 <a class="el" href="dl__matrix_8h_source.html#l00227">227</a> 行定义.</p>
 
 </div>
 </div>
@@ -580,18 +616,18 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> , std::size_t M, std::size_t N&gt; </div>
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, std::size_t M, std::size_t N&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr size_t <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::MN = <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a> * <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a></td>
+          <td class="memname">size_t <a class="el" href="classdl_1_1_matrix.html">dl::Matrix</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;::MN = <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a69691c7bdcc3ce6d5d8a1361f22d04ac">M</a> * <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -606,7 +642,8 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1
 </small></address>
+</div><!-- doc-content -->
 </body>
 </html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>dl: dl/misc/dl_value.h 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">dl
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.13.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>首页</span></a></li>
+      <li><a href="pages.html"><span>相关页面</span></a></li>
+      <li><a href="namespaces.html"><span>命名空间</span></a></li>
+      <li><a href="annotated.html"><span>类</span></a></li>
+      <li class="current"><a href="files.html"><span>文件</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>文件列表</span></a></li>
+      <li><a href="globals.html"><span>文件成员</span></a></li>
+    </ul>
+  </div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_f0dc580f54d1d7c03c105e5f92f5d3a8.html">misc</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#typedef-members">类型定义</a> &#124;
+<a href="#enum-members">枚举</a> &#124;
+<a href="#func-members">函数</a> &#124;
+<a href="#var-members">变量</a>  </div>
+  <div class="headertitle"><div class="title">dl_value.h 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>任意类型  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &lt;vector&gt;</code><br />
+<code>#include &lt;cassert&gt;</code><br />
+<code>#include &lt;unordered_map&gt;</code><br />
+<code>#include &quot;<a class="el" href="dl__log_8h_source.html">io/dl_log.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="dl__string_8h_source.html">base/dl_string.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="dl__json_8h_source.html">io/dl_json.h</a>&quot;</code><br />
+</div>
+<p><a href="dl__value_8h_source.html">浏览该文件的源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdl_1_1_value_type_info.html">dl::ValueTypeInfo</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_value_system.html">dl::ValueSystem</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">管理器，注册类型  <a href="classdl_1_1_value_system.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_value_struct.html">dl::ValueStruct</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">结构体  <a href="classdl_1_1_value_struct.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_value_vector.html">dl::ValueVector</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">变长数组（由于为空时类型丢失，需要成类）  <a href="classdl_1_1_value_vector.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html">dl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+类型定义</h2></td></tr>
+<tr class="memitem:a6852821a8f606f6f9edd4e3e5396bc61" id="r_a6852821a8f606f6f9edd4e3e5396bc61"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a6852821a8f606f6f9edd4e3e5396bc61">dl::ValueTable</a> = std::unordered_map&lt;std::string, <a class="el" href="classdl_1_1_value.html">Value</a>, <a class="el" href="structdl_1_1string__hash.html">string_hash</a>, std::equal_to&lt;&gt;&gt;</td></tr>
+<tr class="separator:a6852821a8f606f6f9edd4e3e5396bc61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:a61919c3685f60c48eb6bda6f962abd50" id="r_a61919c3685f60c48eb6bda6f962abd50"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50">dl::ValueType</a> { <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50ab50339a10e1de285ac99d4c3990b8693">dl::NONE</a>
+, <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50aa97b2c144243b2b9d2c593ec268b62f5">dl::BOOL</a>
+, <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50a027acd3aa6b1dd7f26119d3cf0f9a063">dl::CHAR</a>
+, <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50a56283e7d906f746d62e95c8ba7814c3f">dl::UCHAR</a>
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50aa35c2b02966b1563e5bf7b81b8b0cf77">dl::SHORT</a>
+, <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50ab8627cc5bae17ed1687bb487a4d70a3e">dl::USHORT</a>
+, <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50a53f93baa3057821107c750323892fa92">dl::INT</a>
+, <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50a3351504090a741e69da641a42e00da80">dl::UINT</a>
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50a4e866b275c85fbb439f6484251cfb31c">dl::INT64</a>
+, <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50a6de7acf711860176ba606e9aa2b85d5f">dl::UINT64</a>
+, <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50ae738c26bf4ce1037fa81b039a915cbf6">dl::FLOAT</a>
+, <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50afd3e4ece78a7d422280d5ed379482229">dl::DOUBLE</a>
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50aa5f41c79d3f86121f0f658eba49128d5">dl::POINTER</a>
+, <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50ab8223be2455e0ea5a0e63e8f018d6fc3">dl::STRUCT</a>
+, <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50a63b588d5559f64f89a416e656880b949">dl::STRING</a>
+, <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50acb4fb1757fb37c43cded35d3eb857c43">dl::ARRAY</a>
+, <br />
+&#160;&#160;<a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50a87752381b583740610f1dfeb07fdad7e">dl::VECTOR</a>
+, <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50a5af1a3a285c2bdee4192223e31e1f833">dl::MAP</a>
+<br />
+ }</td></tr>
+<tr class="separator:a61919c3685f60c48eb6bda6f962abd50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:acf174cf5031c6cf4b0185f22805e4953" id="r_acf174cf5031c6cf4b0185f22805e4953"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50">ValueType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#acf174cf5031c6cf4b0185f22805e4953">dl::String2ValueType</a> (std::string_view str)</td></tr>
+<tr class="separator:acf174cf5031c6cf4b0185f22805e4953"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa985d48067b0a6befb16cb64b88fef7d" id="r_aa985d48067b0a6befb16cb64b88fef7d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structdl_1_1_value_type_info.html">ValueTypeInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#aa985d48067b0a6befb16cb64b88fef7d">dl::String2ValueTypeEx</a> (std::string_view str)</td></tr>
+<tr class="separator:aa985d48067b0a6befb16cb64b88fef7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c48f55756b5ee844ed10f4c8d1954f0" id="r_a7c48f55756b5ee844ed10f4c8d1954f0"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:a7c48f55756b5ee844ed10f4c8d1954f0"><td class="memTemplItemLeft" align="right" valign="top">consteval <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50">ValueType</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a7c48f55756b5ee844ed10f4c8d1954f0">dl::ClassType2ValueType</a> ()</td></tr>
+<tr class="separator:a7c48f55756b5ee844ed10f4c8d1954f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0bba03a0c834cd10fcaa209187ae215e" id="r_a0bba03a0c834cd10fcaa209187ae215e"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a0bba03a0c834cd10fcaa209187ae215e">dl::to_string</a> (<a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50">ValueType</a> v)</td></tr>
+<tr class="memdesc:a0bba03a0c834cd10fcaa209187ae215e"><td class="mdescLeft">&#160;</td><td class="mdescRight">类型转字符串  <br /></td></tr>
+<tr class="separator:a0bba03a0c834cd10fcaa209187ae215e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4b555bb02cb993570b01b6e7251f61f" id="r_af4b555bb02cb993570b01b6e7251f61f"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#af4b555bb02cb993570b01b6e7251f61f">dl::to_string</a> (const <a class="el" href="classdl_1_1_value.html">Value</a> &amp;v)</td></tr>
+<tr class="memdesc:af4b555bb02cb993570b01b6e7251f61f"><td class="mdescLeft">&#160;</td><td class="mdescRight">值转字符串  <br /></td></tr>
+<tr class="separator:af4b555bb02cb993570b01b6e7251f61f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41b0fc501015d6859356f76f634adc61" id="r_a41b0fc501015d6859356f76f634adc61"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a41b0fc501015d6859356f76f634adc61">dl::Type2CppType</a> (<a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50">ValueType</a> v)</td></tr>
+<tr class="memdesc:a41b0fc501015d6859356f76f634adc61"><td class="mdescLeft">&#160;</td><td class="mdescRight">类型转C++类型字符串  <br /></td></tr>
+<tr class="separator:a41b0fc501015d6859356f76f634adc61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac64c1433d64c963a452209c448f7c58c" id="r_ac64c1433d64c963a452209c448f7c58c"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ac64c1433d64c963a452209c448f7c58c">dl::Type2CppTypeEx</a> (<a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50">ValueType</a> v0, <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50">ValueType</a> v1, size_t length)</td></tr>
+<tr class="separator:ac64c1433d64c963a452209c448f7c58c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:abd41eb383ccfea76afe3dd553e3856ec" id="r_abd41eb383ccfea76afe3dd553e3856ec"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_value_system.html">ValueSystem</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#abd41eb383ccfea76afe3dd553e3856ec">dl::g_value</a></td></tr>
+<tr class="separator:abd41eb383ccfea76afe3dd553e3856ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adda6aeac79c8fd81b11c2a73afed6fc6" id="r_adda6aeac79c8fd81b11c2a73afed6fc6"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classdl_1_1_value_struct.html">ValueStruct</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#adda6aeac79c8fd81b11c2a73afed6fc6">dl::NULL_VALUE_STRUCT</a> = { &quot;null struct&quot; }</td></tr>
+<tr class="separator:adda6aeac79c8fd81b11c2a73afed6fc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad76a7500271d62e3b0209a380a059bfa" id="r_ad76a7500271d62e3b0209a380a059bfa"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classdl_1_1_value_vector.html">ValueVector</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ad76a7500271d62e3b0209a380a059bfa">dl::NULL_VALUE_VECTOR</a> = { <a class="el" href="namespacedl.html#a61919c3685f60c48eb6bda6f962abd50ab50339a10e1de285ac99d4c3990b8693">ValueType::NONE</a> }</td></tr>
+<tr class="separator:ad76a7500271d62e3b0209a380a059bfa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>任意类型 </p>
+<dl class="section version"><dt>版本</dt><dd>1.0 </dd></dl>
+<dl class="section author"><dt>作者</dt><dd>lveyou </dd></dl>
+<dl class="section date"><dt>日期</dt><dd>24-11-21</dd></dl>
+<dl class="section note"><dt>注解</dt><dd>统一表示类型 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dl__value_8h_source.html">dl_value.h</a> 中定义.</p>
+</div></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

@@ -3,12 +3,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="generator" content="Doxygen 1.13.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>dl: dl/base/dl_range_erase.h 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -26,7 +28,12 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.9.5 -->
+<!-- 制作者 Doxygen 1.13.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
   <div id="navrow1" class="tabs">
     <ul class="tablist">
       <li><a href="index.html"><span>首页</span></a></li>
@@ -42,25 +49,33 @@
       <li><a href="globals.html"><span>文件成员</span></a></li>
     </ul>
   </div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
 <div id="nav-path" class="navpath">
   <ul>
 <li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_78beb56c8eba7ccc6c64d7863d88a69e.html">base</a></li>  </ul>
 </div>
 </div><!-- top -->
+<div id="doc-content">
 <div class="header">
   <div class="headertitle"><div class="title">dl_range_erase.h</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="dl__range__erase_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<a href="dl__range__erase_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="dl__range__any_8h.html">base/dl_range_any.h</a>&quot;</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="foldopen" id="foldopen00019" data-start="{" data-end="}">
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="namespacedl_1_1_erase.html">   19</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl_1_1_erase.html">dl::Erase</a></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>{</div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> V&gt;</div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="}">
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="namespacedl_1_1_erase.html#ac38d7b615b1c419021903f0609dbab33">   29</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="namespacedl_1_1_erase.html#ac38d7b615b1c419021903f0609dbab33">TailFromLast</a>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; container, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce">V</a>&amp; a)</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>{</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keyword">auto</span> iter = find(container.rbegin(), container.rend(), a);</div>
@@ -69,7 +84,10 @@
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    container.erase(iter.base(), container.end());</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>}</div>
+</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> V&gt;</div>
+<div class="foldopen" id="foldopen00044" data-start="{" data-end="}">
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="namespacedl_1_1_erase.html#a8f523cd119009bda0468d68233f0a07a">   44</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="namespacedl_1_1_erase.html#a8f523cd119009bda0468d68233f0a07a">TailFromFirst</a>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; container, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce">V</a>&amp; a)</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>{</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keyword">auto</span> iter = find(container.begin(), container.end(), a);</div>
@@ -78,7 +96,10 @@
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    container.erase(iter, container.end());</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>}</div>
+</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00059" data-start="{" data-end="}">
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="namespacedl_1_1_erase.html#a9dc3b55c70ed161b05bee028b5c0398e">   59</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespacedl_1_1_erase.html#a9dc3b55c70ed161b05bee028b5c0398e">TailFromFirstSub</a>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; container, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; sub)</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>{</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keyword">auto</span> iter_cur = container.begin();</div>
@@ -106,7 +127,10 @@
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordflow">if</span> (isSuccess)</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        container.erase(iter_delete, container.end());</div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>}</div>
+</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00090" data-start="{" data-end="}">
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="namespacedl_1_1_erase.html#a9aebe235c743fd8eb4703c5d31143567">   90</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespacedl_1_1_erase.html#a9aebe235c743fd8eb4703c5d31143567">Match</a>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; a, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; b)</div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>{</div>
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> iter = a.begin(); iter != a.end();)</div>
@@ -117,7 +141,10 @@
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            ++iter;</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    }</div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>}</div>
+</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00104" data-start="{" data-end="}">
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="namespacedl_1_1_erase.html#a2a1e34cc24d0cfc4c0b9de4bc89b62dc">  104</a></span><a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> <a class="code hl_function" href="namespacedl_1_1_erase.html#a9aebe235c743fd8eb4703c5d31143567">Match</a>(<span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; a, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; b)</div>
 <div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>{</div>
 <div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> ret;</div>
@@ -128,8 +155,10 @@
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    }</div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordflow">return</span> ret;</div>
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>}</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00120" data-start="{" data-end="}">
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="namespacedl_1_1_erase.html#a9ea4ee4c4c58ddbeaa9ae93c13b69cf8">  120</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="namespacedl_1_1_erase.html#a9ea4ee4c4c58ddbeaa9ae93c13b69cf8">HeadSub</a>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; a, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; b)</div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>{</div>
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keyword">auto</span> iter0 = std::search(a.begin(), a.end(), b.begin(), b.end());</div>
@@ -140,8 +169,10 @@
 <div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    a.erase(iter0, iter1);</div>
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>}</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
+</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span></div>
 <div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00136" data-start="{" data-end="}">
 <div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="namespacedl_1_1_erase.html#a06eb1109f64f423d997954b3fcd7239b">  136</a></span><span class="keywordtype">size_t</span> <a class="code hl_function" href="namespacedl_1_1_erase.html#a06eb1109f64f423d997954b3fcd7239b">AllSub</a>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; a, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; b)</div>
 <div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>{</div>
 <div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <span class="keywordtype">size_t</span> i = 0;</div>
@@ -151,8 +182,10 @@
 <div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    }</div>
 <div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keywordflow">return</span> i;</div>
 <div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>}</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> </div>
+</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span></div>
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> C, <span class="keyword">typename</span> V&gt;</div>
+<div class="foldopen" id="foldopen00152" data-start="{" data-end="}">
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno"><a class="line" href="namespacedl_1_1_erase.html#a455022df57ca05c281cf9ea0ff9d2c0b">  152</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="namespacedl_1_1_erase.html#a455022df57ca05c281cf9ea0ff9d2c0b">First</a>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">C</a>&amp; container, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce">V</a>&amp; v)</div>
 <div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>{</div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> iter = container.begin(); iter != container.end(); ++iter)</div>
@@ -165,25 +198,28 @@
 <div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    }</div>
 <div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>}</div>
+</div>
 <div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>}</div>
+</div>
 <div class="ttc" id="adl__range__any_8h_html"><div class="ttname"><a href="dl__range__any_8h.html">dl_range_any.h</a></div><div class="ttdoc">范围操作 任一满足条件</div></div>
-<div class="ttc" id="anamespacedl_1_1_any_html_aade322b75b02d876efc8f7ab70fdb2b2"><div class="ttname"><a href="namespacedl_1_1_any.html#aade322b75b02d876efc8f7ab70fdb2b2">dl::Any::Equal</a></div><div class="ttdeci">bool Equal(const C &amp;container, const V &amp;v)</div><div class="ttdoc">判断容器任意元素等于某值</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__any_8h_source.html#l00024">dl_range_any.h:24</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_erase_html"><div class="ttname"><a href="namespacedl_1_1_erase.html">dl::Erase</a></div><div class="ttdoc">移除算法</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__erase_8h_source.html#l00019">dl_range_erase.h:20</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_erase_html_a06eb1109f64f423d997954b3fcd7239b"><div class="ttname"><a href="namespacedl_1_1_erase.html#a06eb1109f64f423d997954b3fcd7239b">dl::Erase::AllSub</a></div><div class="ttdeci">size_t AllSub(T &amp;a, const T &amp;b)</div><div class="ttdoc">移除子串，所有</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__erase_8h_source.html#l00136">dl_range_erase.h:136</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_erase_html_a455022df57ca05c281cf9ea0ff9d2c0b"><div class="ttname"><a href="namespacedl_1_1_erase.html#a455022df57ca05c281cf9ea0ff9d2c0b">dl::Erase::First</a></div><div class="ttdeci">bool First(C &amp;container, const V &amp;v)</div><div class="ttdoc">移除第一个找到的值</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__erase_8h_source.html#l00152">dl_range_erase.h:152</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_erase_html_a8f523cd119009bda0468d68233f0a07a"><div class="ttname"><a href="namespacedl_1_1_erase.html#a8f523cd119009bda0468d68233f0a07a">dl::Erase::TailFromFirst</a></div><div class="ttdeci">bool TailFromFirst(T &amp;container, const V &amp;a)</div><div class="ttdoc">从容器container中移除 最开始 匹配到的子容器a 之后（不包含a）的所有元素，如果没有匹配到，则什么都不做。</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__erase_8h_source.html#l00044">dl_range_erase.h:44</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_erase_html_a9aebe235c743fd8eb4703c5d31143567"><div class="ttname"><a href="namespacedl_1_1_erase.html#a9aebe235c743fd8eb4703c5d31143567">dl::Erase::Match</a></div><div class="ttdeci">void Match(T &amp;a, const T &amp;b)</div><div class="ttdoc">从容器a中移除 存在于容器b的元素</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__erase_8h_source.html#l00090">dl_range_erase.h:90</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_erase_html_a9dc3b55c70ed161b05bee028b5c0398e"><div class="ttname"><a href="namespacedl_1_1_erase.html#a9dc3b55c70ed161b05bee028b5c0398e">dl::Erase::TailFromFirstSub</a></div><div class="ttdeci">void TailFromFirstSub(T &amp;container, const T &amp;sub)</div><div class="ttdoc">从容器container中移除 最开始 匹配到的子容器a 之后（不包含a）的所有元素，如果没有匹配到，则什么都不做。</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__erase_8h_source.html#l00059">dl_range_erase.h:59</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_erase_html_a9ea4ee4c4c58ddbeaa9ae93c13b69cf8"><div class="ttname"><a href="namespacedl_1_1_erase.html#a9ea4ee4c4c58ddbeaa9ae93c13b69cf8">dl::Erase::HeadSub</a></div><div class="ttdeci">bool HeadSub(T &amp;a, const T &amp;b)</div><div class="ttdoc">移除子串，第一个</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__erase_8h_source.html#l00120">dl_range_erase.h:120</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_erase_html_ac38d7b615b1c419021903f0609dbab33"><div class="ttname"><a href="namespacedl_1_1_erase.html#ac38d7b615b1c419021903f0609dbab33">dl::Erase::TailFromLast</a></div><div class="ttdeci">bool TailFromLast(T &amp;container, const V &amp;a)</div><div class="ttdoc">从容器container中移除 最后 匹配到的a元素 之后（不包含a）的所有元素，如果没有匹配到，则什么都不做。</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__erase_8h_source.html#l00029">dl_range_erase.h:29</a></div></div>
-<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">dl::KeyCode::C</a></div><div class="ttdeci">@ C</div></div>
-<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce">dl::KeyCode::V</a></div><div class="ttdeci">@ V</div></div>
-<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::KeyCode::T</a></div><div class="ttdeci">@ T</div></div>
+<div class="ttc" id="anamespacedl_1_1_any_html_aade322b75b02d876efc8f7ab70fdb2b2"><div class="ttname"><a href="namespacedl_1_1_any.html#aade322b75b02d876efc8f7ab70fdb2b2">dl::Any::Equal</a></div><div class="ttdeci">bool Equal(const C &amp;container, const V &amp;v)</div><div class="ttdoc">判断容器任意元素等于某值</div><div class="ttdef"><b>定义</b> <a href="dl__range__any_8h_source.html#l00024">dl_range_any.h:24</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_erase_html"><div class="ttname"><a href="namespacedl_1_1_erase.html">dl::Erase</a></div><div class="ttdoc">移除算法</div><div class="ttdef"><b>定义</b> <a href="#l00019">dl_range_erase.h:20</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_erase_html_a06eb1109f64f423d997954b3fcd7239b"><div class="ttname"><a href="namespacedl_1_1_erase.html#a06eb1109f64f423d997954b3fcd7239b">dl::Erase::AllSub</a></div><div class="ttdeci">size_t AllSub(T &amp;a, const T &amp;b)</div><div class="ttdoc">移除子串，所有</div><div class="ttdef"><b>定义</b> <a href="#l00136">dl_range_erase.h:136</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_erase_html_a455022df57ca05c281cf9ea0ff9d2c0b"><div class="ttname"><a href="namespacedl_1_1_erase.html#a455022df57ca05c281cf9ea0ff9d2c0b">dl::Erase::First</a></div><div class="ttdeci">bool First(C &amp;container, const V &amp;v)</div><div class="ttdoc">移除第一个找到的值</div><div class="ttdef"><b>定义</b> <a href="#l00152">dl_range_erase.h:152</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_erase_html_a8f523cd119009bda0468d68233f0a07a"><div class="ttname"><a href="namespacedl_1_1_erase.html#a8f523cd119009bda0468d68233f0a07a">dl::Erase::TailFromFirst</a></div><div class="ttdeci">bool TailFromFirst(T &amp;container, const V &amp;a)</div><div class="ttdoc">从容器container中移除 最开始 匹配到的子容器a 之后（不包含a）的所有元素，如果没有匹配到，则什么都不做。</div><div class="ttdef"><b>定义</b> <a href="#l00044">dl_range_erase.h:44</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_erase_html_a9aebe235c743fd8eb4703c5d31143567"><div class="ttname"><a href="namespacedl_1_1_erase.html#a9aebe235c743fd8eb4703c5d31143567">dl::Erase::Match</a></div><div class="ttdeci">void Match(T &amp;a, const T &amp;b)</div><div class="ttdoc">从容器a中移除 存在于容器b的元素</div><div class="ttdef"><b>定义</b> <a href="#l00090">dl_range_erase.h:90</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_erase_html_a9dc3b55c70ed161b05bee028b5c0398e"><div class="ttname"><a href="namespacedl_1_1_erase.html#a9dc3b55c70ed161b05bee028b5c0398e">dl::Erase::TailFromFirstSub</a></div><div class="ttdeci">void TailFromFirstSub(T &amp;container, const T &amp;sub)</div><div class="ttdoc">从容器container中移除 最开始 匹配到的子容器a 之后（不包含a）的所有元素，如果没有匹配到，则什么都不做。</div><div class="ttdef"><b>定义</b> <a href="#l00059">dl_range_erase.h:59</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_erase_html_a9ea4ee4c4c58ddbeaa9ae93c13b69cf8"><div class="ttname"><a href="namespacedl_1_1_erase.html#a9ea4ee4c4c58ddbeaa9ae93c13b69cf8">dl::Erase::HeadSub</a></div><div class="ttdeci">bool HeadSub(T &amp;a, const T &amp;b)</div><div class="ttdoc">移除子串，第一个</div><div class="ttdef"><b>定义</b> <a href="#l00120">dl_range_erase.h:120</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_erase_html_ac38d7b615b1c419021903f0609dbab33"><div class="ttname"><a href="namespacedl_1_1_erase.html#ac38d7b615b1c419021903f0609dbab33">dl::Erase::TailFromLast</a></div><div class="ttdeci">bool TailFromLast(T &amp;container, const V &amp;a)</div><div class="ttdoc">从容器container中移除 最后 匹配到的a元素 之后（不包含a）的所有元素，如果没有匹配到，则什么都不做。</div><div class="ttdef"><b>定义</b> <a href="#l00029">dl_range_erase.h:29</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">dl::KeyCode::C</a></div><div class="ttdeci">@ C</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00103">dl_input.h:103</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce">dl::KeyCode::V</a></div><div class="ttdeci">@ V</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00122">dl_input.h:122</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::KeyCode::T</a></div><div class="ttdeci">@ T</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00120">dl_input.h:120</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1
 </small></address>
+</div><!-- doc-content -->
 </body>
 </html>

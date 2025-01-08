@@ -3,12 +3,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="generator" content="Doxygen 1.13.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>dl: dl/base/dl_range_fill.h 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -26,7 +28,12 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.9.5 -->
+<!-- 制作者 Doxygen 1.13.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
   <div id="navrow1" class="tabs">
     <ul class="tablist">
       <li><a href="index.html"><span>首页</span></a></li>
@@ -42,16 +49,22 @@
       <li><a href="globals.html"><span>文件成员</span></a></li>
     </ul>
   </div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
 <div id="nav-path" class="navpath">
   <ul>
 <li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_78beb56c8eba7ccc6c64d7863d88a69e.html">base</a></li>  </ul>
 </div>
 </div><!-- top -->
+<div id="doc-content">
 <div class="header">
   <div class="headertitle"><div class="title">dl_range_fill.h</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="dl__range__fill_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<a href="dl__range__fill_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">//#include &lt;algorithm&gt;</span></div>
@@ -59,21 +72,29 @@
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">//</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">//#include &quot;math/dl_algorithm.h&quot;</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="foldopen" id="foldopen00019" data-start="{" data-end="}">
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="namespacedl_1_1_fill.html">   19</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl_1_1_fill.html">dl::Fill</a></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>{</div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> C, <span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="}">
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="namespacedl_1_1_fill.html#a27e8e4a45bc2a6b694ad324c0f8bd305">   25</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespacedl_1_1_fill.html#a27e8e4a45bc2a6b694ad324c0f8bd305">Value</a>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">C</a>&amp; c, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; v)</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>{</div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : c)</div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        iter = v;</div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>}</div>
+</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> C, <span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00034" data-start="{" data-end="}">
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="namespacedl_1_1_fill.html#a85f4d1f800d3b996e196686b9bb99213">   34</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespacedl_1_1_fill.html#a85f4d1f800d3b996e196686b9bb99213">Zero</a>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">C</a>&amp; c)</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>{</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : c)</div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        iter = 0;</div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>}</div>
+</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> C, <span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00043" data-start="{" data-end="}">
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="namespacedl_1_1_fill.html#a44a24d9b2d6ebd789c24f751112e47eb">   43</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespacedl_1_1_fill.html#a44a24d9b2d6ebd789c24f751112e47eb">Sequence</a>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">C</a>&amp; c, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; a, <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; d = 1)</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>{</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordtype">size_t</span> i = 0;</div>
@@ -83,7 +104,10 @@
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        ++i;</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    }</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>}</div>
+</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keywordtype">size_t</span> N&gt;</div>
+<div class="foldopen" id="foldopen00056" data-start="{" data-end="}">
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="namespacedl_1_1_fill.html#ab1769e1fcb97abf180fcc038681062b3">   56</a></span><span class="keyword">constexpr</span> std::array&lt;T, N&gt; <a class="code hl_function" href="namespacedl_1_1_fill.html#ab1769e1fcb97abf180fcc038681062b3">Array</a>(<span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; v)</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>{</div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    std::array&lt;T, N&gt; ret;</div>
@@ -93,26 +117,32 @@
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordflow">return</span> ret;</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>}</div>
+</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N, <span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="namespacedl_1_1_fill.html#a5a1b7d1a2628e418a68402fe2d9bf961">   69</a></span><span class="keyword">constexpr</span> std::array&lt;Size::value_type, N&gt; <a class="code hl_typedef" href="namespacedl.html#a08d600d694b7c8c76d0e32ff8f2db5fc">Size</a>(<span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; v)</div>
+<div class="foldopen" id="foldopen00069" data-start="{" data-end="}">
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="namespacedl_1_1_fill.html#a5a1b7d1a2628e418a68402fe2d9bf961">   69</a></span><span class="keyword">constexpr</span> std::array&lt;Size::value_type, N&gt; <a class="code hl_typedef" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a>(<span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; v)</div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>{</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordflow">return</span> Array&lt;Size::value_type, N&gt;(v);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacedl_1_1_fill.html#ab1769e1fcb97abf180fcc038681062b3">Array&lt;Size::value_type, N&gt;</a>(v);</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>}</div>
+</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>}</div>
-<div class="ttc" id="anamespacedl_1_1_fill_html"><div class="ttname"><a href="namespacedl_1_1_fill.html">dl::Fill</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__range__fill_8h_source.html#l00019">dl_range_fill.h:20</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_fill_html_a27e8e4a45bc2a6b694ad324c0f8bd305"><div class="ttname"><a href="namespacedl_1_1_fill.html#a27e8e4a45bc2a6b694ad324c0f8bd305">dl::Fill::Value</a></div><div class="ttdeci">void Value(C &amp;c, const T &amp;v)</div><div class="ttdoc">填充同一值</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__fill_8h_source.html#l00025">dl_range_fill.h:25</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_fill_html_a44a24d9b2d6ebd789c24f751112e47eb"><div class="ttname"><a href="namespacedl_1_1_fill.html#a44a24d9b2d6ebd789c24f751112e47eb">dl::Fill::Sequence</a></div><div class="ttdeci">void Sequence(C &amp;c, const T &amp;a, const T &amp;d=1)</div><div class="ttdoc">填充等差数列</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__fill_8h_source.html#l00043">dl_range_fill.h:43</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_fill_html_a85f4d1f800d3b996e196686b9bb99213"><div class="ttname"><a href="namespacedl_1_1_fill.html#a85f4d1f800d3b996e196686b9bb99213">dl::Fill::Zero</a></div><div class="ttdeci">void Zero(C &amp;c)</div><div class="ttdoc">填充0</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__fill_8h_source.html#l00034">dl_range_fill.h:34</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_fill_html_ab1769e1fcb97abf180fcc038681062b3"><div class="ttname"><a href="namespacedl_1_1_fill.html#ab1769e1fcb97abf180fcc038681062b3">dl::Fill::Array</a></div><div class="ttdeci">constexpr std::array&lt; T, N &gt; Array(const T &amp;v)</div><div class="ttdoc">填充N</div><div class="ttdef"><b>Definition:</b> <a href="dl__range__fill_8h_source.html#l00056">dl_range_fill.h:56</a></div></div>
-<div class="ttc" id="anamespacedl_html_a08d600d694b7c8c76d0e32ff8f2db5fc"><div class="ttname"><a href="namespacedl.html#a08d600d694b7c8c76d0e32ff8f2db5fc">dl::Size</a></div><div class="ttdeci">PointU Size</div><div class="ttdef"><b>Definition:</b> <a href="dl__type__def_8h_source.html#l00034">dl_type_def.h:34</a></div></div>
-<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">dl::KeyCode::C</a></div><div class="ttdeci">@ C</div></div>
-<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">dl::KeyCode::N</a></div><div class="ttdeci">@ N</div></div>
-<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::KeyCode::T</a></div><div class="ttdeci">@ T</div></div>
+</div>
+<div class="ttc" id="anamespacedl_1_1_fill_html"><div class="ttname"><a href="namespacedl_1_1_fill.html">dl::Fill</a></div><div class="ttdef"><b>定义</b> <a href="#l00019">dl_range_fill.h:20</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_fill_html_a27e8e4a45bc2a6b694ad324c0f8bd305"><div class="ttname"><a href="namespacedl_1_1_fill.html#a27e8e4a45bc2a6b694ad324c0f8bd305">dl::Fill::Value</a></div><div class="ttdeci">void Value(C &amp;c, const T &amp;v)</div><div class="ttdoc">填充同一值</div><div class="ttdef"><b>定义</b> <a href="#l00025">dl_range_fill.h:25</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_fill_html_a44a24d9b2d6ebd789c24f751112e47eb"><div class="ttname"><a href="namespacedl_1_1_fill.html#a44a24d9b2d6ebd789c24f751112e47eb">dl::Fill::Sequence</a></div><div class="ttdeci">void Sequence(C &amp;c, const T &amp;a, const T &amp;d=1)</div><div class="ttdoc">填充等差数列</div><div class="ttdef"><b>定义</b> <a href="#l00043">dl_range_fill.h:43</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_fill_html_a85f4d1f800d3b996e196686b9bb99213"><div class="ttname"><a href="namespacedl_1_1_fill.html#a85f4d1f800d3b996e196686b9bb99213">dl::Fill::Zero</a></div><div class="ttdeci">void Zero(C &amp;c)</div><div class="ttdoc">填充0</div><div class="ttdef"><b>定义</b> <a href="#l00034">dl_range_fill.h:34</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_fill_html_ab1769e1fcb97abf180fcc038681062b3"><div class="ttname"><a href="namespacedl_1_1_fill.html#ab1769e1fcb97abf180fcc038681062b3">dl::Fill::Array</a></div><div class="ttdeci">constexpr std::array&lt; T, N &gt; Array(const T &amp;v)</div><div class="ttdoc">填充N</div><div class="ttdef"><b>定义</b> <a href="#l00056">dl_range_fill.h:56</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">dl::KeyCode::C</a></div><div class="ttdeci">@ C</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00103">dl_input.h:103</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">dl::KeyCode::N</a></div><div class="ttdeci">@ N</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00114">dl_input.h:114</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::KeyCode::T</a></div><div class="ttdeci">@ T</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00120">dl_input.h:120</a></div></div>
+<div class="ttc" id="anamespacedl_html_af4b025efbd5dae0045cce4cbc9546416"><div class="ttname"><a href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">dl::Size</a></div><div class="ttdeci">PointU Size</div><div class="ttdef"><b>定义</b> <a href="dl__type__def_8h_source.html#l00034">dl_type_def.h:34</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1
 </small></address>
+</div><!-- doc-content -->
 </body>
 </html>

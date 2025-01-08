@@ -3,12 +3,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.9.5"/>
+<meta name="generator" content="Doxygen 1.13.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>dl: dl/base/dl_concept.h 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -26,7 +28,12 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.9.5 -->
+<!-- 制作者 Doxygen 1.13.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
   <div id="navrow1" class="tabs">
     <ul class="tablist">
       <li><a href="index.html"><span>首页</span></a></li>
@@ -42,16 +49,22 @@
       <li><a href="globals.html"><span>文件成员</span></a></li>
     </ul>
   </div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
 <div id="nav-path" class="navpath">
   <ul>
 <li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_78beb56c8eba7ccc6c64d7863d88a69e.html">base</a></li>  </ul>
 </div>
 </div><!-- top -->
+<div id="doc-content">
 <div class="header">
   <div class="headertitle"><div class="title">dl_concept.h</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="dl__concept_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<a href="dl__concept_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="dl__platform_8h.html">system/dl_platform.h</a>&quot;</span></div>
@@ -91,13 +104,13 @@
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment">//标准布局 与 平凡类型 的组合</span></div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">concept </span><a class="code hl_define" href="dl__concept_8h.html#a6a4eeaf3b12c08feec3c35830657293f">IsPod</a> = std::is_pod&lt;T&gt;::value;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keyword">concept </span><a class="code hl_define" href="dl__concept_8h.html#a743a4510f291e356fc67efa0b375d1e8">IsCopyable</a> = std::is_trivially_copyable&lt;T&gt;::value;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="keyword">concept </span><a class="code hl_define" href="dl__concept_8h.html#a6898cc5ffc1293611144612785308b0c">IsBase</a> = std::is_fundamental&lt;T&gt;::value;</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span></div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keyword">concept </span><a class="code hl_define" href="dl__concept_8h.html#add3178bdceee6213d83605422a6dfc41">IsPointer</a> = std::is_pointer&lt;T&gt;::value;</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="preprocessor">#else</span></div>
@@ -115,24 +128,25 @@
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>}</div>
-<div class="ttc" id="adl__concept_8h_html_a2d7adf4030542dfbd0053acc9939f04d"><div class="ttname"><a href="dl__concept_8h.html#a2d7adf4030542dfbd0053acc9939f04d">IsInteger</a></div><div class="ttdeci">#define IsInteger</div><div class="ttdef"><b>Definition:</b> <a href="dl__concept_8h_source.html#l00067">dl_concept.h:67</a></div></div>
-<div class="ttc" id="adl__concept_8h_html_a4b6434ba1452b4e8a725b39b8c18194f"><div class="ttname"><a href="dl__concept_8h.html#a4b6434ba1452b4e8a725b39b8c18194f">IsStandardLayout</a></div><div class="ttdeci">#define IsStandardLayout</div><div class="ttdef"><b>Definition:</b> <a href="dl__concept_8h_source.html#l00069">dl_concept.h:69</a></div></div>
-<div class="ttc" id="adl__concept_8h_html_a5a8fd66f3d4a5e6a4fe87c3e5fd3b52f"><div class="ttname"><a href="dl__concept_8h.html#a5a8fd66f3d4a5e6a4fe87c3e5fd3b52f">PopFrontAble</a></div><div class="ttdeci">#define PopFrontAble</div><div class="ttdef"><b>Definition:</b> <a href="dl__concept_8h_source.html#l00064">dl_concept.h:64</a></div></div>
-<div class="ttc" id="adl__concept_8h_html_a65f0c4d501aef37e7962b91e578a880c"><div class="ttname"><a href="dl__concept_8h.html#a65f0c4d501aef37e7962b91e578a880c">IsTrivial</a></div><div class="ttdeci">#define IsTrivial</div><div class="ttdef"><b>Definition:</b> <a href="dl__concept_8h_source.html#l00070">dl_concept.h:70</a></div></div>
-<div class="ttc" id="adl__concept_8h_html_a6898cc5ffc1293611144612785308b0c"><div class="ttname"><a href="dl__concept_8h.html#a6898cc5ffc1293611144612785308b0c">IsBase</a></div><div class="ttdeci">#define IsBase</div><div class="ttdef"><b>Definition:</b> <a href="dl__concept_8h_source.html#l00073">dl_concept.h:73</a></div></div>
-<div class="ttc" id="adl__concept_8h_html_a6a4eeaf3b12c08feec3c35830657293f"><div class="ttname"><a href="dl__concept_8h.html#a6a4eeaf3b12c08feec3c35830657293f">IsPod</a></div><div class="ttdeci">#define IsPod</div><div class="ttdef"><b>Definition:</b> <a href="dl__concept_8h_source.html#l00071">dl_concept.h:71</a></div></div>
-<div class="ttc" id="adl__concept_8h_html_a743a4510f291e356fc67efa0b375d1e8"><div class="ttname"><a href="dl__concept_8h.html#a743a4510f291e356fc67efa0b375d1e8">IsCopyable</a></div><div class="ttdeci">#define IsCopyable</div><div class="ttdef"><b>Definition:</b> <a href="dl__concept_8h_source.html#l00072">dl_concept.h:72</a></div></div>
-<div class="ttc" id="adl__concept_8h_html_a7762439da1bf04d0bed1010a735511f3"><div class="ttname"><a href="dl__concept_8h.html#a7762439da1bf04d0bed1010a735511f3">IsReal</a></div><div class="ttdeci">#define IsReal</div><div class="ttdef"><b>Definition:</b> <a href="dl__concept_8h_source.html#l00068">dl_concept.h:68</a></div></div>
-<div class="ttc" id="adl__concept_8h_html_ab17af810219f1bceede4ed860c82c1d0"><div class="ttname"><a href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a></div><div class="ttdeci">#define IsSigned</div><div class="ttdef"><b>Definition:</b> <a href="dl__concept_8h_source.html#l00066">dl_concept.h:66</a></div></div>
-<div class="ttc" id="adl__concept_8h_html_ad9e40980cee7ba9349ac5a2f57a774d9"><div class="ttname"><a href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a></div><div class="ttdeci">#define IsUnsigned</div><div class="ttdef"><b>Definition:</b> <a href="dl__concept_8h_source.html#l00065">dl_concept.h:65</a></div></div>
-<div class="ttc" id="adl__concept_8h_html_add3178bdceee6213d83605422a6dfc41"><div class="ttname"><a href="dl__concept_8h.html#add3178bdceee6213d83605422a6dfc41">IsPointer</a></div><div class="ttdeci">#define IsPointer</div><div class="ttdef"><b>Definition:</b> <a href="dl__concept_8h_source.html#l00074">dl_concept.h:74</a></div></div>
+<div class="ttc" id="adl__concept_8h_html_a2d7adf4030542dfbd0053acc9939f04d"><div class="ttname"><a href="dl__concept_8h.html#a2d7adf4030542dfbd0053acc9939f04d">IsInteger</a></div><div class="ttdeci">#define IsInteger</div><div class="ttdef"><b>定义</b> <a href="#l00067">dl_concept.h:67</a></div></div>
+<div class="ttc" id="adl__concept_8h_html_a4b6434ba1452b4e8a725b39b8c18194f"><div class="ttname"><a href="dl__concept_8h.html#a4b6434ba1452b4e8a725b39b8c18194f">IsStandardLayout</a></div><div class="ttdeci">#define IsStandardLayout</div><div class="ttdef"><b>定义</b> <a href="#l00069">dl_concept.h:69</a></div></div>
+<div class="ttc" id="adl__concept_8h_html_a5a8fd66f3d4a5e6a4fe87c3e5fd3b52f"><div class="ttname"><a href="dl__concept_8h.html#a5a8fd66f3d4a5e6a4fe87c3e5fd3b52f">PopFrontAble</a></div><div class="ttdeci">#define PopFrontAble</div><div class="ttdef"><b>定义</b> <a href="#l00064">dl_concept.h:64</a></div></div>
+<div class="ttc" id="adl__concept_8h_html_a65f0c4d501aef37e7962b91e578a880c"><div class="ttname"><a href="dl__concept_8h.html#a65f0c4d501aef37e7962b91e578a880c">IsTrivial</a></div><div class="ttdeci">#define IsTrivial</div><div class="ttdef"><b>定义</b> <a href="#l00070">dl_concept.h:70</a></div></div>
+<div class="ttc" id="adl__concept_8h_html_a6898cc5ffc1293611144612785308b0c"><div class="ttname"><a href="dl__concept_8h.html#a6898cc5ffc1293611144612785308b0c">IsBase</a></div><div class="ttdeci">#define IsBase</div><div class="ttdef"><b>定义</b> <a href="#l00073">dl_concept.h:73</a></div></div>
+<div class="ttc" id="adl__concept_8h_html_a6a4eeaf3b12c08feec3c35830657293f"><div class="ttname"><a href="dl__concept_8h.html#a6a4eeaf3b12c08feec3c35830657293f">IsPod</a></div><div class="ttdeci">#define IsPod</div><div class="ttdef"><b>定义</b> <a href="#l00071">dl_concept.h:71</a></div></div>
+<div class="ttc" id="adl__concept_8h_html_a743a4510f291e356fc67efa0b375d1e8"><div class="ttname"><a href="dl__concept_8h.html#a743a4510f291e356fc67efa0b375d1e8">IsCopyable</a></div><div class="ttdeci">#define IsCopyable</div><div class="ttdef"><b>定义</b> <a href="#l00072">dl_concept.h:72</a></div></div>
+<div class="ttc" id="adl__concept_8h_html_a7762439da1bf04d0bed1010a735511f3"><div class="ttname"><a href="dl__concept_8h.html#a7762439da1bf04d0bed1010a735511f3">IsReal</a></div><div class="ttdeci">#define IsReal</div><div class="ttdef"><b>定义</b> <a href="#l00068">dl_concept.h:68</a></div></div>
+<div class="ttc" id="adl__concept_8h_html_ab17af810219f1bceede4ed860c82c1d0"><div class="ttname"><a href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a></div><div class="ttdeci">#define IsSigned</div><div class="ttdef"><b>定义</b> <a href="#l00066">dl_concept.h:66</a></div></div>
+<div class="ttc" id="adl__concept_8h_html_ad9e40980cee7ba9349ac5a2f57a774d9"><div class="ttname"><a href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a></div><div class="ttdeci">#define IsUnsigned</div><div class="ttdef"><b>定义</b> <a href="#l00065">dl_concept.h:65</a></div></div>
+<div class="ttc" id="adl__concept_8h_html_add3178bdceee6213d83605422a6dfc41"><div class="ttname"><a href="dl__concept_8h.html#add3178bdceee6213d83605422a6dfc41">IsPointer</a></div><div class="ttdeci">#define IsPointer</div><div class="ttdef"><b>定义</b> <a href="#l00074">dl_concept.h:74</a></div></div>
 <div class="ttc" id="adl__platform_8h_html"><div class="ttname"><a href="dl__platform_8h.html">dl_platform.h</a></div><div class="ttdoc">平台宏</div></div>
-<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>Definition:</b> <a href="dl__array2_8h_source.html#l00017">dl_array2.h:18</a></div></div>
-<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::KeyCode::T</a></div><div class="ttdeci">@ T</div></div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>定义</b> <a href="dl__array2_8h_source.html#l00017">dl_array2.h:18</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::KeyCode::T</a></div><div class="ttdeci">@ T</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00120">dl_input.h:120</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1
 </small></address>
+</div><!-- doc-content -->
 </body>
 </html>
