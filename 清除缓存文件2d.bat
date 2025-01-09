@@ -1,1 +1,0 @@
-rd out\build\x64-debug\dltest\binary\2d /s /q
