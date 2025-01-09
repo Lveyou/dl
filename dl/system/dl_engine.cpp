@@ -61,6 +61,7 @@ void Engine::Init()
 	if (_param._setConsoleUtf8)
 	{
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
+		system("mode con cols=180 lines=300");
 		system("chcp 65001");
 		system("cls");
 #endif
