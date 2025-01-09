@@ -9,6 +9,8 @@
 */
 #pragma once
 
+#include <string>
+
 namespace dl
 {
 class Engine
@@ -29,6 +31,7 @@ public:
 		bool _useHttp = true;
 		bool _useLanguage = true;
 		bool _useMidi = true;
+		std::string _projectName = "project";	// 项目
 	};
 	static void Init();
 	static void Release();

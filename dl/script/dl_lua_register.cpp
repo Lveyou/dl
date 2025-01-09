@@ -35,7 +35,7 @@ namespace dl
 			.addFunction("Start", (void(System::*)(const ParamWindow&)) & System::Start)
 			.endClass();
 
-		luabridge::push(L, g_system);
+		auto result = luabridge::push(L, g_system);
 		lua_setglobal(L, "system");
 	}
 
@@ -46,7 +46,7 @@ namespace dl
 			.addFunction("Rectangle2D", &Graphics::Rectangle2D)
 			.endClass();
 
-		luabridge::push(L, g_gfx);
+		auto result = luabridge::push(L, g_gfx);
 		lua_setglobal(L, "gfx");
 	}
 

@@ -176,18 +176,17 @@ bool AudioLoader::ReadOgg(std::string_view path_name, PCM& pcm)
 		return false;
 	}
 
-	//写入wfx
+	// 写入pcm信息
 	{
 		vorbis_info* vi = ov_info(&vf, -1);
 
-		//只需要填充Foramt这一个结构，其他被截断了
 		pcm._numChannel = vi->channels;
 		pcm._freq = vi->rate;
 		pcm._bitPerSample = 16;
 	}
 
 
-	//写入buffer
+	// 写入buffer
 	std::byte pcmout[4096];
 	Buffer& buf = pcm._buf;
 
@@ -336,6 +335,9 @@ bool AudioLoader::ReadMp3(std::string_view path_name, PCM& pcm)
 	pcm._bitPerSample = 16;
 	pcm._freq = info.hz;
 	pcm._numChannel = info.channels;
+
+	free(info.buffer);
+	return true;
 }
 AudioLoader g_audioLoader;
 AudioLoader::~AudioLoader()

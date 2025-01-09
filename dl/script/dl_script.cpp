@@ -897,9 +897,9 @@ namespace dl
 		}
 		// 剩余栈处理
 		if (_stackVar.size() == 0)
-			;
+			int temp = 0;
 		if (_stackVar.size() == 1)
-			;
+			int temp = 1;
 		else if (_stackVar.size() == 2)
 		{
 			ScriptVar& var0 = _get_stack_var(0);

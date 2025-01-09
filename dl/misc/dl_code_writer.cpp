@@ -146,7 +146,7 @@ void Segment::Output(std::string_view path_name)
 		--tab_num;
 		tab(); str += "}";										endl();
 	}
-	Segment* seg;
+	//Segment* seg;
 	// 从Segment（自己）加载
 	{
 		tab(); str += "void Load(const Segment* seg)";	endl();

@@ -16,6 +16,7 @@
 #include "base/dl_string.h"
 #include "system/dl_android.h"
 #include "memory/dl_crypto.h"
+#include "system/dl_engine.h"
 
 namespace dl::File
 {
@@ -793,7 +794,7 @@ std::string File::PathTemp()
 std::string File::PathStorage() 
 {
 #if DL_PLATFORM == DL_PLATFORM_WIN32
-	return g_fileImp._pathAppDataLocal + "dltest/";
+	return fmt::format("{}/dl/{}/", g_fileImp._pathAppDataLocal, Engine::GetParamRef()._projectName);
 #elif DL_PLATFORM == DL_PLATFORM_ANDROID
 	return g_fileImp._pathExternalFilesDir;
 #endif
@@ -811,7 +812,7 @@ std::string File::PathStorageRoot()
 std::string File::PathPrivate()
 {
 #if DL_PLATFORM == DL_PLATFORM_WIN32
-	return g_fileImp._pathAppDataLocal + "dltest/";
+	return fmt::format("{}/dl/{}/", g_fileImp._pathAppDataLocal, Engine::GetParamRef()._projectName);
 #elif DL_PLATFORM == DL_PLATFORM_ANDROID
 	return g_fileImp._pathFilesDir;
 #endif
@@ -820,7 +821,7 @@ std::string File::PathPrivate()
 std::string File::PathPublic()
 {
 #if DL_PLATFORM == DL_PLATFORM_WIN32
-	return g_fileImp._pathProgramData + "dltest/";
+	return fmt::format("{}/dl/{}/", g_fileImp._pathProgramData, Engine::GetParamRef()._projectName);
 #elif DL_PLATFORM == DL_PLATFORM_ANDROID
 	return g_fileImp._pathExternalStorageDirectory;
 #endif
