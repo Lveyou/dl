@@ -54,10 +54,6 @@ dl::Engine::Param Engine::_param;
 
 void Engine::Init()
 {
-	g_log = new LogSystem;
-	g_thread = new ThreadManager;
-	File::InitFileSystem();
-
 	if (_param._setConsoleUtf8)
 	{
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
@@ -67,17 +63,14 @@ void Engine::Init()
 #endif
 	}
 
-	if (_param._showInfo) 
-	{
-		//LogLimit l;
-		log_msg0("C++ drawing libaray");
-		log_msg0("基于vulkan图形接口");
-		log_msg0("最新C++标准，高性能2d绘图库");
-		log_msg0("支持windows、linux平台");
-		log_msg0("源码地址：https://gitee.com/lveyou/dl");
-		log_msg0("by略游，交流Q群 512001256");
-	}
-	
+	g_log = new LogSystem;
+	log_msg0("----------------开始初始化引擎----------------");
+	log_msg0("1.日志系统初始化完成！");
+	g_thread = new ThreadManager;
+	log_msg0("2.线程系统初始化完成！");
+	File::InitFileSystem();
+	log_msg0("3.文件系统初始化完成！");
+
 	//g_modelLoader = new ModelLoader;
 	
 	g_time = _param._useTime ? new Time : nullptr;
@@ -104,6 +97,18 @@ void Engine::Init()
 	g_http = _param._useHttp ? new Http : nullptr;
 	g_lang = _param._useLanguage ? new Language : nullptr;
 	g_midi = _param._useMidi ? new Midi : nullptr;
+	log_msg0("----------------完成初始化引擎----------------");
+
+	if (_param._showInfo)
+	{
+		//LogLimit l;
+		log_msg0("C++ drawing libaray");
+		log_msg0("基于vulkan图形接口");
+		log_msg0("最新C++标准，高性能2d绘图库");
+		log_msg0("支持windows、linux平台");
+		log_msg0("源码地址：https://gitee.com/lveyou/dl");
+		log_msg0("by略游，交流Q群 512001256");
+	}
 }
 #ifndef DL_DISABLE_AUDIO
 void ReleaseAudio()
