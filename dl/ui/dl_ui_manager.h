@@ -69,7 +69,7 @@ public:
 	* @param[in] parent 父Panel，nullptr表示自带全局Panel
 	* @note 自己order会小于父order
 	*/
-	Panel* CreatePanel(Panel* parent = nullptr)
+	Panel* CreatePanel(Panel* parent)
 	{
 		if (!parent)
 			parent = _panelRoot;
@@ -79,6 +79,10 @@ public:
 		p->_node = _allPanel.Add(p, parent);
 		p->_coor->SetParent(parent->_coor);
 		return p;
+	}
+	Panel* CreatePanel()
+	{
+		return CreatePanel(nullptr);
 	}
 	/**
 	* @brief 删除一个Panel

@@ -36,6 +36,11 @@ public:
 	{
 		//std::string _funcUpdate;
 	};
+	/**
+	* @brief 设置加载根路径
+	*/
+	void SetPathRoot(std::string_view str) { _pathRoot = std::string{ str }; }
+
 
 	bool DoFile(std::string_view path_name);
 
@@ -70,6 +75,7 @@ public:
 private:
 	lua_State* L;
 	Env _env;
+	std::string _pathRoot;
 };
 
 extern LuaScript* g_lua;
