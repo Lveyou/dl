@@ -14,9 +14,7 @@ namespace dl
 		L = luaL_newstate();
 		luaL_openlibs(L);
 
-		lua_register_base(L);
-		lua_register_system(L);
-		lua_register_gfx(L);
+		lua_register_all(L);
 	}
 
 	LuaScript::~LuaScript()
@@ -26,7 +24,7 @@ namespace dl
 
 	bool LuaScript::DoFile(std::string_view path_name)
 	{
-		int ret = luaL_dofile(L, path_name.data());
+		int ret = luaL_dofile(L, (_pathRoot + path_name).data());
 		if (ret)
 		{
 			log_err("lua 执行失败：[{}]：{}", path_name, lua_tostring(L, -1));

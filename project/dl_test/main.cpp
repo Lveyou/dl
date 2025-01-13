@@ -214,6 +214,14 @@ void Release()
 int Main()
 {
 	Engine::Init();
+	{
+
+		FileIni ini;
+		ini.Open("ClientSetup.ini");
+
+		FileIniSection sec = ini.GetSection("Setup");
+		std::string v = sec.Get("HomePage");
+	}
 	g_log->SetLogFile("log/");
 	Test();
 

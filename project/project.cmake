@@ -14,6 +14,7 @@ endif()
 message("项目路径：" ${PROJECT_SOURCE_DIR})
 message("代码路径：" ${PATH_SRC})
 message("资源路径：" ${PATH_RES})
+message("输出路径：" ${PROJECT_BINARY_DIR})
 
 # 添加源、设置可执行文件
 aux_source_directory(${PATH_SRC} SRC_LIST)
@@ -68,7 +69,7 @@ else()
 endif()
 
 # 目标文件夹
-set(PATH_OUT ${CMAKE_BINARY_DIR}/project/${PROJECT_NAME}/${CMAKE_CONFIGURATION_TYPES})
+set(PATH_OUT ${PROJECT_BINARY_DIR})
 
 # 复制资源 dl
 if (USE_RENDER)

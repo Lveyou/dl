@@ -4,6 +4,7 @@
 #include "render/dl_graphics.h"
 #include "system/dl_system.h"
 #include "script/dl_lua.h"
+#include "ui/dl_ui_manager.h"
 
 #include <LuaBridge/Array.h>
 
@@ -32,7 +33,7 @@ namespace dl
 		luabridge::getGlobalNamespace(L)
 			.beginClass<System>("System")
 			.addFunction("SetFuncRun", &System::lua_SetFuncUpdate)
-			.addFunction("Start", (void(System::*)(const ParamWindow&)) & System::Start)
+			.addFunction("Start", (void(System::*)(const ParamWindow&))&System::Start)
 			.endClass();
 
 		auto result = luabridge::push(L, g_system);
@@ -48,6 +49,51 @@ namespace dl
 
 		auto result = luabridge::push(L, g_gfx);
 		lua_setglobal(L, "gfx");
+	}
+
+	void lua_register_ui(lua_State* L)
+	{
+		using namespace UI;
+		luabridge::getGlobalNamespace(L)
+			.beginClass<Panel>("UIPanel")
+			.addFunction("Add", (void(Panel::*)(UI::Text*))&Panel::Add)
+			.endClass();
+
+		luabridge::getGlobalNamespace(L)
+			.beginClass<UI::Text>("UIText")
+			.addFunction("SetString", &UI::Text::SetString)
+			.addFunction("SetLang", &UI::Text::SetLang)
+			.endClass();
+
+		luabridge::getGlobalNamespace(L)
+			.beginClass<Manager>("UIManager")
+			.addFunction("CreatePanel", (Panel * (Manager::*)()) & Manager::CreatePanel)
+			.addFunction("CreateText", &Manager::CreateText)
+			.addFunction("CreateTextDefault", &Manager::CreateTextDefault)
+			.endClass();
+
+		auto result = luabridge::push(L, g_ui);
+		lua_setglobal(L, "ui");
+	}
+
+	void lua_register_factory(lua_State* L)
+	{
+		/*luabridge::getGlobalNamespace(L)
+			.beginClass<Factory>("Factory")
+			.addFunction("CreateText", &Factory::CreateText)
+			.endClass();
+
+		auto result = luabridge::push(L, g_factory);
+		lua_setglobal(L, "factory");*/
+	}
+
+	void lua_register_all(lua_State* L)
+	{
+		lua_register_base(L);
+		lua_register_system(L);
+		lua_register_gfx(L);
+		lua_register_ui(L);
+		lua_register_factory(L);
 	}
 
 }

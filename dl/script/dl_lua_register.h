@@ -17,5 +17,8 @@ namespace dl
 	void lua_register_base(lua_State* L);
 	void lua_register_system(lua_State* L);
 	void lua_register_gfx(lua_State* L);
+	void lua_register_ui(lua_State* L);
+	void lua_register_factory(lua_State* L);
+	void lua_register_all(lua_State* L);
 
 }

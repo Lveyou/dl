@@ -67,8 +67,10 @@ namespace dl
 			asMETHOD(UI::Manager, CreateTextDefault), asCALL_THISCALL); assert(r >= 0);
 		r = eng->RegisterObjectMethod("Manager", "ListBox@ CreateListBoxDefault()",
 			asMETHOD(UI::Manager, CreateListBoxDefault), asCALL_THISCALL); assert(r >= 0);
-		r = eng->RegisterObjectMethod("Manager", "Panel@ CreatePanel(Panel@ = null)",
-			asMETHOD(UI::Manager, CreatePanel), asCALL_THISCALL); assert(r >= 0);
+		/*r = eng->RegisterObjectMethod("Manager", "Panel@ CreatePanel(Panel@ = null)",
+			asMETHOD(UI::Manager, CreatePanel), asCALL_THISCALL); assert(r >= 0);*/
+		r = eng->RegisterObjectMethod("Manager", "Panel@ CreatePanel()",
+			asMETHODPR(UI::Manager, CreatePanel, (), UI::Panel*), asCALL_THISCALL); assert(r >= 0);
 		// Panel
 		r = eng->RegisterObjectMethod("Panel", "void Add(Text@)",
 			asMETHODPR(UI::Panel, Add, (UI::Text*), void), asCALL_THISCALL); assert(r >= 0);

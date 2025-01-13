@@ -31,6 +31,8 @@ public:
 		bool _useHttp = true;
 		bool _useLanguage = true;
 		bool _useMidi = true;
+		bool _useAngelScript = true;
+		bool _useLua = true;
 		std::string _projectName = "project";	// 项目
 	};
 	static void Init();

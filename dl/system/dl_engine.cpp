@@ -25,6 +25,7 @@
 #include "misc/dl_language.h"
 #include "misc/dl_mod.h"
 #include "system/dl_midi.h"
+#include "script/dl_lua.h"
 
 
 namespace dl
@@ -87,7 +88,8 @@ void Engine::Init()
 	//g_lang = new Language;
 	g_physics = _param._useFreetype ? new Physics : nullptr;
 	g_script = new ScriptSystem;
-	g_as = new AngelScript;
+	g_as = _param._useAngelScript ? new AngelScript : nullptr;
+	g_lua = _param._useLua ? new LuaScript : nullptr;
 	g_mod = new ModManager;
 #ifndef DL_DISABLE_AUDIO
 	g_audio = new Audio(_param._useAudio);
@@ -128,6 +130,7 @@ void Engine::Release()
 	delete g_action;
 	delete g_net; 
 	delete g_mod;
+	delete g_lua;
 	delete g_as;
 	delete g_script;
 #ifndef DL_DISABLE_RENDER
