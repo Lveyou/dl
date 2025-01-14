@@ -172,6 +172,43 @@ namespace dl
 			return fmt::format("{}<{}, {}>", Type2CppType(v0), Type2CppType(v1), length);
 	}
 
+	Value& Value::operator=(const Value& b)
+	{
+		_type = b._type;
+		switch (_type)
+		{
+		case dl::ValueType::NONE:
+		case dl::ValueType::BOOL:
+		case dl::ValueType::CHAR:
+		case dl::ValueType::UCHAR:
+		case dl::ValueType::SHORT:
+		case dl::ValueType::USHORT:
+		case dl::ValueType::INT:
+		case dl::ValueType::UINT:
+		case dl::ValueType::INT64:
+		case dl::ValueType::UINT64:
+		case dl::ValueType::FLOAT:
+		case dl::ValueType::DOUBLE:
+		case dl::ValueType::POINTER:
+		case dl::ValueType::MAP:
+			_i64 = b._i64;
+			break;
+		case dl::ValueType::STRUCT:
+			_struct = new SharedStruct(*b._struct);
+			break;
+		case dl::ValueType::ARRAY:
+		case dl::ValueType::VECTOR:
+			_vector = new SharedVector(*b._vector);
+			break;
+		case dl::ValueType::STRING:
+			_string = new std::string(*b._string);
+			break;
+		default:
+			break;
+		}
+		return *this;
+	}
+
 	Value::Value(ValueType type) :_type{ type }
 	{
 		switch (_type)
@@ -213,34 +250,7 @@ namespace dl
 
 	Value::Value(const Value& b)
 	{
-		_type = b._type;
-		switch (_type)
-		{
-		case dl::ValueType::NONE:
-		case dl::ValueType::BOOL:
-		case dl::ValueType::CHAR:
-		case dl::ValueType::UCHAR:
-		case dl::ValueType::SHORT:
-		case dl::ValueType::USHORT:
-		case dl::ValueType::INT:
-		case dl::ValueType::UINT:
-		case dl::ValueType::INT64:
-		case dl::ValueType::UINT64:
-		case dl::ValueType::FLOAT:
-		case dl::ValueType::DOUBLE:
-		case dl::ValueType::POINTER:
-		case dl::ValueType::STRUCT:
-		case dl::ValueType::ARRAY:
-		case dl::ValueType::VECTOR:
-		case dl::ValueType::MAP:
-			_i64 = b._i64;
-			break;
-		case dl::ValueType::STRING:
-			_string = new std::string(*b._string);
-			break;
-		default:
-			break;
-		}
+		this->operator=(b);
 	}
 
 	std::string Value::GetString(bool add_quotes) const

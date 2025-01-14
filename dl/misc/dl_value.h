@@ -168,7 +168,8 @@ namespace dl
 			double _double;
 			void* _pointer;
 
-			std::string* _string;	// 除了string需要处理深拷贝，基础类型和智能指针不需要
+			// 智能指针本身也在堆上，需要深拷贝
+			std::string* _string;	
 			SharedVector* _vector;
 			SharedStruct* _struct;
 		};
@@ -197,6 +198,7 @@ namespace dl
 				break;
 			}
 		}
+		Value& operator=(const Value& b);
 		Value(const Value& b);
 		Value(bool v) { _type = ValueType::BOOL; _bool = v; }
 		Value(char v) { _type = ValueType::CHAR; _char = v; }
