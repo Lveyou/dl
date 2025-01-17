@@ -25,6 +25,7 @@ public:
 		std::string _filename;
 		std::string _author;
 		std::string _logFunction;
+		bool _bRegisterLua = false;
 	};
 
 	struct Node

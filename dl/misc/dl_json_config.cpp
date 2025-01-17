@@ -7,6 +7,12 @@ namespace dl
 		std::string str;
 		std::size_t tab_num = 0;// 当前tab数
 
+		// json读写数据 {类型定义变量、{成员1, 成员2}}
+		std::unordered_map<std::string, std::vector<std::string>> rw_data;
+		// lua导出数据 {类型、{成员1, 成员2}}
+		std::unordered_map<std::string, std::vector<std::string>> lua_data;
+		std::string lua_data_root;// 根类型
+
 		// 写入换行
 		auto endl = [&]() {
 			str.push_back('\n');
@@ -16,7 +22,6 @@ namespace dl
 			for (std::size_t i = 0; i < tab_num; ++i)
 				str += '\t';
 			};
-		std::unordered_map<std::string, std::vector<std::string>> rw_data;
 
 		// 生成读json代码
 		auto fn_read = [&]() {
@@ -72,16 +77,48 @@ namespace dl
 			--tab_num;
 			tab();	str += "}";	endl();
 			};
+		// 生成lua绑定代码
+		auto fn_register_lua = [&]() {
+			tab();	str += fmt::format("void RegisterLua(lua_State* L, {}* p)", 1);	endl();
+			tab();	str += "{";	endl();
+			++tab_num;
 
-		auto fn_struct = [&](auto&& fn_value, Value& v, std::vector<std::string>& vec)->void {
+			//luabridge::getGlobalNamespace(L)
+			//	.beginClass<ParamWindow>("ParamWindow")
+			//	.addConstructor<void (*)()>() // 忽略这个构造会出错……
+			//	.addProperty("title", &ParamWindow::_strTitle)
+			//	.endClass();
+
+			for (auto& iter : rw_data)
+			{
+				tab();	str += "luabridge::getGlobalNamespace(L)";	endl();
+				++tab_num;
+				tab();	str += fmt::format(".beginClass<{}>({})", iter.first, String::AddQuotes(iter.first));	endl();
+				tab();	str += ".addConstructor<void(*)()>()";	endl();
+
+				for (auto& iter1 : iter.second)
+				{
+					tab();	str += fmt::format(".addProperty({}, &{}::{})", String::AddQuotes(iter1), iter.first, iter1);	endl();
+				}
+				tab();	str += ".endClass();";	endl();
+				tab();	str += "";	endl();
+
+				--tab_num;
+			}
+
+			--tab_num;
+			tab();	str += "}";	endl();
+			};
+
+		auto fn_struct = [&](auto&& fn_value, Value& v, std::vector<std::string>& vec_rw, std::vector<std::string>& vec_lua)->void {
 			ValueStruct s = v.ToStruct();
 			for (auto& iter : s.GetMemberAll())
 			{
-				fn_value(fn_value, iter.second, vec);
+				fn_value(fn_value, iter.second, vec_rw);
 			}
 			};
 
-		auto fn_value = [&](auto&& fn_value, Value& v, std::vector<std::string>& vec)->void {
+		auto fn_value = [&](auto&& fn_value, Value& v, std::vector<std::string>& vec_rw)->void {
 			if (v.GetType() == ValueType::NONE)
 				return;
 			if (v.GetType() == ValueType::STRUCT)
@@ -105,12 +142,15 @@ namespace dl
 					++tab_num;
 
 					fn_struct(fn_value, s["value"], rw_data[s.GetName()]);
-					//
+
 					if (tab_num == 1)
 					{
+						// 结束代码
 						rw_data.erase("__root");
 						fn_read();
 						fn_write();
+						if (param._bRegisterLua)
+							fn_register_lua();
 					}
 
 					--tab_num;
@@ -145,8 +185,7 @@ namespace dl
 		};
 
 		// 标头
-		str = 
-fmt::format(R"(/**
+		str += fmt::format(R"(/**
 * @file		{0}
 * @brief	客户端自动生成配置代码
 *
@@ -166,7 +205,18 @@ fmt::format(R"(/**
 
 #include <json.hpp>
 using json = nlohmann::json;
+)", param._filename, param._author);
 
+		// lua头
+		if (param._bRegisterLua)
+		{
+			str += fmt::format(R"(
+#define LUA_USE_APICHECK
+#include <lua.hpp>
+#include <LuaBridge/LuaBridge.h>)");
+		}
+		// json get函数
+		str += fmt::format(R"(
 namespace Json
 {{
 /**
@@ -178,7 +228,7 @@ bool AutoGet(const json& j, const std::string& name, T& t)
 	auto iter = j.find(name);
 	if (iter == j.end())
 	{{
-		{2}(std::string("未加载到配置：") + name);
+		{0}(std::string("未加载到配置：") + name);
 		return false;
 	}}
 	try
@@ -192,13 +242,13 @@ bool AutoGet(const json& j, const std::string& name, T& t)
 	}}
 	catch (nlohmann::detail::exception& e)
 	{{
-		{2}(std::string("配置取值失败：") + name + " " + e.what());
+		{0}(std::string("配置取值失败：") + name + " " + e.what());
 	}}
 	return false;
 }}
 }}
 
-)", param._filename, param._author, param._logFunction);
+)", param._logFunction);
 
 
 		fn_value(fn_value, _root, rw_data["__root"]);

@@ -809,6 +809,12 @@ inline bool HasLetter(std::string_view str)
 {
 	return Any::Yes(str, isalpha);
 }
+
+/**
+* @brief 解析命令行参数
+*/
+std::vector<std::string> ParseCommand(std::string_view cmd);
+
 /**
 * @brief 对2维string进行排版（保证列对齐）
 * @note 例如：a,  bcde,  cd

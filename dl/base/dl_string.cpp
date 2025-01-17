@@ -156,6 +156,69 @@ std::vector<std::string> FormatString2(const Vector2<std::string>& arr)
 	return ret;
 }
 
+std::vector<std::string> ParseCommand(std::string_view cmd)
+{
+	std::vector<std::string> ret;
+	if (cmd.empty())
+		return ret;
+	size_t i = 0;
+	// 跳过起始空白
+	while (cmd[i] == L' ' || cmd[i] == L'\t')
+	{
+		++i;
+	}
+
+	int mode = 0; // 空白模式、普通匹配、字符串模式
+	std::string temp;
+	while (cmd[i])
+	{
+		const wchar_t& ch = cmd[i];
+		if (mode == 0)
+		{
+			if (ch == '\"')
+				mode = 2;
+			else if (ch == ' ' || ch == '\t')
+				;
+			else
+			{
+				temp.push_back(ch);
+				mode = 1;
+			}
+		}
+		else if (mode == 1)
+		{
+			if (ch == ' ' || ch == '\t')
+			{
+				ret.push_back(temp);
+				temp.clear();
+				mode = 0;
+			}
+			else
+				temp.push_back(ch);
+		}
+		else if (mode == 2)
+		{
+			if (ch == '\"' && (i + 1 >= cmd.size() || cmd[i + 1] == ' ' || cmd[i + 1] == '\t'))
+			{
+				ret.push_back(temp);
+				temp.clear();
+				mode = 0;
+			}
+			else
+			{
+				temp.push_back(ch);
+			}
+		}
+
+		++i;
+	}
+
+	// 添加最后一个参数
+	if (!temp.empty())
+		ret.push_back(temp);
+	return ret;
+}
+
 }
 
 template<>
