@@ -7,11 +7,15 @@ namespace dl
 		std::string str;
 		std::size_t tab_num = 0;// 当前tab数
 
-		// json读写数据 {类型定义变量、{成员1, 成员2}}
-		std::unordered_map<std::string, std::vector<std::string>> rw_data;
-		// lua导出数据 {类型、{成员1, 成员2}}
-		std::unordered_map<std::string, std::vector<std::string>> lua_data;
-		std::string lua_data_root;// 根类型
+		// 读写数据 
+		struct RwData
+		{
+			std::string _type;
+			std::vector<std::string> _vec;
+		};
+		// 类型定义变量 ->
+		std::unordered_map<std::string, RwData> rw_data;
+		std::string rw_data_root;// 根类型
 
 		// 写入换行
 		auto endl = [&]() {
@@ -31,14 +35,17 @@ namespace dl
 
 			for (auto& iter : rw_data)
 			{
+				std::string var_name = iter.first;
+				RwData& rw = iter.second;
+
 				tab();	str += "{";	endl();
 				++tab_num;
 
-				tab();	str += fmt::format("json j;", iter.first);	endl();
-				tab();	str += fmt::format("Json::AutoGet(j_root, \"{}\", j);", iter.first);	endl();
-				for (auto& iter1 : iter.second)
+				tab();	str += fmt::format("json j;", var_name);	endl();
+				tab();	str += fmt::format("Json::AutoGet(j_root, \"{}\", j);", var_name);	endl();
+				for (auto& iter1 : rw._vec)
 				{
-					tab();	str += fmt::format("Json::AutoGet(j, \"{1}\", {0}.{1});", iter.first, iter1);	endl();
+					tab();	str += fmt::format("Json::AutoGet(j, \"{1}\", {0}.{1});", var_name, iter1);	endl();
 				}
 
 				--tab_num;
@@ -58,14 +65,17 @@ namespace dl
 			tab();	str += "json j;";	endl();
 			for (auto& iter : rw_data)
 			{
+				std::string var_name = iter.first;
+				RwData& rw = iter.second;
+
 				tab();	str += "{";	endl();
 				++tab_num;
 
-				tab();	str += fmt::format("json& j_{} = j[{}];", iter.first, String::AddQuotes(iter.first));	endl();
+				tab();	str += fmt::format("json& j_{} = j[{}];", var_name, String::AddQuotes(var_name));	endl();
 
-				for (auto& iter1 : iter.second)
+				for (auto& iter1 : rw._vec)
 				{
-					tab();	str += fmt::format("j_{0}[\"{1}\"] = {0}.{1};", iter.first, iter1);	endl();
+					tab();	str += fmt::format("j_{0}[\"{1}\"] = {0}.{1};", var_name, iter1);	endl();
 				}
 
 
@@ -79,46 +89,58 @@ namespace dl
 			};
 		// 生成lua绑定代码
 		auto fn_register_lua = [&]() {
-			tab();	str += fmt::format("void RegisterLua(lua_State* L, {}* p)", 1);	endl();
+			tab();	str += fmt::format("void RegisterLua(lua_State* L, const std::string& lua_name)", rw_data_root);	endl();
 			tab();	str += "{";	endl();
 			++tab_num;
 
-			//luabridge::getGlobalNamespace(L)
-			//	.beginClass<ParamWindow>("ParamWindow")
-			//	.addConstructor<void (*)()>() // 忽略这个构造会出错……
-			//	.addProperty("title", &ParamWindow::_strTitle)
-			//	.endClass();
-
 			for (auto& iter : rw_data)
 			{
+				std::string var_name = iter.first;
+				RwData& rw = iter.second;
+
 				tab();	str += "luabridge::getGlobalNamespace(L)";	endl();
 				++tab_num;
-				tab();	str += fmt::format(".beginClass<{}>({})", iter.first, String::AddQuotes(iter.first));	endl();
+				tab();	str += fmt::format(".beginClass<{}>({})", rw._type, String::AddQuotes(var_name));	endl();
 				tab();	str += ".addConstructor<void(*)()>()";	endl();
 
-				for (auto& iter1 : iter.second)
+				for (auto& iter1 : rw._vec)
 				{
-					tab();	str += fmt::format(".addProperty({}, &{}::{})", String::AddQuotes(iter1), iter.first, iter1);	endl();
+					tab();	str += fmt::format(".addProperty({}, &{}::{})", String::AddQuotes(iter1), rw._type, iter1);	endl();
 				}
 				tab();	str += ".endClass();";	endl();
 				tab();	str += "";	endl();
 
 				--tab_num;
 			}
-
+			// 根类
+			tab();	str += "luabridge::getGlobalNamespace(L)";	endl();
+			++tab_num;
+			tab();	str += fmt::format(".beginClass<{}>(lua_name.c_str())", rw_data_root);	endl();
+			tab();	str += ".addConstructor<void(*)()>()";	endl();
+			for (auto& iter : rw_data)
+			{
+				std::string var_name = iter.first;
+				RwData& rw = iter.second;
+				tab();	str += fmt::format(".addProperty({}, &{}::{})", String::AddQuotes(var_name), rw_data_root, var_name);	endl();
+			}
+			tab();	str += ".endClass();";	endl();
+			tab();	str += "";	endl();
+			--tab_num;
+			tab();	str += "auto result = luabridge::push(L, this);";	endl();
+			tab();	str += "lua_setglobal(L, lua_name.c_str());";	endl();
 			--tab_num;
 			tab();	str += "}";	endl();
 			};
 
-		auto fn_struct = [&](auto&& fn_value, Value& v, std::vector<std::string>& vec_rw, std::vector<std::string>& vec_lua)->void {
+		auto fn_struct = [&](auto&& fn_value, Value& v, RwData& rw)->void {
 			ValueStruct s = v.ToStruct();
 			for (auto& iter : s.GetMemberAll())
 			{
-				fn_value(fn_value, iter.second, vec_rw);
+				fn_value(fn_value, iter.second, rw);
 			}
 			};
 
-		auto fn_value = [&](auto&& fn_value, Value& v, std::vector<std::string>& vec_rw)->void {
+		auto fn_value = [&](auto&& fn_value, Value& v, RwData& rw)->void {
 			if (v.GetType() == ValueType::NONE)
 				return;
 			if (v.GetType() == ValueType::STRUCT)
@@ -141,11 +163,16 @@ namespace dl
 					tab();	str += "{";	endl();
 					++tab_num;
 
-					fn_struct(fn_value, s["value"], rw_data[s.GetName()]);
+					// 生成rw
+					RwData& rw = rw_data[s.GetName()];
+					rw._type = type;
+
+					fn_struct(fn_value, s["value"], rw);
 
 					if (tab_num == 1)
 					{
 						// 结束代码
+						rw_data_root = rw_data["__root"]._type;
 						rw_data.erase("__root");
 						fn_read();
 						fn_write();
@@ -171,7 +198,7 @@ namespace dl
 						Type2CppTypeEx(v_type, type_info._type1, type_info._length), s.GetName(), s["value"].GetString(),
 						str_name, str_div, str_desc);	endl();
 
-					vec.push_back(s.GetName());
+					rw._vec.push_back(s.GetName());
 				}
 				else
 				{
@@ -179,7 +206,7 @@ namespace dl
 						Type2CppType(v_type), s.GetName(), s["value"].GetString(),
 						str_name, str_div, str_desc);	endl();
 
-					vec.push_back(s.GetName());
+					rw._vec.push_back(s.GetName());
 				}
 			}
 		};
@@ -213,11 +240,12 @@ using json = nlohmann::json;
 			str += fmt::format(R"(
 #define LUA_USE_APICHECK
 #include <lua.hpp>
-#include <LuaBridge/LuaBridge.h>)");
+#include <LuaBridge/LuaBridge.h>
+)");
 		}
 		// json get函数
 		str += fmt::format(R"(
-namespace Json
+namespace dl::Json
 {{
 /**
 * @brief 从json返回值，不存在则返回false

@@ -255,6 +255,8 @@ std::string GetFilePath(std::string_view path_name);
 /**
 * @brief 返回绝对路径
 * @param[in] path_name
+* 
+* @note 空路径返回空
 */
 std::string GetAbsolute(std::string_view path_name);
 /**

@@ -32,6 +32,17 @@ namespace dl::Win32
 	};
 
 	//! 打开网页、文件夹、文件、程序
+	//! 调用ShellExecuteA函数，绝对路径和相对路径对于不同被调用程序，效果不一样，所以这里不做专门，而是调用者按需转换
+	
+	/**
+	* @brief 打开网页、文件夹、文件、程序
+	* @param[in] url 路径
+	* @param[in] cmd 命令行参数
+	* @param[in] work_path 工作目录
+	* 
+	* @note 本质调用ShellExecuteA函数。
+	*	绝对路径和相对路径对于不同被调用程序，效果不一样，所以内部不做处理，而是调用者按需转换
+	*/
 	bool OpenUrl(std::string_view url,
 		std::string_view cmd = {},
 		std::string_view work_path = {});
