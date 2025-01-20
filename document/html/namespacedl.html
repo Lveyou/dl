@@ -9,6 +9,7 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
@@ -34,21 +35,16 @@
 $(function() { codefold.init(0); });
 /* @license-end */
 </script>
-  <div id="navrow1" class="tabs">
-    <ul class="tablist">
-      <li><a href="index.html"><span>首页</span></a></li>
-      <li><a href="pages.html"><span>相关页面</span></a></li>
-      <li class="current"><a href="namespaces.html"><span>命名空间</span></a></li>
-      <li><a href="annotated.html"><span>类</span></a></li>
-      <li><a href="files.html"><span>文件</span></a></li>
-    </ul>
-  </div>
-  <div id="navrow2" class="tabs2">
-    <ul class="tablist">
-      <li><a href="namespaces.html"><span>命名空间列表</span></a></li>
-      <li><a href="namespacemembers.html"><span>命名空间成员</span></a></li>
-    </ul>
-  </div>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',false,false,'search.php','搜索',false);
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
 $(function(){ initResizable(false); });
@@ -1371,6 +1367,12 @@ $(function(){ initResizable(false); });
 <tr class="separator:ab186b301520d16824d9807d3ee37453f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a401ace3e717b0c365a5afd658057010c" id="r_a401ace3e717b0c365a5afd658057010c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a401ace3e717b0c365a5afd658057010c">lua_register_gfx</a> (lua_State *<a class="el" href="#a38a0162879cdbfbbe99ba16e7a170132ad20caec3b48a1eef164cb4ca81ba2587">L</a>)</td></tr>
 <tr class="separator:a401ace3e717b0c365a5afd658057010c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa2e5317aad1dc3bed8a80aafb58e7e8" id="r_aaa2e5317aad1dc3bed8a80aafb58e7e8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa2e5317aad1dc3bed8a80aafb58e7e8">lua_register_ui</a> (lua_State *<a class="el" href="#a38a0162879cdbfbbe99ba16e7a170132ad20caec3b48a1eef164cb4ca81ba2587">L</a>)</td></tr>
+<tr class="separator:aaa2e5317aad1dc3bed8a80aafb58e7e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40c50277d2e9be4e5ceb63959ec0c02f" id="r_a40c50277d2e9be4e5ceb63959ec0c02f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40c50277d2e9be4e5ceb63959ec0c02f">lua_register_factory</a> (lua_State *<a class="el" href="#a38a0162879cdbfbbe99ba16e7a170132ad20caec3b48a1eef164cb4ca81ba2587">L</a>)</td></tr>
+<tr class="separator:a40c50277d2e9be4e5ceb63959ec0c02f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0778dd058573d03c2f767ff624ed0822" id="r_a0778dd058573d03c2f767ff624ed0822"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0778dd058573d03c2f767ff624ed0822">lua_register_all</a> (lua_State *<a class="el" href="#a38a0162879cdbfbbe99ba16e7a170132ad20caec3b48a1eef164cb4ca81ba2587">L</a>)</td></tr>
+<tr class="separator:a0778dd058573d03c2f767ff624ed0822"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab975fa80c5999a941bf75baaace669ef" id="r_ab975fa80c5999a941bf75baaace669ef"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab975fa80c5999a941bf75baaace669ef">to_string</a> (<a class="el" href="#ab8b15fc53d965fc6abd2c1ce971ee0dd">ScriptOperator</a> op)</td></tr>
 <tr class="separator:ab975fa80c5999a941bf75baaace669ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afcc5524af1274b0a075d93137e213990" id="r_afcc5524af1274b0a075d93137e213990"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afcc5524af1274b0a075d93137e213990">to_string</a> (<a class="el" href="structdl_1_1_script_token.html#a1f40cfa882e40bdf66447f2af6a477ed">ScriptToken::Type</a> type)</td></tr>
@@ -5881,6 +5883,23 @@ template&lt;typename <a class="el" href="#a38a0162879cdbfbbe99ba16e7a170132ab9ec
 
 </div>
 </div>
+<a id="a0778dd058573d03c2f767ff624ed0822" name="a0778dd058573d03c2f767ff624ed0822"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0778dd058573d03c2f767ff624ed0822">&#9670;&#160;</a></span>lua_register_all()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::lua_register_all </td>
+          <td>(</td>
+          <td class="paramtype">lua_State *</td>          <td class="paramname"><span class="paramname"><em>L</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="aa9320961cd417f6d6303ac0381d9270e" name="aa9320961cd417f6d6303ac0381d9270e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa9320961cd417f6d6303ac0381d9270e">&#9670;&#160;</a></span>lua_register_base()</h2>
 
@@ -5889,6 +5908,23 @@ template&lt;typename <a class="el" href="#a38a0162879cdbfbbe99ba16e7a170132ab9ec
       <table class="memname">
         <tr>
           <td class="memname">void dl::lua_register_base </td>
+          <td>(</td>
+          <td class="paramtype">lua_State *</td>          <td class="paramname"><span class="paramname"><em>L</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a40c50277d2e9be4e5ceb63959ec0c02f" name="a40c50277d2e9be4e5ceb63959ec0c02f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40c50277d2e9be4e5ceb63959ec0c02f">&#9670;&#160;</a></span>lua_register_factory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::lua_register_factory </td>
           <td>(</td>
           <td class="paramtype">lua_State *</td>          <td class="paramname"><span class="paramname"><em>L</em></span></td><td>)</td>
           <td></td>
@@ -5923,6 +5959,23 @@ template&lt;typename <a class="el" href="#a38a0162879cdbfbbe99ba16e7a170132ab9ec
       <table class="memname">
         <tr>
           <td class="memname">void dl::lua_register_system </td>
+          <td>(</td>
+          <td class="paramtype">lua_State *</td>          <td class="paramname"><span class="paramname"><em>L</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaa2e5317aad1dc3bed8a80aafb58e7e8" name="aaa2e5317aad1dc3bed8a80aafb58e7e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa2e5317aad1dc3bed8a80aafb58e7e8">&#9670;&#160;</a></span>lua_register_ui()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::lua_register_ui </td>
           <td>(</td>
           <td class="paramtype">lua_State *</td>          <td class="paramname"><span class="paramname"><em>L</em></span></td><td>)</td>
           <td></td>
@@ -7565,7 +7618,7 @@ template&lt;typename <a class="el" href="#a38a0162879cdbfbbe99ba16e7a170132ab9ec
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__string_8h_source.html">dl_string.h</a> 第 <a class="el" href="dl__string_8h_source.html#l00874">874</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__string_8h_source.html">dl_string.h</a> 第 <a class="el" href="dl__string_8h_source.html#l00880">880</a> 行定义.</p>
 
 </div>
 </div>

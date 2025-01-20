@@ -9,6 +9,7 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
@@ -34,23 +35,16 @@
 $(function() { codefold.init(0); });
 /* @license-end */
 </script>
-  <div id="navrow1" class="tabs">
-    <ul class="tablist">
-      <li><a href="index.html"><span>首页</span></a></li>
-      <li><a href="pages.html"><span>相关页面</span></a></li>
-      <li><a href="namespaces.html"><span>命名空间</span></a></li>
-      <li class="current"><a href="annotated.html"><span>类</span></a></li>
-      <li><a href="files.html"><span>文件</span></a></li>
-    </ul>
-  </div>
-  <div id="navrow2" class="tabs2">
-    <ul class="tablist">
-      <li><a href="annotated.html"><span>类列表</span></a></li>
-      <li><a href="classes.html"><span>类索引</span></a></li>
-      <li><a href="hierarchy.html"><span>类继承关系</span></a></li>
-      <li><a href="functions.html"><span>类成员</span></a></li>
-    </ul>
-  </div>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',false,false,'search.php','搜索',false);
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
 $(function(){ initResizable(false); });
@@ -89,44 +83,45 @@ $(function(){ initResizable(false); });
   <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#ae3333d144cb644a4c7a67b2cc21ec31e">GetString</a>(bool add_quotes=true) const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a7e1a9548f9d72209e5e5b31a40a4f4a1">GetType</a>()</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#aad703f1617dfae78da34cdbb3085d96e">operator bool</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#aea5ad302c68c880daa6d6c0c79375d07">ToArray</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#adc119ed159b3aca70745e332973f8705">ToBool</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a2bc902ddf426deb9e67bc6882fa03114">ToChar</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a415f4bbd89784245ab0e37f6cd873b99">ToDouble</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a532874684368fb37de3f885655e0ba77">ToFloat</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a1e1219041e38998984d96c79a77138f2">ToInt</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a97ccc0dd7dd6809150006ed9fee2880c">ToInt64</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a29f0e0689302fa7d6332ad4a2617703f">ToPointer</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a421b8329814080ed6ad11c0a94af41e6">ToShort</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a31090a96f5e16a31ef0ee5f987fe09fe">ToString</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a053fce7633c7fcc5ae7ded9f818a6922">ToStruct</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a1721fe6ba306cf957d56996ce9a2a4c7">ToUChar</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a21687a9249aee54e64ae2c1e85effff2">ToUInt</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#aad4b124bd17e35c459fd0290858ac3b6">ToUInt64</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a8a8aa618d2641dcbe22f862133a59cbd">ToUShort</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a404740d61f5a3c9e929cac5060ce8838">ToVector</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a243174784643ce4c6189b343ea6e5236">Value</a>()</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#aaef83a25b780e0e8632c82ecf2fe6e8b">Value</a>(ValueType type)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#ae3af9a6ccdfe8a7096ae840e3699014d">Value</a>(const Value &amp;b)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#ae58249d03e8da69c48ac7de5e1f67eee">Value</a>(bool v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#ae84535b6da059f7e76e5c35683609dfa">Value</a>(char v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#ae7d8610c6cb6b197896548ce46ee6b15">Value</a>(short v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#ac88cd1718f993cc5039e1777ac4094b9">Value</a>(int v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a2aabdf71ca9321147065fb97b3b6acc3">Value</a>(unsigned char v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a9b0025c71516559704edbdab08ef997e">Value</a>(unsigned short v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a34d0d87d858771264c36af23c6af7f0d">Value</a>(unsigned int v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a05b1da1ec3a322e7959206103a7be224">Value</a>(int64_t v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#ab830a7d39467ce9e693eba1d551a09d5">Value</a>(uint64_t v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a0630e725bbfcfba2eb2f17c604e6dfea">Value</a>(float v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a97355ea08df05b792fddb6393bf76f53">Value</a>(double v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#afac94177ac299d6988f29821a7b43c6b">Value</a>(void *v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#ac9bf13b054aeaf23e4a335139683eaa7">Value</a>(const char *str)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#adace19d32464db2ee569d4d83a1fbfae">Value</a>(const std::string &amp;str)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a470e7d127433fcedb491f0d9d30acc02">Value</a>(std::string_view str)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#aa671bf5858760a759225910da27b42cf">Value</a>(const ValueVector &amp;vec)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a73832a25e2747de907bedd30cb48e2ba">Value</a>(const ValueStruct &amp;s)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a9f6bc4c63f83e5380b54383ff4e2ef21">Value</a>(const std::array&lt; T, N &gt; &amp;arr)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a1be35d786a926e3473dc9e141fa03bcb">~Value</a>()</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#ac5b97d2b9449d14e7550e638ecf006dd">operator=</a>(const Value &amp;b)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#aea5ad302c68c880daa6d6c0c79375d07">ToArray</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#adc119ed159b3aca70745e332973f8705">ToBool</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a2bc902ddf426deb9e67bc6882fa03114">ToChar</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a415f4bbd89784245ab0e37f6cd873b99">ToDouble</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a532874684368fb37de3f885655e0ba77">ToFloat</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a1e1219041e38998984d96c79a77138f2">ToInt</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a97ccc0dd7dd6809150006ed9fee2880c">ToInt64</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a29f0e0689302fa7d6332ad4a2617703f">ToPointer</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a421b8329814080ed6ad11c0a94af41e6">ToShort</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a31090a96f5e16a31ef0ee5f987fe09fe">ToString</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a053fce7633c7fcc5ae7ded9f818a6922">ToStruct</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a1721fe6ba306cf957d56996ce9a2a4c7">ToUChar</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a21687a9249aee54e64ae2c1e85effff2">ToUInt</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#aad4b124bd17e35c459fd0290858ac3b6">ToUInt64</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a8a8aa618d2641dcbe22f862133a59cbd">ToUShort</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a404740d61f5a3c9e929cac5060ce8838">ToVector</a>() const</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a243174784643ce4c6189b343ea6e5236">Value</a>()</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#aaef83a25b780e0e8632c82ecf2fe6e8b">Value</a>(ValueType type)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#ae3af9a6ccdfe8a7096ae840e3699014d">Value</a>(const Value &amp;b)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#ae58249d03e8da69c48ac7de5e1f67eee">Value</a>(bool v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#ae84535b6da059f7e76e5c35683609dfa">Value</a>(char v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#ae7d8610c6cb6b197896548ce46ee6b15">Value</a>(short v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#ac88cd1718f993cc5039e1777ac4094b9">Value</a>(int v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a2aabdf71ca9321147065fb97b3b6acc3">Value</a>(unsigned char v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a9b0025c71516559704edbdab08ef997e">Value</a>(unsigned short v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a34d0d87d858771264c36af23c6af7f0d">Value</a>(unsigned int v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a05b1da1ec3a322e7959206103a7be224">Value</a>(int64_t v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#ab830a7d39467ce9e693eba1d551a09d5">Value</a>(uint64_t v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a0630e725bbfcfba2eb2f17c604e6dfea">Value</a>(float v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a97355ea08df05b792fddb6393bf76f53">Value</a>(double v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#afac94177ac299d6988f29821a7b43c6b">Value</a>(void *v)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#ac9bf13b054aeaf23e4a335139683eaa7">Value</a>(const char *str)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#adace19d32464db2ee569d4d83a1fbfae">Value</a>(const std::string &amp;str)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a470e7d127433fcedb491f0d9d30acc02">Value</a>(std::string_view str)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#aa671bf5858760a759225910da27b42cf">Value</a>(const ValueVector &amp;vec)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a73832a25e2747de907bedd30cb48e2ba">Value</a>(const ValueStruct &amp;s)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_value.html#a9f6bc4c63f83e5380b54383ff4e2ef21">Value</a>(const std::array&lt; T, N &gt; &amp;arr)</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_value.html#a1be35d786a926e3473dc9e141fa03bcb">~Value</a>()</td><td class="entry"><a class="el" href="classdl_1_1_value.html">dl::Value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
 </table></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
