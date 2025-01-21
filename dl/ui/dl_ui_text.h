@@ -91,8 +91,8 @@ private:
 		_init_cpt();
 	}
 
-	gcText _txt;
 	Panel* _panel;
+	gcText _txt;
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;
 	Cpt::SetOrder _cptSetOrder;

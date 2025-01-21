@@ -38,6 +38,19 @@ public:
 		return _ptrLine[j];
 	}
 
+	const T& Get(size_t j, size_t i) const
+	{
+		assert(j < H);
+		assert(i < W);
+		return _ptrLine[j][i];
+	}
+	T& GetRef(size_t j, size_t i)
+	{
+		assert(j < H);
+		assert(i < W);
+		return _ptrLine[j][i];
+	}
+
 	/**
 	* @brief 填充值
 	*/
