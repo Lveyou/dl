@@ -74,7 +74,7 @@ option(FT_DISABLE_ZLIB "freetype禁用内部zlib" OFF)
 if(DEFINED FT_REQUIRE_ZLIB)
         unset(FT_REQUIRE_ZLIB CACHE)
 endif()
-option(FT_REQUIRE_ZLIB "freetype查找外部zlib" ON)
+option(FT_REQUIRE_ZLIB "freetype查找外部zlib" OFF)
 
 
 # zlib问题第一次需要生成两次cmake
