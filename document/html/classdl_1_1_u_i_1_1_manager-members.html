@@ -9,6 +9,7 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
@@ -34,23 +35,16 @@
 $(function() { codefold.init(0); });
 /* @license-end */
 </script>
-  <div id="navrow1" class="tabs">
-    <ul class="tablist">
-      <li><a href="index.html"><span>首页</span></a></li>
-      <li><a href="pages.html"><span>相关页面</span></a></li>
-      <li><a href="namespaces.html"><span>命名空间</span></a></li>
-      <li class="current"><a href="annotated.html"><span>类</span></a></li>
-      <li><a href="files.html"><span>文件</span></a></li>
-    </ul>
-  </div>
-  <div id="navrow2" class="tabs2">
-    <ul class="tablist">
-      <li><a href="annotated.html"><span>类列表</span></a></li>
-      <li><a href="classes.html"><span>类索引</span></a></li>
-      <li><a href="hierarchy.html"><span>类继承关系</span></a></li>
-      <li><a href="functions.html"><span>类成员</span></a></li>
-    </ul>
-  </div>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',false,false,'search.php','搜索',false);
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
 $(function(){ initResizable(false); });
@@ -87,32 +81,33 @@ $(function(){ initResizable(false); });
   <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#ad0c5cbbd5ae48728f768399708681881">CreateLocator</a>(std::string_view name)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a02ae01b9ba572b3bea40ac6c5a7878cf">CreateMsgBox</a>(std::string_view name)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#acf7e2805b9a1e9b4c97f0aa0395ad078">CreateMsgBoxDefault</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a702b07efb24241c9e99533ad0bb9f4c6">CreatePanel</a>(Panel *parent=nullptr)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a17b79460c5a2c11633f8cd4df4e89e1d">CreateText</a>(std::string_view name)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#af9caafc1a0ce13677d7e6cfd85a44320">CreateTextDefault</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#ac52ad0ad9fac0ecfe9e38c634702bac3">CreateTextOnly</a>(std::string_view name)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#af8c72a9e1800b0592ceac2df79cded1f">CreateTreeDefault</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a62552e6dd3f4805980b1f10406c1d9e8">DeletePanel</a>(Panel *panel, bool del_child=false)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a4c7d07d6c8bc59885fc78fdf87e08d94">DeletePanelChild</a>(Panel *panel, bool recursion=true)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a26dd03be31774981a2bfb4ea5e5f0c0a">GetFocusEditBox</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a8595e9be3dbdd71d683386c93b956d72">GetOrderPickup</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a190744469f5f6cfae40bdf0c898d88ac">GetPanelAll</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a0679a9a38e02389536e5f5a22081059f">GetPanelRoot</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#af5afbaffd18ad24726b0ee20ddab6068">GetScale</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a868e9d32c6d098178595c5624952e751">IsHide</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a6e88ccc7b32b2efce7458614730bf83d">Manager</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#ac1f2b98ccb997935f2b2b3062f1f6173">RefreshLang</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#ac6fd6c9ee15948f49c4a3b644de48136">Register</a>(std::string_view json_path)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a5da1ee7505a4eb48d77a87ae5d194fa6">RegisterAll</a>(std::string_view path)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#ae1c57b1a29fb3d46351a86c4e5ff2c70">RegisterEnd</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#ad1cdc01e50de1f1ad93d121f2b1c8aa8">RenderDebug</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#acc34e284755274a2d2cbd18bb3c196c4">SetFocusEditBox</a>(EditBox *edt, bool focus=true)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a5a0de79e477b2268f543b0d84a8126ef">SetHide</a>(bool hide)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a215de2dacceaf501a5e1931867e74bab">SetOrderPickup</a>(float order)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a49cc5f3ec8e4cd4a8af49737d0b07d7d">SetPanelParent</a>(Panel *panel, Panel *parent)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a70fcfadb08f069f9b114a3b52e85ccec">SetScale</a>(float s)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a30dbbc6d4f570f9ce6028a1eb44d79fc">SetStandardSize</a>(const Size &amp;size)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a9fc4bca368ccbeeebfe39d567fa37a5a">~Manager</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#afaa67ff4aac2930eb0622f5dd1691155">CreatePanel</a>(Panel *parent)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a1ab4ad5360ddc7bb8eafcfad835ebe70">CreatePanel</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a17b79460c5a2c11633f8cd4df4e89e1d">CreateText</a>(std::string_view name)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#af9caafc1a0ce13677d7e6cfd85a44320">CreateTextDefault</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#ac52ad0ad9fac0ecfe9e38c634702bac3">CreateTextOnly</a>(std::string_view name)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#af8c72a9e1800b0592ceac2df79cded1f">CreateTreeDefault</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a62552e6dd3f4805980b1f10406c1d9e8">DeletePanel</a>(Panel *panel, bool del_child=false)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a4c7d07d6c8bc59885fc78fdf87e08d94">DeletePanelChild</a>(Panel *panel, bool recursion=true)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a26dd03be31774981a2bfb4ea5e5f0c0a">GetFocusEditBox</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a8595e9be3dbdd71d683386c93b956d72">GetOrderPickup</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a190744469f5f6cfae40bdf0c898d88ac">GetPanelAll</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a0679a9a38e02389536e5f5a22081059f">GetPanelRoot</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#af5afbaffd18ad24726b0ee20ddab6068">GetScale</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a868e9d32c6d098178595c5624952e751">IsHide</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a6e88ccc7b32b2efce7458614730bf83d">Manager</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#ac1f2b98ccb997935f2b2b3062f1f6173">RefreshLang</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#ac6fd6c9ee15948f49c4a3b644de48136">Register</a>(std::string_view json_path)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a5da1ee7505a4eb48d77a87ae5d194fa6">RegisterAll</a>(std::string_view path)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#ae1c57b1a29fb3d46351a86c4e5ff2c70">RegisterEnd</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#ad1cdc01e50de1f1ad93d121f2b1c8aa8">RenderDebug</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#acc34e284755274a2d2cbd18bb3c196c4">SetFocusEditBox</a>(EditBox *edt, bool focus=true)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a5a0de79e477b2268f543b0d84a8126ef">SetHide</a>(bool hide)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a215de2dacceaf501a5e1931867e74bab">SetOrderPickup</a>(float order)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a49cc5f3ec8e4cd4a8af49737d0b07d7d">SetPanelParent</a>(Panel *panel, Panel *parent)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a70fcfadb08f069f9b114a3b52e85ccec">SetScale</a>(float s)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a30dbbc6d4f570f9ce6028a1eb44d79fc">SetStandardSize</a>(const Size &amp;size)</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html#a9fc4bca368ccbeeebfe39d567fa37a5a">~Manager</a>()</td><td class="entry"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
 </table></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

@@ -9,6 +9,7 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
@@ -34,23 +35,16 @@
 $(function() { codefold.init(0); });
 /* @license-end */
 </script>
-  <div id="navrow1" class="tabs">
-    <ul class="tablist">
-      <li><a href="index.html"><span>首页</span></a></li>
-      <li><a href="pages.html"><span>相关页面</span></a></li>
-      <li><a href="namespaces.html"><span>命名空间</span></a></li>
-      <li class="current"><a href="annotated.html"><span>类</span></a></li>
-      <li><a href="files.html"><span>文件</span></a></li>
-    </ul>
-  </div>
-  <div id="navrow2" class="tabs2">
-    <ul class="tablist">
-      <li><a href="annotated.html"><span>类列表</span></a></li>
-      <li><a href="classes.html"><span>类索引</span></a></li>
-      <li><a href="hierarchy.html"><span>类继承关系</span></a></li>
-      <li><a href="functions.html"><span>类成员</span></a></li>
-    </ul>
-  </div>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',false,false,'search.php','搜索',false);
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
 $(function(){ initResizable(false); });
@@ -80,6 +74,8 @@ Public 属性</h2></td></tr>
 <tr class="separator:ad9e8035e7e96d262663f1bbd4b2a074f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a669b0a690eea1cc0d08b6b730a85ff65" id="r_a669b0a690eea1cc0d08b6b730a85ff65"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a669b0a690eea1cc0d08b6b730a85ff65">_logFunction</a></td></tr>
 <tr class="separator:a669b0a690eea1cc0d08b6b730a85ff65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f235f9b244c65b4d53648c1e48a423d" id="r_a1f235f9b244c65b4d53648c1e48a423d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f235f9b244c65b4d53648c1e48a423d">_bRegisterLua</a> = false</td></tr>
+<tr class="separator:a1f235f9b244c65b4d53648c1e48a423d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock">
@@ -98,6 +94,22 @@ Public 属性</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">在文件 <a class="el" href="dl__json__config_8h_source.html">dl_json_config.h</a> 第 <a class="el" href="dl__json__config_8h_source.html#l00026">26</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a1f235f9b244c65b4d53648c1e48a423d" name="a1f235f9b244c65b4d53648c1e48a423d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f235f9b244c65b4d53648c1e48a423d">&#9670;&#160;</a></span>_bRegisterLua</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool dl::JsonConfig::GenerateParam::_bRegisterLua = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__json__config_8h_source.html">dl_json_config.h</a> 第 <a class="el" href="dl__json__config_8h_source.html#l00028">28</a> 行定义.</p>
 
 </div>
 </div>

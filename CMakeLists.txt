@@ -1,4 +1,4 @@
-﻿cmake_minimum_required (VERSION 3.12)
+﻿cmake_minimum_required (VERSION 3.5)
 
 # 使MT设置生效
 if (POLICY CMP0091)
@@ -78,16 +78,16 @@ option(FT_REQUIRE_ZLIB "freetype查找外部zlib" OFF)
 
 
 # zlib问题第一次需要生成两次cmake
-set(ZLIB_INCLUDE_DIR ${CMAKE_SOURCE_DIR}/third/zlib)
-set(ZLIB_LIBRARY ${CMAKE_BINARY_DIR}/${ZLIB_LIBRARY})
+#set(ZLIB_INCLUDE_DIR ${CMAKE_SOURCE_DIR}/third/zlib)
+#set(ZLIB_LIBRARY ${CMAKE_BINARY_DIR}/${ZLIB_LIBRARY})
+#include_directories(${CMAKE_SOURCE_DIR}/third/other)
+
 include_directories(${CMAKE_SOURCE_DIR}/third/other)
-
-
 message("------------------解析第三方库------------------")
 message("------------------lz4 压缩库-------------------")
 add_subdirectory ("third/lz4")
 message("------------------zlib 压缩库---------")
-add_subdirectory ("third/zlib")
+#add_subdirectory ("third/zlib")
 message("------------------fmt 文本格式化库--------------")
 add_subdirectory ("third/fmt")
 

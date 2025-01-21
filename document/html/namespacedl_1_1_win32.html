@@ -9,6 +9,7 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
@@ -34,21 +35,16 @@
 $(function() { codefold.init(0); });
 /* @license-end */
 </script>
-  <div id="navrow1" class="tabs">
-    <ul class="tablist">
-      <li><a href="index.html"><span>首页</span></a></li>
-      <li><a href="pages.html"><span>相关页面</span></a></li>
-      <li class="current"><a href="namespaces.html"><span>命名空间</span></a></li>
-      <li><a href="annotated.html"><span>类</span></a></li>
-      <li><a href="files.html"><span>文件</span></a></li>
-    </ul>
-  </div>
-  <div id="navrow2" class="tabs2">
-    <ul class="tablist">
-      <li><a href="namespaces.html"><span>命名空间列表</span></a></li>
-      <li><a href="namespacemembers.html"><span>命名空间成员</span></a></li>
-    </ul>
-  </div>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',false,false,'search.php','搜索',false);
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
 $(function(){ initResizable(false); });
@@ -123,7 +119,7 @@ $(function(){ initResizable(false); });
 <tr><td class="fieldname"><a id="adf6a9013a98b7e41517ac0e5633f5e7aa7531ffa6dd19c2260c759b95b546ae87" name="adf6a9013a98b7e41517ac0e5633f5e7aa7531ffa6dd19c2260c759b95b546ae87"></a>EWST_ALL&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="dl__windows_8h_source.html">dl_windows.h</a> 第 <a class="el" href="dl__windows_8h_source.html#l00039">39</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__windows_8h_source.html">dl_windows.h</a> 第 <a class="el" href="dl__windows_8h_source.html#l00050">50</a> 行定义.</p>
 
 </div>
 </div>
@@ -191,6 +187,15 @@ $(function(){ initResizable(false); });
 </div><div class="memdoc">
 
 <p>打开网页、文件夹、文件、程序 </p>
+<p>打开网页、文件夹、文件、程序 调用ShellExecuteA函数，绝对路径和相对路径对于不同被调用程序，效果不一样，所以这里不做专门，而是调用者按需转换 </p><dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">url</td><td>路径 </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cmd</td><td>命令行参数 </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">work_path</td><td>工作目录</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>本质调用ShellExecuteA函数。 绝对路径和相对路径对于不同被调用程序，效果不一样，所以内部不做处理，而是调用者按需转换 </dd></dl>
 
 </div>
 </div>

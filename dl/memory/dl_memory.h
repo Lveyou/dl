@@ -13,6 +13,9 @@
 
 #include "memory/dl_buffer.h"
 
+// 与freetype编译冲突，不使用zlib
+#define DL_DISABLE_ZLIB
+
 namespace dl::Memory
 {
 	enum CompressMode
@@ -37,6 +40,8 @@ Buffer CompressLz4(BufferView src);
 */
 Buffer DecompressLz4(BufferView src, size_t size_origin = 0);
 
+
+#ifndef DL_DISABLE_ZLIB
 /**
 * @brief 压缩数据，使用libz
 * @param[in] src 原始数据
@@ -51,10 +56,13 @@ Buffer CompressZip(BufferView src);
 * @retval 返回0为失败
 */
 Buffer DecompressZip(BufferView src, size_t size_origin = 0);
-
+#endif
 
 void TestLz4();
+
+#ifndef DL_DISABLE_ZLIB
 void TestZip();
+#endif
 
 /**
 * @brief memcpy_s的替代品

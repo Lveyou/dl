@@ -63,17 +63,10 @@ void Panel::AddCpt(Components* cpt)
 			comp->Call(Math::OffsetOrder(_order, 0, order_offset));
 		}
 		else if (auto comp = iter.Cast<Panel*>())
-		{
+		{// 添加自己为父节点
 			*comp = this;
 		}
 	}
-
-
-	//元素是 spr
-	/*if (auto cpt = cpts->Cast<Sprite>())
-	{
-		_add_sprite(cpt);
-	}*/
 
 	_allEle.push_back(cpt);
 }
@@ -294,9 +287,9 @@ void Panel::_refresh_size()
 	{
 		if (UI::Sprite* spr = iter->Cast<UI::Sprite>())
 		{
-			if (Every::Zero(spr->GetSize()))
+			if (spr->GetAutoSize() != Sprite::AutoSize::NONE)
 			{
-				spr->SetMode(toPosition(_size), spr->GetMode());
+				spr->SetMode(spr->GetAutoSize(), spr->GetFillMode());
 			}
 		}
 	}

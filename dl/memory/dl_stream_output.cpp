@@ -105,8 +105,10 @@ void StreamOutput::Compress(Memory::CompressMode mode)
 	Buffer buf;
 	if(mode == Memory::E_LZ4)
 		buf = Memory::CompressLz4(src);
+#ifndef DL_DISABLE_ZLIB
 	else if (mode == Memory::E_ZIP)
 		buf = Memory::CompressZip(src);
+#endif
 	else
 	{
 		log_err("无效的压缩模式：", (int)mode);

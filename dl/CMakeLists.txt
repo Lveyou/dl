@@ -1,4 +1,4 @@
-﻿cmake_minimum_required (VERSION 3.12)
+﻿cmake_minimum_required (VERSION 3.5)
 project ("dl")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/source-charset:utf-8>")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:utf-8>")
@@ -87,7 +87,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE OpenXLSX::OpenXLSX)
 # tinyxml2
 include_directories(${CMAKE_SOURCE_DIR}/third/tinyxml2)
 # zlib
-target_link_libraries(${PROJECT_NAME} PRIVATE zlibstatic)
+#target_link_libraries(${PROJECT_NAME} PRIVATE zlibstatic)
 
 #---------------------------render----------------------------
 if (NOT DL_DISABLE_RENDER)

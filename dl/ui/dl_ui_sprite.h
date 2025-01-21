@@ -1,5 +1,5 @@
 /**
-* @file		DND.UI.Sprite.ixx
+* @file		dl_ui_sprite.h
 * @brief	UI之精灵
 *
 *
@@ -17,29 +17,32 @@
 
 namespace dl::UI
 {
-
+class Panel;
 //! ui精灵
 class Sprite
 {
 public:
-	enum class Mode
+	enum class AutoSize
+	{
+		NONE,		//!< 以自身图形，或设置的大小
+		PANEL,		//!< 以父Panel大小
+		WINDOW		//!< 以窗口大小（若是Panel成员，且Panel随窗口变化，则请勿使用）
+	};
+	enum class FillMode
 	{
 		STATIC,		//!< 静止不变
-		FILL,		//!< 拉伸填充 
-		RATIO_W,	//!< 比例填充 宽优先
-		RATIO_H,	//!< 比例填充 高优先
-		RATIO_ALL,	//!< 比例填充 全显示
-		RATIO_FULL, //!< 比例填充 不留空白
+		STRETCH,	//!< 拉伸填充 
+		RATIO_MOVIE,//!< 比例填充 图片全显示，但会留空白
+		RATIO_OUT,  //!< 比例填充 图片不部分显示，会超出大小
 	};
 
 	/**
 	* @brief 创建ui精灵
 	* @param[in] spr 精灵
-	* @param[in] size 显示大小（会舍弃锚点信息）
-	* @param[in] mode 模式
-	* @note size为0表示窗口大小
+	* @param[in] auto_size 自动大小（会舍弃锚点信息）
+	* @param[in] fill_mode 填充模式
 	*/
-	static Sprite* Create(gcSprite spr, const Position& size, Mode mode)
+	static Sprite* Create(gcSprite spr, AutoSize auto_size, FillMode fill_mode)
 	{
 		Sprite* ret = new Sprite; 
 		if (!spr->IsOwnCoor())
@@ -48,7 +51,7 @@ public:
 			spr->SetCoor(coor, true);
 		}
 		ret->_spr = spr;
-		ret->SetMode(size, mode);
+		ret->SetMode(auto_size, fill_mode);
 		ret->SetOrder(Z_DEFAULT_UI);
 		return ret;
 	}
@@ -59,7 +62,7 @@ public:
 	*/
 	static Sprite* Create(gcSprite spr)
 	{
-		return Create(spr, spr->GetSize(), Mode::STATIC);
+		return Create(spr, AutoSize::NONE, FillMode::STATIC);
 	}
 
 	void Render()
@@ -81,10 +84,15 @@ public:
 	Coor* GetCoor() { return _spr->GetCoor(); }
 	gcSprite GetSprite() { return _spr; }
 
-	void SetMode(const Position& size, Mode mode);
+	/**
+	* @brief 设置显示模式
+	* @note 注释参考Create
+	*/
+	void SetMode(AutoSize auto_size, FillMode mode);
 
-	Mode GetMode() { return _mode; }
-	Position GetSize() { return _size; }
+	FillMode GetFillMode() { return _fillMode; }
+	AutoSize GetAutoSize() { return _autoSize; }
+	Position GetSize() { return _spr->GetSize(); }
 
 	void SetElementData(const Align::Direction2& hv);
 	void SetEDOrderOffset(int order_offset);
@@ -92,14 +100,16 @@ public:
 	Components* GetCpt() { return &_cpt; }
 private:
 	Sprite():
+		_panel{ nullptr },
 		_cpt{this}
 	{
 		_init_cpt();
 	}
 
+	Panel* _panel;
 	gcSprite _spr;
-	Position _size;
-	Mode _mode;
+	AutoSize _autoSize;
+	FillMode _fillMode;
 
 
 	Components _cpt;
@@ -125,6 +135,7 @@ private:
 		_cpt.PushBack(&_cptIsPickup);
 		_cpt.PushBack(&_cptRender);
 		_cpt.PushBack(&_cptGetCoor);
+		_cpt.PushBack(&_panel);
 
 		_cpt.PushBack(&_cptElemData);
 	}

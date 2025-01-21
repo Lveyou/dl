@@ -130,12 +130,14 @@ public:
 					{ s_all.GetCurrent(), head._sizeFileListCompress }, (size_t)head._sizeFileList);
 				buf = buf_temp;
 			}
+#ifndef DL_DISABLE_ZLIB
 			else if (head._modeCompress == Memory::E_ZIP)
 			{
 				buf_temp = Memory::DecompressZip(
 					{ s_all.GetCurrent(), head._sizeFileListCompress }, (size_t)head._sizeFileList);
 				buf = buf_temp;
 			}
+#endif
 			else
 				buf = { s_all.GetCurrent(), head._sizeFileListCompress };
 			StreamInput s1;
@@ -152,12 +154,14 @@ public:
 					{ s_all.GetCurrent() + head._sizeFileListCompress, s_all.GetRemain() }, (size_t)head._sizeFileBlock);
 				buf = buf_temp;
 			}
+#ifndef DL_DISABLE_ZLIB
 			else if (head._modeCompress == Memory::E_ZIP)
 			{
 				buf_temp = Memory::DecompressZip(
 					{ s_all.GetCurrent() + head._sizeFileListCompress, s_all.GetRemain() }, (size_t)head._sizeFileBlock);
 				buf = buf_temp;
 			}
+#endif
 			else
 				buf = { s_all.GetCurrent() + head._sizeFileListCompress, s_all.GetRemain() };
 
@@ -227,12 +231,14 @@ public:
 					{ s_all.GetCurrent(), head._sizeFileListCompress }, (size_t)head._sizeFileList);
 				buf = buf_temp;
 			}
+#ifndef DL_DISABLE_ZLIB
 			else if (head._modeCompress == Memory::E_ZIP)
 			{
 				buf_temp = Memory::DecompressZip(
 					{ s_all.GetCurrent(), head._sizeFileListCompress }, (size_t)head._sizeFileList);
 				buf = buf_temp;
 			}
+#endif
 			else
 				buf = { s_all.GetCurrent(), head._sizeFileListCompress };
 			StreamInput s1;

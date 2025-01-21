@@ -9,6 +9,7 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="resize.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
@@ -34,21 +35,16 @@
 $(function() { codefold.init(0); });
 /* @license-end */
 </script>
-  <div id="navrow1" class="tabs">
-    <ul class="tablist">
-      <li><a href="index.html"><span>首页</span></a></li>
-      <li><a href="pages.html"><span>相关页面</span></a></li>
-      <li><a href="namespaces.html"><span>命名空间</span></a></li>
-      <li><a href="annotated.html"><span>类</span></a></li>
-      <li class="current"><a href="files.html"><span>文件</span></a></li>
-    </ul>
-  </div>
-  <div id="navrow2" class="tabs2">
-    <ul class="tablist">
-      <li><a href="files.html"><span>文件列表</span></a></li>
-      <li><a href="globals.html"><span>文件成员</span></a></li>
-    </ul>
-  </div>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',false,false,'search.php','搜索',false);
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
 $(function(){ initResizable(false); });
@@ -86,6 +82,7 @@ $(function(){ initResizable(false); });
 <code>#include &lt;<a class="el" href="dl__code__writer_8h_source.html">misc/dl_code_writer.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__mod_8h_source.html">misc/dl_mod.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__json__config_8h_source.html">misc/dl_json_config.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="dl__tilemap_8h_source.html">misc/dl_tilemap.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__script_8h_source.html">script/dl_script.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__script__test_8h_source.html">script/dl_script_test.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="dl__as_8h_source.html">script/dl_as.h</a>&gt;</code><br />

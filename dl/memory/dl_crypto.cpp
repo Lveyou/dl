@@ -8,7 +8,14 @@
 #include <openssl/evp.h>
 #include <openssl/md5.h>
 #endif
-#include <zlib.h>
+
+// from zlib
+extern "C" {
+	unsigned long crc32(
+		unsigned long crc,
+		const unsigned char* buf,
+		unsigned len);
+}
 
 
 #include "math/dl_algorithm.h"
@@ -151,10 +158,9 @@ bool DecodeHan256(const std::wstring& str, Buffer& buf)
 	return true;
 }
 
-
 uint32_t HashCrc32(BufferView buf, uint32_t crc)
 {
-	return crc32((uLong)crc, (Bytef*)buf.data(), (uInt)buf.size());
+	return crc32((unsigned long)crc, (const unsigned char*)buf.data(), (unsigned)buf.size());
 }
 
 #ifndef DL_DISABLE_OPENSSL
