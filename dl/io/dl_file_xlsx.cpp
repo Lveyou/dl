@@ -73,7 +73,7 @@ bool Read(std::string_view path_name, Vector2<std::string>& ret)
 					line[x] = {};
 					break;
 				}
-				log_info("{}", line[x]);
+				//log_info("{}", line[x]);
 			}
 			ret.PushBack(line);
 		}

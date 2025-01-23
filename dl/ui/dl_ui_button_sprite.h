@@ -119,7 +119,7 @@ private:
 		{
 			size_t index = GetIndex(state);
 			_txtData->_txt->SetColor(_txtData->_col[index]);
-			_txtData->_txt->GetCoor()->SetPosition(Size2Anchor(_spr[index]->GetSize(),
+			_txtData->_txt->GetCoor()->SetPosition(_txtData->_offset[index] + Size2Anchor(_spr[index]->GetSize(),
 					toPosition(_txtData->_txt->GetSize()), _txtData->_hv));
 		}
 	}
