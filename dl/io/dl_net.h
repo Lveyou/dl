@@ -65,6 +65,40 @@ private:
 	static void _thread_run(void*);
 };
 
+class ClientUdpImp;
+class ClientUdp
+{
+public:
+	void SetAddress(std::string_view ip, uint16_t port);
+	void Send(BufferView buf);
+
+	ClientUdp();
+	~ClientUdp();
+private:
+	ClientUdpImp* _imp; 
+	Thread* _t;
+	std::atomic_bool _bEnd;
+
+	std::mutex _mutexSend;// send队列锁
+	std::list<Buffer> _listSend;// send队列
+	std::list<Buffer> _listSendTemp;// 主线程send缓冲
+	static void _thread_run(void*);// 主循环
+};
+
+class ServerUdpImp;
+class ServerUdp
+{
+public:
+	void Run();
+
+	ServerUdp();
+	~ServerUdp();
+private:
+	ServerUdpImp* _imp;
+	Thread* _t;
+
+	static void _thread_run(void*);
+};
 
 class Network
 {
