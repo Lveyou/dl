@@ -115,13 +115,17 @@ inline std::string to_string<Buffer>(Buffer buf)
 /**
 * @brief buf转为utf8字符串（进行检查）
 */
-std::string to_string_check(BufferView buf);
+std::string to_string_check(BufferView buf, bool tips = true);
 
 /**
 * @brief buf转为16进制字符串
 */
 std::string to_string_hex(BufferView buf, bool add_tag = false);
 
+/**
+* @brief buf转为字符串，若不为utf8则转为16进制
+*/
+std::string to_string_auto(BufferView buf, bool add_tag = false);
 
 enum class StringType
 {

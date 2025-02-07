@@ -43,6 +43,8 @@ void Language::LoadXlsx(std::string_view path_name)
 			vec_type[i] = Type::E_ENGLISH;
 		else if(str == "简体中文")
 			vec_type[i] = Type::E_CHINESE;
+		else if(str.empty())
+			continue;
 		else
 			log_warn("未知语言类型，请检查：{}", str);
 	}

@@ -6,6 +6,7 @@ namespace dl
 {
 Network* g_net;
 
+constexpr size_t DEFAULT_BUFFER_SIZE = 1024;
 //------------------------------------Declare--------------------------------
 
 // tcp客户端
@@ -26,7 +27,7 @@ public:
 	ServerConnect(asio::io_context& context) :
 		_socket{ context }
 	{
-		_buf.resize(1024);
+		_buf.resize(DEFAULT_BUFFER_SIZE);
 		_read_head();
 	}
 	void Start() {}
@@ -149,13 +150,27 @@ public:
 	Buffer _buf;
 
 	ServerUdpImp() :
-		_socket{ _ioContext , asio::ip::udp::endpoint{asio::ip::udp::v4(), 7001} }
+		_socket{ _ioContext  }
 	{
-
+		_buf.resize(DEFAULT_BUFFER_SIZE);
 	}
 	~ServerUdpImp()
 	{
 		_ioContext.stop();
+	}
+
+	void _init(const asio::ip::address& addr, asio::ip::port_type port)
+	{
+		asio::ip::udp::endpoint listen_endpoint{ addr, port };
+
+		_socket.open(listen_endpoint.protocol());
+		_socket.set_option(asio::ip::udp::socket::reuse_address(true));
+		_socket.bind(listen_endpoint);
+
+		// 广播不需要加入多播组
+		// Join the multicast group.
+		/*socket_.set_option(
+			asio::ip::multicast::join_group(multicast_address));*/
 	}
 
 	bool _read()
@@ -176,7 +191,15 @@ public:
 
 	void _read_handler(std::error_code ec, size_t length)
 	{
+		/*机翻：如果数据报或消息大于指定的缓冲区，则缓冲区将填充数据报的第一部分，并且 recv 会生成错误 WSAEMSGSIZE。
+		对于不可靠的协议（例如 UDP），多余的数据会丢失;
+		对于可靠协议，数据由服务提供商保留，直到通过调用具有足够大缓冲区的 RECV 成功读取数据。*/
+
 		// todo
+#ifdef DL_NETWORK_DEBUG_INFO
+		log_msg("ServerUDP Recv << [{}:{}]：\n{}", _endpoint.address().to_string(), _endpoint.port(),
+			to_string_auto(CreateBufferView(_buf, length)));
+#endif
 		_read();
 	}
 };
@@ -335,6 +358,7 @@ void Server::_thread_run(void* p)
 //}
 
 ClientUdp::ClientUdp() :
+	_bEnd{ false },
 	_t{ nullptr }
 {
 	_imp = new ClientUdpImp();
@@ -342,6 +366,8 @@ ClientUdp::ClientUdp() :
 
 ClientUdp::~ClientUdp()
 {
+	_bEnd = true;
+	delete _t;
 	delete _imp;
 }
 
@@ -386,15 +412,24 @@ void ClientUdp::_thread_run(void* p)
 		}
 		assert(size == buf.size());
 
+#ifdef DL_NETWORK_DEBUG_INFO
+		log_msg("ClientUdp Send >> [{}:{}]：\n{}", c->_imp->_endpoint.address().to_string(), c->_imp->_endpoint.port(),
+			to_string_auto(buf));
+#endif
+
 		c->_bufList.End();
 		//std::this_thread::sleep_for(std::chrono::milliseconds(0));
 	}
 }
 
 //--------------------------------------Udp Server
-void ServerUdp::Start()
+void ServerUdp::Start(std::string_view ip, uint16_t port)
 {
+	_imp->_init(asio::ip::make_address(ip), port);
+	_imp->_read();
 
+	_t = g_thread->Create();
+	_t->Start(_thread_run, this);
 }
 
 ServerUdp::ServerUdp()
@@ -405,6 +440,7 @@ ServerUdp::ServerUdp()
 ServerUdp::~ServerUdp()
 {
 	delete _imp;
+	delete _t;
 }
 
 void ServerUdp::_thread_run(void* p)

@@ -33,7 +33,7 @@ bool Read(std::string_view path_name, Vector2<std::string>& ret)
 	std::vector<std::string> vec_sheet = workbook.worksheetNames();
 	for (auto& sheet_name : vec_sheet)
 	{
-		log("Sheet: " + sheet_name);
+		//log("Sheet: " + sheet_name);
 		XLWorksheet sheet = workbook.worksheet(sheet_name);
 		uint16_t count_x = sheet.columnCount();
 		uint32_t count_y = sheet.rowCount();

@@ -242,15 +242,24 @@ std::string to_string_hex(BufferView buf, bool add_tag /*= false*/)
 	return ret;
 }
 
-std::string to_string_check(BufferView buf)
+std::string to_string_check(BufferView buf, bool tips)
 {
 	std::string ret = { (char*)buf.data(), buf.size() };
 	if (!CodeCvt::Utf8::Check(ret))
 	{
-		log_warn("转换失败，非utf8编码！");
+		if(tips)
+			log_warn("转换失败，非utf8编码！");
 		return {};
 	}
 	return ret;
+}
+
+std::string to_string_auto(BufferView buf, bool add_tag /*= false*/)
+{
+	std::string ret = to_string_check(buf, false);
+	if (!ret.empty())
+		return ret;
+	return to_string_hex(buf);
 }
 
 }

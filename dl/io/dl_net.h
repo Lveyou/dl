@@ -7,7 +7,7 @@
 * @author	lveyou
 * @date		23-10-30
 *
-* @note		基于asio
+* @note		基于asio，TCP为 Client/Server类，UDP为 ClientUdp/ServerUdp类
 */
 #pragma once
 
@@ -15,6 +15,9 @@
 #include "base/dl_string.h"
 #include "system/dl_thread.h"
 
+#ifndef NDEBUG
+#define DL_NETWORK_DEBUG_INFO
+#endif
 
 namespace dl
 {
