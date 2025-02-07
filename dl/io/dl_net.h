@@ -20,13 +20,52 @@ namespace dl
 {
 	constexpr uint32_t NETWORK_MESSAGE_TAG = 0x1efe9722;
 
-	struct MsgHead
+struct MsgHead
+{
+	uint32_t _magic;
+	uint32_t _size;
+	uint32_t _check;
+	bool _compress;
+};
+
+struct BufferList
+{
+	std::mutex _mutex;// 队列锁
+	std::list<Buffer> _list;// 先入先出队列
+	std::list<Buffer> _listTemp;// 主线程缓冲
+
+	bool Begin()
 	{
-		uint32_t _magic;
-		uint32_t _size;
-		uint32_t _check;
-		bool _compress;
-	};
+		_mutex.lock();
+		if (_list.empty())
+		{
+			_mutex.unlock();
+			return false;
+		}
+		return true;
+	}
+	Buffer& Get()
+	{
+		return _list.front();
+	}
+	void End()
+	{
+		_list.pop_front();
+		_mutex.unlock();
+	}
+
+	void Add(BufferView buf)
+	{
+		if (_mutex.try_lock())
+		{
+			_list.splice(_list.begin(), _listTemp);
+			_list.push_back(CreateBuffer(buf));
+			_mutex.unlock();
+			return;
+		}
+		_listTemp.push_back(CreateBuffer(buf));
+	}
+};
 
 class ClientImp;
 class Client
@@ -41,10 +80,8 @@ private:
 	ClientImp* _imp;
 	Thread* _t;
 	std::atomic_bool _bEnd;
+	BufferList _bufList;
 
-	std::mutex _mutexSend;// send队列锁
-	std::list<Buffer> _listSend;// send队列
-	std::list<Buffer> _listSendTemp;// 主线程send缓冲
 	static void _thread_run(void*);// 主循环
 };
 
@@ -69,8 +106,11 @@ class ClientUdpImp;
 class ClientUdp
 {
 public:
-	void SetAddress(std::string_view ip, uint16_t port);
+	void SetAddress(std::string_view ip, uint16_t port, bool broadcast = false);
 	void Send(BufferView buf);
+	size_t GetMsgCount() { return 0; }
+	Buffer& GetPopMsg() { return _bufList._list.front(); }
+	void PopMsg() {}
 
 	ClientUdp();
 	~ClientUdp();
@@ -78,10 +118,8 @@ private:
 	ClientUdpImp* _imp; 
 	Thread* _t;
 	std::atomic_bool _bEnd;
+	BufferList _bufList;
 
-	std::mutex _mutexSend;// send队列锁
-	std::list<Buffer> _listSend;// send队列
-	std::list<Buffer> _listSendTemp;// 主线程send缓冲
 	static void _thread_run(void*);// 主循环
 };
 
@@ -89,7 +127,7 @@ class ServerUdpImp;
 class ServerUdp
 {
 public:
-	void Run();
+	void Start(std::string_view ip, uint16_t port);
 
 	ServerUdp();
 	~ServerUdp();

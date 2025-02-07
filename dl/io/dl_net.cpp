@@ -131,9 +131,12 @@ public:
 		_socket{ _ioContext }
 	{}
 
-	void _init(const asio::ip::address& addr, asio::ip::port_type port)
+	void _init(const asio::ip::address& addr, asio::ip::port_type port, bool broadcast)
 	{
 		_endpoint = asio::ip::udp::endpoint{ addr, port };
+		_socket.open(_endpoint.protocol());
+		if (broadcast)
+			_socket.set_option(asio::socket_base::broadcast(true));
 	}
 };
 // udp服务器
@@ -233,14 +236,7 @@ bool Client::Connent()
 
 void Client::Send(BufferView buf)
 {
-	if (_mutexSend.try_lock())
-	{
-		_listSend.splice(_listSend.begin(), _listSendTemp);
-		_listSend.push_back(CreateBuffer(buf));
-		_mutexSend.unlock();
-		return;
-	}
-	_listSendTemp.push_back(CreateBuffer(buf));
+	_bufList.Add(buf);
 }
 
 Client::Client() :
@@ -264,16 +260,13 @@ void Client::_thread_run(void* p)
 	
 	while (!c->_bEnd)
 	{
-		c->_mutexSend.lock();
-		if (c->_listSend.empty())
-		{
-			c->_mutexSend.unlock();
+		if(!c->_bufList.Begin())
 			continue;
-		}
+		
 		//
 		std::error_code ec;
 
-		Buffer& buf = c->_listSend.front();
+		Buffer& buf = c->_bufList.Get();
 		MsgHead head;
 		head._magic = NETWORK_MESSAGE_TAG;
 		head._size = (uint32_t)buf.size();
@@ -282,9 +275,9 @@ void Client::_thread_run(void* p)
 
 		asio::write(c->_imp->_socket, asio::buffer(&head, sizeof(MsgHead)));
 		size_t size = asio::write(c->_imp->_socket, asio::buffer(buf));
-		assert(size == c->_listSend.front().size());
-		c->_listSend.pop_front();
-		c->_mutexSend.unlock();
+		assert(size == buf.size());
+
+		c->_bufList.End();
 		//std::this_thread::sleep_for(std::chrono::milliseconds(0));
 	}
 }
@@ -352,9 +345,9 @@ ClientUdp::~ClientUdp()
 	delete _imp;
 }
 
-void ClientUdp::SetAddress(std::string_view ip, uint16_t port)
+void ClientUdp::SetAddress(std::string_view ip, uint16_t port, bool broadcast /*= false*/)
 {
-	_imp->_init(asio::ip::make_address(ip), port);
+	_imp->_init(asio::ip::make_address(ip), port, broadcast);
 }
 
 
@@ -366,14 +359,7 @@ void ClientUdp::Send(BufferView buf)
 		_t = g_thread->Create();
 		_t->Start(_thread_run, this);
 	}
-	if (_mutexSend.try_lock())
-	{
-		_listSend.splice(_listSend.begin(), _listSendTemp);
-		_listSend.push_back(CreateBuffer(buf));
-		_mutexSend.unlock();
-		return;
-	}
-	_listSendTemp.push_back(CreateBuffer(buf));
+	_bufList.Add(buf);
 }
 
 void ClientUdp::_thread_run(void* p)
@@ -383,27 +369,30 @@ void ClientUdp::_thread_run(void* p)
 
 	while (!c->_bEnd)
 	{
-		c->_mutexSend.lock();
-		if (c->_listSend.empty())
-		{
-			c->_mutexSend.unlock();
+		if(!c->_bufList.Begin())
 			continue;
-		}
 		//
 		std::error_code ec;
 
-		Buffer& buf = c->_listSend.front();
-
-		size_t size = c->_imp->_socket.send_to(asio::buffer(buf), c->_imp->_endpoint);
+		Buffer& buf = c->_bufList.Get();
+		size_t size;
+		try
+		{
+			size = c->_imp->_socket.send_to(asio::buffer(buf), c->_imp->_endpoint);
+		}
+		catch (std::system_error& e)
+		{
+			log_err0(e);
+		}
 		assert(size == buf.size());
-		c->_listSend.pop_front();
-		c->_mutexSend.unlock();
+
+		c->_bufList.End();
 		//std::this_thread::sleep_for(std::chrono::milliseconds(0));
 	}
 }
 
 //--------------------------------------Udp Server
-void ServerUdp::Run()
+void ServerUdp::Start()
 {
 
 }
