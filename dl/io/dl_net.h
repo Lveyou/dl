@@ -31,25 +31,29 @@ struct MsgHead
 	bool _compress;
 };
 
-struct BufferList
+struct UdpMessage
+{
+	std::string _ip;
+	uint16_t _port;
+	Buffer _buf;
+};
+
+template<typename T>
+struct ListMultiThread
 {
 	std::mutex _mutex;// 队列锁
-	std::list<Buffer> _list;// 先入先出队列
-	std::list<Buffer> _listTemp;// 主线程缓冲
+	std::list<T> _list;// 先入先出队列
+	std::list<T> _listTemp;// 主线程缓冲
 
-	bool Begin()
+	T* Beg()
 	{
 		_mutex.lock();
 		if (_list.empty())
 		{
 			_mutex.unlock();
-			return false;
+			return nullptr;
 		}
-		return true;
-	}
-	Buffer& Get()
-	{
-		return _list.front();
+		return &_list.front();
 	}
 	void End()
 	{
@@ -57,18 +61,21 @@ struct BufferList
 		_mutex.unlock();
 	}
 
-	void Add(BufferView buf)
+	// todo 左值引用
+	void Add(const T& buf)
 	{
 		if (_mutex.try_lock())
 		{
 			_list.splice(_list.begin(), _listTemp);
-			_list.push_back(CreateBuffer(buf));
+			_list.push_back(buf);
 			_mutex.unlock();
 			return;
 		}
-		_listTemp.push_back(CreateBuffer(buf));
+		_listTemp.push_back(buf);
 	}
 };
+using BufferList = ListMultiThread<Buffer>;
+using UdpMessageList = ListMultiThread<UdpMessage>;
 
 class ClientImp;
 class Client
@@ -111,32 +118,39 @@ class ClientUdp
 public:
 	void SetAddress(std::string_view ip, uint16_t port, bool broadcast = false);
 	void Send(BufferView buf);
-	size_t GetMsgCount() { return 0; }
-	Buffer& GetPopMsg() { return _bufList._list.front(); }
-	void PopMsg() {}
+	Buffer* GetPopMsg() { return _bufListRecv.Beg(); }
+	void PopMsg() { _bufListRecv.End(); }
 
 	ClientUdp();
 	~ClientUdp();
 private:
-	ClientUdpImp* _imp; 
-	Thread* _t;
+	ClientUdpImp* _imp;
 	std::atomic_bool _bEnd;
-	BufferList _bufList;
+	Thread* _tSend;
+	Thread* _tRecv;
+	BufferList _bufListSend;
+	BufferList _bufListRecv;
 
-	static void _thread_run(void*);// 主循环
+	static void _thread_send(void*);
+	static void _thread_recv(void*);
 };
 
 class ServerUdpImp;
 class ServerUdp
 {
+	friend class ServerUdpImp;
 public:
 	void Start(std::string_view ip, uint16_t port);
+
+	UdpMessage* GetPopMsg() { return _listMsg.Beg(); }
+	void PopMsg() { _listMsg.End(); }
 
 	ServerUdp();
 	~ServerUdp();
 private:
 	ServerUdpImp* _imp;
-	Thread* _t;
+	Thread* _t; 
+	UdpMessageList _listMsg;
 
 	static void _thread_run(void*);
 };
