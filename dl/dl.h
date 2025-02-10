@@ -25,6 +25,7 @@
 #include <system/dl_time.h>
 #include <system/dl_engine.h>
 #include <system/dl_system.h>
+#include <system/dl_audio_loader.h>
 #include <system/dl_audio.h>
 #include <system/dl_midi.h>
 #include <system/dl_thread.h>

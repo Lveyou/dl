@@ -33,6 +33,7 @@ public:
 	static bool ReadFlac(std::string_view path_name, PCM& pcm);
 	static bool ReadMp3(std::string_view path_name, PCM& pcm);
 
+	static bool WriteOgg(std::string_view path_name, const PCM& pcm);
 	~AudioLoader();
 };
 
