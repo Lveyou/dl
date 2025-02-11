@@ -19,6 +19,21 @@
 namespace dl::Erase
 {
 /**
+* @brief 从容器container中移除 最后 匹配到的a元素 之前（包含a）的所有元素，如果没有匹配到，则什么都不做。
+* @param container 操作的容器
+* @param[in] a 要匹配的元素
+* @remarks {"data/image/cat.png", '/'} -> "cat.png"
+*/
+template<typename T, typename V>
+bool HeadFromLast(T& container, const V& a)
+{
+	auto iter = find(container.rbegin(), container.rend(), a);
+	if (iter == container.rend())
+		return false;
+	container.erase(container.begin(), iter.base());
+	return true;
+}
+/**
 * @brief 从容器container中移除 最后 匹配到的a元素 之后（不包含a）的所有元素，如果没有匹配到，则什么都不做。
 * @param container 操作的容器
 * @param[in] a 要匹配的元素

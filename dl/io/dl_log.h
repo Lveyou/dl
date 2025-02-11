@@ -204,6 +204,7 @@ void log_damage0(std::string_view str, const std::source_location location = std
 void log(std::string_view str, const std::source_location location = std::source_location::current());
 
 void log_err0(const std::exception& e, const std::source_location location = std::source_location::current());
+void log_err0(const std::system_error& e, const std::source_location location = std::source_location::current());
 
 #define log_(...) log(fmt::format(__VA_ARGS__), std::source_location::current())
 #define log_pause(...) log_pause0(fmt::format(__VA_ARGS__), std::source_location::current())

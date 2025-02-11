@@ -163,7 +163,7 @@ std::vector<std::string> ParseCommand(std::string_view cmd)
 		return ret;
 	size_t i = 0;
 	// 跳过起始空白
-	while (cmd[i] == L' ' || cmd[i] == L'\t')
+	while (cmd[i] == ' ' || cmd[i] == '\t')
 	{
 		++i;
 	}
@@ -172,7 +172,7 @@ std::vector<std::string> ParseCommand(std::string_view cmd)
 	std::string temp;
 	while (cmd[i])
 	{
-		const wchar_t& ch = cmd[i];
+		const char& ch = cmd[i];
 		if (mode == 0)
 		{
 			if (ch == '\"')

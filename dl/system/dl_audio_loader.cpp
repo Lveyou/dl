@@ -343,12 +343,12 @@ bool AudioLoader::ReadMp3(std::string_view path_name, PCM& pcm)
 
 bool AudioLoader::WriteOgg(std::string_view path_name, const PCM& pcm)
 {
-	std::ofstream ofs;
-	ofs.open(std::string{ path_name }, 
-		std::ofstream::binary | std::ofstream::out | std::ofstream::trunc);
-
+	std::ofstream ofs = File::Set(path_name);
 	if (!ofs.is_open())
+	{
+		log_err("文件创建失败：{}", path_name);
 		return false;
+	}
 
 
 #define READ 1024
@@ -368,7 +368,6 @@ bool AudioLoader::WriteOgg(std::string_view path_name, const PCM& pcm)
 	vorbis_block     vb; /* local working space for packet->PCM decode */
 
 	int eos = 0, ret;
-	int i, founddata;
 
 	/********** Encode setup ************/
 
@@ -403,14 +402,17 @@ bool AudioLoader::WriteOgg(std::string_view path_name, const PCM& pcm)
 
 		*********************************************************************/
 
-	ret = vorbis_encode_init_vbr(&vi, pcm._numChannel, pcm._freq, 0.1);
+	ret = vorbis_encode_init_vbr(&vi, pcm._numChannel, (long)pcm._freq, 0.1f);
 
 	/* do not continue if setup failed; this can happen if we ask for a
 	   mode that libVorbis does not support (eg, too low a bitrate, etc,
 	   will return 'OV_EIMPL') */
 
 	if (ret)
+	{
+		log_err("vorbis_encode_init_vbr失败：", path_name);
 		return false;
+	}
 
 	/* add a comment */
 	vorbis_comment_init(&vc);
@@ -423,8 +425,8 @@ bool AudioLoader::WriteOgg(std::string_view path_name, const PCM& pcm)
 	/* set up our packet->stream encoder */
 	/* pick a random serial number; that way we can more likely build
 	   chained streams just by concatenation */
-	srand(time(NULL));
-	ogg_stream_init(&os, rand());
+	//srand(time(NULL));
+	ogg_stream_init(&os, 0);//rand());
 
 	/* Vorbis streams begin with three headers; the initial header (with
 	   most of the codec setup parameters) which is mandated by the Ogg
@@ -459,17 +461,19 @@ bool AudioLoader::WriteOgg(std::string_view path_name, const PCM& pcm)
 
 	}
 
-
+	//readbuffer[0] = 0;
 	long buf_cur = 0;
+	long step = pcm._numChannel * 2;
 	while (!eos) {
 		long i;
 		long bytes = 0;
-		if (buf_cur + READ * 4 < pcm._buf.size())
-			bytes = READ * 4;
+		if (buf_cur + READ * step < (long)pcm._buf.size())
+			bytes = READ * step;
 		else
-			bytes = pcm._buf.size() - buf_cur;
+			bytes = (long)pcm._buf.size() - buf_cur;
 
-		char* p = (char*)pcm._buf.data() + buf_cur;
+		char* readbuffer = (char*)pcm._buf.data() + buf_cur;
+		//memcpy(readbuffer, pcm._buf.data() + buf_cur, READ * 4);
 		buf_cur += bytes;
 		//long bytes = fread(readbuffer, 1, READ * 4, stdin); /* stereo hardwired here */
 
@@ -488,13 +492,23 @@ bool AudioLoader::WriteOgg(std::string_view path_name, const PCM& pcm)
 			float** buffer = vorbis_analysis_buffer(&vd, READ);
 
 			/* uninterleave samples */
-			for (i = 0; i < bytes / 4; i++) {
-				buffer[0][i] = ((p[i * 4 + 1] << 8) |
-					(0x00ff & (int)p[i * 4])) / 32768.f;
-				buffer[1][i] = ((p[i * 4 + 3] << 8) |
-					(0x00ff & (int)p[i * 4 + 2])) / 32768.f;
+			if (step == 4)
+			{
+				for (i = 0; i < bytes / 4; i++) {
+					buffer[0][i] = ((readbuffer[i * 4 + 1] << 8) |
+						(0x00ff & (int)readbuffer[i * 4])) / 32768.f;
+					buffer[1][i] = ((readbuffer[i * 4 + 3] << 8) |
+						(0x00ff & (int)readbuffer[i * 4 + 2])) / 32768.f;
+				}
 			}
-
+			else if(step == 2)
+			{
+				for (i = 0; i < bytes / 2; i++) {
+					buffer[0][i] = ((readbuffer[i * 2 + 1] << 8) | (0x00ff & (int)readbuffer[i * 2])) / 32768.f;
+					//buffer[1][i] = buffer[0][i];
+				}
+			}
+			
 			/* tell the library how much we actually submitted */
 			vorbis_analysis_wrote(&vd, i);
 		}

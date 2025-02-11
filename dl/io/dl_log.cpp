@@ -279,9 +279,19 @@ void log_err0(const std::exception& e, const std::source_location location /*= s
 	if (g_log->IsLevelLimit(LogSystem::Level::ERR))
 		return;
 	g_log->PushLevel(LogSystem::Level::ERR);
-	log_imp("捕获到C++异常：" + CodeCvt::MultiByteToUtf8(e.what()), location);
+	log_imp(fmt::format("捕获到C++异常：{}", CodeCvt::MultiByteToUtf8(e.what())), location);
 	g_log->Pop();
 }
+
+void log_err0(const std::system_error& e, const std::source_location location /*= std::source_location::current()*/)
+{
+	if (g_log->IsLevelLimit(LogSystem::Level::ERR))
+		return;
+	g_log->PushLevel(LogSystem::Level::ERR);
+	log_imp(fmt::format("捕获到系统异常[{}]：{}", e.code().value(), CodeCvt::MultiByteToUtf8(e.what())), location);
+	g_log->Pop();
+}
+
 
 void log(std::string_view str, const std::source_location location /*= std::source_location::current()*/)
 {

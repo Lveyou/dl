@@ -695,6 +695,18 @@ inline std::string EraseFilename(std::string_view path_name)
 }
 
 /**
+* @brief 获取文件名不含后缀
+*/
+inline std::string GetFileStem(std::string_view path_name)
+{
+	std::string name{ path_name };
+	Erase::HeadFromLast(name, '/');
+	if (Erase::TailFromLast(name, '.'))
+		name.pop_back();
+	return name;
+}
+
+/**
 * @brief 相对路径返回真
 * @param[in] path_name 路径名字
 * @note 斜杠起头是绝对路径，代表根目录

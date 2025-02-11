@@ -131,7 +131,6 @@ public:
 	ClientUdpImp() :
 		_socket{ _ioContext }
 	{}
-
 	void _init(const asio::ip::address& addr, asio::ip::port_type port, bool broadcast)
 	{
 		_endpoint = asio::ip::udp::endpoint{ addr, port };
@@ -279,8 +278,8 @@ Client::Client() :
 Client::~Client()
 {
 	_bEnd = true;
-	delete _t;
 	delete _imp;
+	delete _t;
 }
 
 void Client::_thread_run(void* p)
@@ -374,9 +373,9 @@ ClientUdp::ClientUdp() :
 ClientUdp::~ClientUdp()
 {
 	_bEnd = true;
+	delete _imp;
 	delete _tSend;
 	delete _tRecv;
-	delete _imp;
 }
 
 void ClientUdp::SetAddress(std::string_view ip, uint16_t port, bool broadcast /*= false*/)
@@ -447,6 +446,8 @@ void ClientUdp::_thread_recv(void* p)
 		}
 		catch (std::system_error& e)
 		{
+			if(e.code().value() == 10004)
+				break;
 			log_err0(e);
 		}
 		assert(size == buf.size());
