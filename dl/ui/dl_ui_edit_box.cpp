@@ -6,7 +6,7 @@
 namespace dl::UI
 {
 
-void EditBox::_init()
+void EditBox::_init(gcText txt)
 {
 	_colTip = ColorDef::GRAY;
 	_strTip = "在这里输入内容……";
@@ -20,7 +20,7 @@ void EditBox::_init()
 	_panel->SetAutoCoor(false);
 	_panel->SetPickupMode(Panel::E_ELEMENT);
 
-	_txt = g_factory->CreateTextDefault();
+	_txt = txt;
 	_txt->GetCoor()->SetParent(_panel->GetCoor());
 
 	_sprCursor = g_factory->CreateSpriteDefault(_colCursor);

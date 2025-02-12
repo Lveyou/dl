@@ -203,7 +203,7 @@ dl::UI::EditBox* Manager::CreateEditBoxDefault(bool single_line)
 	btn->SetSpriteColor(ButtonState::DOWN, ColorDef::BLUE);
 	panel->Add(btn);
 
-	EditBox* ret = EditBox::Create(panel);
+	EditBox* ret = EditBox::Create(panel, g_factory->CreateTextDefault());
 	ret->SetSingleLine(single_line);
 	ret->SetColor({ ColorDef::RED, ColorDef::RED, ColorDef::WHITE });
 

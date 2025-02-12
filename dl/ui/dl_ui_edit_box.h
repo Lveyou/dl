@@ -39,13 +39,13 @@ public:
 	};
 
 	/**
-	* @brief 创建列表框
+	* @brief 创建输入框
 	*/
-	static EditBox* Create(Panel* panel)
+	static EditBox* Create(Panel* panel, gcText txt)
 	{
 		EditBox* ret = new EditBox;
 		ret->_panel = panel;
-		ret->_init();
+		ret->_init(txt);
 		ret->_refresh_txt();
 		return ret;
 	}
@@ -245,7 +245,7 @@ private:
 		_cpt.PushBack(&_cptElemData);
 	}
 
-	void _init();
+	void _init(gcText txt);
 
 	// 特殊逻辑传入focus
 	void _refresh_txt(bool* focus = nullptr);

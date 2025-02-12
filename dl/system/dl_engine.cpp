@@ -148,6 +148,7 @@ void Engine::Release()
 	delete g_freetype;
 	delete g_time;
 	delete g_thread;
+	log_msg0("引擎即将正常终止");
 	delete g_log;
 }
 
