@@ -203,17 +203,22 @@ public:
 	* @brief 返回精灵的纹理大小
 	*/
 	Size GetSpriteTexSize(const SpriteID& spr_id);
-	/**
-	* @brief 返回精灵的纹理大小
-	*/
-	Size GetSpriteTexSize(gcSprite& spr)
-	{
-		return GetSpriteTexSize(spr->GetID());
-	}
+	Size GetSpriteTexSize(gcSprite& spr) { return GetSpriteTexSize(spr->GetID()); }
 	/**
 	* @brief 返回精灵的名字
 	*/
 	std::string GetSpriteName(const SpriteID& spr_id);
+	std::string GetSpriteName(gcSprite& spr) { return GetSpriteName(spr->GetID()); }
+	/**
+	* @brief 返回精灵的默认锚点
+	*/
+	Point GetSpriteAnchor(const SpriteID& spr_id);
+	Point GetSpriteAnchor(gcSprite& spr) { return GetSpriteAnchor(spr->GetID()); }
+	/**
+	* @brief 返回精灵的默认颜色
+	*/
+	Color GetSpriteColor(const SpriteID& spr_id);
+	Color GetSpriteColor(gcSprite& spr) { return GetSpriteColor(spr->GetID()); }
 
 	//------------------------Font--------------------------
 	/**

@@ -363,6 +363,28 @@ std::string Factory::GetSpriteName(const SpriteID& spr_id)
 	return "error";
 }
 
+Point Factory::GetSpriteAnchor(const SpriteID& spr_id)
+{
+	FactoryImp::SpriteInfo* spr_info = _imp->_get_sprite_info(spr_id);
+	if (!spr_info)
+	{
+		log_err0("返回精灵信息失败！");
+		return {};
+	}
+	return spr_info->_anchor;
+}
+
+dl::Color Factory::GetSpriteColor(const SpriteID& spr_id)
+{
+	FactoryImp::SpriteInfo* spr_info = _imp->_get_sprite_info(spr_id);
+	if (!spr_info)
+	{
+		log_err0("返回精灵信息失败！");
+		return {};
+	}
+	return spr_info->_color;
+}
+
 size_t Factory::LoadFont(std::string_view path_name)
 {
 	return g_freetype->LoadFace(path_name);
