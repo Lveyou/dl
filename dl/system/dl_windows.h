@@ -13,22 +13,23 @@
 
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 #include <string>
+#include <string_view>
 
 #include "system/dl_platform.h"
 #include "dl_type.h"
 
 namespace dl::Win32
 {
-	//! 防止多开
+	//! 多开限制，返回真表示可以启动
 	class SystemMutex
 	{
 	public:
-		SystemMutex(std::string_view name);
+		SystemMutex(std::string_view name, size_t count);
 		~SystemMutex();
-		operator bool() { return _has; }
+		operator bool() { return _free; }
 	private:
 		void* _mutex; // HANDLE
-		bool _has;
+		bool _free;
 	};
 
 	//! 打开网页、文件夹、文件、程序

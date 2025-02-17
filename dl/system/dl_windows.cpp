@@ -10,15 +10,27 @@
 
 namespace dl::Win32
 {
-
-	SystemMutex::SystemMutex(std::string_view name)
+	SystemMutex::SystemMutex(std::string_view name, size_t count = 1) :
+		_free{ true },
+		_mutex{ NULL }
 	{
-		_mutex = CreateMutexA(NULL, TRUE, name.data());
-		_has = false;
-		if (_mutex == NULL)
-			return;
-		if (GetLastError() == ERROR_ALREADY_EXISTS)
-			_has = true;
+		for (size_t i = 0; i < count; ++i)
+		{
+			_mutex = CreateMutexA(NULL, TRUE, fmt::format("{}{}", name, i).c_str());
+			if (_mutex == NULL)
+				return;
+			if (GetLastError() == ERROR_ALREADY_EXISTS)
+			{
+				_free = false;
+				CloseHandle(_mutex);
+				_mutex = NULL;
+			}
+			else
+			{
+				_free = true;
+				return;
+			}
+		}
 	}
 
 	SystemMutex::~SystemMutex()
