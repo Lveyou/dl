@@ -34,6 +34,7 @@
 #include "ui/dl_ui_list_box.h"
 #include "ui/dl_ui_edit_box.h"
 #include "ui/dl_ui_tree.h"
+#include "ui/dl_ui_menu.h"
 
 namespace dl::UI
 {
