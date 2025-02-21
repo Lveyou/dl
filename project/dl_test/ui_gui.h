@@ -34,9 +34,9 @@ public:
 			panel->SetLocator(createLocatorZero());
 
 			gcSprite spr = g_factory->CreateSprite("panda");
-			spr->SetQuad(Every::Mul(spr->GetQuad(), 0.1f));
-
 			UI::Sprite* ui_spr = UI::Sprite::Create(spr);
+			ui_spr->SetMode(UI::Sprite::AutoSize::NONE, UI::Sprite::FillMode::RATIO_MOVIE);
+			ui_spr->SetSize({ 200,200 });
 			ui_spr->SetElementData(Align::CC);
 			panel->Add(ui_spr);
 			UI::Text* ui_txt = g_ui->CreateTextDefault();
@@ -99,6 +99,11 @@ public:
 				};
 			_tree->Refresh(tree, cb);
 		}
+		{
+			_menu = g_ui->CreateMenuDefault();
+			UI::MenuData data;
+			_menu->Refresh(data);
+		}
 		Float dx = 200.0_f;
 		_btnSprite->GetCoor()->SetParent(_coor);
 		_btnSprite->GetCoor()->SetPosition({ 0, 0 });
@@ -114,6 +119,8 @@ public:
 		_edt->GetCoor()->SetPosition({ dx, dy });
 		_tree->GetCoor()->SetParent(_coor);
 		_tree->GetCoor()->SetPosition({ dx * 2, dy });
+		_menu->GetCoor()->SetParent(_coor);
+		_menu->GetCoor()->SetPosition({ dx * 0, dy * 2 });
 	}
 
 	virtual void Update() override
@@ -142,6 +149,7 @@ public:
 
 	~UIGui()
 	{
+		delete _menu;
 		delete _btnSprite;
 		delete _btnText;
 		delete _btnScale;
@@ -160,4 +168,5 @@ private:
 	UI::ListBox* _lbx;
 	UI::EditBox* _edt;
 	UI::Tree* _tree;
+	UI::Menu* _menu;
 };

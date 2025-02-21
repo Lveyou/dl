@@ -20,19 +20,40 @@ namespace dl::UI
 {
 enum class MenuNodeType
 {
-	ROOT,		// 根
-	GROUP,		// 组
-	ELEMENT		// 元素
+	NORMAL,		// 点击触发
+	SWITCH,		// 开关
+	DIR			// 目录
 };
+//! 单个节点
 struct MenuNode
 {
-	std::string _spr0;
-	std::string _spr1;
-	std::string _str;
-	KeyCode _alt;
-	KeyCode _hotkey0;
-	KeyCode _hotkey1;
+	MenuNodeType _type;
+	std::vector<MenuNode> _subNode;
+	std::string _spr0;	// 图片（普通）
+	std::string _spr1;	// 图片（选择）
+	std::string _str;	// 文本描述
+	KeyCode _alt;		// alt控制键
+	KeyCode _hotkey0;	// 快捷键0
+	KeyCode _hotkey1;	// 快捷键1（组合）
 };
+//! 菜单分组
+struct MenuGroup
+{
+	std::vector<MenuNode> _allNode;
+};
+//! 菜单顶部
+struct MenuTop
+{
+	std::string _str;
+	std::vector<MenuGroup> _allGroup;
+};
+
+//! 菜单数据
+struct MenuData
+{
+	std::vector<MenuTop> _allTop;
+};
+
 struct MenuNodeUI
 {
 	// 图标（开关）	文本（Alt控制键）	快捷键
@@ -49,10 +70,13 @@ public:
 	* @brief 创建菜单
 	* @param[in] panel 元素模板
 	*/
-	static Menu* Create(Panel* item)
+	static Menu* Create(Background* bg_menu, Background* bg_combo, Panel* panel_menu, Panel* panel_btn)
 	{
 		Menu* ret = new Menu;
-		ret->_item = item;
+		ret->_bgMenu = bg_menu;
+		ret->_bgCombo = bg_combo;
+		ret->_panelMenu = panel_menu;
+		ret->_panelBtn = panel_btn;
 		ret->_init();
 		return ret;
 	}
@@ -67,10 +91,10 @@ public:
 	{
 	}
 	/**
-	* @brief 按树构建ui
-	* @param[in] tree 树
+	* @brief 构建ui
+	* @param[in] data 数据
 	*/
-	void Refresh(const NTree<MenuNode>& tree)
+	void Refresh(const MenuData& data)
 	{
 		
 	}
@@ -137,7 +161,10 @@ private:
 	}
 
 	Panel* _panel;
-	Panel* _item;
+	Background* _bgMenu; // 菜单背景
+	Background* _bgCombo;// 下拉框背景
+	Panel* _panelMenu;// 菜单按钮模板
+	Panel* _panelBtn;// 子项按钮模板
 
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;

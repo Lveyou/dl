@@ -81,6 +81,12 @@ public:
 		_spr->SetOrder(order);
 	}
 
+	void SetSize(const Size& size) 
+	{ 
+		_sizeSet = size;
+		SetMode(_autoSize, _fillMode);
+	}
+
 	Coor* GetCoor() { return _spr->GetCoor(); }
 	gcSprite GetSprite() { return _spr; }
 
@@ -92,7 +98,10 @@ public:
 
 	FillMode GetFillMode() { return _fillMode; }
 	AutoSize GetAutoSize() { return _autoSize; }
-	Position GetSize() { return _spr->GetSize(); }
+	Position GetSize() 
+	{ 
+		return _spr->GetSize(); 
+	}
 
 	void SetElementData(const Align::Direction2& hv);
 	void SetEDOrderOffset(int order_offset);
@@ -101,6 +110,7 @@ public:
 private:
 	Sprite():
 		_panel{ nullptr },
+		_sizeSet{},
 		_cpt{this}
 	{
 		_init_cpt();
@@ -110,6 +120,7 @@ private:
 	gcSprite _spr;
 	AutoSize _autoSize;
 	FillMode _fillMode;
+	Size _sizeSet;
 
 
 	Components _cpt;

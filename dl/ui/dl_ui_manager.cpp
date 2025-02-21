@@ -236,6 +236,30 @@ dl::UI::Tree* Manager::CreateTreeDefault()
 	return ret;
 }
 
+Menu* Manager::CreateMenuDefault()
+{
+	
+	Background* bg = g_ui->CreateBackgroundDefault();
+	Background* bg_combo = g_ui->CreateBackgroundDefault();
+	Panel* panel_menu = g_ui->CreatePanel();
+	panel_menu->SetLocator(createLocatorZero());
+	{
+		UI::Text* txt = g_ui->CreateTextDefault();
+		panel_menu->Add(txt);
+	}
+	Panel* panel_btn = g_ui->CreatePanel();
+	panel_btn->SetLocator(createLocatorZero());
+	{
+		UI::Text* txt = g_ui->CreateTextDefault();
+		panel_btn->Add(txt);
+		UI::Text* txt_hotkey = g_ui->CreateTextDefault();
+		panel_btn->Add(txt_hotkey);
+	}
+
+	Menu* ret = Menu::Create(bg, bg_combo, panel_menu, panel_btn);
+	return ret;
+}
+
 void Manager::Register(std::string_view json_path)
 {
 	std::ifstream ifs = File::Get(json_path);

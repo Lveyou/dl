@@ -38,8 +38,8 @@ UIMain::UIMain()
 
 		gcSprite spr = g_factory->CreateSprite("qr");
 		UI::Sprite* ui_spr = UI::Sprite::Create(spr,
-			spr->GetSize() * 2.0f,
-			UI::Sprite::Mode::STATIC);
+			UI::Sprite::AutoSize::NONE,
+			UI::Sprite::FillMode::STATIC);
 		ui_spr->SetElementData(Align::CC);
 		ui_spr->SetEDOrderOffset(-1);
 		_panel->Add(ui_spr);

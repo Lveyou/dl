@@ -20,6 +20,7 @@
 
 namespace dl
 {
+	//todo 手柄尚未处理
 //! 手柄数量上限
 constexpr size_t NUM_MAX_GAME_PAD = 4;
 

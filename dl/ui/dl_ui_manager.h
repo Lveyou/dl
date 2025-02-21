@@ -175,6 +175,7 @@ public:
 	ListBox* CreateListBoxDefault(bool add_text = false);
 	EditBox* CreateEditBoxDefault(bool single_line = true);
 	Tree* CreateTreeDefault();
+	Menu* CreateMenuDefault();
 
 	/**
 	* @brief 注册一个东西

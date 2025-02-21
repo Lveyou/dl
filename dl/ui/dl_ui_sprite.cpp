@@ -17,7 +17,7 @@ void Sprite::SetMode(AutoSize auto_size, FillMode mode)
 	switch (auto_size)
 	{
 	case AutoSize::NONE:
-		size = toPosition(g_factory->GetSpriteTexSize(_spr));
+		size = toPosition(Every::Zero(_sizeSet) ? g_factory->GetSpriteTexSize(_spr) : _sizeSet);
 		break;
 	case AutoSize::PANEL:
 		size = _panel ?
