@@ -8,13 +8,15 @@ namespace dl
 {
 	ThreadManager* g_thread;
 
-#if DL_PLATFORM == DL_PLATFORM_WIN32
 	void Thread::Terminate()
 	{
+#if DL_PLATFORM == DL_PLATFORM_WIN32
 		TerminateThread(_t.native_handle(), -1);
+#else
+		pthread_cancel(_t.native_handle());
+#endif
 		_state = 1;
 	}
-#endif
 		
 	Thread::~Thread()
 	{

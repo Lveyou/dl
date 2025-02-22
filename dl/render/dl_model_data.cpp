@@ -261,7 +261,7 @@ namespace dl
 			q[1] = rot[1];
 			q[2] = rot[2];
 			q[3] = rot[3];
-			node->_rt._trans2Parent._r = Math::Normalize(std::as_const(q));
+			node->_rt._trans2Parent._r = Math::Normalize(dl::as_const(q));
 			break;
 		}
 		}

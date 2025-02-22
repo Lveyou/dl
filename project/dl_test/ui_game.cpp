@@ -140,12 +140,12 @@ void UIGame::Render()
 
 	// 棋盘背景
 	g_gfx->SetColor(createColor(0xeeeeeeff));
-	g_gfx->SetZ(ORDER_BOARD);
+	g_gfx->SetOrder(ORDER_BOARD);
 	g_gfx->RectangleSolid2D({}, SIZE_BOARD);
 
 	// 网格线条（大）
 	g_gfx->SetColor(createColor(0x0000aaff));
-	g_gfx->SetZ(ORDER_GRID_LINE_0);
+	g_gfx->SetOrder(ORDER_GRID_LINE_0);
 	for (size_t i = 0; i < 4; ++i)
 	{
 		float y = LENGTH_GRID * 3 * i;
@@ -158,7 +158,7 @@ void UIGame::Render()
 	}
 	// 网格线条（小）
 	g_gfx->SetColor(createColor(0x000077ff));
-	g_gfx->SetZ(ORDER_GRID_LINE_1);
+	g_gfx->SetOrder(ORDER_GRID_LINE_1);
 	for (int i = 0; i < 10; ++i)
 	{
 		float y = LENGTH_GRID * i;

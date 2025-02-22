@@ -83,11 +83,7 @@ namespace dl
 
 		// 构造当前
 		auto fn_string = [&]() {
-#if DL_PLATFORM == DL_PLATFORM_WIN32
 			return std::string_view{ src.begin() + beg, src.begin() + end };
-#else
-			return std::string_view{ str.begin(), end - beg };
-#endif
 			};
 		// 构造word 返回值 0正常、1失败
 		auto fn_make_word = [&](ScriptToken::Type type) -> int {

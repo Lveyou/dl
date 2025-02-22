@@ -70,81 +70,8 @@ namespace dl
 			return ValueType::STRUCT;
 	}
 
-
-	class Value;
-	using ValueTable = std::unordered_map<std::string, Value, string_hash, std::equal_to<>>;
-
-	//! 管理器，注册类型
-	class ValueSystem
-	{
-	public:
-		void RegisterStruct(std::string_view struct_name, const ValueTable& meta_table = {})
-		{
-			_metaStruct[std::string{ struct_name }] = meta_table;
-		}
-		ValueTable& GetStructMeta(std::string_view struct_name)
-		{
-			return _metaStruct[std::string{ struct_name }];
-		}
-	private:
-		std::unordered_map<std::string, ValueTable, string_hash, std::equal_to<>> _metaStruct;
-	};
-	extern ValueSystem g_value;
-
-
-	//! 结构体
-	class ValueStruct
-	{
-	public:
-		ValueStruct(std::string_view name) :
-			_name{ name }
-		{
-
-		}
-		Value& operator[](std::string_view key)
-		{
-			return GetMember(key);
-		}
-
-		Value& GetMember(std::string_view key);
-		void AddMember(std::string_view key, Value& v);
-		ValueTable& GetMemberAll() { return _member; }
-
-		std::string GetName() { return _name; }
-		ValueTable& GetMeta() { return g_value.GetStructMeta(_name); }
-	private:
-		std::string _name;
-		ValueTable _member;
-	};
-
-	//! 变长数组（由于为空时类型丢失，需要成类）
-	class ValueVector
-	{
-	public:
-		ValueVector(ValueType type) :
-			_type{ type }
-		{
-
-		}
-		Value& operator[](size_t i)
-		{
-			return _vec[i];
-		}
-
-
-		ValueType GetType() { return _type; }
-		std::vector<Value>& GetVector() { return _vec; }
-
-		void PushBack(const Value& v) { _vec.push_back(v); }
-	private:
-		ValueType _type;
-		std::vector<Value> _vec;
-	};
-
-
-	const ValueStruct NULL_VALUE_STRUCT = { "null struct" };
-	const ValueVector NULL_VALUE_VECTOR = { ValueType::NONE };
-
+	class ValueVector;
+	class ValueStruct;
 	// 任意类型
 	class Value
 	{
@@ -244,8 +171,7 @@ namespace dl
 			_vector = new SharedVector(std::make_shared<ValueVector>(
 					ClassType2ValueType<T>()));
 
-			for (size_t i = 0; i < N; ++i)
-				(*_vector)->GetVector().push_back(arr[i]);
+			_from_array(arr);
 		}
 
 		ValueType GetType() { return _type; }
@@ -420,44 +346,99 @@ namespace dl
 			}
 			return *_string;
 		}
-		ValueStruct ToStruct() const
-		{
-			if (_type != ValueType::STRUCT)
-			{
-				_log_cast_failed(ValueType::STRUCT);
-				return NULL_VALUE_STRUCT;
-			}
-			return **_struct;
-		}
-		ValueVector ToVector() const
-		{
-			if (_type != ValueType::VECTOR)
-			{
-				_log_cast_failed(ValueType::VECTOR);
-				return NULL_VALUE_VECTOR;
-			}
-			return **_vector;
-		}
+		const ValueStruct& ToStruct() const;
+		const ValueVector& ToVector() const;
 		template<size_t N>
 		std::array<Value, N> ToArray() const
 		{
-			if (_type != ValueType::ARRAY
-				|| N != (*_vector)->GetVector().size())
-			{
-				_log_cast_failed(ValueType::ARRAY);
+			if (!_check_array(N))
 				return {};
-			}
 			std::array<Value, N> ret{};
-			for (size_t i = 0; i < N && i < (*_vector)->GetVector().size(); ++i)
-				ret[i] = *(_vector[i]);
+			_to_array(ret);
 			return ret;
 		}
 	private:
 		void _log_cast_failed(ValueType type) const;
-		
+
+		void _from_array(std::span<Value>& arr);
+		void _to_array(std::span<Value>& arr)const;
+		bool _check_array(size_t size) const;
 	};
 
 	
+	using ValueTable = std::unordered_map<std::string, Value, string_hash, std::equal_to<>>;
+
+	//! 管理器，注册类型
+	class ValueSystem
+	{
+	public:
+		void RegisterStruct(std::string_view struct_name, const ValueTable& meta_table = {})
+		{
+			_metaStruct[std::string{ struct_name }] = meta_table;
+		}
+		ValueTable& GetStructMeta(std::string_view struct_name)
+		{
+			return _metaStruct[std::string{ struct_name }];
+		}
+	private:
+		std::unordered_map<std::string, ValueTable, string_hash, std::equal_to<>> _metaStruct;
+	};
+	extern ValueSystem g_value;
+
+
+	//! 结构体
+	class ValueStruct
+	{
+	public:
+		ValueStruct(std::string_view name) :
+			_name{ name }
+		{
+
+		}
+		Value& operator[](std::string_view key)
+		{
+			return GetMember(key);
+		}
+
+		Value& GetMember(std::string_view key);
+		void AddMember(std::string_view key, Value& v);
+		ValueTable& GetMemberAll() { return _member; }
+
+		std::string GetName() { return _name; }
+		ValueTable& GetMeta() { return g_value.GetStructMeta(_name); }
+	private:
+		std::string _name;
+		ValueTable _member;
+	};
+
+	//! 变长数组（由于为空时类型丢失，需要成类）
+	class ValueVector
+	{
+	public:
+		ValueVector(ValueType type) :
+			_type{ type }
+		{
+
+		}
+		Value& operator[](size_t i)
+		{
+			return _vec[i];
+		}
+
+
+		ValueType GetType() { return _type; }
+		std::vector<Value>& GetVector() { return _vec; }
+
+		void PushBack(const Value& v) { _vec.push_back(v); }
+	private:
+		ValueType _type;
+		std::vector<Value> _vec;
+	};
+
+
+	const ValueStruct NULL_VALUE_STRUCT = { "null struct" };
+	const ValueVector NULL_VALUE_VECTOR = { ValueType::NONE };
+
 	//! 类型转字符串
 	std::string_view to_string(ValueType v);
 

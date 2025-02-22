@@ -341,6 +341,8 @@ bool AudioLoader::ReadMp3(std::string_view path_name, PCM& pcm)
 	return true;
 }
 
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+
 bool AudioLoader::WriteOgg(std::string_view path_name, const PCM& pcm)
 {
 	std::ofstream ofs = File::Set(path_name);
@@ -559,6 +561,7 @@ bool AudioLoader::WriteOgg(std::string_view path_name, const PCM& pcm)
 	
 	return true;
 }
+#endif
 
 AudioLoader g_audioLoader;
 AudioLoader::~AudioLoader()

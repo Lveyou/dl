@@ -51,6 +51,7 @@ private:
 	std::unordered_map<std::string, size_t> _mapKeyIndex;
 };
 
+class FileIni;
 class FileIniSection
 {
 	friend class FileIni;

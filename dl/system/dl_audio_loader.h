@@ -32,8 +32,9 @@ public:
 	static bool ReadOgg(std::string_view path_name, PCM& pcm);
 	static bool ReadFlac(std::string_view path_name, PCM& pcm);
 	static bool ReadMp3(std::string_view path_name, PCM& pcm);
-
+#if DL_PLATFORM == DL_PLATFORM_WIN32
 	static bool WriteOgg(std::string_view path_name, const PCM& pcm);
+#endif
 	~AudioLoader();
 };
 

@@ -898,6 +898,7 @@ inline std::string to_string(const Vector2<std::string>& vec2)
 	return String::Splicing(String::FormatString2(vec2), "\n");
 }
 
+
 //#if (DL_PLATFORM == DL_PLATFORM_WIN32)
 ///**
 //* @brief array的format特化

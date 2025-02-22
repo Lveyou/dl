@@ -60,7 +60,7 @@ public:
 	bool ExcuteFunction(std::string_view name, Args&&... args)
 	{
 		luabridge::LuaRef v = luabridge::getGlobal(L, name.data());
-		luabridge::LuaResult ret = v(args);
+		luabridge::LuaResult ret = v(args...);
 		if (ret.hasFailed())
 		{
 			log_warn("{}", ret.errorMessage());

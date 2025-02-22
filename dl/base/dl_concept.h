@@ -12,7 +12,7 @@
 #pragma once
 
 #include "system/dl_platform.h"
-#if (DL_PLATFORM != DL_PLATFORM_ANDROID)
+#if (DL_PLATFORM == DL_PLATFORM_ANDROID)
 #include <concepts>
 #endif
 

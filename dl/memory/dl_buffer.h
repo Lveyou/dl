@@ -15,6 +15,7 @@
 #include <vector>
 #include <string>
 #include <span>
+#include <cstring>
 
 namespace dl
 {

@@ -183,7 +183,7 @@ public:
 */
 inline void log_easy(std::string_view str)
 {
-	printf(str.data()); // printf线程安全
+	printf("%s", str.data()); // printf线程安全
 	//std::cout << str << std::endl;
 }
 

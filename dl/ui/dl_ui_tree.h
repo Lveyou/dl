@@ -68,7 +68,7 @@ public:
 	{
 		_delete_panel_child(_panel);
 
-		using TreeNode = NTree<T>::Node;
+		using TreeNode = typename NTree<T>::Node;
 		const TreeNode* p = tree.GetRoot();
 		if (!p)
 			return;

@@ -21,7 +21,7 @@ std::ofstream g_logOfs;
 
 void Output(std::string_view str)
 {
-	printf(str.data());
+	printf("%s", str.data());
 
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)
 	OutputDebugStringW(CodeCvt::Utf8ToWideChar(str).c_str());

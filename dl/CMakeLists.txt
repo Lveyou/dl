@@ -54,8 +54,8 @@ add_library (${PROJECT_NAME} ${SRC_LIST})
 include_directories(${CMAKE_SOURCE_DIR}/dl)
 # linux 无法识别上面的头文件目录
 
-if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
-set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD 23)
+if (CMAKE_SYSTEM_NAME MATCHES "Windows")
+#set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD 23)
 endif()
 
 if (CMAKE_SYSTEM_NAME MATCHES "Windows")
@@ -139,16 +139,20 @@ target_link_libraries(${PROJECT_NAME} PRIVATE freetype)
 
 #---------------------------audio----------------------------
 if (NOT DL_DISABLE_AUDIO)
-# ogg
-target_link_libraries(${PROJECT_NAME} PRIVATE ogg)
-target_link_libraries(${PROJECT_NAME} PRIVATE vorbis)
-target_link_libraries(${PROJECT_NAME} PRIVATE vorbisfile)
-# flac
-target_link_libraries(${PROJECT_NAME} PRIVATE FLAC++)
-# mp3
-include_directories(${CMAKE_SOURCE_DIR}/third/minimp3)
-# openal
-target_link_libraries(${PROJECT_NAME} PRIVATE OpenAL)
+	# ogg
+	target_link_libraries(${PROJECT_NAME} PRIVATE ogg)
+	target_link_libraries(${PROJECT_NAME} PRIVATE vorbis)
+	target_link_libraries(${PROJECT_NAME} PRIVATE vorbisfile)
+	# flac
+	target_link_libraries(${PROJECT_NAME} PRIVATE FLAC++)
+	# mp3
+	include_directories(${CMAKE_SOURCE_DIR}/third/minimp3)
+	# openal
+	if (CMAKE_SYSTEM_NAME MATCHES "Windows")
+		target_link_libraries(${PROJECT_NAME} PRIVATE OpenAL)
+	else()
+		target_link_libraries(${PROJECT_NAME} PRIVATE libopenal.so)
+	endif()
 endif()
 target_link_libraries(${PROJECT_NAME} PRIVATE rtmidi)
 
@@ -186,6 +190,8 @@ if (NOT DL_DISABLE_CURL)
 				${CMAKE_SOURCE_DIR}/third/curl/x86/libcurl.lib Wldap32.lib)
 			endif()
 		endif()
+	else()
+		target_link_libraries(${PROJECT_NAME} PRIVATE curl)
 	endif()
 	add_definitions(-DCURL_STATICLIB)
 endif()
@@ -218,8 +224,9 @@ if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 			Crypt32.lib)
 		endif()
 	endif()
-elseif(CMAKE_SYSTEM_NAME MATCHES "Android")
-
+else()
+	target_link_libraries(${PROJECT_NAME} PRIVATE libcrypto.so)
+	target_link_libraries(${PROJECT_NAME} PRIVATE libssl.so)
 endif()
 
 # asio

@@ -14,6 +14,7 @@
 #include <algorithm>
 #include <cassert>
 #include <stack>
+#include <array>
 #include <vector>
 
 #include "base/dl_concept.h"
@@ -82,6 +83,15 @@ bool limit_bigger(std::array<T, N>& a, const std::array<T, N>& limit)
 	return ret;
 }
 
+template <typename T>
+inline const T& as_const(T& a)
+{
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+	return std::as_const(a);
+#else
+	return (const T&)a;
+#endif
+}
 
 //-------------------------------------------------------other-----------------------------------------
 
@@ -319,7 +329,7 @@ void split(const T& container, V delimiter, std::vector<T>& ret)
 		else
 		{
 			//分隔符位置
-			auto iter_find = find(iter_begin, container.end(), delimiter);
+			auto iter_find = std::find(iter_begin, container.end(), delimiter);
 
 			if (iter_find == container.end())
 			{//分隔符 未找到（说明字符串读完了，最后没有分隔符的情况）

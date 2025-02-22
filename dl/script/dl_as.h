@@ -141,7 +141,7 @@ private:
 			else if constexpr (sizeof(T) == 8)
 				r = ctx->SetArgQWord(i, p);
 			else
-				static_assert(0);
+				assert(0);
 		}
 		else if constexpr (std::is_pointer<T>::value)
 		{
@@ -150,7 +150,7 @@ private:
 			else if constexpr (sizeof(T) == 8)
 				r = ctx->SetArgQWord(i, p);
 			else
-				static_assert(0);
+				assert(0);
 		}
 		else if constexpr (std::is_floating_point<T>::value)
 		{
@@ -159,7 +159,7 @@ private:
 			else if constexpr (sizeof(T) == 8)
 				r = ctx->SetArgDouble(i, p);
 			else
-				static_assert(0);
+				assert(0);
 		}
 		else
 		{

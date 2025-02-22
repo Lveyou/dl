@@ -374,6 +374,46 @@ namespace dl
 		log_err("不能转换到类型：{} -> {}", to_string(_type), to_string(type));
 	}
 
+	const ValueStruct& Value::ToStruct() const
+	{
+		if (_type != ValueType::STRUCT)
+		{
+			_log_cast_failed(ValueType::STRUCT);
+			return NULL_VALUE_STRUCT;
+		}
+		return **_struct;
+	}
+	const ValueVector& Value::ToVector() const
+	{
+		if (_type != ValueType::VECTOR)
+		{
+			_log_cast_failed(ValueType::VECTOR);
+			return NULL_VALUE_VECTOR;
+		}
+		return **_vector;
+	}
+
+	void Value::_from_array(std::span<Value>& arr)
+	{
+		for (size_t i = 0; i < arr.size(); ++i)
+			(*_vector)->GetVector().push_back(arr[i]);
+	}
+	void Value::_to_array(std::span<Value>& arr)const
+	{
+		for (size_t i = 0; i < arr.size() && i < (*_vector)->GetVector().size(); ++i)
+			arr[i] = *(_vector[i]);
+	}
+	bool Value::_check_array(size_t size) const
+	{
+		if (_type != ValueType::ARRAY
+			|| size != (*_vector)->GetVector().size())
+		{
+			_log_cast_failed(ValueType::ARRAY);
+			return false;
+		}
+		return true;
+	}
+
 	dl::Value& ValueStruct::GetMember(std::string_view key)
 	{
 		return _member[std::string{ key }];

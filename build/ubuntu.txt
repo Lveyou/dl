@@ -1,0 +1,12 @@
+sudo apt-get install libopenal-dev
+sudo apt-get install libcurl4-openssl-dev
+sudo apt install openssl libssl-dev
+sudo apt install libvorbis-dev
+
+sudo apt install gcc-12
+sudo apt install g++-12
+
+wget https://apt.llvm.org/llvm.sh
+chmod +x llvm.sh
+sudo ./llvm.sh 20
+

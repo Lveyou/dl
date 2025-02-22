@@ -48,7 +48,7 @@ std::string_view CastStringView(std::u8string_view str)
 }
 
 
-Buffer File::GetBuffer(std::ifstream& ifs)
+Buffer GetBuffer(std::ifstream& ifs)
 {
 	Buffer ret;
 
@@ -63,7 +63,7 @@ Buffer File::GetBuffer(std::ifstream& ifs)
 }
 
 
-Buffer File::GetBuffer(std::string_view path_name)
+Buffer GetBuffer(std::string_view path_name)
 {
 	std::ifstream ifs = Get(path_name, true);
 	if (!ifs.is_open())
@@ -113,7 +113,7 @@ Buffer File::GetBuffer(std::string_view path_name)
 //}
 
 
-void File::GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
+void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 	std::string_view regex, bool recursion)
 {
 	using directory_iterator = std::filesystem::directory_iterator;
@@ -164,7 +164,7 @@ void File::GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 		});
 }
 
-void File::GetPathContent(std::string_view path, std::vector<std::string>& ret,
+void GetPathContent(std::string_view path, std::vector<std::string>& ret,
 	std::string_view regex, bool folder, bool file)
 {
 	using directory_iterator = std::filesystem::directory_iterator;
@@ -220,7 +220,7 @@ void File::GetPathContent(std::string_view path, std::vector<std::string>& ret,
 }
 
 
-FILE* File::GetFile(std::string_view path_name, bool is_binary /*= true*/)
+FILE* GetFile(std::string_view path_name, bool is_binary /*= true*/)
 {
 	//fp = nullptr;
 	//fopen_s(&fp, CodeCvt::cvt_u8_mb(path_name).c_str(), is_binary ? "rb" : "r");
@@ -239,7 +239,7 @@ FILE* File::GetFile(std::string_view path_name, bool is_binary /*= true*/)
 #endif
 
 
-std::ifstream File::Get(std::string_view path_name, bool is_binary /*= true*/)
+std::ifstream Get(std::string_view path_name, bool is_binary /*= true*/)
 {
 	if(path_name.empty())
 		return {};
@@ -296,7 +296,7 @@ std::ifstream File::Get(std::string_view path_name, bool is_binary /*= true*/)
 }
 
 
-std::ofstream File::Set(std::string_view path_name,
+std::ofstream Set(std::string_view path_name,
 	bool is_binary, bool is_app)
 {
 	try
@@ -323,7 +323,7 @@ std::ofstream File::Set(std::string_view path_name,
 	return {};
 }
 
-bool File::ConvertMb2U8(std::string_view path_name, std::string_view out)
+bool ConvertMb2U8(std::string_view path_name, std::string_view out)
 {
 	std::ifstream ifs = Get(path_name, false);
 	if (!ifs.is_open())
@@ -351,7 +351,7 @@ bool File::ConvertMb2U8(std::string_view path_name, std::string_view out)
 	return true;
 }
 
-time_t File::GetLastWriteTime(std::string_view path_name)
+time_t GetLastWriteTime(std::string_view path_name)
 {
 	using namespace std::filesystem;
 	using namespace std::chrono;
@@ -372,7 +372,7 @@ time_t File::GetLastWriteTime(std::string_view path_name)
 }
 
 
-bool File::CheckPathFileModified(std::string_view path_name, std::string_view regex, std::string_view cache, bool update)
+bool CheckPathFileModified(std::string_view path_name, std::string_view regex, std::string_view cache, bool update)
 {
 	log_info("尝试对文件夹进行改动检查：{}，cache：{}", path_name, cache);
 
@@ -495,7 +495,7 @@ bool File::CheckPathFileModified(std::string_view path_name, std::string_view re
 	return true;
 }
 
-void File::DeleteContent(std::string_view path_name)
+void DeleteContent(std::string_view path_name)
 {
 	try
 	{
@@ -517,7 +517,7 @@ void File::DeleteContent(std::string_view path_name)
 	}
 }
 
-std::string File::Search(std::string_view path, std::string_view file_name)
+std::string Search(std::string_view path, std::string_view file_name)
 {
 	if (!File::IsExist(path))
 		return {};
@@ -561,7 +561,7 @@ std::string File::Search(std::string_view path, std::string_view file_name)
 	return ret;
 }
 
-bool File::Copy(std::string_view source, std::string_view target,
+bool Copy(std::string_view source, std::string_view target,
 	CopyMode mode, bool recursion)
 {
 	try
@@ -604,7 +604,7 @@ bool File::Copy(std::string_view source, std::string_view target,
 	return false;
 }
 
-std::string File::GetExtension(std::string_view path_name, bool has_dot /*= false*/)
+std::string GetExtension(std::string_view path_name, bool has_dot /*= false*/)
 {
 	try
 	{
@@ -625,7 +625,7 @@ std::string File::GetExtension(std::string_view path_name, bool has_dot /*= fals
 	return {};
 }
 
-std::string File::GetFilename(std::string_view path_name)
+std::string GetFilename(std::string_view path_name)
 {
 	try
 	{
@@ -643,7 +643,7 @@ std::string File::GetFilename(std::string_view path_name)
 	return {};
 }
 
-std::string File::GetStem(std::string_view path_name)
+std::string GetStem(std::string_view path_name)
 {
 	try
 	{
@@ -661,7 +661,7 @@ std::string File::GetStem(std::string_view path_name)
 	return {};
 }
 
-bool File::CreateFolder(std::string_view path)
+bool CreateFolder(std::string_view path)
 {
 	try
 	{
@@ -769,7 +769,7 @@ void InitFileSystem()
 }
 
 
-std::string File::PathCurrent()
+std::string PathCurrent()
 {
 #if DL_PLATFORM != DL_PLATFORM_ANDROID
 	// current_path 在安卓返回的是右斜杠
@@ -783,7 +783,7 @@ std::string File::PathCurrent()
 #endif
 }
 
-std::string File::PathTemp()
+std::string PathTemp()
 {
     std::filesystem::path p = std::filesystem::temp_directory_path();
     std::string ret = ToString(p.u8string());
@@ -791,7 +791,7 @@ std::string File::PathTemp()
     return ret;
 }
 
-std::string File::PathStorage() 
+std::string PathStorage() 
 {
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 	return fmt::format("{}/dl/{}/", g_fileImp._pathAppDataLocal, Engine::GetParamRef()._projectName);
@@ -800,7 +800,7 @@ std::string File::PathStorage()
 #endif
 }
 
-std::string File::PathStorageRoot()
+std::string PathStorageRoot()
 {
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 	return g_fileImp._pathAppDataLocal;
@@ -809,7 +809,7 @@ std::string File::PathStorageRoot()
 #endif
 }
 
-std::string File::PathPrivate()
+std::string PathPrivate()
 {
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 	return fmt::format("{}/dl/{}/", g_fileImp._pathAppDataLocal, Engine::GetParamRef()._projectName);
@@ -818,7 +818,7 @@ std::string File::PathPrivate()
 #endif
 }
 
-std::string File::PathPublic()
+std::string PathPublic()
 {
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 	return fmt::format("{}/dl/{}/", g_fileImp._pathProgramData, Engine::GetParamRef()._projectName);
@@ -828,7 +828,7 @@ std::string File::PathPublic()
 }
 
 
-bool File::IsExist(std::string_view path_name)
+bool IsExist(std::string_view path_name)
 {
 	if (path_name.empty())
 	{
@@ -848,7 +848,7 @@ bool File::IsExist(std::string_view path_name)
 	return false;
 }
 
-bool File::Delete(std::string_view path_name, bool all /*= false*/)
+bool Delete(std::string_view path_name, bool all /*= false*/)
 {
 	try
 	{
@@ -866,7 +866,7 @@ bool File::Delete(std::string_view path_name, bool all /*= false*/)
 	return false;
 }
 
-bool File::SaveBuffer(BufferView buf, std::string_view path_name)
+bool SaveBuffer(BufferView buf, std::string_view path_name)
 {
 	std::ofstream ofs = Set(path_name, true);
 	if (!ofs.is_open())
@@ -889,7 +889,7 @@ bool SaveString(std::string_view str, std::string_view path_name)
 	return SaveString(CreateBufferView(str), path_name);
 }
 
-uint32_t File::GetCrc32(std::string_view path_name)
+uint32_t GetCrc32(std::string_view path_name)
 {
 	Buffer buf = GetBuffer(path_name);
 	if (buf.empty())

@@ -52,10 +52,8 @@ public:
 		_func = nullptr;
 		_userData = nullptr;
 	}
-#if DL_PLATFORM == DL_PLATFORM_WIN32
 	// 强行结束
 	void Terminate();
-#endif
 
 	int GetState() { return _state; }
 	bool IsWork() { return _state == 0; }

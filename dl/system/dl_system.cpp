@@ -9,8 +9,15 @@
 #if (DL_PLATFORM != DL_PLATFORM_ANDROID)
 // glfw必须包含在windows.h后面
 #include <GLFW/glfw3.h>
+
+#if (DL_PLATFORM == DL_PLATFORM_WIN32)
 #define GLFW_EXPOSE_NATIVE_WIN32
 #include <GLFW/glfw3native.h>
+#elif (DL_PLATFORM == DL_PLATFORM_LINUX)
+#define GLFW_EXPOSE_NATIVE_X11
+#include <GLFW/glfw3native.h>
+#undef Bool
+#endif
 
 #endif
 
@@ -183,7 +190,7 @@ void System::Start(const ParamWindow& param)
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 	_nativeWindow = glfwGetWin32Window(_imp->_window);
 #elif DL_PLATFORM == DL_PLATFORM_LINUX
-	_nativeWindow = glfwGetX11Window(_imp->_window);
+	//_nativeWindow = glfwGetX11Window(_imp->_window);
 #elif DL_PLATFORM == DL_PLATFORM_ANDROID
 #endif
 	//glfwGetCocoaWindow macos
@@ -245,7 +252,11 @@ void System::Start(std::string_view json_window, std::string_view json_path)
 		if (j.is_null())
 			return;
 		
-		g_factory->SetPath(j["image"], j["model"], j["binary"], j["temp"]);
+		g_factory->SetPath(
+			j["image"].get<std::string_view>(),
+			 j["model"].get<std::string_view>(),
+			 j["binary"].get<std::string_view>(),
+			 j["temp"].get<std::string_view>());
 		//删除输出目录
 		bool delete_binary = false;
 		bool delete_2d = false;
@@ -254,7 +265,7 @@ void System::Start(std::string_view json_window, std::string_view json_path)
 		Json::Get(j, "delete_2d", delete_2d);
 		Json::Get(j, "delete_3d", delete_3d);
 		g_factory->DeleteBinary(delete_binary, delete_2d, delete_3d);
-		g_audio->SetPath(j["audio"]);
+		g_audio->SetPath(j["audio"].get<std::string_view>());
 	};
 
 	ParamWindow param_window;

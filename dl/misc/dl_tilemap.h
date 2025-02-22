@@ -48,7 +48,7 @@ namespace dl::TileMap
 		*/
 		constexpr Position Map2World(const Point& xy)
 		{
-			return { (xy[1] + xy[0]) * TILE_SIZE[0] / 2.0,  (xy[1] - xy[0]) * TILE_SIZE[1] / 2.0 };
+			return { (xy[1] + xy[0]) * TILE_SIZE[0] / 2.0_f,  (xy[1] - xy[0]) * TILE_SIZE[1] / 2.0_f };
 		}
 
 		/**
@@ -57,7 +57,7 @@ namespace dl::TileMap
 		constexpr Point World2Map(const Position& pos)
 		{
 			Position xy_div = pos / TILE_SIZE;
-			return toPoint(Position{ xy_div[0] - xy_div[1] + 0.5, xy_div[0] + xy_div[1] - 0.5 });
+			return toPoint(Position{ xy_div[0] - xy_div[1] + 0.5_f, xy_div[0] + xy_div[1] - 0.5_f });
 		}
 
 		/**
@@ -65,7 +65,7 @@ namespace dl::TileMap
 		*/
 		constexpr Position GetSizeBound(const Size& size)
 		{
-			constexpr Position TILE_SIZE_HALF = TILE_SIZE / 2.0;
+			constexpr Position TILE_SIZE_HALF = TILE_SIZE / 2.0_f;
 			unsigned sum = size[0] + size[1];
 			return TILE_SIZE_HALF * (Float)sum;
 		}
@@ -94,7 +94,7 @@ namespace dl::TileMap
 		*/
 		constexpr Point World2Map(const Position& pos)
 		{
-			constexpr Position TILE_SIZE_HALF = TILE_SIZE / 2.0;
+			constexpr Position TILE_SIZE_HALF = TILE_SIZE / 2.0_f;
 			//四分之一矩形面积
 			constexpr Float s = Accumulate::Mul(TILE_SIZE_HALF);
 			//先计算矩形下标
