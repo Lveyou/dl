@@ -219,10 +219,10 @@ void System::Start(const ParamWindow& param)
 		{
 			g_lua->ExcuteFunction(_lua._funcUpdate);
 		}
-		g_vk->GfxUnlock();
 
 		g_ui->_render();
 		g_scene->_render();
+		g_vk->GfxUnlock();
 		//-----------------vk------------------
 		std::vector<VK::DrawCall> list_dc;
 		std::vector<VK::DrawCall> list_dc_translucent;

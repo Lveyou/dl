@@ -33,7 +33,6 @@
 /.vs
 /dl/.vs
 /out
-/.vscode
 /build/*.user
 /build/x64
 /build/.vs
