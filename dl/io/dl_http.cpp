@@ -1,5 +1,6 @@
 #include "dl_http.h"
 
+#ifndef DL_DISABLE_CURL
 #include <curl/curl.h>
 #include <dl.h>
 
@@ -192,3 +193,5 @@ namespace dl
 	}
 
 }
+
+#endif

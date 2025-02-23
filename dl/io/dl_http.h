@@ -12,6 +12,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_CURL
 #include <functional>
 #include <string>
 
@@ -151,3 +152,4 @@ private:
 };
 extern Http* g_http;
 }
+#endif

@@ -345,7 +345,7 @@ std::vector<Point> getCircle(const Point& xy, unsigned rad);
 */
 constexpr double PI(unsigned n = 1, unsigned d = 1)
 {
-#ifdef __cpp_lib_concepts
+#ifdef false
 	return std::numbers::pi * n / d;
 #else
 	return 3.1415926535897932384626433832795 * n / d;

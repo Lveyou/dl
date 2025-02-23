@@ -96,7 +96,9 @@ void Engine::Init()
 #endif
 	g_net = _param._useNet ? new Network : nullptr;
 	g_action = _param._useAction ? new ActionManager : nullptr;
+#ifndef DL_DISABLE_CURL
 	g_http = _param._useHttp ? new Http : nullptr;
+#endif
 	g_lang = _param._useLanguage ? new Language : nullptr;
 	g_midi = _param._useMidi ? new Midi : nullptr;
 	log_msg0("----------------完成初始化引擎----------------");
@@ -126,7 +128,9 @@ void Engine::Release()
 #endif
 	delete g_midi;
 	delete g_lang;
+#ifndef DL_DISABLE_CURL
 	delete g_http;
+#endif
 	delete g_action;
 	delete g_net; 
 	delete g_mod;
