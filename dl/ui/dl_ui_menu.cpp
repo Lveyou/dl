@@ -10,6 +10,11 @@ namespace dl::UI
 		_panel = g_ui->CreatePanel(); 
 		_panel->SetAutoRun(false);
 		_panel->SetAutoCoor(false);
+
+		_panel->Add(_bgMenu);
+		_panel->Add(_bgCombo);
+		g_ui->SetPanelParent(_panelMenu, _panel);
+		g_ui->SetPanelParent(_panelBtn, _panel);
 	}
 
 }

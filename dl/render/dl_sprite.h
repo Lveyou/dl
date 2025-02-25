@@ -131,6 +131,15 @@ public:
 		_ui = ui;
 	}
 
+	/**
+	* @brief 设置裁剪（世界坐标系）
+	* @note 作为ui子节点时，可能会被自动设置
+	*/
+	void SetClip(Rect* rect)
+	{
+		_scissorRect = rect;
+	}
+
 	//! 手动设置uv后，纹理区域id失效
 	void SetUV(size_t index, const UV& uv);
 

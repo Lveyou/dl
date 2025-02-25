@@ -51,7 +51,7 @@ public:
 			_lbx = g_ui->CreateListBoxDefault();
 			_lbx->SetItemCallback([](UI::Panel* item, Value v) {
 				UI::ButtonSprite* btn_spr = item->ExGetButtonSprite();
-				if (v)
+				if (!v)
 					btn_spr->SetElementDataRunAble(false);
 				else
 				{
@@ -102,6 +102,7 @@ public:
 		{
 			_menu = g_ui->CreateMenuDefault();
 			UI::MenuData data;
+			UI::MenuTop top;
 			_menu->Refresh(data);
 		}
 		Float dx = 200.0_f;
@@ -120,7 +121,7 @@ public:
 		_tree->GetCoor()->SetParent(_coor);
 		_tree->GetCoor()->SetPosition({ dx * 2, dy });
 		_menu->GetCoor()->SetParent(_coor);
-		_menu->GetCoor()->SetPosition({ dx * 0, dy * 2 });
+		_menu->GetCoor()->SetPosition({0, dy * 3 });
 	}
 
 	virtual void Update() override
@@ -135,6 +136,7 @@ public:
 		_lbx->Update();
 		_edt->Update();
 		_tree->Update();
+		_menu->Update();
 	}
 	virtual void Render() override
 	{
@@ -145,6 +147,7 @@ public:
 		_lbx->Render();
 		_edt->Render();
 		_tree->Render();
+		_menu->Render();
 	}
 
 	~UIGui()
