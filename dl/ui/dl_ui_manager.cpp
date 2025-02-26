@@ -256,7 +256,9 @@ Menu* Manager::CreateMenuDefault()
 		panel_btn->Add(txt_hotkey);
 	}
 
-	Menu* ret = Menu::Create(bg, bg_combo, panel_menu, panel_btn);
+	Menu* ret = Menu::Create(
+		bg, panel_menu, createLocatorX(40, 0, 32) ,
+		bg_combo, panel_btn, createLocatorY(30, 0, 30));
 	return ret;
 }
 

@@ -18,26 +18,36 @@ dl::Position Locator::_get_direct(std::size_t i)
 	assert(_sl._mode == Mode::DIRECT);
 	if (_sl._layout == Layout::X)
 	{
-		if (_sl._num == 0)
-			return { i * _sl._dt[0], 0 };
+		if (_sl._num == 0) 
+		{
+			_x = i + 1;
+			return { _x * _sl._dt[0], 0 };
+		}
 		else
 		{
-			std::ldiv_t d = std::ldiv((long)i, (long)_sl._num);
-			return { d.rem * _sl._dt[0], d.quot * _sl._dt[1] };
+			_x = i % _sl._num;
+			_y = i / _sl._num;
+			return { _x++ * _sl._dt[0], _y * _sl._dt[1] };
 		}
 	}
 	else if (_sl._layout == Layout::Y)
 	{
-		if (_sl._num == 0)
-			return { 0, i * _sl._dt[1] };
+		if (_sl._num == 0) 
+		{
+			_y = i + 1;
+			return { 0, _y * _sl._dt[1] };
+		}
 		else
 		{
-			std::ldiv_t d = std::ldiv((long)i, (long)_sl._num);
-			return { d.quot * _sl._dt[0], d.rem * _sl._dt[1] };
+			_y = i % _sl._num;
+			_x = i / _sl._num;
+			return { _x * _sl._dt[0], _y++ * _sl._dt[1] };
 		}
 	}
 	else if (_sl._layout == Layout::XY)
 	{
+		_y = i + 1;
+		_x = i + 1;
 		return _sl._dt * (Float)i;
 	}
 	else if (_sl._layout == Layout::ORIGIN)

@@ -107,6 +107,13 @@ void Panel::Add(std::string_view json_path)
 	}
 }
 
+
+void Panel::AddPanel(Panel* child)
+{
+	g_ui->SetPanelParent(child, this);
+}
+
+
 Panel* Panel::Clone()
 {
 	Panel* ret = g_ui->CreatePanel(_node->GetParent()->GetValue());

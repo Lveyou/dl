@@ -88,7 +88,10 @@ public:
 	* @brief 添加多个Element，通过json文件
 	*/
 	void Add(std::string_view json_path);
-
+	/**
+	* @brief 添加子panel
+	*/
+	void AddPanel(Panel* child);
 	/**
 	* @brief 克隆
 	*/

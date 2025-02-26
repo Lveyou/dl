@@ -25,8 +25,11 @@ enum class MenuNodeType
 	DIR			// 目录
 };
 //! 单个节点
-struct MenuNode
+class MenuNode
 {
+	friend class Menu;
+public:
+private:
 	MenuNodeType _type;
 	std::vector<MenuNode> _subNode;
 	std::string _spr0;	// 图片（普通）
@@ -37,20 +40,39 @@ struct MenuNode
 	KeyCode _hotkey1;	// 快捷键1（组合）
 };
 //! 菜单分组
-struct MenuGroup
+class MenuGroup
 {
+	friend class Menu;
+public:
+private:
 	std::vector<MenuNode> _allNode;
 };
 //! 菜单顶部
-struct MenuTop
+class MenuTop
 {
+	friend class Menu;
+public:
+	void SetString(std::string_view str)
+	{
+		_str = std::string{ str };
+	}
+	std::string GetString() const { return _str; }
+private:
 	std::string _str;
 	std::vector<MenuGroup> _allGroup;
 };
 
 //! 菜单数据
-struct MenuData
+class MenuData
 {
+	friend class Menu;
+public:
+	MenuTop& AddTop()
+	{
+		_allTop.push_back({});
+		return _allTop.back();
+	}
+private:
 	std::vector<MenuTop> _allTop;
 };
 
@@ -70,13 +92,17 @@ public:
 	* @brief 创建菜单
 	* @param[in] panel 元素模板
 	*/
-	static Menu* Create(Background* bg_menu, Background* bg_combo, Panel* panel_menu, Panel* panel_btn)
+	static Menu* Create(
+		Background* bg_menu, Panel* panel_menu, const Locator& loc_menu,
+		Background* bg_combo, Panel* panel_btn, const Locator& loc_btn)
 	{
 		Menu* ret = new Menu;
 		ret->_bgMenu = bg_menu;
-		ret->_bgCombo = bg_combo;
 		ret->_panelMenu = panel_menu;
+		ret->_locMenu = loc_menu;
+		ret->_bgCombo = bg_combo;
 		ret->_panelBtn = panel_btn;
+		ret->_locButton = loc_btn;
 		ret->_init();
 		return ret;
 	}
@@ -94,10 +120,7 @@ public:
 	* @brief 构建ui
 	* @param[in] data 数据
 	*/
-	void Refresh(const MenuData& data)
-	{
-		
-	}
+	void Refresh(const MenuData& data);
 
 	void Clear();
 
@@ -165,6 +188,8 @@ private:
 	Background* _bgCombo;// 下拉框背景
 	Panel* _panelMenu;// 菜单按钮模板
 	Panel* _panelBtn;// 子项按钮模板
+	Locator _locMenu;
+	Locator _locButton;
 
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;

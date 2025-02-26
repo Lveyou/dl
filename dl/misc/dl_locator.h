@@ -79,7 +79,26 @@ public:
 
 	Size GetSize()
 	{
-		return toSizeNeg2Zero(toPosition(_x, _y) * _sl._dt);
+		size_t x = _x;
+		size_t y = _y;
+		switch (_sl._layout)
+		{
+		case Layout::X:
+			++y;
+			break;
+		case Layout::Y:
+			++x;
+			break;
+		case Layout::XY:
+			break;
+		case Layout::ORIGIN:
+			++x;
+			++y;
+			break;
+		default:
+			assert(0);
+		}
+		return toSizeNeg2Zero(toPosition(x, y) * _sl._dt);
 	}
 
 	Mode GetMode() { return _sl._mode; }
@@ -107,8 +126,8 @@ public:
 	}
 private:
 	SL _sl;
-	size_t _x;//当前x
-	size_t _y;//当前y
+	size_t _x;	// 最后Get后，下一个的x
+	size_t _y;	// 最最后Get后，下一个的y
 
 	Position _get_direct(std::size_t i);
 	Position _get_adapt(const Size& size);

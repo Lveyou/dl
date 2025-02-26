@@ -102,7 +102,22 @@ public:
 		{
 			_menu = g_ui->CreateMenuDefault();
 			UI::MenuData data;
-			UI::MenuTop top;
+			{
+				UI::MenuTop& top = data.AddTop();
+				top.SetString("文件");
+			}
+			{
+				UI::MenuTop& top = data.AddTop();
+				top.SetString("编辑");
+			}
+			{
+				UI::MenuTop& top = data.AddTop();
+				top.SetString("视图");
+			}
+			{
+				UI::MenuTop& top = data.AddTop();
+				top.SetString("关于");
+			}
 			_menu->Refresh(data);
 		}
 		Float dx = 200.0_f;

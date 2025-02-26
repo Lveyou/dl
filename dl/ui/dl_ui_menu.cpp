@@ -10,11 +10,21 @@ namespace dl::UI
 		_panel = g_ui->CreatePanel(); 
 		_panel->SetAutoRun(false);
 		_panel->SetAutoCoor(false);
-
 		_panel->Add(_bgMenu);
-		_panel->Add(_bgCombo);
-		g_ui->SetPanelParent(_panelMenu, _panel);
-		g_ui->SetPanelParent(_panelBtn, _panel);
+	}
+
+	void Menu::Refresh(const MenuData& data)
+	{
+		_locMenu.Reset();
+		size_t i = 0;
+		for (const MenuTop& top : data._allTop)
+		{
+			Panel* p = _panelMenu->Clone();
+			p->ExSetString(top.GetString());
+			p->SetPosPixel(_locMenu.Get(i++));
+			_panel->AddPanel(p);
+		}
+		_bgMenu->SetSize(_locMenu.GetSize());
 	}
 
 }
