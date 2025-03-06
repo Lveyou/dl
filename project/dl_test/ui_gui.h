@@ -12,6 +12,30 @@ public:
 
 		// 单独使用
 		{
+			_lbxMain = g_ui->CreateListBoxDefault();
+			_lbxMain->SetItemCallback([](UI::Panel* item, Value v) {
+				UI::ButtonSprite* btn_spr = item->ExGetButtonSprite();
+				if (!v)
+					btn_spr->SetElementDataRunAble(false);
+				else
+				{
+					btn_spr->SetElementDataRunAble(true);
+					btn_spr->SetString(v.ToString());
+				}
+				});
+			_lbxMain->SetScrollK(1);
+			std::vector<std::string> vec_str;
+			vec_str.push_back("精灵按钮");
+			vec_str.push_back("文本按钮");
+			vec_str.push_back("缩放按钮");
+			vec_str.push_back("列表框");
+			vec_str.push_back("输入框");
+			vec_str.push_back("树");
+			vec_str.push_back("菜单");
+			_lbxMain->SetItemData(vec_str);
+		}
+
+		{
 			unsigned l = 60;
 			gcSprite spr0 = g_factory->CreateSprite("gamepad_a", 0);
 			spr0->SetQuad(createQuad(Size{ l, l }, true));
@@ -31,6 +55,7 @@ public:
 		}
 		{
 			UI::Panel* panel = g_ui->CreatePanel();
+			panel->SetPickupMode(UI::Panel::PickupMode::E_ELEMENT);
 			panel->SetLocator(createLocatorZero());
 
 			gcSprite spr = g_factory->CreateSprite("panda");
@@ -120,23 +145,25 @@ public:
 			}
 			_menu->Refresh(data);
 		}
-		Float dx = 200.0_f;
-		_btnSprite->GetCoor()->SetParent(_coor);
-		_btnSprite->GetCoor()->SetPosition({ 0, 0 });
-		_btnText->GetCoor()->SetParent(_coor);
-		_btnText->GetCoor()->SetPosition({ dx, 0 });
-		_btnScale->GetCoor()->SetParent(_coor);
-		_btnScale->GetCoor()->SetPosition({ dx * 2, 0 });
+		_lbxMain->GetCoor()->SetParent(_coor);
+		_lbxMain->GetCoor()->SetPosition({ 0, 0 });
 
-		Float dy = 60.0_f;
+		Position offset{ 200,0 };
+		_btnSprite->GetCoor()->SetParent(_coor);
+		_btnSprite->GetCoor()->SetPosition(offset);
+		_btnText->GetCoor()->SetParent(_coor);
+		_btnText->GetCoor()->SetPosition(offset);
+		_btnScale->GetCoor()->SetParent(_coor);
+		_btnScale->GetCoor()->SetPosition(offset);
+
 		_lbx->GetCoor()->SetParent(_coor);
-		_lbx->GetCoor()->SetPosition({ 0, dy });
+		_lbx->GetCoor()->SetPosition(offset);
 		_edt->GetCoor()->SetParent(_coor);
-		_edt->GetCoor()->SetPosition({ dx, dy });
+		_edt->GetCoor()->SetPosition(offset);
 		_tree->GetCoor()->SetParent(_coor);
-		_tree->GetCoor()->SetPosition({ dx * 2, dy });
+		_tree->GetCoor()->SetPosition(offset);
 		_menu->GetCoor()->SetParent(_coor);
-		_menu->GetCoor()->SetPosition({0, dy * 3 });
+		_menu->GetCoor()->SetPosition(offset);
 	}
 
 	virtual void Update() override
@@ -144,25 +171,41 @@ public:
 		_coor->SetPosition(POS_CONTENT * g_ui->GetScale());
 		_coor->SetScale(g_ui->GetScale());
 
-		_btnSprite->Update();
-		_btnText->Update();
-		_btnScale->Update();
-
-		_lbx->Update();
-		_edt->Update();
-		_tree->Update();
-		_menu->Update();
+		_lbxMain->Update();
+		std::string str = _lbxMain->GetSelect().GetString(false);
+		if (str == "精灵按钮")
+			_btnSprite->Update();
+		else if (str == "文本按钮")
+			_btnText->Update();
+		else if (str == "缩放按钮")
+			_btnScale->Update();
+		else if (str == "列表框")
+			_lbx->Update();
+		else if (str == "输入框")
+			_edt->Update();
+		else if (str == "树")
+			_tree->Update();
+		else if (str == "菜单")
+			_menu->Update();
 	}
 	virtual void Render() override
 	{
-		_btnSprite->Render();
-		_btnText->Render();
-		_btnScale->Render();
-
-		_lbx->Render();
-		_edt->Render();
-		_tree->Render();
-		_menu->Render();
+		_lbxMain->Render();
+		std::string str = _lbxMain->GetSelect().GetString(false);
+		if (str == "精灵按钮")
+			_btnSprite->Render();
+		else if (str == "文本按钮")
+			_btnText->Render();
+		else if (str == "缩放按钮")
+			_btnScale->Render();
+		else if (str == "列表框")
+			_lbx->Render();
+		else if (str == "输入框")
+			_edt->Render();
+		else if (str == "树")
+			_tree->Render();
+		else if (str == "菜单")
+			_menu->Render();
 	}
 
 	~UIGui()
@@ -179,6 +222,8 @@ public:
 private:
 	//! 不使用panel，单独使用
 	Coor* _coor;
+
+	UI::ListBox* _lbxMain;
 
 	UI::ButtonSprite* _btnSprite;
 	UI::ButtonTextColor* _btnText;

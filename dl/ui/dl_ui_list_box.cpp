@@ -45,47 +45,52 @@ void ListBox::_init()
 
 void ListBox::_limit_select(std::size_t i_select)
 {
-	if (_selectLimit == 0)
+	if (i_select >= _vecItemData.size()) 
 	{
-		for (Panel* panel : _allItem)
-		{
-			panel->SetSelectAll(false);
-		}
-		if (_curSelect != -1)
-		{
-			_curSelect = -1;
-			_bSelectChange = true;
-		}
-	}
-	// 剩余可选中数量（当前设为选中）
-	std::size_t num = _selectLimit;
-	if (i_select != -1)
-	{
-		--num;
-		if (_curSelect != i_select)
-		{
-			_curSelect = i_select;
-			_bSelectChange = true;
-		}
+		assert(0);
+		return;
 	}
 
-	// 其余设为选中或为选中
-	size_t cur = _calc_scroll();
-	for (std::size_t i = 0; i < _allItem.size(); ++i)
-	{
-		if (i + cur == i_select)
+	if (_selectLimit == 0)
+	{// 不可选中
+		if (!_vecSelect.empty())
 		{
-			continue;
+			_vecSelect.clear();
+			_bSelectChange = true;
 		}
-		Panel* panel = _allItem[i];
-		if (panel->GetSelect())
+	}
+	else if (_selectLimit == 1)
+	{// 单选
+		if (_vecSelect.size() != 1)
 		{
-			if (num)
-				--num;
+			_vecSelect.resize(1);
+			*_vecSelect.begin() = i_select;
+			_bSelectChange = true;
+		}
+		else
+		{
+			if (_vecSelect.front() != i_select) 
+			{
+				*_vecSelect.begin() = i_select;
+				_bSelectChange = true;
+			}
+		}
+	}
+	else
+	{// 复选
+		bool is_select = Any::Equal(_vecSelect, i_select);
+		if (!is_select)
+		{
+			_bSelectChange = true;
+			assert(_vecSelect.size() <= _selectLimit);
+			if (_vecSelect.size() + 1 <= _selectLimit)
+			{
+				_vecSelect.push_back(i_select);
+			}
 			else
 			{
-				panel->SetSelectAll(false);
-				_bSelectChange = true;
+				_vecSelect.pop_front();
+				_vecSelect.push_back(i_select);
 			}
 		}
 	}
@@ -101,7 +106,6 @@ dl::UI::ListBox* ListBox::Clone()
 	ret->_coorItem->SetParent(ret->_panel->GetCoor());
 	ret->_locItem = _locItem;
 	ret->_locItem.Reset();
-	ret->_curSelect = _curSelect;
 	ret->_selectLimit = _selectLimit;
 	ret->_scroll = _scroll;
 	ret->_scrollK = _scrollK;
@@ -122,6 +126,72 @@ dl::UI::ListBox* ListBox::Clone()
 void ListBox::SetElementDataAnchor(const Position& anchor)
 {
 	_cptElemData._anchor = anchor;
+}
+
+void ListBox::_limit_scroll()
+{
+	if (_scroll < 0)
+		_scroll = 0;
+	if (_vecItemData.size() <= _num)
+		_scroll = 0;
+	else
+	{
+		Float max = (_vecItemData.size() - _num) * _locItem.GetDy();
+		if (_scroll > max)
+			_scroll = max;
+	}
+}
+
+void ListBox::_refresh_item()
+{
+	auto& vec = _vecItemData;
+	size_t cur = _calc_scroll();
+	if (vec.size() <= _num)
+	{// 能完全绘制
+		assert(cur == 0);
+		auto iter = vec.begin();
+		size_t i = 0;
+		while (iter != vec.end())
+		{
+			_cbItem(_allItem[i], *iter);
+			++i;
+			++iter;
+		}
+		for (size_t i = vec.size(); i < _num; ++i)
+		{
+			_cbItem(_allItem[i], Value{});
+		}
+	}
+	else
+	{
+		if (cur + _num > vec.size())
+		{
+			assert(0);
+			cur = vec.size() - _num;
+		}
+		auto iter = vec.begin();
+		std::advance(iter, cur);
+		size_t i = 0;
+		while (i < _num)
+		{
+			_cbItem(_allItem[i], *iter);
+			++i;
+			++iter;
+		}
+	}
+}
+
+void ListBox::_refresh_select()
+{
+	size_t cur = _calc_scroll();
+	for (size_t i = 0; i < _allItem.size(); ++i)
+	{
+		Panel* panel = _allItem[i];
+		for (auto& j : _vecSelect)
+		{
+			panel->SetSelectAll(i + cur == j);
+		}
+	}
 }
 
 }

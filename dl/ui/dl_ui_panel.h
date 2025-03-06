@@ -64,9 +64,9 @@ class Panel
 public:
 	enum PickupMode
 	{
-		E_SIZE = 1 << 0,// 自己大小
-		E_ELEMENT = 1 << 1,// 子元素
-		E_CHILD = 1 << 2,// 子面板
+		E_SIZE = 1 << 0,	//!< 自己大小
+		E_ELEMENT = 1 << 1,	//!< 子元素
+		E_CHILD = 1 << 2,	//!< 子面板
 	};
 
 	/**

@@ -50,6 +50,7 @@ namespace dl::UI
 				
 				// 重建内容
 				_refresh_item();
+				_refresh_select();
 			}
 
 			std::size_t i_select = -1;
@@ -65,7 +66,11 @@ namespace dl::UI
 				}
 			}
 			// 合法性处理（保证选中数量不超出设置）
-			_limit_select(i_select);
+			if (i_select != -1)
+			{
+				_limit_select(i_select);
+				_refresh_select();
+			}
 		}
 
 		void Render()
@@ -96,27 +101,26 @@ namespace dl::UI
 		* @brief 选中状态变更
 		* @retval -1表示未变更
 		*/
-		std::size_t IsSelectChange()
+		bool IsSelectChange()
 		{
-			if (_bSelectChange)
-				return _curSelect;
-			return -1;
+			return _bSelectChange;
 		}
 		/**
 		* @brief 返回选中下标
 		*/
-		std::size_t GetSelectIndex()
+		size_t GetSelectIndex()
 		{
-			return _curSelect;
+			return _vecSelect.empty() ? -1 : _vecSelect.front();
 		}
 		/**
 		* @brief 返回选中的数据
 		*/
 		Value GetSelect()
 		{
-			if (_curSelect >= _vecItemData.size())
+			size_t i = GetSelectIndex();
+			if (i >= _vecItemData.size())
 				return {};
-			return _vecItemData[_curSelect];
+			return _vecItemData[i];
 		}
 		/**
 		* @brief 返回选中的数据，并且双击
@@ -125,9 +129,10 @@ namespace dl::UI
 		{
 			if (!g_input->ClickDouble())
 				return {};
-			if (_curSelect >= _vecItemData.size())
+			size_t i = GetSelectIndex();
+			if (i >= _vecItemData.size())
 				return {};
-			return _vecItemData[_curSelect];
+			return _vecItemData[i];
 		}
 
 		//! 设置绘制顺序
@@ -184,7 +189,6 @@ namespace dl::UI
 	private:
 		ListBox() :
 			_cpt{ this },
-			_curSelect{ std::string::npos },
 			_selectLimit{ 1 },
 			_scroll{ 0 },
 			_scrollK{ 1.0f },
@@ -196,19 +200,17 @@ namespace dl::UI
 
 		Panel* _panel;
 		Coor* _coorItem;
-		Panel* _item; // 模板
-		Locator _locItem;// item布局
-		size_t _curSelect;// 当前选中，单选使用（性能考虑）
-		size_t _selectLimit;// 选中数量限制
-		Float _scroll;// 滚轮位置（正值）
-		Float _scrollK;// 滚轮操作倍数
-		size_t _num;// 显示数量
+		Panel* _item;		// 模板
+		Locator _locItem;	// item布局
+		size_t _selectLimit;// 选中数量限制 0为不可选择
+		Float _scroll;		// 滚轮位置（正值）
+		Float _scrollK;		// 滚轮操作倍数
+		size_t _num;		// 显示数量
 		bool _bSelectChange;// 选中此帧被修改
 		std::vector<Panel*> _allItem;
-		std::vector<std::size_t> _vecSelect;// 选中
+		std::list<size_t> _vecSelect;// 选中
 		std::function<void(Panel* item, Value v)> _cbItem;
 		std::vector<Value> _vecItemData;
-		std::list<void*> _listItemData;
 
 		Components _cpt;
 		Cpt::DeleteThis _cptDeleteThis;
@@ -247,19 +249,7 @@ namespace dl::UI
 		{
 			return (size_t)((_scroll + 1.0_f) / _locItem.GetDy());
 		}
-		void _limit_scroll()
-		{
-			if (_scroll < 0)
-				_scroll = 0;
-			if (_vecItemData.size() <= _num)
-				_scroll = 0;
-			else
-			{
-				Float max = (_vecItemData.size() - _num) * _locItem.GetDy();
-				if (_scroll > max)
-					_scroll = max;
-			}
-		}
+		void _limit_scroll();
 		void _refresh_scroll()
 		{
 			//_coorItem->SetPosition({ 0, -_scroll });
@@ -278,44 +268,8 @@ namespace dl::UI
 				_allItem[i]->GetCoor()->SetPosition(_locItem.Get(i));
 			}
 		}
-		void _refresh_item()
-		{
-			auto& vec = _vecItemData;
-			size_t cur = _calc_scroll();
-			if (vec.size() <= _num)
-			{// 能完全绘制
-				assert(cur == 0);
-				auto iter = vec.begin();
-				size_t i = 0;
-				while (iter != vec.end())
-				{
-					_cbItem(_allItem[i], *iter);
-					++i;
-					++iter;
-				}
-				for (size_t i = vec.size(); i < _num; ++i)
-				{
-					_cbItem(_allItem[i], Value{});
-				}
-			}
-			else
-			{
-				if (cur + _num > vec.size())
-				{
-					assert(0);
-					cur = vec.size() - _num;
-				}
-				auto iter = vec.begin();
-				std::advance(iter, cur);
-				size_t i = 0;
-				while (i < _num)
-				{
-					_cbItem(_allItem[i], *iter);
-					++i;
-					++iter;
-				}
-			}
-		}
+		void _refresh_item();
+		void _refresh_select();
 	};
 }
 
