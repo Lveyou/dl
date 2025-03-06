@@ -65,8 +65,8 @@ namespace dl::UI
 					i_select = cur + i;
 				}
 			}
-			// 合法性处理（保证选中数量不超出设置）
-			if (i_select != -1)
+			// 合法性处理
+			if (i_select < _vecItemData.size())
 			{
 				_limit_select(i_select);
 				_refresh_select();

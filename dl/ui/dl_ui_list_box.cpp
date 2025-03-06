@@ -23,10 +23,12 @@ void ListBox::_init()
 	_panel = g_ui->CreatePanel();
 	_panel->SetAutoRun(false);
 	_panel->SetAutoCoor(false);
+	_panel->SetOrderMode(Panel::FORCE);
 	_coorItem->SetParent(_panel->GetCoor());
 	_item->SetAutoRun(false);// 不可见
 	_item->SetAutoCoor(false);
 	_item->GetCoor()->SetParent(_coorItem);
+	_item->SetOrderMode(Panel::FORCE);
 
 	SetOrder(Z_DEFAULT_UI);
 
@@ -45,12 +47,6 @@ void ListBox::_init()
 
 void ListBox::_limit_select(std::size_t i_select)
 {
-	if (i_select >= _vecItemData.size()) 
-	{
-		assert(0);
-		return;
-	}
-
 	if (_selectLimit == 0)
 	{// 不可选中
 		if (!_vecSelect.empty())

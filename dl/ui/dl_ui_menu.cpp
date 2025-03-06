@@ -11,6 +11,9 @@ namespace dl::UI
 		_panel->SetAutoRun(false);
 		_panel->SetAutoCoor(false);
 		_panel->Add(_bgMenu);
+
+
+		_panel->Add(_bgCombo);
 	}
 
 	void Menu::Refresh(const MenuData& data)

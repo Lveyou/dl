@@ -105,7 +105,6 @@ void Test()
 	base->txt->SetString("C++ drawing libaray");
 
 	base->spr_logo = g_factory->CreateSprite("vk_logo");
-	base->spr_logo->SetOrder(0.5f);
 
 	base->spr9 = Sprite9::Create("bg0");*/
 

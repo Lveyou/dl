@@ -66,7 +66,6 @@ UISprite::UISprite()
 	p._exAnchor = "center";
 	p._exScale = 0.25f;
 	_sprPanda->SetQuad(p);
-	_sprPanda->SetOrder(0.5f);
 	_sprPanda->CreateCoor();
 	_sprPanda->GetCoor()->SetParent(panel_menu->GetCoorRef());
 	_sprPanda->GetCoor()->SetPosition({ 233, 177 });
@@ -200,7 +199,6 @@ void UISprite::_add_test()
 
 		ball._spr = g_factory->CreateSprite(fmt::format("cat_girl.{}", Random::Integer(0, 106)));
 
-		ball._spr->SetOrder(0.5f);
 		ball._spr->CreateCoor();
 		ball._spr->GetCoor()->SetPosition(toPosition(g_system->GetWindowSize() / 2u));
 		_vecBall.push_back(ball);

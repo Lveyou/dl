@@ -4,6 +4,17 @@
 
 UIMain::UIMain()
 {
+	{
+		gcSprite spr = g_factory->CreateSpriteDefault();
+		spr->SetColor(createColor(0x0f0f0fff), 0);
+		spr->SetColor(createColor(0x000000ff), 1);
+		spr->SetColor(createColor(0x0f0f0fff), 2);
+		spr->SetColor(createColor(0x2f2f2fff), 3);
+		UI::Sprite* ui_spr = UI::Sprite::Create(
+			spr, UI::Sprite::AutoSize::WINDOW, UI::Sprite::FillMode::STRETCH);
+		GetPanelRoot()->Add(ui_spr);
+	}
+
 	_panel = CreatePanel("root");
 	_panel->SetAutoRun(false);
 	_panel->SetPosScale({ 0.5f, 0.1f });
@@ -51,7 +62,6 @@ UIMain::UIMain()
 
 	/*g_as->ExcuteFunction("mod管理器", "UI::Panel@ initUI(string)", 
 		_panelMod, std::string{ "dddddddddd" });*/
-
 	int x = 3;
 }
 

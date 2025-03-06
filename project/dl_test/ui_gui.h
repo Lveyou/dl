@@ -217,6 +217,7 @@ public:
 		delete _tree;
 		delete _edt;
 		delete _lbx;
+		delete _lbxMain;
 		delete _coor;
 	}
 private:

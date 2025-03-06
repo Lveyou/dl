@@ -28,7 +28,6 @@ void EditBox::_init(gcText txt)
 	_sprCursor->AddCoor()->SetParent(_panel->GetCoor());
 
 		
-	SetOrder(Z_DEFAULT_UI);
 }
 
 void EditBox::SetFocus(bool focus)

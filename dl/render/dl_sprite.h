@@ -21,9 +21,12 @@
 
 namespace dl
 {
-
-constexpr float Z_DEFAULT = 0.0f;
-constexpr float Z_DEFAULT_UI = Math::OffsetOrder(Z_DEFAULT);
+// 基础绘图优先显示
+constexpr float Z_DEFAULT = 0.0f;		
+// ui单独使用优先显示
+constexpr float Z_DEFAULT_UI = Math::OffsetOrder(Z_DEFAULT);	
+// ui系统使用最后显示
+constexpr float Z_DEFAULT_PANEL = Math::OffsetOrder(Z_DEFAULT_UI);
 
 constexpr Float LENGTH_NORMAL = 32.0f;
 constexpr Position POS_ZERO = { 0 ,0 };

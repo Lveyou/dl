@@ -353,12 +353,47 @@ void Panel::OnChangeElementData(Components* cpt)
 
 void Panel::_refresh_order()
 {
+	switch (_orderMode)
+	{
+	case Panel::AUTO:
+	{
+		auto node_parent = _node->GetParent();
+		if (node_parent)
+		{
+			Panel* parent = node_parent->GetValue();
+			size_t i = parent->GetChildIndex(this);
+			_order = Math::OffsetOrder(parent->_order, 0, -(int)i - 1);
+		}
+	}
+		break;
+	case Panel::CUSTOM:
+	{
+		auto node_parent = _node->GetParent();
+		if (node_parent)
+		{
+			Panel* parent = node_parent->GetValue();
+			size_t i = parent->GetChildIndex(this);
+			_order = Math::OffsetOrder(parent->_order, 0, _orderInParent);
+		}
+	}
+		break;
+	case Panel::FORCE:
+	default:
+		break;
+	}
+	// 更新元素
 	for (Components*& cpt : _allEle)
 	{
 		if (auto comp = cpt->Cast<Cpt::SetOrder>())
 		{
 			comp->Call(Math::OffsetOrder(_order, 0, 0, -1));
 		}
+	}
+	// 更新子节点
+	for (auto& iter : _node->GetChild())
+	{
+		Panel* child = iter->GetValue();
+		child->_refresh_order();
 	}
 }
 

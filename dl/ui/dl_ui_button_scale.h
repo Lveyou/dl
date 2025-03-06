@@ -54,6 +54,7 @@ private:
 		_panel->SetAutoRun(false);
 		_panel->SetAutoCoor(false);
 		_update_coor();
+		_panel->SetOrderMode(Panel::FORCE);
 	}
 	void _update_coor()
 	{

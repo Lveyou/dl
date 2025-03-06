@@ -76,9 +76,9 @@ public:
 			parent = _panelRoot;
 
 		Panel* p = new Panel;
-		p->_order = Math::OffsetOrder(parent->_order, 0, -1);
 		p->_node = _allPanel.Add(p, parent);
 		p->_coor->SetParent(parent->_coor);
+		p->_refresh_order();
 		return p;
 	}
 	Panel* CreatePanel()
@@ -122,6 +122,7 @@ public:
 	{
 		_allPanel.SetParent(panel->_node, parent->_node);
 		panel->_coor->SetParent(parent->_coor);
+		panel->_refresh_order();
 	}
 	Panel* GetPanelRoot()
 	{

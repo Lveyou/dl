@@ -68,6 +68,12 @@ public:
 		E_ELEMENT = 1 << 1,	//!< 子元素
 		E_CHILD = 1 << 2,	//!< 子面板
 	};
+	enum OrderMode
+	{
+		AUTO,		//!< 自动设置
+		CUSTOM,		//!< 手动设置
+		FORCE,		//!< 强行设置全局
+	};
 
 	/**
 	* @brief 添加一个Element
@@ -162,13 +168,39 @@ public:
 	*/
 	void SetAutoRender(bool auto_render) { _bAutoRender = auto_render; }
 	/**
+	* @brief 设置order模式
+	* @note 
+	*/
+	void SetOrderMode(OrderMode mode)
+	{
+		_orderMode = mode;
+		_refresh_order();
+	}
+	/**
 	* @brief 设置order
-	* @note 创建panel会自动设置，也可以手动指定
+	* @note OrderMode::FORCE 才能设置
 	*/
 	void SetOrder(float order)
 	{
-		_order = order;
-		_refresh_order();
+		assert(_orderMode == OrderMode::FORCE);
+		if (_orderMode == OrderMode::FORCE)
+		{
+			_order = order;
+			_refresh_order();
+		}
+	}
+	/**
+	* @brief 设置order
+	* @note OrderMode::CUSTOM 才能设置
+	*/
+	void SetOrderInParent(int order_parent)
+	{
+		assert(_orderMode == OrderMode::CUSTOM);
+		if (_orderMode == OrderMode::CUSTOM)
+		{
+			_orderInParent = order_parent;
+			_refresh_order();
+		}
 	}
 	/**
 	* @brief 设置名字
@@ -275,6 +307,21 @@ public:
 		}
 		return ret;
 	}
+	/**
+	* @brief 返回子panel下标
+	*/
+	size_t GetChildIndex(Panel* child)
+	{
+		size_t i = 0;
+		for (auto& iter : _node->GetChild())
+		{
+			if (iter->GetValue() == child)
+				return i;
+			++i;
+		}
+		return -1;
+	}
+	
 	/**
 	* @brief 返回子panel
 	*/
@@ -494,7 +541,9 @@ public:
 	void ExSetButtonSpriteString(std::string_view str, size_t n = 0);
 private:
 	Panel() :
-		_order{ Z_DEFAULT_UI },
+		_order{ Z_DEFAULT_PANEL },
+		_orderMode{ OrderMode::AUTO },
+		_orderInParent{ -1 },
 		_bAutoRun{ true },
 		_bAutoRender{ true },
 		_bNeedRefreshPos{ false },
@@ -532,7 +581,10 @@ private:
 	std::vector<Components*> _allEle;// 子元素
 
 	Coor* _coor;
+	// 全局偏移（受 order模式控制）
 	float _order;
+	OrderMode _orderMode;
+	int _orderInParent; 
 
 	bool _bAutoRun;// 自动运行（由父节点调用Update和Render）
 	bool _bAutoRender;// 如果调用了Update，则自动调用Render（由父节点）

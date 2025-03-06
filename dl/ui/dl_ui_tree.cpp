@@ -11,6 +11,7 @@ void Tree::_init()
 	_panel = g_ui->CreatePanel();
 	_panel->SetAutoRun(false);
 	_panel->SetAutoCoor(false);
+	_panel->SetOrderMode(Panel::FORCE);
 	_item->SetAutoRun(false);
 }
 

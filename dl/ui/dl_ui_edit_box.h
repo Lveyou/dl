@@ -45,8 +45,10 @@ public:
 	{
 		EditBox* ret = new EditBox;
 		ret->_panel = panel;
+		ret->_panel->SetOrderMode(Panel::FORCE);
 		ret->_init(txt);
 		ret->_refresh_txt();
+		ret->SetOrder(Z_DEFAULT_UI);
 		return ret;
 	}
 

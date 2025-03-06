@@ -357,6 +357,8 @@ void Manager::_reg_text(json& j, const std::string& name)
 	std::string anchor;
 	size_t id;
 	unsigned size;
+	unsigned size_o = 0;
+	unsigned size_s = 0;
 	std::string str;
 	std::optional<Color> opt_color;
 	std::optional<Color> opt_color_o;
@@ -375,21 +377,29 @@ void Manager::_reg_text(json& j, const std::string& name)
 	Json::DisableLog l;
 	Json::Get(j, "string", str);
 
-	//颜色
-	if (Json::Get(j, "color", color))
-		opt_color = g_factory->GetColor(color);
-	if (Json::Get(j, "color_o", color_o))
-		opt_color_o = g_factory->GetColor(color_o);
-	if (Json::Get(j, "color_s", color_s))
-		opt_color_s = g_factory->GetColor(color_s);
+	// 大小
+	Json::Get(j, "size_o", size_o);
+	Json::Get(j, "size_s", size_s);
 
-	//对齐
+	// 颜色
+	if (Json::Get(j, "color", color))
+		opt_color = g_factory->GetColorCheck(color);
+	if (Json::Get(j, "color_o", color_o))
+		opt_color_o = g_factory->GetColorCheck(color_o);
+	if (Json::Get(j, "color_s", color_s))
+		opt_color_s = g_factory->GetColorCheck(color_s);
+
+	// 对齐
 	if (Json::Get(j, "anchor", anchor))
 	{
 		hv = Align::Anchor2Direction(anchor);
 	}
 
 	gcText txt = g_factory->CreateText(id, size);
+
+	txt->SetOutline(size_o);
+	txt->SetShadow(size_s);
+
 	if (opt_color.has_value())
 		txt->SetColor(opt_color.value());
 	if (opt_color_o.has_value())

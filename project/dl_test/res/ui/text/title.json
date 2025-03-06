@@ -5,6 +5,7 @@
 	"size": 72,
 	"color": "red",
 	"string": "DNDTest",
-	"o_color": "blue",
+	"size_o": 2,
+	"color_o": "white",
 	"anchor": "center"
 }
