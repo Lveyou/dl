@@ -185,5 +185,3 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/project/dl_config/CMakeLists.txt)
     message("------------------解析dl_config-----------------------")
     add_subdirectory ("project/dl_config")
 endif()
-
-
