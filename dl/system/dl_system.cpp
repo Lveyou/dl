@@ -453,9 +453,7 @@ void System::SetFullScreen(FullScreenMode mode, const Size& size /*= {}*/)
 		}
 		else if (mode == FullScreenMode::FULL)
 		{
-			GLFWmonitor* monitor = glfwGetPrimaryMonitor();
-			glfwSetWindowMonitor(_imp->_window, monitor,
-				0, 0, (int)size[0], (int)size[1], GLFW_DONT_CARE);
+			glfwSetWindowSize(_imp->_window, (int)size[0], (int)size[1]);
 		}
 		else if (mode == FullScreenMode::FULL_WINDOW)
 		{
