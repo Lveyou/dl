@@ -128,7 +128,8 @@ void CallbackDrop(GLFWwindow* window, int count, const char** paths)
 
 System::System() :
 	_funcInit{ nullptr },
-	_funcRun{ nullptr }
+	_funcRun{ nullptr },
+	_fullScreenMode{ FullScreenMode::WINDOW }
 {
 	_imp = new SystemImp;
 }
@@ -142,8 +143,38 @@ void System::Start(const ParamWindow& param)
 {
 #if (DL_PLATFORM != DL_PLATFORM_ANDROID)
 	//------------------创建窗口------------------------
-	_imp->_window = glfwCreateWindow((int)param._size[0], (int)param._size[1],
-		param._strTitle.c_str(), nullptr, nullptr);
+	GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+	const GLFWvidmode* mode = glfwGetVideoMode(monitor);
+
+	_fullScreenMode = param._fullScreenMode;
+	_desktopSize = toSize(mode->width, mode->width);
+	switch (_fullScreenMode)
+	{
+	case dl::FullScreenMode::WINDOW:
+		_imp->_window = glfwCreateWindow((int)param._size[0], (int)param._size[1],
+			param._strTitle.c_str(), nullptr, nullptr);
+		break;
+	case dl::FullScreenMode::FULL:
+		_imp->_window = glfwCreateWindow((int)param._size[0], (int)param._size[1],
+			param._strTitle.c_str(), glfwGetPrimaryMonitor(), nullptr);
+		break;
+	case dl::FullScreenMode::FULL_WINDOW:
+	{
+		GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+		const GLFWvidmode* mode = glfwGetVideoMode(monitor);
+		glfwWindowHint(GLFW_RED_BITS, mode->redBits);
+		glfwWindowHint(GLFW_GREEN_BITS, mode->greenBits);
+		glfwWindowHint(GLFW_BLUE_BITS, mode->blueBits);
+		glfwWindowHint(GLFW_REFRESH_RATE, mode->refreshRate);
+
+		_imp->_window = glfwCreateWindow(mode->width, mode->height,
+			param._strTitle.c_str(), monitor, nullptr);
+	}
+		break;
+	default:
+		assert(0);
+		break;
+	}
 
 	if (!_imp->_window)
 	{
@@ -386,6 +417,77 @@ void System::ShowMessageBox(std::string_view title, std::string_view text)
 #else
 	assert(0);
 #endif
+}
+
+void System::SetFullScreen(FullScreenMode mode, const Size& size /*= {}*/)
+{
+	switch (_fullScreenMode)
+	{
+	case dl::FullScreenMode::WINDOW:
+		if (mode == FullScreenMode::WINDOW)
+		{
+			glfwSetWindowSize(_imp->_window, (int)size[0], (int)size[1]);
+			SetWindowCenter();
+		}
+		else if (mode == FullScreenMode::FULL)
+		{
+			glfwSetWindowMonitor(_imp->_window, glfwGetPrimaryMonitor(),
+				0, 0, (int)size[0], (int)size[1],
+				GLFW_DONT_CARE);
+		}
+		else if (mode == FullScreenMode::FULL_WINDOW)
+		{
+			GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+			const GLFWvidmode* mode = glfwGetVideoMode(monitor);
+			glfwSetWindowMonitor(_imp->_window, monitor, 0, 0, mode->width, mode->height, mode->refreshRate);
+		}
+		break;
+	case dl::FullScreenMode::FULL:
+		if (mode == FullScreenMode::WINDOW)
+		{
+			int w, h;
+			glfwGetWindowSize(_imp->_window, &w, &h);
+			glfwSetWindowMonitor(_imp->_window, nullptr,
+				0, 0, w, h, GLFW_DONT_CARE);
+			SetWindowCenter();
+		}
+		else if (mode == FullScreenMode::FULL)
+		{
+			GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+			glfwSetWindowMonitor(_imp->_window, monitor,
+				0, 0, (int)size[0], (int)size[1], GLFW_DONT_CARE);
+		}
+		else if (mode == FullScreenMode::FULL_WINDOW)
+		{
+			GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+			const GLFWvidmode* mode = glfwGetVideoMode(monitor);
+			// 使用显示器原始大小
+			glfwSetWindowMonitor(_imp->_window, monitor, 0, 0, (int)_desktopSize[0], (int)_desktopSize[1],
+				mode->refreshRate);
+		}
+		break;
+	case dl::FullScreenMode::FULL_WINDOW:
+		if (mode == FullScreenMode::WINDOW)
+		{
+			glfwSetWindowMonitor(_imp->_window, nullptr,
+				0, 0, (int)size[0], (int)size[1], GLFW_DONT_CARE);
+			SetWindowCenter();
+		}
+		else if (mode == FullScreenMode::FULL)
+		{
+			glfwSetWindowMonitor(_imp->_window, glfwGetPrimaryMonitor(),
+				0, 0, (int)size[0], (int)size[1], GLFW_DONT_CARE);
+		}
+		else if (mode == FullScreenMode::FULL_WINDOW)
+		{
+			
+		}
+		break;
+	default:
+		assert(0);
+		break;
+	}
+	_fullScreenMode = mode;
 }
 
 void System::_init_glfw()

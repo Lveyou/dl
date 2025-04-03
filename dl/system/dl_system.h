@@ -20,15 +20,24 @@
 
 namespace dl
 {
+//! 全屏模式
+enum class FullScreenMode
+{
+	WINDOW,
+	FULL,
+	FULL_WINDOW
+};
 
 struct ParamWindow
 {
 	std::string _strTitle;
 	Size _size;
+	FullScreenMode _fullScreenMode; //0.窗口 1.全屏 2.全屏窗口
 
 	ParamWindow() :
 		_strTitle{ "C++ drawing library" },
-		_size{ 800,600 }
+		_size{ 800,600 },
+		_fullScreenMode{ FullScreenMode::WINDOW }
 	{}
 };
 
@@ -149,6 +158,8 @@ public:
 	*/
 	void ShowMessageBox(std::string_view title, std::string_view text);
 
+	//! 设置全屏
+	void SetFullScreen(FullScreenMode mode, const Size& size = {});
 
 	//! 内部调用
 	void _add_drop_file(std::string_view str)
@@ -175,6 +186,8 @@ private:
 	void* _nativeWindow;
 
 	std::vector<std::string> _vecDropFile;
+	FullScreenMode _fullScreenMode;
+	Size _desktopSize;// 仅用于恢复全屏到窗口全屏使用
 
 	struct
 	{

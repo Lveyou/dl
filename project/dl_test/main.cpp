@@ -188,7 +188,12 @@ void Run()
 	{
 		g_ui->RenderDebug();
 	}
-
+	if (g_input->KeyUp(KeyCode::KEY1))
+		g_system->SetFullScreen(FullScreenMode::WINDOW, { 800, 600 });
+	else if (g_input->KeyUp(KeyCode::KEY2))
+		g_system->SetFullScreen(FullScreenMode::FULL, { 800, 600 });
+	else if (g_input->KeyUp(KeyCode::KEY3))
+		g_system->SetFullScreen(FullScreenMode::FULL_WINDOW);
 	//base->txt->Render();
 	/*base->spr->Render();
 	base->txt->Render();
@@ -232,6 +237,7 @@ int Main()
 	g_system->SetFuncRun(Run);
 	ParamWindow p;
 	p._size = { 1920, 1080 };
+	p._fullScreenMode = FullScreenMode::WINDOW;
 	g_system->Start(p);
 
 	Release();

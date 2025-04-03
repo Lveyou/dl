@@ -198,9 +198,11 @@ void UISprite::_add_test()
 		ball._v[1] = v * sin(direction);
 
 		ball._spr = g_factory->CreateSprite(fmt::format("cat_girl.{}", Random::Integer(0, 106)));
-
+		ball._spr->SetOrder(0.5f);
 		ball._spr->CreateCoor();
 		ball._spr->GetCoor()->SetPosition(toPosition(g_system->GetWindowSize() / 2u));
+		ball._spr->GetCoor()->SetRotate(Random::Float(0.0f, (float)Math::PI(2)));
+		ball._spr->GetCoor()->SetScale(Random::Float(0.5f, 2.0f));
 		_vecBall.push_back(ball);
 	}
 }

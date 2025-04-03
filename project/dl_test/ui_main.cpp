@@ -11,7 +11,9 @@ UIMain::UIMain()
 		spr->SetColor(createColor(0x0f0f0fff), 2);
 		spr->SetColor(createColor(0x2f2f2fff), 3);
 		UI::Sprite* ui_spr = UI::Sprite::Create(
-			spr, UI::Sprite::AutoSize::WINDOW, UI::Sprite::FillMode::STRETCH);
+			spr, UI::Sprite::AutoSize::PANEL, UI::Sprite::FillMode::STRETCH);
+		GetPanelRoot()->SetOrderMode(UI::Panel::FORCE);
+		GetPanelRoot()->SetOrder(0.9f);
 		GetPanelRoot()->Add(ui_spr);
 	}
 

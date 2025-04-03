@@ -28,6 +28,7 @@ namespace dl::UI
 			_panel->AddPanel(p);
 		}
 		_bgMenu->SetSize(_locMenu.GetSize());
+		_panel->RefreshOrder();
 	}
 
 }

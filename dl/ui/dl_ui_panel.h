@@ -202,6 +202,10 @@ public:
 			_refresh_order();
 		}
 	}
+	void RefreshOrder()
+	{
+		_refresh_order();
+	}
 	/**
 	* @brief 设置名字
 	*/
