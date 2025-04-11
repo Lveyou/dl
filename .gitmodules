@@ -16,3 +16,6 @@
 [submodule "project/hs"]
 	path = project/hs
 	url = https://gitee.com/lveyou/hs.git
+[submodule "project/ds"]
+	path = project/ds
+	url = https://gitee.com/lveyou/ds.git
