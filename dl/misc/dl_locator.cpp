@@ -21,7 +21,7 @@ dl::Position Locator::_get_direct(std::size_t i)
 		if (_sl._num == 0) 
 		{
 			_x = i + 1;
-			return { _x * _sl._dt[0], 0 };
+			return { i * _sl._dt[0], 0 };
 		}
 		else
 		{
@@ -35,7 +35,7 @@ dl::Position Locator::_get_direct(std::size_t i)
 		if (_sl._num == 0) 
 		{
 			_y = i + 1;
-			return { 0, _y * _sl._dt[1] };
+			return { 0, i * _sl._dt[1] };
 		}
 		else
 		{

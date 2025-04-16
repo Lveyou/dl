@@ -24,10 +24,10 @@ class Sprite9
 {
 public:
 	/**
-		* @brief 创建一个九图精灵
-		* @param[in] spr_name 精灵名字
-		*
-		* @note 传入合规范九宫格拆分分隔的精灵表
+	* @brief 创建一个九图精灵
+	* @param[in] spr_name 精灵名字
+	*
+	* @note 传入合规范九宫格拆分分隔的精灵表
 	*/
 	static Sprite9* Create(std::string_view spr_name)
 	{
@@ -49,7 +49,7 @@ public:
 	}
 
 	/**
-		* @brief 绘制
+	* @brief 绘制
 	*/
 	void Render()
 	{
@@ -58,7 +58,7 @@ public:
 	}
 
 	/**
-		* @brief 设置绘制顺序
+	* @brief 设置绘制顺序
 	*/
 	void SetOrder(float order)
 	{
@@ -75,7 +75,7 @@ public:
 	}
 
 	/**
-		* @brief 返回精灵，用于批量操作
+	* @brief 返回精灵，用于批量操作
 	*/
 	std::array<gcSprite, 9>& GetSpriteAll()
 	{
@@ -83,8 +83,8 @@ public:
 	}
 
 	/**
-		* @brief 设置大小
-		* @param[in] rect 矩形位置
+	* @brief 设置大小
+	* @param[in] rect 矩形位置
 	*/
 	void SetRect(const Rect& rect)
 	{
@@ -109,7 +109,7 @@ public:
 	}
 
 	/**
-		* @brief 返回设置的大小
+	* @brief 返回设置的大小
 	*/
 	Size GetSize()
 	{

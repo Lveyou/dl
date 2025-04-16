@@ -85,6 +85,7 @@ inline bool IsSupportFormat(std::string_view str, bool read)
 
 
 constexpr std::string_view REGEX_FORMAT = ".(jpg|png|tag|bmp|psd|gif|hdr|pic)$";
+constexpr std::string_view REGEX_FORMAT_JSON = ".(jpg|png|tag|bmp|psd|gif|hdr|pic|json)$";
 
 
 /**

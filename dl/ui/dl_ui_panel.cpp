@@ -402,7 +402,7 @@ dl::UI::ButtonSprite* Panel::ExGetButtonSprite()
 	auto* btn = GetElement<UI::Button>();
 	auto* ret = dynamic_cast<UI::ButtonSprite*>(btn);
 	if (!ret)
-		log_warn("获取第{}个元素失败！", 0);
+		log_warn("获取第{}个 ButtonSprite失败！", 0);
 	return ret;
 }
 
@@ -410,7 +410,7 @@ dl::UI::EditBox* Panel::ExGetEditBox(size_t n /*= 0*/)
 {
 	auto ret = GetElement<UI::EditBox>(n);
 	if (!ret)
-		log_warn("获取第{}个元素失败！", n);
+		log_warn("获取第{}个 EditBox失败！", n);
 	return ret;
 }
 
@@ -418,7 +418,7 @@ dl::UI::Text* Panel::ExGetText(size_t n /*= 0*/)
 {
 	auto ret = GetElement<UI::Text>(n);
 	if (!ret)
-		log_warn("获取第{}个元素失败！", n);
+		log_warn("获取第{}个 Text失败！", n);
 	return ret;
 }
 

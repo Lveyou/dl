@@ -8,12 +8,14 @@ namespace dl::UI
 	void Menu::_init()
 	{
 		_panel = g_ui->CreatePanel(); 
+		_panel->SetLocator(createLocatorNone());
 		_panel->SetAutoRun(false);
 		_panel->SetAutoCoor(false);
 		_panel->Add(_bgMenu);
 
-
-		_panel->Add(_bgCombo);
+		_panel->SetOrderMode(Panel::OrderMode::FORCE);
+		_panelMenu->SetAutoRun(false);
+		_panelBtn->SetAutoRun(false);
 	}
 
 	void Menu::Refresh(const MenuData& data)
@@ -25,6 +27,7 @@ namespace dl::UI
 			Panel* p = _panelMenu->Clone();
 			p->ExSetString(top.GetString());
 			p->SetPosPixel(_locMenu.Get(i++));
+			p->SetAutoRun(true);
 			_panel->AddPanel(p);
 		}
 		_bgMenu->SetSize(_locMenu.GetSize());

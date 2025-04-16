@@ -29,6 +29,10 @@ class MenuNode
 {
 	friend class Menu;
 public:
+	void SetString(std::string_view str)
+	{
+		_str = str;
+	}
 private:
 	MenuNodeType _type;
 	std::vector<MenuNode> _subNode;
@@ -44,6 +48,11 @@ class MenuGroup
 {
 	friend class Menu;
 public:
+	MenuNode& AddNode()
+	{
+		_allNode.push_back({});
+		return _allNode.back();
+	}
 private:
 	std::vector<MenuNode> _allNode;
 };
@@ -57,6 +66,11 @@ public:
 		_str = std::string{ str };
 	}
 	std::string GetString() const { return _str; }
+	MenuGroup& AddGroup()
+	{
+		_allGroup.push_back({});
+		return _allGroup.back();
+	}
 private:
 	std::string _str;
 	std::vector<MenuGroup> _allGroup;

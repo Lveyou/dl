@@ -141,6 +141,7 @@ public:
 	}
 	/**
 	* @brief 设置Locator
+	* @note Locator只影响元素，不影响子panel
 	*/
 	void SetLocator(const Locator& loc)
 	{
