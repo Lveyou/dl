@@ -439,7 +439,7 @@ public:
 	Size GetSize()
 	{
 		if (_bSizeAuto)
-			return _locator.GetSize();
+			return toSizeNeg2Zero(_locator.GetSize());
 		return _size;
 	}
 
@@ -534,16 +534,14 @@ public:
 	void OnChangeElementData(Components* cpt);
 
 	//----------------------------------辅助函数-----------------------------
-	//! 返回第1个按钮
-	UI::ButtonSprite* ExGetButtonSprite();
+	//! 返回第n个按钮
+	UI::ButtonSprite* ExGetButtonSprite(size_t n = 0, bool show_log = true);
 	//! 返回第n个列表框
-	UI::EditBox* ExGetEditBox(size_t n = 0);
+	UI::EditBox* ExGetEditBox(size_t n = 0, bool show_log = true);
 	//! 返回第n个text
-	UI::Text* ExGetText(size_t n = 0);
+	UI::Text* ExGetText(size_t n = 0, bool show_log = true);
 	//! 设置第n个text内容
 	void ExSetString(std::string_view str, size_t n = 0);
-
-	void ExSetButtonSpriteString(std::string_view str, size_t n = 0);
 private:
 	Panel() :
 		_order{ Z_DEFAULT_PANEL },

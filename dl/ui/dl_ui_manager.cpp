@@ -95,8 +95,8 @@ dl::UI::Text* Manager::CreateTextDefault()
 MsgBox* Manager::CreateMsgBoxDefault()
 {
 	Background* bg = CreateBackgroundDefault();
-	bg->SetExtra({ 32, 32 });
-	bg->SetOffset({ -16, -16 });
+	//bg->SetExtra({ 32, 32 });
+	//bg->SetOffset({ -16, -16 });
 	ButtonSprite* btn = CreateButtonSpriteDefault(ButtonStyle::NORMAL);
 	ButtonSprite* btn_close = CreateButtonSpriteDefault(ButtonStyle::CLOSE);
 
@@ -327,12 +327,12 @@ void Manager::_reg_background(json& j, const std::string& name)
 
 	if (bg)
 	{
-		Point extra;
+		/*Point extra;
 		if (Json::Get(j, "extra", extra))
 			bg->SetExtra(extra);
 		Point offset;
 		if (Json::Get(j, "offset", offset))
-			bg->SetOffset(offset);
+			bg->SetOffset(offset);*/
 
 		_allBackground[name] = bg;
 		log_msg("成功注册一个Background：{}", name);

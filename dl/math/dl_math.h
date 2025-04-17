@@ -644,10 +644,20 @@ void MergePathDirect(std::list<Point>& list_pos, F func_pass)
 * @note 空矩形也是有效的
 */
 template<typename T>
-constexpr bool IsValidRect(const std::array<T, 4>& rect)
+constexpr bool IsRectValid(const std::array<T, 4>& rect)
 {
 	return rect[0] <= rect[2]
 		&& rect[1] <= rect[3];
+}
+/**
+* @brief 判断 矩形 是否空
+* @param[in] rect 矩形
+*/
+template<typename T>
+constexpr bool IsRectEmpty(const std::array<T, 4>& rect)
+{
+	return rect[0] == rect[2]
+		&& rect[1] == rect[3];
 }
 
 /**
@@ -657,7 +667,7 @@ constexpr bool IsValidRect(const std::array<T, 4>& rect)
 template<typename T>
 constexpr bool IsRectInSize(const std::array<T, 4>& rect, const Size& size)
 {
-	if (!IsValidRect(rect))
+	if (!IsRectValid(rect))
 		return false;
 	return rect[0] >= 0
 		&& rect[1] >= 0

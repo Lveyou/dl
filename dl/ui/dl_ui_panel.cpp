@@ -397,44 +397,52 @@ void Panel::_refresh_order()
 	}
 }
 
-dl::UI::ButtonSprite* Panel::ExGetButtonSprite()
+dl::UI::ButtonSprite* Panel::ExGetButtonSprite(size_t n, bool show_log)
 {
-	auto* btn = GetElement<UI::Button>();
+	auto* btn = GetElement<UI::Button>(n);
 	auto* ret = dynamic_cast<UI::ButtonSprite*>(btn);
-	if (!ret)
-		log_warn("获取第{}个 ButtonSprite失败！", 0);
-	return ret;
+	if (ret)
+		return ret;
+	if (show_log)
+		log_warn("获取第{}个 ButtonSprite失败！", n);
+	return nullptr;
 }
 
-dl::UI::EditBox* Panel::ExGetEditBox(size_t n /*= 0*/)
+dl::UI::EditBox* Panel::ExGetEditBox(size_t n /*= 0*/, bool show_log)
 {
 	auto ret = GetElement<UI::EditBox>(n);
-	if (!ret)
+	if (ret)
+		return ret;
+	if (show_log)
 		log_warn("获取第{}个 EditBox失败！", n);
-	return ret;
+	return nullptr;
 }
 
-dl::UI::Text* Panel::ExGetText(size_t n /*= 0*/)
+dl::UI::Text* Panel::ExGetText(size_t n /*= 0*/, bool show_log)
 {
 	auto ret = GetElement<UI::Text>(n);
-	if (!ret)
+	if (ret)
+		return ret;
+	if (show_log)
 		log_warn("获取第{}个 Text失败！", n);
-	return ret;
+	return nullptr;
 }
 
 void Panel::ExSetString(std::string_view str, size_t n /*= 0*/)
 {
-	UI::Text* txt = ExGetText(n); 
+	auto txt = ExGetText(n, false); 
 	if (txt)
+	{
 		txt->SetString(str);
-}
-
-void Panel::ExSetButtonSpriteString(std::string_view str, size_t n /*= 0*/)
-{
-	auto btn = ExGetButtonSprite();
-	if (!btn)
 		return;
-	btn->SetString(str);
+	}
+	auto btn = ExGetButtonSprite(n, false);
+	if (btn)
+	{
+		btn->SetString(str);
+		return;
+	}
+	log_warn("设置 Panel第{}个 String失败！", n);
 }
 
 }

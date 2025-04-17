@@ -169,10 +169,7 @@ public:
 	}
 
 	//! 设置绘制顺序
-	void SetOrder(float order)
-	{
-		_panel->SetOrder(Math::OffsetOrder(order, 0, 0, -1));
-	}
+	void SetOrder(float order);
 
 
 	//! 设置大小
@@ -182,17 +179,25 @@ public:
 		_cptElemData._size = toPosition(size);
 	}
 
+	//! 设置menu背景偏移
+	void SetMenuBackgroundOffset(const Position& offset);
+	//! 设置menu背景大小
+	void SetMenuBackgroundSize(const Position& size);
+	//! 设置menu按钮偏移
+	void SetMenuButtonOffset(const Position& offset);
+
 	Coor* GetCoor() { return _panel->GetCoor(); }
 
 	Components* GetCpt() { return &_cpt; }
 
 
-	~Menu()
-	{
-	}
+	~Menu();
 private:
 	Menu() :
-		_cpt{ this }
+		_cpt{ this },
+		_offsetBg{},
+		_sizeBg{},
+		_offsetMenu{}
 	{
 		_init_cpt();
 	}
@@ -204,6 +209,11 @@ private:
 	Panel* _panelBtn;// 子项按钮模板
 	Locator _locMenu;
 	Locator _locButton;
+
+	Position _offsetBg;
+	Position _sizeBg;
+	Position _offsetMenu;
+
 
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;

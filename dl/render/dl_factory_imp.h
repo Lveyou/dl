@@ -36,22 +36,23 @@ public:
 		}
 		return iter->second;
 	}
-	//创建 模型蒙皮动画实例，没有返回nullptr
+	// 创建 模型蒙皮动画实例，没有返回nullptr
 	ModelAnimationInstance* _create_model_bone_animation(std::string_view name);
 
 	std::unordered_map<std::string, std::size_t> _mapName2Model;//模型名字 -> id
 	ModelCache _modelCache;//模型缓存信息
 
 	//---------------------------Sprite----------------------------
-	//{文件路径, meta} -> 多个{文件路径, index, rect, anchor}
+	// {文件路径, meta} -> 多个{文件路径, index, rect, anchor}
 	struct SheetNode
 	{
 		std::string _pathName;//图像路径
-		std::size_t _index;//在图像的编号（根据meta文件，自动拆分或手动指定的编号）
-		RectU _rect;//在图像的区域
-		Point _anchor;//锚点
+		std::size_t _index;	// 在图像的编号（根据meta文件，自动拆分或手动指定的编号）
+		RectU _rect;		// 在图像的区域
+		Position _anchor;	// 锚点
+		Color _color;	// 默认精灵颜色
 	};
-	//合并图集时生成 vector下标为所在纹理
+	// 合并图集时生成 vector下标为所在纹理
 	struct SheetNodeTarget
 	{
 		SheetNode _sheetNode;
@@ -63,7 +64,7 @@ public:
 		RectU _rect;//在大图区域
 		UV _uv[4];//计算出的uv
 		Color _color;//默认颜色
-		Point _anchor;//锚点
+		Position _anchor;//锚点
 		bool _bRightAngle;//是否顺时针旋转过（只影响uv）
 	};
 

@@ -90,7 +90,7 @@ constexpr std::string_view REGEX_FORMAT_JSON = ".(jpg|png|tag|bmp|psd|gif|hdr|pi
 
 /**
 * @brief 计算返回最小包围盒（去除边缘的全透明像素）
-* @param[in,out] rect 传入包围盒，返回缩小后的
+* @param[in,out] rect 传入包围盒，返回缩小后的，可能返回空矩形（全透明）
 */
 void CalcLeastRect(const Image* img, RectU& rect);
 

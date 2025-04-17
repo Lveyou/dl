@@ -138,7 +138,7 @@ public:
 	}
 
 	/**
-	* @brief 设置布局属性（单行而已）
+	* @brief 设置布局属性（多行内的单行）
 	*/
 	void SetLayoutAlign(Align::Direction dir_h)
 	{

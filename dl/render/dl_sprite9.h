@@ -10,6 +10,7 @@
 * @note		使用精灵表的[0, 8]下标
 * @note		9个精灵组成的无变形缩放
 * @note		0号精灵的左上角为0, 0，而不是4号精灵的左上角
+* @note		以第一个精灵锚点作为偏移
 */
 #pragma once
 
@@ -104,7 +105,8 @@ public:
 			int x = i % 3;
 			int y = i / 3;
 			_spr[i]->SetQuad(createQuad(toPosition(px[x], py[y]), toPosition(px[x + 1], py[y + 1]))
-				+ toPosition(Align::GetLT(rect)));
+				+ toPosition(Align::GetLT(rect))
+				- _anchor);
 		}
 	}
 
@@ -140,6 +142,7 @@ private:
 	void _create(std::string_view spr_name)
 	{
 		_coor = Coor::Create();
+		_anchor = g_factory->GetSpriteAnchor(g_factory->GetSpriteId(spr_name, 0));
 
 		for (int i = 0; i != 9; ++i)
 		{
@@ -161,5 +164,6 @@ private:
 	Size _size[2];//0号与8号的大小
 	Size _sizeMin;//最小大小
 	Size _sizePut;//当前大小
+	Position _anchor;
 };
 }

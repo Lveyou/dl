@@ -23,9 +23,9 @@ public:
 			UI::ListBox* lst = g_ui->CreateListBoxDefault(true);
 			lst->SetItemCallback([](UI::Panel* item, Value v) {
 				if (v)
-					item->ExSetButtonSpriteString(v.ToString());
+					item->ExSetString(v.ToString());
 				else
-					item->ExSetButtonSpriteString({});
+					item->ExSetString({});
 				});
 			_allSound = g_audio->GetAllSound();
 			lst->SetItemData(_allSound);

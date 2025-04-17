@@ -8,7 +8,7 @@
 * @date		22-10-11
 *
 * @note		可以为只有大小、精灵、9图精灵等
-* @todo		改为组件（不应该由自己响应窗口大小）
+* @todo		改为组件（不应该由自己响应窗口大小，也不应该是Panel的大小，只是单纯的指定大小）
 */
 #pragma once
 
@@ -37,152 +37,34 @@ public:
 		return ret;
 	}
 
-	Background* Clone()
-	{
-		Background* ret = new Background;
-		ret->_coor = _coor->Clone();
-		switch (_ui._type)
-		{
-		case Type::SPRITE:
-			ret->_ui._spr = g_factory->CloneSprite(_ui._spr);
-			ret->_ui._spr->SetCoor(ret->_coor);
-			break;
-		case Type::SPRITE9:
-			ret->_ui._spr9 = _ui._spr9->Clone();
-			ret->_ui._spr9->GetCoor()->SetParent(ret->_coor);
-			break;
-		default:
-			break;
-		}
-		ret->_ui._type = _ui._type;
-		ret->_extraSize = _extraSize;
-		ret->_offset = _offset;
-		return ret;
-	}
+	Background* Clone();
 
-	void Set(gcSprite spr)
-	{
-		Clear();
-		_ui._spr = spr;
-		_ui._type = Type::SPRITE;
+	void Set(gcSprite spr);
+	void Set(Sprite9* spr9);
 
-		_ui._spr->SetCoor(_coor);
-	}
-	void Set(Sprite9* spr9)
-	{
-		Clear();
-		_ui._spr9 = spr9;
-		_ui._type = Type::SPRITE9;
-
-		_ui._spr9->GetCoor()->SetParent(_coor);
-	}
-
-	void Clear()
-	{
-		switch (_ui._type)
-		{
-		case Type::SPRITE:
-			break;
-		case Type::SPRITE9:
-			delete _ui._spr9;
-			_ui._spr9 = nullptr;
-			break;
-		default:
-			break;
-		}
-		_ui._type = Type::NONE;
-	}
-
-	Size GetSize();
-
-	void SetSize(const Size& size);
+	void Clear();
 	/**
 	* @brief 设置偏移
 	*/
-	void SetOffset(const Point& offset)
-	{
-		_offset = offset;
-	}
-	Point GetOffset()
-	{
-		return _offset;
-	}
+	void SetOffset(const Position& offset);
+	Position GetOffset();
 	/**
-	* @brief 设置额外大小
-	* @note 一般来说还要设置偏移，以居中
+	* @brief 设置偏移
 	*/
-	void SetExtra(const Point& extra)
-	{
-		_extraSize = extra;
-	}
-	Point GetExtra()
-	{
-		return _extraSize;
-	}
-
-
+	void SetSize(const Position& size);
+	Position GetSize();
 	Coor* GetCoor()
 	{
 		return _coor;
 	}
 
-	bool IsPickup()
-	{
-		switch (_ui._type)
-		{
-		case Type::SPRITE:
-			return _ui._spr->IsPickup();
-		case Type::SPRITE9:
-			return _ui._spr9->IsPickup();
-		default:
-			return false;
-		}
-	}
+	bool IsPickup();
 
-	void Render()
-	{
-		switch (_ui._type)
-		{
-		case Type::SPRITE:
-			_ui._spr->Render();
-			break;
-		case Type::SPRITE9:
-			_ui._spr9->Render();
-			break;
-		default:
-			break;
-		}
-	}
+	void Render();
 
-	void SetOrder(float order)
-	{
-		switch (_ui._type)
-		{
-		case Type::SPRITE:
-			_ui._spr->SetOrder(order);
-			break;
-		case Type::SPRITE9:
-			_ui._spr9->SetOrder(order);
-			break;
-		default:
-			break;
-		}
-	}
+	void SetOrder(float order);
 
-	void SetUI(bool ui)
-	{
-		switch (_ui._type)
-		{
-		case Type::SPRITE:
-			_ui._spr->SetUI(ui);
-			break;
-		case Type::SPRITE9:
-			_ui._spr9->SetUI(ui);
-			break;
-		default:
-			break;
-		}
-	}
+	void SetUI(bool ui);
 
 	Components* GetCpt() { return &_cpt; }
 
@@ -194,7 +76,7 @@ public:
 private:
 	Background() :
 		_cpt{ this },
-		_extraSize{},
+		_size{},
 		_offset{}
 	{
 		_init_cpt();
@@ -235,8 +117,10 @@ private:
 		Sprite9* _spr9	= nullptr;
 	}_ui;
 
-	Point _extraSize;
-	Point _offset;
+	Position _size;
+	Position _offset;
+
+	void _refresh_size();
 };
 
 

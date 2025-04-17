@@ -77,7 +77,7 @@ public:
 	*/
 	Position Get(std::size_t i);
 
-	Size GetSize()
+	Position GetSize()
 	{
 		size_t x = _x;
 		size_t y = _y;
@@ -98,7 +98,7 @@ public:
 		default:
 			assert(0);
 		}
-		return toSizeNeg2Zero(toPosition(x, y) * _sl._dt);
+		return toPosition(x, y) * _sl._dt;
 	}
 
 	Mode GetMode() { return _sl._mode; }

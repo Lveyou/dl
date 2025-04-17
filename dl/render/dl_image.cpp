@@ -337,9 +337,9 @@ dl::Image* Extend(const Image* img, unsigned i, ExtendMode mode /*= ExtendMode::
 
 void BuildBorder(Image* img, unsigned i)
 {
-	if (Any::Less(img->GetSize(), i * 2 + 1))
+	if (Any::Less(img->GetSize(), i * 2))
 	{
-		log_err("图像大小过小，至少为 边界*2+1 大小：{}", to_string(img->GetSize()));
+		log_err("图像大小过小，至少为 边界*2 大小：{}", to_string(img->GetSize()));
 		return;
 	}
 

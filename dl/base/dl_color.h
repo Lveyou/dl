@@ -79,19 +79,6 @@ constexpr Color createColor(uint8_t R, uint8_t G, uint8_t B, uint8_t A)
 	return { R / 255.0f, G / 255.0f, B / 255.0f, A / 255.0f };
 }
 
-/**
-* @brief 创建颜色
-* @param[in] str 十六进制RGBA
-*/
-inline Color createColor(const std::string& str)
-{
-	return createColor((uint32_t)stoi(str, nullptr, 16));
-}
-	
-inline Color createColor(std::string_view str)
-{
-	return createColor(std::string{ str });
-}
 
 /**
 * @brief 限制颜色值 到[0, 1]
@@ -304,5 +291,23 @@ namespace ColorDef
 	constexpr Color AXIS_Z = { 0.03f, 0.10f, 0.79f, 1.0f };
 };
 
+/**
+* @brief 创建颜色
+* @param[in] str 十六进制RGBA
+* @retval 失败返回白色
+*/
+inline Color createColor(std::string_view str)
+{
+	try
+	{
+		uint32_t dw = stoi(std::string{ str }, nullptr, 16);
+		return createColor(dw);
+	}
+	catch (...)
+	{
+		int x = 3;
+	}
+	return ColorDef::WHITE;
+}
 
 }

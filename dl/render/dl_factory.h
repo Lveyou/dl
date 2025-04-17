@@ -175,7 +175,7 @@ public:
 	* @param[in] anchor 锚点
 	* @note 注意，此操作是非常慢的
 	*/
-	bool RegisterSprite(std::string_view name, Image* img, const Point& anchor = {});
+	bool RegisterSprite(std::string_view name, Image* img, const Position& anchor = {});
 	/**
 	* @brief 检测精灵是否存在
 	*/
@@ -200,6 +200,10 @@ public:
 		return CloneSprite(const_cast<gcSprite&>(spr));
 	}
 	/**
+	* @brief 返回精灵的id
+	*/
+	SpriteID GetSpriteId(std::string_view name, size_t index);
+	/**
 	* @brief 返回精灵的纹理大小
 	*/
 	Size GetSpriteTexSize(const SpriteID& spr_id);
@@ -212,8 +216,8 @@ public:
 	/**
 	* @brief 返回精灵的默认锚点
 	*/
-	Point GetSpriteAnchor(const SpriteID& spr_id);
-	Point GetSpriteAnchor(gcSprite& spr) { return GetSpriteAnchor(spr->GetID()); }
+	Position GetSpriteAnchor(const SpriteID& spr_id);
+	Position GetSpriteAnchor(gcSprite& spr) { return GetSpriteAnchor(spr->GetID()); }
 	/**
 	* @brief 返回精灵的默认颜色
 	*/

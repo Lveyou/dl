@@ -205,11 +205,10 @@ gcSprite Factory::CreateSprite(const SpriteID& spr_id)
 		std::swap(size[0], size[1]);
 
 	spr->_quad = createQuad(size, false)
-		- toPosition(spr_info->_anchor);//偏移锚点
+		- spr_info->_anchor;//偏移锚点
 	spr->_z = Z_DEFAULT;
 	for (int i = 0; i != 4; ++i)
 		spr->_uv[i] = spr_info->_uv[i];
-
 #ifndef NDEBUG
 	spr->_name = GetSpriteName(spr_id);
 #endif
@@ -217,28 +216,12 @@ gcSprite Factory::CreateSprite(const SpriteID& spr_id)
 }
 
 
-gcSprite Factory::CreateSprite(std::string_view name, std::size_t index /*= 0*/)
+gcSprite Factory::CreateSprite(std::string_view name, size_t index /*= 0*/)
 {
-	auto iter = _imp->_mapName2SpriteID.find(std::string{ name });
-	if (iter == _imp->_mapName2SpriteID.end())
-	{
-		log_err("SpriteSheet不存在：{}", name);
-		return g_factory->CreateSpriteDefault();
-	}
-
-	std::vector<SpriteID>& all_id = iter->second;
-
-	if (index >= all_id.size())
-	{
-		log_err("下标越界：{}，{}/{}，", name, index, all_id.size());
-		return g_factory->CreateSpriteDefault();
-	}
-
-	SpriteID& spr_id = all_id[index];
-	return CreateSprite(spr_id);
+	return CreateSprite(GetSpriteId(name, index));
 }
 
-bool Factory::RegisterSprite(std::string_view name, Image* img, const Point& anchor)
+bool Factory::RegisterSprite(std::string_view name, Image* img, const Position& anchor)
 {
 	if (!img)
 	{
@@ -335,6 +318,26 @@ gcSprite Factory::CloneSprite(gcSprite& spr)
 	return ret;
 }
 
+dl::SpriteID Factory::GetSpriteId(std::string_view name, size_t index)
+{
+	auto iter = _imp->_mapName2SpriteID.find(std::string{ name });
+	if (iter == _imp->_mapName2SpriteID.end())
+	{
+		log_err("SpriteSheet不存在：{}", name);
+		return _imp->_idSolid;
+	}
+
+	std::vector<SpriteID>& all_id = iter->second;
+
+	if (index >= all_id.size())
+	{
+		log_err("下标越界：{}，{}/{}，", name, index, all_id.size());
+		return _imp->_idSolid;
+	}
+
+	return all_id[index];
+}
+
 Size Factory::GetSpriteTexSize(const SpriteID &spr_id)
 {
     FactoryImp::SpriteInfo* spr_info = _imp->_get_sprite_info(spr_id);
@@ -363,7 +366,7 @@ std::string Factory::GetSpriteName(const SpriteID& spr_id)
 	return "error";
 }
 
-Point Factory::GetSpriteAnchor(const SpriteID& spr_id)
+Position Factory::GetSpriteAnchor(const SpriteID& spr_id)
 {
 	FactoryImp::SpriteInfo* spr_info = _imp->_get_sprite_info(spr_id);
 	if (!spr_info)
@@ -1006,7 +1009,7 @@ void Factory::_load_sprite()
 				}
 		}
 		Size wh = image->GetSize() / _paramSheet._split;//单图大小
-		Point anchor_pub = Align::Anchor2Point(wh, _paramSheet._anchor);//公用锚点
+		Position anchor_pub = Align::Anchor2Position(toPosition(wh), _paramSheet._anchor);//公用锚点
 
 		// 2.record
 		unsigned index = 0;
@@ -1017,25 +1020,26 @@ void Factory::_load_sprite()
 				FactoryImp::SheetNode img_rect;
 				img_rect._pathName = path_name;
 				img_rect._rect = createRectU(PointU{ x * wh[0], y * wh[1] }, wh);
-				img_rect._index = index;
+				img_rect._index = index; 
+				img_rect._anchor = anchor_pub;
+				img_rect._color = ColorDef::WHITE;
 
 				//如果自己有专门配置的锚点，则优先使用
 				auto iter = _paramSheet._allSprite.find(index);
-				if (iter == _paramSheet._allSprite.end())
-				{
-					img_rect._anchor = anchor_pub;
-				}
-				else
+				if (iter != _paramSheet._allSprite.end())
 				{
 					ParamSheet::Node& node = iter->second;
-					img_rect._anchor = Align::Anchor2Point(wh, node._anchor);
+					if(!node._anchor.empty())
+						img_rect._anchor = Align::Anchor2Position(toPosition(wh), node._anchor);
+					if(!node._color.empty())
+						img_rect._color = createColor(node._color);
 				}
 
 				PointU lt = Align::GetLT(img_rect._rect);
 				//去透明空白部分
 				Img::CalcLeastRect(image, img_rect._rect);
 				//更新锚点
-				img_rect._anchor -= toPoint(Align::GetLT(img_rect._rect) - lt);
+				img_rect._anchor -= toPosition(Align::GetLT(img_rect._rect) - lt);
 				//是否含有半透明颜色
 				bool is_have_translucent = Img::IsHaveTranslucent(image, img_rect._rect);
 				if (is_have_translucent)
@@ -1079,7 +1083,7 @@ void Factory::_load_sprite()
 	}
 	//记录id
 	_imp->_idTrans._tex = pack_id;
-	_imp->_idTrans._rect = 0;//all_snt.back().size()
+	_imp->_idTrans._rect = 0;
 	//直到全部添加
 	while (!list_sheet_node_trans.empty())
 	{
@@ -1176,7 +1180,7 @@ void Factory::_load_sprite()
 			info._rect = createRectU(snt._lt, Align::GetSize(snt._sheetNode._rect));
 			_imp->_rect_to_uv(info._rect, info._uv);
 			info._anchor = snt._sheetNode._anchor;
-			info._color = ColorDef::WHITE;
+			info._color = snt._sheetNode._color;
 
 			delete image;
 			++id_rect;
