@@ -8,7 +8,7 @@ namespace dl::UI
 	void Menu::_init()
 	{
 		_panel = g_ui->CreatePanel(); 
-		_panel->SetLocator(createLocatorNone());
+		_panel->SetLocator(createLocatorZero());
 		_panel->SetAutoRun(false);
 		_panel->SetAutoCoor(false);
 		_panel->Add(_bgMenu);

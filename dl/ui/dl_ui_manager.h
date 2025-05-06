@@ -277,6 +277,7 @@ public:
 	* @brief 绘制调试信息
 	*/
 	void RenderDebug();
+	void RenderDebugElementData(Coor* coor, const Cpt::ElementData& elem_data);
 
 	~Manager()
 	{

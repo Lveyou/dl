@@ -123,6 +123,7 @@ public:
 	virtual void SetOrder(float order) = 0;
 	virtual Position GetSize() = 0;
 	virtual Position GetAnchor() = 0;
+	virtual void RenderDebug() = 0;
 
 	void SetElementData(const Align::Direction2& hv)
 	{
@@ -193,6 +194,7 @@ private:
 	Cpt::IsDown _cptIsDown;
 	Cpt::IsSelect _cptIsOpen;
 	Cpt::SetSelect _cptSetOpen;
+	Cpt::RenderDebug _cptRenderDebug;
 	Cpt::ElementData _cptElemData;
 	Cpt::Clone _cptClone;
 
@@ -215,6 +217,7 @@ private:
 		_cptIsDown = std::bind(&Button::IsDown, this);
 		_cptIsOpen = std::bind(&Button::IsSelect, this);
 		_cptSetOpen = std::bind(&Button::SetSelect, this, std::placeholders::_1);
+		_cptRenderDebug = std::bind(&Button::RenderDebug, this);
 		_cptClone = std::bind(&Button::_clone, this);
 
 		_cpt.PushBack(&_cptDeleteThis);
@@ -227,6 +230,7 @@ private:
 		_cpt.PushBack(&_cptIsDown);
 		_cpt.PushBack(&_cptIsOpen);
 		_cpt.PushBack(&_cptSetOpen);
+		_cpt.PushBack(&_cptRenderDebug);
 		_cpt.PushBack(&_cptClone);
 
 		_cpt.PushBack(&_cptElemData);

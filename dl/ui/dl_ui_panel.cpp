@@ -25,26 +25,8 @@ void Panel::AddCpt(Components* cpt)
 	}
 
 	// 位置计算
-	bool is_loc_none = false;
 	Position pos = offset;
-	if (_locator.GetMode() == Locator::Mode::DIRECT)
-		pos += _locator.Get(_allEle.size());
-	else if (_locator.GetMode() == Locator::Mode::ADAPT)
-		pos += _locator.Get(toSizeNeg2Zero(size));
-	else if (_locator.GetMode() == Locator::Mode::NONE)
-	{
-		is_loc_none = true;
-	}
-	else
-		assert(0);
-
-	//元素是 spr
-	//if (Text* txt = cpt->Cast<Text>())
-	//{
-	//	txt->GetCoor()->SetParent(_coor);
-	//	txt->GetText()->_update_dirty_scale();
-	//	txt->GetText()->Refresh();
-	//}
+	_locator.ExGet(_allEle.size(), toSizeNeg2Zero(size), pos);
 
 	// 组件处理
 	for (AnyType& iter : cpt->GetVectorAny())
@@ -53,10 +35,8 @@ void Panel::AddCpt(Components* cpt)
 		{
 			Coor* coor = comp->Call();
 			coor->SetParent(_coor);
-
-			// 空定位器，允许用户手动设置位置
-			if(!is_loc_none)
-				coor->SetPosition(pos);
+			// 最终坐标为 自身ElementData对齐 + 定位器
+			coor->SetPosition(pos);
 		}
 		else if (auto comp = iter.Cast<Cpt::SetOrder>())
 		{
@@ -321,15 +301,9 @@ void Panel::OnChangeElementData(Components* cpt)
 	Position size = ele_data->GetSize();
 
 	// 位置计算
-	bool is_loc_none = false;
 	Position pos = offset;
-	if (_locator.GetMode() == Locator::Mode::DIRECT)
-		pos += _locator.Get(i);
-	else if (_locator.GetMode() == Locator::Mode::NONE)
-		is_loc_none = true;
-	else
-		assert(0);
-
+	_locator.ExGet(i, toSizeNeg2Zero(size), pos);
+	
 	// 组件处理
 	for (AnyType& iter : cpt->GetVectorAny())
 	{
@@ -337,16 +311,7 @@ void Panel::OnChangeElementData(Components* cpt)
 		{
 			Coor* coor = comp->Call();
 			coor->SetParent(_coor);
-			if (!is_loc_none)
-				coor->SetPosition(pos);
-			else
-				;
-
-
-			//if (_bDisableLocator)//禁用定位器，允许用户手动设置位置
-			//	coor->DtPosition(offset);
-			//else
-			//	coor->SetPosition(_locator.Get() + offset);
+			coor->SetPosition(pos);
 		}
 	}
 }

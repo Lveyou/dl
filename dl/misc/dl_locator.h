@@ -7,6 +7,7 @@
 * @author	lveyou
 * @date		22-10-06
 *
+* @note		默认值为不定位
 */
 #pragma once
 
@@ -25,7 +26,6 @@ public:
 	{
 		DIRECT, // 直接定位，按i计算偏移
 		ADAPT,	// 自适应，一个元素可能占多个位置
-		NONE,	// 不修改位置（Coor）
 	};
 	//! 创建参数
 	struct SL
@@ -37,8 +37,8 @@ public:
 		Mode _mode;
 		SL() :
 			_start{},
-			_dt{ 32, 0 },
-			_layout{ Layout::X },
+			_dt{ 0, 0 },
+			_layout{ Layout::ORIGIN },
 			_num{ 0 },
 			_mode{ Mode::DIRECT }
 		{}
@@ -77,6 +77,8 @@ public:
 	*/
 	Position Get(std::size_t i);
 
+	bool ExGet(size_t i, const Size& size, Position& pos);
+
 	Position GetSize()
 	{
 		size_t x = _x;
@@ -102,6 +104,7 @@ public:
 	}
 
 	Mode GetMode() { return _sl._mode; }
+	Layout GetLayout() { return _sl._layout; }
 
 	Float GetDx()
 	{
@@ -138,23 +141,28 @@ private:
 * @param[in] num 每行多少个
 * @param[in] dy y轴偏移
 */
-inline Locator createLocatorX(float dx, std::size_t num = 0, float dy = 32.0f)
+inline Locator createLocatorX(float dx, std::size_t num = 0, float dy = 32.0f,
+	Locator::Mode mode = Locator::Mode::DIRECT)
 {
 	Locator::SL sl;
 	sl._dt = { dx, dy };
 	sl._layout = Layout::X;
 	sl._num = num;
+	sl._mode = mode;
 	return sl;
 }
 
-inline Locator createLocatorY(float dy, std::size_t num = 0, float dx = 32.0f)
+inline Locator createLocatorY(float dy, std::size_t num = 0, float dx = 32.0f,
+	Locator::Mode mode = Locator::Mode::DIRECT)
 {
 	Locator::SL sl;
 	sl._dt = { dx, dy };
 	sl._layout = Layout::Y;
 	sl._num = num;
+	sl._mode = mode;
 	return sl;
 }
+//! 返回start位置
 inline Locator createLocatorZero()
 {
 	Locator::SL sl;
@@ -162,15 +170,6 @@ inline Locator createLocatorZero()
 	sl._layout = Layout::ORIGIN;
 	sl._num = 0;
 	sl._mode = Locator::Mode::DIRECT;
-	return sl;
-}
-inline Locator createLocatorNone()
-{
-	Locator::SL sl;
-	sl._dt = {};
-	sl._layout = Layout::ORIGIN;
-	sl._num = 0;
-	sl._mode = Locator::Mode::NONE;
 	return sl;
 }
 

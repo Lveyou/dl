@@ -13,6 +13,20 @@ dl::Position Locator::Get(std::size_t i)
 	return _get_direct(i);
 }
 
+bool Locator::ExGet(size_t i, const Size& size, Position& pos)
+{
+	if (GetLayout() == Layout::ORIGIN)
+		return false;
+
+	if (GetMode() == Locator::Mode::DIRECT)
+		pos += Get(i);
+	else if (GetMode() == Locator::Mode::ADAPT)
+		pos += Get(size);
+	else
+		assert(0);
+	return true;
+}
+
 dl::Position Locator::_get_direct(std::size_t i)
 {
 	assert(_sl._mode == Mode::DIRECT);

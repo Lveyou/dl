@@ -2,6 +2,7 @@
 
 #ifndef DL_DISABLE_RENDER
 #include "render/dl_factory.h"
+#include "render/dl_graphics.h"
 
 namespace dl::UI
 {
@@ -154,6 +155,25 @@ void ButtonSprite::AddTextDefault()
 	AddText(g_factory->CreateText(),
 		{ ColorDef::RED, ColorDef::RED, ColorDef::WHITE },
 		{ {}, {0, -1}, {0, 1} });
+}
+
+void ButtonSprite::RenderDebug()
+{
+	{
+		Position p0 = GetSpriteCurrent()->GetCoor()->GetPosition();
+		Position p1 = p0 + GetSpriteCurrent()->GetSize();
+		g_gfx->SetCoor(_coor);
+		g_gfx->SetColor(createColor(ColorDef::PURPLE, 1.0f));
+		g_gfx->Rectangle2D(p0, p1);
+	}
+	if (_txtData)
+	{
+		Position p0 = _txtData->_txt->GetCoor()->GetPosition();
+		Position p1 = p0 + _txtData->_txt->GetSize();
+		g_gfx->SetCoor(_coor);
+		g_gfx->SetColor(createColor(ColorDef::PURPLE, 1.0f));
+		g_gfx->Rectangle2D(p0, p1);
+	}
 }
 
 }

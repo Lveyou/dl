@@ -349,6 +349,7 @@ namespace Cpt
 	using SetSelect = Function<std::function<void(bool)>, str_uid("SetSelect")>;//!< 设置是否选择
 	using DeleteThis = Function<std::function<void()>, str_uid("DeleteThis")>;//!< 删除自身
 	using Clone = Function<std::function<Components* ()>, str_uid("Clone")>;//!< 克隆
+	using RenderDebug = Function<std::function<void()>, str_uid("RenderD")>;//!< 调试绘图
 
 	//! 语言本地化
 	class Lang
@@ -378,12 +379,12 @@ namespace Cpt
 		}
 
 		//! 自身大小
-		Position GetSize()
+		Position GetSize() const
 		{
 			return _size;
 		}
 		//! 锚点位置
-		Position GetAnchor()
+		Position GetAnchor() const
 		{
 			return _anchor;
 		}

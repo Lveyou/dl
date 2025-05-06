@@ -708,19 +708,11 @@ void Manager::_debug_render()
 			}
 			if (Cpt::ElementData* comp = cpts->Get<Cpt::ElementData>())
 			{
-				Position p0 = coor->GetPosition() - comp->GetAnchor();
-				Position p1 = p0 + comp->GetSize();
-				//if (coor && false)
-				//{// coor坐标就是元素坐标 包含了comp->GetOffset
-				//	p0 += coor->GetPosition();
-				//	p1 += coor->GetPosition();
-				//}
-				g_gfx->SetCoor(panel->_coor);
-				g_gfx->SetColor(createColor(ColorDef::PURPLE, 1.0f));
-				g_gfx->Rectangle2D(p0, p1);
-				/*g_gfx->Line2D(toLonger(p0), toLonger(p1));
-				std::swap(p0[0], p1[0]);
-				g_gfx->Line2D(toLonger(p0), toLonger(p1));*/
+				RenderDebugElementData(coor, *comp);
+			}
+			if (Cpt::RenderDebug* comp = cpts->Get<Cpt::RenderDebug>())
+			{
+				comp->Call();
 			}
 		}
 	}
@@ -788,6 +780,15 @@ void Manager::SetFocusEditBox(EditBox* edt, bool focus /*= true*/)
 			_edtFocus = nullptr;
 		}
 	}
+}
+
+void Manager::RenderDebugElementData(Coor* coor, const Cpt::ElementData& elem_data)
+{
+	Position p0 = coor->GetPosition() - elem_data.GetAnchor();
+	Position p1 = p0 + elem_data.GetSize();
+	g_gfx->SetCoor(coor->GetParent());
+	g_gfx->SetColor(createColor(ColorDef::PURPLE, 1.0f));
+	g_gfx->Rectangle2D(p0, p1);
 }
 
 }

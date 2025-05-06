@@ -76,6 +76,8 @@ public:
 	*/
 	void SetSpriteColor(Button::State state, const Color& color);
 
+	gcSprite GetSpriteCurrent() { return _spr[GetState()]; }
+
 	virtual bool IsPickup() override
 	{
 		return _spr[GetState()]->IsPickup();
@@ -91,6 +93,7 @@ public:
 	}
 	virtual Position GetSize() override { return _spr[GetState()]->GetSize(); }
 	virtual Position GetAnchor() override { return _spr[GetState()]->GetAnchor(); }
+	virtual void RenderDebug() override;
 
 	~ButtonSprite()
 	{

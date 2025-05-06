@@ -55,6 +55,7 @@ public:
 	}
 	virtual Position GetSize() override { return toPosition(_txt->GetSize()); }
 	virtual Position GetAnchor() override { return {}; }
+	virtual void RenderDebug() override {}
 
 	~ButtonTextColor()
 	{

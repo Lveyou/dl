@@ -43,6 +43,7 @@ public:
 	}
 	virtual Position GetSize() override { return toPosition(_panel->GetSize()); }
 	virtual Position GetAnchor() override { return {}; }
+	virtual void RenderDebug() override {}
 
 	~ButtonScale();
 private:
