@@ -131,6 +131,9 @@ UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
 	case ButtonStyle::LONG:
 		size = { _arrSizeType[SizeType::LONG], 20 };
 		break;
+	case ButtonStyle::SWITCH:
+		size = { _arrSizeType[SizeType::SMALL], _arrSizeType[SizeType::SMALL] };
+		break;
 	default:
 		assert(0);
 		break;
@@ -143,11 +146,27 @@ UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
 		mul_spr[i] = g_factory->CreateSpriteDefault();
 		mul_spr[i]->SetQuad(createQuad(size, false));
 	}
-	mul_spr[0]->SetColor(ColorDef::WHITE);
-	mul_spr[1]->SetColor(ColorDef::GREEN);
-	mul_spr[2]->SetColor(ColorDef::BLUE);
-	ButtonSprite* ret = ButtonSprite::Create(mul_spr);
-	ret->AddTextDefault();
+	//
+	
+	ButtonSprite* ret;
+
+	if (style == ButtonStyle::SWITCH)
+	{
+		mul_spr[0]->SetColor(ColorDef::RED);
+		mul_spr[1]->SetColor(ColorDef::BLUE);
+		mul_spr[2]->SetColor(ColorDef::GREEN);
+		ret = ButtonSprite::Create(mul_spr);
+		ret->SetMode(ButtonMode::SWITCH);
+		ret->AddText(g_factory->CreateTextDefault(), { ColorDef::BLACK }, { {100, 0} });
+	}
+	else
+	{
+		mul_spr[0]->SetColor(ColorDef::WHITE);
+		mul_spr[1]->SetColor(ColorDef::GREEN);
+		mul_spr[2]->SetColor(ColorDef::BLUE);
+		ret = ButtonSprite::Create(mul_spr);
+		ret->AddTextDefault();
+	}
 	return ret;
 }
 

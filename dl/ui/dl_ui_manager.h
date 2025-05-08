@@ -168,6 +168,7 @@ public:
 		LARGE,
 		LONG,
 		CLOSE,
+		SWITCH,
 	};
 
 	UI::Text* CreateTextDefault();

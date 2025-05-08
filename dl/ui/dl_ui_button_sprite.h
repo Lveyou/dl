@@ -49,7 +49,6 @@ public:
 		}
 		return _txtData->_txt->GetString();
 	}
-
 	/**
 	* @brief 添加文本属性
 	* @param[in] txt 文本
