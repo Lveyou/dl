@@ -23,13 +23,6 @@ namespace dl::Json
 
 	extern bool g_bJsonLog;
 
-	enum class Type
-	{
-		NONE,
-		STRING,
-		ARRAY,
-		OBJECT,
-	};
 /**
 * @brief 设置是否提示输出日志（请直接使用DisableLog来关闭后，自动恢复）
 */
@@ -73,24 +66,12 @@ bool Get(const json& j, const std::string& name, T& t)
 	}
 	catch (nlohmann::detail::exception& e)
 	{
-		if (g_bJsonLog)
-			log_err("json取值失败（{}）: {}", name, e.what());
+		// 存在但失败，必须报错
+		log_err("json取值失败（{}）: {}", name, e.what());
 	}
 	return false;
 }
 
-inline Type GetType(const json& j, const std::string& name)
-{
-	// todo
-	auto iter = j.find(name);
-	if (iter == j.end())
-		return Type::NONE;
-	if (iter->is_string())
-		return Type::STRING;
-	else if (iter->is_array())
-		return Type::ARRAY;
-	return Type::NONE;
-}
 /**
 * @brief dump
 */

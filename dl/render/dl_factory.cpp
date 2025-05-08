@@ -992,13 +992,8 @@ void Factory::_load_sprite()
 		{
 			json j = json::parse(ifs);
 			Json::DisableLog l;
-			Json::Get(j, "split", _paramSheet._split);//分割
-			if (Json::GetType(j, "anchor") != Json::Type::STRING)
-			{
-				log_err0(R"(精灵锚点类型为字符串，例如："8, 6" 或者 "center"、"lb")");
-			}
-			else
-				Json::Get(j, "anchor", _paramSheet._anchor);//锚点
+			Json::Get(j, "split", _paramSheet._split);// 分割
+			Json::Get(j, "anchor", _paramSheet._anchor);// 锚点
 
 			//子元素信息
 			for (unsigned y = 0; y < _paramSheet._split[1]; ++y)
@@ -1010,8 +1005,8 @@ void Factory::_load_sprite()
 					Json::Get(j, "sprite_" + to_string(index), j_spr);//独立信息
 					if (j_spr.empty())
 						continue;
-					Json::Get(j_spr, "anchor", _paramSheet._allSprite[index]._anchor);//锚点
-					Json::Get(j_spr, "color", _paramSheet._allSprite[index]._color);//颜色
+					Json::Get(j_spr, "anchor", _paramSheet._allSprite[index]._anchor);// 锚点
+					Json::Get(j_spr, "color", _paramSheet._allSprite[index]._color);// 颜色
 				}
 		}
 		Size wh = image->GetSize() / _paramSheet._split;//单图大小
