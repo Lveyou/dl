@@ -81,7 +81,7 @@ void EditBox::SetSingleLine(bool single_line)
 	}
 	else
 	{
-		_txt->SetMaxW(_panel->GetSize()[0]);
+		_txt->SetMaxW((unsigned)_panel->GetSize()[0]);
 	}
 }
 

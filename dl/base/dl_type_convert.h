@@ -12,6 +12,7 @@
 #pragma once
 
 #include <array>
+#include <vector>
 #include <initializer_list>
 #include <cassert>
 
@@ -227,5 +228,12 @@ constexpr std::array<T, N - M> toShorter(const std::array<T, N>& a)
 		ret[i] = a[i];
 	return ret;
 }
-
+//------------------------------------vector---------------------------------------
+template<typename T>
+constexpr std::vector<T> toVector(const T& a, size_t n)
+{
+	std::vector<T> ret;
+	ret.resize(n, a);
+	return ret;
+}
 }

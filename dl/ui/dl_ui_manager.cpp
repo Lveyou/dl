@@ -132,7 +132,7 @@ UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
 		size = { _arrSizeType[SizeType::LONG], 20 };
 		break;
 	case ButtonStyle::SWITCH:
-		size = { _arrSizeType[SizeType::SMALL], _arrSizeType[SizeType::SMALL] };
+		size = { 18, 18 };
 		break;
 	default:
 		assert(0);
@@ -157,7 +157,10 @@ UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
 		mul_spr[2]->SetColor(ColorDef::GREEN);
 		ret = ButtonSprite::Create(mul_spr);
 		ret->SetMode(ButtonMode::SWITCH);
-		ret->AddText(g_factory->CreateTextDefault(), { ColorDef::BLACK }, { {100, 0} });
+		ret->AddText(g_factory->CreateTextDefault(), 
+			toVector(ColorDef::BLACK, 5), 
+			toVector(Position{40, 0}, 5));
+		ret->SetTextAlign(Align::LC);
 	}
 	else
 	{
@@ -196,7 +199,7 @@ ListBox* Manager::CreateListBoxDefault(bool add_text)
 		if (add_text)
 			btn->AddTextDefault();
 		item->Add(btn);
-		item->SetSize(toSize(btn->GetSize()));
+		item->SetSize(btn->GetSize());
 	}
 	ListBox* ret = ListBox::Create(item, 10);
 	ret->SetItemLocator(createLocatorY(16.0f));
@@ -568,7 +571,7 @@ void Manager::_reg_list_box(json& j, std::string_view name)
 	Panel* item = CreatePanel();
 	item->SetLocator(createLocatorZero());
 	item->Add(btn);
-	item->SetSize(toSize(btn->GetSize()));
+	item->SetSize(btn->GetSize());
 
 	ListBox* list_box = ListBox::Create(item, num);
 	list_box->SetScrollK(scroll_k);
@@ -678,7 +681,7 @@ void Manager::_render()
 void Manager::_resize_panel_root()
 {
 	Size size = g_system->GetWindowSize();
-	_panelRoot->SetSize(toSizeNeg2Zero(toPosition(size) / _uiScale));
+	_panelRoot->SetSize(toPosition(size) / _uiScale);
 }
 
 void Manager::_refresh_standard_size()

@@ -92,7 +92,10 @@ public:
 	bool IsThrough();
 
 	bool IsRadio() { return _mode == Mode::RADIO; }
-
+	/**
+	* @brief 控件是选中状态
+	* @note 仅 switch、radio有效
+	*/
 	bool IsSelect() { return _bOpen; }
 
 	void SetSelect(bool open);
@@ -125,9 +128,10 @@ public:
 	virtual Position GetAnchor() = 0;
 	virtual void RenderDebug() = 0;
 
-	void SetElementData(const Align::Direction2& hv)
+	void SetElementData(const Align::Direction2& hv, const Position& pos = {})
 	{
 		_cptElemData._hv = hv;
+		_cptElemData._pos = pos;
 		_refresh_element_data();
 	}
 	void SetElementDataRunAble(bool able)

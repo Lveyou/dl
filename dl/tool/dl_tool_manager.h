@@ -26,12 +26,43 @@ public:
 
 	void Update()
 	{
-		_ruler->Update();
+		if (g_input->KeyDown(KeyCode::F11))
+		{
+			_panel->SetAutoRun(!_panel->IsAutoRun());
+		}
+		else if (_btnClose->IsClick())
+			_panel->SetAutoRun(false);
+
+		//
+		if (_panelSwt->IsSelectIndex(0))
+		{
+			if (_panelSwt->IsSelectIndex(2))
+				_ruler->Update();
+			if (_panelSwt->IsSelectIndex(4))
+				g_ui->SetHide(g_input->KeyState(KeyCode::F2));
+		}
+		//
+		if (_panelBtn->GetClickIndex() == 0)
+		{
+			g_factory->DeleteBinary(false, true, false);
+		}
 	}
 	void Render()
 	{
-		_debugInfo->Render();
-		_ruler->Render();
+		if (_panelSwt->IsSelectIndex(0))
+		{
+			if (_panelSwt->IsSelectIndex(1))
+				_debugInfo->Render();
+			if (_panelSwt->IsSelectIndex(2))
+				_ruler->Render();
+			if (_panelSwt->IsSelectIndex(3))
+			{
+				if (g_input->KeyState(KeyCode::F1))
+				{
+					g_ui->RenderDebug();
+				}
+			}
+		}
 	}
 	~Manager()
 	{
@@ -41,8 +72,12 @@ public:
 private:
 	UI::Panel* _panel;
 	UI::Panel* _panelSwt;
+	UI::Panel* _panelBtn;
 	Tool::DebugInfo* _debugInfo;
 	Tool::Ruler* _ruler;
+
+	Cpt::Drag _drag;
+	UI::Button* _btnClose;
 
 	void _init()
 	{
@@ -50,21 +85,46 @@ private:
 		_ruler = Tool::Ruler::Create();
 
 		_panel = g_ui->CreatePanel();
+		_panel->SetSize({ 800, 600 });
+		_panel->SetPosScale({ 0.5f, 0.5f });
+		_panel->SetAlign(Align::CC);
 		{
 			UI::Background* bg = g_ui->CreateBackgroundDefault();
-			bg->SetSize({ 400, 300 });
+			bg->SetSize({ 800, 600 });
+			_drag._bControlPanel = true;
+			bg->GetCpt()->PushBack(&_drag);
 			_panel->Add(bg);
+
+			auto btn = g_ui->CreateButtonSpriteDefault(UI::Manager::ButtonStyle::CLOSE);
+			btn->SetElementData(Align::RT, { 800, 0 });
+			_panel->Add(btn);
+			_btnClose = btn;
 		}
 		{
 			_panelSwt = g_ui->CreatePanel(_panel);
 			_panelSwt->SetLocator(createLocatorY(20));
+			_panelSwt->SetPosPixel({ 60, 54 });
 
-			auto arr = { "总开关", "显示帧率", "使用尺子" };
+			auto arr = { "总开关", "显示帧率", "使用尺子", "F1显示ui框架", "F2隐藏UI"};
 			for(auto& str : arr)
 			{
 				auto btn = g_ui->CreateButtonSpriteDefault(UI::Manager::ButtonStyle::SWITCH);
 				btn->SetString(str);
+				btn->SetSelect(true);
 				_panelSwt->Add(btn);
+			}
+		}
+		{
+			_panelBtn = g_ui->CreatePanel(_panel);
+			_panelBtn->SetLocator(createLocatorY(20));
+			_panelBtn->SetPosPixel({ 60 + 400, 54 });
+
+			auto arr = { "清除缓存" };
+			for (auto& str : arr)
+			{
+				auto btn = g_ui->CreateButtonSpriteDefault(UI::Manager::ButtonStyle::NORMAL);
+				btn->SetString(str);
+				_panelBtn->Add(btn);
 			}
 		}
 	}

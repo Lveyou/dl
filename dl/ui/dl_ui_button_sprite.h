@@ -59,6 +59,11 @@ public:
 	void AddTextDefault();
 
 	void SetString(std::string_view str);
+	void SetTextAlign(const Align::Direction2& hv)
+	{
+		if (_txtData)
+			_txtData->_hv = hv;
+	}
 
 	/**
 	* @brief 设置精灵quad

@@ -153,30 +153,12 @@ void Panel::Update()
 				continue;
 		}
 
-		Cpt::Update* comp = cpt->Get<Cpt::Update>();
-		if(!comp)
-			continue;
-		comp->Call();
+		
+		if (Cpt::Update* comp = cpt->Get<Cpt::Update>())
+			comp->Call();
 
-		//如果自己是radio且打开，则将其它radio变为非open
-		if (UI::Button* c = cpt->Cast<UI::Button>())
-		{
-			if (c->GetMode() == UI::Button::Mode::RADIO
-				&& c->IsSelect())
-			{
-				for (Components* cpt1 : _allEle)
-				{
-					if (cpt1 != cpt)
-					{
-						UI::Button* c1 = cpt1->Cast<UI::Button>();
-						if (c1 && c1->GetMode() == UI::Button::Mode::RADIO)
-						{
-							c1->SetSelect(false);
-						}
-					}
-				}
-			}
-		}
+		_update_cpt_drag(cpt);
+		_update_cpt_radio(cpt);
 	}
 	_update_child();
 }
@@ -193,10 +175,6 @@ void Panel::Render()
 	
 	// 这里包含自动调用、手动调用的情况，但自动调用后执行
 	_bRender = true;
-	/*if (_bg)
-		{
-			_bg->_spr->Render();
-		}*/
 
 	for (Components* cpt : _allEle)
 	{
@@ -213,10 +191,10 @@ void Panel::Render()
 	_render_child();
 }
 
-void Panel::_refresh_pos(const Size& size)
+void Panel::_refresh_pos(const Position& size)
 {
 	assert(_bAutoCoor);
-	_coor->SetPosition(_posPixel + _posScale * toPosition(size));
+	_coor->SetPosition(_posPixel + _posScale * size - Align::Size2Anchor(GetSize(), _align));
 
 	for (auto& iter : _node->GetChild())
 	{
@@ -265,7 +243,7 @@ void Panel::_refresh_size()
 		}
 		else
 		{
-			_size = g_system->GetWindowSize();
+			_size = toPosition(g_system->GetWindowSize());
 		}
 	}
 
@@ -408,6 +386,59 @@ void Panel::ExSetString(std::string_view str, size_t n /*= 0*/)
 		return;
 	}
 	log_warn("设置 Panel第{}个 String失败！", n);
+}
+
+void Panel::_update_cpt_drag(Components* cpt)
+{
+	// 拖拽组件处理
+	Cpt::Drag* drag = cpt->Get<Cpt::Drag>();
+	if (!drag)
+		return;
+	if (!drag->_bEnable)
+		return;
+	//
+	Cpt::IsPickup* cpt_pickup = cpt->Get<Cpt::IsPickup>();
+	if (!cpt_pickup)
+		return;
+	//
+	Coor* coor;
+	if (drag->_bControlPanel)
+		coor = _coor;
+	else
+	{
+		Cpt::GetCoor* get_coor = cpt->Get<Cpt::GetCoor>();
+		if (get_coor)
+			coor = get_coor->Call();
+	}
+	drag->Update(coor, cpt_pickup->Call());
+
+	if (drag->_bControlPanel)
+	{
+		_posPixel += drag->_posMove;
+	}
+}
+
+void Panel::_update_cpt_radio(Components* cpt)
+{
+	// 如果自己是radio且打开，则将其它radio变为非open
+	if (UI::Button* c = cpt->Cast<UI::Button>())
+	{
+		if (c->GetMode() == UI::Button::Mode::RADIO
+			&& c->IsSelect())
+		{
+			for (Components* cpt1 : _allEle)
+			{
+				if (cpt1 != cpt)
+				{
+					UI::Button* c1 = cpt1->Cast<UI::Button>();
+					if (c1 && c1->GetMode() == UI::Button::Mode::RADIO)
+					{
+						c1->SetSelect(false);
+					}
+				}
+			}
+		}
+	}
 }
 
 }

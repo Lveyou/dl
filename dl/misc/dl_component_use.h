@@ -11,6 +11,7 @@
 */
 #pragma once
 
+#include "base/dl_type_def.h"
 #include "misc/dl_component.h"
 
 namespace dl
@@ -47,6 +48,7 @@ namespace Cpt
 		ElementData() :
 			_size{},
 			_anchor{},
+			_pos{},
 			_hv{ Align::LT },
 			_orderOffset{ 0 },
 			_bRunAble{true},
@@ -56,7 +58,7 @@ namespace Cpt
 		//! 位置偏移（实际coor位置）
 		Position GetOffset()
 		{
-			return -(Align::Size2Anchor(_size, _hv) + _anchor);
+			return _pos - (Align::Size2Anchor(_size, _hv) + _anchor);
 		}
 
 		//! 自身大小
@@ -77,12 +79,38 @@ namespace Cpt
 	public:
 		Position _size;
 		Position _anchor;
+		Position _pos;		// 额外偏移
 		Align::Direction2 _hv;
 		int _orderOffset;
 
 		bool _bRunAble;		// 可运行
 		bool _bUpdateAble;	// 可更新
 		bool _bRenderAble;	// 可绘制
+	};
+
+	//! 拖拽组件
+	class Drag
+	{
+	public:
+		bool _bEnable;
+		bool _bControlPanel;// 独立使用时无效
+		RectF _areaPickup;	// 拾取范围
+		RectF _areaRange;	// 拖拽范围
+
+		Drag() :
+			_bEnable{ true },
+			_bControlPanel{ false },
+			_areaPickup{},
+			_areaRange{},
+			_state{ 0 },
+			_posClick{}
+		{}
+		//! 可独立使用
+		void Update(Coor* coor, bool is_pickup);
+	public:
+		int _state; // 0.未点击 1.拖拽中
+		Position _posClick; // 拖拽点击位置
+		Position _posMove;
 	};
 }
 

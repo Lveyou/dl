@@ -114,7 +114,7 @@ public:
 			return;
 		}
 		_posPixel = pos_pixel;
-		_coor->SetPosition(_posPixel);
+		_coor->SetPosition(_posPixel - Align::Size2Anchor(GetSize(), _align));
 	}
 	void DtPosPixel(const Position& dt)
 	{
@@ -137,6 +137,14 @@ public:
 			return;
 		}
 		_posScale = pos_scale;
+		_bNeedRefreshPos = true;
+	}
+	/**
+	* @brief 设置 在父节点的对齐
+	*/
+	void SetAlign(const Align::Direction2& hv)
+	{
+		_align = hv;
 		_bNeedRefreshPos = true;
 	}
 	/**
@@ -414,10 +422,10 @@ public:
 	}
 
 	/**
-	* @brief index元素是否open状态
+	* @brief index元素是否选中状态
 	* @retval 失败返回false，并输出日志
 	*/
-	bool IsIndexOpen(size_t index)
+	bool IsSelectIndex(size_t index)
 	{
 		if (index >= _allEle.size())
 		{
@@ -436,10 +444,10 @@ public:
 	/**
 	* @brief 返回大小
 	*/
-	Size GetSize()
+	Position GetSize()
 	{
 		if (_bSizeAuto)
-			return toSizeNeg2Zero(_locator.GetSize());
+			return _locator.GetSize();
 		return _size;
 	}
 
@@ -512,7 +520,7 @@ public:
 	}
 
 	// 指定大小
-	void SetSize(const Size& size)
+	void SetSize(const Position& size)
 	{
 		_size = size;
 		_bSizeAuto = false;
@@ -533,6 +541,7 @@ public:
 
 	void OnChangeElementData(Components* cpt);
 
+	bool IsAutoRun() { return _bAutoRun; }
 	//----------------------------------辅助函数-----------------------------
 	//! 返回第n个按钮
 	UI::ButtonSprite* ExGetButtonSprite(size_t n = 0, bool show_log = true);
@@ -556,6 +565,7 @@ private:
 		_bUpdate{ false },
 		_bRender{ false },
 		_pickupMode{ E_SIZE },
+		_align{ Align::LT },
 		_posPixel{},
 		_posScale{},
 		_size{},
@@ -603,16 +613,14 @@ private:
 	NTree<Panel*>::Node* _node;
 
 	//location
+	Align::Direction2 _align; // 在父节点的对齐
 	Position _posPixel;
 	Position _posScale;
 
 	//locator
 	Locator _locator;
 
-	//背景（修改为组件）panel添加默认指针缓存组件
-	//Background* _bg;
-
-	Size _size;		// 指定大小
+	Position _size;		// 指定大小
 	bool _bSizeFull;// 与父节点同大小
 	bool _bSizeAuto; // 自动大小
 
@@ -622,7 +630,7 @@ private:
 	}
 
 	//! 更据父节点大小更新自己位置，并调用子元素更新
-	void _refresh_pos(const Size& size);
+	void _refresh_pos(const Position& size);
 
 	//! 更新大小
 	void _refresh_size();
@@ -631,6 +639,9 @@ private:
 
 	void _update_child();
 	void _render_child();
+
+	void _update_cpt_drag(Components* cpt);
+	void _update_cpt_radio(Components* cpt);
 };
 
 }

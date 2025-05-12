@@ -173,10 +173,10 @@ public:
 
 
 	//! 设置大小
-	void SetSize(const Size& size)
+	void SetSize(const Position& size)
 	{
 		_panel->SetSize(size);
-		_cptElemData._size = toPosition(size);
+		_cptElemData._size = size;
 	}
 
 	//! 设置menu背景偏移

@@ -258,7 +258,7 @@ namespace dl::UI
 		void _refresh_size()
 		{
 			// 计算size
-			_panel->SetSize(toSize(_item->GetSize()[0], std::abs(_locItem.GetDy() * _num)));
+			_panel->SetSize(toPosition(_item->GetSize()[0], std::abs(_locItem.GetDy() * _num)));
 		}
 
 		void _refresh_item_pos()
