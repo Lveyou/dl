@@ -12,7 +12,7 @@
 #pragma once
 
 #ifndef DL_DISABLE_RENDER
-#include "misc/dl_component.h"
+#include "misc/dl_component_use.h"
 #include "misc/dl_timer.h"
 #include "ui/dl_ui_background.h"
 #include "ui/dl_ui_panel.h"

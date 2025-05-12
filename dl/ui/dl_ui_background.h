@@ -15,7 +15,7 @@
 #ifndef DL_DISABLE_RENDER
 #include "render/dl_sprite.h"
 #include "render/dl_sprite9.h"
-#include "misc/dl_component.h"
+#include "misc/dl_component_use.h"
 
 namespace dl::UI
 {
