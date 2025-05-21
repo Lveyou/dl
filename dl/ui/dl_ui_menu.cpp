@@ -18,6 +18,7 @@ namespace dl::UI
 		_panelMenu->SetAutoRun(false);
 		_panelMenu->SetOrderMode(Panel::CUSTOM);
 		_panelMenu->SetOrderInParent(-2);
+		_panelMenu->SetPickupMode(Panel::E_ELEMENT);
 		_panelBtn->SetAutoRun(false);
 		_panelBtn->SetOrderMode(Panel::CUSTOM);
 		_panelBtn->SetOrderInParent(-4);
@@ -81,6 +82,26 @@ namespace dl::UI
 		else
 		{
 			_bgMenu->SetSize(_sizeBg);
+		}
+	}
+
+	void Menu::Update()
+	{
+		// 菜单栏分为点击前、点击后
+		_panel->Update();
+
+		UI::Panel* panel_select = _panel->GetChildSelect();
+		if (panel_select)
+		{
+			UI::Panel* panel_pickup = _panel->GetChildPickup();
+			if (panel_pickup && panel_pickup != panel_select)
+			{
+				panel_pickup->SetSelectAll(true);
+				panel_select->SetSelectAll(false);
+			}
+			_bgCombo->SetOffset(panel_select->GetPosition());
+			_bgCombo->SetSize({ 400,400 });
+			_bgCombo->Render();
 		}
 	}
 

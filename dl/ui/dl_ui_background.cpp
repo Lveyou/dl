@@ -1,6 +1,8 @@
 #include "dl_ui_background.h"
 
+
 #ifndef DL_DISABLE_RENDER
+#include "render/dl_graphics.h"
 namespace dl::UI
 {
 	void Background::_refresh_size()
@@ -153,6 +155,17 @@ namespace dl::UI
 	Position Background::GetSize()
 	{
 		return _size;
+	}
+
+	void Background::RenderDebug()
+	{
+		{
+			Position p0 = _offset;
+			Position p1 = p0 + GetSize();
+			g_gfx->SetCoor(_coor);
+			g_gfx->SetColor(createColor(ColorDef::PURPLE, 1.0f));
+			g_gfx->Rectangle2D(p0, p1);
+		}
 	}
 
 }

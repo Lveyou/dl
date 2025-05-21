@@ -163,6 +163,26 @@ void Panel::Update()
 	_update_child();
 }
 
+void Panel::UpdateRadio()
+{
+	// todo
+	for (auto& iter : _node->GetChild())
+	{
+		Panel* child = iter->GetValue();
+		if (child->GetSelect())
+		{
+			for (auto& iter1 : _node->GetChild())
+			{
+				Panel* child1 = iter1->GetValue();
+				if (child != child1)
+				{
+					child1->SetSelectAll(false);
+				}
+			}
+		}
+	}
+}
+
 void Panel::Render()
 {
 	if (g_ui->IsHide())
@@ -439,6 +459,28 @@ void Panel::_update_cpt_radio(Components* cpt)
 			}
 		}
 	}
+}
+
+dl::UI::Panel* Panel::GetChildSelect()
+{
+	for (auto& iter : _node->GetChild())
+	{
+		Panel* child = iter->GetValue();
+		if (child->GetSelect())
+			return child;
+	}
+	return nullptr;
+}
+
+dl::UI::Panel* Panel::GetChildPickup()
+{
+	for (auto& iter : _node->GetChild())
+	{
+		Panel* child = iter->GetValue();
+		if (child->IsPickup())
+			return child;
+	}
+	return nullptr;
 }
 
 }

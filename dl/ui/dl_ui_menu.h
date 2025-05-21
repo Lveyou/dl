@@ -122,10 +122,7 @@ public:
 	}
 	
 
-	void Update()
-	{
-		_panel->Update();
-	}
+	void Update();
 
 	void Render()
 	{

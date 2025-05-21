@@ -66,6 +66,8 @@ public:
 
 	void SetUI(bool ui);
 
+	void RenderDebug();
+
 	Components* GetCpt() { return &_cpt; }
 
 	~Background()
@@ -89,6 +91,7 @@ private:
 	Cpt::Render _cptRender;
 	Cpt::IsPickup _cptIsPickup;
 	Cpt::GetCoor _cptGetCoor;
+	Cpt::RenderDebug _cptRenderDebug;
 	Cpt::ElementData _cptElemData;
 
 	void _delete_this() { delete this; }
@@ -100,12 +103,14 @@ private:
 		_cptIsPickup = std::bind(&Background::IsPickup, this);
 		_cptRender = std::bind(&Background::Render, this);
 		_cptGetCoor = std::bind(&Background::GetCoor, this);
+		_cptRenderDebug = std::bind(&Background::RenderDebug, this);
 
 		_cpt.PushBack(&_cptDeleteThis);
 		_cpt.PushBack(&_cptSetOrder);
 		_cpt.PushBack(&_cptIsPickup);
 		_cpt.PushBack(&_cptRender);
 		_cpt.PushBack(&_cptGetCoor);
+		_cpt.PushBack(&_cptRenderDebug);
 
 		_cpt.PushBack(&_cptElemData);
 	}

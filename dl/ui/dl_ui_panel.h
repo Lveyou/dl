@@ -262,7 +262,11 @@ public:
 	*		可通过SetAutoRender关闭
 	*/
 	void Render();
-
+	/**
+	* @brief 执行逻辑Radio
+	* @node 手动调用，把子panel作为radio处理
+	*/
+	void UpdateRadio();
 	/**
 	* @brief 执行了Update
 	*/
@@ -348,6 +352,14 @@ public:
 		}
 		return vec[i]->GetValue();
 	}
+	/**
+	* @brief 返回被选中的子panel
+	*/
+	Panel* GetChildSelect();
+	/**
+	* @brief 返回光标悬停的子panel
+	*/
+	Panel* GetChildPickup();
 
 	//! 返回第一个满足条件的组件下标
 	template<typename T>
