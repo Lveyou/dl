@@ -483,6 +483,32 @@ dl::UI::Panel* Panel::GetChildPickup()
 	return nullptr;
 }
 
+RectF Panel::GetRect()
+{
+	RectF ret{};
+	for (Components* cpt : _allEle)
+	{
+		Cpt::ElementData* comp = cpt->Get<Cpt::ElementData>();
+		if (!comp)
+			continue;
+		RectF rect = comp->GetRect();
+		ret[0] = std::min(ret[0], rect[0]);
+		ret[1] = std::min(ret[1], rect[1]);
+		ret[2] = std::max(ret[2], rect[2]);
+		ret[3] = std::max(ret[3], rect[3]);
+	}
+	for (auto& iter : _node->GetChild())
+	{
+		Panel* child = iter->GetValue();
+		RectF rect = child->GetRect();
+		ret[0] = std::min(ret[0], rect[0]);
+		ret[1] = std::min(ret[1], rect[1]);
+		ret[2] = std::max(ret[2], rect[2]);
+		ret[3] = std::max(ret[3], rect[3]);
+	}
+	return ret;
+}
+
 }
 
 #endif

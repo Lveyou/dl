@@ -9,7 +9,7 @@ namespace dl::UI
 
 UI::ButtonSprite* ButtonSprite::Clone()
 {
-	//注意基类Control复制的正确性
+	// 注意基类Control复制的正确性
 	ButtonSprite* ret = new ButtonSprite(*this);
 	/*ret->_coor = Coor::Create(_coor->GetParent());
 	ret->_reset_cpt();*/

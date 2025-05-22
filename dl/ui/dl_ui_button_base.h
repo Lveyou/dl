@@ -44,24 +44,25 @@ public:
 	};
 
 	Button() :
-		_state(State::NORMAL),
-		_statePre(State::NORMAL),
-		_mode(Mode::BUTTON),
+		_state{ State::NORMAL },
+		_statePre{ State::NORMAL },
+		_mode{ Mode::BUTTON },
 		_bOpen{ false },
-		_bDisable(false),
-		_cpt{this}
+		_bDisable{false},
+		_cpt{ this }
 	{
 		_coor = Coor::Create();
 		_init_cpt();
 	}
 
-	//克隆使用
+	// 克隆使用，init_cpt不赋值值类的组件拷贝，需要手动处理
 	Button(const Button& b) :
-		_state(b._state),
-		_statePre(b._statePre),
-		_mode(b._mode),
+		_state{ b._state },
+		_statePre{ b._statePre },
+		_mode{ b._mode },
 		_bOpen{ b._bOpen },
-		_bDisable(b._bDisable),
+		_bDisable{ b._bDisable },
+		_cptElemData{ b._cptElemData },
 		_cpt{ this }
 	{
 		_coor = Coor::Create(const_cast<Button&>(b).GetCoor()->GetParent());

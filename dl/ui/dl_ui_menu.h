@@ -185,6 +185,8 @@ public:
 
 	Coor* GetCoor() { return _panel->GetCoor(); }
 
+	void RenderDebug();
+
 	Components* GetCpt() { return &_cpt; }
 
 
@@ -218,6 +220,7 @@ private:
 	Cpt::Update _cptUpdate;
 	Cpt::Render _cptRender;
 	Cpt::GetCoor _cptGetCoor;
+	Cpt::RenderDebug _cptRenderDebug;
 	Cpt::ElementData _cptElemData;
 
 	void _delete_this() { delete this; } 
@@ -229,12 +232,14 @@ private:
 		_cptUpdate = std::bind(&Menu::Update, this);
 		_cptRender = std::bind(&Menu::Render, this);
 		_cptGetCoor = std::bind(&Menu::GetCoor, this);
+		_cptRenderDebug = std::bind(&Menu::RenderDebug, this);
 
 		_cpt.PushBack(&_cptDeleteThis);
 		_cpt.PushBack(&_cptSetOrder);
 		_cpt.PushBack(&_cptUpdate);
 		_cpt.PushBack(&_cptRender);
-		_cpt.PushBack(&_cptGetCoor); 
+		_cpt.PushBack(&_cptGetCoor);
+		_cpt.PushBack(&_cptRenderDebug);
 		
 		_cpt.PushBack(&_cptElemData);
 	}

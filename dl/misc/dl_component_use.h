@@ -76,6 +76,11 @@ namespace Cpt
 		{
 			return _orderOffset;
 		}
+		//! 
+		RectF GetRect()
+		{
+			return createRectF(GetOffset(), GetSize());
+		}
 	public:
 		Position _size;
 		Position _anchor;

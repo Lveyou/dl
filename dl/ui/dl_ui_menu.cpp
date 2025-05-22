@@ -99,10 +99,18 @@ namespace dl::UI
 				panel_pickup->SetSelectAll(true);
 				panel_select->SetSelectAll(false);
 			}
-			_bgCombo->SetOffset(panel_select->GetPosition());
+			Position pos = panel_select->GetPosition();
+			pos += _offsetMenu;
+			pos[1] += panel_select->GetRect()[3];
+			_bgCombo->SetOffset(pos);
 			_bgCombo->SetSize({ 400,400 });
 			_bgCombo->Render();
 		}
+	}
+
+	void Menu::RenderDebug()
+	{
+		_bgCombo->RenderDebug();
 	}
 
 }

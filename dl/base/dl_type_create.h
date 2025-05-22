@@ -187,6 +187,16 @@ constexpr RectU createRectU(const PointU& lt, const Size& size)
 	return { lt[0], lt[1], lt[0] + size[0], lt[1] + size[1] };
 }
 
+//------------------------RectF----------------------
+/**
+* @brief 创建一个Rect，依据左上角和大小
+* @param[in] lt 左上角
+* @param[in] size 大小
+*/
+constexpr RectF createRectF(const Position& lt, const Position& size)
+{
+	return { lt[0], lt[1], lt[0] + size[0], lt[1] + size[1] };
+}
 
 
 }

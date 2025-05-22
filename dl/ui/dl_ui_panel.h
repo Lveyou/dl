@@ -462,6 +462,10 @@ public:
 			return _locator.GetSize();
 		return _size;
 	}
+	/**
+	* @brief 返回所有元素和子节点组成的包围盒
+	*/
+	RectF GetRect();
 
 	Position GetPosition()
 	{
