@@ -300,7 +300,7 @@ inline Color createColor(std::string_view str)
 {
 	try
 	{
-		uint32_t dw = stoi(std::string{ str }, nullptr, 16);
+		uint32_t dw = (uint32_t)std::stoul(std::string{ str }, nullptr, 16);
 		return createColor(dw);
 	}
 	catch (...)

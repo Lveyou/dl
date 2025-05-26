@@ -52,7 +52,7 @@ public:
 		if (_panelSwt->IsSelectIndex(0))
 		{
 			if (_panelSwt->IsSelectIndex(1))
-				_debugInfo->Render();
+				_debugInfo->Render("按F11打开调试工具");
 			if (_panelSwt->IsSelectIndex(2))
 				_ruler->Render();
 			if (_panelSwt->IsSelectIndex(3))

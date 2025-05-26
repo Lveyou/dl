@@ -57,11 +57,6 @@ UIMain::UIMain()
 		ui_spr->SetEDOrderOffset(-1);
 		_panel->Add(ui_spr);
 	}
-	//
-	_debugInfo = Tool::DebugInfo::Create();
-	_ruler = Tool::Ruler::Create();
-
-
 	/*g_as->ExcuteFunction("mod管理器", "UI::Panel@ initUI(string)", 
 		_panelMod, std::string{ "dddddddddd" });*/
 	int x = 3;
@@ -88,21 +83,12 @@ void UIMain::Update()
 		}
 	}
 
-	_debugInfo->Render("[c_yellow]ctrl使用尺子工具\nf1显示ui框架\nf2隐藏ui");
-	_ruler->Update();
-	_ruler->Render();
-
 	// 切换
 	std::string name = _panel->GetSelectName();
 	if (_selectName != name)
 	{
 		_selectName = name;
 		_change_scene();
-	}
-
-	if (g_input->ClickDouble())
-	{
-		//g_system->ShowMessageBox("提示", "双击触发！");
 	}
 }
 
@@ -156,9 +142,8 @@ void UIMain::_change_scene()
 	}
 	else if (_selectName == "game")
 	{
-		_uiInfo._txtTitle->SetString("Games");
-		_uiInfo._txtInfo->SetString("小游戏");
-		g_scene->Del("main");
+		_uiInfo._txtTitle->SetString("Game 游戏示例");
+		_uiInfo._txtInfo->SetString("游戏示例");
 		g_scene->Add("child", new UIGame);
 	}
 }

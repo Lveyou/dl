@@ -1,25 +1,24 @@
-#include <dl.h>
+#include "head.h"
+
 #include "ui_main.h"
-
-using namespace dl;
-
-struct Base
-{
-	gcSprite spr;
-	gcText txt;
-	gcSprite spr_logo;
-	Sprite9* spr9;
-	Base():
-		spr9{nullptr}
-	{}
-	~Base()
-	{
-		delete spr9;
-	}
-};
-Base* base;
-
-CodeWriter::Segment* s;
+//
+//struct Base
+//{
+//	gcSprite spr;
+//	gcText txt;
+//	gcSprite spr_logo;
+//	Sprite9* spr9;
+//	Base():
+//		spr9{nullptr}
+//	{}
+//	~Base()
+//	{
+//		delete spr9;
+//	}
+//};
+//Base* base;
+//
+//CodeWriter::Segment* s;
 
 void Test()
 {
@@ -140,6 +139,8 @@ void Test()
 //int y = 3;
 }
 
+
+Tool::Manager* g_Tool;
 void Init()
 {
 	//g_factory->LoadModel("viking_room.obj", "room");
@@ -172,6 +173,8 @@ void Init()
 	//	}
 	//}
 
+	g_Tool = Tool::Manager::Create();
+
 	g_ui->SetStandardSize({ 800, 600 });
 	g_ui->RegisterAll("ui/");
 	g_scene->Add("main", new UIMain);
@@ -181,13 +184,9 @@ void Init()
 
 void Run()
 {
-	g_ui->SetHide(g_input->KeyState(KeyCode::F2));
+	g_Tool->Update();
+	g_Tool->Render();
 
-
-	if (g_input->KeyState(KeyCode::F1))
-	{
-		g_ui->RenderDebug();
-	}
 	if (g_input->KeyUp(KeyCode::KEY1))
 		g_system->SetFullScreen(FullScreenMode::WINDOW, { 800, 600 });
 	else if (g_input->KeyUp(KeyCode::KEY2))
@@ -211,8 +210,7 @@ void Run()
 
 void Release()
 {
-	delete s;
-	delete base;
+	delete g_Tool;
 }
 
 int Main()

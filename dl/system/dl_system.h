@@ -161,6 +161,9 @@ public:
 	//! 设置全屏
 	void SetFullScreen(FullScreenMode mode, const Size& size = {});
 
+	//! 设置窗口大小
+	void SetWindowSize(const Size& size);
+
 	//! 内部调用
 	void _add_drop_file(std::string_view str)
 	{

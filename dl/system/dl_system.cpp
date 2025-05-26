@@ -488,6 +488,11 @@ void System::SetFullScreen(FullScreenMode mode, const Size& size /*= {}*/)
 	_fullScreenMode = mode;
 }
 
+void System::SetWindowSize(const Size& size)
+{
+	SetFullScreen(_fullScreenMode, size);
+}
+
 void System::_init_glfw()
 {
 #if (DL_PLATFORM != DL_PLATFORM_ANDROID)

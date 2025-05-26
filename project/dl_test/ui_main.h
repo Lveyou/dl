@@ -43,19 +43,12 @@ public:
 	UIMain();
 
 	virtual void Update() override;
-	~UIMain()
-	{
-		delete _ruler;
-		delete _debugInfo;
-	}
 private:
 	UI::Panel* _panel;// 主菜单
 	UI::Panel* _panelMod;
 	std::string _selectName;
 
 	UIInfo _uiInfo;
-	Tool::DebugInfo* _debugInfo;
-	Tool::Ruler* _ruler;
 
 	void _change_scene();
 
