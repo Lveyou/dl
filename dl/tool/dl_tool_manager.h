@@ -27,12 +27,12 @@ public:
 	void Update()
 	{
 		if (g_input->KeyDown(KeyCode::F11))
-		{
-			_panel->SetAutoRun(!_panel->IsAutoRun());
-		}
+			_bVisible = !_bVisible;
 		else if (_btnClose->IsClick())
-			_panel->SetAutoRun(false);
+			_bVisible = false;
 
+		if (_bVisible)
+			_panel->Update();
 		//
 		if (_panelSwt->IsSelectIndex(0))
 		{
@@ -41,11 +41,19 @@ public:
 			if (_panelSwt->IsSelectIndex(4))
 				g_ui->SetHide(g_input->KeyState(KeyCode::F2));
 		}
-		//
+		// 删除缓存
 		if (_panelBtn->GetClickIndex() == 0)
 		{
 			g_factory->DeleteBinary(false, true, false);
 		}
+
+		// 分辨率控制
+		/*if (g_input->KeyUp(KeyCode::KEY1))
+			g_system->SetFullScreen(FullScreenMode::WINDOW, { 800, 600 });
+		else if (g_input->KeyUp(KeyCode::KEY2))
+			g_system->SetFullScreen(FullScreenMode::FULL, { 800, 600 });
+		else if (g_input->KeyUp(KeyCode::KEY3))
+			g_system->SetFullScreen(FullScreenMode::FULL_WINDOW);*/
 	}
 	void Render()
 	{
@@ -64,6 +72,16 @@ public:
 			}
 		}
 	}
+	void SetVisible(bool visible) { _bVisible = visible; }
+	void SetSwitchAll(bool open)
+	{
+		_panelSwt->ElementSetSelect(0, open);
+	}
+
+	Manager() :
+		_bVisible{ true }
+	{
+	}
 	~Manager()
 	{
 		delete _debugInfo;
@@ -79,12 +97,15 @@ private:
 	Cpt::Drag _drag;
 	UI::Button* _btnClose;
 
+	bool _bVisible;
+	
 	void _init()
 	{
 		_debugInfo = Tool::DebugInfo::Create();
 		_ruler = Tool::Ruler::Create();
 
 		_panel = g_ui->CreatePanel();
+		_panel->SetAutoRun(false);
 		_panel->SetSize({ 800, 600 });
 		_panel->SetPosScale({ 0.5f, 0.5f });
 		_panel->SetAlign(Align::CC);

@@ -8,6 +8,8 @@
 * @date		23-08-31
 * 
 * @note		表示多个元素组合成的界面
+*			接口命名：代理子元素函数，使用Element开头
+*			获取控件：Ex开头
 */
 #pragma once
 
@@ -226,16 +228,31 @@ public:
 	/**
 	* @brief 设置被选中的元素
 	*/
-	void SetSelect(std::size_t index)
+	void SetSelect(size_t index)
 	{
-		std::size_t i = 0;
+		size_t i = 0;
 		for (auto& iter : _allEle)
 		{
 			if (auto comp = iter->Get<Cpt::SetSelect>())
 			{
 				comp->Call(i == index);
 			}
+			++i;
 		}
+	}
+	/**
+	* @brief 设置元素是否选中
+	*/
+	void ElementSetSelect(size_t index, bool select)
+	{
+		if (index >= _allEle.size())
+			log_err0("越界！");
+		if (auto comp = _allEle[index]->Get<Cpt::SetSelect>())
+		{
+			comp->Call(select);
+			return;
+		}
+		log_err0("对象没有SetSelect组件！");
 	}
 	/**
 	* @brief 设置所有子元素的选中状态

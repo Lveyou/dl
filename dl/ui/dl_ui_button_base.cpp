@@ -200,8 +200,10 @@ void Button::Render()
 void Button::SetSelect(bool open)
 {
 	_bOpen = open;
-	//放止Release事件
-	_state = _bOpen ? State::DOWN : (_state == State::OVER ? State::OVER : State::NORMAL);
+	// 手动设置，避免触发其他事件
+	//_state = _bOpen ? State::DOWN : (_state == State::OVER ? State::OVER : State::NORMAL);
+	/*_statePre = State::OVER;
+	_state = State::DOWN;*/
 }
 
 bool Button::IsClick()

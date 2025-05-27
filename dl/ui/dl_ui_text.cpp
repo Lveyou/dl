@@ -6,11 +6,12 @@
 namespace dl::UI
 {
 
-void Text::SetElementData(const Align::Direction2& hv)
+void Text::SetElementData(const Align::Direction2& hv, const Position& pos)
 {
 	_cptElemData._size = toPosition(_txt->GetSize());
 	_cptElemData._anchor = {};
 	_cptElemData._hv = hv;
+	_cptElemData._pos = pos;
 
 	// 在组内则更新位置
 	if (_panel)

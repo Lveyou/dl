@@ -82,11 +82,11 @@ enum class KeyCode : int
 {
 	UNKNOWN = -1,
 	SPACE = 32,
-	APOSTROPHE = 39,
-	COMMA = 44,
-	MINUS = 45,
-	PERIOD = 46,
-	SLASH = 47,
+	APOSTROPHE = 39,	// '
+	COMMA = 44,			// ,
+	MINUS = 45,			// -
+	PERIOD = 46,		// .
+	SLASH = 47,			// /
 	KEY0 = 48,
 	KEY1 = 49,
 	KEY2 = 50,
@@ -97,8 +97,8 @@ enum class KeyCode : int
 	KEY7 = 55,
 	KEY8 = 56,
 	KEY9 = 57,
-	SEMICOLON = 59,
-	EQUAL = 61,
+	SEMICOLON = 59,		// ;
+	EQUAL = 61,			// =
 	A = 65,
 	B = 66,
 	C = 67,
@@ -125,10 +125,10 @@ enum class KeyCode : int
 	X = 88,
 	Y = 89,
 	Z = 90,
-	LEFT_BRACKET = 91,
-	BACKSLASH = 92,
-	RIGHT_BRACKET = 93,
-	GRAVE_ACCENT = 96,
+	LEFT_BRACKET = 91,	// [
+	BACKSLASH = 92,		// 左斜杠
+	RIGHT_BRACKET = 93,	// ]
+	GRAVE_ACCENT = 96,	// `
 	WORLD_1 = 161,
 	WORLD_2 = 162,
 	ESCAPE = 256,

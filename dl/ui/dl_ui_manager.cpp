@@ -125,6 +125,9 @@ UI::ButtonSprite* Manager::CreateButtonSpriteDefault(ButtonStyle style)
 	case ButtonStyle::LARGE:
 		size = Math::CreatePositionByRatioGoldW(_arrSizeType[SizeType::LARGE]);
 		break;
+	case ButtonStyle::BOX:
+		size = { 30, 30 };
+		break;
 	case ButtonStyle::CLOSE:
 		size = { 24, 24 };
 		break;

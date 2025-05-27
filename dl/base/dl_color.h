@@ -61,14 +61,14 @@ constexpr Color createColor(const Color3F& rgb, float a = 1.0f)
 * @brief 创建颜色
 * @param[in] uint32_t 颜色值
 */
-constexpr Color createColor(uint32_t dw)
+constexpr Color createColor(uint32_t dw_rgba)
 {
 	//RGBA -> rgba
 	return {
-		(dw >> 24 & 255) / 255.0f,
-		(dw >> 16 & 255) / 255.0f,
-		(dw >> 8 & 255) / 255.0f,
-		(dw >> 0 & 255) / 255.0f };
+		(dw_rgba >> 24 & 255) / 255.0f,
+		(dw_rgba >> 16 & 255) / 255.0f,
+		(dw_rgba >> 8 & 255) / 255.0f,
+		(dw_rgba >> 0 & 255) / 255.0f };
 }
 
 /**

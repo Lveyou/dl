@@ -169,6 +169,7 @@ public:
 		LONG,
 		CLOSE,
 		SWITCH,
+		BOX,
 	};
 
 	UI::Text* CreateTextDefault();

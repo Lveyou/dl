@@ -1,6 +1,7 @@
 #include "head.h"
 
 #include "ui_main.h"
+#include "game_sudo.h"
 //
 //struct Base
 //{
@@ -174,11 +175,13 @@ void Init()
 	//}
 
 	g_Tool = Tool::Manager::Create();
+	g_Tool->SetVisible(false);
+	g_Tool->SetSwitchAll(false);
 
 	g_ui->SetStandardSize({ 800, 600 });
 	g_ui->RegisterAll("ui/");
-	g_scene->Add("main", new UIMain);
-
+	//g_scene->Add("main", new UIMain);
+	g_scene->Add("game", new GameSudo);
 
 }
 
@@ -186,13 +189,6 @@ void Run()
 {
 	g_Tool->Update();
 	g_Tool->Render();
-
-	if (g_input->KeyUp(KeyCode::KEY1))
-		g_system->SetFullScreen(FullScreenMode::WINDOW, { 800, 600 });
-	else if (g_input->KeyUp(KeyCode::KEY2))
-		g_system->SetFullScreen(FullScreenMode::FULL, { 800, 600 });
-	else if (g_input->KeyUp(KeyCode::KEY3))
-		g_system->SetFullScreen(FullScreenMode::FULL_WINDOW);
 	//base->txt->Render();
 	/*base->spr->Render();
 	base->txt->Render();

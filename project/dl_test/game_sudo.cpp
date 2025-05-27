@@ -1,11 +1,51 @@
 #include "game_sudo.h"
 
-GameSudo::GameSudo()
+#include "ui_main.h"
+
+constexpr std::array<std::string_view, 4> ARR_DIFF = {
+	"简单", "中间", "高级", "高级+"
+};
+
+constexpr std::array<std::string_view, 4> TIP_LV0 = {
+	"此处不能填入当前数字。",
+	"请确保横、竖、九宫都没有重复数字。"
+};
+constexpr std::array<std::string_view, 4> TIP_LV1 = {
+	"眼花了吧，这里不能放！",
+	"请看仔细一点！"
+	"不要点歪了！"
+};
+constexpr std::array<std::string_view, 4> TIP_LV2 = {
+	"你真笨……",
+	"傻了吧，这都不会玩！"
+	"不要乱点！"
+};
+
+constexpr Position POS_LT = { 20.0, 20.0 };
+constexpr Float LENGTH_GRID = 60;
+constexpr Position SIZE_GRID = toLonger(LENGTH_GRID);
+constexpr Position SIZE_BOARD = SIZE_GRID * 9.0_f;
+constexpr Float WIDTH_GRID_LINE_0 = 4;
+constexpr Float WIDTH_GRID_LINE_1 = 2;
+constexpr float ORDER_BOARD = 0.5f;
+constexpr float ORDER_GRID_LINE_0 = Math::OffsetOrder(ORDER_BOARD, -1);
+constexpr float ORDER_GRID_LINE_1 = Math::OffsetOrder(ORDER_BOARD, -2);
+constexpr float ORDER_NUMBER = Math::OffsetOrder(ORDER_BOARD, -4);
+constexpr float ORDER_MOUSE = Math::OffsetOrder(ORDER_BOARD, -5);
+constexpr float ORDER_MOUSE_TEXT = Math::OffsetOrder(ORDER_BOARD, -6);
+
+GameSudo::GameSudo() :
+	_diff{ 0 },
+	_curNumber{ 0 },
+	_gameState{ 0 },
+	_tStart{ 0 },
+	_countErr{ 0 }
 {
 	g_system->SetWindowSize({ 800, 600 });
 
 	_coor = Coor::Create();
 
+	// 背景
 	{
 		gcSprite spr = g_factory->CreateSpriteDefault();
 		spr->SetColor(createColor(0x0f0f0fff), 0);
@@ -18,87 +58,210 @@ GameSudo::GameSudo()
 		GetPanelRoot()->SetOrder(0.9f);
 		GetPanelRoot()->Add(ui_spr);
 	}
+	// 难易度 时间
 	{
 		UI::Text* txt = g_ui->CreateTextDefault();
-		txt->GetText()->SetColor(ColorDef::BLACK);
+		txt->GetText()->SetColor(ColorDef::WHITE);
 		txt->GetText()->SetFormat(true);
-		txt->SetString("难易度：[c_0xffff0000]困难/t时间：[c_0xff00ff00]00:00");
+		txt->GetText()->SetLayoutAlign(Align::Direction::ZERO);
+		txt->SetString("[c_green]请选择难度");
+		txt->SetElementData(Align::CT, { 727, 48 });
 		GetPanelRoot()->Add(txt);
+		_uiTxt = txt;
+	}
+	// 返回按钮
+	{
+		UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
+			UI::Manager::ButtonStyle::NORMAL);
+		btn->SetString("退出");
+		btn->SetElementData(Align::LT, { 600, 500 });
+		GetPanelRoot()->Add(btn);
+		_btnBack = btn;
+	}
+	// 难度菜单
+	{
+		UI::Panel* panel = g_ui->CreatePanel();
+		panel->SetLocator(createLocatorY(32));
+		panel->SetPosPixel({ 600, 50 });
+		g_ui->SetPanelParent(panel, GetPanelRoot());
+		
+		for(size_t i = 0;i < ARR_DIFF.size(); ++i)
+		{
+			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
+				UI::Manager::ButtonStyle::NORMAL);
+			btn->SetString(ARR_DIFF[i]);
+			panel->Add(btn);
+		}
+		_panelMenu = panel;
+	}
+	// 数字菜单
+	{
+		UI::Panel* panel = g_ui->CreatePanel();
+		panel->SetLocator(createLocatorX(32, 5));
+		panel->SetPosPixel({ 600, 50 + 200 });
+		g_ui->SetPanelParent(panel, GetPanelRoot());
+
+		for (size_t i = 0; i <= 9; ++i)
+		{
+			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
+				UI::Manager::ButtonStyle::BOX);
+			btn->SetMode(UI::Button::Mode::RADIO);
+			btn->SetString(std::to_string(i));
+			panel->Add(btn);
+		}
+		_panelNumber = panel;
 	}
 
-	UI::Panel* panel_menu = g_ui->CreatePanel();
-	panel_menu->SetLocator(createLocatorY(32));
-	panel_menu->SetPosPixel({ 600, 50 });
-	g_ui->SetPanelParent(panel_menu, GetPanelRoot());
+	// 文字
+	for (size_t j = 0; j < 9; ++j)
 	{
-		UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
-			UI::Manager::ButtonStyle::NORMAL);
-		btn->SetString("容易");
-		panel_menu->Add(btn);
+		for (size_t i = 0; i < 9; ++i)
+		{
+			NumberNode& node = _vecNum[j][i];
+			node._number = 0;
+			node._txt = g_factory->CreateText(0, 40, ColorDef::BLACK);
+			node._txt->GetCoor()->SetParent(_coor);
+			node._txt->SetOrder(ORDER_NUMBER);
+			node._txt->SetPositionAlign(toPosition(60 * i + 20, 60 * j + 8), Align::CC);
+		}
 	}
-	{
-		UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
-			UI::Manager::ButtonStyle::NORMAL);
-		btn->SetString("中间");
-		panel_menu->Add(btn);
-	}
-	{
-		UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
-			UI::Manager::ButtonStyle::NORMAL);
-		btn->SetString("高级");
-		panel_menu->Add(btn);
-	}
-	{
-		UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
-			UI::Manager::ButtonStyle::NORMAL);
-		btn->SetString("高级+");
-		panel_menu->Add(btn);
-	}
-	_panelMenu = panel_menu;
 
-	_create_sudu();
 }
 
 void GameSudo::Update()
 {
-	std::size_t i = _panelMenu->GetSelectIndex();
-	if (i > 8 && i != -1)
+	// 新游戏
+	std::size_t i = _panelMenu->GetClickIndex();
+	if (i != -1)
 	{
-		switch (i)
-		{
-		case 9:
-			_remove_num = 20;
-			break;
-		case 10:
-			_remove_num = 35;
-			break;
-		case 11:
-			_remove_num = 50;
-			break;
-		case 12:
-			_remove_num = 65;
-			break;
-		default:
-			break;
-		}
-		_recreate_sudu();
-		_panelMenu->SetSelect(-1);
-		return;
+		_diff = (int)i;
+		if (_diff == 0)
+			CreateSudo(35);
+		else if (_diff == 1)
+			CreateSudo(40);
+		else if (_diff == 2)
+			CreateSudo(50);
+		else if (_diff == 3)
+			CreateSudo(60);
+		_tStart = g_time->GetTimeStamp();
+		_gameState = 1;
 	}
-	_cur_value = i + 1;
-}
+	
+	// 数字操作
+	{
+		int number_old = _curNumber;
+		if (g_input->KeyDown(KeyCode::KEY1))
+			_curNumber = 1;
+		else if (g_input->KeyDown(KeyCode::KEY2))
+			_curNumber = 2;
+		else if (g_input->KeyDown(KeyCode::KEY3))
+			_curNumber = 3;
+		else if (g_input->KeyDown(KeyCode::KEY4))
+			_curNumber = 4;
+		else if (g_input->KeyDown(KeyCode::KEY5))
+			_curNumber = 5;
+		else if (g_input->KeyDown(KeyCode::KEY6))
+			_curNumber = 6;
+		else if (g_input->KeyDown(KeyCode::KEY7))
+			_curNumber = 7;
+		else if (g_input->KeyDown(KeyCode::KEY8))
+			_curNumber = 8;
+		else if (g_input->KeyDown(KeyCode::KEY9))
+			_curNumber = 9;
+		else if (g_input->KeyDown(KeyCode::KEY0)
+			|| g_input->KeyDown(KeyCode::GRAVE_ACCENT))
+			_curNumber = 0;
 
+		if (number_old != _curNumber)
+		{
+			_panelNumber->SetSelect(_curNumber);
+		}
+		else
+		{
+			size_t i = _panelNumber->GetClickIndex();
+			if (i == -1)
+				;
+			else
+				_curNumber = (int)i;
+		}
+	}
+
+	// 填入操作
+	if (g_input->KeyDown(MouseCode::LEFT))
+	{
+		Position pos = _coor->WorldToThis(toPosition(g_input->GetCursorPosition()));
+		Point xy = Pos2Xy(pos);
+		int x = xy[0];
+		int y = xy[1];
+		if (CheckVaild(x, y, _curNumber)
+			&& !_vecNum[y][x]._bFixed)
+		{
+			_vecNum[y][x]._number = _curNumber;
+			RefreshUI();
+			// 胜利检测
+			bool win = true;
+			for (auto& iter : _vecNum)
+			{
+				if (iter._number == 0)
+				{
+					win = false;
+					break;
+				}
+			}
+			if (win)
+			{
+				_gameState = 2;
+				gcText txt = g_factory->CreateText(0, 64);
+				txt->SetString("恭喜，你过关！");
+				txt->SetPositionAlign(toPosition(g_system->GetWindowSize()) / 2.0f, Align::CC);
+				ActionColor* act = new ActionColor(60, [=](ActionColor* act) mutable {
+					txt->SetColor(act->GetColor());
+					txt->Render();
+					});
+				act->SetColor({ ColorDef::RED, ColorDef::GREEN });
+				g_action->Add(act);
+			}
+		}
+		else
+		{
+			if (_gameState == 1
+				&& _curNumber
+				&& IsInRange(x, y))
+			{
+				std::string tips;
+				if (_countErr < 10)
+					tips = Random::Select(TIP_LV0);
+				else if (_countErr < 20)
+					tips = Random::Select(TIP_LV1);
+				else
+					tips = Random::Select(TIP_LV2);
+				++_countErr;
+
+				gcText txt = g_factory->CreateText(0, 42);
+				txt->SetString(tips);
+				txt->SetPositionAlign(toPosition(g_input->GetCursorPosition()), Align::CC);
+				ActionColor* act = new ActionColor(3, [=](ActionColor* act) mutable {
+					txt->SetColor(act->GetColor());
+					txt->Render();
+					});
+				act->SetColor({ ColorDef::RED, createColor(0x00ff0000) });
+				g_action->Add(act);
+			}
+		
+		}
+	}
+
+	if(_gameState == 1)
+		_update_time();
+
+	if (_btnBack->IsClick())
+	{
+		g_scene->Del("game");
+		g_scene->Add("main", new UIMain);
+	}
+}
 void GameSudo::Render()
 {
-	constexpr Position POS_LT = { 20.0, 20.0 };
-	constexpr Float LENGTH_GRID = 60;
-	constexpr Position SIZE_GRID = toLonger(LENGTH_GRID);
-	constexpr Position SIZE_BOARD = SIZE_GRID * 9.0_f;
-	constexpr Float WIDTH_GRID_LINE_0 = 4;
-	constexpr Float WIDTH_GRID_LINE_1 = 2;
-	constexpr float ORDER_BOARD = 0.5f;
-	constexpr float ORDER_GRID_LINE_0 = Math::OffsetOrder(ORDER_BOARD, -1);
-	constexpr float ORDER_GRID_LINE_1 = Math::OffsetOrder(ORDER_BOARD, -2);
 
 
 
@@ -138,149 +301,186 @@ void GameSudo::Render()
 		g_gfx->StrokeLine({ x, 0 }, { x, LENGTH_GRID * 9 }, WIDTH_GRID_LINE_1);
 	}
 
-	if (g_input->KeyDown(MouseCode::LEFT))
+
+	// 数字绘制
+	for (size_t j = 0; j < 9; ++j)
 	{
-		Position pos = _coor->WorldToThis(toPosition(g_input->GetCursorPosition()));
-		int x = pos[0] / 60.0;
-		int y = pos[1] / 60.0;
-		for (size_t i = 0; i < _vecNum.size(); ++i)
+		for (size_t i = 0; i < 9; ++i)
 		{
-			if (_vecNum[i].isInit)
-				continue;
-			if (_vecNum[i].x == x && _vecNum[i].y == y)
+			NumberNode& node = _vecNum[j][i];
+			node._txt->Render();
+
+			if (_curNumber
+				&& node._number == _curNumber)
 			{
-				if (_vecNum[i].data == _cur_value)
-				{
-					_vecNum[i].data = -1;
-					break;
-				}
-				if (_check_vaild({ x, y }, _cur_value))
-				{
-					_vecNum[i].data = _cur_value;
-					break;
-				}
+				g_gfx->SetColor(toVector(ColorDef::RED, 20));
+				g_gfx->PolygonRegular2D(toPosition(60 * i + 30, 60 * j + 30), 25, 16);
+				g_gfx->PolygonRegular2D(toPosition(60 * i + 30, 60 * j + 30), 26, 16);
 			}
 		}
 	}
-	for (size_t i = 0; i < _vecNum.size(); ++i)
+
+	// 光标绘制
+	Position pos = _coor->WorldToThis(toPosition(g_input->GetCursorPosition()));
+	Point xy = Pos2Xy(pos);
+	int x = xy[0];
+	int y = xy[1];
+	if (_curNumber && IsInRange(x, y))
 	{
-		if (_vecNum[i].data != -1)
-		{
-			_vecNum[i].txt->SetString(std::to_string(_vecNum[i].data));
-			_vecNum[i].txt->SetPositionAlign({ float(_vecNum[i].x) * 60 + 30, float(_vecNum[i].y) * 60 + 30 }, Align::CC);
-		}
-		else
-			_vecNum[i].txt->SetString("");
-		_vecNum[i].txt->Render();
+		g_gfx->SetOrder(ORDER_MOUSE);
+		g_gfx->SetColor(toVector(ColorDef::WHITE, 20));
+		g_gfx->PolygonRegularSolid2D(pos, 18, 16);
+		g_gfx->SetColor(toVector(ColorDef::BLUE, 20));
+		g_gfx->PolygonRegular2D(pos, 18, 16);
+
+		// 鼠标悬停
+		_txtMouse = g_factory->CreateText(0, 32, ColorDef::BLUE);
+		_txtMouse->SetOrder(ORDER_MOUSE_TEXT);
+		_txtMouse->GetCoor()->SetParent(_coor);
+		_txtMouse->SetString(std::to_string(_curNumber));
+		_txtMouse->SetPositionAlign(pos, Align::CC);
+		_txtMouse->Render();
+
+		g_system->SetCursorMode(System::CursorMode::HIDE);
 	}
+	else
+		g_system->SetCursorMode(System::CursorMode::NORMAL);
 }
 
-bool GameSudo::_check_vaild(Point pt, int value)
+void GameSudo::CreateSudo(int remove_num)
 {
-	int start = 9 * pt[1];
-	bool is = false;
-	for (int i = start; i < start + 9; ++i)
+rebuild:
+	Random::SetSeed(0);
+	// 清空
+	for (size_t j = 0; j < 9; ++j)
 	{
-		if (_vecNum[i].data == value)
+		for (size_t i = 0; i < 9; ++i)
 		{
-			return false;
+			NumberNode& node = _vecNum[j][i];
+			node._number = 0;
+			node._bFixed = true;
 		}
 	}
-	for (int i = pt[0]; i < 81; i = i + 9)
+	// 铺满
+	for (size_t j = 0; j < 9; ++j)
 	{
-		if (_vecNum[i].data == value)
+		for (size_t i = 0; i < 9; ++i)
 		{
-			return false;
-		}
-	}
-	int start_new = pt[0] / 3 * 3 + 9 * (pt[1] / 3 * 3);
-	for (int i = start_new; i < start_new + 9 * 2 + 3;)
-	{
-		if (_vecNum[i].data == value)
-		{
-			return false;
-		}
-		if (i == start_new + 2 || i == start_new + 9 * 1 + 2)
-		{
-			i = i + 7;
-		}
-		else
-			++i;
-	}
-	return true;
-}
+			NumberNode& node = _vecNum[j][i];
 
-void GameSudo::_create_sudu()
-{
-	for (int i = 0; i < 81; ++i)
-	{
-		numNode num;
-		num.data = -1;
-		num.x = i % 9;
-		num.y = i / 9;
-		num.txt = g_factory->CreateTextDefault();
-		num.txt->GetCoor()->SetParent(_coor);
-		num.txt->SetFontSize(32);
-		num.isInit = false;
-		_vecNum.push_back(num);
-	}
-	Random::SetSeed(g_time->GetTimeStamp());
-	_create_all_num(_vecNum, Random::Int(1, 9));
-	_random_remove(_vecNum, _remove_num);
-}
-
-bool GameSudo::_create_all_num(std::vector<numNode>& vec, size_t data)
-{
-	for (size_t i = 0; i < vec.size(); ++i)
-	{
-		if (_vecNum[i].data == -1)
-		{
-			for (; data < 10; ++data)
+			size_t count = 0;
+			while (true)
 			{
-				if (_check_vaild({ vec[i].x, vec[i].y }, data))
+				int n = Random::Int(1, 9);
+				if (CheckVaild((int)i, (int)j, n))
 				{
-					_vecNum[i].data = data;
-					_vecNum[i].isInit = true;
-					if (_create_all_num(_vecNum))
-					{
-						return true;
-					}
-					_vecNum[i].data = -1;
+					node._number = n;
+					break;
 				}
+				++count;
+				if (count > 100)
+					goto rebuild;
 			}
-			return false;
 		}
 	}
-	return true;
-}
-
-bool GameSudo::_random_remove(std::vector<numNode>& vec, int rmnum)
-{
-	int num = 0;
-	while (num < rmnum)
+	// 减少
+	size_t count = 0;
+	while (remove_num)
 	{
-		int rdnum = Random::Int(0, 80);
-		if (vec[rdnum].data != -1)
+		int i = Random::Int(0, 8);
+		int j = Random::Int(0, 8); 
+		NumberNode& node = _vecNum[j][i];
+		if (node._number != 0)
 		{
-			_vecNum[rdnum].isInit = false;
-			_vecNum[rdnum].txt->SetColor(createColor(0x00aa00ff));
-			vec[rdnum].data = -1;
-			++num;
+			node._number = 0;
+			node._bFixed = false;
+			--remove_num;
+			continue;
+		}
+
+		++count;
+		if (count > 100)
+			goto rebuild;
+	}
+	RefreshUI();
+}
+bool GameSudo::IsInRange(int x, int y)
+{
+	if (x < 0 || x >= 9 || y < 0 || y >= 9)
+		return false;
+	return true;
+}
+
+
+Point GameSudo::Pos2Xy(const Position& pos)
+{
+	return toPoint(pos / LENGTH_GRID);
+}
+
+bool GameSudo::CheckVaild(int x, int y, int val)
+{
+	if (val < 1 || val > 9)
+		return false;
+	if (!IsInRange(x, y))
+		return false;
+	
+	// 行检查
+	for (size_t i = 0; i < 9; ++i)
+	{
+		if (_vecNum[y][i]._number == val)
+			return false;
+	}
+	// 列检查
+	for (size_t j = 0; j < 9; ++j)
+	{
+		if (_vecNum[j][x]._number == val)
+			return false;
+	}
+	// 九宫检查
+	size_t start_y = y / 3 * 3;
+	size_t start_x = x / 3 * 3;
+
+	for (size_t j = 0; j < 3; ++j)
+	{
+		for (size_t i = 0; i < 3; ++i)
+		{
+			if (_vecNum[j + start_y][i + start_x]._number == val)
+				return false;
 		}
 	}
 	return true;
 }
 
-void GameSudo::_recreate_sudu()
+void GameSudo::RefreshUI()
 {
-	for (size_t i = 0; i < _vecNum.size(); ++i)
+	for (size_t j = 0; j < 9; ++j)
 	{
-		_vecNum[i].data = -1;
-		_vecNum[i].txt->SetString("");
-		_vecNum[i].txt->SetColor(ColorDef::BLACK);
-		_vecNum[i].isInit = false;
+		for (size_t i = 0; i < 9; ++i)
+		{
+			NumberNode& node = _vecNum[j][i];
+			if (node._bFixed)
+				node._txt->SetColor(ColorDef::BLACK);
+			else
+				node._txt->SetColor(createColor(0x00aa00ff));
+
+			if (node._number > 0)
+				node._txt->SetString(std::to_string(node._number));
+			else
+				node._txt->SetString({});
+		}
 	}
-	Random::SetSeed(g_time->GetTimeStamp());
-	_create_all_num(_vecNum, Random::Int(1, 9));
-	_random_remove(_vecNum, _remove_num);
 }
+
+void GameSudo::_update_time()
+{
+	std::string str_time = "00:00:00";
+	if(_tStart)
+		str_time = g_time->TimeStampDelta2String(g_time->GetTimeStamp() - _tStart);
+
+	std::string str = fmt::format(
+		"[s_32]难易度：\n[c_green]{}\n[c]时间：\n[c_yellow]{}",
+		ARR_DIFF[_diff], str_time
+	);
+	_uiTxt->SetString(str);
+}
+

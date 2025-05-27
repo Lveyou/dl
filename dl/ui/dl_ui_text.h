@@ -81,7 +81,7 @@ public:
 	*/
 	gcText GetText() { return _txt; }
 
-	void SetElementData(const Align::Direction2& hv);
+	void SetElementData(const Align::Direction2& hv, const Position& pos = {});
 	Components* GetCpt() { return &_cpt; }
 private:
 	Text() :
@@ -140,7 +140,7 @@ private:
 
 	void _refresh_element_data()
 	{
-		SetElementData(_cptElemData._hv);
+		SetElementData(_cptElemData._hv, _cptElemData._pos);
 	}
 
 };
