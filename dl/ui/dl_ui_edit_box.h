@@ -51,6 +51,7 @@ public:
 		ret->SetOrder(Z_DEFAULT_UI);
 		return ret;
 	}
+	EditBox* Clone();
 
 	void SetFocus(bool focus);
 	void SetString(std::string_view str)
@@ -144,7 +145,7 @@ public:
 	void SetOrder(float order)
 	{
 		_panel->SetOrder(Math::OffsetOrder(order, 0, 0, 0));
-		_txt->SetOrder(Math::OffsetOrder(order, 0, -1,  0));
+		_txt->SetOrder(Math::OffsetOrder(order, 0, -1, 0));
 		_sprCursor->SetOrder(Math::OffsetOrder(order, 0, -1, -1));
 	}
 
@@ -165,6 +166,7 @@ public:
 	}
 	std::string GetStringSelect();
 	gcText GetText() { return _txt; }
+	UI::Panel* GetPanel() { return _panel; }
 
 	Components* GetCpt() { return &_cpt; }
 
@@ -226,9 +228,15 @@ private:
 	Cpt::Update _cptUpdate;
 	Cpt::Render _cptRender;
 	Cpt::GetCoor _cptGetCoor;
+	Cpt::Clone _cptClone;
 	Cpt::ElementData _cptElemData;
 
 	void _delete_this() { delete this; }
+
+	Components* _clone()
+	{
+		return Clone()->GetCpt();
+	}
 
 	void _init_cpt()
 	{
@@ -237,17 +245,20 @@ private:
 		_cptUpdate = std::bind(&EditBox::Update, this);
 		_cptRender = std::bind(&EditBox::Render, this);
 		_cptGetCoor = std::bind(&EditBox::GetCoor, this);
+		_cptClone = std::bind(&EditBox::_clone, this);
 
 		_cpt.PushBack(&_cptDeleteThis);
 		_cpt.PushBack(&_cptSetOrder);
 		_cpt.PushBack(&_cptUpdate);
 		_cpt.PushBack(&_cptRender);
 		_cpt.PushBack(&_cptGetCoor);
+		_cpt.PushBack(&_cptClone);
 
 		_cpt.PushBack(&_cptElemData);
 	}
 
 	void _init(gcText txt);
+	void _init_coor();
 
 	// 特殊逻辑传入focus
 	void _refresh_txt(bool* focus = nullptr);

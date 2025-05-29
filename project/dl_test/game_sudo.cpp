@@ -126,6 +126,37 @@ GameSudo::GameSudo() :
 		}
 	}
 
+	// 难度评分，种子值
+	{
+		UI::Panel* panel = g_ui->CreatePanel();
+		panel->SetLocator(createLocatorY(32));
+		panel->SetPosPixel({ 600, 50 + 320 });
+		g_ui->SetPanelParent(panel, GetPanelRoot());
+		_panelDiff = panel;
+
+		UI::Text* txt = g_ui->CreateTextDefault();
+		txt->GetText()->SetColor(ColorDef::WHITE);
+		txt->GetText()->SetFormat(true);
+		txt->GetText()->SetLayoutAlign(Align::Direction::ZERO);
+		txt->SetString("[c_green]难度评分");
+		panel->Add(txt);
+
+		UI::EditBox* edt = g_ui->CreateEditBoxDefault();
+		edt->GetPanel()->ExGetButtonSprite()->SetSpriteQuad(
+			UI::Button::State::MAX_NUM, createQuad(Size{ 80, 16 }, false));
+		panel->Add(edt);
+
+		UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
+			UI::Manager::ButtonStyle::NORMAL);
+		btn->SetString("生成");
+		panel->Add(btn);
+	}
+	// 种子生成
+	{
+		UI::Panel* panel = _panelDiff->Clone();
+		panel->SetPosPixel({ 600 + 90, 50 + 320 });
+		_panelSeed = panel;
+	}
 }
 
 void GameSudo::Update()
@@ -350,6 +381,7 @@ void GameSudo::Render()
 void GameSudo::CreateSudo(int remove_num)
 {
 rebuild:
+	size_t remain_remove_num = remove_num;
 	Random::SetSeed(0);
 	// 清空
 	for (size_t j = 0; j < 9; ++j)
@@ -385,7 +417,7 @@ rebuild:
 	}
 	// 减少
 	size_t count = 0;
-	while (remove_num)
+	while (remain_remove_num)
 	{
 		int i = Random::Int(0, 8);
 		int j = Random::Int(0, 8); 
@@ -394,7 +426,7 @@ rebuild:
 		{
 			node._number = 0;
 			node._bFixed = false;
-			--remove_num;
+			--remain_remove_num;
 			continue;
 		}
 
@@ -402,6 +434,34 @@ rebuild:
 		if (count > 100)
 			goto rebuild;
 	}
+
+	// 验证解
+	size_t x = CheckSole();
+	if (x == 0)
+		goto rebuild;
+
+	// 去除答案
+	for (size_t j = 0; j < 9; ++j)
+	{
+		for (size_t i = 0; i < 9; ++i)
+		{
+			NumberNode& node = _vecNum[j][i];
+			if (!node._bFixed)
+				node._number = 0;
+		}
+	}
+
+	{
+		auto edt = _panelDiff->ExGetEditBox(0);
+		if (edt)
+			edt->SetString(std::to_string(x));
+	}
+	{
+		auto edt = _panelSeed->ExGetEditBox(0);
+		if (edt)
+			edt->SetString(std::to_string(x));
+	}
+
 	RefreshUI();
 }
 bool GameSudo::IsInRange(int x, int y)
@@ -411,6 +471,55 @@ bool GameSudo::IsInRange(int x, int y)
 	return true;
 }
 
+
+size_t GameSudo::CheckSole()
+{
+	size_t count = 0;
+	do
+	{
+		// 统计剩余值
+		size_t remain = GetRemain();
+		if (remain == 0)
+			return count;
+
+		// 遍历空格子
+		for (size_t j = 0; j < 9; ++j)
+		{
+			for (size_t i = 0; i < 9; ++i)
+			{
+				NumberNode& node = _vecNum[j][i];
+				if (node._number != 0)
+					continue;
+
+				// 从1-9 填
+				for (int val = 1; val <= 9; ++val)
+				{
+					if (CheckVaild(i, j, val))
+					{
+						node._number = val;
+					}
+					++count;
+				}
+			}
+		}
+		
+		// 
+		size_t remain_new = GetRemain();
+		if (remain_new == remain)
+			return 0;
+	} while (true);
+}
+
+size_t GameSudo::GetRemain()
+{
+	size_t ret = 0;
+	for (auto& iter : _vecNum)
+	{
+		if (iter._number == 0)
+			++ret;
+	}
+	return ret;
+}
 
 Point GameSudo::Pos2Xy(const Position& pos)
 {

@@ -21,13 +21,30 @@ void EditBox::_init(gcText txt)
 	_panel->SetPickupMode(Panel::E_ELEMENT);
 
 	_txt = txt;
-	_txt->GetCoor()->SetParent(_panel->GetCoor());
 
 	_sprCursor = g_factory->CreateSpriteDefault(_colCursor);
 	_sprCursor->SetQuad(createQuad(toPosition(1.0f, _txt->GetFontSize()), false));
-	_sprCursor->AddCoor()->SetParent(_panel->GetCoor());
+	_init_coor();
+}
 
-		
+void EditBox::_init_coor()
+{
+	_txt->GetCoor()->SetParent(_panel->GetCoor());
+
+	_sprCursor->AddCoor()->SetParent(_panel->GetCoor());
+}
+
+dl::UI::EditBox* EditBox::Clone()
+{
+	EditBox* ret = new EditBox(*this);
+	ret->_cpt = ret;
+	ret->_init_cpt();
+
+	ret->_panel = _panel->Clone();
+	ret->_txt = g_factory->CloneText(_txt);
+	ret->_sprCursor = g_factory->CloneSprite(_sprCursor);
+	ret->_init_coor();
+	return ret;
 }
 
 void EditBox::SetFocus(bool focus)
