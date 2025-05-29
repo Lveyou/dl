@@ -29,6 +29,8 @@ public:
 	Point Pos2Xy(const Position& pos);
 	// 返回剩余未填格子数
 	size_t GetRemain();
+	// 推理当前格子应该填啥，无法判断返回0
+	int GetMustNumber(int x, int y);
 private:
 	UI::Panel* _panelMenu;	// 右侧按钮
 	UI::Panel* _panelNumber;// 数字按钮

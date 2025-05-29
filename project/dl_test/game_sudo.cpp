@@ -167,13 +167,13 @@ void GameSudo::Update()
 	{
 		_diff = (int)i;
 		if (_diff == 0)
-			CreateSudo(35);
+			CreateSudo(32);
 		else if (_diff == 1)
-			CreateSudo(40);
+			CreateSudo(30);
 		else if (_diff == 2)
-			CreateSudo(50);
+			CreateSudo(27);
 		else if (_diff == 3)
-			CreateSudo(60);
+			CreateSudo(24);
 		_tStart = g_time->GetTimeStamp();
 		_gameState = 1;
 	}
@@ -378,10 +378,10 @@ void GameSudo::Render()
 		g_system->SetCursorMode(System::CursorMode::NORMAL);
 }
 
-void GameSudo::CreateSudo(int remove_num)
+void GameSudo::CreateSudo(int fixed_num)
 {
 rebuild:
-	size_t remain_remove_num = remove_num;
+	size_t remain_remove_num = 81 - fixed_num;
 	Random::SetSeed(0);
 	// 清空
 	for (size_t j = 0; j < 9; ++j)
@@ -490,16 +490,10 @@ size_t GameSudo::CheckSole()
 				NumberNode& node = _vecNum[j][i];
 				if (node._number != 0)
 					continue;
-
-				// 从1-9 填
-				for (int val = 1; val <= 9; ++val)
-				{
-					if (CheckVaild(i, j, val))
-					{
-						node._number = val;
-					}
-					++count;
-				}
+				int val = GetMustNumber(i, j);
+				if (val)
+					node._number = val;
+				++count;
 			}
 		}
 		
@@ -519,6 +513,36 @@ size_t GameSudo::GetRemain()
 			++ret;
 	}
 	return ret;
+}
+
+int GameSudo::GetMustNumber(int x, int y)
+{
+	Array2<std::list<int>, 9, 9> arr_can;
+	// 计算当前局面，每一个空格子，可以填的数字（1-N个）
+
+	// 遍历空格子
+	for (size_t j = 0; j < 9; ++j)
+	{
+		for (size_t i = 0; i < 9; ++i)
+		{
+			NumberNode& node = _vecNum[j][i];
+			if (node._number != 0)
+				continue;
+
+			for (int val = 1; val <= 9; ++val)
+			{
+				if (CheckVaild(i, j, val))
+				{
+					arr_can[j][i].push_back(val);
+				}
+			}
+		}
+	}
+	std::list<int>& vec = arr_can[y][x];
+	if (vec.size() == 1)
+		return *vec.begin();
+	else
+		return 0;
 }
 
 Point GameSudo::Pos2Xy(const Position& pos)
