@@ -77,12 +77,6 @@ if(DEFINED FT_REQUIRE_ZLIB)
 endif()
 option(FT_REQUIRE_ZLIB "freetype查找外部zlib" ON)
 
-
-# zlib问题第一次需要生成两次cmake
-#set(ZLIB_INCLUDE_DIR ${CMAKE_SOURCE_DIR}/third/zlib)
-#set(ZLIB_LIBRARY ${CMAKE_BINARY_DIR}/${ZLIB_LIBRARY})
-#include_directories(${CMAKE_SOURCE_DIR}/third/other)
-
 include_directories(${CMAKE_SOURCE_DIR}/third/other)
 message("------------------解析第三方库------------------")
 message("------------------lz4 压缩库-------------------")

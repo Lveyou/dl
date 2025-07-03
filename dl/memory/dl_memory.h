@@ -13,8 +13,8 @@
 
 #include "memory/dl_buffer.h"
 
-// 与freetype编译冲突，不使用zlib
-#define DL_DISABLE_ZLIB
+// 与freetype编译冲突，不使用zlib（最新zlib貌似已经修复了，所以还是使用）
+//#define DL_DISABLE_ZLIB
 
 namespace dl::Memory
 {

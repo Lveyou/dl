@@ -3,6 +3,9 @@
 #include <cassert>
 
 #include <lz4.h>
+#ifndef DL_DISABLE_ZLIB
+#include <zlib.h>
+#endif
 
 #include "math/dl_algorithm.h"
 #include "base/dl_string.h"
