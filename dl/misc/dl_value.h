@@ -360,8 +360,8 @@ namespace dl
 	private:
 		void _log_cast_failed(ValueType type) const;
 
-		void _from_array(std::span<Value>& arr);
-		void _to_array(std::span<Value>& arr)const;
+		void _from_array(const std::span<Value>& arr);
+		void _to_array(const std::span<Value>& arr)const;
 		bool _check_array(size_t size) const;
 	};
 

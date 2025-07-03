@@ -393,12 +393,12 @@ namespace dl
 		return **_vector;
 	}
 
-	void Value::_from_array(std::span<Value>& arr)
+	void Value::_from_array(const std::span<Value>& arr)
 	{
 		for (size_t i = 0; i < arr.size(); ++i)
 			(*_vector)->GetVector().push_back(arr[i]);
 	}
-	void Value::_to_array(std::span<Value>& arr)const
+	void Value::_to_array(const std::span<Value>& arr)const
 	{
 		for (size_t i = 0; i < arr.size() && i < (*_vector)->GetVector().size(); ++i)
 			arr[i] = *(_vector[i]);

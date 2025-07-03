@@ -70,12 +70,12 @@ option(CURL_USE_OPENSSL "curl启用openssl（暂不支持）" OFF)
 if(DEFINED FT_DISABLE_ZLIB)
         unset(FT_DISABLE_ZLIB CACHE)
 endif()
-option(FT_DISABLE_ZLIB "freetype禁用内部zlib" OFF)
+option(FT_DISABLE_ZLIB "freetype禁用内部zlib" ON)
 
 if(DEFINED FT_REQUIRE_ZLIB)
         unset(FT_REQUIRE_ZLIB CACHE)
 endif()
-option(FT_REQUIRE_ZLIB "freetype查找外部zlib" OFF)
+option(FT_REQUIRE_ZLIB "freetype查找外部zlib" ON)
 
 
 # zlib问题第一次需要生成两次cmake
@@ -88,7 +88,7 @@ message("------------------解析第三方库------------------")
 message("------------------lz4 压缩库-------------------")
 add_subdirectory ("third/lz4")
 message("------------------zlib 压缩库---------")
-#add_subdirectory ("third/zlib")
+add_subdirectory ("third/zlib")
 message("------------------fmt 文本格式化库--------------")
 add_subdirectory ("third/fmt")
 
