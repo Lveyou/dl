@@ -196,6 +196,15 @@ void Panel::Render()
 	// 这里包含自动调用、手动调用的情况，但自动调用后执行
 	_bRender = true;
 
+	// TODO panel默认穿透
+	/*if (_pickupMode & E_SIZE)
+	{
+		if (IsPickup())
+		{
+			g_factory->SetOrderPickup(_order);
+		}
+	}*/
+
 	for (Components* cpt : _allEle)
 	{
 		if (Cpt::ElementData* comp = cpt->Get<Cpt::ElementData>())

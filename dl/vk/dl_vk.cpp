@@ -3471,7 +3471,7 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 
 					v._pos[0] = (float)pos[0];
 					v._pos[1] = (float)pos[1];
-					v._pos[2] = spr->_z;
+					v._pos[2] = spr->_order;
 
 					v._color = spr->_col[i];
 					v._uv = spr->_uv[i];

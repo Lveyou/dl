@@ -49,6 +49,7 @@ namespace dl::UI
 		_ui._spr = spr;
 		_ui._type = Type::SPRITE;
 
+		_ui._spr->SetUI(true);
 		_ui._spr->SetCoor(_coor);
 	}
 
@@ -58,6 +59,7 @@ namespace dl::UI
 		_ui._spr9 = spr9;
 		_ui._type = Type::SPRITE9;
 
+		_ui._spr9->SetUI(true);
 		_ui._spr9->GetCoor()->SetParent(_coor);
 	}
 

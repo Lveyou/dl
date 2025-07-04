@@ -118,11 +118,6 @@ public:
 	{
 		_col = col;
 	}
-	[[deprecated]]
-	void SetZ(float z)
-	{
-		_order = z;
-	}	
 	void SetOrder(float order)
 	{
 		_order = order;

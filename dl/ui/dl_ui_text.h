@@ -29,6 +29,7 @@ public:
 	{
 		Text* ret = new Text;
 		ret->_txt = txt;
+		ret->_txt->SetUI(true);
 		ret->SetElementData(Align::LT);
 		ret->SetOrder(Z_DEFAULT_UI);
 		return ret;

@@ -251,6 +251,7 @@ void System::Start(const ParamWindow& param)
 			g_lua->ExcuteFunction(_lua._funcUpdate);
 		}
 
+		g_factory->SetOrderPickup(1.0f); // 统一在Render处理OrderPickup
 		g_ui->_render();
 		g_scene->_render();
 		g_vk->GfxUnlock();

@@ -283,7 +283,10 @@ public:
 	{
 		return _fontSize[type];
 	}
-
+	/**
+	* @brief 是否被光标选中
+	*/
+	void SetUI(bool ui) { _ui = ui; }
 
 	/**
 	* @brief 是否被光标选中
@@ -336,6 +339,7 @@ private:
 	Coor* _coor;// 坐标系
 	std::vector<TextNode> _allNode;// 所有节点
 	bool _bFormat;// 格式化
+	bool _ui;	// 是否ui
 
 
 	Position _areaSize;// 占地大小（自己坐标系）

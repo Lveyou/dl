@@ -100,6 +100,7 @@ void ButtonSprite::_init(const std::vector<gcSprite>& mul_spr)
 	for (size_t i = 0; i < 3; ++i)
 	{
 		_spr[i] = mul_spr.size() > i ? mul_spr[i] : g_factory->CreateSpriteDefault();
+		_spr[i]->SetUI(true);
 	}
 	if (mul_spr.size() <= 3)
 	{//灰度叠加禁用效果

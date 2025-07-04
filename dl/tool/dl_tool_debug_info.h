@@ -54,7 +54,7 @@ public:
 			g_time->GetFPS(),
 			ri_2d._numDrawCall, ri_2d._numDrawCallTranslucent,
 			ri_2d._numSprite, ri_2d._numSpriteTranslucent,
-			g_ui->GetOrderPickup(),
+			g_factory->GetOrderPickup(),
 			ri_3d._numDrawCall,
 			ri_3d._numActor,
 			ri_3d._numLightDir, ri_3d._numLightDot, ri_3d._numLightSpot,

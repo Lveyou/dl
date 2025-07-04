@@ -196,10 +196,6 @@ public:
 	void RegisterAll(std::string_view path);
 
 	/**
-	* @brief 设置拾取ui的当前order
-	*/
-	void SetOrderPickup(float order) { _orderPickup = order; }
-	/**
 	* @brief 设置ui缩放
 	*/
 	void SetScale (float s)
@@ -228,8 +224,6 @@ public:
 	{
 		return _uiScale;
 	}
-
-	float GetOrderPickup() { return _orderPickup; }
 
 	const NTree<Panel*>& GetPanelAll()
 	{
@@ -312,8 +306,6 @@ private:
 	//! 当前ui缩放
 	Float _uiScale;
 	Size _sizeStandard;// 标准大小
-
-	float _orderPickup;
 
 	bool _bDebug;// 调试绘图
 	bool _bHide;// 隐藏ui界面

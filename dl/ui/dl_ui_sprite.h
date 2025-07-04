@@ -51,6 +51,7 @@ public:
 			spr->SetCoor(coor, true);
 		}
 		ret->_spr = spr;
+		ret->_spr->SetUI(true);
 		ret->SetMode(auto_size, fill_mode);
 		ret->SetOrder(Z_DEFAULT_UI);
 		return ret;

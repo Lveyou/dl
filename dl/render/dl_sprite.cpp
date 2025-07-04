@@ -3,6 +3,7 @@
 #ifndef DL_DISABLE_RENDER
 #include "io/dl_input.h"
 #include "render/dl_factory.h"
+#include "render/dl_graphics.h"
 
 namespace dl
 {
@@ -18,7 +19,7 @@ void Sprite::Render()
 
 	if (_ui && IsPickup())
 	{
-		//g_factory->SetOrderPickup(_z);
+		g_factory->SetOrderPickup(_order);
 	}
 
 	g_factory->_render_sprite(this);
@@ -31,15 +32,15 @@ void Sprite::SetOrder(float order)
 	if (order < 0)
 	{
 		log_err("设置范围错误，必须是[0, 1)：{}", order);
-		_z = 0;
+		_order = 0;
 	}
 	else if (order >= 1.0f)
 	{
 		log_err("设置范围错误，必须是[0, 1)：{}", order);
-		_z = 1.0f - std::numeric_limits<float>::epsilon();
+		_order = 1.0f - std::numeric_limits<float>::epsilon();
 	}
 	else
-		_z = order;
+		_order = order;
 }
 
 void Sprite::SetQuad(const Quad& quad)
@@ -104,34 +105,27 @@ bool Sprite::IsColorOne()
 
 bool Sprite::IsPickup()
 {
-	/*if (_ui && g_factory->GetOrderPickup() < _z)
+	if (_ui && g_factory->GetOrderPickup() < _order)
 	{
 		return false;
-	}*/
+	}
 	// 鼠标转换到自己坐标系
 	Position pos = _coor ? _coor->WorldToThis(toPosition(g_input->GetCursorPosition())) 
 		: toPosition(g_input->GetCursorPosition());
-	return Math::IsDotInTriangle(pos, Align::GetQuadTriangle0(_quad))
+	bool ret = Math::IsDotInTriangle(pos, Align::GetQuadTriangle0(_quad))
 		|| Math::IsDotInTriangle(pos, Align::GetQuadTriangle1(_quad));
+	if (ret && _ui && g_factory->GetOrderPickupShow())
+	{
+		g_gfx->SetCoor(_coor);
+		g_gfx->SetOrder(_order);
+		g_gfx->SetColor(createColor(ColorDef::GREEN, 0.2f));
+		g_gfx->QuadSolid2D(_quad);
+		g_gfx->SetColor(createColor(ColorDef::RED, 1.0f));
+		g_gfx->Line2D(_quad[0], _quad[2]);
+		g_gfx->Line2D(_quad[1], _quad[3]);
+	}
+	return ret;
 }
-
-
-//Sprite::Sprite(const Sprite& spr)
-//{
-//	//_imp = new SpriteImp(*spr._imp);
-//}
-
-
-//Sprite::Sprite()
-//{
-//	//_imp = new SpriteImp;
-//}
-
-
-//Sprite::~Sprite()
-//{
-//	//delete _imp;
-//}
 
 //-----------------------------------------SpriteSheet-----------------------------------------
 

@@ -3,8 +3,9 @@
 #ifndef DL_DISABLE_RENDER
 #include "math/dl_math.h"
 #include "dl_factory.h"
-#include "../io/dl_input.h"
-#include "dl_free_type.h"
+#include "io/dl_input.h"
+#include "render/dl_free_type.h"
+#include "render/dl_graphics.h"
 
 namespace dl
 {
@@ -14,6 +15,7 @@ constexpr float Z_TEXT = Math::OffsetOrder(Z_DEFAULT, 0, 1);
 Text::Text() :
 	_coor{ nullptr },
 	_bFormat{ false },
+	_ui{ false },
 	_fontId{ 0 },
 	_areaSize{},
 	_order{ Z_TEXT }
@@ -106,11 +108,26 @@ bool Text::IsPickup()
 {
 	if (_allNode.size() == 0)
 		return false;
+	if (_ui && g_factory->GetOrderPickup() < _order)
+		return false;
 
 	Position pos = _coor->WorldToThis(toPosition(g_input->GetCursorPosition()));
 
-	return Each::Less({}, pos)
+	bool ret = Each::Less({}, pos)
 		&& Each::Less(pos, _areaSize);
+
+	if (ret && _ui && g_factory->GetOrderPickupShow())
+	{
+		g_gfx->SetCoor(_coor);
+		g_gfx->SetOrder(_order);
+		g_gfx->SetColor(createColor(ColorDef::GREEN, 0.2f));
+		Quad quad = createQuad(_areaSize, false);
+		g_gfx->QuadSolid2D(quad);
+		g_gfx->SetColor(createColor(ColorDef::RED, 1.0f));
+		g_gfx->Line2D(quad[0], quad[2]);
+		g_gfx->Line2D(quad[1], quad[3]);
+	}
+	return ret;
 }
 
 std::size_t Text::Pos2Index(const Position& pos)
@@ -796,6 +813,11 @@ void Text::Render()
 	if (_update_scale())
 	{
 		_refresh_string();
+	}
+
+	if (_ui && IsPickup())
+	{
+		g_factory->SetOrderPickup(_order);
 	}
 
 	if (_sprBg)

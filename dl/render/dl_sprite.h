@@ -71,7 +71,7 @@ public:
 	*/
 	void Render();
 
-	float GetOrder() const { return _z; }
+	float GetOrder() const { return _order; }
 	Quad GetQuad() const { return _quad; }
 	Coor* GetCoor() const { return _coor; }
 	SpriteID GetID() const {return _id;}
@@ -212,7 +212,7 @@ private:
 	//id
 	SpriteID _id;//1为纹理区域，可以为-1代表失效（手动指定uv的情况）
 
-	float _z;
+	float _order;// 与z等价
 	bool _ui;//影响isPickup，防止穿透
 	bool _bOwnCoor;//拥有coor，为真时析构会delete coor
 

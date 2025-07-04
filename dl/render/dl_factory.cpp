@@ -9,6 +9,7 @@
 #include "io/dl_json.h"
 #include "system/dl_audio.h"
 #include "render/dl_render_def.h"
+#include "io/dl_input.h"
 
 namespace dl
 {
@@ -168,7 +169,7 @@ gcSprite Factory::CreateSpriteDefault(const Color& col /*= ColorDef::WHITE*/)
 	//等于0时，用户很有可能随后修改透明度
 	spr->_id = b_solid ? _imp->_idSolid : _imp->_idSolidTrans;
 	spr->_quad = QUAD_DEFAULT_SPRITE;
-	spr->_z = Z_DEFAULT;
+	spr->_order = Z_DEFAULT;
 
 	FactoryImp::SpriteInfo* spr_info = _imp->_get_sprite_info(spr->_id);
 	assert(spr_info);
@@ -206,7 +207,7 @@ gcSprite Factory::CreateSprite(const SpriteID& spr_id)
 
 	spr->_quad = createQuad(size, false)
 		- spr_info->_anchor;//偏移锚点
-	spr->_z = Z_DEFAULT;
+	spr->_order = Z_DEFAULT;
 	for (int i = 0; i != 4; ++i)
 		spr->_uv[i] = spr_info->_uv[i];
 #ifndef NDEBUG
@@ -528,7 +529,7 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 	spr->_id = { d0._idTex, d0._idRect};
 	spr->_quad = createQuad(Align::GetSize(rect0), false)
 		- char_spr._anchor;//偏移锚点
-	spr->_z = Z_DEFAULT;
+	spr->_order = Z_DEFAULT;
 	for (int i = 0; i != 4; ++i)
 		spr->_uv[i] = d0._uv[i];
 
@@ -541,7 +542,7 @@ float Factory::CreateSpriteChar(const CharInfo& info, gcSprite& spr, gcSprite& s
 		spr_outline->_id = { d1._idTex, d1._idRect };
 		spr_outline->_quad = createQuad(Align::GetSize(rect1), false)
 			- char_spr._anchor;//偏移锚点
-		spr_outline->_z = Z_DEFAULT;
+		spr_outline->_order = Z_DEFAULT;
 		for (int i = 0; i != 4; ++i)
 			spr_outline->_uv[i] = d1._uv[i];
 	}
@@ -636,6 +637,13 @@ void Factory::LoadColorCsv(std::string_view name)
 	}*/
 }
 
+
+void Factory::SetOrderPickup(float order)
+{
+	if (g_input->KeyDown(KeyCode::DELETE))
+		log_pause("当前拾取设置！");
+	_orderPickup = order;
+}
 
 void Factory::DeleteBinary(bool b_all, bool b_2d, bool b_3d)
 {
@@ -1206,7 +1214,9 @@ void Factory::_load_sprite()
 Factory::Factory() :
 	_bSetPath{ false },
 	_bUseBinary{ false },
-	_idTemp{0}
+	_bOrderPickupShow{ false },
+	_idTemp{ 0 },
+	_orderPickup{ 1.0f }
 {
 	_imp = new FactoryImp;
 }

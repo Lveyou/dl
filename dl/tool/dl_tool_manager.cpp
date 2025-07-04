@@ -32,7 +32,7 @@ namespace dl::Tool
 			_panelSwt->SetLocator(createLocatorY(20));
 			_panelSwt->SetPosPixel({ 60, 54 });
 
-			auto arr = { "总开关", "显示帧率", "使用尺子", "F1显示ui框架", "F2隐藏UI" };
+			auto arr = { "总开关", "显示帧率", "使用尺子", "F1显示ui框架", "F2隐藏UI", "UI拾取显示"};
 			for (auto& str : arr)
 			{
 				auto btn = g_ui->CreateButtonSpriteDefault(UI::Manager::ButtonStyle::SWITCH);
@@ -72,7 +72,13 @@ namespace dl::Tool
 				_ruler->Update();
 			if (_panelSwt->IsSelectIndex(4))
 				g_ui->SetHide(g_input->KeyState(KeyCode::F2));
+			if (_panelSwt->IsSelectIndex(5))
+				g_factory->SetOrderPickupShow(true);
+			else
+				g_factory->SetOrderPickupShow(false);
 		}
+		else
+			g_factory->SetOrderPickupShow(false);
 		// 删除缓存
 		if (_panelBtn->GetClickIndex() == 0)
 		{

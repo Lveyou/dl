@@ -337,6 +337,15 @@ public:
 
 	//-----------------------Other----------------------------
 	/**
+	* @brief 设置拾取ui的当前order
+	*/
+	void SetOrderPickup(float order);
+	float GetOrderPickup() { return _orderPickup; }
+
+	void SetOrderPickupShow(bool show) { _bOrderPickupShow = show; }
+	bool GetOrderPickupShow() { return _bOrderPickupShow; }
+
+	/**
 	* @brief 删除输出目录内容
 	*/
 	void DeleteBinary(bool b_all, bool b_2d, bool b_3d);
@@ -358,8 +367,11 @@ private:
 	std::string _strPathBinary;	//输出 根目录
 	std::string _strPathTemp;	//临时 根目录
 	bool _bSetPath;
-	bool _bUseBinary;	// 是否使用输出目录
-	std::size_t _idTemp;//临时文件使用id
+	bool _bUseBinary;			// 是否使用输出目录
+	bool _bOrderPickupShow;// 拾取检测调试绘图
+	std::size_t _idTemp;		//临时文件使用id
+
+	float _orderPickup;			// ui精灵拾取order
 
 	//颜色tag
 	std::unordered_map<std::string, Color> _hashTagColor;
