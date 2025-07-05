@@ -126,7 +126,7 @@ bool Sprite::IsPickup()
 void Sprite::RenderDebug()
 {
 	g_gfx->SetCoor(_coor);
-	g_gfx->SetOrder(_order);
+	g_gfx->SetOrder(Math::OffsetOrder(_order, 0, 0, -1));
 	g_gfx->SetColor(createColor(ColorDef::GREEN, 0.2f));
 	g_gfx->QuadSolid2D(_quad);
 	g_gfx->SetColor(createColor(ColorDef::RED, 1.0f));
