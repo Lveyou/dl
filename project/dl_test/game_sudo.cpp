@@ -155,6 +155,7 @@ GameSudo::GameSudo() :
 	{
 		UI::Panel* panel = _panelDiff->Clone();
 		panel->SetPosPixel({ 600 + 90, 50 + 320 });
+		//panel->ExGetButtonSprite()->SetString("生成1");
 		_panelSeed = panel;
 	}
 }
@@ -490,7 +491,7 @@ size_t GameSudo::CheckSole()
 				NumberNode& node = _vecNum[j][i];
 				if (node._number != 0)
 					continue;
-				int val = GetMustNumber(i, j);
+				int val = GetMustNumber((int)i, (int)j);
 				if (val)
 					node._number = val;
 				++count;
@@ -531,7 +532,7 @@ int GameSudo::GetMustNumber(int x, int y)
 
 			for (int val = 1; val <= 9; ++val)
 			{
-				if (CheckVaild(i, j, val))
+				if (CheckVaild((int)i, (int)j, val))
 				{
 					arr_can[j][i].push_back(val);
 				}

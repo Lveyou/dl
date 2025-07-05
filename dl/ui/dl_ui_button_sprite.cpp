@@ -21,7 +21,7 @@ UI::ButtonSprite* ButtonSprite::Clone()
 	if (_txtData)
 	{
 		ret->_txtData = new TextData(*_txtData);
-		ret->_txtData->_txt = g_factory->CloneText(_txtData->_txt, false);
+		ret->_txtData->_txt = g_factory->CloneText(_txtData->_txt);
 	}
 		
 
@@ -100,7 +100,6 @@ void ButtonSprite::_init(const std::vector<gcSprite>& mul_spr)
 	for (size_t i = 0; i < 3; ++i)
 	{
 		_spr[i] = mul_spr.size() > i ? mul_spr[i] : g_factory->CreateSpriteDefault();
-		_spr[i]->SetUI(true);
 	}
 	if (mul_spr.size() <= 3)
 	{//灰度叠加禁用效果
@@ -124,6 +123,10 @@ void ButtonSprite::_init(const std::vector<gcSprite>& mul_spr)
 		_sprDisable[1] = mul_spr[4];
 	}
 
+	for (auto& iter : _spr)
+		iter->SetUI(true);
+	for (auto& iter : _sprDisable)
+		iter->SetUI(true);
 	//
 	_update_coor();
 }

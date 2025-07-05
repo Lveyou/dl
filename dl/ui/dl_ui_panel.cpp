@@ -356,7 +356,7 @@ void Panel::_refresh_order()
 	// 更新元素
 	for (Components*& cpt : _allEle)
 	{
-		if (auto comp = cpt->Cast<Cpt::SetOrder>())
+		if (auto comp = cpt->Get<Cpt::SetOrder>())
 		{
 			comp->Call(Math::OffsetOrder(_order, 0, 0, -1));
 		}

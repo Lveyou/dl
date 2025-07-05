@@ -217,7 +217,7 @@ size_t Text::Pos2CursorIndex(const Position& pos)
 void Text::RenderDebug()
 {
 	g_gfx->SetCoor(_coor);
-	g_gfx->SetOrder(Math::OffsetOrder(_order, -1));
+	g_gfx->SetOrder(_order);
 	g_gfx->SetColor(createColor(ColorDef::GREEN, 0.2f));
 	Quad quad = createQuad(_areaSize, false);
 	g_gfx->QuadSolid2D(quad);

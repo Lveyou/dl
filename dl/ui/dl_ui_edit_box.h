@@ -101,7 +101,6 @@ public:
 
 	void Render()
 	{
-		//_panel->Render();
 		_txt->Render();
 
 		if(IsFocus()

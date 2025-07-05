@@ -88,7 +88,7 @@ public:
 	}
 	virtual void SetOrder(float order) override
 	{
-		for(auto& spr : _spr)
+		for (auto& spr : _spr)
 			spr->SetOrder(Math::OffsetOrder(order, 0, 0, 0));
 		for (auto& spr : _sprDisable)
 			spr->SetOrder(Math::OffsetOrder(order, 0, 0, 0));

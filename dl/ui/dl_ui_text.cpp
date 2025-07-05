@@ -21,7 +21,7 @@ void Text::SetElementData(const Align::Direction2& hv, const Position& pos)
 dl::UI::Text* Text::Clone()
 {
 	Text* ret = new Text;
-	ret->_txt = g_factory->CloneText(_txt, true);
+	ret->_txt = g_factory->CloneText(_txt);
 	ret->_cptElemData = _cptElemData;
 
 	//存在则复制 语言属性

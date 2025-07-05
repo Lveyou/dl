@@ -519,10 +519,10 @@ public:
 	//! 是否被鼠标选中（任意子元素、子面板被选中）
 	bool IsPickup()
 	{
-		if (g_factory->GetOrderPickup() < _order)
-			return false;
 		if (_pickupMode & E_SIZE)
 		{
+			if (g_factory->GetOrderPickup() < _order)
+				return false;
 			Position pos = _coor->WorldToThis(toPosition(g_input->GetCursorPosition()));
 			Position size = toPosition(GetSize());
 			if (pos[0] >= 0

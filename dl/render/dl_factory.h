@@ -283,7 +283,7 @@ public:
 	/**
 	* @brief 复制一个文本
 	*/
-	gcText CloneText(gcText txt, bool copy_str = false)
+	gcText CloneText(gcText txt, bool copy_str = true)
 	{
 		gcText ret = CreateText(
 			txt->_fontId, txt->_fontSize[0], txt->_col[0],
