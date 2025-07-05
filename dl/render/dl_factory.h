@@ -356,6 +356,22 @@ public:
 	FactoryImp* GetImp() { return _imp; }
 
 	void _render_sprite(Sprite* spr);
+
+	void _add_pickup_sprite(Sprite* spr)
+	{
+		_vecPickupSprite.push_back(spr);
+	}
+	void _add_pickup_text(Text* txt)
+	{
+		_vecPickupText.push_back(txt);
+	}
+	void _clear_pickup()
+	{
+		SetOrderPickup(1.0f);
+		_vecPickupSprite.clear();
+		_vecPickupText.clear();
+	}
+	void _render_pickup();
 private:
 	Factory();
 	~Factory();
@@ -375,6 +391,10 @@ private:
 
 	//颜色tag
 	std::unordered_map<std::string, Color> _hashTagColor;
+
+	// 拾取检测
+	std::vector<Sprite*> _vecPickupSprite;
+	std::vector<Text*> _vecPickupText;
 
 
 	//init之前会调用一次

@@ -70,12 +70,10 @@ void UIMain::Update()
 	if (_selectName.empty())
 	{// 主界面
 		_panel->Update();
-		_panel->Render();
 	}
 	else
 	{// 子界面
 		_uiInfo._panelInfo->Update();
-		_uiInfo._panelInfo->Render();
 
 		if (_uiInfo._btnBack->IsClick())
 		{
@@ -89,6 +87,18 @@ void UIMain::Update()
 	{
 		_selectName = name;
 		_change_scene();
+	}
+}
+
+void UIMain::Render()
+{
+	if (_selectName.empty())
+	{// 主界面
+		_panel->Render();
+	}
+	else
+	{// 子界面
+		_uiInfo._panelInfo->Render();
 	}
 }
 

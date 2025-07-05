@@ -129,7 +129,8 @@ void CallbackDrop(GLFWwindow* window, int count, const char** paths)
 System::System() :
 	_funcInit{ nullptr },
 	_funcRun{ nullptr },
-	_fullScreenMode{ FullScreenMode::WINDOW }
+	_fullScreenMode{ FullScreenMode::WINDOW },
+	_step{ SystemStep::START }
 {
 	_imp = new SystemImp;
 }
@@ -229,6 +230,7 @@ void System::Start(const ParamWindow& param)
 	//
 	while (!glfwWindowShouldClose(_imp->_window))
 	{
+		_step = SystemStep::UPDATE;
 		g_time->_frame._timeStamp = Time::GetTimeStamp();
 		g_time->_frame._timeStampMill = Time::GetTimeStampMillisecond();
 
@@ -251,9 +253,11 @@ void System::Start(const ParamWindow& param)
 			g_lua->ExcuteFunction(_lua._funcUpdate);
 		}
 
-		g_factory->SetOrderPickup(1.0f); // 统一在Render处理OrderPickup
+		_step = SystemStep::RENDER;
+		g_factory->_clear_pickup(); // 统一在Render处理OrderPickup
 		g_ui->_render();
 		g_scene->_render();
+		g_factory->_render_pickup();
 		g_vk->GfxUnlock();
 		//-----------------vk------------------
 		std::vector<VK::DrawCall> list_dc;

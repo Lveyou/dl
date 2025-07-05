@@ -41,6 +41,15 @@ struct ParamWindow
 	{}
 };
 
+//! 运行步骤
+enum class SystemStep
+{
+	START,
+	UPDATE,
+	RENDER,
+	RELEASE,
+};
+
 class SystemImp;
 class System
 {
@@ -164,6 +173,9 @@ public:
 	//! 设置窗口大小
 	void SetWindowSize(const Size& size);
 
+	//! 返回引擎运行状态
+	SystemStep GetStep() { return _step; }
+
 	//! 内部调用
 	void _add_drop_file(std::string_view str)
 	{
@@ -181,7 +193,8 @@ public:
 private:
 	SystemImp* _imp;
 	Func _funcInit;
-	Func _funcRun;
+	Func _funcRun; 
+	SystemStep _step;
 
 	CursorMode _cursorMode;
 	bool _bCursorModeChange;

@@ -619,6 +619,23 @@ void Factory::_render_sprite(Sprite* spr)
 		canvas->_allSprite.push_back(spr);
 }
 
+void Factory::_render_pickup()
+{
+	if (g_input->KeyDown(KeyCode::DELETE))
+		log_pause0("拾取检测");
+	if (_bOrderPickupShow)
+	{
+		if (!_vecPickupSprite.empty())
+		{
+			_vecPickupSprite.back()->RenderDebug();
+		}
+		if (!_vecPickupText.empty())
+		{
+			_vecPickupText.back()->RenderDebug();
+		}
+	}
+}
+
 struct ColorTag
 {
 	char _name[32];

@@ -4,6 +4,7 @@
 #include "io/dl_input.h"
 #include "render/dl_factory.h"
 #include "render/dl_graphics.h"
+#include "system/dl_system.h"
 
 namespace dl
 {
@@ -19,7 +20,12 @@ void Sprite::Render()
 
 	if (_ui && IsPickup())
 	{
+		if (g_system->GetStep() != SystemStep::RENDER)
+		{
+			log_err0("请在Render函数调用，否则无法正确处理拾取穿透！");
+		}
 		g_factory->SetOrderPickup(_order);
+		g_factory->_add_pickup_sprite(this);
 	}
 
 	g_factory->_render_sprite(this);
@@ -114,17 +120,18 @@ bool Sprite::IsPickup()
 		: toPosition(g_input->GetCursorPosition());
 	bool ret = Math::IsDotInTriangle(pos, Align::GetQuadTriangle0(_quad))
 		|| Math::IsDotInTriangle(pos, Align::GetQuadTriangle1(_quad));
-	if (ret && _ui && g_factory->GetOrderPickupShow())
-	{
-		g_gfx->SetCoor(_coor);
-		g_gfx->SetOrder(_order);
-		g_gfx->SetColor(createColor(ColorDef::GREEN, 0.2f));
-		g_gfx->QuadSolid2D(_quad);
-		g_gfx->SetColor(createColor(ColorDef::RED, 1.0f));
-		g_gfx->Line2D(_quad[0], _quad[2]);
-		g_gfx->Line2D(_quad[1], _quad[3]);
-	}
 	return ret;
+}
+
+void Sprite::RenderDebug()
+{
+	g_gfx->SetCoor(_coor);
+	g_gfx->SetOrder(_order);
+	g_gfx->SetColor(createColor(ColorDef::GREEN, 0.2f));
+	g_gfx->QuadSolid2D(_quad);
+	g_gfx->SetColor(createColor(ColorDef::RED, 1.0f));
+	g_gfx->Line2D(_quad[0], _quad[2]);
+	g_gfx->Line2D(_quad[1], _quad[3]);
 }
 
 //-----------------------------------------SpriteSheet-----------------------------------------

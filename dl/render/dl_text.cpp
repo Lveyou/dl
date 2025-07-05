@@ -6,6 +6,7 @@
 #include "io/dl_input.h"
 #include "render/dl_free_type.h"
 #include "render/dl_graphics.h"
+#include "system/dl_system.h"
 
 namespace dl
 {
@@ -115,18 +116,6 @@ bool Text::IsPickup()
 
 	bool ret = Each::Less({}, pos)
 		&& Each::Less(pos, _areaSize);
-
-	if (ret && _ui && g_factory->GetOrderPickupShow())
-	{
-		g_gfx->SetCoor(_coor);
-		g_gfx->SetOrder(_order);
-		g_gfx->SetColor(createColor(ColorDef::GREEN, 0.2f));
-		Quad quad = createQuad(_areaSize, false);
-		g_gfx->QuadSolid2D(quad);
-		g_gfx->SetColor(createColor(ColorDef::RED, 1.0f));
-		g_gfx->Line2D(quad[0], quad[2]);
-		g_gfx->Line2D(quad[1], quad[3]);
-	}
 	return ret;
 }
 
@@ -223,6 +212,18 @@ size_t Text::Pos2CursorIndex(const Position& pos)
 			++ret;
 	}
 	return ret;
+}
+
+void Text::RenderDebug()
+{
+	g_gfx->SetCoor(_coor);
+	g_gfx->SetOrder(_order);
+	g_gfx->SetColor(createColor(ColorDef::GREEN, 0.2f));
+	Quad quad = createQuad(_areaSize, false);
+	g_gfx->QuadSolid2D(quad);
+	g_gfx->SetColor(createColor(ColorDef::RED, 1.0f));
+	g_gfx->Line2D(quad[0], quad[2]);
+	g_gfx->Line2D(quad[1], quad[3]);
 }
 
 Text::~Text()
@@ -817,7 +818,12 @@ void Text::Render()
 
 	if (_ui && IsPickup())
 	{
+		if (g_system->GetStep() != SystemStep::RENDER)
+		{
+			log_err0("请在Render函数调用，否则无法正确处理拾取穿透！");
+		}
 		g_factory->SetOrderPickup(_order);
+		g_factory->_add_pickup_text(this);
 	}
 
 	if (_sprBg)

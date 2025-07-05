@@ -183,6 +183,7 @@ public:
 		}
 	}
 
+	void RenderDebug();
 
 	~Sprite()
 	{

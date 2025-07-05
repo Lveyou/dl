@@ -43,6 +43,7 @@ public:
 	UIMain();
 
 	virtual void Update() override;
+	virtual void Render() override;
 private:
 	UI::Panel* _panel;// 主菜单
 	UI::Panel* _panelMod;

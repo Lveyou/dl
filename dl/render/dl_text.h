@@ -325,6 +325,8 @@ public:
 	*/
 	size_t Pos2CursorIndex(const Position& pos);
 
+	void RenderDebug();
+
 	~Text();
 private:
 	Text();
