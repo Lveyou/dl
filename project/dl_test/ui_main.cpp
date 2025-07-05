@@ -92,14 +92,6 @@ void UIMain::Update()
 
 void UIMain::Render()
 {
-	if (_selectName.empty())
-	{// 主界面
-		_panel->Render();
-	}
-	else
-	{// 子界面
-		_uiInfo._panelInfo->Render();
-	}
 }
 
 void UIMain::_change_scene()

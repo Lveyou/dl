@@ -108,13 +108,13 @@ public:
 	*/
 	static Menu* Create(
 		Background* bg_menu, Panel* panel_menu, const Locator& loc_menu,
-		Background* bg_combo, Panel* panel_btn, const Locator& loc_btn)
+		Background* bg_combox, Panel* panel_btn, const Locator& loc_btn)
 	{
 		Menu* ret = new Menu;
 		ret->_bgMenu = bg_menu;
 		ret->_panelMenu = panel_menu;
 		ret->_locMenu = loc_menu;
-		ret->_bgCombo = bg_combo;
+		ret->_bgCombox = bg_combox;
 		ret->_panelBtn = panel_btn;
 		ret->_locButton = loc_btn;
 		ret->_init();
@@ -124,9 +124,7 @@ public:
 
 	void Update();
 
-	void Render()
-	{
-	}
+	void Render();
 	/**
 	* @brief 构建ui
 	* @param[in] data 数据
@@ -203,7 +201,7 @@ private:
 
 	Panel* _panel;
 	Background* _bgMenu; // 菜单背景
-	Background* _bgCombo;// 下拉框背景
+	Background* _bgCombox;// 下拉框背景
 	Panel* _panelMenu;// 菜单按钮模板
 	Panel* _panelBtn;// 子项按钮模板
 	Locator _locMenu;
@@ -213,6 +211,10 @@ private:
 	Position _sizeBg;
 	Position _offsetMenu;
 
+	struct Temp
+	{
+		bool _bRenderCombox;
+	}_tp;
 
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;

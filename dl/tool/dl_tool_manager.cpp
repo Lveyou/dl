@@ -23,7 +23,7 @@ namespace dl::Tool
 			_panel->Add(bg);
 
 			auto btn = g_ui->CreateButtonSpriteDefault(UI::Manager::ButtonStyle::CLOSE);
-			btn->SetElementData(Align::RT, { 800, 0 });
+			btn->SetElementData(Align::RT, { 600, 0 });
 			_panel->Add(btn);
 			_btnClose = btn;
 		}

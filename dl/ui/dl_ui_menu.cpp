@@ -44,12 +44,12 @@ namespace dl::UI
 	{
 		_panel->SetOrder(Math::OffsetOrder(order, 0, 0, 0));
 		_bgMenu->SetOrder(Math::OffsetOrder(order, 0, 0, -1));
-		_bgCombo->SetOrder(Math::OffsetOrder(order, 0, 0, -3));
+		_bgCombox->SetOrder(Math::OffsetOrder(order, 0, 0, -3));
 	}
 
 	Menu::~Menu()
 	{
-		delete _bgCombo;
+		delete _bgCombox;
 		g_ui->DeletePanel(_panelMenu);
 		g_ui->DeletePanel(_panelBtn);
 	}
@@ -90,6 +90,7 @@ namespace dl::UI
 		// 菜单栏分为点击前、点击后
 		_panel->Update();
 
+		_tp._bRenderCombox = false;
 		UI::Panel* panel_select = _panel->GetChildSelect();
 		if (panel_select)
 		{
@@ -102,15 +103,21 @@ namespace dl::UI
 			Position pos = panel_select->GetPosition();
 			pos += _offsetMenu;
 			pos[1] += panel_select->GetRect()[3];
-			_bgCombo->SetOffset(pos);
-			_bgCombo->SetSize({ 400,400 });
-			_bgCombo->Render();
+			_bgCombox->SetOffset(pos);
+			_bgCombox->SetSize({ 400,400 });
+			_tp._bRenderCombox = true;
 		}
+	}
+
+	void Menu::Render()
+	{
+		if(_tp._bRenderCombox)
+			_bgCombox->Render();
 	}
 
 	void Menu::RenderDebug()
 	{
-		_bgCombo->RenderDebug();
+		_bgCombox->RenderDebug();
 	}
 
 }
