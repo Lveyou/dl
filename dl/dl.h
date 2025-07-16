@@ -48,6 +48,7 @@
 #include <tool/dl_tool_ruler.h>
 #include <tool/dl_tool_archiver.h>
 #include <tool/dl_tool_manager.h>
+#include <tool/dl_tool_ctrl_2d.h>
 
 
 //#include <render/dl_factory.h>

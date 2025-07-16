@@ -13,6 +13,7 @@
 
 #include "base/dl_type_def.h"
 #include "misc/dl_component.h"
+#include "io/dl_input.h"
 
 namespace dl
 {
@@ -101,20 +102,24 @@ namespace Cpt
 		bool _bControlPanel;// 独立使用时无效
 		RectF _areaPickup;	// 拾取范围
 		RectF _areaRange;	// 拖拽范围
+		MouseCode _key;		// 响应按钮
 
 		Drag() :
 			_bEnable{ true },
 			_bControlPanel{ false },
 			_areaPickup{},
 			_areaRange{},
+			_key{ MouseCode::LEFT },
 			_state{ 0 },
-			_posClick{}
+			_xyClick{},
+			_posOld{}
 		{}
 		//! 可独立使用
 		void Update(Coor* coor, bool is_pickup);
 	public:
 		int _state; // 0.未点击 1.拖拽中
-		Position _posClick; // 拖拽点击位置
+		Point _xyClick; // 拖拽点击位置（世界）
+		Position _posOld;
 		Position _posMove;
 	};
 }

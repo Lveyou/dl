@@ -67,6 +67,7 @@ private:
 //按键定义，与glfw一致
 enum class MouseCode
 {
+	UNKNOWN = -1,
 	LEFT = 0,
 	RIGHT = 1,
 	MIDDLE = 2,
