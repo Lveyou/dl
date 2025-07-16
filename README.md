@@ -13,7 +13,8 @@ C++ drawing library
 
 #### 注意事项
 
-1. 拉取仓库时，请勿勾选拉取子模块
+:heavy_exclamation_mark: `拉取仓库时，请勿勾选拉取子模块`
+
 
 #### 安装教程
 
