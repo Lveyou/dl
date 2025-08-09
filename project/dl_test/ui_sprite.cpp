@@ -197,7 +197,7 @@ void UISprite::_add_test()
 		ball._v[0] = v * cos(direction);
 		ball._v[1] = v * sin(direction);
 
-		ball._spr = g_factory->CreateSprite(fmt::format("cat_girl.{}", Random::Integer(0, 106)));
+		ball._spr = g_factory->CreateSprite(fmt::format("{:0>5}", Random::Integer(30, 90)));
 		ball._spr->SetOrder(0.5f);
 		ball._spr->CreateCoor();
 		ball._spr->GetCoor()->SetPosition(toPosition(g_system->GetWindowSize() / 2u));
