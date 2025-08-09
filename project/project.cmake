@@ -38,6 +38,7 @@ endif()
 
 if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD 23)
 endif()
 
 # dl库

@@ -79,11 +79,16 @@ public:
 		return Integer(0, 1) == 1;
 	}
 
+	/**
+	* @brief 返回[min,max]区间的 int型整数
+	*/
 	static int Int(int min, int max)
 	{
 		return Integer(min, max);
 	}
-
+	/**
+	* @brief 返回[min,max]区间的 unsigned型整数
+	*/
 	static unsigned Uint(unsigned min, unsigned max)
 	{
 		return Integer(min, max);

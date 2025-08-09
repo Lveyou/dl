@@ -10,26 +10,28 @@ namespace Cpt
 		_posMove = {};
 		if (_state == 0)
 		{
-			if (g_input->KeyDown(MouseCode::LEFT))
+			if (g_input->KeyDown(_key))
 			{
 				if (is_pickup)
 				{
 					_state = 1;
-					_posClick = coor->WorldToThis(toPosition(g_input->GetCursorPosition()));
+					_xyClick = g_input->GetCursorPosition();
+					_posOld = coor->GetPosition();
 				}
 			}
 		}
 		else
 		{
-			if (g_input->KeyUp(MouseCode::LEFT))
+			if (g_input->KeyUp(_key))
 			{
 				_state = 0;
 			}
 			else
 			{
-				Position pos = coor->WorldToThis(toPosition(g_input->GetCursorPosition()));
-				_posMove = pos - _posClick;
-				coor->DtPosition(_posMove);
+				Point dt = g_input->GetCursorPosition() - _xyClick;
+				_posMove = coor->WorldToThis(toPosition(dt));
+				_posMove = coor->ThisToParent(_posMove);
+				coor->SetPosition(_posOld + _posMove);
 			}
 		}
 	}

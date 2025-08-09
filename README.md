@@ -11,6 +11,11 @@ C++ drawing library
 |---------|------|---------|------|
 |OK  | OK     | TODO    | TODO |
 
+#### 注意事项
+
+:heavy_exclamation_mark: `拉取仓库时，请勿勾选拉取子模块`
+
+
 #### 安装教程
 
 win32
