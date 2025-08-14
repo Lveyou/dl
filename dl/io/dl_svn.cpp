@@ -218,7 +218,7 @@ namespace dl
 	{
 		_exe = svn_path;
 		if (!dl::File::IsExist(_exe)
-			|| dl::File::GetFilename(svn_path) != "svn.exe")
+			|| dl::File::GetFileName(svn_path) != "svn.exe")
 			return false;
 		return true;
 	}

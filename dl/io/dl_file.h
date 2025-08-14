@@ -51,6 +51,7 @@ namespace dl::File
 void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 	std::string_view regex = "", bool recursion = true);
 
+
 /**
 * @brief 获取文件夹当前内容
 * @param[in] path 路径
@@ -233,7 +234,7 @@ std::string GetExtension(std::string_view path_name, bool has_dot = false);
 * @param[in] path_name
 * @note a/b返回b，a/b/返回空
 */
-std::string GetFilename(std::string_view path_name);
+std::string GetFileName(std::string_view path_name);
 /**
 * @brief 返回文件名不含后缀
 * @param[in] path_name
@@ -345,5 +346,29 @@ std::string PathPublic();
 //}
 
 void InitFileSystem();
+
+
+namespace Lua
+{
+	inline std::vector<std::string> lua_GetPathFileAll_3(std::string_view path, std::string_view regex /*= ""*/, bool recursion /*= true*/)
+	{
+		std::vector<std::string> ret;
+		GetPathFileAll(path, ret, regex, recursion);
+		return ret;
+	}
+	inline std::vector<std::string> lua_GetPathFileAll_2(std::string_view path,
+		std::string_view regex)
+	{
+		std::vector<std::string> ret;
+		GetPathFileAll(path, ret, regex, true);
+		return ret;
+	}
+	inline std::vector<std::string> lua_GetPathFileAll_1(std::string_view path)
+	{
+		std::vector<std::string> ret;
+		GetPathFileAll(path, ret, "", true);
+		return ret;
+	}
+}
 
 }

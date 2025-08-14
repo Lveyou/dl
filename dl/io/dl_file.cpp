@@ -625,7 +625,7 @@ std::string GetExtension(std::string_view path_name, bool has_dot /*= false*/)
 	return {};
 }
 
-std::string GetFilename(std::string_view path_name)
+std::string GetFileName(std::string_view path_name)
 {
 	try
 	{
@@ -1001,5 +1001,6 @@ bool Rename(std::string_view src, std::string_view tar)
 	}
 	return false;
 }
+
 
 }
