@@ -5,6 +5,8 @@
 
 #include "dl_lua_register.h"
 
+#include "io/dl_file.h"
+
 namespace dl
 {
 	LuaScript* g_lua;
@@ -24,7 +26,15 @@ namespace dl
 
 	bool LuaScript::DoFile(std::string_view path_name)
 	{
-		int ret = luaL_dofile(L, (_pathRoot + path_name).data());
+		Buffer buf = File::GetBuffer(path_name);
+
+		int ret = luaL_loadbuffer(L, (const char*)buf.data(), buf.size(), path_name.data());
+		if (ret)
+		{
+			log_err("lua 执行（加载）失败：[{}]：{}", path_name, lua_tostring(L, -1));
+			return false;
+		}
+		ret = lua_pcall(L, 0, 0, 0);
 		if (ret)
 		{
 			log_err("lua 执行失败：[{}]：{}", path_name, lua_tostring(L, -1));

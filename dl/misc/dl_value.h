@@ -171,7 +171,10 @@ namespace dl
 			_vector = new SharedVector(std::make_shared<ValueVector>(
 					ClassType2ValueType<T>()));
 
-			_from_array(arr);
+			std::array<Value, N> arr_value;
+			for (size_t i = 0; i < N; ++i)
+				arr_value[i] = arr[i];
+			_from_array(arr_value);
 		}
 
 		ValueType GetType() { return _type; }

@@ -87,6 +87,17 @@ namespace dl
 		lua_setglobal(L, "factory");*/
 	}
 
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <Windows.h>
+	void lua_register_win32(lua_State* L)
+	{
+		luabridge::getGlobalNamespace(L)
+			.addFunction("system", &system);
+	}
+
+#endif
+
 	void lua_register_all(lua_State* L)
 	{
 		lua_register_base(L);
@@ -94,6 +105,10 @@ namespace dl
 		lua_register_gfx(L);
 		lua_register_ui(L);
 		lua_register_factory(L);
+
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+		lua_register_win32(L);
+#endif
 	}
 
 }
