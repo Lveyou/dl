@@ -1,0 +1,10 @@
+/log
+/*.ilk
+/*.pdb
+/*.exe
+/memory_leak_report.txt
+/vld.ini
+/temp
+/binary
+/dl
+/Microsoft.DTfW.DHL.manifest
