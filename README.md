@@ -11,9 +11,11 @@ C++ drawing library
 |---------|------|---------|------|
 |OK  | OK     | TODO    | TODO |
 
+#### 示例截图
+![2d绘图性能测试](document/%E6%B5%8B%E8%AF%95%E6%88%AA%E5%9B%BE/%E5%90%8C%E5%B1%8F10%E4%B8%87%E7%B2%BE%E7%81%B540%E5%B8%A7%EF%BC%88GTX3060%EF%BC%89.png)
 #### 注意事项
-
 :heavy_exclamation_mark: `拉取仓库时，请勿勾选拉取子模块`
+:heavy_exclamation_mark: `无发布版本，非商业化，欢迎志同道合的人加入`
 
 
 #### 安装教程
