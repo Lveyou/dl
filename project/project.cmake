@@ -24,6 +24,10 @@ message("源文件数：" ${SRC_LIST_NUM})
 #    message("${var}")
 #endforeach()
 
+# 目标文件夹
+set(PATH_OUT ${PROJECT_BINARY_DIR}/bin)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PATH_OUT})
+
 # 安卓为动态链接库
 if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 if(DL_DISABLE_CONSOLE)
@@ -70,30 +74,41 @@ else()
     set(DL_PATH_VLD ${CMAKE_SOURCE_DIR}/third/vld/bin/Win32)
 endif()
 
-# 目标文件夹
-set(PATH_OUT ${PROJECT_BINARY_DIR})
 
-# 复制资源 dl
+
+## 复制资源
+#add_custom_command(TARGET ${PROJECT_NAME}
+#    PRE_BUILD
+#    COMMAND ${CMAKE_COMMAND} -E remove_directory ${PATH_OUT}
+#    COMMENT "清理资源完成")
+#add_custom_command(TARGET ${PROJECT_NAME}
+#    POST_BUILD
+#    COMMAND ${CMAKE_COMMAND} -E copy_directory ${PATH_RES} ${PATH_OUT}
+#    COMMENT "复制资源完成")
+
+
+# 资源软链接
+add_custom_command(TARGET ${PROJECT_NAME}
+    PRE_BUILD
+    COMMAND ${CMAKE_COMMAND} -E remove_directory ${PATH_OUT}
+    COMMAND cmd /c ${CMAKE_SOURCE_DIR}/project/copy_res.bat ${PATH_RES} ${PATH_OUT})
+# 复制dl必要资源
 if (USE_RENDER)
     add_custom_command(TARGET ${PROJECT_NAME}
-        POST_BUILD
+        PRE_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory ${DL_PATH_RES}/dl ${PATH_OUT}/dl)
 endif()
-# 复制资源
-add_custom_command(TARGET ${PROJECT_NAME}
-    POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory ${PATH_RES} ${PATH_OUT})
 # 复制vld
 if (CMAKE_BUILD_TYPE MATCHES "Debug")
     add_custom_command(TARGET ${PROJECT_NAME}
-        POST_BUILD
+        PRE_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory ${DL_PATH_VLD} ${PATH_OUT})
     add_custom_command(TARGET ${PROJECT_NAME}
-        POST_BUILD
+        PRE_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/third/vld/vld.ini ${PATH_OUT})
 endif()
 
-    
+
 install(DIRECTORY ${PATH_RES}/ DESTINATION bin/${PROJECT_NAME})
  if (USE_RENDER)
     install(DIRECTORY ${CMAKE_SOURCE_DIR}/res/dl DESTINATION bin/${PROJECT_NAME})
