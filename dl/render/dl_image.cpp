@@ -44,6 +44,11 @@ dl::Image* createImage(std::string_view path_name)
 		Size{ (unsigned)texWidth, (unsigned)texHeight },
 		(uint32_t*)pixels);
 	stbi_image_free(pixels);
+	// 24位色，透明通道处理
+	if (texChannels == 3)
+	{
+		Every::Replace(*ret, 0xff000000, 0u);
+	}
 	return ret;
 }
 

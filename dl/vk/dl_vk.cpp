@@ -1154,7 +1154,7 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 		// 绑定管线
 		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _2d._graphicsPipelineTrans);
 		if (list_dc.empty())
-		{// 前面被绑，这里绑一次
+		{// 前面没绑，这里绑一次
 			// 绑定索引缓冲
 			vkCmdBindIndexBuffer(command_buffer, _2d._indexBuffer, 0, VK_INDEX_TYPE_UINT32);
 		}
@@ -3508,9 +3508,6 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 			dc._scissorRect = spr->_scissorRect;
 			dc._viewport = spr->_viewport;
 			dc._sampler = spr->_sampler;
-
-			//此处错误的只判断了z值相等，必须使用 std::find。（因为map使用<操作符来查找）
-			//map_dc_z[dcz].push_back(spr);
 
 			auto iter1 = find(vec_dc_z.begin(), vec_dc_z.end(), dcz);
 			if (iter1 == vec_dc_z.end())
