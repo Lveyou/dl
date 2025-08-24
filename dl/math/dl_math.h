@@ -501,7 +501,7 @@ constexpr unsigned div_found_fast(unsigned n, unsigned d)
 */
 constexpr float OffsetOrder(float order, int u = 1, int v = 0, int w = 0)
 {
-	constexpr int NUM_ORDER_DT = 32;
+	constexpr int NUM_ORDER_DT = 100;
 	float ret = order + (w + v * NUM_ORDER_DT + u * NUM_ORDER_DT * NUM_ORDER_DT)
 		* std::numeric_limits<float>::epsilon();
 	if (!is_saturate(ret))

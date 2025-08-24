@@ -29,8 +29,7 @@ void ListBox::_init()
 	_item->SetAutoCoor(false);
 	_item->GetCoor()->SetParent(_coorItem);
 	_item->SetOrderMode(Panel::FORCE);
-
-	SetOrder(Z_DEFAULT_UI);
+	_item->SetPickupMode(Panel::E_ELEMENT);
 
 	for (size_t i = 0; i < _num; ++i)
 	{
@@ -43,6 +42,8 @@ void ListBox::_init()
 
 	_cptElemData._hv = Align::LT;
 	_cptElemData._size = toPosition(_panel->GetSize());
+
+	SetOrder(Z_DEFAULT_UI);
 }
 
 void ListBox::_limit_select(std::size_t i_select)

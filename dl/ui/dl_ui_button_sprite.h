@@ -90,8 +90,6 @@ public:
 	{
 		for (auto& spr : _spr)
 			spr->SetOrder(Math::OffsetOrder(order, 0, 0, 0));
-		for (auto& spr : _sprDisable)
-			spr->SetOrder(Math::OffsetOrder(order, 0, 0, 0));
 		if(_txtData)
 			_txtData->_txt->SetOrder(Math::OffsetOrder(order, 0, 0, -1));
 	}
@@ -109,14 +107,13 @@ private:
 	void _init(const std::vector<gcSprite>& mul_spr);
 
 	ArrayEnum<gcSprite, Button::State::MAX_NUM> _spr;
-	std::array<gcSprite, 2> _sprDisable;
 	
 	struct TextData
 	{
 		gcText _txt;
 		Align::Direction2 _hv;// 在按钮的位置
-		std::array<Color, 5> _col;
-		std::array<Position, 5> _offset;
+		ArrayEnum<Color, Button::State::MAX_NUM> _col;
+		ArrayEnum<Position, Button::State::MAX_NUM> _offset;
 	};
 	TextData* _txtData;
 
@@ -144,8 +141,6 @@ private:
 		{
 			iter->SetCoor(_coor);
 		}
-		_sprDisable[0]->SetCoor(_coor);
-		_sprDisable[1]->SetCoor(_coor);
 		if(_txtData)
 			_txtData->_txt->GetCoor()->SetParent(_coor);
 	}

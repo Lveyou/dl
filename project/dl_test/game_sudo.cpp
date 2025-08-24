@@ -90,6 +90,8 @@ GameSudo::GameSudo() :
 			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
 				UI::Manager::ButtonStyle::NORMAL);
 			btn->SetString(ARR_DIFF[i]);
+			if (i != 0)
+				btn->SetDisable(true);
 			panel->Add(btn);
 		}
 		_panelMenu = panel;

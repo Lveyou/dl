@@ -60,9 +60,10 @@ namespace dl::UI
 			{
 				Panel* panel = _allItem[i];
 				panel->Update();
-				if (g_input->KeyUp(MouseCode::LEFT) && panel->IsPickup())
+				if (g_input->KeyUp(MouseCode::LEFT))
 				{// 选中
-					i_select = cur + i;
+					if(panel->IsPickup())
+						i_select = cur + i;
 				}
 			}
 			// 合法性处理
@@ -138,14 +139,12 @@ namespace dl::UI
 		//! 设置绘制顺序
 		void SetOrder(float order)
 		{
-			//_bg->SetOrder(order);
-			//_sprOver->SetOrder(Math::OffsetOrder(order, 0, 0, -2));
+			_panel->SetOrder(order);
 			_item->SetOrder(Math::OffsetOrder(order, 0, 0, -1));
 			for (Panel* panel : _allItem)
 			{
 				panel->SetOrder(Math::OffsetOrder(order, 0, 0, -1));
 			}
-			//_sprSelect->SetOrder(Math::OffsetOrder(order, 0, 0, -4));
 		}
 
 		//! 设置子元素的定位器

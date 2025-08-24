@@ -44,7 +44,7 @@ public:
 		return (size_t)e < (size_t)N;
 	}
 
-	size_t size() { return N; }
+	size_t size() { return (size_t)N; }
 
 	V* begin() { return _data; }
 	V* end() { return _data + (size_t)N; }

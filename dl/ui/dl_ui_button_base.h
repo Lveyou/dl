@@ -31,8 +31,11 @@ public:
 	enum class State
 	{
 		NORMAL, //!< 普通
-		OVER,	//!< 鼠标经过
-		DOWN,	//!< 持续按下
+		OVER,	//!< 经过
+		DOWN,	//!< 按下
+		DISABLE,//!< 禁用
+		DOWN_OVER, //!< 按下经过（Switch使用）
+		DOWN_DISABLE,//!< 按下禁用（Switch、Radio使用）
 		MAX_NUM
 	};
 

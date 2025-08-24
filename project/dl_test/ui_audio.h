@@ -20,7 +20,7 @@ public:
 
 
 		{
-			UI::ListBox* lst = g_ui->CreateListBoxDefault(true);
+			UI::ListBox* lst = g_ui->CreateListBoxDefault(false);
 			lst->SetItemCallback([](UI::Panel* item, Value v) {
 				if (v)
 					item->ExSetString(v.ToString());

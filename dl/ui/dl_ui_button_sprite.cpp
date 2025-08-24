@@ -11,22 +11,19 @@ UI::ButtonSprite* ButtonSprite::Clone()
 {
 	// 注意基类Control复制的正确性
 	ButtonSprite* ret = new ButtonSprite(*this);
-	/*ret->_coor = Coor::Create(_coor->GetParent());
-	ret->_reset_cpt();*/
-	ret->_spr[State::NORMAL] = g_factory->CloneSprite(_spr[State::NORMAL]);
-	ret->_spr[State::OVER] = g_factory->CloneSprite(_spr[State::OVER]);
-	ret->_spr[State::DOWN] = g_factory->CloneSprite(_spr[State::DOWN]);
-	ret->_sprDisable[0] = g_factory->CloneSprite(_sprDisable[0]);
-	ret->_sprDisable[1] = g_factory->CloneSprite(_sprDisable[1]);
+
+	for (size_t i = 0; i != _spr.size(); ++i)
+	{
+		ret->_spr[i] = g_factory->CloneSprite(_spr[i]);
+	}
+
 	if (_txtData)
 	{
 		ret->_txtData = new TextData(*_txtData);
 		ret->_txtData->_txt = g_factory->CloneText(_txtData->_txt);
 	}
 		
-
 	ret->_update_coor();
-	//ret->SetElementData(Horizontal::LEFT, Vertical::CENTER);
 	return ret;
 }
 
@@ -97,35 +94,32 @@ void ButtonSprite::SetString(std::string_view str)
 
 void ButtonSprite::_init(const std::vector<gcSprite>& mul_spr)
 {
-	for (size_t i = 0; i < 3; ++i)
+	for (size_t i = 0; i < (size_t)State::MAX_NUM; ++i)
 	{
-		_spr[i] = mul_spr.size() > i ? mul_spr[i] : g_factory->CreateSpriteDefault();
-	}
-	if (mul_spr.size() <= 3)
-	{//灰度叠加禁用效果
-		if (mul_spr.size() < 3)
-			log_err0("精灵按钮至少需要3个精灵！");
-		_sprDisable[0] = g_factory->CloneSprite(mul_spr[0]);
-		_sprDisable[1] = g_factory->CloneSprite(mul_spr[2]);
-		_sprDisable[0]->SetColor(ColorDef::DISABLE);
-		_sprDisable[1]->SetColor(ColorDef::DISABLE);
-	}
-	if (mul_spr.size() == 4)
-	{//用一样的禁用状态
-		_sprDisable[0] = mul_spr[3];
-		_sprDisable[1] = g_factory->CloneSprite(mul_spr[3]);
-	}
-	else if (mul_spr.size() >= 5)
-	{//2个禁用状态
-		if (mul_spr.size() > 5)
-			log_warn0("传入超过5个精灵没有意义！");
-		_sprDisable[0] = mul_spr[3];
-		_sprDisable[1] = mul_spr[4];
+		if(i < mul_spr.size())
+			_spr[i] = mul_spr[i];
 	}
 
+	if (!_spr[State::NORMAL])
+		_spr[State::NORMAL] = g_factory->CreateSpriteDefault();
+
+	if (!_spr[State::OVER])
+		_spr[State::OVER] = g_factory->CloneSprite(_spr[State::NORMAL]);
+
+	if (!_spr[State::DOWN])
+		_spr[State::DOWN] = g_factory->CloneSprite(_spr[State::NORMAL]);
+		
+	if (!_spr[State::DISABLE])
+		_spr[State::DISABLE] = g_factory->CloneSprite(_spr[State::NORMAL]);
+
+	if (!_spr[State::DOWN_OVER])
+		_spr[State::DOWN_OVER] = g_factory->CloneSprite(_spr[State::DOWN]);
+
+	if (!_spr[State::DOWN_DISABLE])
+		_spr[State::DOWN_DISABLE] = g_factory->CloneSprite(_spr[State::DOWN]);
+
+
 	for (auto& iter : _spr)
-		iter->SetUI(true);
-	for (auto& iter : _sprDisable)
 		iter->SetUI(true);
 	//
 	_update_coor();
