@@ -50,6 +50,7 @@ private:
 	std::string _selectName;
 
 	UIInfo _uiInfo;
+	UI::Sprite* _sprBg;
 
 	void _change_scene();
 

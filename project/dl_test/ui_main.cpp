@@ -15,6 +15,7 @@ UIMain::UIMain()
 		GetPanelRoot()->SetOrderMode(UI::Panel::FORCE);
 		GetPanelRoot()->SetOrder(0.9f);
 		GetPanelRoot()->Add(ui_spr);
+		_sprBg = ui_spr;
 	}
 
 	_panel = CreatePanel("root");
@@ -96,6 +97,7 @@ void UIMain::Render()
 
 void UIMain::_change_scene()
 {
+	_sprBg->SetVisible(true);
 	if (_selectName.empty())
 	{
 		g_scene->Del("child");
@@ -117,6 +119,7 @@ void UIMain::_change_scene()
 		_uiInfo._txtTitle->SetString("Actor 3d绘图");
 		_uiInfo._txtInfo->SetString("3d图形绘制 按tab操作相机");
 		g_scene->Add("child", new UIActor);
+		_sprBg->SetVisible(false);
 	}
 	else if (_selectName == "text")
 	{

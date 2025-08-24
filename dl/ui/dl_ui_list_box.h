@@ -34,45 +34,7 @@ namespace dl::UI
 
 		ListBox* Clone();
 
-		void Update()
-		{
-			_bSelectChange = false;
-
-			// 滚轮处理
-			Position wheel = g_input->GetScrollDelta();
-			if (wheel[1] && _panel->IsPickup())
-			{
-				_scroll += wheel[1] * _locItem.GetDy() * _scrollK;
-				_limit_scroll();
-				_refresh_scroll();
-				// 响应滚轮后置空
-				g_input->ClearScrollDelta();
-				
-				// 重建内容
-				_refresh_item();
-				_refresh_select();
-			}
-
-			std::size_t i_select = -1;
-			size_t cur = _calc_scroll();
-
-			for (std::size_t i = 0; i < _num; ++i)
-			{
-				Panel* panel = _allItem[i];
-				panel->Update();
-				if (g_input->KeyUp(MouseCode::LEFT))
-				{// 选中
-					if(panel->IsPickup())
-						i_select = cur + i;
-				}
-			}
-			// 合法性处理
-			if (i_select < _vecItemData.size())
-			{
-				_limit_select(i_select);
-				_refresh_select();
-			}
-		}
+		void Update();
 
 		void Render()
 		{
@@ -94,10 +56,7 @@ namespace dl::UI
 			_refresh_item();
 		}
 
-		bool IsPickup()
-		{
-			return _panel->IsPickup();
-		}
+		bool IsPickup();
 		/**
 		* @brief 选中状态变更
 		* @retval -1表示未变更

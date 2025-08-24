@@ -106,11 +106,11 @@ public:
 	Mode GetMode() { return _sl._mode; }
 	Layout GetLayout() { return _sl._layout; }
 
-	Float GetDx()
+	Float GetDx() const
 	{
 		return _sl._dt[0];
 	}
-	Float GetDy()
+	Float GetDy() const
 	{
 		return _sl._dt[1];
 	}

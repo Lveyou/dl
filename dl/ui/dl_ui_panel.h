@@ -489,6 +489,10 @@ public:
 		return _coor->GetPosition();
 	}
 
+	const Locator& GetLocator()
+	{
+		return _locator;
+	}
 	/**
 	* @brief 返回第n个元素
 	* @param 注意按钮均为Button

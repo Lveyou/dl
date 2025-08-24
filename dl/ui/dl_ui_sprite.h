@@ -107,6 +107,11 @@ public:
 	void SetElementData(const Align::Direction2& hv);
 	void SetEDOrderOffset(int order_offset);
 
+	void SetVisible(bool visible)
+	{
+		_cptElemData._bRunAble = visible;
+	}
+
 	Components* GetCpt() { return &_cpt; }
 private:
 	Sprite():
