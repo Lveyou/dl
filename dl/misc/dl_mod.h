@@ -51,6 +51,8 @@ public:
 	* @note 无效会创建空Mod
 	*/
 	void LoadMod(std::string_view path);
+
+	void LoadModAll(std::string_view path);
 private:
 	std::vector<Mod> _allMod;
 };

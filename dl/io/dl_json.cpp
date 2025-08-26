@@ -19,7 +19,7 @@ json Parse(std::string_view path_name)
 	if (!ifs.is_open())
 	{
 		if(g_bJsonLog)
-			log_err("json文件读取失败：{}！", path_name);
+			log_err("json文件读取失败：{}", path_name);
 	}
 	try
 	{

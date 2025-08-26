@@ -71,7 +71,15 @@ public:
 	{
 		_bUseBinary = true;
 	}
+	/**
+	* @brief 注册图像加载路径
+	* @param[in] path_name 路径
+	* @param[in] name 路径别名
+	*/
+	void RegisterImagePath(std::string_view path, std::string_view name)
+	{
 
+	}
 	/**
 	* @brief 加载模型文件
 	* @param[in] path_name 绝对路径 或 资源路径
