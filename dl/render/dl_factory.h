@@ -59,7 +59,7 @@ public:
 			return;
 		}
 		_bSetPath = true;
-		_strPathImage = path_image;
+		_mapPathImage[""] = path_image;
 		_strPathModel = path_model;
 		_strPathBinary = path_binary;
 		_strPathTemp = path_temp;
@@ -92,7 +92,7 @@ public:
 	*/
 	std::string GetPathImage()
 	{
-		return _strPathImage;
+		return _mapPathImage[""];
 	}
 	/**
 	* @brief 返回音效目录
@@ -385,7 +385,9 @@ private:
 	~Factory();
 
 	FactoryImp* _imp;
-	std::string _strPathImage;	//图像 根目录
+
+	// 图像路径 name -> path
+	std::unordered_map<std::string, std::string> _mapPathImage;
 	std::string _strPathModel;	//模型 根目录
 	std::string _strPathVoice;	//音频 根目录
 	std::string _strPathBinary;	//输出 根目录
@@ -411,9 +413,14 @@ private:
 	//init之后，程序结束均调用一次
 	void _save_cache();
 
-	//加载精灵（根据_strPathImage和_strPathBinary）
+	// 加载精灵
 	//_init_path里调用
 	void _load_sprite();
+
+	// 从缓存加载
+	void _load_sprite_binary();
+	// 加载子目录
+	void _load_sprite_sub(std::string_view path, std::string_view name, std::string_view path_out);
 
 };
 

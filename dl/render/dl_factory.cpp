@@ -696,7 +696,7 @@ void Factory::_init_path()
 //	File::CreateFolder(File::PathStorage());
 //	File::CreateFolder(File::PathTemp());
 //	File::CreateFolder(File::PathPrivate());
-	File::CreateFolder(_strPathImage);
+	File::CreateFolder(_mapPathImage[""]);
 	File::CreateFolder(_strPathModel);
 	File::CreateFolder(_strPathVoice);
 	File::CreateFolder(_strPathBinary);
@@ -933,64 +933,104 @@ void Factory::_load_sprite()
 
 
 	// 如果文件没有修改（或发布模式），则尝试从out目录加载纹理
-	if (_bUseBinary 
-		|| !File::CheckPathFileModified(_strPathImage, Img::REGEX_FORMAT_JSON, PATH_CACHE + "file.cache", true))
+	if (_bUseBinary)
 	{
-		if (_imp->_load_sprite_info(PATH_CACHE + "sprite.cache"))
-		{//加载成功，才不进行后面的注册操作
-			size_t tex_size = _imp->_allSpriteInfo.size();
+		_load_sprite_binary();
+		return;
+	}
 
-			for (size_t i = 0; i != tex_size; ++i)
-			{
-				bool fail = false;
-				std::array<Image*, NUM_MIPMAP_2D> vec_image;
-				for (size_t j = 0; j < vec_image.size(); ++j)
-				{
-					std::string tex_path = fmt::format("{}{}_{}.png", PATH_CACHE, i, j);
-					vec_image[j] = createImage(tex_path);
-					if (vec_image[j] == nullptr)
-					{
-						log_err("纹理加载失败：{}", tex_path);
-						fail = true;
-						break;
-					}
-				}
-				if (!fail)
-				{
-					//创建纹理资源（创建Canvas，并创建纹理）
-					g_vk->CreateCanvas(i, vec_image);
-				}
-				for (size_t j = 0; j < vec_image.size(); ++j)
-				{
-					delete vec_image[j];
-				}
-			}
-			log_msg("从缓存目录读取2d资源完成：{}", PATH_CACHE);
-			_imp->_numTexStatic = tex_size;//记录2d静态纹理数量
-			return;
-		}
-		if (_bUseBinary)
+	bool modifi = false;
+	for (auto& iter : _mapPathImage)
+	{
+		std::string name = iter.first;
+		std::string path = iter.second;
+
+		std::string path_out = PATH_CACHE + name;
+		if (!name.empty())
+			path_out += '/';
+
+		if (File::CheckPathFileModified(path, Img::REGEX_FORMAT_JSON, path_out + "file.json", true))
 		{
-			log_err("从缓存目录读取2d资源失败：{}", PATH_CACHE);
-			return;
+			modifi = true;
+			log_msg("开始读取2d资源从：{}，并生成到：{} -> {}", path, path_out, name);
+			_load_sprite_sub(path, name, path_out);
+		}
+		else
+		{
+			log_msg("跳过读取2d资源从：{}，{} -> {}", path, path_out, name);
 		}
 	}
 
+	if(!modifi)
+	{
+		_load_sprite_binary();
+		return;
+	}
+
+	_imp->_save_sprite_info(PATH_CACHE + "sprite.cache");
+	_imp->_numTexStatic = 0;// id_tex;//记录2d静态纹理数量
+}
+
+void Factory::_load_sprite_binary()
+{
+	const std::string PATH_CACHE = GetPathBinary2D();
+	if (_imp->_load_sprite_info(PATH_CACHE + "sprite.cache"))
+	{//加载成功，才不进行后面的注册操作
+		size_t tex_size = _imp->_allSpriteInfo.size();
+
+		for (size_t i = 0; i != tex_size; ++i)
+		{
+			bool fail = false;
+			std::array<Image*, NUM_MIPMAP_2D> vec_image;
+			for (size_t j = 0; j < vec_image.size(); ++j)
+			{
+				std::string tex_path = fmt::format("{}{}_{}.png", PATH_CACHE, i, j);
+				vec_image[j] = createImage(tex_path);
+				if (vec_image[j] == nullptr)
+				{
+					log_err("纹理加载失败：{}", tex_path);
+					fail = true;
+					break;
+				}
+			}
+			if (!fail)
+			{
+				//创建纹理资源（创建Canvas，并创建纹理）
+				g_vk->CreateCanvas(i, vec_image);
+			}
+			for (size_t j = 0; j < vec_image.size(); ++j)
+			{
+				delete vec_image[j];
+			}
+		}
+		log_msg("从缓存目录读取2d资源完成：{}", PATH_CACHE);
+		_imp->_numTexStatic = tex_size;//记录2d静态纹理数量
+		return;
+	}
+	if (_bUseBinary)
+	{
+		log_err("从缓存目录读取2d资源失败：{}", PATH_CACHE);
+		return;
+	}
+}
+
+void Factory::_load_sprite_sub(std::string_view path, std::string_view name, std::string_view path_out)
+{
 	// 遍历所有图像
 	std::vector<std::string> mul_file;
-	File::GetPathFileAll(_strPathImage, mul_file, ".(png|jpg|jpeg|bmp)$");
+	File::GetPathFileAll(path, mul_file, Img::REGEX_FORMAT);
 
 	std::list<FactoryImp::SheetNode> list_sheet_node_normal;
 	std::list<FactoryImp::SheetNode> list_sheet_node_trans;
 
 	for (std::string& path_name : mul_file)
 	{
-		log_("开始加载文件：{}", path_name);
-		//0.image
+		log_info("开始加载文件：{}", path_name);
+		// 0.image
 		Image* image = createImage(path_name);
 		if (!image)
 			continue;
-		//1.meta
+		// 1.meta
 		std::string meta_name = path_name;
 		String::ReplaceExtension(meta_name, "json");
 
@@ -1003,12 +1043,13 @@ void Factory::_load_sprite()
 			};
 
 			Size _split;
-			std::string _anchor;//公共锚点
-			std::unordered_map<std::size_t, Node> _allSprite;//精灵单独配置
+			std::string _anchor;// 公共锚点
+			std::unordered_map<std::size_t, Node> _allSprite;// 精灵单独配置
 			ParamSheet() :
 				_split{ 1, 1 },
 				_anchor{}
-			{}
+			{
+			}
 		};
 		ParamSheet _paramSheet;
 
@@ -1046,7 +1087,7 @@ void Factory::_load_sprite()
 				FactoryImp::SheetNode img_rect;
 				img_rect._pathName = path_name;
 				img_rect._rect = createRectU(PointU{ x * wh[0], y * wh[1] }, wh);
-				img_rect._index = index; 
+				img_rect._index = index;
 				img_rect._anchor = anchor_pub;
 				img_rect._color = ColorDef::WHITE;
 
@@ -1055,9 +1096,9 @@ void Factory::_load_sprite()
 				if (iter != _paramSheet._allSprite.end())
 				{
 					ParamSheet::Node& node = iter->second;
-					if(!node._anchor.empty())
+					if (!node._anchor.empty())
 						img_rect._anchor = Align::Anchor2Position(toPosition(wh), node._anchor);
-					if(!node._color.empty())
+					if (!node._color.empty())
 						img_rect._color = createColor(node._color);
 				}
 
@@ -1079,11 +1120,10 @@ void Factory::_load_sprite()
 		}
 		delete image;
 	}
-	//特殊精灵
-	list_sheet_node_normal.push_back({ ":", 0, createRectU(SIZE_SPRITE_DEFAULT), {} });
-	list_sheet_node_trans.push_back({ ":", 0, createRectU(SIZE_SPRITE_DEFAULT), {} });
-
-	//3.合并图集
+	log_msg("图片资源：{}\n"
+		"非半透精灵：{}\n"
+		"半透精灵：{}", name, list_sheet_node_normal.size(), list_sheet_node_trans.size());
+	// 3.合并图集
 	TexturePack::Static pack;
 	pack.SetSize(SIZE_TEXTURE_2D_SIZE);
 	size_t pack_id = 0;//当前操作图集id
@@ -1094,12 +1134,12 @@ void Factory::_load_sprite()
 	//获得大小（扩展像素）
 	auto fn_get_size = [](const FactoryImp::SheetNode& nri) {
 		return Align::GetSize(nri._rect) + SPRITE_EXTEND_SIZE;
-	};
+		};
 	//成功加入操作
 	auto fn_call_back = [&](const FactoryImp::SheetNode& nri, const PointU& lt) {
 		// rect未变，lt为扩展后位置
-		all_snt[pack_id].push_back({nri, lt});
-	};
+		all_snt[pack_id].push_back({ nri, lt });
+		};
 	//直到全部添加
 	while (!list_sheet_node_normal.empty())
 	{
@@ -1117,8 +1157,8 @@ void Factory::_load_sprite()
 		pack.Calc(list_sheet_node_trans, fn_get_size, fn_call_back);
 		++pack_id;
 	}
-	//4.创建纹理
-	size_t id_tex = 0; 
+	// 4.创建纹理
+	size_t id_tex = 0;
 	size_t index_special = 0;//特殊精灵标记
 	for (auto& iter : all_snt)
 	{
@@ -1169,7 +1209,7 @@ void Factory::_load_sprite()
 					Img::AddImageRect(vec_image_big[i], image, createRectU(image->GetSize()), snt._lt);
 				else
 				{
-					Float scale =  1.0f / Math::Pow(2u, (unsigned)i);
+					Float scale = 1.0f / Math::Pow(2u, (unsigned)i);
 					Size size = image->GetSize() / Math::Pow(2u, (unsigned)i);
 					Every::ClampFloor(size, 1u);
 					RectU rect = toSize(toPosition(createRectU(image->GetSize())) * scale);
@@ -1186,19 +1226,19 @@ void Factory::_load_sprite()
 			std::string name;
 			if (!b_reg_special)
 			{//不是默认纯色精灵才变
-				name = String::GetResName(_strPathImage, snt._sheetNode._pathName);
+				name = String::GetResName(path, snt._sheetNode._pathName);
 			}
 			else
 				name = snt._sheetNode._pathName;
 
-			//取得图像named的 所有SpriteID
-			//同一图像的子图像会注册到同一SpriteID列表，但是由于注册顺序的不同，需要按拆分时的编号写入
+			// 取得图像named的 所有SpriteID
+			// 同一图像的子图像会注册到同一SpriteID列表，但是由于注册顺序的不同，需要按拆分时的编号写入
 			std::vector<SpriteID>& vec_spr_id = _imp->_mapName2SpriteID[std::string{ name }];
 			SpriteID& spr_id = Select::CreateIfEmpty(vec_spr_id, size_t(snt._sheetNode._index));
 			spr_id._tex = id_tex;
 			spr_id._rect = id_rect;
 
-			//{纹理id，区域id} -> { SpriteInfo }
+			// {纹理id，区域id} -> { SpriteInfo }
 			FactoryImp::SpriteInfo& info = Select::CreateIfEmpty(
 				_imp->_allSpriteInfo, id_tex, id_rect);
 
@@ -1213,9 +1253,9 @@ void Factory::_load_sprite()
 		}
 		for (size_t i = 0; i < vec_image_big.size(); ++i)
 		{
-			saveImage(vec_image_big[i], fmt::format("{}{}_{}.png", PATH_CACHE, id_tex, i));
+			saveImage(vec_image_big[i], fmt::format("{}{}_{}.png", path_out, id_tex, i));
 		}
-		
+
 		//创建vk资源
 		g_vk->CreateCanvas(id_tex, vec_image_big);
 		for (size_t i = 0; i < vec_image_big.size(); ++i)
@@ -1224,10 +1264,8 @@ void Factory::_load_sprite()
 		}
 		++id_tex;
 	}
-	_imp->_save_sprite_info(PATH_CACHE + "sprite.cache");
-	log_msg("读取2d资源从：{}，并生成到：{}", _strPathImage, PATH_CACHE);
-	_imp->_numTexStatic = id_tex;//记录2d静态纹理数量
 }
+
 Factory::Factory() :
 	_bSetPath{ false },
 	_bUseBinary{ false },
