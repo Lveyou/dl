@@ -83,9 +83,9 @@ inline bool IsSupportFormat(std::string_view str, bool read)
 	return read ? Any::Equal(ARRAY_READ, str) : Any::Equal(ARRAY_WRITE, str);
 }
 
-
-constexpr std::string_view REGEX_FORMAT = ".(jpg|png|tag|bmp|psd|gif|hdr|pic)$";
-constexpr std::string_view REGEX_FORMAT_JSON = ".(jpg|png|tag|bmp|psd|gif|hdr|pic|json)$";
+// 不读取psd
+constexpr std::string_view REGEX_FORMAT = ".(jpg|png|tag|bmp|gif|hdr|pic)$";
+constexpr std::string_view REGEX_FORMAT_JSON = ".(jpg|png|tag|bmp|gif|hdr|pic|json)$";
 
 
 /**

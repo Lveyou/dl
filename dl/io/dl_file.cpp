@@ -17,6 +17,7 @@
 #include "system/dl_android.h"
 #include "memory/dl_crypto.h"
 #include "system/dl_engine.h"
+#include "io/dl_json.h"
 
 namespace dl::File
 {
@@ -134,7 +135,7 @@ void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 	std::regex reg;
 	if (!regex.empty())
 	{
-		reg = std::string{ regex };
+		reg = std::regex{ std::string{ regex }, std::regex::icase };
 		no_reg = false;
 	}
 
@@ -370,94 +371,100 @@ time_t GetLastWriteTime(std::string_view path_name)
 
 //	return std::asctime(std::localtime(&cftime));
 }
+struct FileInfoCrc
+{
+	uint32_t _crc32;
+	std::string _pathName;
+};
+void to_json(json& j, const FileInfoCrc& info) 
+{
+	j = json{ 
+		{"crc", info._crc32},
+		{"path", info._pathName}
+	};
+}
 
+void from_json(const json& j, FileInfoCrc& info) 
+{
+	j.at("crc").get_to(info._crc32);
+	j.at("path").get_to(info._pathName);
+}
 
 bool CheckPathFileModified(std::string_view path_name, std::string_view regex, std::string_view cache, bool update)
 {
-	log_info("尝试对文件夹进行改动检查：{}，cache：{}", path_name, cache);
+	log_info("尝试对文件夹进行改动检查：{}，缓存文件：{}", path_name, cache);
 
 
 	constexpr uint32_t VERSION = 0;
-	struct SL
-	{
-		uint32_t _crc32;//32
-		char _pathName[520];//992
-	};
+
 
 	if (!IsExist(cache))
-	{//cache文件不存在
+	{// cache文件不存在
 
-		//按遍历加入即可
-		std::list<SL> list_sl;
+		// 按遍历加入即可
+		std::vector<FileInfoCrc> vec_file;
 
 		std::vector<std::string> mul_file;
 		GetPathFileAll(path_name, mul_file, regex);
 
-		//遍历文件夹所有文件，记录{path_name, write_time}
+		// 遍历文件夹所有文件，记录{path_name, write_time}
 		for (auto& iter : mul_file)
 		{
-			//log_info("开始读文件：{}", iter);
-
-			//
 			uint32_t crc32 = GetCrc32(iter);
-			SL sl;
-			sl._crc32 = crc32;
-			strcpy(sl._pathName, iter.c_str());
+			FileInfoCrc info;
+			info._crc32 = crc32;
+			info._pathName = iter;
 
-			list_sl.emplace_back(sl);
+			vec_file.push_back(info);
 		}
 
 		//写入cache文件
-		StreamOutput s;
-
-		s.Write(&VERSION);
-		s.Write(&list_sl);
-
-		//
-		s.Save(cache);
-
+		json j;
+		j["version"] = VERSION;
+		j["files"] = vec_file;
+		
+		File::SaveString(j.dump(4), cache);
 	}
 	else
 	{//cache文件存在
-		StreamInput s;
-
-		if (!s.LoadFromFile(cache))
+		json j = Json::Parse(cache);
+		if (j.is_null())
 		{
-			log_err("输入流从cache加载失败：{}", cache);
+			log_err("cache加载失败：{}", cache);
 			return true;
 		}
 
 		//
 		uint32_t version;
-		s.Read(&version);
+		Json::Get(j, "version", version);
 		if (version != VERSION)
 		{
 			log_err0("VERSION值不匹配！");
 			return true;
 		}
 
-		std::list<SL> list_sl;
-		s.Read(&list_sl);
+		std::vector<FileInfoCrc> vec_file;
+		Json::Get(j, "files", vec_file);
 
-		//读取到cache文件数据后，再与现有文件比对
+		// 读取到cache文件数据后，再与现有文件比对
 		bool not_match = false;
 
 		std::vector<std::string> mul_file;
 		GetPathFileAll(path_name, mul_file, regex);
 
-		//数量不一致
-		if (list_sl.size() != mul_file.size())
+		// 数量不一致
+		if (vec_file.size() != mul_file.size())
 		{
 			not_match = true;
 		}
 		else
 		{
-			auto iter = list_sl.begin();
+			auto iter = vec_file.begin();
 			//遍历文件夹所有文件
 			for (auto& iter_file : mul_file)
 			{
 				//已经数据不够，说明新增加了文件
-				if (iter == list_sl.end())
+				if (iter == vec_file.end())
 				{
 					not_match = true;
 					break;
