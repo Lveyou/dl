@@ -2,6 +2,7 @@
 
 #include "base/dl_string.h"
 #include "io/dl_file.h"
+#include "render/dl_factory.h"
 
 namespace dl
 {

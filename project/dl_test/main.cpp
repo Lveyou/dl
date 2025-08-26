@@ -223,6 +223,7 @@ int Main()
 	g_log->SetLogFile("log/");
 	Test();
 
+	g_mod->LoadModAll("mod/");
 	g_factory->SetPath("image/", "model/", "binary/", "temp/");
 	//g_factory->SetReleaseMode();
 	g_audio->Init("sound/config.json");

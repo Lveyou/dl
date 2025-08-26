@@ -78,7 +78,18 @@ public:
 	*/
 	void RegisterImagePath(std::string_view path, std::string_view name)
 	{
-
+		if (_bSetPath)
+		{
+			log_err("请在调用SetPath之前添加图像路径：{}，{}", path, name);
+			return;
+		}
+		auto iter = _mapPathImage.find(name);
+		if (iter != _mapPathImage.end())
+		{
+			log_err("重复添加图像路径：{}，{}", path, name);
+			return;
+		}
+		_mapPathImage[std::string{ name }] = path;
 	}
 	/**
 	* @brief 加载模型文件
@@ -387,7 +398,7 @@ private:
 	FactoryImp* _imp;
 
 	// 图像路径 name -> path
-	std::unordered_map<std::string, std::string> _mapPathImage;
+	std::unordered_map<std::string, std::string, string_hash, std::equal_to<>> _mapPathImage;
 	std::string _strPathModel;	//模型 根目录
 	std::string _strPathVoice;	//音频 根目录
 	std::string _strPathBinary;	//输出 根目录
