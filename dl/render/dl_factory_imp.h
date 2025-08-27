@@ -67,31 +67,33 @@ public:
 		Position _anchor;//锚点
 		bool _bRightAngle;//是否顺时针旋转过（只影响uv）
 	};
+	// 一个图片路径生成的所有精灵信息
+	struct SpriteGroup
+	{
+		SpriteID _idTrans;// 半透明图像注册起始 id
+		// {SpriteID} -> {SpriteInfo}
+		std::vector<std::vector<SpriteInfo>> _allSpriteInfo;
+		// {精灵图像名字，精灵下标} -> {SpriteID}
+		std::unordered_map<std::string, std::vector<SpriteID>> _mapName2SpriteID;
+	};
 
-	SpriteID _idTrans;//半透明图像注册起始 id
-	SpriteID _idSolid;//纯色 id
-	SpriteID _idSolidTrans;//半透明纯色 id
-	std::size_t _numTexStatic;//静态纹理数量
+	// 所有子图像组 合并后的（动态生成）
+	SpriteGroup _sprGroup;
 
-	// 动态注册的精灵也放这里面，但是保存只保存静态的
-	// {SpriteID} -> {SpriteInfo}
-	std::vector<std::vector<SpriteInfo>> _allSpriteInfo;
-	// {精灵图像名字，精灵下标} -> {SpriteID}
-	std::unordered_map<std::string, std::vector<SpriteID>> _mapName2SpriteID;
+	SpriteID _idTrans;// 半透明图像注册起始 id
+	SpriteID _idSolid;// 纯色 id
+	SpriteID _idSolidTrans;// 半透明纯色 id
+	std::size_t _numTexStatic;// 静态纹理数量
 
 	// 计算uv
 	void _rect_to_uv(const RectU& rect, UV* uv, bool right_angle = false);
 
-	// 保存2d信息
-	void _save_sprite_info(std::string_view path_name);
-	bool _load_sprite_info(std::string_view path_name);
-
 	// 返回精灵信息，失败返回nullptr
 	SpriteInfo* _get_sprite_info(const SpriteID& spr_id)
 	{
-		if (spr_id._tex < _allSpriteInfo.size())
+		if (spr_id._tex < _sprGroup._allSpriteInfo.size())
 		{
-			auto& iter = _allSpriteInfo[spr_id._tex];
+			auto& iter = _sprGroup._allSpriteInfo[spr_id._tex];
 			if (spr_id._rect < iter.size())
 				return &iter[spr_id._rect];
 		}
@@ -129,7 +131,7 @@ public:
 	{
 		if (id_tex < _numTexStatic)
 		{
-			return _allSpriteInfo[id_tex][id_rect]._rect;
+			return _sprGroup._allSpriteInfo[id_tex][id_rect]._rect;
 		}
 		return _allTexRect[id_tex - _numTexStatic][id_rect];
 	}

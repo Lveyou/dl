@@ -71,6 +71,24 @@ bool Get(const json& j, const std::string& name, T& t)
 	}
 	return false;
 }
+/**
+* @brief 从json返回值，不存在则返回false，打印日志
+*/
+template<typename T>
+bool Get(const json& j, T& t)
+{
+	try
+	{
+		t = j;
+		return true;
+	}
+	catch (nlohmann::detail::exception& e)
+	{
+		// 存在但失败，必须报错
+		log_err("json取值失败: {}", e.what());
+	}
+	return false;
+}
 
 /**
 * @brief dump

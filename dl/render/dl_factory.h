@@ -433,6 +433,16 @@ private:
 	// 加载子目录
 	void _load_sprite_sub(std::string_view path, std::string_view name, std::string_view path_out);
 
+	// 精灵加载方法
+	// 1.SetPath 设置默认的精灵图像路径 
+	// 2.RegisterImagePath 设置额外的精灵图像路径
+	// 3.进入Start游戏循环后，遍历所有目录，生成到binary/2d，每一个目录单独一个文件夹
+	// 4.每一份都有 files.json、sprite.json 两个文件
+	// 5.files.json记录文件改动，若文件变化，则重新生成此目录到binary
+	// 6.sprite.json记录此目录的所有精灵
+	// 7.最后合并所有精灵到_sprGroup
+	// 8.发布版本只需要执行第1、2、7步
+
 };
 
 extern Factory* g_factory;

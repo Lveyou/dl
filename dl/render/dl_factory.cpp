@@ -230,8 +230,8 @@ bool Factory::RegisterSprite(std::string_view name, Image* img, const Position& 
 		return false;
 	}
 	//--------------------记录Rect到Factory的_vecRectInfo----------------
-	auto iter = _imp->_mapName2SpriteID.find(std::string{ name });
-	if (iter != _imp->_mapName2SpriteID.end())
+	auto iter = _imp->_sprGroup._mapName2SpriteID.find(std::string{ name });
+	if (iter != _imp->_sprGroup._mapName2SpriteID.end())
 	{
 		log_err("精灵名字已存在：{}", name);
 		return false;
@@ -260,14 +260,14 @@ bool Factory::RegisterSprite(std::string_view name, Image* img, const Position& 
 	
 
 	// 创建 sprite_id
-	std::vector<SpriteID>& vec_spr_id = _imp->_mapName2SpriteID[std::string{ name }];
+	std::vector<SpriteID>& vec_spr_id = _imp->_sprGroup._mapName2SpriteID[std::string{ name }];
 	SpriteID& spr_id = Select::CreateIfEmpty(vec_spr_id, 0);
 	spr_id._tex = id_tex;
 	spr_id._rect = id_rect;
 
 	//{纹理id，区域id} -> { SpriteInfo }
 	FactoryImp::SpriteInfo& info = Select::CreateIfEmpty(
-		_imp->_allSpriteInfo, id_tex, id_rect);
+		_imp->_sprGroup._allSpriteInfo, id_tex, id_rect);
 
 	RectU rect = _imp->_get_rect(id_tex, id_rect);
 	info._rect = createRectU({}, Align::GetSize(rect));
@@ -281,14 +281,14 @@ bool Factory::RegisterSprite(std::string_view name, Image* img, const Position& 
 
 bool Factory::HasSprite(std::string_view name)
 {
-	auto iter = _imp->_mapName2SpriteID.find(std::string{ name });
-	return iter != _imp->_mapName2SpriteID.end();
+	auto iter = _imp->_sprGroup._mapName2SpriteID.find(std::string{ name });
+	return iter != _imp->_sprGroup._mapName2SpriteID.end();
 }
 
 std::vector<gcSprite> Factory::CreateSpriteMulti(std::string_view name, size_t num /*= 0*/, size_t index /*= 0*/)
 {
-	auto iter = _imp->_mapName2SpriteID.find(std::string{ name });
-	if (iter == _imp->_mapName2SpriteID.end())
+	auto iter = _imp->_sprGroup._mapName2SpriteID.find(std::string{ name });
+	if (iter == _imp->_sprGroup._mapName2SpriteID.end())
 	{
 		log_err("SpriteSheet不存在：{}", name);
 		return {};
@@ -321,8 +321,8 @@ gcSprite Factory::CloneSprite(gcSprite& spr)
 
 dl::SpriteID Factory::GetSpriteId(std::string_view name, size_t index)
 {
-	auto iter = _imp->_mapName2SpriteID.find(std::string{ name });
-	if (iter == _imp->_mapName2SpriteID.end())
+	auto iter = _imp->_sprGroup._mapName2SpriteID.find(std::string{ name });
+	if (iter == _imp->_sprGroup._mapName2SpriteID.end())
 	{
 		log_err("SpriteSheet不存在：{}", name);
 		return _imp->_idSolid;
@@ -353,7 +353,7 @@ Size Factory::GetSpriteTexSize(const SpriteID &spr_id)
 
 std::string Factory::GetSpriteName(const SpriteID& spr_id)
 {
-	for (auto& iter : _imp->_mapName2SpriteID)
+	for (auto& iter : _imp->_sprGroup._mapName2SpriteID)
 	{
 		for (SpriteID& iter1 : iter.second)
 		{
@@ -809,41 +809,19 @@ void from_json(const json& j, SpriteID& id)
 	j.at("rect").get_to(id._rect);
 }
 
-constexpr uint32_t VERSION = 1;
-void FactoryImp::_save_sprite_info(std::string_view path_name)
+void to_json(json& j, const FactoryImp::SpriteGroup& group)
 {
-	json j;
-	j["version"] = VERSION;
-	j["id_trans"] = _idTrans;
-	j["id_solid"] = _idSolid;
-	j["id_solid_trans"] = _idSolidTrans;
-	
-	j["sprite_info"] = _allSpriteInfo;
-	j["sprite_id"] = _mapName2SpriteID;
-
-	File::SaveString(j.dump(4), path_name);
+	j = json{
+		{"id_trans", group._idTrans},
+		{"sprite_info", group._allSpriteInfo},
+		{"sprite_id", group._mapName2SpriteID},
+	};
 }
-
-
-bool FactoryImp::_load_sprite_info(std::string_view path_name)
+void from_json(const json& j, FactoryImp::SpriteGroup& group)
 {
-	json j = Json::Parse(path_name);
-	if (j.is_null())
-		return false;
-
-	uint32_t version;
-	Json::Get(j, "version", version);
-	if (version != VERSION)
-		return false;
-
-	Json::Get(j, "id_trans", _idTrans);
-	Json::Get(j, "id_solid", _idSolid);
-	Json::Get(j, "id_solid_trans", _idSolidTrans);
-
-	Json::Get(j, "sprite_info", _allSpriteInfo);
-	Json::Get(j, "sprite_id", _mapName2SpriteID);
-
-	return true;
+	j.at("id_trans").get_to(group._idTrans);
+	j.at("sprite_info").get_to(group._allSpriteInfo);
+	j.at("sprite_id").get_to(group._mapName2SpriteID);
 }
 
 ModelAnimationInstance* FactoryImp::_create_model_bone_animation(std::string_view name)
@@ -968,7 +946,6 @@ void Factory::_load_sprite()
 		return;
 	}
 
-	bool modifi = false;
 	for (auto& iter : _mapPathImage)
 	{
 		std::string name = iter.first;
@@ -978,9 +955,9 @@ void Factory::_load_sprite()
 		if (!name.empty())
 			path_out += '/';
 
+		File::CreateFolder(path_out);
 		if (File::CheckPathFileModified(path, Img::REGEX_FORMAT_JSON, path_out + "files.json", true))
 		{
-			modifi = true;
 			log_msg("开始读取2d资源从：{}，并生成到：{} -> {}", path, path_out, name);
 			_load_sprite_sub(path, name, path_out);
 		}
@@ -990,57 +967,136 @@ void Factory::_load_sprite()
 		}
 	}
 
-	if(!modifi)
-	{
-		_load_sprite_binary();
-		return;
-	}
-
-	_imp->_save_sprite_info(PATH_CACHE + "sprite.json");
-	_imp->_numTexStatic = 0;// id_tex;//记录2d静态纹理数量
+	_load_sprite_binary();
 }
 
 void Factory::_load_sprite_binary()
 {
 	const std::string PATH_CACHE = GetPathBinary2D();
-	if (_imp->_load_sprite_info(PATH_CACHE + "sprite.json"))
-	{//加载成功，才不进行后面的注册操作
-		size_t tex_size = _imp->_allSpriteInfo.size();
 
-		for (size_t i = 0; i != tex_size; ++i)
+	_imp->_numTexStatic = 0;
+
+	// 纹理id映射
+	std::unordered_map<std::string, std::unordered_map<size_t, size_t>> map_tex_id;
+
+	auto fn_load = [&](bool trans){
+		for (auto& iter : _mapPathImage)
 		{
-			bool fail = false;
-			std::array<Image*, NUM_MIPMAP_2D> vec_image;
-			for (size_t j = 0; j < vec_image.size(); ++j)
+			std::string name = iter.first;
+			std::string path = iter.second;
+
+			std::string path_out = PATH_CACHE + name;
+			if (!name.empty())
+				path_out += '/';
+
+			json j = Json::Parse(path_out + "sprite.json");
+			if (j.is_null())
 			{
-				std::string tex_path = fmt::format("{}{}_{}.png", PATH_CACHE, i, j);
-				vec_image[j] = createImage(tex_path);
-				if (vec_image[j] == nullptr)
+				log_err("从缓存目录读取2d资源失败：{}", path_out);
+				continue;
+			}
+			FactoryImp::SpriteGroup spr_group;
+			if (!Json::Get(j, spr_group))
+			{
+				log_err("从缓存目录解析2d资源失败：{}", path_out);
+				continue;
+			}
+			size_t i, tex_size;
+			if (!trans)
+			{
+				i = 0;
+				tex_size = spr_group._idTrans._tex;
+			}
+			else
+			{
+				i = spr_group._idTrans._tex;
+				tex_size = spr_group._allSpriteInfo.size();
+			}
+
+			for (; i < tex_size; ++i)
+			{
+				bool fail = false;
+				std::array<Image*, NUM_MIPMAP_2D> vec_image;
+				for (size_t j = 0; j < vec_image.size(); ++j)
 				{
-					log_err("纹理加载失败：{}", tex_path);
-					fail = true;
-					break;
+					std::string tex_path = fmt::format("{}{}_{}.png", path_out, i, j);
+					vec_image[j] = createImage(tex_path);
+					if (vec_image[j] == nullptr)
+					{
+						log_err("纹理加载失败：{}", tex_path);
+						fail = true;
+						break;
+					}
+				}
+				if (!fail)
+				{
+					map_tex_id[name][i] = _imp->_numTexStatic;
+					log_msg("创建显存2d纹理：{}，{}", _imp->_numTexStatic, path_out);
+					//创建纹理资源（创建Canvas，并创建纹理）
+					g_vk->CreateCanvas(_imp->_numTexStatic++, vec_image);
+				}
+				for (size_t j = 0; j < vec_image.size(); ++j)
+				{
+					delete vec_image[j];
 				}
 			}
-			if (!fail)
-			{
-				//创建纹理资源（创建Canvas，并创建纹理）
-				g_vk->CreateCanvas(i, vec_image);
-			}
-			for (size_t j = 0; j < vec_image.size(); ++j)
-			{
-				delete vec_image[j];
+
+			if (trans)
+			{// 第二步再统一生成
+				assert(map_tex_id.contains(name));
+				std::unordered_map<size_t, size_t> map_id = map_tex_id[name];
+
+				// 生成全局名字，全局精灵id
+				for (auto& iter : spr_group._mapName2SpriteID)
+				{
+					std::string spr_name = iter.first;
+					std::vector<SpriteID>& vec_spr_id = iter.second;
+
+					if (!name.empty())
+						spr_name = name + '.' + spr_name;
+
+					for (auto& iter1 : vec_spr_id)
+					{
+						SpriteID id;
+						assert(map_id.contains(iter1._tex));
+						id._tex = map_id[iter1._tex];
+						id._rect = iter1._rect;
+						_imp->_sprGroup._mapName2SpriteID[spr_name].push_back(id);
+
+						// 特殊精灵处理
+						if (name.empty())
+						{
+							if (spr_name == ":white")
+								_imp->_idSolid = id;
+							else if (spr_name == ":white_trans")
+								_imp->_idSolidTrans = id;
+						}
+					}
+				}
+				// 生成全局精灵信息
+				for (size_t j = 0; j < spr_group._allSpriteInfo.size(); ++j)
+				{
+					std::vector<FactoryImp::SpriteInfo>& vec_info = spr_group._allSpriteInfo[j];
+					assert(map_id.contains(j));
+					size_t g_tex_id = map_id[j];
+					if (g_tex_id >= _imp->_sprGroup._allSpriteInfo.size())
+						_imp->_sprGroup._allSpriteInfo.resize(g_tex_id + 1);
+
+					std::vector<FactoryImp::SpriteInfo>& vec_info_g = _imp->_sprGroup._allSpriteInfo[g_tex_id];
+					vec_info_g = vec_info;
+				}
 			}
 		}
-		log_msg("从缓存目录读取2d资源完成：{}", PATH_CACHE);
-		_imp->_numTexStatic = tex_size;//记录2d静态纹理数量
-		return;
-	}
-	if (_bUseBinary)
-	{
-		log_err("从缓存目录读取2d资源失败：{}", PATH_CACHE);
-		return;
-	}
+		};
+
+	fn_load(false);
+	_imp->_idTrans._tex = _imp->_numTexStatic;
+	fn_load(true);
+
+	log_msg("从缓存目录读取所有2d资源完成：\n"
+		"资源目录：{}\n"
+		"图像路径数：{}\n"
+		"纹理数：{}", PATH_CACHE, _mapPathImage.size(), _imp->_numTexStatic);
 }
 
 void Factory::_load_sprite_sub(std::string_view path, std::string_view name, std::string_view path_out)
@@ -1052,7 +1108,6 @@ void Factory::_load_sprite_sub(std::string_view path, std::string_view name, std
 	std::list<FactoryImp::SheetNode> list_sheet_node_normal;
 	std::list<FactoryImp::SheetNode> list_sheet_node_trans;
 
-	File::CreateFolder(path_out);
 	for (std::string& path_name : mul_file)
 	{
 		log_info("开始加载文件：{}", path_name);
@@ -1150,9 +1205,17 @@ void Factory::_load_sprite_sub(std::string_view path, std::string_view name, std
 		}
 		delete image;
 	}
-	log_msg("加载图片路径资源：{}\n"
+	log_msg("开始加载图片路径资源：{}\n"
 		"非半透精灵：{}\n"
-		"半透精灵：{}", name, list_sheet_node_normal.size(), list_sheet_node_trans.size());
+		"半透精灵：{}\n"
+		"即将开始合并图集……", name, list_sheet_node_normal.size(), list_sheet_node_trans.size());
+	// 特殊精灵 添加到默认图集
+	if (name.empty())
+	{
+		list_sheet_node_normal.push_back({ ":white", 0, createRectU(SIZE_SPRITE_DEFAULT), {} });
+		list_sheet_node_trans.push_back({ ":white_trans", 0, createRectU(SIZE_SPRITE_DEFAULT), {} });
+	}
+	
 	// 3.合并图集
 	TexturePack::Static pack;
 	pack.SetSize(SIZE_TEXTURE_2D_SIZE);
@@ -1187,7 +1250,8 @@ void Factory::_load_sprite_sub(std::string_view path, std::string_view name, std
 		pack.Calc(list_sheet_node_trans, fn_get_size, fn_call_back);
 		++pack_id;
 	}
-	// 4.创建纹理
+	// 4.创建纹理、保存信息
+	FactoryImp::SpriteGroup group;
 	size_t id_tex = 0;
 	for (auto& iter : all_snt)
 	{
@@ -1204,6 +1268,22 @@ void Factory::_load_sprite_sub(std::string_view path, std::string_view name, std
 		for (FactoryImp::SheetNodeTarget& snt : iter)
 		{
 			Image* image = nullptr;
+			bool b_reg_special = false;//是否以特殊精灵创建
+			if (snt._sheetNode._pathName == ":white")
+			{//纯色精灵
+				image = createImage(SIZE_SPRITE_DEFAULT + SPRITE_EXTEND_SIZE,
+					ColorDef::WHITE);
+				b_reg_special = true;
+				_imp->_idSolid = { id_tex, id_rect };
+			}
+			else if (snt._sheetNode._pathName == ":white_trans")
+			{
+				image = createImage(SIZE_SPRITE_DEFAULT + SPRITE_EXTEND_SIZE,
+					ColorDef::WHITE);
+				b_reg_special = true;
+				_imp->_idSolidTrans = { id_tex, id_rect };
+			}
+			else
 			{
 				Image* image_src = createImage(snt._sheetNode._pathName);
 				Size size = Align::GetSize(snt._sheetNode._rect) + SPRITE_EXTEND_SIZE;
@@ -1236,15 +1316,29 @@ void Factory::_load_sprite_sub(std::string_view path, std::string_view name, std
 			//--------------------记录Rect到Factory的_vecRectInfo----------------
 			//名字转换
 			std::string name;
-			name = String::GetResName(path, snt._sheetNode._pathName);
+			if (!b_reg_special)
+			{// 不是特殊精灵才生成资源名
+				name = String::GetResName(path, snt._sheetNode._pathName);
+			}
+			else
+				name = snt._sheetNode._pathName;
 
-			// 构建 SpriteID -> SpriteInfo
-			SpriteID spr_id;
+			// 构建 name,index -> SpriteID
+			std::vector<SpriteID>& vec_spr_id = group._mapName2SpriteID[std::string{ name }];
+			if (snt._sheetNode._index >= vec_spr_id.size())
+				vec_spr_id.resize(snt._sheetNode._index + 1);
+			SpriteID& spr_id = vec_spr_id[snt._sheetNode._index];
 			spr_id._tex = id_tex;
 			spr_id._rect = id_rect;
 
-			
-			FactoryImp::SpriteInfo info;
+			// 构建 SpriteID -> SpriteInfo
+			if (id_tex >= group._allSpriteInfo.size())
+				group._allSpriteInfo.resize(id_tex + 1);
+			std::vector<FactoryImp::SpriteInfo>& vec_info = group._allSpriteInfo[id_tex];
+			if (id_rect >= vec_info.size())
+				vec_info.resize(id_rect + 1);
+			FactoryImp::SpriteInfo& info = vec_info[id_rect];
+
 			snt._lt += SPRITE_EXTEND_XY;// 还原到图像扩展之前位置
 			info._rect = createRectU(snt._lt, Align::GetSize(snt._sheetNode._rect));
 			_imp->_rect_to_uv(info._rect, info._uv);
@@ -1267,6 +1361,12 @@ void Factory::_load_sprite_sub(std::string_view path, std::string_view name, std
 		}
 		++id_tex;
 	}
+
+	json j;
+	j = group;
+	File::SaveString(j.dump(4), path_out + "sprite.json");
+
+	log_msg("合并图集并导出信息完成：{} -> {}", name, path_out);
 }
 
 Factory::Factory() :
