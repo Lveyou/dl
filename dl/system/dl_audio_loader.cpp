@@ -123,6 +123,11 @@ bool AudioLoader::ReadWav(std::string_view path_name, PCM& pcm)
 		return false;
 	}
 	//读wave信息
+	if (dwChunkSize != sizeof(WAVEFormat))
+	{
+		log_err("读取块失败（wave_format）：{}，size {}", path_name, dwChunkSize);
+		return false;
+	};
 	WAVEFormat wave_format;
 	if (!ReadChunkData(ifs, &wave_format, dwChunkSize, dwChunkPosition))
 	{
