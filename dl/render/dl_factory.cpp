@@ -290,7 +290,7 @@ std::vector<gcSprite> Factory::CreateSpriteMulti(std::string_view name, size_t n
 	auto iter = _imp->_sprGroup._mapName2SpriteID.find(std::string{ name });
 	if (iter == _imp->_sprGroup._mapName2SpriteID.end())
 	{
-		log_err("SpriteSheet不存在：{}", name);
+		log_warn("SpriteSheet不存在：{}", name);
 		return {};
 	}
 
@@ -319,12 +319,24 @@ gcSprite Factory::CloneSprite(gcSprite& spr)
 	return ret;
 }
 
+std::vector<std::string> Factory::GetFolderAllSpriteName(std::string_view folder_name)
+{
+	std::vector<std::string> ret;
+	for (auto& iter : _imp->_sprGroup._mapName2SpriteID)
+	{
+		std::string_view name = iter.first;
+		if (Sub::IsBegin(name, folder_name))
+			ret.push_back(std::string{ name });
+	}
+	return ret;
+}
+
 dl::SpriteID Factory::GetSpriteId(std::string_view name, size_t index)
 {
 	auto iter = _imp->_sprGroup._mapName2SpriteID.find(std::string{ name });
 	if (iter == _imp->_sprGroup._mapName2SpriteID.end())
 	{
-		log_err("SpriteSheet不存在：{}", name);
+		log_warn("SpriteSheet不存在：{}", name);
 		return _imp->_idSolid;
 	}
 
@@ -332,7 +344,7 @@ dl::SpriteID Factory::GetSpriteId(std::string_view name, size_t index)
 
 	if (index >= all_id.size())
 	{
-		log_err("下标越界：{}，{}/{}，", name, index, all_id.size());
+		log_warn("下标越界：{}，{}/{}，", name, index, all_id.size());
 		return _imp->_idSolid;
 	}
 

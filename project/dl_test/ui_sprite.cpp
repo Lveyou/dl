@@ -188,6 +188,8 @@ void UISprite::_update_performance()
 
 void UISprite::_add_test()
 {
+	std::vector<std::string> vec = g_factory->GetFolderAllSpriteName("icon");
+
 	for (size_t i = 0; i < 5000; ++i)
 	{
 		Ball ball;
@@ -197,7 +199,7 @@ void UISprite::_add_test()
 		ball._v[0] = v * cos(direction);
 		ball._v[1] = v * sin(direction);
 
-		ball._spr = g_factory->CreateSprite(fmt::format("icon.{:0>5}", Random::Integer(30, 90)));
+		ball._spr = g_factory->CreateSprite(Random::Select(vec));
 		ball._spr->SetOrder(0.5f);
 		ball._spr->CreateCoor();
 		ball._spr->GetCoor()->SetPosition(toPosition(g_system->GetWindowSize() / 2u));

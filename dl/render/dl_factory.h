@@ -219,6 +219,10 @@ public:
 		return CloneSprite(const_cast<gcSprite&>(spr));
 	}
 	/**
+	* @brief 返回一个文件夹下的所有精灵
+	*/
+	std::vector<std::string> GetFolderAllSpriteName(std::string_view folder_name);
+	/**
 	* @brief 返回精灵的id
 	*/
 	SpriteID GetSpriteId(std::string_view name, size_t index);
