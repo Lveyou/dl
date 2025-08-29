@@ -15,3 +15,4 @@
 #include "render/dl_graphics.h"
 #include "render/dl_factory.h"
 #include "render/dl_action.h"
+#include "render/dl_animation.h"

@@ -16,13 +16,14 @@
 #include <optional>
 
 #include "dl_type.h"
+#include "base/dl_color.h"
 #include "io/dl_log.h"
 #include "io/dl_file.h"
 #include "render/dl_sprite.h"
 #include "render/dl_actor.h"
 #include "render/dl_font.h"
 #include "render/dl_text.h"
-#include "base/dl_color.h"
+#include "render/dl_animation_info.h"
 
 namespace dl
 {
@@ -30,7 +31,6 @@ namespace dl
 constexpr Size SIZE_SPRITE_DEFAULT = { 32, 32 };
 constexpr std::string_view STR_PATH_2D = "2d/";
 constexpr std::string_view STR_PATH_3D = "3d/";
-
 
 class FactoryImp;
 class Camera;
@@ -409,7 +409,7 @@ private:
 	std::string _strPathTemp;	//临时 根目录
 	bool _bSetPath;
 	bool _bUseBinary;			// 是否使用输出目录
-	bool _bOrderPickupShow;// 拾取检测调试绘图
+	bool _bOrderPickupShow;		// 拾取检测调试绘图
 	std::size_t _idTemp;		//临时文件使用id
 
 	float _orderPickup;			// ui精灵拾取order
@@ -421,6 +421,8 @@ private:
 	std::vector<Sprite*> _vecPickupSprite;
 	std::vector<Text*> _vecPickupText;
 
+	// 动画信息
+	std::unordered_map<std::string, AnimationInfo> _mapAnimationInfo;
 
 	//init之前会调用一次
 	void _init_path();

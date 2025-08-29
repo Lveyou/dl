@@ -980,6 +980,27 @@ void Factory::_load_sprite()
 	}
 
 	_load_sprite_binary();
+
+	// 动画加载
+	for (auto& iter : _mapPathImage)
+	{
+		std::string name = iter.first;
+		std::string path = iter.second;
+
+		// 遍历所有文件夹下的 __animation.json
+		std::vector<std::string> mul_file;
+		File::GetPathFileAll(path, mul_file, "__animation.json");
+
+
+		for (std::string& path_name : mul_file)
+		{
+			log_info("开始加载动画：{}", path_name);
+			json j = Json::Parse(path_name);
+			if(j.is_null())
+				continue;
+			_mapAnimationInfo = j;
+		}
+	}
 }
 
 void Factory::_load_sprite_binary()
@@ -1122,7 +1143,7 @@ void Factory::_load_sprite_sub(std::string_view path, std::string_view name, std
 
 	for (std::string& path_name : mul_file)
 	{
-		log_info("开始加载文件：{}", path_name);
+		log_info("开始加载图片：{}", path_name);
 		// 0.image
 		Image* image = createImage(path_name);
 		if (!image)
