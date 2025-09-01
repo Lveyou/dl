@@ -183,3 +183,7 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/project/dl_config/CMakeLists.txt)
     message("------------------解析dl_config-----------------------")
     add_subdirectory ("project/dl_config")
 endif()
+
+
+
+message("需要执行批处理进行资源软连接，请以管理员权限运行ide！")

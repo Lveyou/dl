@@ -13,6 +13,7 @@
 #include "memory/dl_code_cvt.h"
 #include "base/dl_string.h"
 #include "dl_file.h"
+#include "math/dl_math.h"
 
 namespace dl
 {
@@ -160,29 +161,44 @@ void log_imp(std::string_view str, const std::source_location location)
 	{
 		SetColorTime();
 		Output(fmt::format("|{}", Time::TimeStamp2String(time(0))));
-		//SetColorBlank();
 	}
-	
-	// 等级、函数名、内容
-	SetLevelColor(setting._level);
-	bool short_str = str.size() < 48;
-	std::string s;
-	s += fmt::format("|{:<7}", LogSystem::Level2String(setting._level));
-	if(short_str)
-		s += fmt::format("|{:<48}", str);
-	else
-		s += fmt::format("|{:.^48}", "");
+	// 函数名
+	std::string s1 = location.function_name();
 	{
-		std::string s1 = location.function_name();
 		using namespace std::literals;
 		if (Erase::TailFromLast(s1, '('))
 			s1.pop_back();
 		Erase::AllSub(s1, "class "s);
 		Erase::AllSub(s1, "void"s);
 		Erase::AllSub(s1, "__cdecl"s);
+		Erase::AllSub(s1, "::<lambda_1>::operator ()"s);
 		//Erase::Range(",std::allocator<", ">")
-		s += fmt::format("|{:^48}", s1);
 	}
+	size_t remain_size = Math::SubU(96zu, s1.size());
+
+	// 等级、内容
+	SetLevelColor(setting._level);
+	bool short_str = str.size() < remain_size;
+	std::string s;
+	s += fmt::format("|{:<7}", LogSystem::Level2String(setting._level));
+	if(short_str)
+		s += fmt::format("|{:<48}", str);
+	else
+		s += fmt::format("|{:.^48}", "");
+
+	// 函数名
+	if (short_str)
+	{
+		size_t more_size = Math::SubU(str.size(), 48zu);
+		size_t blank_size = Math::SubU(48zu, more_size + s1.size());
+		std::string str_bland;
+		str_bland.resize(blank_size, ' ');
+
+		s += fmt::format("|{}{}", str_bland, s1);
+	}
+	else
+		s += fmt::format("|{:>48}", s1);
+
 	// 长字符串单独输出到一行
 	if (!short_str)
 		s += fmt::format("\n\n{:<48}\n", str);

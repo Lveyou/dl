@@ -266,7 +266,14 @@ T DistancePow2(const std::array<T, 2>& a, const std::array<T, 2>& b)
 	return DistancePow2(b - a);
 }
 
-
+/**
+* @brief 无符号类型相减，负数转为0
+*/
+template <IsUnsigned T>
+T SubU(T a, T b)
+{
+	return a > b ? a - b : 0;
+}
 //---------------------------------无符号距离----------------------------------------
 /**
 * @brief 返回无符号类型的差值

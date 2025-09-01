@@ -86,7 +86,6 @@ endif()
 #    COMMAND ${CMAKE_COMMAND} -E copy_directory ${PATH_RES} ${PATH_OUT}
 #    COMMENT "复制资源完成")
 
-
 # 资源软链接
 add_custom_command(TARGET ${PROJECT_NAME}
     PRE_BUILD

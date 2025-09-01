@@ -81,11 +81,11 @@ void Time::_update()
 	_delta = std::chrono::duration<FloatTime, std::chrono::seconds::period>
 		(current - _last).count();
 	//防止过大
-	if (_delta > 1.0_ft)
+	/*if (_delta > 1.0_ft)
 	{
 		log(fmt::format("帧间隔（{}）过大，将限制为1.0s。", _delta));
 		_delta = 1.0_ft;
-	}
+	}*/
 	//重置时间点
 	_last = current;
 
