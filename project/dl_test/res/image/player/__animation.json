@@ -1,0 +1,25 @@
+{
+    "type": "sheet",	
+	"format": "{0}",
+    "ftime": 125,
+    "ani": [
+        {
+            "name": "stand"
+        },
+        {
+            "name": "run"
+        },
+        {
+            "name": "attack"
+        },
+        {
+            "name": "hit"
+        },
+        {
+            "name": "death"
+        },
+        {
+            "name": "roll"
+        }
+    ]
+}
