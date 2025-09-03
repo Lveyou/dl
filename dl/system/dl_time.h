@@ -84,11 +84,19 @@ public:
 		return _frame._timeStamp;
 	}
 	/**
-	* @brief 返回当前帧时间戳
+	* @brief 返回当前帧时间戳（毫秒）
 	*/
-	time_t GetFrameTimeStampMill()
+	time_t GetFrameTimeStampMs()
 	{
-		return _frame._timeStampMill;
+		return _frame._timeStampMs;
+	}
+	/**
+	* @brief 返回当前帧tick（毫秒）
+	* @note 自启动程序时间
+	*/
+	unsigned GetFrameTkc()
+	{
+		return _frame._tkc;
 	}
 	//--------------------------------时间戳--------------------------------
 	/**
@@ -96,9 +104,9 @@ public:
 	*/
 	static time_t GetTimeStamp();
 	/**
-	 @brief 返回时间戳，毫秒
+	 @brief 返回时间戳(毫秒)
 	*/
-	static time_t GetTimeStampMillisecond();
+	static time_t GetTimeStampMs();
 	
 	/**
 	* @brief 时间戳间隔 -> xx:xx:xx
@@ -146,7 +154,8 @@ private:
 	struct Frame
 	{
 		time_t _timeStamp;
-		time_t _timeStampMill;
+		time_t _timeStampMs;
+		unsigned _tkc;
 	};
 	Frame _frame;
 

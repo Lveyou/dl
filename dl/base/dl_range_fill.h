@@ -7,7 +7,7 @@
 * @author	lveyou
 * @date		24-02-09
 *
-* @note		填充容器
+* @note		填充容器，不修改容器大小
 */
 #pragma once
 
@@ -50,7 +50,7 @@ void Sequence(C& c, const T& a, const T& d = 1)
 	}
 }
 /**
-* @brief 填充N
+* @brief 填充array
 */
 template<typename T, size_t N>
 constexpr std::array<T, N> Array(const T& v)
@@ -63,7 +63,7 @@ constexpr std::array<T, N> Array(const T& v)
 	return ret;
 }
 /**
-* @brief 填充size
+* @brief 填充array
 */
 template<std::size_t N, typename T>
 constexpr std::array<Size::value_type, N> Size(const T& v)

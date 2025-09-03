@@ -21,7 +21,7 @@ void Input::_update_late()
 		_bClickDouble = false;
 		return;
 	}
-	time_t t = g_time->GetFrameTimeStampMill();
+	time_t t = g_time->GetFrameTkc();
 	// 上一帧双击，此帧只能是单击
 	if (_bClickDouble)
 	{

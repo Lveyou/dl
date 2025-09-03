@@ -96,6 +96,23 @@ std::string to_string(const std::array<T, N>& arr, std::string_view delimiter = 
 	ret += dl::to_string(arr[N - 1]);
 	return ret;
 }
+/**
+* @brief vector通用to_string
+*/
+template<typename T>
+std::string to_string_ex(const std::vector<T>& vec, std::string_view delimiter = ", ")
+{
+	if (vec.empty())
+		return {};
+	std::string ret;
+	for (size_t i = 0; i < vec.size() - 1; ++i)
+	{
+		ret += dl::to_string(vec[i]);
+		ret += delimiter;
+	}
+	ret += dl::to_string(vec[vec.size() - 1]);
+	return ret;
+}
 
 //! 错误码信息
 std::string to_string(std::error_code code);

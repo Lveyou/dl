@@ -331,6 +331,17 @@ std::vector<std::string> Factory::GetFolderAllSpriteName(std::string_view folder
 	return ret;
 }
 
+size_t Factory::GetSpriteSheetNum(std::string_view name)
+{
+	auto iter = _imp->_sprGroup._mapName2SpriteID.find(std::string{ name });
+	if (iter == _imp->_sprGroup._mapName2SpriteID.end())
+	{
+		log_warn("SpriteSheet不存在：{}", name);
+		return 0;
+	}
+	return iter->second.size();
+}
+
 dl::SpriteID Factory::GetSpriteId(std::string_view name, size_t index)
 {
 	auto iter = _imp->_sprGroup._mapName2SpriteID.find(std::string{ name });
@@ -399,6 +410,55 @@ dl::Color Factory::GetSpriteColor(const SpriteID& spr_id)
 		return {};
 	}
 	return spr_info->_color;
+}
+
+dl::gcAnimation Factory::CreateAnimation(std::string_view name, unsigned dir)
+{
+	std::vector<std::string_view> vec = String::Split(name, '.');
+	if (vec.size() != 2)
+	{
+		log_err("创建精灵动画失败：{}，不是合法的动画名（应该例如 player.stand）", name);
+		return {};
+	}
+	auto iter = _mapAnimationInfo.find(vec[0]);
+	if (iter == _mapAnimationInfo.end())
+	{
+		log_err("创建精灵动画失败：{}，没有：{}", name, vec[0]);
+		return {};
+	}
+	AnimationInfo& info = iter->second;
+
+
+	auto iter1 = info._allAni.find(vec[1]);
+	if (iter1 == info._allAni.end())
+	{
+		log_err("创建精灵动画失败：{}，没有：{}", name, vec[1]);
+		return {};
+	}
+	AnimationInfo::Node& node = iter1->second;
+
+
+	gcAnimation ret = get_gc<Animation>();
+	if (info._type == "sheet")
+	{
+		std::string name_spr = fmt::vformat(info._format,
+			fmt::make_format_args(name));
+		unsigned count = node._count ? node._count : (unsigned)g_factory->GetSpriteSheetNum(name_spr);
+		unsigned beg = node._beg + (count + node._skip) * dir;
+		
+		for (unsigned i = beg; i < beg + count; ++i)
+		{
+			ret->PushBack(g_factory->CreateSprite(name_spr, i));
+		}
+		ret->SetFrameTime(info._ftime);
+	}
+	else if (info._type == "multi")
+	{
+
+	}
+	else
+		assert(0);
+	return ret;
 }
 
 size_t Factory::LoadFont(std::string_view path_name)
@@ -998,7 +1058,20 @@ void Factory::_load_sprite()
 			json j = Json::Parse(path_name);
 			if(j.is_null())
 				continue;
-			_mapAnimationInfo = j;
+			std::string res_name = String::GetResName(path, path_name);
+			String::EraseExtension(res_name);
+			auto iter = _mapAnimationInfo.find(res_name);
+			if (iter != _mapAnimationInfo.end())
+			{
+				log_err("重复添加动画：{}", path_name);
+				continue;
+			}
+
+			AnimationInfo info = j;
+			_mapAnimationInfo[res_name] = info;
+			log_info("加载动画成功：{}\n"
+				"资源名：{}\n"
+				"数量：{}", path_name, res_name, info._allAni.size());
 		}
 	}
 }

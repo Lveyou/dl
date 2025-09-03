@@ -20,7 +20,11 @@
 
 #include "io/dl_log.h"
 
+#ifdef NDEBUG
 constexpr bool OUTPUT_DEBUG = false;
+#else
+constexpr bool OUTPUT_DEBUG = true;
+#endif
 
 namespace dl
 {
@@ -30,7 +34,7 @@ struct GcRefInfo
 };
 
 
-//! 引用计数对象，通过dnd_gc宏创建
+//! 引用计数对象，通过get_gc函数创建
 template<typename T>
 class GC
 {
@@ -186,8 +190,8 @@ private:
 		}
 		if (OUTPUT_DEBUG)
 		{
-			log_test("释放 {}({}byte)({}/{})内存。",
-				typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), _listUsed.size(), _listFree.size());
+			log_easy(fmt::format("释放 {}({}byte)内存，(已使用{}+空闲{})个\n",
+				typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), _listUsed.size(), _listFree.size()));
 		}
 
 		if(_cbDelete)
@@ -224,7 +228,7 @@ private:
 			}
 			if (OUTPUT_DEBUG)
 			{
-				log_test("转移 {}({}byte)({})内存。",
+				log_test("转移 {}({}byte)内存，({})个",
 					typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), count);
 			}
 		}
@@ -247,7 +251,7 @@ private:
 			}
 			if (OUTPUT_DEBUG)
 			{
-				log_test("分配 {}({}byte)({})内存。",
+				log_test("分配 {}({}byte)内存，({})个",
 					typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), _listFree.size());
 			}
 		}

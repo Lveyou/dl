@@ -31,6 +31,8 @@ enum class AnimationState
 class Animation
 {
 public:
+	//! 从头开始播放
+	void Replay(unsigned tkc);
 	//! 从当前位置开始播放
 	void Play(unsigned tkc);
 	//! 暂停播放
@@ -38,22 +40,42 @@ public:
 	//! 停止播放，并回到开始
 	void Stop();
 
-
+	unsigned GetPlayCount() { return _count; }
+	unsigned GetPlayCountMax() { return _countMax; }
 	
 	void Render(unsigned tkc);
 
-	void PushBack(gcSprite spr);
+	void PushBack(gcSprite spr, unsigned ftime = 0);
 	void SetFrameTime(unsigned ftime);
+
+	void CreateCoor()
+	{
+		_coor = Coor::Create();
+		for (auto& spr : _vecSpr)
+		{
+			spr->SetCoor(_coor);
+		}
+	}
+
+	Coor* GetCoor() { return _coor; }
+
+	std::string Dump(unsigned tkc);
 
 	Animation() :
 		_countMax{ 0 },
 		_speed{ 1.0f },
+		_tkcPlayed{ 0 },
 		_tkcBegin{ 0 },
 		_cur{ 0 },
 		_count{ 0 },
 		_flag{ AnimationFlag::NORMAL },
-		_state{ AnimationState::NORMAL }
+		_state{ AnimationState::NORMAL },
+		_coor{ nullptr }
 	{ }
+	~Animation()
+	{
+		delete _coor;
+	}
 private:
 	std::vector<gcSprite> _vecSpr;
 	std::vector<unsigned> _vecFtime; // 每一帧的间隔
@@ -67,6 +89,9 @@ private:
 	AnimationFlag _flag;
 	AnimationState _state;
 
+	Coor* _coor;
 	unsigned _get_played(unsigned tkc);
 };
+
+using gcAnimation = GC<Animation>;
 }

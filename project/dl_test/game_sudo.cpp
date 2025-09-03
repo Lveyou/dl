@@ -296,9 +296,6 @@ void GameSudo::Update()
 }
 void GameSudo::Render()
 {
-
-
-
 	_coor->SetScale(g_ui->GetScale());
 	_coor->SetPosition(POS_LT);
 

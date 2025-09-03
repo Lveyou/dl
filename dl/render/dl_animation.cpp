@@ -3,6 +3,15 @@
 namespace dl
 {
 
+void Animation::Replay(unsigned tkc)
+{
+	_state = AnimationState::NORMAL;
+	_tkcBegin = tkc;
+	_tkcPlayed = 0;
+	_cur = 0;
+	_count = 0;
+}
+
 void Animation::Play(unsigned tkc)
 {
 	_state = AnimationState::NORMAL;
@@ -26,6 +35,9 @@ void Animation::Pause(unsigned tkc)
 void Animation::Stop()
 {
 	_state = AnimationState::STOP;
+	_tkcPlayed = 0;
+	_cur = 0;
+	_count = 0;
 }
 
 void Animation::Render(unsigned tkc)
@@ -58,8 +70,6 @@ void Animation::Render(unsigned tkc)
 	}
 	else if (_state == AnimationState::STOP)
 	{
-		_cur = 0;
-		_tkcBegin = tkc;
 		_vecSpr[0]->Render();
 		return;
 	}
@@ -79,10 +89,11 @@ void Animation::Render(unsigned tkc)
 			}
 			else
 			{// 循环完一次
-				_tkcBegin = _vecFtime[0];
+				_tkcBegin = tkc;
 				_cur = 0;
 				++_count;
-				if (_count >= _countMax)
+				// 超出次数不再显示
+				if (_countMax && _count >= _countMax)
 					return;
 			}
 		}
@@ -93,9 +104,10 @@ void Animation::Render(unsigned tkc)
 	_vecSpr[_cur]->Render();
 }
 
-void Animation::PushBack(gcSprite spr)
+void Animation::PushBack(gcSprite spr, unsigned ftime)
 {
 	_vecSpr.push_back(spr);
+	_vecFtime.push_back(ftime);
 }
 
 void Animation::SetFrameTime(unsigned ftime)
@@ -104,6 +116,33 @@ void Animation::SetFrameTime(unsigned ftime)
 	{
 		iter = ftime;
 	}
+}
+
+std::string Animation::Dump(unsigned tkc)
+{
+	size_t t = (size_t)_get_played(tkc);
+	size_t t_max = (size_t)_vecFtime[_cur];
+	assert(t < t_max);
+
+	std::string str_t;
+	str_t.resize(t, ':');
+	str_t.resize(t_max, '.');
+
+	std::string str_k;
+	str_k.resize(_cur, ':');
+	str_k.resize(_vecFtime.size(), '.');
+
+	return fmt::format(
+		"帧配置：{}\n"
+		"倍数：{}\n"
+		"播放次数：{}/{}\n"
+		"当前帧：{}/{}\n"
+		"进度：{}\n"
+		"总进度：{}\n",
+		dl::to_string_ex(_vecFtime),
+		_speed, _count, _countMax,
+		_cur, _vecFtime.size(),
+		str_t, str_k);
 }
 
 unsigned Animation::_get_played(unsigned tkc)

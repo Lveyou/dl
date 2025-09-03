@@ -174,7 +174,7 @@ void log_imp(std::string_view str, const std::source_location location)
 		Erase::AllSub(s1, "::<lambda_1>::operator ()"s);
 		//Erase::Range(",std::allocator<", ">")
 	}
-	size_t remain_size = Math::SubU(96zu, s1.size());
+	size_t remain_size = Math::SubU(96_zu, s1.size());
 
 	// 等级、内容
 	SetLevelColor(setting._level);
@@ -189,8 +189,8 @@ void log_imp(std::string_view str, const std::source_location location)
 	// 函数名
 	if (short_str)
 	{
-		size_t more_size = Math::SubU(str.size(), 48zu);
-		size_t blank_size = Math::SubU(48zu, more_size + s1.size());
+		size_t more_size = Math::SubU(str.size(), 48_zu);
+		size_t blank_size = Math::SubU(48_zu, more_size + s1.size());
 		std::string str_bland;
 		str_bland.resize(blank_size, ' ');
 

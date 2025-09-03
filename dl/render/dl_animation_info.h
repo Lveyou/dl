@@ -28,21 +28,27 @@ namespace dl
 			unsigned _skip = 0;
 			unsigned _ftime = ANIMATION_FTIME;
 			unsigned _dir = 1;
+			unsigned _count = 0;
 		};
+		std::string _type = ""; // sheet.动画在一张图上 multi.多张图组成的动画
 		std::string _format = "{}_{}";
 		unsigned _skip = 0;
 		unsigned _ftime = ANIMATION_FTIME;
 		unsigned _dir = 1;
-		std::unordered_map<std::string, Node> _allAni;
+		unsigned _count = 0;	// sheet.0表示sheet的所有精灵 multi.表示1张
+		
+		std::unordered_map<std::string, Node, string_hash, std::equal_to<>> _allAni;
 	};
 
 	inline void to_json(json& j, const AnimationInfo& info)
 	{
 		j = json{
+			{"type", info._type},
 			{"format", info._format},
 			{"skip", info._skip},
 			{"ftime", info._ftime},
 			{"dir", info._dir},
+			{"count", info._count},
 		};
 		json j_ani = {};
 		for (auto& iter : info._allAni)
@@ -54,6 +60,7 @@ namespace dl
 			j_node["skip"] = node._skip;
 			j_node["ftime"] = node._ftime;
 			j_node["dir"] = node._dir;
+			j_node["count"] = node._count;
 			j_ani.push_back(j_node);
 		}
 		j["ani"] = j_ani;
@@ -61,24 +68,28 @@ namespace dl
 	inline void from_json(const json& j, AnimationInfo& info)
 	{
 		Json::DisableLog l;
+		Json::Get(j, "type", info._type);
 		Json::Get(j, "format", info._format);
 		Json::Get(j, "skip", info._skip);
 		Json::Get(j, "ftime", info._ftime);
 		Json::Get(j, "dir", info._dir);
+		Json::Get(j, "count", info._count);
 		json j_ani;
 		Json::Get(j, "ani", j_ani);
 		for (auto& iter : j_ani)
 		{
 			std::string name;
 			AnimationInfo::Node node;
-			Json::Get(j, "name", name);
-			Json::Get(j, "beg", node._beg);
-			if (!Json::Get(j, "skip", node._skip))
+			Json::Get(iter, "name", name);
+			Json::Get(iter, "beg", node._beg);
+			if (!Json::Get(iter, "skip", node._skip))
 				node._skip = info._skip;
-			if (!Json::Get(j, "ftime", node._ftime))
+			if (!Json::Get(iter, "ftime", node._ftime))
 				node._ftime = info._ftime;
-			if (!Json::Get(j, "dir", node._dir))
+			if (!Json::Get(iter, "dir", node._dir))
 				node._dir = info._dir;
+			if (!Json::Get(iter, "count", node._count))
+				node._count = info._count;
 			auto iter = info._allAni.find(name);
 			if (iter != info._allAni.end())
 			{

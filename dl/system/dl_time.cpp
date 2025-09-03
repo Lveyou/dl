@@ -17,7 +17,7 @@ time_t Time::GetTimeStamp()
 	return system_clock::to_time_t(today);
 }
 
-time_t Time::GetTimeStampMillisecond()
+time_t Time::GetTimeStampMs()
 {
 	using namespace std::chrono;
 
@@ -78,8 +78,15 @@ std::string Time::TimeStamp2String(time_t t, Type type,
 void Time::_update()
 {
 	auto current = std::chrono::high_resolution_clock::now();
+	_frame._timeStamp = Time::GetTimeStamp();
+	_frame._timeStampMs = Time::GetTimeStampMs();
+	_frame._tkc = (unsigned)std::chrono::duration_cast<std::chrono::milliseconds>
+		(current - _start).count();
+
+
 	_delta = std::chrono::duration<FloatTime, std::chrono::seconds::period>
 		(current - _last).count();
+
 	//防止过大
 	/*if (_delta > 1.0_ft)
 	{

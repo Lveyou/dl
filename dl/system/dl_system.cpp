@@ -231,8 +231,6 @@ void System::Start(const ParamWindow& param)
 	while (!glfwWindowShouldClose(_imp->_window))
 	{
 		_step = SystemStep::UPDATE;
-		g_time->_frame._timeStamp = Time::GetTimeStamp();
-		g_time->_frame._timeStampMill = Time::GetTimeStampMillisecond();
 
 		g_input->_update();// 覆盖旧状态
 		glfwPollEvents();

@@ -16,7 +16,7 @@
 namespace dl::Tool
 {
 //! 2d地图控制器，例如平移、缩放等操作
-class Ctrl2d
+class Controller2d
 {
 public:
 	bool _bMoveWasd = true;

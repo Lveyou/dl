@@ -49,6 +49,7 @@ foreach(var ${SRC_LIST})
     message("${var}")
 endforeach()
 add_library (${PROJECT_NAME} ${SRC_LIST})
+set_target_properties(${PROJECT_NAME} PROPERTIES COMPILE_FLAGS "/EHsc")
 
 # 自包含头文件
 include_directories(${CMAKE_SOURCE_DIR}/dl)

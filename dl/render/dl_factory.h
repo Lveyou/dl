@@ -24,6 +24,7 @@
 #include "render/dl_font.h"
 #include "render/dl_text.h"
 #include "render/dl_animation_info.h"
+#include "render/dl_animation.h"
 
 namespace dl
 {
@@ -223,6 +224,10 @@ public:
 	*/
 	std::vector<std::string> GetFolderAllSpriteName(std::string_view folder_name);
 	/**
+	* @brief 返回精灵的sheet有多少张
+	*/
+	size_t GetSpriteSheetNum(std::string_view name);
+	/**
 	* @brief 返回精灵的id
 	*/
 	SpriteID GetSpriteId(std::string_view name, size_t index);
@@ -247,6 +252,12 @@ public:
 	Color GetSpriteColor(const SpriteID& spr_id);
 	Color GetSpriteColor(gcSprite& spr) { return GetSpriteColor(spr->GetID()); }
 
+	/**
+	* @brief 创建精灵动画
+	* @param[in] name 资源名称
+	* @param[in] dir 方向
+	*/
+	gcAnimation CreateAnimation(std::string_view name, unsigned dir = 0);
 	//------------------------Font--------------------------
 	/**
 	* @brief 加载字体
@@ -422,7 +433,7 @@ private:
 	std::vector<Text*> _vecPickupText;
 
 	// 动画信息
-	std::unordered_map<std::string, AnimationInfo> _mapAnimationInfo;
+	std::unordered_map<std::string, AnimationInfo, string_hash, std::equal_to<>> _mapAnimationInfo;
 
 	//init之前会调用一次
 	void _init_path();

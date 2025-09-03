@@ -20,6 +20,7 @@ private:
 
 	UI::Panel *_panelLink;
 
+	// 性能测试
 	UI::Panel *_panelPerformance;
 	struct Ball
 	{
@@ -28,6 +29,7 @@ private:
 	};
 	std::vector<Ball> _vecBall;
 
+	// 瓦片地图
 	struct MapNode
 	{
 		gcSprite _spr;
@@ -35,6 +37,39 @@ private:
 	Coor* _coorTileMap;
 	Vector2<MapNode> _tileMap;
 	UI::Text* _txtTileMap;
+
+	// 帧动画
+	struct AnimationFSM
+	{
+		void SetState(std::string_view name)
+		{
+			_state = name;
+			gcAnimation ani_cur = GetAnimaitonCurrent();
+			if(ani_cur)
+				ani_cur->Replay(g_time->GetFrameTkc());
+		}
+		gcAnimation GetAnimaitonCurrent()
+		{
+			auto iter = _allAni.find(_state);
+			if (iter == _allAni.end())
+				return {};
+			return iter->second;
+		}
+		void AddState(std::string_view name, gcAnimation& ani)
+		{
+			_allAni[std::string{name}] = ani;
+		}
+		void Render()
+		{
+			auto iter = _allAni.find(_state);
+			if (iter == _allAni.end())
+				return;
+			iter->second->Render(g_time->GetFrameTkc());
+		}
+		std::unordered_map<std::string, gcAnimation> _allAni;
+		std::string _state;
+	}_fsmAni;
+	gcText _txtAni;
 
 	void _init_tile_map();
 	void _update_base();
@@ -44,6 +79,7 @@ private:
 	}
 	void _update_performance();
 	void _update_tile();
+	void _update_animation();
 
 	void _add_test();
 	void _del_test()

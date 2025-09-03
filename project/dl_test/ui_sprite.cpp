@@ -41,6 +41,13 @@ UISprite::UISprite()
 		btn->SetString("瓦片地图");
 		panel_menu->Add(btn);
 	}
+	{
+		UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
+			UI::Manager::ButtonStyle::LONG);
+		btn->SetMode(UI::ButtonMode::RADIO);
+		btn->SetString("帧动画");
+		panel_menu->Add(btn);
+	}
 	_panelMenu = panel_menu;
 
 	//
@@ -92,6 +99,32 @@ UISprite::UISprite()
 
 
 	_init_tile_map();
+
+
+	std::array<std::string, 6> arr_ani = {
+		"stand",
+		"run",
+		"attack",
+		"hit",
+		"death",
+		"roll"
+	};
+
+	for (auto& iter : arr_ani)
+	{
+		gcAnimation ani = g_factory->CreateAnimation("player." + iter, 0);
+		ani->CreateCoor();
+		ani->GetCoor()->SetScale(2.0_f);
+		ani->GetCoor()->SetParent(panel_menu->GetCoorRef());
+		ani->GetCoor()->SetPosition({ 233, 177 });
+
+		_fsmAni.AddState(iter, ani);
+	}
+	_fsmAni.SetState("stand");
+
+	_txtAni = g_factory->CreateTextDefault();
+	_txtAni->GetCoor()->SetParent(_panelMenu->GetCoorRef());
+	_txtAni->GetCoor()->SetPosition({ 0, 100 });
 }
 
 UISprite::~UISprite()
@@ -109,6 +142,8 @@ void UISprite::Update()
 		_update_performance();
 	else if (index == 3)
 		_update_tile();
+	else if (index == 4)
+		_update_animation();
 }
 
 constexpr Position SIZE_MAP_NODE = { 32, 32 };
@@ -246,4 +281,32 @@ void UISprite::_update_tile()
 	{
 		node._spr->Render();
 	}
+}
+
+void UISprite::_update_animation()
+{
+	if (_fsmAni._state == "stand")
+	{
+		if (g_input->KeyDown(KeyCode::J))
+			_fsmAni.SetState("attack");
+		else if (g_input->KeyState(KeyCode::A))
+		{
+			_fsmAni.SetState("run");
+		}	
+	}
+	else
+	{
+		gcAnimation cur = _fsmAni.GetAnimaitonCurrent();
+		if (cur->GetPlayCount() > 0)
+			_fsmAni.SetState("stand");
+	}
+	_fsmAni.Render();
+
+	gcAnimation cur = _fsmAni.GetAnimaitonCurrent();
+	if (cur)
+	{
+		_txtAni->SetString(cur->Dump(g_time->GetFrameTkc()));
+		_txtAni->Render();
+	}
+	
 }
