@@ -22,10 +22,14 @@
 
 #ifdef NDEBUG
 constexpr bool OUTPUT_DEBUG = false;
+constexpr bool OUTPUT_ADD = false;
+constexpr bool OUTPUT_MOVE = false;
+constexpr bool OUTPUT_STACK = false;
 #else
 constexpr bool OUTPUT_DEBUG = true;
-constexpr bool OUTPUT_STACK = true;
-constexpr bool OUTPUT_MOVE = true;
+constexpr bool OUTPUT_ADD = true;
+constexpr bool OUTPUT_MOVE = false;
+constexpr bool OUTPUT_STACK = false;
 #endif
 
 namespace dl
@@ -73,6 +77,7 @@ public:
 		{
 			assert(_ref && _ref->_count > 0);
 			--_ref->_count;
+			_check_dtor();
 		}
 
 		//复制，再增加b的一次引用（b可能为空）
@@ -93,6 +98,7 @@ public:
 			--_ref->_count;
 			_p = nullptr;
 			_ref = nullptr;
+			_check_dtor();
 		}
 	}
 
@@ -123,12 +129,23 @@ public:
 		{
 			assert(_ref && _ref->_count > 0);
 			--_ref->_count;
+			_check_dtor();
 		}
 	}
 
 private:
 	GcRefInfo* _ref;
 	T* _p;
+
+	void _check_dtor()
+	{
+		if (_ref->_count == 0)
+		{//显式析构
+			_p->~T();
+			_p = nullptr;
+			_ref = nullptr;
+		}
+	}
 };
 
 template<typename T>
@@ -150,17 +167,7 @@ private:
 		void* p = nullptr;
 		// 如果没有就新建内存
 		if (_listFree.empty())
-		{
-			if (OUTPUT_STACK)
-			{
-				LogSystem::Setting s;
-				s._bStackTrace = true;
-				g_log->Push(s);
-				log_("触发分配内存，已使用：{}，空闲：{}", _listUsed.size(), _listFree.size());
-				g_log->Pop();
-			}
 			_add_free();
-		}
 
 		//
 		if (_listFree.empty())
@@ -188,18 +195,11 @@ private:
 			
 		// Used列表的内存强行回收
 		for (auto& iter : _listUsed)
-		{
-			//显式析构
-			T* p = (T*)((GcRefInfo*)iter + 1);
-			p->~T();
-				
 			free(iter);
-		}
 
 		for (auto& iter : _listFree)
-		{
 			free(iter);
-		}
+
 		if (OUTPUT_DEBUG)
 		{
 			log_easy(fmt::format("释放 {}({}byte)内存，(已使用{}+空闲{})个\n",
@@ -227,10 +227,6 @@ private:
 			{
 				if (((GcRefInfo*)*iter)->_count == 0)
 				{
-					//显式析构
-					T* p = (T*)((GcRefInfo*)*iter + 1);
-					p->~T();
-
 					_listFree.push_back(*iter);
 					_listUsed.erase(iter++);
 					++count;
@@ -240,6 +236,7 @@ private:
 			}
 			if (OUTPUT_DEBUG && OUTPUT_MOVE)
 			{
+				LogStackTrack l{ OUTPUT_STACK };
 				log_test("转移 {}({}byte)内存，({})个",
 					typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), count);
 			}
@@ -261,8 +258,9 @@ private:
 				}
 				_listFree.push_back(p);
 			}
-			if (OUTPUT_DEBUG)
+			if (OUTPUT_DEBUG && OUTPUT_ADD)
 			{
+				LogStackTrack l{ OUTPUT_STACK };
 				log_test("分配 {}({}byte)内存，({})个",
 					typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), _listFree.size());
 			}
