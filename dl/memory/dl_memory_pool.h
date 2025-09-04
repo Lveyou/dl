@@ -24,6 +24,8 @@
 constexpr bool OUTPUT_DEBUG = false;
 #else
 constexpr bool OUTPUT_DEBUG = true;
+constexpr bool OUTPUT_STACK = true;
+constexpr bool OUTPUT_MOVE = true;
 #endif
 
 namespace dl
@@ -148,7 +150,17 @@ private:
 		void* p = nullptr;
 		// 如果没有就新建内存
 		if (_listFree.empty())
+		{
+			if (OUTPUT_STACK)
+			{
+				LogSystem::Setting s;
+				s._bStackTrace = true;
+				g_log->Push(s);
+				log_("触发分配内存，已使用：{}，空闲：{}", _listUsed.size(), _listFree.size());
+				g_log->Pop();
+			}
 			_add_free();
+		}
 
 		//
 		if (_listFree.empty())
@@ -226,7 +238,7 @@ private:
 				else
 					++iter;
 			}
-			if (OUTPUT_DEBUG)
+			if (OUTPUT_DEBUG && OUTPUT_MOVE)
 			{
 				log_test("转移 {}({}byte)内存，({})个",
 					typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), count);
