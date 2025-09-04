@@ -177,6 +177,20 @@ public:
 		g_log->PopLevelLimit();
 	}
 };
+class LogStackTrack
+{
+public:
+	LogStackTrack(bool open = true)
+	{
+		LogSystem::Setting s = g_log->GetSetting();
+		s._bStackTrace = open;
+		g_log->Push(s);
+	}
+	~LogStackTrack()
+	{
+		g_log->Pop();
+	}
+};
 
 /**
 * @brief 输出日志

@@ -69,7 +69,7 @@ private:
 		std::unordered_map<std::string, gcAnimation> _allAni;
 		std::string _state;
 	}_fsmAni;
-	gcText _txtAni;
+	gcText _txtAni; 
 
 	void _init_tile_map();
 	void _update_base();

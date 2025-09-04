@@ -117,7 +117,8 @@ UISprite::UISprite()
 		ani->GetCoor()->SetScale(2.0_f);
 		ani->GetCoor()->SetParent(panel_menu->GetCoorRef());
 		ani->GetCoor()->SetPosition({ 233, 177 });
-
+		if (iter == "stand")
+			ani->SetPlayCountMax(0);
 		_fsmAni.AddState(iter, ani);
 	}
 	_fsmAni.SetState("stand");
@@ -125,6 +126,7 @@ UISprite::UISprite()
 	_txtAni = g_factory->CreateTextDefault();
 	_txtAni->GetCoor()->SetParent(_panelMenu->GetCoorRef());
 	_txtAni->GetCoor()->SetPosition({ 0, 100 });
+
 }
 
 UISprite::~UISprite()
@@ -285,20 +287,74 @@ void UISprite::_update_tile()
 
 void UISprite::_update_animation()
 {
+	static size_t count_attack = 0;
+	bool run = g_input->KeyState(KeyCode::A)
+		|| g_input->KeyState(KeyCode::S)
+		|| g_input->KeyState(KeyCode::D)
+		|| g_input->KeyState(KeyCode::W);
+	bool attack = g_input->KeyState(KeyCode::J);
+	bool roll = g_input->KeyState(KeyCode::SPACE);
+	if (attack)
+		run = false;
+	if (roll)
+	{
+		run = false;
+		attack = false;
+	}
+
+	auto fn_attack = [&]() {
+		count_attack++;
+		if (count_attack < 3)
+			_fsmAni.SetState("attack");
+		else if (count_attack < 5)
+			_fsmAni.SetState("hit");
+		else
+		{
+			count_attack = 0;
+			_fsmAni.SetState("death");
+		}
+		};
+
 	if (_fsmAni._state == "stand")
 	{
-		if (g_input->KeyDown(KeyCode::J))
-			_fsmAni.SetState("attack");
-		else if (g_input->KeyState(KeyCode::A))
-		{
+		if (attack)
+			fn_attack();
+		else if (run)
 			_fsmAni.SetState("run");
-		}	
+		else if (roll)
+			_fsmAni.SetState("roll");
+	}
+	else if (_fsmAni._state == "death")
+	{
+		if (run)
+			_fsmAni.SetState("stand");
 	}
 	else
 	{
 		gcAnimation cur = _fsmAni.GetAnimaitonCurrent();
-		if (cur->GetPlayCount() > 0)
-			_fsmAni.SetState("stand");
+		
+		if (cur->IsPlayEnd())
+		{
+			if (cur->GetName() == "player.run")
+			{
+				if (run)
+					_fsmAni.SetState("run");
+				else
+					_fsmAni.SetState("stand");
+			}
+			else if (cur->GetName() == "player.attack")
+			{
+				if (attack)
+					fn_attack();
+				else
+					_fsmAni.SetState("stand");
+			}
+			else
+			{
+				if (_fsmAni._state != "death")
+					_fsmAni.SetState("stand");
+			}
+		}
 	}
 	_fsmAni.Render();
 
@@ -308,5 +364,10 @@ void UISprite::_update_animation()
 		_txtAni->SetString(cur->Dump(g_time->GetFrameTkc()));
 		_txtAni->Render();
 	}
-	
+
+	gcText txt = g_factory->RenderText();
+	txt->GetCoor()->SetParent(_panelMenu->GetCoorRef());
+	txt->GetCoor()->SetPosition({ 0, 300 });
+	txt->SetString("wasd移动，j攻击，space滚动");
+	txt->Render();
 }

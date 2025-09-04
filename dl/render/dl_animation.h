@@ -16,17 +16,18 @@
 
 namespace dl
 {
-enum class AnimationFlag
-{
-	NORMAL,	// 正常播放
-	FIRST,	// 始终播放第一帧
-	LAST,	// 始终播放最后一帧
-};
+
 enum class AnimationState
 {
 	NORMAL,	// 播放
 	PAUSE,	// 暂停
 	STOP,	// 停止
+};
+enum class AnimationEnd
+{
+	STOP,		//!< 播完后暂停到最后一帧
+	DISAPPEAR,	//!< 播完后不显示
+	START,		//!< 播完后回到起始
 };
 class Animation
 {
@@ -39,10 +40,21 @@ public:
 	void Pause(unsigned tkc);
 	//! 停止播放，并回到开始
 	void Stop();
+	//! 是否播放完成
+	bool IsPlayEnd()
+	{
+		return _countMax && _count >= _countMax;
+	}
+
+	void SetPlayCountMax(unsigned count_max) { _countMax = count_max; }
 
 	unsigned GetPlayCount() { return _count; }
 	unsigned GetPlayCountMax() { return _countMax; }
-	
+	size_t GetFrameCount() { return _vecFtime.size(); }
+	std::string GetName() { return _name; }
+	unsigned GetDir() { return _dir; }
+
+
 	void Render(unsigned tkc);
 
 	void PushBack(gcSprite spr, unsigned ftime = 0);
@@ -61,15 +73,17 @@ public:
 
 	std::string Dump(unsigned tkc);
 
-	Animation() :
-		_countMax{ 0 },
+	Animation(std::string_view name, unsigned dir) :
+		_name{ name },
+		_dir{ dir }, 
+		_countMax{ 1 },
 		_speed{ 1.0f },
 		_tkcPlayed{ 0 },
 		_tkcBegin{ 0 },
 		_cur{ 0 },
 		_count{ 0 },
-		_flag{ AnimationFlag::NORMAL },
 		_state{ AnimationState::NORMAL },
+		_end{ AnimationEnd::STOP },
 		_coor{ nullptr }
 	{ }
 	~Animation()
@@ -77,6 +91,8 @@ public:
 		delete _coor;
 	}
 private:
+	std::string _name;
+	unsigned _dir;
 	std::vector<gcSprite> _vecSpr;
 	std::vector<unsigned> _vecFtime; // 每一帧的间隔
 	unsigned _countMax; // 最大播放次数，0为无限
@@ -86,8 +102,8 @@ private:
 	unsigned _tkcBegin;	// 当前帧播放起始时间
 	unsigned _cur;		// 当前帧
 	unsigned _count;	// 当前播放次数
-	AnimationFlag _flag;
 	AnimationState _state;
+	AnimationEnd _end;
 
 	Coor* _coor;
 	unsigned _get_played(unsigned tkc);

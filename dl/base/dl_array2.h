@@ -10,6 +10,7 @@
 * @note		提供行指针，避免乘法计算
 * @note		设计为深拷贝，与std::array一致
 * @note		std::array<std::array<T, W>, H>这种写法，下标访问时会使用imul，所以使用行指针
+* @note		以上废弃，实际测试，原生写法速度最快
 */
 #pragma once
 

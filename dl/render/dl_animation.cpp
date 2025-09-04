@@ -42,20 +42,32 @@ void Animation::Stop()
 
 void Animation::Render(unsigned tkc)
 {
+	auto fn_play_end = [&](){
+		_tkcBegin = tkc;
+		switch (_end)
+		{
+		case dl::AnimationEnd::STOP:
+			_vecSpr.back()->Render();
+			break;
+		case dl::AnimationEnd::DISAPPEAR:
+			break;
+		case dl::AnimationEnd::START:
+			_vecSpr[0]->Render();
+			break;
+		default:
+			assert(0);
+		}
+	};
+
 	if (_vecSpr.empty())
 		return;
-	if (_flag == AnimationFlag::FIRST)
+	if (IsPlayEnd())
 	{
-		_vecSpr[_cur]->Render();
+		fn_play_end();
 		return;
 	}
-	else if (_flag == AnimationFlag::LAST)
-	{
-		_vecSpr.back()->Render();
-		return;
-	}
-	if (_countMax && _count >= _countMax)
-		return;
+
+
 	if (tkc < _tkcBegin)
 	{// 时间倒流
 		assert(0);
@@ -92,9 +104,12 @@ void Animation::Render(unsigned tkc)
 				_tkcBegin = tkc;
 				_cur = 0;
 				++_count;
-				// 超出次数不再显示
-				if (_countMax && _count >= _countMax)
+				// 超出次数，结束处理
+				if (IsPlayEnd())
+				{
+					fn_play_end();
 					return;
+				}
 			}
 		}
 		else
@@ -133,12 +148,14 @@ std::string Animation::Dump(unsigned tkc)
 	str_k.resize(_vecFtime.size(), '.');
 
 	return fmt::format(
+		"{}（{}）\n"
 		"帧配置：{}\n"
 		"倍数：{}\n"
 		"播放次数：{}/{}\n"
 		"当前帧：{}/{}\n"
 		"进度：{}\n"
 		"总进度：{}\n",
+		_name, _dir,
 		dl::to_string_ex(_vecFtime),
 		_speed, _count, _countMax,
 		_cur, _vecFtime.size(),

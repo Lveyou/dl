@@ -258,6 +258,12 @@ public:
 	* @param[in] dir 方向
 	*/
 	gcAnimation CreateAnimation(std::string_view name, unsigned dir = 0);
+
+	//------------------------Render--------------------------
+	gcSprite RenderSprite(std::string_view name, size_t index = 0);
+	gcText RenderText();
+	gcAnimation RenderAnimation(std::string_view name, unsigned dir = 0);
+
 	//------------------------Font--------------------------
 	/**
 	* @brief 加载字体
@@ -434,6 +440,13 @@ private:
 
 	// 动画信息
 	std::unordered_map<std::string, AnimationInfo, string_hash, std::equal_to<>> _mapAnimationInfo;
+
+	// Render接口绘制的资源（保留一帧）
+	std::vector<gcSprite> _vecSprite;
+	std::vector<gcText> _vecText;
+	std::vector<gcAnimation> _vecAnimation;
+
+	void _clear_render();
 
 	//init之前会调用一次
 	void _init_path();

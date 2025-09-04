@@ -438,7 +438,7 @@ dl::gcAnimation Factory::CreateAnimation(std::string_view name, unsigned dir)
 	AnimationInfo::Node& node = iter1->second;
 
 
-	gcAnimation ret = get_gc<Animation>();
+	gcAnimation ret = get_gc<Animation>(name, dir);
 	if (info._type == "sheet")
 	{
 		std::string name_spr = fmt::vformat(info._format,
@@ -451,6 +451,7 @@ dl::gcAnimation Factory::CreateAnimation(std::string_view name, unsigned dir)
 			ret->PushBack(g_factory->CreateSprite(name_spr, i));
 		}
 		ret->SetFrameTime(info._ftime);
+		log_msg("创建动画：{}({})，{}", name, dir, ret->GetFrameCount());
 	}
 	else if (info._type == "multi")
 	{
@@ -458,6 +459,26 @@ dl::gcAnimation Factory::CreateAnimation(std::string_view name, unsigned dir)
 	}
 	else
 		assert(0);
+	return ret;
+}
+
+dl::gcSprite Factory::RenderSprite(std::string_view name, size_t index)
+{
+	gcSprite ret = CreateSprite(name, index);
+	_vecSprite.push_back(ret);
+	return ret;
+}
+dl::gcText Factory::RenderText()
+{
+	gcText ret = CreateTextDefault();
+	_vecText.push_back(ret);
+	return ret;
+}
+
+dl::gcAnimation Factory::RenderAnimation(std::string_view name, unsigned dir)
+{
+	gcAnimation ret = CreateAnimation(name, dir);
+	_vecAnimation.push_back(ret);
 	return ret;
 }
 
@@ -754,6 +775,13 @@ void Factory::DeleteBinary(bool b_all, bool b_2d, bool b_3d)
 
 constexpr std::string_view NAME_CACHE_MODEL = "model.cache";
 
+void Factory::_clear_render()
+{
+	_vecSprite.clear();
+	_vecText.clear();
+	_vecAnimation.clear();
+}
+
 void Factory::_init_path()
 {
 	if (!_bSetPath)
@@ -787,12 +815,12 @@ void Factory::_init_path()
 
 void Factory::_init_defualt_res()
 {
-	//先使用一下，保证gcSprite后于gcText析构
+	// 先使用一下，保证gcSprite后于gcText析构
 	gcSprite spr = CreateSpriteDefault();
 	spr->SetColor(ColorDef::RED);
 
 
-	//默认颜色
+	// 默认颜色
 	AddColor("red", ColorDef::RED);
 	AddColor("green", ColorDef::GREEN);
 	AddColor("blue", ColorDef::BLUE);
@@ -802,7 +830,7 @@ void Factory::_init_defualt_res()
 	AddColor("purple", ColorDef::PURPLE);
 	AddColor("cyan", ColorDef::CYAN);
 
-	//默认字体
+	// 默认字体
 	LoadFont("dl/default_font");
 
 	//-------------默认模型-------------------
