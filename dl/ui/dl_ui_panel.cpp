@@ -439,11 +439,14 @@ void Panel::_update_cpt_drag(Components* cpt)
 		if (get_coor)
 			coor = get_coor->Call();
 	}
+	Position pos_pre = coor->GetPosition();
 	drag->Update(coor, cpt_pickup->Call());
+	Position pos_dt = coor->GetPosition() - pos_pre;
 
 	if (drag->_bControlPanel)
 	{
-		_posPixel += drag->_posMove;
+		_posPixel += pos_dt;
+		log_info("拖拽：{} dt {}", to_string(_posPixel), to_string(pos_dt));
 	}
 }
 

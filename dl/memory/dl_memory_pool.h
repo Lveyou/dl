@@ -211,7 +211,7 @@ private:
 	}
 private:
 	// 可使用的节点内存
-	std::list<void*> _listFree;
+	std::list<void*> _listFree; // TODO 可改为vector
 	std::list<void*> _listUsed;
 	// 回调
 	std::function<void()> _cbDelete;

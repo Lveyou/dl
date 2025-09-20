@@ -15,6 +15,7 @@ namespace dl::Tool
 		_panel->SetSize({ 600, 400 });
 		_panel->SetPosScale({ 0.5f, 0.5f });
 		_panel->SetAlign(Align::CC);
+		_panel->SetDebugName("DL Tool Manager");
 		{
 			UI::Background* bg = g_ui->CreateBackgroundDefault();
 			bg->SetSize({ 600, 400 });

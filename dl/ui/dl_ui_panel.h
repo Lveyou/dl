@@ -590,6 +590,13 @@ public:
 	UI::Text* ExGetText(size_t n = 0, bool show_log = true);
 	//! 设置第n个text内容
 	void ExSetString(std::string_view str, size_t n = 0);
+
+	void SetDebugName(std::string_view name)
+	{
+#ifndef NDEBUG
+		_debugName = name;
+#endif
+	}
 private:
 	Panel() :
 		_order{ Z_DEFAULT_PANEL },
@@ -628,6 +635,10 @@ private:
 		}
 		delete _coor;
 	}
+#ifndef NDEBUG
+	std::string _debugName;
+#endif
+
 	// 添加到 Scene时自动设置
 	std::string _name;
 	std::vector<Components*> _allEle;// 子元素
