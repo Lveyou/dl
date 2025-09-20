@@ -65,19 +65,22 @@ $(function(){ initResizable(false); });
 </div><!--header-->
 <div class="contents">
 
-<p>资源工厂 @info 加载、管理、创建各种资源  
+<p>资源工厂，加载、管理、创建各种资源  
  <a href="#details">更多...</a></p>
 
 <p><code>#include &lt;<a class="el" href="dl__factory_8h_source.html">dl_factory.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:aae18b5cc0834973f4bc73732305c2439" id="r_aae18b5cc0834973f4bc73732305c2439"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aae18b5cc0834973f4bc73732305c2439">SetPath</a> (std::string_view path_image, std::string_view path_model, std::string_view path_binary, std::string_view path_temp)</td></tr>
-<tr class="memdesc:aae18b5cc0834973f4bc73732305c2439"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 各种路径  <br /></td></tr>
-<tr class="separator:aae18b5cc0834973f4bc73732305c2439"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a404d909c4d20ed75cc3826d8a6bb33b0" id="r_a404d909c4d20ed75cc3826d8a6bb33b0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a404d909c4d20ed75cc3826d8a6bb33b0">SetPath</a> (std::string_view path_image=&quot;image/&quot;, std::string_view path_model=&quot;model/&quot;, std::string_view path_binary=&quot;binary/&quot;, std::string_view path_temp=&quot;temp/&quot;)</td></tr>
+<tr class="memdesc:a404d909c4d20ed75cc3826d8a6bb33b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 各种路径  <br /></td></tr>
+<tr class="separator:a404d909c4d20ed75cc3826d8a6bb33b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abe2bd9265f96ce9165da60f022c06ae9" id="r_abe2bd9265f96ce9165da60f022c06ae9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe2bd9265f96ce9165da60f022c06ae9">SetReleaseMode</a> ()</td></tr>
 <tr class="memdesc:abe2bd9265f96ce9165da60f022c06ae9"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置发布模式，使用binary资源  <br /></td></tr>
 <tr class="separator:abe2bd9265f96ce9165da60f022c06ae9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a421d79ee46331f0f2be23352daaf5dc7" id="r_a421d79ee46331f0f2be23352daaf5dc7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a421d79ee46331f0f2be23352daaf5dc7">RegisterImagePath</a> (std::string_view path, std::string_view name)</td></tr>
+<tr class="memdesc:a421d79ee46331f0f2be23352daaf5dc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册图像加载路径  <br /></td></tr>
+<tr class="separator:a421d79ee46331f0f2be23352daaf5dc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a44997c5797fe0b8b3f963c55de3c0d81" id="r_a44997c5797fe0b8b3f963c55de3c0d81"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44997c5797fe0b8b3f963c55de3c0d81">LoadModel</a> (std::string_view path_name, std::string_view name=&quot;&quot;)</td></tr>
 <tr class="memdesc:a44997c5797fe0b8b3f963c55de3c0d81"><td class="mdescLeft">&#160;</td><td class="mdescRight">加载模型文件  <br /></td></tr>
 <tr class="separator:a44997c5797fe0b8b3f963c55de3c0d81"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -117,9 +120,9 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a0d36706ba9af8d8d4c76828b46543e0f" id="r_a0d36706ba9af8d8d4c76828b46543e0f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a83be974daa47eeb0424cac0849e2c64e">gcSprite</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d36706ba9af8d8d4c76828b46543e0f">CreateSprite</a> (std::string_view name, std::size_t index=0)</td></tr>
 <tr class="memdesc:a0d36706ba9af8d8d4c76828b46543e0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建一个精灵  <br /></td></tr>
 <tr class="separator:a0d36706ba9af8d8d4c76828b46543e0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9acb865266d3abbdf83e2179ed3eadc0" id="r_a9acb865266d3abbdf83e2179ed3eadc0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9acb865266d3abbdf83e2179ed3eadc0">RegisterSprite</a> (std::string_view name, <a class="el" href="namespacedl.html#a5530077c45ea25d5723f5418044b805e">Image</a> *img, const <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &amp;anchor={})</td></tr>
-<tr class="memdesc:a9acb865266d3abbdf83e2179ed3eadc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册一个精灵（动态）  <br /></td></tr>
-<tr class="separator:a9acb865266d3abbdf83e2179ed3eadc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af7845ea9ff0161a61a29bd2f244e5cda" id="r_af7845ea9ff0161a61a29bd2f244e5cda"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7845ea9ff0161a61a29bd2f244e5cda">RegisterSprite</a> (std::string_view name, <a class="el" href="namespacedl.html#a5530077c45ea25d5723f5418044b805e">Image</a> *img, const <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> &amp;anchor={})</td></tr>
+<tr class="memdesc:af7845ea9ff0161a61a29bd2f244e5cda"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册一个精灵（动态）  <br /></td></tr>
+<tr class="separator:af7845ea9ff0161a61a29bd2f244e5cda"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6c2b3e4b5eada4c7665faa63bfec1cb5" id="r_a6c2b3e4b5eada4c7665faa63bfec1cb5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c2b3e4b5eada4c7665faa63bfec1cb5">HasSprite</a> (std::string_view name)</td></tr>
 <tr class="memdesc:a6c2b3e4b5eada4c7665faa63bfec1cb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">检测精灵是否存在  <br /></td></tr>
 <tr class="separator:a6c2b3e4b5eada4c7665faa63bfec1cb5"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -131,15 +134,44 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:a3e993e6544ddb5fc9b9ad2b50b4266b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a91ee12e69e2cd5ad9468a18097151fc2" id="r_a91ee12e69e2cd5ad9468a18097151fc2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a83be974daa47eeb0424cac0849e2c64e">gcSprite</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91ee12e69e2cd5ad9468a18097151fc2">CloneSprite</a> (const <a class="el" href="namespacedl.html#a83be974daa47eeb0424cac0849e2c64e">gcSprite</a> &amp;spr)</td></tr>
 <tr class="separator:a91ee12e69e2cd5ad9468a18097151fc2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6fa72e0d5a7429a7c16d1e4336fdd2b1" id="r_a6fa72e0d5a7429a7c16d1e4336fdd2b1"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6fa72e0d5a7429a7c16d1e4336fdd2b1">GetFolderAllSpriteName</a> (std::string_view folder_name)</td></tr>
+<tr class="memdesc:a6fa72e0d5a7429a7c16d1e4336fdd2b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回一个文件夹下的所有精灵  <br /></td></tr>
+<tr class="separator:a6fa72e0d5a7429a7c16d1e4336fdd2b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58529f01ef920807b9a2b3f19ca41c9f" id="r_a58529f01ef920807b9a2b3f19ca41c9f"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58529f01ef920807b9a2b3f19ca41c9f">GetSpriteSheetNum</a> (std::string_view name)</td></tr>
+<tr class="memdesc:a58529f01ef920807b9a2b3f19ca41c9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回精灵的sheet有多少张  <br /></td></tr>
+<tr class="separator:a58529f01ef920807b9a2b3f19ca41c9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a089733ffc563b73ed9437c1be87d770e" id="r_a089733ffc563b73ed9437c1be87d770e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structdl_1_1_sprite_i_d.html">SpriteID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a089733ffc563b73ed9437c1be87d770e">GetSpriteId</a> (std::string_view name, size_t index)</td></tr>
+<tr class="memdesc:a089733ffc563b73ed9437c1be87d770e"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回精灵的id  <br /></td></tr>
+<tr class="separator:a089733ffc563b73ed9437c1be87d770e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9fa6894289b7314046e045662d5d2a8e" id="r_a9fa6894289b7314046e045662d5d2a8e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9fa6894289b7314046e045662d5d2a8e">GetSpriteTexSize</a> (const <a class="el" href="structdl_1_1_sprite_i_d.html">SpriteID</a> &amp;spr_id)</td></tr>
 <tr class="memdesc:a9fa6894289b7314046e045662d5d2a8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回精灵的纹理大小  <br /></td></tr>
 <tr class="separator:a9fa6894289b7314046e045662d5d2a8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae4f86d505efb7a79277689e48d0d118d" id="r_ae4f86d505efb7a79277689e48d0d118d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae4f86d505efb7a79277689e48d0d118d">GetSpriteTexSize</a> (<a class="el" href="namespacedl.html#a83be974daa47eeb0424cac0849e2c64e">gcSprite</a> &amp;spr)</td></tr>
-<tr class="memdesc:ae4f86d505efb7a79277689e48d0d118d"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回精灵的纹理大小  <br /></td></tr>
 <tr class="separator:ae4f86d505efb7a79277689e48d0d118d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6f85e8e2c7f100327b67a947a79a2927" id="r_a6f85e8e2c7f100327b67a947a79a2927"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f85e8e2c7f100327b67a947a79a2927">GetSpriteName</a> (const <a class="el" href="structdl_1_1_sprite_i_d.html">SpriteID</a> &amp;spr_id)</td></tr>
 <tr class="memdesc:a6f85e8e2c7f100327b67a947a79a2927"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回精灵的名字  <br /></td></tr>
 <tr class="separator:a6f85e8e2c7f100327b67a947a79a2927"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc773c9cc80eb955ade81b4fb89f4928" id="r_adc773c9cc80eb955ade81b4fb89f4928"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc773c9cc80eb955ade81b4fb89f4928">GetSpriteName</a> (<a class="el" href="namespacedl.html#a83be974daa47eeb0424cac0849e2c64e">gcSprite</a> &amp;spr)</td></tr>
+<tr class="separator:adc773c9cc80eb955ade81b4fb89f4928"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7dac06d8a872f54a4219995f7617d94e" id="r_a7dac06d8a872f54a4219995f7617d94e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7dac06d8a872f54a4219995f7617d94e">GetSpriteAnchor</a> (const <a class="el" href="structdl_1_1_sprite_i_d.html">SpriteID</a> &amp;spr_id)</td></tr>
+<tr class="memdesc:a7dac06d8a872f54a4219995f7617d94e"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回精灵的默认锚点  <br /></td></tr>
+<tr class="separator:a7dac06d8a872f54a4219995f7617d94e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e7a358b0ca7cc888449437ab1afe051" id="r_a3e7a358b0ca7cc888449437ab1afe051"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e7a358b0ca7cc888449437ab1afe051">GetSpriteAnchor</a> (<a class="el" href="namespacedl.html#a83be974daa47eeb0424cac0849e2c64e">gcSprite</a> &amp;spr)</td></tr>
+<tr class="separator:a3e7a358b0ca7cc888449437ab1afe051"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32f40f99e2763d3ae53771e6a09c92da" id="r_a32f40f99e2763d3ae53771e6a09c92da"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#ae44d3266f7c6cde69c9780dd70a8c96f">Color</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32f40f99e2763d3ae53771e6a09c92da">GetSpriteColor</a> (const <a class="el" href="structdl_1_1_sprite_i_d.html">SpriteID</a> &amp;spr_id)</td></tr>
+<tr class="memdesc:a32f40f99e2763d3ae53771e6a09c92da"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回精灵的默认颜色  <br /></td></tr>
+<tr class="separator:a32f40f99e2763d3ae53771e6a09c92da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b0636936c95db65a6491d868b823f44" id="r_a2b0636936c95db65a6491d868b823f44"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#ae44d3266f7c6cde69c9780dd70a8c96f">Color</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b0636936c95db65a6491d868b823f44">GetSpriteColor</a> (<a class="el" href="namespacedl.html#a83be974daa47eeb0424cac0849e2c64e">gcSprite</a> &amp;spr)</td></tr>
+<tr class="separator:a2b0636936c95db65a6491d868b823f44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d50b65ae9aeec144f5b8067429d5874" id="r_a2d50b65ae9aeec144f5b8067429d5874"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a856817b4cf4396289c2bd296ca426726">gcAnimation</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d50b65ae9aeec144f5b8067429d5874">CreateAnimation</a> (std::string_view name, unsigned dir=0)</td></tr>
+<tr class="memdesc:a2d50b65ae9aeec144f5b8067429d5874"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建精灵动画  <br /></td></tr>
+<tr class="separator:a2d50b65ae9aeec144f5b8067429d5874"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a461d475be0d1eeb2caa2be369291645d" id="r_a461d475be0d1eeb2caa2be369291645d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a83be974daa47eeb0424cac0849e2c64e">gcSprite</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a461d475be0d1eeb2caa2be369291645d">RenderSprite</a> (std::string_view name, size_t index=0)</td></tr>
+<tr class="separator:a461d475be0d1eeb2caa2be369291645d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a317d2be1ae95fd3e59636c5550fd6087" id="r_a317d2be1ae95fd3e59636c5550fd6087"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a8f0e6731976718af7c238139a5bc6e3c">gcText</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a317d2be1ae95fd3e59636c5550fd6087">RenderText</a> ()</td></tr>
+<tr class="separator:a317d2be1ae95fd3e59636c5550fd6087"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7677851e975bd22ff5aa7115f681605e" id="r_a7677851e975bd22ff5aa7115f681605e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a856817b4cf4396289c2bd296ca426726">gcAnimation</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7677851e975bd22ff5aa7115f681605e">RenderAnimation</a> (std::string_view name, unsigned dir=0)</td></tr>
+<tr class="separator:a7677851e975bd22ff5aa7115f681605e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3b3339b0704405a292dd0b53a72512b9" id="r_a3b3339b0704405a292dd0b53a72512b9"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b3339b0704405a292dd0b53a72512b9">LoadFont</a> (std::string_view path_name)</td></tr>
 <tr class="memdesc:a3b3339b0704405a292dd0b53a72512b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">加载字体  <br /></td></tr>
 <tr class="separator:a3b3339b0704405a292dd0b53a72512b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -159,9 +191,9 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:a5320d2aeeaa28a543076a8579bfc3621"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa85d4cd4939a0de230dbf8ce6a7918d6" id="r_aa85d4cd4939a0de230dbf8ce6a7918d6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a8f0e6731976718af7c238139a5bc6e3c">gcText</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa85d4cd4939a0de230dbf8ce6a7918d6">CreateTextDefault</a> ()</td></tr>
 <tr class="separator:aa85d4cd4939a0de230dbf8ce6a7918d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a62b72e8102aff7490a67f425b7a1f473" id="r_a62b72e8102aff7490a67f425b7a1f473"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a8f0e6731976718af7c238139a5bc6e3c">gcText</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62b72e8102aff7490a67f425b7a1f473">CloneText</a> (<a class="el" href="namespacedl.html#a8f0e6731976718af7c238139a5bc6e3c">gcText</a> txt, bool copy_str=false)</td></tr>
-<tr class="memdesc:a62b72e8102aff7490a67f425b7a1f473"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制一个文本  <br /></td></tr>
-<tr class="separator:a62b72e8102aff7490a67f425b7a1f473"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06931e9b42752130b05fdf44f9e2f85e" id="r_a06931e9b42752130b05fdf44f9e2f85e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a8f0e6731976718af7c238139a5bc6e3c">gcText</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06931e9b42752130b05fdf44f9e2f85e">CloneText</a> (<a class="el" href="namespacedl.html#a8f0e6731976718af7c238139a5bc6e3c">gcText</a> txt, bool copy_str=true)</td></tr>
+<tr class="memdesc:a06931e9b42752130b05fdf44f9e2f85e"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制一个文本  <br /></td></tr>
+<tr class="separator:a06931e9b42752130b05fdf44f9e2f85e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a438b6e8298a9b260e291f7b2d82f22c0" id="r_a438b6e8298a9b260e291f7b2d82f22c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_coor.html">Coor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a438b6e8298a9b260e291f7b2d82f22c0">GetRootCoor</a> (size_t i)</td></tr>
 <tr class="memdesc:a438b6e8298a9b260e291f7b2d82f22c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回根坐标系  <br /></td></tr>
 <tr class="separator:a438b6e8298a9b260e291f7b2d82f22c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -177,6 +209,15 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:ada5c4dd8b13e7b56129183e616f96608" id="r_ada5c4dd8b13e7b56129183e616f96608"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada5c4dd8b13e7b56129183e616f96608">LoadColorCsv</a> (std::string_view name)</td></tr>
 <tr class="memdesc:ada5c4dd8b13e7b56129183e616f96608"><td class="mdescLeft">&#160;</td><td class="mdescRight">从文件加载颜色标签  <br /></td></tr>
 <tr class="separator:ada5c4dd8b13e7b56129183e616f96608"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a401b375bfd935d482d29a444f242db66" id="r_a401b375bfd935d482d29a444f242db66"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a401b375bfd935d482d29a444f242db66">SetOrderPickup</a> (float order)</td></tr>
+<tr class="memdesc:a401b375bfd935d482d29a444f242db66"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置拾取ui的当前order  <br /></td></tr>
+<tr class="separator:a401b375bfd935d482d29a444f242db66"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a403d5c6084f55c26f6a8808e09603e20" id="r_a403d5c6084f55c26f6a8808e09603e20"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a403d5c6084f55c26f6a8808e09603e20">GetOrderPickup</a> ()</td></tr>
+<tr class="separator:a403d5c6084f55c26f6a8808e09603e20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3abd1a56a8677396517e03f688908d38" id="r_a3abd1a56a8677396517e03f688908d38"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3abd1a56a8677396517e03f688908d38">SetOrderPickupShow</a> (bool show)</td></tr>
+<tr class="separator:a3abd1a56a8677396517e03f688908d38"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9eb465238323f112ce5e131b64153f18" id="r_a9eb465238323f112ce5e131b64153f18"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9eb465238323f112ce5e131b64153f18">GetOrderPickupShow</a> ()</td></tr>
+<tr class="separator:a9eb465238323f112ce5e131b64153f18"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac5f5fdf564938cf2f7dfabb1e2899146" id="r_ac5f5fdf564938cf2f7dfabb1e2899146"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac5f5fdf564938cf2f7dfabb1e2899146">DeleteBinary</a> (bool b_all, bool b_2d, bool b_3d)</td></tr>
 <tr class="memdesc:ac5f5fdf564938cf2f7dfabb1e2899146"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除输出目录内容  <br /></td></tr>
 <tr class="separator:ac5f5fdf564938cf2f7dfabb1e2899146"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -187,6 +228,14 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:a259cc26010cf24618acac6f0cfee794c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8b21876bdf698f5aa0f524835c566440" id="r_a8b21876bdf698f5aa0f524835c566440"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b21876bdf698f5aa0f524835c566440">_render_sprite</a> (<a class="el" href="classdl_1_1_sprite.html">Sprite</a> *spr)</td></tr>
 <tr class="separator:a8b21876bdf698f5aa0f524835c566440"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49129eee3e7f57eda5c3574b2f44193c" id="r_a49129eee3e7f57eda5c3574b2f44193c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49129eee3e7f57eda5c3574b2f44193c">_add_pickup_sprite</a> (<a class="el" href="classdl_1_1_sprite.html">Sprite</a> *spr)</td></tr>
+<tr class="separator:a49129eee3e7f57eda5c3574b2f44193c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6af038d160f4f57a52880982f4511ad" id="r_af6af038d160f4f57a52880982f4511ad"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6af038d160f4f57a52880982f4511ad">_add_pickup_text</a> (<a class="el" href="classdl_1_1_text.html">Text</a> *txt)</td></tr>
+<tr class="separator:af6af038d160f4f57a52880982f4511ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad391471e9080469a7c59013f5d838fb5" id="r_ad391471e9080469a7c59013f5d838fb5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad391471e9080469a7c59013f5d838fb5">_clear_pickup</a> ()</td></tr>
+<tr class="separator:ad391471e9080469a7c59013f5d838fb5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c9477c3c9ff230aca079bbd7f2ac978" id="r_a3c9477c3c9ff230aca079bbd7f2ac978"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c9477c3c9ff230aca079bbd7f2ac978">_render_pickup</a> ()</td></tr>
+<tr class="separator:a3c9477c3c9ff230aca079bbd7f2ac978"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
 友元</h2></td></tr>
@@ -196,10 +245,108 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:a3e1914489e4bed4f9f23cdeab34a43dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock"><p>资源工厂 @info 加载、管理、创建各种资源 </p>
+<div class="textblock"><p>资源工厂，加载、管理、创建各种资源 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00041">41</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00039">39</a> 行定义.</p>
 </div><h2 class="groupheader">成员函数说明</h2>
+<a id="a49129eee3e7f57eda5c3574b2f44193c" name="a49129eee3e7f57eda5c3574b2f44193c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49129eee3e7f57eda5c3574b2f44193c">&#9670;&#160;</a></span>_add_pickup_sprite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::Factory::_add_pickup_sprite </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_sprite.html">Sprite</a> *</td>          <td class="paramname"><span class="paramname"><em>spr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00397">397</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af6af038d160f4f57a52880982f4511ad" name="af6af038d160f4f57a52880982f4511ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6af038d160f4f57a52880982f4511ad">&#9670;&#160;</a></span>_add_pickup_text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::Factory::_add_pickup_text </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_text.html">Text</a> *</td>          <td class="paramname"><span class="paramname"><em>txt</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00401">401</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad391471e9080469a7c59013f5d838fb5" name="ad391471e9080469a7c59013f5d838fb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad391471e9080469a7c59013f5d838fb5">&#9670;&#160;</a></span>_clear_pickup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::Factory::_clear_pickup </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00405">405</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a3c9477c3c9ff230aca079bbd7f2ac978" name="a3c9477c3c9ff230aca079bbd7f2ac978"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c9477c3c9ff230aca079bbd7f2ac978">&#9670;&#160;</a></span>_render_pickup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::Factory::_render_pickup </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a8b21876bdf698f5aa0f524835c566440" name="a8b21876bdf698f5aa0f524835c566440"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8b21876bdf698f5aa0f524835c566440">&#9670;&#160;</a></span>_render_sprite()</h2>
 
@@ -271,7 +418,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00198">198</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00215">215</a> 行定义.</p>
 
 </div>
 </div>
@@ -294,8 +441,8 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
-<a id="a62b72e8102aff7490a67f425b7a1f473" name="a62b72e8102aff7490a67f425b7a1f473"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a62b72e8102aff7490a67f425b7a1f473">&#9670;&#160;</a></span>CloneText()</h2>
+<a id="a06931e9b42752130b05fdf44f9e2f85e" name="a06931e9b42752130b05fdf44f9e2f85e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06931e9b42752130b05fdf44f9e2f85e">&#9670;&#160;</a></span>CloneText()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -311,7 +458,7 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>copy_str</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>copy_str</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -323,7 +470,7 @@ Public 成员函数</h2></td></tr>
 
 <p>复制一个文本 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00277">277</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00323">323</a> 行定义.</p>
 
 </div>
 </div>
@@ -352,6 +499,36 @@ Public 成员函数</h2></td></tr>
 <dl class="retval"><dt>返回值</dt><dd>
   <table class="retval">
     <tr><td class="paramname">失败返回默认演员，错误写入日志。</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a2d50b65ae9aeec144f5b8067429d5874" name="a2d50b65ae9aeec144f5b8067429d5874"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d50b65ae9aeec144f5b8067429d5874">&#9670;&#160;</a></span>CreateAnimation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#a856817b4cf4396289c2bd296ca426726">gcAnimation</a> dl::Factory::CreateAnimation </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>dir</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>创建精灵动画 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">name</td><td>资源名称 </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dir</td><td>方向 </td></tr>
   </table>
   </dd>
 </dl>
@@ -446,7 +623,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00246">246</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00292">292</a> 行定义.</p>
 
 </div>
 </div>
@@ -645,7 +822,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00268">268</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00314">314</a> 行定义.</p>
 
 </div>
 </div>
@@ -792,6 +969,25 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
+<a id="a6fa72e0d5a7429a7c16d1e4336fdd2b1" name="a6fa72e0d5a7429a7c16d1e4336fdd2b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fa72e0d5a7429a7c16d1e4336fdd2b1">&#9670;&#160;</a></span>GetFolderAllSpriteName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; dl::Factory::GetFolderAllSpriteName </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>folder_name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>返回一个文件夹下的所有精灵 </p>
+
+</div>
+</div>
 <a id="a0f995ad9053045f12f45ef5921ba14e2" name="a0f995ad9053045f12f45ef5921ba14e2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0f995ad9053045f12f45ef5921ba14e2">&#9670;&#160;</a></span>GetFontSize()</h2>
 
@@ -834,7 +1030,61 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00338">338</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00393">393</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a403d5c6084f55c26f6a8808e09603e20" name="a403d5c6084f55c26f6a8808e09603e20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a403d5c6084f55c26f6a8808e09603e20">&#9670;&#160;</a></span>GetOrderPickup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float dl::Factory::GetOrderPickup </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00380">380</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a9eb465238323f112ce5e131b64153f18" name="a9eb465238323f112ce5e131b64153f18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9eb465238323f112ce5e131b64153f18">&#9670;&#160;</a></span>GetOrderPickupShow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool dl::Factory::GetOrderPickupShow </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00383">383</a> 行定义.</p>
 
 </div>
 </div>
@@ -863,7 +1113,7 @@ Public 成员函数</h2></td></tr>
 
 <p>返回资源缓存目录，例如"binary/" </p>
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00100">100</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00117">117</a> 行定义.</p>
 
 </div>
 </div>
@@ -892,7 +1142,7 @@ Public 成员函数</h2></td></tr>
 
 <p>返回2d资源缓存目录，例如"binary/2d/" </p>
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00114">114</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00131">131</a> 行定义.</p>
 
 </div>
 </div>
@@ -921,7 +1171,7 @@ Public 成员函数</h2></td></tr>
 
 <p>返回3d资源缓存目录，例如"binary/3d/" </p>
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00107">107</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00124">124</a> 行定义.</p>
 
 </div>
 </div>
@@ -950,7 +1200,7 @@ Public 成员函数</h2></td></tr>
 
 <p>返回图像目录 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00085">85</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00102">102</a> 行定义.</p>
 
 </div>
 </div>
@@ -985,7 +1235,7 @@ Public 成员函数</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00129">129</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00146">146</a> 行定义.</p>
 
 </div>
 </div>
@@ -1014,7 +1264,7 @@ Public 成员函数</h2></td></tr>
 
 <p>返回临时文件路径，例如"temp/" </p>
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00121">121</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00138">138</a> 行定义.</p>
 
 </div>
 </div>
@@ -1043,7 +1293,7 @@ Public 成员函数</h2></td></tr>
 
 <p>返回音效目录 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00092">92</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00109">109</a> 行定义.</p>
 
 </div>
 </div>
@@ -1078,8 +1328,123 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
+<a id="a7dac06d8a872f54a4219995f7617d94e" name="a7dac06d8a872f54a4219995f7617d94e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7dac06d8a872f54a4219995f7617d94e">&#9670;&#160;</a></span>GetSpriteAnchor() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> dl::Factory::GetSpriteAnchor </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structdl_1_1_sprite_i_d.html">SpriteID</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>spr_id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>返回精灵的默认锚点 </p>
+
+</div>
+</div>
+<a id="a3e7a358b0ca7cc888449437ab1afe051" name="a3e7a358b0ca7cc888449437ab1afe051"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e7a358b0ca7cc888449437ab1afe051">&#9670;&#160;</a></span>GetSpriteAnchor() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> dl::Factory::GetSpriteAnchor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacedl.html#a83be974daa47eeb0424cac0849e2c64e">gcSprite</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>spr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00245">245</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a32f40f99e2763d3ae53771e6a09c92da" name="a32f40f99e2763d3ae53771e6a09c92da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32f40f99e2763d3ae53771e6a09c92da">&#9670;&#160;</a></span>GetSpriteColor() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#ae44d3266f7c6cde69c9780dd70a8c96f">Color</a> dl::Factory::GetSpriteColor </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structdl_1_1_sprite_i_d.html">SpriteID</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>spr_id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>返回精灵的默认颜色 </p>
+
+</div>
+</div>
+<a id="a2b0636936c95db65a6491d868b823f44" name="a2b0636936c95db65a6491d868b823f44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b0636936c95db65a6491d868b823f44">&#9670;&#160;</a></span>GetSpriteColor() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#ae44d3266f7c6cde69c9780dd70a8c96f">Color</a> dl::Factory::GetSpriteColor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacedl.html#a83be974daa47eeb0424cac0849e2c64e">gcSprite</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>spr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00250">250</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a089733ffc563b73ed9437c1be87d770e" name="a089733ffc563b73ed9437c1be87d770e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a089733ffc563b73ed9437c1be87d770e">&#9670;&#160;</a></span>GetSpriteId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structdl_1_1_sprite_i_d.html">SpriteID</a> dl::Factory::GetSpriteId </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>返回精灵的id </p>
+
+</div>
+</div>
 <a id="a6f85e8e2c7f100327b67a947a79a2927" name="a6f85e8e2c7f100327b67a947a79a2927"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6f85e8e2c7f100327b67a947a79a2927">&#9670;&#160;</a></span>GetSpriteName()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f85e8e2c7f100327b67a947a79a2927">&#9670;&#160;</a></span>GetSpriteName() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1094,6 +1459,52 @@ Public 成员函数</h2></td></tr>
 </div><div class="memdoc">
 
 <p>返回精灵的名字 </p>
+
+</div>
+</div>
+<a id="adc773c9cc80eb955ade81b4fb89f4928" name="adc773c9cc80eb955ade81b4fb89f4928"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc773c9cc80eb955ade81b4fb89f4928">&#9670;&#160;</a></span>GetSpriteName() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string dl::Factory::GetSpriteName </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacedl.html#a83be974daa47eeb0424cac0849e2c64e">gcSprite</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>spr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00240">240</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a58529f01ef920807b9a2b3f19ca41c9f" name="a58529f01ef920807b9a2b3f19ca41c9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58529f01ef920807b9a2b3f19ca41c9f">&#9670;&#160;</a></span>GetSpriteSheetNum()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t dl::Factory::GetSpriteSheetNum </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>返回精灵的sheet有多少张 </p>
 
 </div>
 </div>
@@ -1139,9 +1550,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>返回精灵的纹理大小 </p>
-
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00209">209</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00235">235</a> 行定义.</p>
 
 </div>
 </div>
@@ -1240,8 +1649,48 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
-<a id="a9acb865266d3abbdf83e2179ed3eadc0" name="a9acb865266d3abbdf83e2179ed3eadc0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9acb865266d3abbdf83e2179ed3eadc0">&#9670;&#160;</a></span>RegisterSprite()</h2>
+<a id="a421d79ee46331f0f2be23352daaf5dc7" name="a421d79ee46331f0f2be23352daaf5dc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a421d79ee46331f0f2be23352daaf5dc7">&#9670;&#160;</a></span>RegisterImagePath()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::Factory::RegisterImagePath </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>name</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>注册图像加载路径 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">path_name</td><td>路径 </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">name</td><td>路径别名 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00077">77</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af7845ea9ff0161a61a29bd2f244e5cda" name="af7845ea9ff0161a61a29bd2f244e5cda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7845ea9ff0161a61a29bd2f244e5cda">&#9670;&#160;</a></span>RegisterSprite()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1259,7 +1708,7 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>anchor</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>anchor</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1277,8 +1726,113 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
-<a id="aae18b5cc0834973f4bc73732305c2439" name="aae18b5cc0834973f4bc73732305c2439"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aae18b5cc0834973f4bc73732305c2439">&#9670;&#160;</a></span>SetPath()</h2>
+<a id="a7677851e975bd22ff5aa7115f681605e" name="a7677851e975bd22ff5aa7115f681605e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7677851e975bd22ff5aa7115f681605e">&#9670;&#160;</a></span>RenderAnimation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#a856817b4cf4396289c2bd296ca426726">gcAnimation</a> dl::Factory::RenderAnimation </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>dir</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a461d475be0d1eeb2caa2be369291645d" name="a461d475be0d1eeb2caa2be369291645d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a461d475be0d1eeb2caa2be369291645d">&#9670;&#160;</a></span>RenderSprite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#a83be974daa47eeb0424cac0849e2c64e">gcSprite</a> dl::Factory::RenderSprite </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a317d2be1ae95fd3e59636c5550fd6087" name="a317d2be1ae95fd3e59636c5550fd6087"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a317d2be1ae95fd3e59636c5550fd6087">&#9670;&#160;</a></span>RenderText()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#a8f0e6731976718af7c238139a5bc6e3c">gcText</a> dl::Factory::RenderText </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a401b375bfd935d482d29a444f242db66" name="a401b375bfd935d482d29a444f242db66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a401b375bfd935d482d29a444f242db66">&#9670;&#160;</a></span>SetOrderPickup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::Factory::SetOrderPickup </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>order</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置拾取ui的当前order </p>
+
+</div>
+</div>
+<a id="a3abd1a56a8677396517e03f688908d38" name="a3abd1a56a8677396517e03f688908d38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3abd1a56a8677396517e03f688908d38">&#9670;&#160;</a></span>SetOrderPickupShow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::Factory::SetOrderPickupShow </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>show</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00382">382</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a404d909c4d20ed75cc3826d8a6bb33b0" name="a404d909c4d20ed75cc3826d8a6bb33b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a404d909c4d20ed75cc3826d8a6bb33b0">&#9670;&#160;</a></span>SetPath()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1289,22 +1843,22 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="memname">void dl::Factory::SetPath </td>
           <td>(</td>
-          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>path_image</em></span>, </td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>path_image</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;image/&quot;</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>path_model</em></span>, </td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>path_model</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;model/&quot;</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>path_binary</em></span>, </td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>path_binary</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;binary/&quot;</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>path_temp</em></span>&#160;)</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>path_temp</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;temp/&quot;</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -1317,7 +1871,7 @@ Public 成员函数</h2></td></tr>
 <p>设置 各种路径 </p>
 <dl class="section note"><dt>注解</dt><dd>请在System::Start之前设置。如果不调用，会使用默认值 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00050">50</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00048">48</a> 行定义.</p>
 
 </div>
 </div>
@@ -1346,7 +1900,7 @@ Public 成员函数</h2></td></tr>
 
 <p>设置发布模式，使用binary资源 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00070">70</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00068">68</a> 行定义.</p>
 
 </div>
 </div>
@@ -1371,7 +1925,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00044">44</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00042">42</a> 行定义.</p>
 
 </div>
 </div>
@@ -1395,7 +1949,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00043">43</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__factory_8h_source.html">dl_factory.h</a> 第 <a class="el" href="dl__factory_8h_source.html#l00041">41</a> 行定义.</p>
 
 </div>
 </div>

@@ -1,0 +1,217 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>dl: dl/render/dl_animation.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">dl
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.13.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(0); });
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',false,false,'search.php','搜索',false);
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){ initResizable(false); });
+/* @license-end */
+</script>
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_17297ffb27ce571941f5fb5008f01a1f.html">dl</a></li><li class="navelem"><a class="el" href="dir_fb7736e1c74498e30aec54e277779486.html">render</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">dl_animation.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="dl__animation_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="dl__type_8h.html">dl_type.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="dl__sprite_8h.html">render/dl_sprite.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="foldopen" id="foldopen00020" data-start="{" data-end="};">
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="namespacedl.html#a38f02edc42ee5dc7ccefabc356b94dfc">   20</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespacedl.html#a38f02edc42ee5dc7ccefabc356b94dfc">AnimationState</a></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>{</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="namespacedl.html#a38f02edc42ee5dc7ccefabc356b94dfca1e23852820b9154316c7c06e2b7ba051">   22</a></span>    <a class="code hl_enumvalue" href="namespacedl.html#aaf3ff734a728db3512bf34543d98b46ba1e23852820b9154316c7c06e2b7ba051">NORMAL</a>,   <span class="comment">// 播放</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="namespacedl.html#a38f02edc42ee5dc7ccefabc356b94dfca291554596c183e837f0a6bec3767c891">   23</a></span>    <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a291554596c183e837f0a6bec3767c891">PAUSE</a>, <span class="comment">// 暂停</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="namespacedl.html#a38f02edc42ee5dc7ccefabc356b94dfca615a46af313786fc4e349f34118be111">   24</a></span>    <a class="code hl_enumvalue" href="namespacedl.html#a38f02edc42ee5dc7ccefabc356b94dfca615a46af313786fc4e349f34118be111">STOP</a>,   <span class="comment">// 停止</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>};</div>
+</div>
+<div class="foldopen" id="foldopen00026" data-start="{" data-end="};">
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="namespacedl.html#a089b108efc134c3dd97dfa09a84f8e05">   26</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespacedl.html#a089b108efc134c3dd97dfa09a84f8e05">AnimationEnd</a></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>{</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="namespacedl.html#a089b108efc134c3dd97dfa09a84f8e05a615a46af313786fc4e349f34118be111">   28</a></span>    <a class="code hl_enumvalue" href="namespacedl.html#a38f02edc42ee5dc7ccefabc356b94dfca615a46af313786fc4e349f34118be111">STOP</a>,       </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="namespacedl.html#a089b108efc134c3dd97dfa09a84f8e05a6a5799ffa80b2e544a1ea8864da9e44f">   29</a></span>    <a class="code hl_enumvalue" href="namespacedl.html#a089b108efc134c3dd97dfa09a84f8e05a6a5799ffa80b2e544a1ea8864da9e44f">DISAPPEAR</a>, </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="namespacedl.html#a089b108efc134c3dd97dfa09a84f8e05ab078ffd28db767c502ac367053f6e0ac">   30</a></span>    <a class="code hl_enumvalue" href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27ab078ffd28db767c502ac367053f6e0ac">START</a>,     </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>};</div>
+</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="foldopen" id="foldopen00033" data-start="{" data-end="};">
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html">   33</a></span><span class="keyword">class </span><a class="code hl_function" href="classdl_1_1_animation.html#a3e7eecaf48cbcf169035e56096069078">Animation</a></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>{</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#a76a0dd518b8852f18ff05414d3617aa1">   37</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_animation.html#a76a0dd518b8852f18ff05414d3617aa1">Replay</a>(<span class="keywordtype">unsigned</span> tkc);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#ae71ac9da9eab0f76668ec70b24b1a8f7">   39</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_animation.html#ae71ac9da9eab0f76668ec70b24b1a8f7">Play</a>(<span class="keywordtype">unsigned</span> tkc);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#a65c999068c6781d8030d7bff4f4a5deb">   41</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_animation.html#a65c999068c6781d8030d7bff4f4a5deb">Pause</a>(<span class="keywordtype">unsigned</span> tkc);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#a936db806a3375c06d173bea67ba2fd1d">   43</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_animation.html#a936db806a3375c06d173bea67ba2fd1d">Stop</a>();</div>
+<div class="foldopen" id="foldopen00045" data-start="{" data-end="}">
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#ab5794bdd56e76b8022b181ae4c8f2729">   45</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classdl_1_1_animation.html#ab5794bdd56e76b8022b181ae4c8f2729">IsPlayEnd</a>()</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keywordflow">return</span> _countMax &amp;&amp; _count &gt;= _countMax;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    }</div>
+</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#a4da5883a8166423849dcd268f65c7279">   50</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_animation.html#a4da5883a8166423849dcd268f65c7279">SetPlayCountMax</a>(<span class="keywordtype">unsigned</span> count_max) { _countMax = count_max; }</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#a5d4ce432f827809d9071dd021ea3d7e2">   52</a></span>    <span class="keywordtype">unsigned</span> <a class="code hl_function" href="classdl_1_1_animation.html#a5d4ce432f827809d9071dd021ea3d7e2">GetPlayCount</a>() { <span class="keywordflow">return</span> _count; }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#a0dfa21e0e4cdf180249a97af7e560788">   53</a></span>    <span class="keywordtype">unsigned</span> <a class="code hl_function" href="classdl_1_1_animation.html#a0dfa21e0e4cdf180249a97af7e560788">GetPlayCountMax</a>() { <span class="keywordflow">return</span> _countMax; }</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#a4339c9d26a43ec3ae366958a0dcff0b4">   54</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classdl_1_1_animation.html#a4339c9d26a43ec3ae366958a0dcff0b4">GetFrameCount</a>() { <span class="keywordflow">return</span> _vecFtime.size(); }</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#a0a7cb5e2f130435cc3eddbd82d0a8644">   55</a></span>    std::string <a class="code hl_function" href="classdl_1_1_animation.html#a0a7cb5e2f130435cc3eddbd82d0a8644">GetName</a>() { <span class="keywordflow">return</span> _name; }</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#a013f387b41ab7d2f10c6443463e8cb7c">   56</a></span>    <span class="keywordtype">unsigned</span> <a class="code hl_function" href="classdl_1_1_animation.html#a013f387b41ab7d2f10c6443463e8cb7c">GetDir</a>() { <span class="keywordflow">return</span> _dir; }</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#a6c90fb4ca7f6eb5290d9e0f394e9660e">   59</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_animation.html#a6c90fb4ca7f6eb5290d9e0f394e9660e">Render</a>(<span class="keywordtype">unsigned</span> tkc);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#aa8fce0b64f24d45c6ee4357480bc47d1">   61</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_animation.html#aa8fce0b64f24d45c6ee4357480bc47d1">PushBack</a>(<a class="code hl_typedef" href="namespacedl.html#a83be974daa47eeb0424cac0849e2c64e">gcSprite</a> spr, <span class="keywordtype">unsigned</span> ftime = 0);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#a4ae4b166403f5bea72c77ce983375b6e">   62</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_animation.html#a4ae4b166403f5bea72c77ce983375b6e">SetFrameTime</a>(<span class="keywordtype">unsigned</span> ftime);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="foldopen" id="foldopen00064" data-start="{" data-end="}">
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#a8e005d90fc008212d99fa40fbb75b6cc">   64</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_animation.html#a8e005d90fc008212d99fa40fbb75b6cc">CreateCoor</a>()</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        _coor = <a class="code hl_function" href="classdl_1_1_coor.html#a8c487b78f637f869c1c7678abc9ab348">Coor::Create</a>();</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; spr : _vecSpr)</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            spr-&gt;SetCoor(_coor);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    }</div>
+</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#a538efabe76f60842e20fef55fbbd9be7">   73</a></span>    <a class="code hl_class" href="classdl_1_1_coor.html">Coor</a>* <a class="code hl_function" href="classdl_1_1_animation.html#a538efabe76f60842e20fef55fbbd9be7">GetCoor</a>() { <span class="keywordflow">return</span> _coor; }</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#ac07143130caf9a25b40f15297e3cc021">   75</a></span>    std::string <a class="code hl_function" href="classdl_1_1_animation.html#ac07143130caf9a25b40f15297e3cc021">Dump</a>(<span class="keywordtype">unsigned</span> tkc);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="foldopen" id="foldopen00077" data-start="{" data-end="}">
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#a3e7eecaf48cbcf169035e56096069078">   77</a></span>    <a class="code hl_function" href="classdl_1_1_animation.html#a3e7eecaf48cbcf169035e56096069078">Animation</a>(std::string_view name, <span class="keywordtype">unsigned</span> dir) :</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        _name{ name },</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        _dir{ dir }, </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        _countMax{ 1 },</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        _speed{ 1.0f },</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        _tkcPlayed{ 0 },</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        _tkcBegin{ 0 },</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        _cur{ 0 },</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        _count{ 0 },</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        _state{ <a class="code hl_enumeration" href="namespacedl.html#a38f02edc42ee5dc7ccefabc356b94dfc">AnimationState</a>::<a class="code hl_enumvalue" href="namespacedl.html#aaf3ff734a728db3512bf34543d98b46ba1e23852820b9154316c7c06e2b7ba051">NORMAL</a> },</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        _end{ <a class="code hl_enumeration" href="namespacedl.html#a089b108efc134c3dd97dfa09a84f8e05">AnimationEnd</a>::<a class="code hl_enumvalue" href="namespacedl.html#a38f02edc42ee5dc7ccefabc356b94dfca615a46af313786fc4e349f34118be111">STOP</a> },</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        _coor{ nullptr }</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    { }</div>
+</div>
+<div class="foldopen" id="foldopen00090" data-start="{" data-end="}">
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classdl_1_1_animation.html#afff52607994c1dbccf605a63802d617d">   90</a></span>    <a class="code hl_function" href="classdl_1_1_animation.html#afff52607994c1dbccf605a63802d617d">~Animation</a>()</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keyword">delete</span> _coor;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    }</div>
+</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    std::string _name;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordtype">unsigned</span> _dir;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    std::vector&lt;gcSprite&gt; _vecSpr;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    std::vector&lt;unsigned&gt; _vecFtime; <span class="comment">// 每一帧的间隔</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="keywordtype">unsigned</span> _countMax; <span class="comment">// 最大播放次数，0为无限</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordtype">float</span> _speed;       <span class="comment">// 播放速度</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordtype">unsigned</span> _tkcPlayed;<span class="comment">// 当前帧已经播放的时间（仅pause记录，用于恢复）</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordtype">unsigned</span> _tkcBegin; <span class="comment">// 当前帧播放起始时间</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordtype">unsigned</span> _cur;      <span class="comment">// 当前帧</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keywordtype">unsigned</span> _count;    <span class="comment">// 当前播放次数</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <a class="code hl_enumeration" href="namespacedl.html#a38f02edc42ee5dc7ccefabc356b94dfc">AnimationState</a> _state;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <a class="code hl_enumeration" href="namespacedl.html#a089b108efc134c3dd97dfa09a84f8e05">AnimationEnd</a> _end;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <a class="code hl_class" href="classdl_1_1_coor.html">Coor</a>* _coor;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordtype">unsigned</span> _get_played(<span class="keywordtype">unsigned</span> tkc);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>};</div>
+</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="namespacedl.html#a856817b4cf4396289c2bd296ca426726">  113</a></span><span class="keyword">using </span><a class="code hl_typedef" href="namespacedl.html#a856817b4cf4396289c2bd296ca426726">gcAnimation</a> = <a class="code hl_class" href="classdl_1_1_g_c.html">GC&lt;Animation&gt;</a>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>}</div>
+<div class="ttc" id="aclassdl_1_1_animation_html_a013f387b41ab7d2f10c6443463e8cb7c"><div class="ttname"><a href="classdl_1_1_animation.html#a013f387b41ab7d2f10c6443463e8cb7c">dl::Animation::GetDir</a></div><div class="ttdeci">unsigned GetDir()</div><div class="ttdef"><b>定义</b> <a href="#l00056">dl_animation.h:56</a></div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_a0a7cb5e2f130435cc3eddbd82d0a8644"><div class="ttname"><a href="classdl_1_1_animation.html#a0a7cb5e2f130435cc3eddbd82d0a8644">dl::Animation::GetName</a></div><div class="ttdeci">std::string GetName()</div><div class="ttdef"><b>定义</b> <a href="#l00055">dl_animation.h:55</a></div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_a0dfa21e0e4cdf180249a97af7e560788"><div class="ttname"><a href="classdl_1_1_animation.html#a0dfa21e0e4cdf180249a97af7e560788">dl::Animation::GetPlayCountMax</a></div><div class="ttdeci">unsigned GetPlayCountMax()</div><div class="ttdef"><b>定义</b> <a href="#l00053">dl_animation.h:53</a></div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_a3e7eecaf48cbcf169035e56096069078"><div class="ttname"><a href="classdl_1_1_animation.html#a3e7eecaf48cbcf169035e56096069078">dl::Animation::Animation</a></div><div class="ttdeci">Animation(std::string_view name, unsigned dir)</div><div class="ttdef"><b>定义</b> <a href="#l00077">dl_animation.h:77</a></div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_a4339c9d26a43ec3ae366958a0dcff0b4"><div class="ttname"><a href="classdl_1_1_animation.html#a4339c9d26a43ec3ae366958a0dcff0b4">dl::Animation::GetFrameCount</a></div><div class="ttdeci">size_t GetFrameCount()</div><div class="ttdef"><b>定义</b> <a href="#l00054">dl_animation.h:54</a></div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_a4ae4b166403f5bea72c77ce983375b6e"><div class="ttname"><a href="classdl_1_1_animation.html#a4ae4b166403f5bea72c77ce983375b6e">dl::Animation::SetFrameTime</a></div><div class="ttdeci">void SetFrameTime(unsigned ftime)</div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_a4da5883a8166423849dcd268f65c7279"><div class="ttname"><a href="classdl_1_1_animation.html#a4da5883a8166423849dcd268f65c7279">dl::Animation::SetPlayCountMax</a></div><div class="ttdeci">void SetPlayCountMax(unsigned count_max)</div><div class="ttdef"><b>定义</b> <a href="#l00050">dl_animation.h:50</a></div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_a538efabe76f60842e20fef55fbbd9be7"><div class="ttname"><a href="classdl_1_1_animation.html#a538efabe76f60842e20fef55fbbd9be7">dl::Animation::GetCoor</a></div><div class="ttdeci">Coor * GetCoor()</div><div class="ttdef"><b>定义</b> <a href="#l00073">dl_animation.h:73</a></div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_a5d4ce432f827809d9071dd021ea3d7e2"><div class="ttname"><a href="classdl_1_1_animation.html#a5d4ce432f827809d9071dd021ea3d7e2">dl::Animation::GetPlayCount</a></div><div class="ttdeci">unsigned GetPlayCount()</div><div class="ttdef"><b>定义</b> <a href="#l00052">dl_animation.h:52</a></div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_a65c999068c6781d8030d7bff4f4a5deb"><div class="ttname"><a href="classdl_1_1_animation.html#a65c999068c6781d8030d7bff4f4a5deb">dl::Animation::Pause</a></div><div class="ttdeci">void Pause(unsigned tkc)</div><div class="ttdoc">暂停播放</div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_a6c90fb4ca7f6eb5290d9e0f394e9660e"><div class="ttname"><a href="classdl_1_1_animation.html#a6c90fb4ca7f6eb5290d9e0f394e9660e">dl::Animation::Render</a></div><div class="ttdeci">void Render(unsigned tkc)</div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_a76a0dd518b8852f18ff05414d3617aa1"><div class="ttname"><a href="classdl_1_1_animation.html#a76a0dd518b8852f18ff05414d3617aa1">dl::Animation::Replay</a></div><div class="ttdeci">void Replay(unsigned tkc)</div><div class="ttdoc">从头开始播放</div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_a8e005d90fc008212d99fa40fbb75b6cc"><div class="ttname"><a href="classdl_1_1_animation.html#a8e005d90fc008212d99fa40fbb75b6cc">dl::Animation::CreateCoor</a></div><div class="ttdeci">void CreateCoor()</div><div class="ttdef"><b>定义</b> <a href="#l00064">dl_animation.h:64</a></div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_a936db806a3375c06d173bea67ba2fd1d"><div class="ttname"><a href="classdl_1_1_animation.html#a936db806a3375c06d173bea67ba2fd1d">dl::Animation::Stop</a></div><div class="ttdeci">void Stop()</div><div class="ttdoc">停止播放，并回到开始</div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_aa8fce0b64f24d45c6ee4357480bc47d1"><div class="ttname"><a href="classdl_1_1_animation.html#aa8fce0b64f24d45c6ee4357480bc47d1">dl::Animation::PushBack</a></div><div class="ttdeci">void PushBack(gcSprite spr, unsigned ftime=0)</div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_ab5794bdd56e76b8022b181ae4c8f2729"><div class="ttname"><a href="classdl_1_1_animation.html#ab5794bdd56e76b8022b181ae4c8f2729">dl::Animation::IsPlayEnd</a></div><div class="ttdeci">bool IsPlayEnd()</div><div class="ttdoc">是否播放完成</div><div class="ttdef"><b>定义</b> <a href="#l00045">dl_animation.h:45</a></div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_ac07143130caf9a25b40f15297e3cc021"><div class="ttname"><a href="classdl_1_1_animation.html#ac07143130caf9a25b40f15297e3cc021">dl::Animation::Dump</a></div><div class="ttdeci">std::string Dump(unsigned tkc)</div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_ae71ac9da9eab0f76668ec70b24b1a8f7"><div class="ttname"><a href="classdl_1_1_animation.html#ae71ac9da9eab0f76668ec70b24b1a8f7">dl::Animation::Play</a></div><div class="ttdeci">void Play(unsigned tkc)</div><div class="ttdoc">从当前位置开始播放</div></div>
+<div class="ttc" id="aclassdl_1_1_animation_html_afff52607994c1dbccf605a63802d617d"><div class="ttname"><a href="classdl_1_1_animation.html#afff52607994c1dbccf605a63802d617d">dl::Animation::~Animation</a></div><div class="ttdeci">~Animation()</div><div class="ttdef"><b>定义</b> <a href="#l00090">dl_animation.h:90</a></div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html"><div class="ttname"><a href="classdl_1_1_coor.html">dl::Coor</a></div><div class="ttdoc">2d坐标系</div><div class="ttdef"><b>定义</b> <a href="dl__coor_8h_source.html#l00026">dl_coor.h:27</a></div></div>
+<div class="ttc" id="aclassdl_1_1_coor_html_a8c487b78f637f869c1c7678abc9ab348"><div class="ttname"><a href="classdl_1_1_coor.html#a8c487b78f637f869c1c7678abc9ab348">dl::Coor::Create</a></div><div class="ttdeci">static Coor * Create(Coor *parent=nullptr)</div></div>
+<div class="ttc" id="aclassdl_1_1_g_c_html"><div class="ttname"><a href="classdl_1_1_g_c.html">dl::GC</a></div><div class="ttdoc">引用计数对象，通过get_gc函数创建</div><div class="ttdef"><b>定义</b> <a href="dl__memory__pool_8h_source.html#l00045">dl_memory_pool.h:46</a></div></div>
+<div class="ttc" id="adl__sprite_8h_html"><div class="ttname"><a href="dl__sprite_8h.html">dl_sprite.h</a></div><div class="ttdoc">2d绘图元素</div></div>
+<div class="ttc" id="adl__type_8h_html"><div class="ttname"><a href="dl__type_8h.html">dl_type.h</a></div><div class="ttdoc">通用类型</div></div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>定义</b> <a href="dl__array2_8h_source.html#l00018">dl_array2.h:19</a></div></div>
+<div class="ttc" id="anamespacedl_html_a089b108efc134c3dd97dfa09a84f8e05"><div class="ttname"><a href="namespacedl.html#a089b108efc134c3dd97dfa09a84f8e05">dl::AnimationEnd</a></div><div class="ttdeci">AnimationEnd</div><div class="ttdef"><b>定义</b> <a href="#l00026">dl_animation.h:27</a></div></div>
+<div class="ttc" id="anamespacedl_html_a089b108efc134c3dd97dfa09a84f8e05a6a5799ffa80b2e544a1ea8864da9e44f"><div class="ttname"><a href="namespacedl.html#a089b108efc134c3dd97dfa09a84f8e05a6a5799ffa80b2e544a1ea8864da9e44f">dl::AnimationEnd::DISAPPEAR</a></div><div class="ttdeci">@ DISAPPEAR</div><div class="ttdoc">播完后不显示</div><div class="ttdef"><b>定义</b> <a href="#l00029">dl_animation.h:29</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a291554596c183e837f0a6bec3767c891"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a291554596c183e837f0a6bec3767c891">dl::KeyCode::PAUSE</a></div><div class="ttdeci">@ PAUSE</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00153">dl_input.h:153</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38f02edc42ee5dc7ccefabc356b94dfc"><div class="ttname"><a href="namespacedl.html#a38f02edc42ee5dc7ccefabc356b94dfc">dl::AnimationState</a></div><div class="ttdeci">AnimationState</div><div class="ttdef"><b>定义</b> <a href="#l00020">dl_animation.h:21</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38f02edc42ee5dc7ccefabc356b94dfca615a46af313786fc4e349f34118be111"><div class="ttname"><a href="namespacedl.html#a38f02edc42ee5dc7ccefabc356b94dfca615a46af313786fc4e349f34118be111">dl::AnimationState::STOP</a></div><div class="ttdeci">@ STOP</div><div class="ttdef"><b>定义</b> <a href="#l00024">dl_animation.h:24</a></div></div>
+<div class="ttc" id="anamespacedl_html_a83be974daa47eeb0424cac0849e2c64e"><div class="ttname"><a href="namespacedl.html#a83be974daa47eeb0424cac0849e2c64e">dl::gcSprite</a></div><div class="ttdeci">GC&lt; Sprite &gt; gcSprite</div><div class="ttdef"><b>定义</b> <a href="dl__sprite_8h_source.html#l00225">dl_sprite.h:225</a></div></div>
+<div class="ttc" id="anamespacedl_html_a856817b4cf4396289c2bd296ca426726"><div class="ttname"><a href="namespacedl.html#a856817b4cf4396289c2bd296ca426726">dl::gcAnimation</a></div><div class="ttdeci">GC&lt; Animation &gt; gcAnimation</div><div class="ttdef"><b>定义</b> <a href="#l00113">dl_animation.h:113</a></div></div>
+<div class="ttc" id="anamespacedl_html_a9a9c6f421dcef7f54e6c106f7c57cd27ab078ffd28db767c502ac367053f6e0ac"><div class="ttname"><a href="namespacedl.html#a9a9c6f421dcef7f54e6c106f7c57cd27ab078ffd28db767c502ac367053f6e0ac">dl::PadCode::START</a></div><div class="ttdeci">@ START</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00033">dl_input.h:33</a></div></div>
+<div class="ttc" id="anamespacedl_html_aaf3ff734a728db3512bf34543d98b46ba1e23852820b9154316c7c06e2b7ba051"><div class="ttname"><a href="namespacedl.html#aaf3ff734a728db3512bf34543d98b46ba1e23852820b9154316c7c06e2b7ba051">dl::StringType::NORMAL</a></div><div class="ttdeci">@ NORMAL</div><div class="ttdef"><b>定义</b> <a href="dl__string_8h_source.html#l00149">dl_string.h:149</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

@@ -66,6 +66,9 @@ $(function(){ initResizable(false); });
 </div><!--header-->
 <div class="contents">
 
+<p>UI面板  
+ <a href="#details">更多...</a></p>
+
 <p><code>#include &lt;<a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -75,6 +78,11 @@ Public 类型</h2></td></tr>
 , <a class="el" href="#a2b43fbe5be9e0e45baeee0b46a1a805aae7e8a7ad4035e58ef42d044fc3952d0b">E_CHILD</a> = 1 &lt;&lt; 2
  }</td></tr>
 <tr class="separator:a2b43fbe5be9e0e45baeee0b46a1a805a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35acd303f584f0bd78b1cc3c627f91bd" id="r_a35acd303f584f0bd78b1cc3c627f91bd"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35acd303f584f0bd78b1cc3c627f91bd">OrderMode</a> { <a class="el" href="#a35acd303f584f0bd78b1cc3c627f91bda5f3c47b826c0d9ea90c9930d2302b681">AUTO</a>
+, <a class="el" href="#a35acd303f584f0bd78b1cc3c627f91bda8167d049ede9c164c94725af1747aad4">CUSTOM</a>
+, <a class="el" href="#a35acd303f584f0bd78b1cc3c627f91bdaad7dbafa35cddd4eaa5db00669820d27">FORCE</a>
+ }</td></tr>
+<tr class="separator:a35acd303f584f0bd78b1cc3c627f91bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
@@ -91,6 +99,9 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:af29ea89b71789b0f7f79f1523b41c479" id="r_af29ea89b71789b0f7f79f1523b41c479"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af29ea89b71789b0f7f79f1523b41c479">Add</a> (std::string_view json_path)</td></tr>
 <tr class="memdesc:af29ea89b71789b0f7f79f1523b41c479"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加多个Element，通过json文件  <br /></td></tr>
 <tr class="separator:af29ea89b71789b0f7f79f1523b41c479"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d174f3ddca70f1be6ab27360baf67ec" id="r_a4d174f3ddca70f1be6ab27360baf67ec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d174f3ddca70f1be6ab27360baf67ec">AddPanel</a> (<a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *child)</td></tr>
+<tr class="memdesc:a4d174f3ddca70f1be6ab27360baf67ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加子panel  <br /></td></tr>
+<tr class="separator:a4d174f3ddca70f1be6ab27360baf67ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa439c5e6d4878ba6cdd1ec01c0f91057" id="r_aa439c5e6d4878ba6cdd1ec01c0f91057"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa439c5e6d4878ba6cdd1ec01c0f91057">Clone</a> ()</td></tr>
 <tr class="memdesc:aa439c5e6d4878ba6cdd1ec01c0f91057"><td class="mdescLeft">&#160;</td><td class="mdescRight">克隆  <br /></td></tr>
 <tr class="separator:aa439c5e6d4878ba6cdd1ec01c0f91057"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -102,6 +113,9 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:afddeff14e703acbd1c8afa66af713969" id="r_afddeff14e703acbd1c8afa66af713969"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afddeff14e703acbd1c8afa66af713969">SetPosScale</a> (const <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> &amp;pos_scale)</td></tr>
 <tr class="memdesc:afddeff14e703acbd1c8afa66af713969"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 比例位置  <br /></td></tr>
 <tr class="separator:afddeff14e703acbd1c8afa66af713969"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aada7565f2f4842770a065373b1462a35" id="r_aada7565f2f4842770a065373b1462a35"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aada7565f2f4842770a065373b1462a35">SetAlign</a> (const <a class="el" href="namespacedl_1_1_align.html#a0fefef282a8c452f163d40135c44055b">Align::Direction2</a> &amp;hv)</td></tr>
+<tr class="memdesc:aada7565f2f4842770a065373b1462a35"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 在父节点的对齐  <br /></td></tr>
+<tr class="separator:aada7565f2f4842770a065373b1462a35"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4ff0a54b56c09f2b7aa833a9459b5697" id="r_a4ff0a54b56c09f2b7aa833a9459b5697"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ff0a54b56c09f2b7aa833a9459b5697">SetLocator</a> (const <a class="el" href="classdl_1_1_locator.html">Locator</a> &amp;loc)</td></tr>
 <tr class="memdesc:a4ff0a54b56c09f2b7aa833a9459b5697"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置Locator  <br /></td></tr>
 <tr class="separator:a4ff0a54b56c09f2b7aa833a9459b5697"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -118,15 +132,26 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a47ed4e02d90fa0b86f96a72d8ee944a8" id="r_a47ed4e02d90fa0b86f96a72d8ee944a8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47ed4e02d90fa0b86f96a72d8ee944a8">SetAutoRender</a> (bool auto_render)</td></tr>
 <tr class="memdesc:a47ed4e02d90fa0b86f96a72d8ee944a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置是否自动绘制  <br /></td></tr>
 <tr class="separator:a47ed4e02d90fa0b86f96a72d8ee944a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61ccbf95069b37798fe4c8b07cdd9ea9" id="r_a61ccbf95069b37798fe4c8b07cdd9ea9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61ccbf95069b37798fe4c8b07cdd9ea9">SetOrderMode</a> (<a class="el" href="#a35acd303f584f0bd78b1cc3c627f91bd">OrderMode</a> mode)</td></tr>
+<tr class="memdesc:a61ccbf95069b37798fe4c8b07cdd9ea9"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置order模式  <br /></td></tr>
+<tr class="separator:a61ccbf95069b37798fe4c8b07cdd9ea9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a39ca07bc3bf2c60f1c899dd3ba5d610c" id="r_a39ca07bc3bf2c60f1c899dd3ba5d610c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39ca07bc3bf2c60f1c899dd3ba5d610c">SetOrder</a> (float order)</td></tr>
 <tr class="memdesc:a39ca07bc3bf2c60f1c899dd3ba5d610c"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置order  <br /></td></tr>
 <tr class="separator:a39ca07bc3bf2c60f1c899dd3ba5d610c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad7939f48d986411206b52087ce212fa6" id="r_ad7939f48d986411206b52087ce212fa6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7939f48d986411206b52087ce212fa6">SetOrderInParent</a> (int order_parent)</td></tr>
+<tr class="memdesc:ad7939f48d986411206b52087ce212fa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置order  <br /></td></tr>
+<tr class="separator:ad7939f48d986411206b52087ce212fa6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad26c008e53fb538840c707dbe54ce7ec" id="r_ad26c008e53fb538840c707dbe54ce7ec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad26c008e53fb538840c707dbe54ce7ec">RefreshOrder</a> ()</td></tr>
+<tr class="separator:ad26c008e53fb538840c707dbe54ce7ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3608194081df740755ee1ee743d37fc8" id="r_a3608194081df740755ee1ee743d37fc8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3608194081df740755ee1ee743d37fc8">SetName</a> (std::string_view name)</td></tr>
 <tr class="memdesc:a3608194081df740755ee1ee743d37fc8"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置名字  <br /></td></tr>
 <tr class="separator:a3608194081df740755ee1ee743d37fc8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a380a2a7a45b173a55d090cb47b288cdc" id="r_a380a2a7a45b173a55d090cb47b288cdc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a380a2a7a45b173a55d090cb47b288cdc">SetSelect</a> (std::size_t index)</td></tr>
-<tr class="memdesc:a380a2a7a45b173a55d090cb47b288cdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置被选中的元素  <br /></td></tr>
-<tr class="separator:a380a2a7a45b173a55d090cb47b288cdc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae57d3cbc4865758264c74292834c3683" id="r_ae57d3cbc4865758264c74292834c3683"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae57d3cbc4865758264c74292834c3683">SetSelect</a> (size_t index)</td></tr>
+<tr class="memdesc:ae57d3cbc4865758264c74292834c3683"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置被选中的元素  <br /></td></tr>
+<tr class="separator:ae57d3cbc4865758264c74292834c3683"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68f6084aefecb5022e6d8048f048f639" id="r_a68f6084aefecb5022e6d8048f048f639"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68f6084aefecb5022e6d8048f048f639">ElementSetSelect</a> (size_t index, bool select)</td></tr>
+<tr class="memdesc:a68f6084aefecb5022e6d8048f048f639"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置元素是否选中  <br /></td></tr>
+<tr class="separator:a68f6084aefecb5022e6d8048f048f639"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac3c54703a3a7d76661019d553028b112" id="r_ac3c54703a3a7d76661019d553028b112"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3c54703a3a7d76661019d553028b112">SetSelectAll</a> (bool select)</td></tr>
 <tr class="memdesc:ac3c54703a3a7d76661019d553028b112"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置所有子元素的选中状态  <br /></td></tr>
 <tr class="separator:ac3c54703a3a7d76661019d553028b112"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -136,6 +161,9 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a5ed08e509c4ef952ef341bdae7f1e84b" id="r_a5ed08e509c4ef952ef341bdae7f1e84b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ed08e509c4ef952ef341bdae7f1e84b">Render</a> ()</td></tr>
 <tr class="memdesc:a5ed08e509c4ef952ef341bdae7f1e84b"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行绘制 @node 默认情况会自动调用  <br /></td></tr>
 <tr class="separator:a5ed08e509c4ef952ef341bdae7f1e84b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2f05e442bef1fb7e59795fbbd984907" id="r_aa2f05e442bef1fb7e59795fbbd984907"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2f05e442bef1fb7e59795fbbd984907">UpdateRadio</a> ()</td></tr>
+<tr class="memdesc:aa2f05e442bef1fb7e59795fbbd984907"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行逻辑Radio @node 手动调用，把子panel作为radio处理  <br /></td></tr>
+<tr class="separator:aa2f05e442bef1fb7e59795fbbd984907"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a889deee6092da092ca74442401bdcf2f" id="r_a889deee6092da092ca74442401bdcf2f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a889deee6092da092ca74442401bdcf2f">IsUpdate</a> ()</td></tr>
 <tr class="memdesc:a889deee6092da092ca74442401bdcf2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行了Update  <br /></td></tr>
 <tr class="separator:a889deee6092da092ca74442401bdcf2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -159,9 +187,18 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a30352a142546135df4fc891612b6596e" id="r_a30352a142546135df4fc891612b6596e"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30352a142546135df4fc891612b6596e">GetChildNum</a> (bool recursion=false)</td></tr>
 <tr class="memdesc:a30352a142546135df4fc891612b6596e"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回子panel数量  <br /></td></tr>
 <tr class="separator:a30352a142546135df4fc891612b6596e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa73dbebb533c22748947790a3f873927" id="r_aa73dbebb533c22748947790a3f873927"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa73dbebb533c22748947790a3f873927">GetChildIndex</a> (<a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *child)</td></tr>
+<tr class="memdesc:aa73dbebb533c22748947790a3f873927"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回子panel下标  <br /></td></tr>
+<tr class="separator:aa73dbebb533c22748947790a3f873927"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afa5c62ae5531f45150d813a2803c33b6" id="r_afa5c62ae5531f45150d813a2803c33b6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa5c62ae5531f45150d813a2803c33b6">GetChild</a> (size_t i)</td></tr>
 <tr class="memdesc:afa5c62ae5531f45150d813a2803c33b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回子panel  <br /></td></tr>
 <tr class="separator:afa5c62ae5531f45150d813a2803c33b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5964079829c9aa69c994c3777aa504f8" id="r_a5964079829c9aa69c994c3777aa504f8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5964079829c9aa69c994c3777aa504f8">GetChildSelect</a> ()</td></tr>
+<tr class="memdesc:a5964079829c9aa69c994c3777aa504f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回被选中的子panel  <br /></td></tr>
+<tr class="separator:a5964079829c9aa69c994c3777aa504f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34f6530ccd44f4c89c1fc5981a4c31be" id="r_a34f6530ccd44f4c89c1fc5981a4c31be"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a34f6530ccd44f4c89c1fc5981a4c31be">GetChildPickup</a> ()</td></tr>
+<tr class="memdesc:a34f6530ccd44f4c89c1fc5981a4c31be"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回光标悬停的子panel  <br /></td></tr>
+<tr class="separator:a34f6530ccd44f4c89c1fc5981a4c31be"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3dd38e2779f6c712f32880b1c31294a5" id="r_a3dd38e2779f6c712f32880b1c31294a5"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
 <tr class="memitem:a3dd38e2779f6c712f32880b1c31294a5"><td class="memTemplItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a3dd38e2779f6c712f32880b1c31294a5">GetIndex</a> ()</td></tr>
 <tr class="memdesc:a3dd38e2779f6c712f32880b1c31294a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第一个满足条件的组件下标  <br /></td></tr>
@@ -184,14 +221,19 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:a3c9adcec7062ea5ecb2bf88864b76431"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6cc4cbd97530d1e334c22661337437b5" id="r_a6cc4cbd97530d1e334c22661337437b5"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6cc4cbd97530d1e334c22661337437b5">GetSelectName</a> ()</td></tr>
 <tr class="separator:a6cc4cbd97530d1e334c22661337437b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a35301f19d122ed5dcea511a5632de23d" id="r_a35301f19d122ed5dcea511a5632de23d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35301f19d122ed5dcea511a5632de23d">IsIndexOpen</a> (size_t index)</td></tr>
-<tr class="memdesc:a35301f19d122ed5dcea511a5632de23d"><td class="mdescLeft">&#160;</td><td class="mdescRight">index元素是否open状态  <br /></td></tr>
-<tr class="separator:a35301f19d122ed5dcea511a5632de23d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4812acb67c3c4219b478d1c854993e13" id="r_a4812acb67c3c4219b478d1c854993e13"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4812acb67c3c4219b478d1c854993e13">GetSize</a> ()</td></tr>
-<tr class="memdesc:a4812acb67c3c4219b478d1c854993e13"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回大小  <br /></td></tr>
-<tr class="separator:a4812acb67c3c4219b478d1c854993e13"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13e159cb526a0f15310e9e75d3b392c4" id="r_a13e159cb526a0f15310e9e75d3b392c4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13e159cb526a0f15310e9e75d3b392c4">IsSelectIndex</a> (size_t index)</td></tr>
+<tr class="memdesc:a13e159cb526a0f15310e9e75d3b392c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">index元素是否选中状态  <br /></td></tr>
+<tr class="separator:a13e159cb526a0f15310e9e75d3b392c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe2492af4e0b1d444e716d109fd74140" id="r_abe2492af4e0b1d444e716d109fd74140"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe2492af4e0b1d444e716d109fd74140">GetSize</a> ()</td></tr>
+<tr class="memdesc:abe2492af4e0b1d444e716d109fd74140"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回大小  <br /></td></tr>
+<tr class="separator:abe2492af4e0b1d444e716d109fd74140"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59944da0bf7dfbd587f74e9c2c64dfa8" id="r_a59944da0bf7dfbd587f74e9c2c64dfa8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a9b794fd7a67f63ca06efd2cc18e13a29">RectF</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59944da0bf7dfbd587f74e9c2c64dfa8">GetRect</a> ()</td></tr>
+<tr class="memdesc:a59944da0bf7dfbd587f74e9c2c64dfa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回所有元素和子节点组成的包围盒  <br /></td></tr>
+<tr class="separator:a59944da0bf7dfbd587f74e9c2c64dfa8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afaf940842e29a083fc5613f97879b89f" id="r_afaf940842e29a083fc5613f97879b89f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afaf940842e29a083fc5613f97879b89f">GetPosition</a> ()</td></tr>
 <tr class="separator:afaf940842e29a083fc5613f97879b89f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a14b824a72dfb32099937447f791319a7" id="r_a14b824a72dfb32099937447f791319a7"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classdl_1_1_locator.html">Locator</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14b824a72dfb32099937447f791319a7">GetLocator</a> ()</td></tr>
+<tr class="separator:a14b824a72dfb32099937447f791319a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8522d88832d0d4613a50b2df76069846" id="r_a8522d88832d0d4613a50b2df76069846"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
 <tr class="memitem:a8522d88832d0d4613a50b2df76069846"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a8522d88832d0d4613a50b2df76069846">GetElement</a> (size_t n=0)</td></tr>
 <tr class="memdesc:a8522d88832d0d4613a50b2df76069846"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第n个元素  <br /></td></tr>
@@ -203,28 +245,30 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:ae779d0e5bdebba3a96a20b2519d3e482" id="r_ae779d0e5bdebba3a96a20b2519d3e482"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae779d0e5bdebba3a96a20b2519d3e482">IsPickup</a> ()</td></tr>
 <tr class="memdesc:ae779d0e5bdebba3a96a20b2519d3e482"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否被鼠标选中（任意子元素、子面板被选中）  <br /></td></tr>
 <tr class="separator:ae779d0e5bdebba3a96a20b2519d3e482"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab135b8426a4c969d37485ca97567627b" id="r_ab135b8426a4c969d37485ca97567627b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab135b8426a4c969d37485ca97567627b">SetSize</a> (const <a class="el" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> &amp;size)</td></tr>
-<tr class="separator:ab135b8426a4c969d37485ca97567627b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a593431b95a9e89ae31d320ccd159299b" id="r_a593431b95a9e89ae31d320ccd159299b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a593431b95a9e89ae31d320ccd159299b">SetSize</a> (const <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> &amp;size)</td></tr>
+<tr class="separator:a593431b95a9e89ae31d320ccd159299b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af8f6c0b439d5f3e8341030e9886bc5d4" id="r_af8f6c0b439d5f3e8341030e9886bc5d4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8f6c0b439d5f3e8341030e9886bc5d4">SetPickupMode</a> (<a class="el" href="#a2b43fbe5be9e0e45baeee0b46a1a805a">PickupMode</a> mode)</td></tr>
 <tr class="separator:af8f6c0b439d5f3e8341030e9886bc5d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7a5f0574098f6c1a4303c14f071de643" id="r_a7a5f0574098f6c1a4303c14f071de643"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a5f0574098f6c1a4303c14f071de643">SetSizeFull</a> ()</td></tr>
 <tr class="separator:a7a5f0574098f6c1a4303c14f071de643"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7c4061433f4325c48cb0d0cd76954062" id="r_a7c4061433f4325c48cb0d0cd76954062"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c4061433f4325c48cb0d0cd76954062">OnChangeElementData</a> (<a class="el" href="classdl_1_1_components.html">Components</a> *cpt)</td></tr>
 <tr class="separator:a7c4061433f4325c48cb0d0cd76954062"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0238b72930b05182b41ec0c2562e6e97" id="r_a0238b72930b05182b41ec0c2562e6e97"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_u_i_1_1_button_sprite.html">UI::ButtonSprite</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0238b72930b05182b41ec0c2562e6e97">ExGetButtonSprite</a> ()</td></tr>
-<tr class="memdesc:a0238b72930b05182b41ec0c2562e6e97"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第1个按钮  <br /></td></tr>
-<tr class="separator:a0238b72930b05182b41ec0c2562e6e97"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acdd1217abb5970799b4055cfc80f88bd" id="r_acdd1217abb5970799b4055cfc80f88bd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_u_i_1_1_edit_box.html">UI::EditBox</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acdd1217abb5970799b4055cfc80f88bd">ExGetEditBox</a> (size_t n=0)</td></tr>
-<tr class="memdesc:acdd1217abb5970799b4055cfc80f88bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第n个列表框  <br /></td></tr>
-<tr class="separator:acdd1217abb5970799b4055cfc80f88bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae2313d431c887d022d508b5f830e90aa" id="r_ae2313d431c887d022d508b5f830e90aa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_u_i_1_1_text.html">UI::Text</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2313d431c887d022d508b5f830e90aa">ExGetText</a> (size_t n=0)</td></tr>
-<tr class="memdesc:ae2313d431c887d022d508b5f830e90aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第n个text  <br /></td></tr>
-<tr class="separator:ae2313d431c887d022d508b5f830e90aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a403b18757fb7f789df3bf2fe471c6316" id="r_a403b18757fb7f789df3bf2fe471c6316"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a403b18757fb7f789df3bf2fe471c6316">IsAutoRun</a> ()</td></tr>
+<tr class="separator:a403b18757fb7f789df3bf2fe471c6316"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0946aace3dd2f5310919db0e15094266" id="r_a0946aace3dd2f5310919db0e15094266"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_u_i_1_1_button_sprite.html">UI::ButtonSprite</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0946aace3dd2f5310919db0e15094266">ExGetButtonSprite</a> (size_t n=0, bool show_log=true)</td></tr>
+<tr class="memdesc:a0946aace3dd2f5310919db0e15094266"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第n个按钮  <br /></td></tr>
+<tr class="separator:a0946aace3dd2f5310919db0e15094266"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a289ca3061a42b284e03babc72261a7ea" id="r_a289ca3061a42b284e03babc72261a7ea"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_u_i_1_1_edit_box.html">UI::EditBox</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a289ca3061a42b284e03babc72261a7ea">ExGetEditBox</a> (size_t n=0, bool show_log=true)</td></tr>
+<tr class="memdesc:a289ca3061a42b284e03babc72261a7ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第n个列表框  <br /></td></tr>
+<tr class="separator:a289ca3061a42b284e03babc72261a7ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43b8ff2ba5e20df3d871dbcf5a49f95a" id="r_a43b8ff2ba5e20df3d871dbcf5a49f95a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_u_i_1_1_text.html">UI::Text</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43b8ff2ba5e20df3d871dbcf5a49f95a">ExGetText</a> (size_t n=0, bool show_log=true)</td></tr>
+<tr class="memdesc:a43b8ff2ba5e20df3d871dbcf5a49f95a"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第n个text  <br /></td></tr>
+<tr class="separator:a43b8ff2ba5e20df3d871dbcf5a49f95a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7824bebbd0ca44838bb47d218eca5dc5" id="r_a7824bebbd0ca44838bb47d218eca5dc5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7824bebbd0ca44838bb47d218eca5dc5">ExSetString</a> (std::string_view str, size_t n=0)</td></tr>
 <tr class="memdesc:a7824bebbd0ca44838bb47d218eca5dc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置第n个text内容  <br /></td></tr>
 <tr class="separator:a7824bebbd0ca44838bb47d218eca5dc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7a3bea5cffc62c736e16fb8e52eb9d13" id="r_a7a3bea5cffc62c736e16fb8e52eb9d13"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a3bea5cffc62c736e16fb8e52eb9d13">ExSetButtonSpriteString</a> (std::string_view str, size_t n=0)</td></tr>
-<tr class="separator:a7a3bea5cffc62c736e16fb8e52eb9d13"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85b726f9f3bd5d346b4b3b054f4f124f" id="r_a85b726f9f3bd5d346b4b3b054f4f124f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85b726f9f3bd5d346b4b3b054f4f124f">SetDebugName</a> (std::string_view name)</td></tr>
+<tr class="separator:a85b726f9f3bd5d346b4b3b054f4f124f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
 友元</h2></td></tr>
@@ -232,9 +276,34 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:adddd5c43ff870a047aa66db4edf82a7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock">
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00061">61</a> 行定义.</p>
+<div class="textblock"><p>UI面板 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00064">64</a> 行定义.</p>
 </div><h2 class="groupheader">成员枚举类型说明</h2>
+<a id="a35acd303f584f0bd78b1cc3c627f91bd" name="a35acd303f584f0bd78b1cc3c627f91bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35acd303f584f0bd78b1cc3c627f91bd">&#9670;&#160;</a></span>OrderMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a35acd303f584f0bd78b1cc3c627f91bd">dl::UI::Panel::OrderMode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a35acd303f584f0bd78b1cc3c627f91bda5f3c47b826c0d9ea90c9930d2302b681" name="a35acd303f584f0bd78b1cc3c627f91bda5f3c47b826c0d9ea90c9930d2302b681"></a>AUTO&#160;</td><td class="fielddoc"><p>自动设置 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a35acd303f584f0bd78b1cc3c627f91bda8167d049ede9c164c94725af1747aad4" name="a35acd303f584f0bd78b1cc3c627f91bda8167d049ede9c164c94725af1747aad4"></a>CUSTOM&#160;</td><td class="fielddoc"><p>手动设置 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a35acd303f584f0bd78b1cc3c627f91bdaad7dbafa35cddd4eaa5db00669820d27" name="a35acd303f584f0bd78b1cc3c627f91bdaad7dbafa35cddd4eaa5db00669820d27"></a>FORCE&#160;</td><td class="fielddoc"><p>强行设置全局 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00074">74</a> 行定义.</p>
+
+</div>
+</div>
 <a id="a2b43fbe5be9e0e45baeee0b46a1a805a" name="a2b43fbe5be9e0e45baeee0b46a1a805a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2b43fbe5be9e0e45baeee0b46a1a805a">&#9670;&#160;</a></span>PickupMode</h2>
 
@@ -247,12 +316,15 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a2b43fbe5be9e0e45baeee0b46a1a805aab1a174bd43b4d464df6c3ce209795ad1" name="a2b43fbe5be9e0e45baeee0b46a1a805aab1a174bd43b4d464df6c3ce209795ad1"></a>E_SIZE&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a2b43fbe5be9e0e45baeee0b46a1a805aa16e49c02120fc87453098a31a9722e9f" name="a2b43fbe5be9e0e45baeee0b46a1a805aa16e49c02120fc87453098a31a9722e9f"></a>E_ELEMENT&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a2b43fbe5be9e0e45baeee0b46a1a805aae7e8a7ad4035e58ef42d044fc3952d0b" name="a2b43fbe5be9e0e45baeee0b46a1a805aae7e8a7ad4035e58ef42d044fc3952d0b"></a>E_CHILD&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a2b43fbe5be9e0e45baeee0b46a1a805aab1a174bd43b4d464df6c3ce209795ad1" name="a2b43fbe5be9e0e45baeee0b46a1a805aab1a174bd43b4d464df6c3ce209795ad1"></a>E_SIZE&#160;</td><td class="fielddoc"><p>自己大小 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2b43fbe5be9e0e45baeee0b46a1a805aa16e49c02120fc87453098a31a9722e9f" name="a2b43fbe5be9e0e45baeee0b46a1a805aa16e49c02120fc87453098a31a9722e9f"></a>E_ELEMENT&#160;</td><td class="fielddoc"><p>子元素 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2b43fbe5be9e0e45baeee0b46a1a805aae7e8a7ad4035e58ef42d044fc3952d0b" name="a2b43fbe5be9e0e45baeee0b46a1a805aae7e8a7ad4035e58ef42d044fc3952d0b"></a>E_CHILD&#160;</td><td class="fielddoc"><p>子面板 </p>
+</td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00065">65</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00068">68</a> 行定义.</p>
 
 </div>
 </div>
@@ -303,7 +375,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>添加一个Element </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00076">76</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00085">85</a> 行定义.</p>
 
 </div>
 </div>
@@ -332,7 +404,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>脚本导出使用 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00081">81</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00090">90</a> 行定义.</p>
 
 </div>
 </div>
@@ -352,6 +424,25 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </div><div class="memdoc">
 
 <p>添加一个Element </p>
+
+</div>
+</div>
+<a id="a4d174f3ddca70f1be6ab27360baf67ec" name="a4d174f3ddca70f1be6ab27360baf67ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d174f3ddca70f1be6ab27360baf67ec">&#9670;&#160;</a></span>AddPanel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::UI::Panel::AddPanel </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *</td>          <td class="paramname"><span class="paramname"><em>child</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>添加子panel </p>
 
 </div>
 </div>
@@ -397,12 +488,45 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00110">110</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00122">122</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a0238b72930b05182b41ec0c2562e6e97" name="a0238b72930b05182b41ec0c2562e6e97"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0238b72930b05182b41ec0c2562e6e97">&#9670;&#160;</a></span>ExGetButtonSprite()</h2>
+<a id="a68f6084aefecb5022e6d8048f048f639" name="a68f6084aefecb5022e6d8048f048f639"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68f6084aefecb5022e6d8048f048f639">&#9670;&#160;</a></span>ElementSetSelect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::UI::Panel::ElementSetSelect </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>select</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置元素是否选中 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00247">247</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a0946aace3dd2f5310919db0e15094266" name="a0946aace3dd2f5310919db0e15094266"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0946aace3dd2f5310919db0e15094266">&#9670;&#160;</a></span>ExGetButtonSprite()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -410,18 +534,22 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="classdl_1_1_u_i_1_1_button_sprite.html">UI::ButtonSprite</a> * dl::UI::Panel::ExGetButtonSprite </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>show_log</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>返回第1个按钮 </p>
+<p>返回第n个按钮 </p>
 
 </div>
 </div>
-<a id="acdd1217abb5970799b4055cfc80f88bd" name="acdd1217abb5970799b4055cfc80f88bd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acdd1217abb5970799b4055cfc80f88bd">&#9670;&#160;</a></span>ExGetEditBox()</h2>
+<a id="a289ca3061a42b284e03babc72261a7ea" name="a289ca3061a42b284e03babc72261a7ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a289ca3061a42b284e03babc72261a7ea">&#9670;&#160;</a></span>ExGetEditBox()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -429,8 +557,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="classdl_1_1_u_i_1_1_edit_box.html">UI::EditBox</a> * dl::UI::Panel::ExGetEditBox </td>
           <td>(</td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>show_log</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -439,8 +571,8 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 </div>
 </div>
-<a id="ae2313d431c887d022d508b5f830e90aa" name="ae2313d431c887d022d508b5f830e90aa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae2313d431c887d022d508b5f830e90aa">&#9670;&#160;</a></span>ExGetText()</h2>
+<a id="a43b8ff2ba5e20df3d871dbcf5a49f95a" name="a43b8ff2ba5e20df3d871dbcf5a49f95a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43b8ff2ba5e20df3d871dbcf5a49f95a">&#9670;&#160;</a></span>ExGetText()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -448,34 +580,17 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="classdl_1_1_u_i_1_1_text.html">UI::Text</a> * dl::UI::Panel::ExGetText </td>
           <td>(</td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>show_log</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>返回第n个text </p>
-
-</div>
-</div>
-<a id="a7a3bea5cffc62c736e16fb8e52eb9d13" name="a7a3bea5cffc62c736e16fb8e52eb9d13"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7a3bea5cffc62c736e16fb8e52eb9d13">&#9670;&#160;</a></span>ExSetButtonSpriteString()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void dl::UI::Panel::ExSetButtonSpriteString </td>
-          <td>(</td>
-          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>str</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
 
 </div>
 </div>
@@ -529,7 +644,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回第一个满足条件的组件 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00307">307</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00400">400</a> 行定义.</p>
 
 </div>
 </div>
@@ -558,7 +673,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回子panel </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00278">278</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00363">363</a> 行定义.</p>
 
 </div>
 </div>
@@ -587,7 +702,36 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回子panel </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00255">255</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00325">325</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aa73dbebb533c22748947790a3f873927" name="aa73dbebb533c22748947790a3f873927"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa73dbebb533c22748947790a3f873927">&#9670;&#160;</a></span>GetChildIndex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t dl::UI::Panel::GetChildIndex </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> *</td>          <td class="paramname"><span class="paramname"><em>child</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回子panel下标 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00348">348</a> 行定义.</p>
 
 </div>
 </div>
@@ -616,7 +760,45 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回子panel数量 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00265">265</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00335">335</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a34f6530ccd44f4c89c1fc5981a4c31be" name="a34f6530ccd44f4c89c1fc5981a4c31be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34f6530ccd44f4c89c1fc5981a4c31be">&#9670;&#160;</a></span>GetChildPickup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> * dl::UI::Panel::GetChildPickup </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>返回光标悬停的子panel </p>
+
+</div>
+</div>
+<a id="a5964079829c9aa69c994c3777aa504f8" name="a5964079829c9aa69c994c3777aa504f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5964079829c9aa69c994c3777aa504f8">&#9670;&#160;</a></span>GetChildSelect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> * dl::UI::Panel::GetChildSelect </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>返回被选中的子panel </p>
 
 </div>
 </div>
@@ -651,7 +833,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00324">324</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00417">417</a> 行定义.</p>
 
 </div>
 </div>
@@ -681,7 +863,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <p>返回坐标系 </p>
 <dl class="section note"><dt>注解</dt><dd>通过SetAutoCoor取消自动定位 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00234">234</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00304">304</a> 行定义.</p>
 
 </div>
 </div>
@@ -708,7 +890,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00239">239</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00309">309</a> 行定义.</p>
 
 </div>
 </div>
@@ -743,7 +925,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00332">332</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00425">425</a> 行定义.</p>
 
 </div>
 </div>
@@ -780,7 +962,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00401">401</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00502">502</a> 行定义.</p>
 
 </div>
 </div>
@@ -811,7 +993,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回所有类型的元素 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00411">411</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00512">512</a> 行定义.</p>
 
 </div>
 </div>
@@ -842,7 +1024,34 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回第一个满足条件的组件下标 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00291">291</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00384">384</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a14b824a72dfb32099937447f791319a7" name="a14b824a72dfb32099937447f791319a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14b824a72dfb32099937447f791319a7">&#9670;&#160;</a></span>GetLocator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classdl_1_1_locator.html">Locator</a> &amp; dl::UI::Panel::GetLocator </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00493">493</a> 行定义.</p>
 
 </div>
 </div>
@@ -871,7 +1080,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回名字 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00229">229</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00299">299</a> 行定义.</p>
 
 </div>
 </div>
@@ -900,7 +1109,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回父panel </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00246">246</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00316">316</a> 行定义.</p>
 
 </div>
 </div>
@@ -927,7 +1136,26 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00391">391</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00488">488</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a59944da0bf7dfbd587f74e9c2c64dfa8" name="a59944da0bf7dfbd587f74e9c2c64dfa8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59944da0bf7dfbd587f74e9c2c64dfa8">&#9670;&#160;</a></span>GetRect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#a9b794fd7a67f63ca06efd2cc18e13a29">RectF</a> dl::UI::Panel::GetRect </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>返回所有元素和子节点组成的包围盒 </p>
 
 </div>
 </div>
@@ -962,7 +1190,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00350">350</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00443">443</a> 行定义.</p>
 
 </div>
 </div>
@@ -997,7 +1225,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00341">341</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00434">434</a> 行定义.</p>
 
 </div>
 </div>
@@ -1024,12 +1252,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00355">355</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00448">448</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a4812acb67c3c4219b478d1c854993e13" name="a4812acb67c3c4219b478d1c854993e13"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4812acb67c3c4219b478d1c854993e13">&#9670;&#160;</a></span>GetSize()</h2>
+<a id="abe2492af4e0b1d444e716d109fd74140" name="abe2492af4e0b1d444e716d109fd74140"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe2492af4e0b1d444e716d109fd74140">&#9670;&#160;</a></span>GetSize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1038,7 +1266,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> dl::UI::Panel::GetSize </td>
+          <td class="memname"><a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> dl::UI::Panel::GetSize </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -1053,12 +1281,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回大小 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00384">384</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00477">477</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a35301f19d122ed5dcea511a5632de23d" name="a35301f19d122ed5dcea511a5632de23d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a35301f19d122ed5dcea511a5632de23d">&#9670;&#160;</a></span>IsIndexOpen()</h2>
+<a id="a403b18757fb7f789df3bf2fe471c6316" name="a403b18757fb7f789df3bf2fe471c6316"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a403b18757fb7f789df3bf2fe471c6316">&#9670;&#160;</a></span>IsAutoRun()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1067,9 +1295,9 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool dl::UI::Panel::IsIndexOpen </td>
+          <td class="memname">bool dl::UI::Panel::IsAutoRun </td>
           <td>(</td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1080,15 +1308,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p>index元素是否open状态 </p>
-<dl class="retval"><dt>返回值</dt><dd>
-  <table class="retval">
-    <tr><td class="paramname">失败返回false，并输出日志</td><td></td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00365">365</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00584">584</a> 行定义.</p>
 
 </div>
 </div>
@@ -1117,7 +1337,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>是否被鼠标选中（任意子元素、子面板被选中） </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00424">424</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00525">525</a> 行定义.</p>
 
 </div>
 </div>
@@ -1146,7 +1366,42 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>执行了Render </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00225">225</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00295">295</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a13e159cb526a0f15310e9e75d3b392c4" name="a13e159cb526a0f15310e9e75d3b392c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13e159cb526a0f15310e9e75d3b392c4">&#9670;&#160;</a></span>IsSelectIndex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool dl::UI::Panel::IsSelectIndex </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>index元素是否选中状态 </p>
+<dl class="retval"><dt>返回值</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">失败返回false，并输出日志</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00458">458</a> 行定义.</p>
 
 </div>
 </div>
@@ -1175,7 +1430,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>执行了Update </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00221">221</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00291">291</a> 行定义.</p>
 
 </div>
 </div>
@@ -1196,6 +1451,33 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 </div>
 </div>
+<a id="ad26c008e53fb538840c707dbe54ce7ec" name="ad26c008e53fb538840c707dbe54ce7ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad26c008e53fb538840c707dbe54ce7ec">&#9670;&#160;</a></span>RefreshOrder()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::UI::Panel::RefreshOrder </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00217">217</a> 行定义.</p>
+
+</div>
+</div>
 <a id="a5ed08e509c4ef952ef341bdae7f1e84b" name="a5ed08e509c4ef952ef341bdae7f1e84b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5ed08e509c4ef952ef341bdae7f1e84b">&#9670;&#160;</a></span>Render()</h2>
 
@@ -1213,6 +1495,35 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>执行绘制 @node 默认情况会自动调用 </p>
 <dl class="section note"><dt>注解</dt><dd>如果关闭了自动执行，但手动调用了Update，则也自动调用Render， 可通过SetAutoRender关闭 </dd></dl>
+
+</div>
+</div>
+<a id="aada7565f2f4842770a065373b1462a35" name="aada7565f2f4842770a065373b1462a35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aada7565f2f4842770a065373b1462a35">&#9670;&#160;</a></span>SetAlign()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::UI::Panel::SetAlign </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespacedl_1_1_align.html#a0fefef282a8c452f163d40135c44055b">Align::Direction2</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>hv</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置 在父节点的对齐 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00148">148</a> 行定义.</p>
 
 </div>
 </div>
@@ -1242,7 +1553,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <p>设置是否自动调整位置 </p>
 <dl class="section note"><dt>注解</dt><dd>关闭后获得Coor控制权 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00150">150</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00171">171</a> 行定义.</p>
 
 </div>
 </div>
@@ -1272,7 +1583,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <p>设置是否自动绘制 </p>
 <dl class="section note"><dt>注解</dt><dd>默认开启，表示调用Update则自动调用Render </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00160">160</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00181">181</a> 行定义.</p>
 
 </div>
 </div>
@@ -1302,7 +1613,34 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <p>设置是否自动执行 </p>
 <dl class="section note"><dt>注解</dt><dd>自动执行的前提是 父节点开启自动执行 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00155">155</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00176">176</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a85b726f9f3bd5d346b4b3b054f4f124f" name="a85b726f9f3bd5d346b4b3b054f4f124f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85b726f9f3bd5d346b4b3b054f4f124f">&#9670;&#160;</a></span>SetDebugName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::UI::Panel::SetDebugName </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00595">595</a> 行定义.</p>
 
 </div>
 </div>
@@ -1330,8 +1668,9 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </div><div class="memdoc">
 
 <p>设置Locator </p>
+<dl class="section note"><dt>注解</dt><dd>Locator只影响元素，不影响子panel </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00136">136</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00157">157</a> 行定义.</p>
 
 </div>
 </div>
@@ -1358,7 +1697,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00141">141</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00162">162</a> 行定义.</p>
 
 </div>
 </div>
@@ -1404,7 +1743,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>设置名字 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00173">173</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00224">224</a> 行定义.</p>
 
 </div>
 </div>
@@ -1432,9 +1771,69 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </div><div class="memdoc">
 
 <p>设置order </p>
-<dl class="section note"><dt>注解</dt><dd>创建panel会自动设置，也可以手动指定 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd><a class="el" href="#a35acd303f584f0bd78b1cc3c627f91bdaad7dbafa35cddd4eaa5db00669820d27" title="强行设置全局">OrderMode::FORCE</a> 才能设置 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00165">165</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00195">195</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad7939f48d986411206b52087ce212fa6" name="ad7939f48d986411206b52087ce212fa6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7939f48d986411206b52087ce212fa6">&#9670;&#160;</a></span>SetOrderInParent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::UI::Panel::SetOrderInParent </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>order_parent</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置order </p>
+<dl class="section note"><dt>注解</dt><dd><a class="el" href="#a35acd303f584f0bd78b1cc3c627f91bda8167d049ede9c164c94725af1747aad4" title="手动设置">OrderMode::CUSTOM</a> 才能设置 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00208">208</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a61ccbf95069b37798fe4c8b07cdd9ea9" name="a61ccbf95069b37798fe4c8b07cdd9ea9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61ccbf95069b37798fe4c8b07cdd9ea9">&#9670;&#160;</a></span>SetOrderMode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::UI::Panel::SetOrderMode </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a35acd303f584f0bd78b1cc3c627f91bd">OrderMode</a></td>          <td class="paramname"><span class="paramname"><em>mode</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置order模式 </p>
+<dl class="section note"><dt>注解</dt><dd></dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00186">186</a> 行定义.</p>
 
 </div>
 </div>
@@ -1461,7 +1860,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00468">468</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00571">571</a> 行定义.</p>
 
 </div>
 </div>
@@ -1490,7 +1889,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>设置 像素位置 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00100">100</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00112">112</a> 行定义.</p>
 
 </div>
 </div>
@@ -1519,12 +1918,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>设置 比例位置 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00123">123</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00135">135</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a380a2a7a45b173a55d090cb47b288cdc" name="a380a2a7a45b173a55d090cb47b288cdc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a380a2a7a45b173a55d090cb47b288cdc">&#9670;&#160;</a></span>SetSelect()</h2>
+<a id="ae57d3cbc4865758264c74292834c3683" name="ae57d3cbc4865758264c74292834c3683"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae57d3cbc4865758264c74292834c3683">&#9670;&#160;</a></span>SetSelect()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1535,7 +1934,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">void dl::UI::Panel::SetSelect </td>
           <td>(</td>
-          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1548,7 +1947,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>设置被选中的元素 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00181">181</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00232">232</a> 行定义.</p>
 
 </div>
 </div>
@@ -1577,12 +1976,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>设置所有子元素的选中状态 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00195">195</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00261">261</a> 行定义.</p>
 
 </div>
 </div>
-<a id="ab135b8426a4c969d37485ca97567627b" name="ab135b8426a4c969d37485ca97567627b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab135b8426a4c969d37485ca97567627b">&#9670;&#160;</a></span>SetSize()</h2>
+<a id="a593431b95a9e89ae31d320ccd159299b" name="a593431b95a9e89ae31d320ccd159299b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a593431b95a9e89ae31d320ccd159299b">&#9670;&#160;</a></span>SetSize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1593,7 +1992,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">void dl::UI::Panel::SetSize </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1604,7 +2003,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00460">460</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00563">563</a> 行定义.</p>
 
 </div>
 </div>
@@ -1631,7 +2030,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00473">473</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00576">576</a> 行定义.</p>
 
 </div>
 </div>
@@ -1651,6 +2050,25 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </div><div class="memdoc">
 
 <p>执行逻辑 @node 默认情况会自动调用 </p>
+
+</div>
+</div>
+<a id="aa2f05e442bef1fb7e59795fbbd984907" name="aa2f05e442bef1fb7e59795fbbd984907"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2f05e442bef1fb7e59795fbbd984907">&#9670;&#160;</a></span>UpdateRadio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::UI::Panel::UpdateRadio </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>执行逻辑Radio @node 手动调用，把子panel作为radio处理 </p>
 
 </div>
 </div>
@@ -1675,7 +2093,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00063">63</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__panel_8h_source.html">dl_ui_panel.h</a> 第 <a class="el" href="dl__ui__panel_8h_source.html#l00066">66</a> 行定义.</p>
 
 </div>
 </div>

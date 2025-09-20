@@ -66,6 +66,9 @@ $(function(){ initResizable(false); });
 </div><!--header-->
 <div class="contents">
 
+<p>2d绘图精灵  
+ <a href="#details">更多...</a></p>
+
 <p><code>#include &lt;<a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -111,6 +114,9 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:afcce73a5a6ecbbc0c851bc95e8250231" id="r_afcce73a5a6ecbbc0c851bc95e8250231"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afcce73a5a6ecbbc0c851bc95e8250231">SetUI</a> (bool ui)</td></tr>
 <tr class="memdesc:afcce73a5a6ecbbc0c851bc95e8250231"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置后为ui精灵，会屏蔽order大于自己的ui精灵的pickup响应  <br /></td></tr>
 <tr class="separator:afcce73a5a6ecbbc0c851bc95e8250231"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a76d1c4a4b5c39e85a6fe0b42f6d18e04" id="r_a76d1c4a4b5c39e85a6fe0b42f6d18e04"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a76d1c4a4b5c39e85a6fe0b42f6d18e04">SetClip</a> (<a class="el" href="namespacedl.html#ac239c3e197b60bee840b9583cf35db65">Rect</a> *rect)</td></tr>
+<tr class="memdesc:a76d1c4a4b5c39e85a6fe0b42f6d18e04"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置裁剪（世界坐标系）  <br /></td></tr>
+<tr class="separator:a76d1c4a4b5c39e85a6fe0b42f6d18e04"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af245003664a39ea739a28b6635e553f6" id="r_af245003664a39ea739a28b6635e553f6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af245003664a39ea739a28b6635e553f6">SetUV</a> (size_t index, const <a class="el" href="namespacedl.html#ad77fd7de4346bd7a4e1e2229f843de4a">UV</a> &amp;uv)</td></tr>
 <tr class="memdesc:af245003664a39ea739a28b6635e553f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">手动设置uv后，纹理区域id失效  <br /></td></tr>
 <tr class="separator:af245003664a39ea739a28b6635e553f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -137,6 +143,8 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a2b4e71e090bbf4854b61ee94c68a9bd7" id="r_a2b4e71e090bbf4854b61ee94c68a9bd7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_coor.html">Coor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b4e71e090bbf4854b61ee94c68a9bd7">AddCoor</a> ()</td></tr>
 <tr class="memdesc:a2b4e71e090bbf4854b61ee94c68a9bd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加Coor，存在则直接返回  <br /></td></tr>
 <tr class="separator:a2b4e71e090bbf4854b61ee94c68a9bd7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6af321b979eb7b5a7a883e66a6d75a19" id="r_a6af321b979eb7b5a7a883e66a6d75a19"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6af321b979eb7b5a7a883e66a6d75a19">RenderDebug</a> ()</td></tr>
+<tr class="separator:a6af321b979eb7b5a7a883e66a6d75a19"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a584d859f9912a1c52a1df0aa71e6ad34" id="r_a584d859f9912a1c52a1df0aa71e6ad34"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a584d859f9912a1c52a1df0aa71e6ad34">~Sprite</a> ()</td></tr>
 <tr class="separator:a584d859f9912a1c52a1df0aa71e6ad34"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -150,8 +158,9 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:ae7ffe90ff741debf48028f1f9e645439"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock">
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00055">55</a> 行定义.</p>
+<div class="textblock"><p>2d绘图精灵 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00058">58</a> 行定义.</p>
 </div><h2 class="groupheader">成员枚举类型说明</h2>
 <a id="ad5d569a513c629222a75400e7cd8ced4" name="ad5d569a513c629222a75400e7cd8ced4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad5d569a513c629222a75400e7cd8ced4">&#9670;&#160;</a></span>Sampler</h2>
@@ -177,7 +186,7 @@ Public 成员函数</h2></td></tr>
 <tr><td class="fieldname"><a id="ad5d569a513c629222a75400e7cd8ced4a06e536f5c0819e7aa379dcd35556f441" name="ad5d569a513c629222a75400e7cd8ced4a06e536f5c0819e7aa379dcd35556f441"></a>PIXEL&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00061">61</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00064">64</a> 行定义.</p>
 
 </div>
 </div>
@@ -205,7 +214,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00175">175</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00188">188</a> 行定义.</p>
 
 </div>
 </div>
@@ -235,7 +244,7 @@ Public 成员函数</h2></td></tr>
 
 <p>添加Coor，存在则直接返回 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00162">162</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00174">174</a> 行定义.</p>
 
 </div>
 </div>
@@ -264,7 +273,7 @@ Public 成员函数</h2></td></tr>
 
 <p>创建自己拥有的Coor </p>
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00102">102</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00105">105</a> 行定义.</p>
 
 </div>
 </div>
@@ -293,7 +302,7 @@ Public 成员函数</h2></td></tr>
 
 <p>返回锚点（一般情况下意义上的锚点） </p>
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00150">150</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00162">162</a> 行定义.</p>
 
 </div>
 </div>
@@ -322,7 +331,7 @@ Public 成员函数</h2></td></tr>
 
 <p>返回颜色 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00153">153</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00165">165</a> 行定义.</p>
 
 </div>
 </div>
@@ -349,7 +358,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00073">73</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00076">76</a> 行定义.</p>
 
 </div>
 </div>
@@ -376,7 +385,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00074">74</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00077">77</a> 行定义.</p>
 
 </div>
 </div>
@@ -403,7 +412,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00071">71</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00074">74</a> 行定义.</p>
 
 </div>
 </div>
@@ -430,7 +439,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00072">72</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00075">75</a> 行定义.</p>
 
 </div>
 </div>
@@ -459,7 +468,7 @@ Public 成员函数</h2></td></tr>
 
 <p>返回大小（一般情况下意义上的大小） </p>
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00147">147</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00159">159</a> 行定义.</p>
 
 </div>
 </div>
@@ -524,7 +533,7 @@ Public 成员函数</h2></td></tr>
 
 <p>是否拥有coor </p>
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00159">159</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00171">171</a> 行定义.</p>
 
 </div>
 </div>
@@ -563,6 +572,53 @@ Public 成员函数</h2></td></tr>
 </div><div class="memdoc">
 
 <p>绘制 </p>
+
+</div>
+</div>
+<a id="a6af321b979eb7b5a7a883e66a6d75a19" name="a6af321b979eb7b5a7a883e66a6d75a19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6af321b979eb7b5a7a883e66a6d75a19">&#9670;&#160;</a></span>RenderDebug()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::Sprite::RenderDebug </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a76d1c4a4b5c39e85a6fe0b42f6d18e04" name="a76d1c4a4b5c39e85a6fe0b42f6d18e04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76d1c4a4b5c39e85a6fe0b42f6d18e04">&#9670;&#160;</a></span>SetClip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::Sprite::SetClip </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacedl.html#ac239c3e197b60bee840b9583cf35db65">Rect</a> *</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置裁剪（世界坐标系） </p>
+<dl class="section note"><dt>注解</dt><dd>作为ui子节点时，可能会被自动设置 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00141">141</a> 行定义.</p>
 
 </div>
 </div>
@@ -631,7 +687,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00094">94</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00097">97</a> 行定义.</p>
 
 </div>
 </div>
@@ -717,7 +773,7 @@ Public 成员函数</h2></td></tr>
 
 <p>设置采样器，对于像素图来说应该设置为 SamplerType::PIXEL </p>
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00121">121</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00124">124</a> 行定义.</p>
 
 </div>
 </div>
@@ -746,7 +802,7 @@ Public 成员函数</h2></td></tr>
 
 <p>设置后为ui精灵，会屏蔽order大于自己的ui精灵的pickup响应 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00129">129</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00132">132</a> 行定义.</p>
 
 </div>
 </div>
@@ -794,7 +850,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00058">58</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00061">61</a> 行定义.</p>
 
 </div>
 </div>
@@ -818,7 +874,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00058">58</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00061">61</a> 行定义.</p>
 
 </div>
 </div>
@@ -842,7 +898,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00057">57</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__sprite_8h_source.html">dl_sprite.h</a> 第 <a class="el" href="dl__sprite_8h_source.html#l00060">60</a> 行定义.</p>
 
 </div>
 </div>

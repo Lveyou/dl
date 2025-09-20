@@ -59,7 +59,6 @@ $(function(){ initResizable(false); });
 <div class="header">
   <div class="summary">
 <a href="#namespaces">命名空间</a> &#124;
-<a href="#define-members">宏定义</a> &#124;
 <a href="#enum-members">枚举</a> &#124;
 <a href="#func-members">函数</a>  </div>
   <div class="headertitle"><div class="title">dl_memory.h 文件参考</div></div>
@@ -78,12 +77,8 @@ $(function(){ initResizable(false); });
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html">dl</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_memory.html">dl::Memory</a></td></tr>
+<tr class="memdesc:namespacedl_1_1_memory"><td class="mdescLeft">&#160;</td><td class="mdescRight">内存相关 <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
-宏定义</h2></td></tr>
-<tr class="memitem:a5a1ceb83d8fdc080dd2ee7a43c6a32fa" id="r_a5a1ceb83d8fdc080dd2ee7a43c6a32fa"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a1ceb83d8fdc080dd2ee7a43c6a32fa">DL_DISABLE_ZLIB</a></td></tr>
-<tr class="separator:a5a1ceb83d8fdc080dd2ee7a43c6a32fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
@@ -101,8 +96,16 @@ $(function(){ initResizable(false); });
 <tr class="memitem:a6ea4ada3608b3fe6b6b967c6101e5f4e" id="r_a6ea4ada3608b3fe6b6b967c6101e5f4e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a6e3289cc5115dab4f1818f19fb766e94">Buffer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_memory.html#a6ea4ada3608b3fe6b6b967c6101e5f4e">dl::Memory::DecompressLz4</a> (<a class="el" href="namespacedl.html#a0e44c1b516814389464e02ec1e842e7f">BufferView</a> src, size_t size_origin=0)</td></tr>
 <tr class="memdesc:a6ea4ada3608b3fe6b6b967c6101e5f4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">解压缩数据，使用lz4算法  <br /></td></tr>
 <tr class="separator:a6ea4ada3608b3fe6b6b967c6101e5f4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae97bac4d7b2e3c496ff35b308900b726" id="r_ae97bac4d7b2e3c496ff35b308900b726"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a6e3289cc5115dab4f1818f19fb766e94">Buffer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_memory.html#ae97bac4d7b2e3c496ff35b308900b726">dl::Memory::CompressZip</a> (<a class="el" href="namespacedl.html#a0e44c1b516814389464e02ec1e842e7f">BufferView</a> src)</td></tr>
+<tr class="memdesc:ae97bac4d7b2e3c496ff35b308900b726"><td class="mdescLeft">&#160;</td><td class="mdescRight">压缩数据，使用libz  <br /></td></tr>
+<tr class="separator:ae97bac4d7b2e3c496ff35b308900b726"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab90b9a8c8acaf9740fd6b0ac82c90cfa" id="r_ab90b9a8c8acaf9740fd6b0ac82c90cfa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a6e3289cc5115dab4f1818f19fb766e94">Buffer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_memory.html#ab90b9a8c8acaf9740fd6b0ac82c90cfa">dl::Memory::DecompressZip</a> (<a class="el" href="namespacedl.html#a0e44c1b516814389464e02ec1e842e7f">BufferView</a> src, size_t size_origin=0)</td></tr>
+<tr class="memdesc:ab90b9a8c8acaf9740fd6b0ac82c90cfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">解压缩数据，使用libz  <br /></td></tr>
+<tr class="separator:ab90b9a8c8acaf9740fd6b0ac82c90cfa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4d0cbdbccc0da71b5ab4e412aedd2db1" id="r_a4d0cbdbccc0da71b5ab4e412aedd2db1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_memory.html#a4d0cbdbccc0da71b5ab4e412aedd2db1">dl::Memory::TestLz4</a> ()</td></tr>
 <tr class="separator:a4d0cbdbccc0da71b5ab4e412aedd2db1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a77adabc7a82d4c1b4e139f663449607c" id="r_a77adabc7a82d4c1b4e139f663449607c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_memory.html#a77adabc7a82d4c1b4e139f663449607c">dl::Memory::TestZip</a> ()</td></tr>
+<tr class="separator:a77adabc7a82d4c1b4e139f663449607c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac074eef5c3699f9e008e2a6a329d2a5f" id="r_ac074eef5c3699f9e008e2a6a329d2a5f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_memory.html#ac074eef5c3699f9e008e2a6a329d2a5f">dl::Memory::Copy</a> (void *target, size_t size, const void *source, size_t size_source)</td></tr>
 <tr class="memdesc:ac074eef5c3699f9e008e2a6a329d2a5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">memcpy_s的替代品  <br /></td></tr>
 <tr class="separator:ac074eef5c3699f9e008e2a6a329d2a5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -114,24 +117,7 @@ $(function(){ initResizable(false); });
 <dl class="section date"><dt>日期</dt><dd>22-05-16 </dd></dl>
 
 <p class="definition">在文件 <a class="el" href="dl__memory_8h_source.html">dl_memory.h</a> 中定义.</p>
-</div><h2 class="groupheader">宏定义说明</h2>
-<a id="a5a1ceb83d8fdc080dd2ee7a43c6a32fa" name="a5a1ceb83d8fdc080dd2ee7a43c6a32fa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5a1ceb83d8fdc080dd2ee7a43c6a32fa">&#9670;&#160;</a></span>DL_DISABLE_ZLIB</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define DL_DISABLE_ZLIB</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">在文件 <a class="el" href="dl__memory_8h_source.html">dl_memory.h</a> 第 <a class="el" href="dl__memory_8h_source.html#l00017">17</a> 行定义.</p>
-
-</div>
-</div>
-</div><!-- contents -->
+</div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
 制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1

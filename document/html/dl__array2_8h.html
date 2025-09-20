@@ -72,6 +72,7 @@ $(function(){ initResizable(false); });
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_array2.html">dl::Array2&lt; T, W, H &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">二维array  <a href="classdl_1_1_array2.html#details">更多...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
@@ -88,7 +89,9 @@ $(function(){ initResizable(false); });
 <dd>
 设计为深拷贝，与std::array一致 </dd>
 <dd>
-std::array&lt;std::array&lt;T, W&gt;, H&gt;这种写法，下标访问时会使用imul，所以使用行指针 </dd></dl>
+std::array&lt;std::array&lt;T, W&gt;, H&gt;这种写法，下标访问时会使用imul，所以使用行指针 </dd>
+<dd>
+以上废弃，实际测试，原生写法速度最快 </dd></dl>
 
 <p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 中定义.</p>
 </div></div><!-- contents -->

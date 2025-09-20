@@ -58,12 +58,22 @@ $(function(){ initResizable(false); });
 <div id="doc-content">
 <div class="header">
   <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
 <a href="#enum-members">枚举</a> &#124;
 <a href="#func-members">函数</a>  </div>
   <div class="headertitle"><div class="title">dl::File 命名空间参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>文件系统  
+<a href="#details">更多...</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_file_1_1_lua.html">Lua</a></td></tr>
+<tr class="memdesc:namespacedl_1_1_file_1_1_lua"><td class="mdescLeft">&#160;</td><td class="mdescRight">文件系统lua接口 <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
 <tr class="memitem:a65ba6efea9a512e9ba5c2d10d5e3fba0" id="r_a65ba6efea9a512e9ba5c2d10d5e3fba0"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65ba6efea9a512e9ba5c2d10d5e3fba0">CopyMode</a> { <a class="el" href="#a65ba6efea9a512e9ba5c2d10d5e3fba0ab50339a10e1de285ac99d4c3990b8693">NONE</a>
@@ -136,9 +146,9 @@ $(function(){ initResizable(false); });
 <tr class="memitem:a7a699ea40c9ece134967495363f05222" id="r_a7a699ea40c9ece134967495363f05222"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a699ea40c9ece134967495363f05222">GetExtension</a> (std::string_view path_name, bool has_dot=false)</td></tr>
 <tr class="memdesc:a7a699ea40c9ece134967495363f05222"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回文件后缀  <br /></td></tr>
 <tr class="separator:a7a699ea40c9ece134967495363f05222"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac8f7003828a7559e6a1301e8cc669213" id="r_ac8f7003828a7559e6a1301e8cc669213"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8f7003828a7559e6a1301e8cc669213">GetFilename</a> (std::string_view path_name)</td></tr>
-<tr class="memdesc:ac8f7003828a7559e6a1301e8cc669213"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回文件名  <br /></td></tr>
-<tr class="separator:ac8f7003828a7559e6a1301e8cc669213"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af89a6e722274226cb17cf6865ba1ad4d" id="r_af89a6e722274226cb17cf6865ba1ad4d"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af89a6e722274226cb17cf6865ba1ad4d">GetFileName</a> (std::string_view path_name)</td></tr>
+<tr class="memdesc:af89a6e722274226cb17cf6865ba1ad4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回文件名  <br /></td></tr>
+<tr class="separator:af89a6e722274226cb17cf6865ba1ad4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2c38eaa5c040b78e5df6393d42e8ad82" id="r_a2c38eaa5c040b78e5df6393d42e8ad82"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c38eaa5c040b78e5df6393d42e8ad82">GetStem</a> (std::string_view path_name)</td></tr>
 <tr class="memdesc:a2c38eaa5c040b78e5df6393d42e8ad82"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回文件名不含后缀  <br /></td></tr>
 <tr class="separator:a2c38eaa5c040b78e5df6393d42e8ad82"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -183,7 +193,9 @@ $(function(){ initResizable(false); });
 <tr class="memitem:ac73b5e0cdfedd9f2c98607714cddf643" id="r_ac73b5e0cdfedd9f2c98607714cddf643"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac73b5e0cdfedd9f2c98607714cddf643">InitFileSystem</a> ()</td></tr>
 <tr class="separator:ac73b5e0cdfedd9f2c98607714cddf643"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">枚举类型说明</h2>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>文件系统 </p>
+</div><h2 class="groupheader">枚举类型说明</h2>
 <a id="a65ba6efea9a512e9ba5c2d10d5e3fba0" name="a65ba6efea9a512e9ba5c2d10d5e3fba0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a65ba6efea9a512e9ba5c2d10d5e3fba0">&#9670;&#160;</a></span>CopyMode</h2>
 
@@ -654,14 +666,14 @@ $(function(){ initResizable(false); });
 
 </div>
 </div>
-<a id="ac8f7003828a7559e6a1301e8cc669213" name="ac8f7003828a7559e6a1301e8cc669213"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac8f7003828a7559e6a1301e8cc669213">&#9670;&#160;</a></span>GetFilename()</h2>
+<a id="af89a6e722274226cb17cf6865ba1ad4d" name="af89a6e722274226cb17cf6865ba1ad4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af89a6e722274226cb17cf6865ba1ad4d">&#9670;&#160;</a></span>GetFileName()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::string dl::File::GetFilename </td>
+          <td class="memname">std::string dl::File::GetFileName </td>
           <td>(</td>
           <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>path_name</em></span></td><td>)</td>
           <td></td>

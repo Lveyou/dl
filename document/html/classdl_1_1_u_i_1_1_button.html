@@ -76,10 +76,16 @@ $(function(){ initResizable(false); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
-<tr class="memitem:a89df3846f8f036a5a577a9296b40a749" id="r_a89df3846f8f036a5a577a9296b40a749"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89df3846f8f036a5a577a9296b40a749">State</a> { <a class="el" href="#a89df3846f8f036a5a577a9296b40a749a1e23852820b9154316c7c06e2b7ba051">NORMAL</a>
+<tr class="memitem:a89df3846f8f036a5a577a9296b40a749" id="r_a89df3846f8f036a5a577a9296b40a749"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89df3846f8f036a5a577a9296b40a749">State</a> { <br />
+&#160;&#160;<a class="el" href="#a89df3846f8f036a5a577a9296b40a749a1e23852820b9154316c7c06e2b7ba051">NORMAL</a>
 , <a class="el" href="#a89df3846f8f036a5a577a9296b40a749a1bb417e796672d15256a5b51d9b554ae">OVER</a>
 , <a class="el" href="#a89df3846f8f036a5a577a9296b40a749ac4e0e4e3118472beeb2ae75827450f1f">DOWN</a>
+, <a class="el" href="#a89df3846f8f036a5a577a9296b40a749afc93ea58f6d27ffed2b6518ffecf3e4e">DISABLE</a>
+, <br />
+&#160;&#160;<a class="el" href="#a89df3846f8f036a5a577a9296b40a749a3591c0ef551a9e701b6d0a4b5fe6679c">DOWN_OVER</a>
+, <a class="el" href="#a89df3846f8f036a5a577a9296b40a749aef22cbc0eca2aada73fdb53c6061f785">DOWN_DISABLE</a>
 , <a class="el" href="#a89df3846f8f036a5a577a9296b40a749a15b86f6dcce64d246ed38b5371043af6">MAX_NUM</a>
+<br />
  }</td></tr>
 <tr class="separator:a89df3846f8f036a5a577a9296b40a749"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad5df7606c6d07849661583b8c525112f" id="r_ad5df7606c6d07849661583b8c525112f"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad5df7606c6d07849661583b8c525112f">Mode</a> { <a class="el" href="#ad5df7606c6d07849661583b8c525112fa57b35198356d373bcd2a6e08abcb3795">BUTTON</a>
@@ -110,6 +116,7 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:af121564236a7d74c5e7e3847b88d33e1" id="r_af121564236a7d74c5e7e3847b88d33e1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af121564236a7d74c5e7e3847b88d33e1">IsRadio</a> ()</td></tr>
 <tr class="separator:af121564236a7d74c5e7e3847b88d33e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa0abc5627f0c320eadb7d2e9add4862b" id="r_aa0abc5627f0c320eadb7d2e9add4862b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0abc5627f0c320eadb7d2e9add4862b">IsSelect</a> ()</td></tr>
+<tr class="memdesc:aa0abc5627f0c320eadb7d2e9add4862b"><td class="mdescLeft">&#160;</td><td class="mdescRight">控件是选中状态  <br /></td></tr>
 <tr class="separator:aa0abc5627f0c320eadb7d2e9add4862b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af8d726b1d8350dd4f75a3f55d83415fb" id="r_af8d726b1d8350dd4f75a3f55d83415fb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8d726b1d8350dd4f75a3f55d83415fb">SetSelect</a> (bool open)</td></tr>
 <tr class="separator:af8d726b1d8350dd4f75a3f55d83415fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -134,8 +141,10 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:a50f3f2b3e2e9191f185849b4e2590407"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abfe71920a04251d446cc0ae86784b303" id="r_abfe71920a04251d446cc0ae86784b303"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfe71920a04251d446cc0ae86784b303">GetAnchor</a> ()=0</td></tr>
 <tr class="separator:abfe71920a04251d446cc0ae86784b303"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac1f2678248129aea32cb820fa72c7fc1" id="r_ac1f2678248129aea32cb820fa72c7fc1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1f2678248129aea32cb820fa72c7fc1">SetElementData</a> (const <a class="el" href="namespacedl_1_1_align.html#a0fefef282a8c452f163d40135c44055b">Align::Direction2</a> &amp;hv)</td></tr>
-<tr class="separator:ac1f2678248129aea32cb820fa72c7fc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac773edfdd2a577f7e0b484b95f97488d" id="r_ac773edfdd2a577f7e0b484b95f97488d"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac773edfdd2a577f7e0b484b95f97488d">RenderDebug</a> ()=0</td></tr>
+<tr class="separator:ac773edfdd2a577f7e0b484b95f97488d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4aa051a67c192ed32ff32e7b1a7135c1" id="r_a4aa051a67c192ed32ff32e7b1a7135c1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4aa051a67c192ed32ff32e7b1a7135c1">SetElementData</a> (const <a class="el" href="namespacedl_1_1_align.html#a0fefef282a8c452f163d40135c44055b">Align::Direction2</a> &amp;hv, const <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> &amp;pos={})</td></tr>
+<tr class="separator:a4aa051a67c192ed32ff32e7b1a7135c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2de9fc904ca0993f7fc7058e2129609f" id="r_a2de9fc904ca0993f7fc7058e2129609f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2de9fc904ca0993f7fc7058e2129609f">SetElementDataRunAble</a> (bool able)</td></tr>
 <tr class="separator:a2de9fc904ca0993f7fc7058e2129609f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6f3f450f043ce8bd7ba85664bf414a6c" id="r_a6f3f450f043ce8bd7ba85664bf414a6c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_components.html">Components</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f3f450f043ce8bd7ba85664bf414a6c">GetCpt</a> ()</td></tr>
@@ -191,7 +200,7 @@ Protected 属性</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00039">39</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00042">42</a> 行定义.</p>
 
 </div>
 </div>
@@ -217,9 +226,15 @@ Protected 属性</h2></td></tr>
 <table class="fieldtable">
 <tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a89df3846f8f036a5a577a9296b40a749a1e23852820b9154316c7c06e2b7ba051" name="a89df3846f8f036a5a577a9296b40a749a1e23852820b9154316c7c06e2b7ba051"></a>NORMAL&#160;</td><td class="fielddoc"><p>普通 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a89df3846f8f036a5a577a9296b40a749a1bb417e796672d15256a5b51d9b554ae" name="a89df3846f8f036a5a577a9296b40a749a1bb417e796672d15256a5b51d9b554ae"></a>OVER&#160;</td><td class="fielddoc"><p>鼠标经过 </p>
+<tr><td class="fieldname"><a id="a89df3846f8f036a5a577a9296b40a749a1bb417e796672d15256a5b51d9b554ae" name="a89df3846f8f036a5a577a9296b40a749a1bb417e796672d15256a5b51d9b554ae"></a>OVER&#160;</td><td class="fielddoc"><p>经过 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a89df3846f8f036a5a577a9296b40a749ac4e0e4e3118472beeb2ae75827450f1f" name="a89df3846f8f036a5a577a9296b40a749ac4e0e4e3118472beeb2ae75827450f1f"></a>DOWN&#160;</td><td class="fielddoc"><p>持续按下 </p>
+<tr><td class="fieldname"><a id="a89df3846f8f036a5a577a9296b40a749ac4e0e4e3118472beeb2ae75827450f1f" name="a89df3846f8f036a5a577a9296b40a749ac4e0e4e3118472beeb2ae75827450f1f"></a>DOWN&#160;</td><td class="fielddoc"><p>按下 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a89df3846f8f036a5a577a9296b40a749afc93ea58f6d27ffed2b6518ffecf3e4e" name="a89df3846f8f036a5a577a9296b40a749afc93ea58f6d27ffed2b6518ffecf3e4e"></a>DISABLE&#160;</td><td class="fielddoc"><p>禁用 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a89df3846f8f036a5a577a9296b40a749a3591c0ef551a9e701b6d0a4b5fe6679c" name="a89df3846f8f036a5a577a9296b40a749a3591c0ef551a9e701b6d0a4b5fe6679c"></a>DOWN_OVER&#160;</td><td class="fielddoc"><p>按下经过（Switch使用） </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a89df3846f8f036a5a577a9296b40a749aef22cbc0eca2aada73fdb53c6061f785" name="a89df3846f8f036a5a577a9296b40a749aef22cbc0eca2aada73fdb53c6061f785"></a>DOWN_DISABLE&#160;</td><td class="fielddoc"><p>按下禁用（Switch、Radio使用） </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a89df3846f8f036a5a577a9296b40a749a15b86f6dcce64d246ed38b5371043af6" name="a89df3846f8f036a5a577a9296b40a749a15b86f6dcce64d246ed38b5371043af6"></a>MAX_NUM&#160;</td><td class="fielddoc"></td></tr>
 </table>
@@ -252,7 +267,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00046">46</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00049">49</a> 行定义.</p>
 
 </div>
 </div>
@@ -279,7 +294,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00059">59</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00062">62</a> 行定义.</p>
 
 </div>
 </div>
@@ -306,7 +321,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00141">141</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00150">150</a> 行定义.</p>
 
 </div>
 </div>
@@ -334,7 +349,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00177">177</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00186">186</a> 行定义.</p>
 
 </div>
 </div>
@@ -415,7 +430,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00119">119</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00126">126</a> 行定义.</p>
 
 </div>
 </div>
@@ -442,7 +457,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00137">137</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00146">146</a> 行定义.</p>
 
 </div>
 </div>
@@ -471,7 +486,7 @@ Protected 属性</h2></td></tr>
 
 <p>返回索引 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00161">161</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00170">170</a> 行定义.</p>
 
 </div>
 </div>
@@ -498,7 +513,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00139">139</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00148">148</a> 行定义.</p>
 
 </div>
 </div>
@@ -552,7 +567,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00117">117</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00124">124</a> 行定义.</p>
 
 </div>
 </div>
@@ -606,7 +621,7 @@ Protected 属性</h2></td></tr>
 <p>控件按下状态 </p>
 <dl class="section note"><dt>注解</dt><dd>状态为DOWN </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00086">86</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00090">90</a> 行定义.</p>
 
 </div>
 </div>
@@ -660,7 +675,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00094">94</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00098">98</a> 行定义.</p>
 
 </div>
 </div>
@@ -687,7 +702,10 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00096">96</a> 行定义.</p>
+<p>控件是选中状态 </p>
+<dl class="section note"><dt>注解</dt><dd>仅 switch、radio有效 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00103">103</a> 行定义.</p>
 
 </div>
 </div>
@@ -727,6 +745,33 @@ Protected 属性</h2></td></tr>
 
 </div>
 </div>
+<a id="ac773edfdd2a577f7e0b484b95f97488d" name="ac773edfdd2a577f7e0b484b95f97488d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac773edfdd2a577f7e0b484b95f97488d">&#9670;&#160;</a></span>RenderDebug()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void dl::UI::Button::RenderDebug </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>在 <a class="el" href="classdl_1_1_u_i_1_1_button_scale.html#a9dd1a9fdb4017c68459a5d3eaa9cd204">dl::UI::ButtonScale</a>, <a class="el" href="classdl_1_1_u_i_1_1_button_sprite.html#a7d1885ec308b34af45c7f501d048409c">dl::UI::ButtonSprite</a> , 以及 <a class="el" href="classdl_1_1_u_i_1_1_button_text_color.html#a33c16e0a7ad3bfb67e85e7182d8056d6">dl::UI::ButtonTextColor</a> 内被实现.</p>
+
+</div>
+</div>
 <a id="a2142641c497bf9bdb56d246e9920fba3" name="a2142641c497bf9bdb56d246e9920fba3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2142641c497bf9bdb56d246e9920fba3">&#9670;&#160;</a></span>SetDisable()</h2>
 
@@ -750,12 +795,12 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00102">102</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00109">109</a> 行定义.</p>
 
 </div>
 </div>
-<a id="ac1f2678248129aea32cb820fa72c7fc1" name="ac1f2678248129aea32cb820fa72c7fc1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac1f2678248129aea32cb820fa72c7fc1">&#9670;&#160;</a></span>SetElementData()</h2>
+<a id="a4aa051a67c192ed32ff32e7b1a7135c1" name="a4aa051a67c192ed32ff32e7b1a7135c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4aa051a67c192ed32ff32e7b1a7135c1">&#9670;&#160;</a></span>SetElementData()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -766,8 +811,12 @@ Protected 属性</h2></td></tr>
         <tr>
           <td class="memname">void dl::UI::Button::SetElementData </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="namespacedl_1_1_align.html#a0fefef282a8c452f163d40135c44055b">Align::Direction2</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>hv</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="namespacedl_1_1_align.html#a0fefef282a8c452f163d40135c44055b">Align::Direction2</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>hv</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -777,7 +826,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00127">127</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00135">135</a> 行定义.</p>
 
 </div>
 </div>
@@ -804,7 +853,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00132">132</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00141">141</a> 行定义.</p>
 
 </div>
 </div>
@@ -906,7 +955,7 @@ Protected 属性</h2></td></tr>
 </dl>
 <dl class="section note"><dt>注解</dt><dd>默认为空字符串，为没有音效 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00111">111</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00118">118</a> 行定义.</p>
 
 </div>
 </div>
@@ -948,7 +997,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00158">158</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00167">167</a> 行定义.</p>
 
 </div>
 </div>

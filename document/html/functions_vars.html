@@ -59,6 +59,7 @@ $(function(){ initResizable(false); });
 <li>_advance&#160;:&#160;<a class="el" href="structdl_1_1_char_image.html#afe1750b6946cae592be8746ce82ea091">dl::CharImage</a>, <a class="el" href="structdl_1_1_factory_imp_1_1_char_sprite.html#a6d79c34cd91b01afc34c6ac2bedb6d38">dl::FactoryImp::CharSprite</a>, <a class="el" href="structdl_1_1_text_node.html#a97e6289d254b248027be925ffb96bb5c">dl::TextNode</a></li>
 <li>_advance1&#160;:&#160;<a class="el" href="structdl_1_1_text_node.html#abf581f6d1c0365a905f2e7627aaf4a6d">dl::TextNode</a></li>
 <li>_alignHorizontalLine&#160;:&#160;<a class="el" href="structdl_1_1_text_1_1_layout.html#ac250d9410266c48cef3a36db2eb32010">dl::Text::Layout</a></li>
+<li>_allAni&#160;:&#160;<a class="el" href="structdl_1_1_animation_info.html#afc2b106aa939c2027c4db26b92c57dbb">dl::AnimationInfo</a></li>
 <li>_allAnimation&#160;:&#160;<a class="el" href="structdl_1_1_model_data.html#a54241ab51fa9d0f1d25fb359ec01e2f8">dl::ModelData</a></li>
 <li>_allCanvas&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_v_k2_d.html#a34f9a88740841ae8efac726d945f7e70">dl::VK::VK2D</a></li>
 <li>_allCBO&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_v_k2_d.html#a2140635024bb9cbcee97e0a15c821879">dl::VK::VK2D</a></li>
@@ -75,7 +76,7 @@ $(function(){ initResizable(false); });
 <li>_allSeg&#160;:&#160;<a class="el" href="structdl_1_1_script_block.html#af5ccb914116c3b22b93e2418c445e2ec">dl::ScriptBlock</a></li>
 <li>_allSkin&#160;:&#160;<a class="el" href="structdl_1_1_model_data.html#a84f596863af0d332ef0d0b55ace00823">dl::ModelData</a></li>
 <li>_allSprite&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_canvas.html#a067de92365d4c72d306d1b1a3a87345a">dl::VK::Canvas</a></li>
-<li>_allSpriteInfo&#160;:&#160;<a class="el" href="classdl_1_1_factory_imp.html#aaff5b4d72b4bf859c65a9720ea22282b">dl::FactoryImp</a></li>
+<li>_allSpriteInfo&#160;:&#160;<a class="el" href="structdl_1_1_factory_imp_1_1_sprite_group.html#a5a7d13d99a08f3d2a952a6e8e98c9876">dl::FactoryImp::SpriteGroup</a></li>
 <li>_allSpriteTrans&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_canvas.html#af35cc6e9200740bca27907f871a172ab">dl::VK::Canvas</a></li>
 <li>_allStruct&#160;:&#160;<a class="el" href="structdl_1_1_code_writer_1_1_segment.html#a4de5bcbfb513e920ff1ba496e1676bee">dl::CodeWriter::Segment</a></li>
 <li>_allSub&#160;:&#160;<a class="el" href="structdl_1_1_model_cache_1_1_node.html#ac2f53eec487e8580064413c7b6eab636">dl::ModelCache::Node</a></li>
@@ -83,16 +84,21 @@ $(function(){ initResizable(false); });
 <li>_allTexRect&#160;:&#160;<a class="el" href="classdl_1_1_factory_imp.html#aa25acc59bebbf782e3328b40555c7a65">dl::FactoryImp</a></li>
 <li>_allToken&#160;:&#160;<a class="el" href="structdl_1_1_script_expr.html#a47ffb04f450beabbc5886c1602eb54fe">dl::ScriptExpr</a></li>
 <li>_allVariable&#160;:&#160;<a class="el" href="structdl_1_1_code_writer_1_1_struct.html#a256e0d9ee056d7e1631bdeb5c9e68acb">dl::CodeWriter::Struct</a></li>
-<li>_anchor&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_element_data.html#a6985fe6cb6a85d96acb1141207a162b2">dl::Cpt::ElementData</a>, <a class="el" href="structdl_1_1_factory_imp_1_1_char_sprite.html#ab33733de95e663c415a2c546ed61fe94">dl::FactoryImp::CharSprite</a>, <a class="el" href="structdl_1_1_factory_imp_1_1_sheet_node.html#a6e823606d969befce939a090d254abe4">dl::FactoryImp::SheetNode</a>, <a class="el" href="structdl_1_1_factory_imp_1_1_sprite_info.html#ac8da1594ebcf5673e9e7118288386ea5">dl::FactoryImp::SpriteInfo</a>, <a class="el" href="structdl_1_1_quad_param.html#a52ade7c855a3004c83bf3d86755e79d4">dl::QuadParam</a></li>
+<li>_anchor&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_element_data.html#a6985fe6cb6a85d96acb1141207a162b2">dl::Cpt::ElementData</a>, <a class="el" href="structdl_1_1_factory_imp_1_1_char_sprite.html#ab33733de95e663c415a2c546ed61fe94">dl::FactoryImp::CharSprite</a>, <a class="el" href="structdl_1_1_factory_imp_1_1_sheet_node.html#a5877035d8a199fc391a3c24256057926">dl::FactoryImp::SheetNode</a>, <a class="el" href="structdl_1_1_factory_imp_1_1_sprite_info.html#aa10f8fba5e3cbde198f1f1fe7d2cc23e">dl::FactoryImp::SpriteInfo</a>, <a class="el" href="structdl_1_1_quad_param.html#a52ade7c855a3004c83bf3d86755e79d4">dl::QuadParam</a></li>
+<li>_areaPickup&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_drag.html#ae521f9385b39bd86e93a5dffda70823a">dl::Cpt::Drag</a></li>
+<li>_areaRange&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_drag.html#a4622d49ec6f2fcfc9ce56a7772ea535c">dl::Cpt::Drag</a></li>
 <li>_arrVB&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_v_k_gfx.html#a7368a1b139defabf28cd633b73571f8f">dl::VK::VKGfx</a></li>
 <li>_ascent&#160;:&#160;<a class="el" href="structdl_1_1_free_type_1_1_property.html#aec85c2c81bcb754569214c760d89d6b2">dl::FreeType::Property</a>, <a class="el" href="structdl_1_1_text_node.html#a387d7bf65ab05fa6eb79ee2ab235ee52">dl::TextNode</a></li>
 <li>_assetManager&#160;:&#160;<a class="el" href="structdl_1_1_android_data.html#a44ce3565f603855ccb018e558276cb91">dl::AndroidData</a></li>
 <li>_author&#160;:&#160;<a class="el" href="structdl_1_1_json_config_1_1_generate_param.html#ad9e8035e7e96d262663f1bbd4b2a074f">dl::JsonConfig::GenerateParam</a></li>
+<li>_bControlPanel&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_drag.html#a52cbeb7851cb166bda25eb330fbeef94">dl::Cpt::Drag</a></li>
 <li>_bCrc&#160;:&#160;<a class="el" href="structdl_1_1_tool_1_1_archiver_1_1_param.html#a5e413ffcee8c105719434ca1d968af8b">dl::Tool::Archiver::Param</a></li>
 <li>_bearingX&#160;:&#160;<a class="el" href="structdl_1_1_char_image.html#a23061223fa5700fe8cecdada8e996599">dl::CharImage</a></li>
 <li>_bearingY&#160;:&#160;<a class="el" href="structdl_1_1_char_image.html#ac7f9d75f8cb5da2d8c69dc0959d18ee0">dl::CharImage</a></li>
-<li>_beg&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_draw_call.html#a313f2960df1223b65d01cad92f4c64bf">dl::VK::DrawCall</a></li>
+<li>_beg&#160;:&#160;<a class="el" href="structdl_1_1_animation_info_1_1_node.html#ac3f07c8fa2a7694cfe574bc7fd253056">dl::AnimationInfo::Node</a>, <a class="el" href="structdl_1_1_v_k_1_1_draw_call.html#a313f2960df1223b65d01cad92f4c64bf">dl::VK::DrawCall</a></li>
+<li>_bEnable&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_drag.html#a883ed16513b2d4c1a769bb516fd8e7fa">dl::Cpt::Drag</a></li>
 <li>_bitPerSample&#160;:&#160;<a class="el" href="structdl_1_1_audio_loader_1_1_p_c_m.html#a03f7c4df5f5905fdcce69fc54eee545f">dl::AudioLoader::PCM</a></li>
+<li>_bMoveWasd&#160;:&#160;<a class="el" href="classdl_1_1_tool_1_1_controller2d.html#a3b53a62c749e56c5b80b52e9100efdf1">dl::Tool::Controller2d</a></li>
 <li>_bNeedUpdateMatrixLocal&#160;:&#160;<a class="el" href="structdl_1_1_model_node_1_1_runtime.html#a00b8fa6810b61a67a477f30948c1ff66">dl::ModelNode::Runtime</a></li>
 <li>_bNeedUpdateMatrixWorld&#160;:&#160;<a class="el" href="structdl_1_1_model_node_1_1_runtime.html#a800835ae5872a0d6d9960151b207612f">dl::ModelNode::Runtime</a></li>
 <li>_bool&#160;:&#160;<a class="el" href="classdl_1_1_value.html#aacaaded2ccb150478bfd797f6c704c5c">dl::Value</a></li>
@@ -100,10 +106,12 @@ $(function(){ initResizable(false); });
 <li>_bRenderAble&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_element_data.html#ac5547758ddf6a9fd0943abcd866ac7ff">dl::Cpt::ElementData</a></li>
 <li>_bRightAngle&#160;:&#160;<a class="el" href="structdl_1_1_factory_imp_1_1_sprite_info.html#a0fb3f7e2ab3c74d69108aa9882ab147c">dl::FactoryImp::SpriteInfo</a></li>
 <li>_bRunAble&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_element_data.html#a077e8074ea3ae63d0159f331ed1ff746">dl::Cpt::ElementData</a></li>
+<li>_bScaleWheel&#160;:&#160;<a class="el" href="classdl_1_1_tool_1_1_controller2d.html#a0c517f61f87969af9bd01b2d769f3046">dl::Tool::Controller2d</a></li>
+<li>_bScaleWithMouse&#160;:&#160;<a class="el" href="classdl_1_1_tool_1_1_controller2d.html#a53da6b2081beebc35fc31e04effc511d">dl::Tool::Controller2d</a></li>
 <li>_bSourceLocation&#160;:&#160;<a class="el" href="structdl_1_1_log_system_1_1_setting.html#aff3dc6301a2e4c94f6d58a9c506db585">dl::LogSystem::Setting</a></li>
 <li>_bStackTrace&#160;:&#160;<a class="el" href="structdl_1_1_log_system_1_1_setting.html#ad29f0f478f04a05225f4a07699281c6f">dl::LogSystem::Setting</a></li>
 <li>_bTimeStamp&#160;:&#160;<a class="el" href="structdl_1_1_log_system_1_1_setting.html#ad0d66a0f936c9735ce01e87efd6fa0bd">dl::LogSystem::Setting</a></li>
-<li>_buf&#160;:&#160;<a class="el" href="structdl_1_1_audio_loader_1_1_p_c_m.html#a6fb7c93f8c50d5084483b1345317e84e">dl::AudioLoader::PCM</a></li>
+<li>_buf&#160;:&#160;<a class="el" href="structdl_1_1_audio_loader_1_1_p_c_m.html#a6fb7c93f8c50d5084483b1345317e84e">dl::AudioLoader::PCM</a>, <a class="el" href="structdl_1_1_udp_message.html#a1667d2c1b7be685bb72e6018436ba502">dl::UdpMessage</a></li>
 <li>_bUpdateAble&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_element_data.html#acb9c81a6b669c3f99a695c51df973d7e">dl::Cpt::ElementData</a></li>
 <li>_canvas&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_draw_call.html#a98d32e5425c7129438042fc75182fc44">dl::VK::DrawCall</a></li>
 <li>_capabilities&#160;:&#160;<a class="el" href="structdl_1_1_swap_chain_support_details.html#a84c56804ef0f044e54ef63468c17f32b">dl::SwapChainSupportDetails</a></li>
@@ -114,13 +122,13 @@ $(function(){ initResizable(false); });
 <li>_cmd&#160;:&#160;<a class="el" href="structdl_1_1_process_1_1_exec_multi_data.html#a4c60fa96562b3bc7f2277739fe74d395">dl::Process::ExecMultiData</a></li>
 <li>_code&#160;:&#160;<a class="el" href="structdl_1_1_http_1_1_recv_data.html#a80b4aded7bc07cd1e1cd11fe95bc62c4">dl::Http::RecvData</a></li>
 <li>_col&#160;:&#160;<a class="el" href="classdl_1_1_matrix.html#a90a487acb7c0239f4bd33e7bb7c2cc51">dl::Matrix&lt; T, M, N &gt;</a></li>
-<li>_color&#160;:&#160;<a class="el" href="structdl_1_1_factory_imp_1_1_sprite_info.html#af89448a1a17bcbb3c2f0145685aa0fb6">dl::FactoryImp::SpriteInfo</a>, <a class="el" href="structdl_1_1_vertex2_d.html#add7da1e5e7eed84255864fa1b1ffd043">dl::Vertex2D</a>, <a class="el" href="structdl_1_1_vertex_bone.html#ad0969051a6f0515ca98b17b69e292273">dl::VertexBone</a>, <a class="el" href="structdl_1_1_vertex_gfx.html#ade6e2df604386644ae299cfd338a0f01">dl::VertexGfx</a>, <a class="el" href="structdl_1_1_v_k_1_1_push_constant_data.html#a124f27bbcb1418a784e334c20e0f1c99">dl::VK::PushConstantData</a></li>
+<li>_color&#160;:&#160;<a class="el" href="structdl_1_1_factory_imp_1_1_sheet_node.html#aa28d66c93114eef134b816c6da8523d2">dl::FactoryImp::SheetNode</a>, <a class="el" href="structdl_1_1_factory_imp_1_1_sprite_info.html#af89448a1a17bcbb3c2f0145685aa0fb6">dl::FactoryImp::SpriteInfo</a>, <a class="el" href="structdl_1_1_vertex2_d.html#add7da1e5e7eed84255864fa1b1ffd043">dl::Vertex2D</a>, <a class="el" href="structdl_1_1_vertex_bone.html#ad0969051a6f0515ca98b17b69e292273">dl::VertexBone</a>, <a class="el" href="structdl_1_1_vertex_gfx.html#ade6e2df604386644ae299cfd338a0f01">dl::VertexGfx</a>, <a class="el" href="structdl_1_1_v_k_1_1_push_constant_data.html#a124f27bbcb1418a784e334c20e0f1c99">dl::VK::PushConstantData</a></li>
 <li>_comment&#160;:&#160;<a class="el" href="structdl_1_1_code_writer_1_1_struct.html#ac2e6f947c46f95c3c817b5ceea81e9d3">dl::CodeWriter::Struct</a>, <a class="el" href="structdl_1_1_code_writer_1_1_variable.html#abc86e706a31c613202cf57ae31bb898f">dl::CodeWriter::Variable</a></li>
 <li>_compress&#160;:&#160;<a class="el" href="structdl_1_1_msg_head.html#addcd3aaf3c285d79d38b8106239aa4e3">dl::MsgHead</a></li>
 <li>_compressMode&#160;:&#160;<a class="el" href="structdl_1_1_tool_1_1_archiver_1_1_param.html#a25796a4e4ac2c5622e83e45255b789b8">dl::Tool::Archiver::Param</a></li>
 <li>_cond&#160;:&#160;<a class="el" href="structdl_1_1_script_control_else.html#ae4df1344f5dfa8ec972f67c1249fad98">dl::ScriptControlElse</a>, <a class="el" href="structdl_1_1_script_control_for.html#aedd80813eea3252afac7170757dd4bc0">dl::ScriptControlFor</a>, <a class="el" href="structdl_1_1_script_control_if.html#a63884618625ec2a77046ff22ccc218c9">dl::ScriptControlIf</a>, <a class="el" href="structdl_1_1_script_control_if_else.html#a29088a3ee9d07023ae05d5769874c137">dl::ScriptControlIfElse</a>, <a class="el" href="structdl_1_1_script_control_while.html#adb1fb2922502708f1466f9a8b41e827c">dl::ScriptControlWhile</a></li>
 <li>_coor&#160;:&#160;<a class="el" href="classdl_1_1_u_i_1_1_button.html#ace722e6b2fa08460b413eeaa284d2485">dl::UI::Button</a></li>
-<li>_count&#160;:&#160;<a class="el" href="structdl_1_1_gc_ref_info.html#a4f52291292c3196773e288600553412b">dl::GcRefInfo</a></li>
+<li>_count&#160;:&#160;<a class="el" href="structdl_1_1_animation_info.html#ae6b518de42909d73f11c5d7b306ac5ae">dl::AnimationInfo</a>, <a class="el" href="structdl_1_1_animation_info_1_1_node.html#aebe85bbdf071e4dbcbad30a8043fb19b">dl::AnimationInfo::Node</a>, <a class="el" href="structdl_1_1_gc_ref_info.html#a4f52291292c3196773e288600553412b">dl::GcRefInfo</a></li>
 <li>_countTriangle&#160;:&#160;<a class="el" href="structdl_1_1_model_triangle_range.html#a7b07822e87b360968939d5413741cd10">dl::ModelTriangleRange</a></li>
 <li>_coverage&#160;:&#160;<a class="el" href="structdl_1_1_free_type_1_1_span.html#a566e4c6ecad436de7c2cdf5026adba7b">dl::FreeType::Span</a></li>
 <li>_crc&#160;:&#160;<a class="el" href="structdl_1_1_tool_1_1_archiver_1_1_file_info.html#a796109e19dc769155daf6d7317c10c23">dl::Tool::Archiver::FileInfo</a></li>
@@ -137,6 +145,7 @@ $(function(){ initResizable(false); });
 <li>_descriptorSetLayout&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_v_k2_d.html#abe4d75b82e1023520b08238c6c6c2662">dl::VK::VK2D</a>, <a class="el" href="structdl_1_1_v_k_1_1_v_k_gfx.html#a76c967351d8491556ed85d793bc060b6">dl::VK::VKGfx</a></li>
 <li>_descriptorSets&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_v_k2_d.html#a0889ac7245a8e04f47501d9984f1f9fe">dl::VK::VK2D</a>, <a class="el" href="structdl_1_1_v_k_1_1_v_k_gfx.html#a624323c31bed6bca443ed8823d17c72f">dl::VK::VKGfx</a></li>
 <li>_diffuseAlbedo&#160;:&#160;<a class="el" href="structdl_1_1_material.html#a4eed2d3f6382108914a86c13a7c5c0ef">dl::Material</a></li>
+<li>_dir&#160;:&#160;<a class="el" href="structdl_1_1_animation_info.html#acb704de21f680b2a7455607502e7512b">dl::AnimationInfo</a>, <a class="el" href="structdl_1_1_animation_info_1_1_node.html#af495324688bd924bc9f654e2667d4b34">dl::AnimationInfo::Node</a></li>
 <li>_double&#160;:&#160;<a class="el" href="classdl_1_1_value.html#ac5aaba0e03c170340c6089e0a6ea8d62">dl::Value</a></li>
 <li>_dt&#160;:&#160;<a class="el" href="structdl_1_1_locator_1_1_s_l.html#a091ff1fe0c89d73ae31d997d1e9321a6">dl::Locator::SL</a></li>
 <li>_end&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_draw_call.html#a32d68f0f9cdc1077ca3e83815f5f5a58">dl::VK::DrawCall</a></li>
@@ -152,10 +161,13 @@ $(function(){ initResizable(false); });
 <li>_finalTrans&#160;:&#160;<a class="el" href="classdl_1_1_model_animation_instance.html#a5fc1c0947d36b1de2149fba1518b7f22">dl::ModelAnimationInstance</a></li>
 <li>_float&#160;:&#160;<a class="el" href="classdl_1_1_value.html#a9538ce06091dfe4962a9c803f5612c14">dl::Value</a></li>
 <li>_font&#160;:&#160;<a class="el" href="structdl_1_1_char_info.html#a777fb04d4e1403a65905ca1af51425ac">dl::CharInfo</a></li>
+<li>_format&#160;:&#160;<a class="el" href="structdl_1_1_animation_info.html#a0e7e3b4907a1122af7744e4a16db312e">dl::AnimationInfo</a></li>
 <li>_formats&#160;:&#160;<a class="el" href="structdl_1_1_swap_chain_support_details.html#a7924822399a8f7311f2684f89b3db162">dl::SwapChainSupportDetails</a></li>
 <li>_free&#160;:&#160;<a class="el" href="structdl_1_1_texture_pack_1_1_dynamic_1_1_line.html#a43881454870fdfe86e1ad1933461bf3d">dl::TexturePack::Dynamic&lt; DH &gt;::Line</a></li>
 <li>_freq&#160;:&#160;<a class="el" href="structdl_1_1_audio_loader_1_1_p_c_m.html#a83ef3d89b1656651590ca89388f3c7a2">dl::AudioLoader::PCM</a></li>
 <li>_fresnelR0&#160;:&#160;<a class="el" href="structdl_1_1_material.html#a5ec7a0f7a3ff8b42b8b28a5e2e58ded2">dl::Material</a></li>
+<li>_ftime&#160;:&#160;<a class="el" href="structdl_1_1_animation_info.html#a141ca630e19866da4c4b211841f78439">dl::AnimationInfo</a>, <a class="el" href="structdl_1_1_animation_info_1_1_node.html#ae437e94b02fdce21b3ad8df9057e0a79">dl::AnimationInfo::Node</a></li>
+<li>_fullScreenMode&#160;:&#160;<a class="el" href="structdl_1_1_param_window.html#a560f5fb5d003be36dbc28735f8958d9f">dl::ParamWindow</a></li>
 <li>_func&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_lang.html#af50f73a53b54a0cf95b37383dd9b9a32">dl::Cpt::Lang</a></li>
 <li>_funcUpdate&#160;:&#160;<a class="el" href="classdl_1_1_system.html#a6f53ee1ae8b058153198a83c451ab248">dl::System</a></li>
 <li>_graphicsFamily&#160;:&#160;<a class="el" href="structdl_1_1_queue_family_indices.html#ab081c6d891c1f0e22b429d8d8df6866b">dl::QueueFamilyIndices</a></li>
@@ -177,7 +189,7 @@ $(function(){ initResizable(false); });
 <li>_idTex&#160;:&#160;<a class="el" href="structdl_1_1_factory_imp_1_1_char_sprite_1_1_data.html#afe8a78f2fccb5e695ec2b0d6c729703a">dl::FactoryImp::CharSprite::Data</a></li>
 <li>_idTexDiffuse&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_primitive.html#a06361352a051427d4232f41af0cebd47">dl::VK::Primitive</a></li>
 <li>_idTexNormal&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_primitive.html#a65fd9a698f3ae1b062145d2b85ea4563">dl::VK::Primitive</a></li>
-<li>_idTrans&#160;:&#160;<a class="el" href="classdl_1_1_factory_imp.html#a2383433e2531f1790cc4b8c72234d511">dl::FactoryImp</a></li>
+<li>_idTrans&#160;:&#160;<a class="el" href="classdl_1_1_factory_imp.html#a2383433e2531f1790cc4b8c72234d511">dl::FactoryImp</a>, <a class="el" href="structdl_1_1_factory_imp_1_1_sprite_group.html#a2dd1ed081be3b1206cfd1a371569f80b">dl::FactoryImp::SpriteGroup</a></li>
 <li>_image&#160;:&#160;<a class="el" href="structdl_1_1_char_image.html#a3f388bb2bb1af8fa3da6fca9429d4190">dl::CharImage</a></li>
 <li>_imageOutline&#160;:&#160;<a class="el" href="structdl_1_1_char_image.html#aa6ed3390bb10a3fe63588766d5300883">dl::CharImage</a></li>
 <li>_index&#160;:&#160;<a class="el" href="structdl_1_1_factory_imp_1_1_sheet_node.html#af68937cb75937b321052bab9a49ec190">dl::FactoryImp::SheetNode</a>, <a class="el" href="structdl_1_1_model_node.html#a3a046a5d6207792adf3553fdf672974f">dl::ModelNode</a>, <a class="el" href="structdl_1_1_v_k_1_1_vertex_buffer.html#a537e3a049e0d36c7869b95839fe17250">dl::VK::VertexBuffer</a></li>
@@ -186,9 +198,12 @@ $(function(){ initResizable(false); });
 <li>_indexMaterial&#160;:&#160;<a class="el" href="structdl_1_1_model_object_sub.html#a9b70b0a0c7aec1a8725d173e9a82a3f7">dl::ModelObjectSub</a></li>
 <li>_indexVarSpace&#160;:&#160;<a class="el" href="structdl_1_1_script_var.html#a9a83f4a9d057368847f3b4fa1d5ad617">dl::ScriptVar</a></li>
 <li>_int&#160;:&#160;<a class="el" href="classdl_1_1_value.html#ab73833a1162f13af00a4e93a7d6a708b">dl::Value</a></li>
+<li>_ip&#160;:&#160;<a class="el" href="structdl_1_1_udp_message.html#a801797e91b9237d8cac72d495d15f25c">dl::UdpMessage</a></li>
 <li>_isCantFirstPunct&#160;:&#160;<a class="el" href="structdl_1_1_text_1_1_layout.html#a1df370b420541eefc56b3e595bc3019e">dl::Text::Layout</a></li>
 <li>_isWordInSingleLine&#160;:&#160;<a class="el" href="structdl_1_1_text_1_1_layout.html#a5ac67c686fff69cab731ce7b67611ecb">dl::Text::Layout</a></li>
 <li>_joint0&#160;:&#160;<a class="el" href="structdl_1_1_vertex_bone.html#a356692d15fcff3c1b0e46aa23c406c7e">dl::VertexBone</a></li>
+<li>_key&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_drag.html#a1c526972daedbea02982f13c0aa45137">dl::Cpt::Drag</a></li>
+<li>_keyDrag&#160;:&#160;<a class="el" href="classdl_1_1_tool_1_1_controller2d.html#a8206b12a8ca1426dd470034bd1b3c42f">dl::Tool::Controller2d</a></li>
 <li>_layout&#160;:&#160;<a class="el" href="structdl_1_1_locator_1_1_s_l.html#a9c2569c4e22debff6bf07f392494cf3a">dl::Locator::SL</a></li>
 <li>_length&#160;:&#160;<a class="el" href="structdl_1_1_value_type_info.html#a5855985ba7c5f1f1ecda2b1bb5fd01a0">dl::ValueTypeInfo</a></li>
 <li>_letter&#160;:&#160;<a class="el" href="classdl_1_1_u_i_1_1_edit_box_1_1_filter.html#a991fa765ef224a002fa662161a2803bd">dl::UI::EditBox::Filter</a></li>
@@ -197,13 +212,15 @@ $(function(){ initResizable(false); });
 <li>_lineH&#160;:&#160;<a class="el" href="structdl_1_1_text_node.html#a0e8c0867914e35235673bdc2a07cbce7">dl::TextNode</a></li>
 <li>_lineNumber&#160;:&#160;<a class="el" href="structdl_1_1_script_expr.html#aaed3d2037e02742090ce92af04372c3c">dl::ScriptExpr</a></li>
 <li>_lineSpacing&#160;:&#160;<a class="el" href="structdl_1_1_text_1_1_layout.html#a59dc653bddbed7720672720456507f62">dl::Text::Layout</a></li>
+<li>_list&#160;:&#160;<a class="el" href="structdl_1_1_list_multi_thread.html#ad6e3a9d3a71e81885347750ae928f5c3">dl::ListMultiThread&lt; T &gt;</a></li>
 <li>_listSpr&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_draw_call_list.html#aa6b861d679cf30f33f1d103e243eb68c">dl::VK::DrawCallList</a></li>
+<li>_listTemp&#160;:&#160;<a class="el" href="structdl_1_1_list_multi_thread.html#a0892335c2e59cd10fdbb8f2ffeb6f9df">dl::ListMultiThread&lt; T &gt;</a></li>
 <li>_log&#160;:&#160;<a class="el" href="structdl_1_1_process_1_1_result.html#a44d0f2be8a64b0f42b90eb524664ddf3">dl::Process::Result</a></li>
 <li>_logFunction&#160;:&#160;<a class="el" href="structdl_1_1_json_config_1_1_generate_param.html#a669b0a690eea1cc0d08b6b730a85ff65">dl::JsonConfig::GenerateParam</a></li>
 <li>_lt&#160;:&#160;<a class="el" href="structdl_1_1_factory_imp_1_1_sheet_node_target.html#ae4e55952a5e3db270006e26338d40b27">dl::FactoryImp::SheetNodeTarget</a></li>
 <li>_magic&#160;:&#160;<a class="el" href="structdl_1_1_msg_head.html#abdea96ff5b0fa3f9aea63211da32dd6e">dl::MsgHead</a></li>
 <li>_mapName2Model&#160;:&#160;<a class="el" href="classdl_1_1_factory_imp.html#abad68fc17922f174b881a9de2ea8e620">dl::FactoryImp</a></li>
-<li>_mapName2SpriteID&#160;:&#160;<a class="el" href="classdl_1_1_factory_imp.html#a3390cd5715111524f38b31caffbd5939">dl::FactoryImp</a></li>
+<li>_mapName2SpriteID&#160;:&#160;<a class="el" href="structdl_1_1_factory_imp_1_1_sprite_group.html#a398ecb0e9d804c2bcee1b424591067e2">dl::FactoryImp::SpriteGroup</a></li>
 <li>_mat&#160;:&#160;<a class="el" href="structdl_1_1_model_mesh_1_1_runtime.html#ae4551362fda8e512dced2b013f79b41f">dl::ModelMesh::Runtime</a>, <a class="el" href="structdl_1_1_model_node_transform.html#a61e3fe996c435c37aafc8af4f1d15bc8">dl::ModelNodeTransform</a></li>
 <li>_mat2D&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_v_k2_d.html#ad67a262dc19c721746d7a54392628186">dl::VK::VK2D</a></li>
 <li>_material&#160;:&#160;<a class="el" href="structdl_1_1_model_object_material.html#a8dff24cad171791db0c43c57fd6a1a2c">dl::ModelObjectMaterial</a></li>
@@ -218,7 +235,10 @@ $(function(){ initResizable(false); });
 <li>_model&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_push_constant_data.html#ab281992103fa9be016e4fc81d4fe5519">dl::VK::PushConstantData</a>, <a class="el" href="structdl_1_1_v_k_1_1_v_k2_d_1_1_c_b_o.html#ab2dbb027a5c366b4fb45b007dc62fd2e">dl::VK::VK2D::CBO</a></li>
 <li>_modelCache&#160;:&#160;<a class="el" href="classdl_1_1_factory_imp.html#a24884ab41ba329e87e8635d60f25acb5">dl::FactoryImp</a></li>
 <li>_monitor&#160;:&#160;<a class="el" href="structdl_1_1_device_info.html#a74fec8e0d9d9b8413b921bf722e6ef85">dl::DeviceInfo</a></li>
+<li>_moveSpeed&#160;:&#160;<a class="el" href="classdl_1_1_tool_1_1_controller2d.html#aba0d32684407226e2615f64c7d8b1970">dl::Tool::Controller2d</a></li>
+<li>_moveSpeedShift&#160;:&#160;<a class="el" href="classdl_1_1_tool_1_1_controller2d.html#aa271ba815888b98b542207c22f6199b7">dl::Tool::Controller2d</a></li>
 <li>_msg&#160;:&#160;<a class="el" href="structdl_1_1_http_1_1_recv_data.html#aaa2b8f741233c1dd11414638b3e51fe8">dl::Http::RecvData</a></li>
+<li>_mutex&#160;:&#160;<a class="el" href="structdl_1_1_list_multi_thread.html#a71192464fa1672fe6fe6d031bb43c0c4">dl::ListMultiThread&lt; T &gt;</a></li>
 <li>_name&#160;:&#160;<a class="el" href="structdl_1_1_code_writer_1_1_struct.html#ae266f301779a56f18b6734a5c7234ac8">dl::CodeWriter::Struct</a>, <a class="el" href="structdl_1_1_code_writer_1_1_variable.html#a8f9a961128c36845f7883e2752b83551">dl::CodeWriter::Variable</a>, <a class="el" href="structdl_1_1_device_info.html#a5b703c2c25d715ebacd21760c5ad608d">dl::DeviceInfo</a>, <a class="el" href="structdl_1_1_json_config_1_1_node.html#ab2a98a4480dd01ef43c84267a64f17c4">dl::JsonConfig::Node</a>, <a class="el" href="structdl_1_1_model_animation.html#a89b3e9c1572202d8dff893abca08fd72">dl::ModelAnimation</a></li>
 <li>_namePC&#160;:&#160;<a class="el" href="structdl_1_1_device_info.html#af62184736b9701c8d2f8f30652dd0816">dl::DeviceInfo</a></li>
 <li>_normal&#160;:&#160;<a class="el" href="structdl_1_1_vertex.html#a3e3a155631d1429746de9eb7783c6fe5">dl::Vertex</a>, <a class="el" href="structdl_1_1_vertex_bone.html#a79f94f226107fa1931b217d11501e4d9">dl::VertexBone</a></li>
@@ -249,7 +269,10 @@ $(function(){ initResizable(false); });
 <li>_pathTexNormal&#160;:&#160;<a class="el" href="structdl_1_1_model_object_material.html#addc5cd1116f9d0d2182a13fcfa45529e">dl::ModelObjectMaterial</a></li>
 <li>_pipelineLayout&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_v_k2_d.html#afe5e16f2d2ef6b78fdde33723f643f7d">dl::VK::VK2D</a>, <a class="el" href="structdl_1_1_v_k_1_1_v_k_gfx.html#a4249dab74cc31367a679b96cf87a7727">dl::VK::VKGfx</a></li>
 <li>_pointer&#160;:&#160;<a class="el" href="classdl_1_1_value.html#a7fa0ce80f23233e3ebab602a2230055d">dl::Value</a></li>
-<li>_pos&#160;:&#160;<a class="el" href="structdl_1_1_vertex2_d.html#a508191749d4b81d6b7bd01ce314ca065">dl::Vertex2D</a>, <a class="el" href="structdl_1_1_vertex.html#a47b3f24eb95fb9c3d490b94ab9e7387a">dl::Vertex</a>, <a class="el" href="structdl_1_1_vertex_bone.html#a29b0be2bf0e36a330ea6f2785baaa0f0">dl::VertexBone</a>, <a class="el" href="structdl_1_1_vertex_gfx.html#a4d10919323e853b4a679ca0ea9d14ba3">dl::VertexGfx</a></li>
+<li>_port&#160;:&#160;<a class="el" href="structdl_1_1_udp_message.html#aa771dc19c8aff5e01405fa3fc2763dcd">dl::UdpMessage</a></li>
+<li>_pos&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_element_data.html#aa6ea97a6d007a34b970d6c74ccea2201">dl::Cpt::ElementData</a>, <a class="el" href="structdl_1_1_vertex2_d.html#a508191749d4b81d6b7bd01ce314ca065">dl::Vertex2D</a>, <a class="el" href="structdl_1_1_vertex.html#a47b3f24eb95fb9c3d490b94ab9e7387a">dl::Vertex</a>, <a class="el" href="structdl_1_1_vertex_bone.html#a29b0be2bf0e36a330ea6f2785baaa0f0">dl::VertexBone</a>, <a class="el" href="structdl_1_1_vertex_gfx.html#a4d10919323e853b4a679ca0ea9d14ba3">dl::VertexGfx</a></li>
+<li>_posMove&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_drag.html#a64259a870957644757600744134a1725">dl::Cpt::Drag</a></li>
+<li>_posOld&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_drag.html#a206105fae2d94a7aff108b7ef99174ec">dl::Cpt::Drag</a></li>
 <li>_presentFamily&#160;:&#160;<a class="el" href="structdl_1_1_queue_family_indices.html#af23f01a34e48fe0bfbe50907c10e6a42">dl::QueueFamilyIndices</a></li>
 <li>_presentModes&#160;:&#160;<a class="el" href="structdl_1_1_swap_chain_support_details.html#a4604df0c3d1614d77c177664cafe8824">dl::SwapChainSupportDetails</a></li>
 <li>_projectName&#160;:&#160;<a class="el" href="structdl_1_1_engine_1_1_param.html#a71b2c2781fd77fcd4578da7d98d8cee7">dl::Engine::Param</a></li>
@@ -266,6 +289,8 @@ $(function(){ initResizable(false); });
 <li>_rt&#160;:&#160;<a class="el" href="structdl_1_1_model_data.html#a543639908be96856837fac5bbd7e9344">dl::ModelData</a>, <a class="el" href="structdl_1_1_model_mesh.html#aed321b1bf979499fc4b78ce056513fba">dl::ModelMesh</a>, <a class="el" href="structdl_1_1_model_node.html#ab9a103838ebd6094d26e1a4a10fecc22">dl::ModelNode</a></li>
 <li>_s&#160;:&#160;<a class="el" href="structdl_1_1_model_node_transform.html#ab358a8063c33c06f1cea24ae7c3c320a">dl::ModelNodeTransform</a></li>
 <li>_sampler&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_draw_call.html#afc985b241d45afbe57b0eda1a8694e6e">dl::VK::DrawCall</a></li>
+<li>_scaleRange&#160;:&#160;<a class="el" href="classdl_1_1_tool_1_1_controller2d.html#ab588f10ead6dbc11967893a39828fb2c">dl::Tool::Controller2d</a></li>
+<li>_scaleSpeed&#160;:&#160;<a class="el" href="classdl_1_1_tool_1_1_controller2d.html#a8ad84648bb34867635f1c278d5921516">dl::Tool::Controller2d</a></li>
 <li>_scaleX&#160;:&#160;<a class="el" href="structdl_1_1_quad_param.html#aab1ebb9c7e6a73f95d216cdfe8c2203f">dl::QuadParam</a></li>
 <li>_scaleY&#160;:&#160;<a class="el" href="structdl_1_1_quad_param.html#aef89359cf51db47534c40174a678727a">dl::QuadParam</a></li>
 <li>_scissorRect&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_draw_call.html#aad972f25d2993eb93c39277ca66528f4">dl::VK::DrawCall</a></li>
@@ -281,13 +306,16 @@ $(function(){ initResizable(false); });
 <li>_sizeFileListCompress&#160;:&#160;<a class="el" href="structdl_1_1_tool_1_1_archiver_1_1_head.html#a2b5d75430e7bb3f1d8a2d195c8cb21e0">dl::Tool::Archiver::Head</a></li>
 <li>_skin&#160;:&#160;<a class="el" href="structdl_1_1_model_node.html#a522935dbb43bf518f59c8d062bae74d4">dl::ModelNode</a></li>
 <li>_skinndeData&#160;:&#160;<a class="el" href="classdl_1_1_model_animation_instance.html#abaa94d733926dcb61cec6e05de12c839">dl::ModelAnimationInstance</a></li>
+<li>_skip&#160;:&#160;<a class="el" href="structdl_1_1_animation_info.html#a31c474731add51b7059be5f3519a4082">dl::AnimationInfo</a>, <a class="el" href="structdl_1_1_animation_info_1_1_node.html#a8a11355229b45727d4bf6dd46e649b07">dl::AnimationInfo::Node</a></li>
 <li>_space&#160;:&#160;<a class="el" href="classdl_1_1_u_i_1_1_edit_box_1_1_filter.html#acbff1ad026a243239b1408a33e80c136">dl::UI::EditBox::Filter</a></li>
-<li>_spr&#160;:&#160;<a class="el" href="structdl_1_1_text_node.html#a34f4af850b8388699925d35aa23ea1f8">dl::TextNode</a></li>
+<li>_spr&#160;:&#160;<a class="el" href="structdl_1_1_text_node.html#a34f4af850b8388699925d35aa23ea1f8">dl::TextNode</a>, <a class="el" href="structdl_1_1_u_i_1_1_menu_node_u_i.html#a738c181d7db9bba948fd7d03202326ac">dl::UI::MenuNodeUI</a></li>
 <li>_sprBg&#160;:&#160;<a class="el" href="structdl_1_1_text_node.html#a342ef8fabba7cdc5328ccc4e50c3a63e">dl::TextNode</a></li>
+<li>_sprGroup&#160;:&#160;<a class="el" href="classdl_1_1_factory_imp.html#a1a599ccff254c671f6d2adefa2a052a4">dl::FactoryImp</a></li>
 <li>_sprOutline&#160;:&#160;<a class="el" href="structdl_1_1_text_node.html#a7192526990003c79ac844fd5e9c16c60">dl::TextNode</a></li>
 <li>_sprShadow&#160;:&#160;<a class="el" href="structdl_1_1_text_node.html#a92588ab962db2308aac4cb6a05cd6bcc">dl::TextNode</a></li>
 <li>_src&#160;:&#160;<a class="el" href="structdl_1_1_tool_1_1_archiver_1_1_param.html#aee712f5ffe0d43d482ec1999e8a64f6c">dl::Tool::Archiver::Param</a></li>
 <li>_start&#160;:&#160;<a class="el" href="structdl_1_1_locator_1_1_s_l.html#a215ad5603b7022e1406e3268f310775a">dl::Locator::SL</a></li>
+<li>_state&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_drag.html#a978ef98882bfc4fb5b949d372e2c01eb">dl::Cpt::Drag</a></li>
 <li>_str&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_lang.html#a3659c646443ee5f5bd43710f554311db">dl::Cpt::Lang</a>, <a class="el" href="structdl_1_1_script_expr_token.html#a6a49d207cc608de338eba240879ca608">dl::ScriptExprToken</a>, <a class="el" href="structdl_1_1_script_token.html#a55cb0f0708c84f4a66348646d2db428d">dl::ScriptToken</a></li>
 <li>_string&#160;:&#160;<a class="el" href="classdl_1_1_value.html#a1ae6f5a7a6858165dc5a452f2471cd20">dl::Value</a></li>
 <li>_strRaw&#160;:&#160;<a class="el" href="structdl_1_1_script_expr.html#a5af1760783d4a1e2de7547094798d6df">dl::ScriptExpr</a></li>
@@ -309,7 +337,9 @@ $(function(){ initResizable(false); });
 <li>_trans&#160;:&#160;<a class="el" href="structdl_1_1_v_k_1_1_ubo_bone.html#a60b81de6243cc39e2ec54f793906decd">dl::VK::UboBone</a></li>
 <li>_trans2Parent&#160;:&#160;<a class="el" href="structdl_1_1_model_node_1_1_runtime.html#a624b545c21ec61a6ce82ea0f403f7779">dl::ModelNode::Runtime</a></li>
 <li>_transform&#160;:&#160;<a class="el" href="structdl_1_1_model_animation_key_frame.html#a8d444571be4631dc7c6a79794446d55f">dl::ModelAnimationKeyFrame</a></li>
-<li>_type&#160;:&#160;<a class="el" href="structdl_1_1_code_writer_1_1_variable.html#ab37cb32596a32cadfb54a29f58c490c0">dl::CodeWriter::Variable</a>, <a class="el" href="structdl_1_1_script_expr_token.html#a1473a58f1268f693324691515c722460">dl::ScriptExprToken</a>, <a class="el" href="structdl_1_1_script_segment.html#a83fd6f99ada6c94e13201f7ed33908e5">dl::ScriptSegment</a>, <a class="el" href="structdl_1_1_script_token.html#afbbb72117461007af0f5fc74294b22ed">dl::ScriptToken</a>, <a class="el" href="structdl_1_1_script_var.html#acd6e4a5e3dfb1143ef0d54b9552c2645">dl::ScriptVar</a>, <a class="el" href="structdl_1_1_svn_1_1_work.html#a406d062bbe3996cd4454f6ffa48f98ec">dl::Svn::Work</a>, <a class="el" href="structdl_1_1_tool_1_1_archiver_1_1_head.html#a6cdb8bce66ea0c2a282ea77ab1f59903">dl::Tool::Archiver::Head</a></li>
+<li>_txt&#160;:&#160;<a class="el" href="structdl_1_1_u_i_1_1_menu_node_u_i.html#aaa25b44e8d99eb0e3588aa09613c4343">dl::UI::MenuNodeUI</a></li>
+<li>_txtHotkey&#160;:&#160;<a class="el" href="structdl_1_1_u_i_1_1_menu_node_u_i.html#af18b5855296b110b4547c81ca9e502bd">dl::UI::MenuNodeUI</a></li>
+<li>_type&#160;:&#160;<a class="el" href="structdl_1_1_animation_info.html#a9213934d1d8875d48b4b5c526f187c80">dl::AnimationInfo</a>, <a class="el" href="structdl_1_1_code_writer_1_1_variable.html#ab37cb32596a32cadfb54a29f58c490c0">dl::CodeWriter::Variable</a>, <a class="el" href="structdl_1_1_script_expr_token.html#a1473a58f1268f693324691515c722460">dl::ScriptExprToken</a>, <a class="el" href="structdl_1_1_script_segment.html#a83fd6f99ada6c94e13201f7ed33908e5">dl::ScriptSegment</a>, <a class="el" href="structdl_1_1_script_token.html#afbbb72117461007af0f5fc74294b22ed">dl::ScriptToken</a>, <a class="el" href="structdl_1_1_script_var.html#acd6e4a5e3dfb1143ef0d54b9552c2645">dl::ScriptVar</a>, <a class="el" href="structdl_1_1_svn_1_1_work.html#a406d062bbe3996cd4454f6ffa48f98ec">dl::Svn::Work</a>, <a class="el" href="structdl_1_1_tool_1_1_archiver_1_1_head.html#a6cdb8bce66ea0c2a282ea77ab1f59903">dl::Tool::Archiver::Head</a></li>
 <li>_type0&#160;:&#160;<a class="el" href="structdl_1_1_value_type_info.html#a96f022baef3461f8fe83e438cb116fe8">dl::ValueTypeInfo</a></li>
 <li>_type1&#160;:&#160;<a class="el" href="structdl_1_1_value_type_info.html#a0a768475ae98c0c52e30d879ae9be15e">dl::ValueTypeInfo</a></li>
 <li>_typeVariable&#160;:&#160;<a class="el" href="structdl_1_1_code_writer_1_1_variable.html#af4ed51430233e2b04a4e020b7b8a8372">dl::CodeWriter::Variable</a></li>
@@ -359,6 +389,7 @@ $(function(){ initResizable(false); });
 <li>_xMax&#160;:&#160;<a class="el" href="structdl_1_1_free_type_1_1_char_rect.html#ad98b39e11e03dc0f1b18fe07918e3701">dl::FreeType::CharRect</a></li>
 <li>_xMin&#160;:&#160;<a class="el" href="structdl_1_1_free_type_1_1_char_rect.html#a9dc0b99ead6121b37e49df9ec487191b">dl::FreeType::CharRect</a></li>
 <li>_xy&#160;:&#160;<a class="el" href="structdl_1_1_text_node.html#a09e20a8893538b323d1a71b984c099dd">dl::TextNode</a></li>
+<li>_xyClick&#160;:&#160;<a class="el" href="classdl_1_1_cpt_1_1_drag.html#aff7ff2f8425e647bac2e19a2f3315143">dl::Cpt::Drag</a></li>
 <li>_y&#160;:&#160;<a class="el" href="structdl_1_1_free_type_1_1_span.html#a50576fec677bdf7d74434ae8cabb6820">dl::FreeType::Span</a>, <a class="el" href="structdl_1_1_texture_pack_1_1_dynamic_1_1_line.html#a2190994b09910d254697584f2d14f19f">dl::TexturePack::Dynamic&lt; DH &gt;::Line</a></li>
 <li>_yMax&#160;:&#160;<a class="el" href="structdl_1_1_free_type_1_1_char_rect.html#a78d3163cde7be1c842379102a19bf401">dl::FreeType::CharRect</a></li>
 <li>_yMin&#160;:&#160;<a class="el" href="structdl_1_1_free_type_1_1_char_rect.html#ad1b57a24f237fef757d80483defb854f">dl::FreeType::CharRect</a></li>

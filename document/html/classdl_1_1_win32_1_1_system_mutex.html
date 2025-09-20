@@ -64,27 +64,27 @@ $(function(){ initResizable(false); });
 </div><!--header-->
 <div class="contents">
 
-<p>防止多开  
+<p>多开限制，返回真表示可以启动  
  <a href="#details">更多...</a></p>
 
 <p><code>#include &lt;<a class="el" href="dl__windows_8h_source.html">dl_windows.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a196c26abcb805b519b7e3623659e1e59" id="r_a196c26abcb805b519b7e3623659e1e59"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a196c26abcb805b519b7e3623659e1e59">SystemMutex</a> (std::string_view name)</td></tr>
-<tr class="separator:a196c26abcb805b519b7e3623659e1e59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1cd83ed4014f6b0b6343906d7668cfd0" id="r_a1cd83ed4014f6b0b6343906d7668cfd0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1cd83ed4014f6b0b6343906d7668cfd0">SystemMutex</a> (std::string_view name, size_t count)</td></tr>
+<tr class="separator:a1cd83ed4014f6b0b6343906d7668cfd0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae733ee642b5bf840f8b0420dcb16df99" id="r_ae733ee642b5bf840f8b0420dcb16df99"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae733ee642b5bf840f8b0420dcb16df99">~SystemMutex</a> ()</td></tr>
 <tr class="separator:ae733ee642b5bf840f8b0420dcb16df99"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af320634b816424d36bfcabac2936290b" id="r_af320634b816424d36bfcabac2936290b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af320634b816424d36bfcabac2936290b">operator bool</a> ()</td></tr>
 <tr class="separator:af320634b816424d36bfcabac2936290b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock"><p>防止多开 </p>
+<div class="textblock"><p>多开限制，返回真表示可以启动 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__windows_8h_source.html">dl_windows.h</a> 第 <a class="el" href="dl__windows_8h_source.html#l00023">23</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__windows_8h_source.html">dl_windows.h</a> 第 <a class="el" href="dl__windows_8h_source.html#l00025">25</a> 行定义.</p>
 </div><h2 class="groupheader">构造及析构函数说明</h2>
-<a id="a196c26abcb805b519b7e3623659e1e59" name="a196c26abcb805b519b7e3623659e1e59"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a196c26abcb805b519b7e3623659e1e59">&#9670;&#160;</a></span>SystemMutex()</h2>
+<a id="a1cd83ed4014f6b0b6343906d7668cfd0" name="a1cd83ed4014f6b0b6343906d7668cfd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1cd83ed4014f6b0b6343906d7668cfd0">&#9670;&#160;</a></span>SystemMutex()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -92,8 +92,12 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="memname">dl::Win32::SystemMutex::SystemMutex </td>
           <td>(</td>
-          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -141,7 +145,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__windows_8h_source.html">dl_windows.h</a> 第 <a class="el" href="dl__windows_8h_source.html#l00028">28</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__windows_8h_source.html">dl_windows.h</a> 第 <a class="el" href="dl__windows_8h_source.html#l00030">30</a> 行定义.</p>
 
 </div>
 </div>

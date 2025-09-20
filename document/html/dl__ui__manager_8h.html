@@ -68,7 +68,7 @@ $(function(){ initResizable(false); });
 
 <p>ui系统 管理器  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="dl__component_8h_source.html">misc/dl_component.h</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="dl__component__use_8h_source.html">misc/dl_component_use.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__type__def_8h_source.html">base/dl_type_def.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__locator_8h_source.html">misc/dl_locator.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__tree_8h_source.html">base/dl_tree.h</a>&quot;</code><br />
@@ -85,12 +85,14 @@ $(function(){ initResizable(false); });
 <code>#include &quot;<a class="el" href="dl__ui__list__box_8h_source.html">ui/dl_ui_list_box.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__ui__edit__box_8h_source.html">ui/dl_ui_edit_box.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__ui__tree_8h_source.html">ui/dl_ui_tree.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="dl__ui__menu_8h_source.html">ui/dl_ui_menu.h</a>&quot;</code><br />
 </div>
 <p><a href="dl__ui__manager_8h_source.html">浏览该文件的源代码.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_manager.html">dl::UI::Manager</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">UI系统管理器  <a href="classdl_1_1_u_i_1_1_manager.html#details">更多...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
@@ -98,6 +100,7 @@ $(function(){ initResizable(false); });
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html">dl</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_u_i.html">dl::UI</a></td></tr>
+<tr class="memdesc:namespacedl_1_1_u_i"><td class="mdescLeft">&#160;</td><td class="mdescRight">UI系统 <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
@@ -125,7 +128,9 @@ $(function(){ initResizable(false); });
 <dl class="section date"><dt>日期</dt><dd>23-08-31</dd></dl>
 <dl class="section note"><dt>注解</dt><dd>设计原则 1、任何控件，用户可以单独使用 2、状态变化为瞬间，动画效果为渐变 3、Manager拥有Panel树、Panel拥有Element列表 </dd>
 <dd>
-Z_DEFAULT_UI 作为UI的Panel、元素的默认order 单个控件均为左上角为锚点 </dd></dl>
+Z_DEFAULT_UI 作为UI的Panel、元素的默认order 单个控件均为左上角为锚点 </dd>
+<dd>
+ui也使用浮点数为坐标 </dd></dl>
 
 <p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 中定义.</p>
 </div></div><!-- contents -->

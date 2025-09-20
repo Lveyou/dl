@@ -66,6 +66,9 @@ $(function(){ initResizable(false); });
 </div><!--header-->
 <div class="contents">
 
+<p>音频文件解析器  
+ <a href="#details">更多...</a></p>
+
 <p><code>#include &lt;<a class="el" href="dl__audio__loader_8h_source.html">dl_audio_loader.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
@@ -88,9 +91,12 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:a2f7617a617a88265adf915e9ab5edc5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2a056654e708f648099473a6fe5d5567" id="r_a2a056654e708f648099473a6fe5d5567"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a056654e708f648099473a6fe5d5567">ReadMp3</a> (std::string_view path_name, <a class="el" href="structdl_1_1_audio_loader_1_1_p_c_m.html">PCM</a> &amp;pcm)</td></tr>
 <tr class="separator:a2a056654e708f648099473a6fe5d5567"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5ad37eaf7b1efb3ff4cf6224c790ffa" id="r_ab5ad37eaf7b1efb3ff4cf6224c790ffa"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5ad37eaf7b1efb3ff4cf6224c790ffa">WriteOgg</a> (std::string_view path_name, const <a class="el" href="structdl_1_1_audio_loader_1_1_p_c_m.html">PCM</a> &amp;pcm)</td></tr>
+<tr class="separator:ab5ad37eaf7b1efb3ff4cf6224c790ffa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock">
+<div class="textblock"><p>音频文件解析器 </p>
+
 <p class="definition">在文件 <a class="el" href="dl__audio__loader_8h_source.html">dl_audio_loader.h</a> 第 <a class="el" href="dl__audio__loader_8h_source.html#l00021">21</a> 行定义.</p>
 </div><h2 class="groupheader">构造及析构函数说明</h2>
 <a id="a6d164cbafe04d5fafdef00d88ecabe49" name="a6d164cbafe04d5fafdef00d88ecabe49"></a>
@@ -216,6 +222,35 @@ Public 成员函数</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="structdl_1_1_audio_loader_1_1_p_c_m.html">PCM</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>pcm</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab5ad37eaf7b1efb3ff4cf6224c790ffa" name="ab5ad37eaf7b1efb3ff4cf6224c790ffa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5ad37eaf7b1efb3ff4cf6224c790ffa">&#9670;&#160;</a></span>WriteOgg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool dl::AudioLoader::WriteOgg </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>path_name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structdl_1_1_audio_loader_1_1_p_c_m.html">PCM</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>pcm</em></span>&#160;)</td>
         </tr>
       </table>
   </td>

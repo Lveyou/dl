@@ -65,6 +65,9 @@ $(function(){ initResizable(false); });
 </div><!--header-->
 <div class="contents">
 
+<p>UI系统管理器  
+ <a href="#details">更多...</a></p>
+
 <p><code>#include &lt;<a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -76,6 +79,8 @@ Public 类型</h2></td></tr>
 , <a class="el" href="#a5fd6425776ce901db2ccbf3d8b2a2505ac1fabfea54ec6011e694f211f3ffebf3">LONG</a>
 , <br />
 &#160;&#160;<a class="el" href="#a5fd6425776ce901db2ccbf3d8b2a2505a7286293c9125ac7d7bace94c190bc16d">CLOSE</a>
+, <a class="el" href="#a5fd6425776ce901db2ccbf3d8b2a2505a4239f063a3d4fb9d38a0182be6e39e76">SWITCH</a>
+, <a class="el" href="#a5fd6425776ce901db2ccbf3d8b2a2505ae657cce1913c857166b0475f18668ef5">BOX</a>
 <br />
  }</td></tr>
 <tr class="separator:a5fd6425776ce901db2ccbf3d8b2a2505"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -135,6 +140,8 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:a4c796f611dbcff6027d12749f3fbf943"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af8c72a9e1800b0592ceac2df79cded1f" id="r_af8c72a9e1800b0592ceac2df79cded1f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_u_i_1_1_tree.html">Tree</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8c72a9e1800b0592ceac2df79cded1f">CreateTreeDefault</a> ()</td></tr>
 <tr class="separator:af8c72a9e1800b0592ceac2df79cded1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a84da743082dfb54c8d190f3fdc502368" id="r_a84da743082dfb54c8d190f3fdc502368"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_u_i_1_1_menu.html">Menu</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a84da743082dfb54c8d190f3fdc502368">CreateMenuDefault</a> ()</td></tr>
+<tr class="separator:a84da743082dfb54c8d190f3fdc502368"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac6fd6c9ee15948f49c4a3b644de48136" id="r_ac6fd6c9ee15948f49c4a3b644de48136"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6fd6c9ee15948f49c4a3b644de48136">Register</a> (std::string_view json_path)</td></tr>
 <tr class="memdesc:ac6fd6c9ee15948f49c4a3b644de48136"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册一个东西  <br /></td></tr>
 <tr class="separator:ac6fd6c9ee15948f49c4a3b644de48136"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -144,9 +151,6 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a5da1ee7505a4eb48d77a87ae5d194fa6" id="r_a5da1ee7505a4eb48d77a87ae5d194fa6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5da1ee7505a4eb48d77a87ae5d194fa6">RegisterAll</a> (std::string_view path)</td></tr>
 <tr class="memdesc:a5da1ee7505a4eb48d77a87ae5d194fa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册多个，传入目录。会调用RegisterEnd  <br /></td></tr>
 <tr class="separator:a5da1ee7505a4eb48d77a87ae5d194fa6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a215de2dacceaf501a5e1931867e74bab" id="r_a215de2dacceaf501a5e1931867e74bab"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a215de2dacceaf501a5e1931867e74bab">SetOrderPickup</a> (float order)</td></tr>
-<tr class="memdesc:a215de2dacceaf501a5e1931867e74bab"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置拾取ui的当前order  <br /></td></tr>
-<tr class="separator:a215de2dacceaf501a5e1931867e74bab"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a70fcfadb08f069f9b114a3b52e85ccec" id="r_a70fcfadb08f069f9b114a3b52e85ccec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70fcfadb08f069f9b114a3b52e85ccec">SetScale</a> (float s)</td></tr>
 <tr class="memdesc:a70fcfadb08f069f9b114a3b52e85ccec"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置ui缩放  <br /></td></tr>
 <tr class="separator:a70fcfadb08f069f9b114a3b52e85ccec"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -156,8 +160,6 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:af5afbaffd18ad24726b0ee20ddab6068" id="r_af5afbaffd18ad24726b0ee20ddab6068"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5afbaffd18ad24726b0ee20ddab6068">GetScale</a> ()</td></tr>
 <tr class="memdesc:af5afbaffd18ad24726b0ee20ddab6068"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回ui缩放  <br /></td></tr>
 <tr class="separator:af5afbaffd18ad24726b0ee20ddab6068"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8595e9be3dbdd71d683386c93b956d72" id="r_a8595e9be3dbdd71d683386c93b956d72"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8595e9be3dbdd71d683386c93b956d72">GetOrderPickup</a> ()</td></tr>
-<tr class="separator:a8595e9be3dbdd71d683386c93b956d72"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a190744469f5f6cfae40bdf0c898d88ac" id="r_a190744469f5f6cfae40bdf0c898d88ac"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classdl_1_1_n_tree.html">NTree</a>&lt; <a class="el" href="classdl_1_1_u_i_1_1_panel.html">Panel</a> * &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a190744469f5f6cfae40bdf0c898d88ac">GetPanelAll</a> ()</td></tr>
 <tr class="separator:a190744469f5f6cfae40bdf0c898d88ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac1f2b98ccb997935f2b2b3062f1f6173" id="r_ac1f2b98ccb997935f2b2b3062f1f6173"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1f2b98ccb997935f2b2b3062f1f6173">RefreshLang</a> ()</td></tr>
@@ -176,6 +178,8 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:ad1cdc01e50de1f1ad93d121f2b1c8aa8" id="r_ad1cdc01e50de1f1ad93d121f2b1c8aa8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1cdc01e50de1f1ad93d121f2b1c8aa8">RenderDebug</a> ()</td></tr>
 <tr class="memdesc:ad1cdc01e50de1f1ad93d121f2b1c8aa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">绘制调试信息  <br /></td></tr>
 <tr class="separator:ad1cdc01e50de1f1ad93d121f2b1c8aa8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aacce67ed1b9505180900a2c2214e71dd" id="r_aacce67ed1b9505180900a2c2214e71dd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aacce67ed1b9505180900a2c2214e71dd">RenderDebugElementData</a> (<a class="el" href="classdl_1_1_coor.html">Coor</a> *coor, const <a class="el" href="classdl_1_1_cpt_1_1_element_data.html">Cpt::ElementData</a> &amp;elem_data)</td></tr>
+<tr class="separator:aacce67ed1b9505180900a2c2214e71dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9fc4bca368ccbeeebfe39d567fa37a5a" id="r_a9fc4bca368ccbeeebfe39d567fa37a5a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9fc4bca368ccbeeebfe39d567fa37a5a">~Manager</a> ()</td></tr>
 <tr class="separator:a9fc4bca368ccbeeebfe39d567fa37a5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a546c62fefc725bbea26ec828e5da36f2" id="r_a546c62fefc725bbea26ec828e5da36f2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a546c62fefc725bbea26ec828e5da36f2">_update_pre</a> ()</td></tr>
@@ -198,8 +202,9 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:a6314de9f2baf6bb6f7857ad82a555585"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock">
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00049">49</a> 行定义.</p>
+<div class="textblock"><p>UI系统管理器 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00053">53</a> 行定义.</p>
 </div><h2 class="groupheader">成员枚举类型说明</h2>
 <a id="a5fd6425776ce901db2ccbf3d8b2a2505" name="a5fd6425776ce901db2ccbf3d8b2a2505"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5fd6425776ce901db2ccbf3d8b2a2505">&#9670;&#160;</a></span>ButtonStyle</h2>
@@ -226,9 +231,11 @@ Public 成员函数</h2></td></tr>
 <tr><td class="fieldname"><a id="a5fd6425776ce901db2ccbf3d8b2a2505a71726adf0ff60cd03eaf3c515883eeb8" name="a5fd6425776ce901db2ccbf3d8b2a2505a71726adf0ff60cd03eaf3c515883eeb8"></a>LARGE&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a5fd6425776ce901db2ccbf3d8b2a2505ac1fabfea54ec6011e694f211f3ffebf3" name="a5fd6425776ce901db2ccbf3d8b2a2505ac1fabfea54ec6011e694f211f3ffebf3"></a>LONG&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a5fd6425776ce901db2ccbf3d8b2a2505a7286293c9125ac7d7bace94c190bc16d" name="a5fd6425776ce901db2ccbf3d8b2a2505a7286293c9125ac7d7bace94c190bc16d"></a>CLOSE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a5fd6425776ce901db2ccbf3d8b2a2505a4239f063a3d4fb9d38a0182be6e39e76" name="a5fd6425776ce901db2ccbf3d8b2a2505a4239f063a3d4fb9d38a0182be6e39e76"></a>SWITCH&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a5fd6425776ce901db2ccbf3d8b2a2505ae657cce1913c857166b0475f18668ef5" name="a5fd6425776ce901db2ccbf3d8b2a2505ae657cce1913c857166b0475f18668ef5"></a>BOX&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00161">161</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00166">166</a> 行定义.</p>
 
 </div>
 </div>
@@ -256,7 +263,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00052">52</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00056">56</a> 行定义.</p>
 
 </div>
 </div>
@@ -283,7 +290,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00277">277</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00280">280</a> 行定义.</p>
 
 </div>
 </div>
@@ -563,6 +570,23 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
+<a id="a84da743082dfb54c8d190f3fdc502368" name="a84da743082dfb54c8d190f3fdc502368"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84da743082dfb54c8d190f3fdc502368">&#9670;&#160;</a></span>CreateMenuDefault()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdl_1_1_u_i_1_1_menu.html">Menu</a> * dl::UI::Manager::CreateMenuDefault </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a02ae01b9ba572b3bea40ac6c5a7878cf" name="a02ae01b9ba572b3bea40ac6c5a7878cf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a02ae01b9ba572b3bea40ac6c5a7878cf">&#9670;&#160;</a></span>CreateMsgBox()</h2>
 
@@ -622,7 +646,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00083">83</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00087">87</a> 行定义.</p>
 
 </div>
 </div>
@@ -658,7 +682,7 @@ Public 成员函数</h2></td></tr>
 </dl>
 <dl class="section note"><dt>注解</dt><dd>自己order会小于父order </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00072">72</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00076">76</a> 行定义.</p>
 
 </div>
 </div>
@@ -769,7 +793,7 @@ Public 成员函数</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00091">91</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00095">95</a> 行定义.</p>
 
 </div>
 </div>
@@ -808,7 +832,7 @@ Public 成员函数</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00109">109</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00113">113</a> 行定义.</p>
 
 </div>
 </div>
@@ -835,34 +859,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00267">267</a> 行定义.</p>
-
-</div>
-</div>
-<a id="a8595e9be3dbdd71d683386c93b956d72" name="a8595e9be3dbdd71d683386c93b956d72"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8595e9be3dbdd71d683386c93b956d72">&#9670;&#160;</a></span>GetOrderPickup()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float dl::UI::Manager::GetOrderPickup </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00226">226</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00269">269</a> 行定义.</p>
 
 </div>
 </div>
@@ -889,7 +886,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00228">228</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00230">230</a> 行定义.</p>
 
 </div>
 </div>
@@ -916,7 +913,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00125">125</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00130">130</a> 行定义.</p>
 
 </div>
 </div>
@@ -945,7 +942,7 @@ Public 成员函数</h2></td></tr>
 
 <p>返回ui缩放 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00221">221</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00225">225</a> 行定义.</p>
 
 </div>
 </div>
@@ -974,7 +971,7 @@ Public 成员函数</h2></td></tr>
 
 <p>是否隐藏ui </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00262">262</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00264">264</a> 行定义.</p>
 
 </div>
 </div>
@@ -1001,7 +998,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00233">233</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00235">235</a> 行定义.</p>
 
 </div>
 </div>
@@ -1081,6 +1078,27 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
+<a id="aacce67ed1b9505180900a2c2214e71dd" name="aacce67ed1b9505180900a2c2214e71dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacce67ed1b9505180900a2c2214e71dd">&#9670;&#160;</a></span>RenderDebugElementData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::UI::Manager::RenderDebugElementData </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_coor.html">Coor</a> *</td>          <td class="paramname"><span class="paramname"><em>coor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_cpt_1_1_element_data.html">Cpt::ElementData</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>elem_data</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="acc34e284755274a2d2cbd18bb3c196c4" name="acc34e284755274a2d2cbd18bb3c196c4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acc34e284755274a2d2cbd18bb3c196c4">&#9670;&#160;</a></span>SetFocusEditBox()</h2>
 
@@ -1130,36 +1148,7 @@ Public 成员函数</h2></td></tr>
 <p>Components克隆 </p>
 <dl class="section note"><dt>注解</dt><dd>由于类型信息丢失，只能枚举克隆 设置是否隐藏ui </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00256">256</a> 行定义.</p>
-
-</div>
-</div>
-<a id="a215de2dacceaf501a5e1931867e74bab" name="a215de2dacceaf501a5e1931867e74bab"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a215de2dacceaf501a5e1931867e74bab">&#9670;&#160;</a></span>SetOrderPickup()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void dl::UI::Manager::SetOrderPickup </td>
-          <td>(</td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>order</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>设置拾取ui的当前order </p>
-
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00195">195</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00258">258</a> 行定义.</p>
 
 </div>
 </div>
@@ -1192,7 +1181,7 @@ Public 成员函数</h2></td></tr>
 
 <p>设置panel的父panel </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00120">120</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00124">124</a> 行定义.</p>
 
 </div>
 </div>
@@ -1221,7 +1210,7 @@ Public 成员函数</h2></td></tr>
 
 <p>设置ui缩放 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00199">199</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00203">203</a> 行定义.</p>
 
 </div>
 </div>
@@ -1251,7 +1240,7 @@ Public 成员函数</h2></td></tr>
 <p>设置ui标准大小，窗口缩放后，ui会自动缩放 </p>
 <dl class="section note"><dt>注解</dt><dd>必须创建窗口之后调用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00208">208</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__manager_8h_source.html">dl_ui_manager.h</a> 第 <a class="el" href="dl__ui__manager_8h_source.html#l00212">212</a> 行定义.</p>
 
 </div>
 </div>

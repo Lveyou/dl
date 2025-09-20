@@ -60,7 +60,6 @@ $(function(){ initResizable(false); });
   <div class="summary">
 <a href="#nested-classes">类</a> &#124;
 <a href="#namespaces">命名空间</a> &#124;
-<a href="#typedef-members">类型定义</a> &#124;
 <a href="#func-members">函数</a>  </div>
   <div class="headertitle"><div class="title">dl_component.h 文件参考</div></div>
 </div><!--header-->
@@ -86,19 +85,16 @@ $(function(){ initResizable(false); });
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">变量，注意模板参数 需要实例化后不重复  <a href="classdl_1_1_cpt_1_1_variable.html#details">更多...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_cpt_1_1_function.html">dl::Cpt::Function&lt; T, UID &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">由于this指针在构造完成之前无效，不能在初始化列表构造  <a href="classdl_1_1_cpt_1_1_function.html#details">更多...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_any_type.html">dl::AnyType</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">任意类型包装  <a href="classdl_1_1_any_type.html#details">更多...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_vector_any.html">dl::VectorAny</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">任意对象容器（组件）  <a href="classdl_1_1_vector_any.html#details">更多...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_components.html">dl::Components</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_cpt_1_1_lang.html">dl::Cpt::Lang</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">语言本地化  <a href="classdl_1_1_cpt_1_1_lang.html#details">更多...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_cpt_1_1_element_data.html">dl::Cpt::ElementData</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">元素通用属性（默认左上对齐，便于理解）  <a href="classdl_1_1_cpt_1_1_element_data.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件容器  <a href="classdl_1_1_components.html#details">更多...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
@@ -108,45 +104,6 @@ $(function(){ initResizable(false); });
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_cpt.html">dl::Cpt</a></td></tr>
 <tr class="memdesc:namespacedl_1_1_cpt"><td class="mdescLeft">&#160;</td><td class="mdescRight">子组件命名空间 <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
-类型定义</h2></td></tr>
-<tr class="memitem:a385889fe19e7343cf3627bef958e66a8" id="r_a385889fe19e7343cf3627bef958e66a8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_cpt.html#a385889fe19e7343cf3627bef958e66a8">dl::Cpt::IsPickup</a> = <a class="el" href="classdl_1_1_cpt_1_1_function.html">Function</a>&lt;std::function&lt;bool()&gt;, <a class="el" href="namespacedl.html#aabc8e5fdf22094f22c3ffdbbc77f9a95">str_uid</a>(&quot;IsPickup&quot;)&gt;</td></tr>
-<tr class="memdesc:a385889fe19e7343cf3627bef958e66a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">---------------------------&mdash;具体组件----------------------------------&mdash;  <br /></td></tr>
-<tr class="separator:a385889fe19e7343cf3627bef958e66a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1f86ffe6efd1f186acf94c5d1d2b61ed" id="r_a1f86ffe6efd1f186acf94c5d1d2b61ed"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_cpt.html#a1f86ffe6efd1f186acf94c5d1d2b61ed">dl::Cpt::IsSelect</a> = <a class="el" href="classdl_1_1_cpt_1_1_function.html">Function</a>&lt;std::function&lt;bool()&gt;, <a class="el" href="namespacedl.html#aabc8e5fdf22094f22c3ffdbbc77f9a95">str_uid</a>(&quot;IsSelect&quot;)&gt;</td></tr>
-<tr class="memdesc:a1f86ffe6efd1f186acf94c5d1d2b61ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">选择  <br /></td></tr>
-<tr class="separator:a1f86ffe6efd1f186acf94c5d1d2b61ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa1694eb40fb21da1bcd3ee5401ec372f" id="r_aa1694eb40fb21da1bcd3ee5401ec372f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_cpt.html#aa1694eb40fb21da1bcd3ee5401ec372f">dl::Cpt::IsClick</a> = <a class="el" href="classdl_1_1_cpt_1_1_function.html">Function</a>&lt;std::function&lt;bool()&gt;, <a class="el" href="namespacedl.html#aabc8e5fdf22094f22c3ffdbbc77f9a95">str_uid</a>(&quot;IsClick&quot;)&gt;</td></tr>
-<tr class="memdesc:aa1694eb40fb21da1bcd3ee5401ec372f"><td class="mdescLeft">&#160;</td><td class="mdescRight">点击  <br /></td></tr>
-<tr class="separator:aa1694eb40fb21da1bcd3ee5401ec372f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4ba31b67d90307e1f3a8338691f7f1ec" id="r_a4ba31b67d90307e1f3a8338691f7f1ec"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_cpt.html#a4ba31b67d90307e1f3a8338691f7f1ec">dl::Cpt::IsDown</a> = <a class="el" href="classdl_1_1_cpt_1_1_function.html">Function</a>&lt;std::function&lt;bool()&gt;, <a class="el" href="namespacedl.html#aabc8e5fdf22094f22c3ffdbbc77f9a95">str_uid</a>(&quot;IsDown&quot;)&gt;</td></tr>
-<tr class="memdesc:a4ba31b67d90307e1f3a8338691f7f1ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">按下状态  <br /></td></tr>
-<tr class="separator:a4ba31b67d90307e1f3a8338691f7f1ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2bbc8ca6a656c5b52f4b12a911e8ac3a" id="r_a2bbc8ca6a656c5b52f4b12a911e8ac3a"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_cpt.html#a2bbc8ca6a656c5b52f4b12a911e8ac3a">dl::Cpt::GetCoor</a> = <a class="el" href="classdl_1_1_cpt_1_1_function.html">Function</a>&lt;std::function&lt;<a class="el" href="classdl_1_1_coor.html">dl::Coor</a>* ()&gt;, <a class="el" href="namespacedl.html#aabc8e5fdf22094f22c3ffdbbc77f9a95">str_uid</a>(&quot;GetCoor&quot;)&gt;</td></tr>
-<tr class="memdesc:a2bbc8ca6a656c5b52f4b12a911e8ac3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回坐标系  <br /></td></tr>
-<tr class="separator:a2bbc8ca6a656c5b52f4b12a911e8ac3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a718fbd8daa021b7200cf3b093e56cdd8" id="r_a718fbd8daa021b7200cf3b093e56cdd8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_cpt.html#a718fbd8daa021b7200cf3b093e56cdd8">dl::Cpt::GetOrder</a> = <a class="el" href="classdl_1_1_cpt_1_1_function.html">Function</a>&lt;std::function&lt;float()&gt;, <a class="el" href="namespacedl.html#aabc8e5fdf22094f22c3ffdbbc77f9a95">str_uid</a>(&quot;GetOrder&quot;)&gt;</td></tr>
-<tr class="memdesc:a718fbd8daa021b7200cf3b093e56cdd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回order  <br /></td></tr>
-<tr class="separator:a718fbd8daa021b7200cf3b093e56cdd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa0af366426622f9445ac5470bbe2df85" id="r_aa0af366426622f9445ac5470bbe2df85"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_cpt.html#aa0af366426622f9445ac5470bbe2df85">dl::Cpt::Update</a> = <a class="el" href="classdl_1_1_cpt_1_1_function.html">Function</a>&lt;std::function&lt;void()&gt;, <a class="el" href="namespacedl.html#aabc8e5fdf22094f22c3ffdbbc77f9a95">str_uid</a>(&quot;Update&quot;)&gt;</td></tr>
-<tr class="memdesc:aa0af366426622f9445ac5470bbe2df85"><td class="mdescLeft">&#160;</td><td class="mdescRight">逻辑  <br /></td></tr>
-<tr class="separator:aa0af366426622f9445ac5470bbe2df85"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8fa80d3a1831ad4f61cbfa1e0bf43c3a" id="r_a8fa80d3a1831ad4f61cbfa1e0bf43c3a"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_cpt.html#a8fa80d3a1831ad4f61cbfa1e0bf43c3a">dl::Cpt::Render</a> = <a class="el" href="classdl_1_1_cpt_1_1_function.html">Function</a>&lt;std::function&lt;void()&gt;, <a class="el" href="namespacedl.html#aabc8e5fdf22094f22c3ffdbbc77f9a95">str_uid</a>(&quot;Render&quot;)&gt;</td></tr>
-<tr class="memdesc:a8fa80d3a1831ad4f61cbfa1e0bf43c3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">绘制  <br /></td></tr>
-<tr class="separator:a8fa80d3a1831ad4f61cbfa1e0bf43c3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2307704e02737d7b12bc37875d03d096" id="r_a2307704e02737d7b12bc37875d03d096"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_cpt.html#a2307704e02737d7b12bc37875d03d096">dl::Cpt::SetOrder</a> = <a class="el" href="classdl_1_1_cpt_1_1_function.html">Function</a>&lt;std::function&lt;void(float)&gt;, <a class="el" href="namespacedl.html#aabc8e5fdf22094f22c3ffdbbc77f9a95">str_uid</a>(&quot;SetOrder&quot;)&gt;</td></tr>
-<tr class="memdesc:a2307704e02737d7b12bc37875d03d096"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置order  <br /></td></tr>
-<tr class="separator:a2307704e02737d7b12bc37875d03d096"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a83b61b11a43392c9846903ff50b77c8a" id="r_a83b61b11a43392c9846903ff50b77c8a"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_cpt.html#a83b61b11a43392c9846903ff50b77c8a">dl::Cpt::SetSelect</a> = <a class="el" href="classdl_1_1_cpt_1_1_function.html">Function</a>&lt;std::function&lt;void(bool)&gt;, <a class="el" href="namespacedl.html#aabc8e5fdf22094f22c3ffdbbc77f9a95">str_uid</a>(&quot;SetSelect&quot;)&gt;</td></tr>
-<tr class="memdesc:a83b61b11a43392c9846903ff50b77c8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置是否选择  <br /></td></tr>
-<tr class="separator:a83b61b11a43392c9846903ff50b77c8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa09a11f78907f04bd5d83207a51e1e72" id="r_aa09a11f78907f04bd5d83207a51e1e72"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_cpt.html#aa09a11f78907f04bd5d83207a51e1e72">dl::Cpt::DeleteThis</a> = <a class="el" href="classdl_1_1_cpt_1_1_function.html">Function</a>&lt;std::function&lt;void()&gt;, <a class="el" href="namespacedl.html#aabc8e5fdf22094f22c3ffdbbc77f9a95">str_uid</a>(&quot;DeleteThis&quot;)&gt;</td></tr>
-<tr class="memdesc:aa09a11f78907f04bd5d83207a51e1e72"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除自身  <br /></td></tr>
-<tr class="separator:aa09a11f78907f04bd5d83207a51e1e72"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa8ed24cd393da94a3e956a4dea86dbc4" id="r_aa8ed24cd393da94a3e956a4dea86dbc4"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_cpt.html#aa8ed24cd393da94a3e956a4dea86dbc4">dl::Cpt::Clone</a> = <a class="el" href="classdl_1_1_cpt_1_1_function.html">Function</a>&lt;std::function&lt;<a class="el" href="classdl_1_1_components.html">Components</a>* ()&gt;, <a class="el" href="namespacedl.html#aabc8e5fdf22094f22c3ffdbbc77f9a95">str_uid</a>(&quot;Clone&quot;)&gt;</td></tr>
-<tr class="memdesc:aa8ed24cd393da94a3e956a4dea86dbc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">克隆  <br /></td></tr>
-<tr class="separator:aa8ed24cd393da94a3e956a4dea86dbc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>

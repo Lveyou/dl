@@ -80,9 +80,10 @@ $(function(){ initResizable(false); });
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdl_1_1_gc_ref_info.html">dl::GcRefInfo</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_g_c.html">dl::GC&lt; T &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">引用计数对象，通过dnd_gc宏创建  <a href="classdl_1_1_g_c.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">引用计数对象，通过get_gc函数创建  <a href="classdl_1_1_g_c.html#details">更多...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_pool_list.html">dl::PoolList&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">内存池数据  <a href="classdl_1_1_pool_list.html#details">更多...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_memory_pool.html">dl::MemoryPool</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">内存池  <a href="classdl_1_1_memory_pool.html#details">更多...</a><br /></td></tr>
@@ -102,8 +103,14 @@ $(function(){ initResizable(false); });
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 变量</h2></td></tr>
-<tr class="memitem:ad6bd092b3e266aa0935d7e5b16c6230e" id="r_ad6bd092b3e266aa0935d7e5b16c6230e"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6bd092b3e266aa0935d7e5b16c6230e">OUTPUT_DEBUG</a> = false</td></tr>
+<tr class="memitem:ad6bd092b3e266aa0935d7e5b16c6230e" id="r_ad6bd092b3e266aa0935d7e5b16c6230e"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6bd092b3e266aa0935d7e5b16c6230e">OUTPUT_DEBUG</a> = true</td></tr>
 <tr class="separator:ad6bd092b3e266aa0935d7e5b16c6230e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a020806b9ca69ce6d6d50205576feb741" id="r_a020806b9ca69ce6d6d50205576feb741"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a020806b9ca69ce6d6d50205576feb741">OUTPUT_ADD</a> = true</td></tr>
+<tr class="separator:a020806b9ca69ce6d6d50205576feb741"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5bc91b0e910898584fd4497c943359f" id="r_aa5bc91b0e910898584fd4497c943359f"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5bc91b0e910898584fd4497c943359f">OUTPUT_MOVE</a> = false</td></tr>
+<tr class="separator:aa5bc91b0e910898584fd4497c943359f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e264ff1dd19be77f7a3852965bad1c8" id="r_a1e264ff1dd19be77f7a3852965bad1c8"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e264ff1dd19be77f7a3852965bad1c8">OUTPUT_STACK</a> = false</td></tr>
+<tr class="separator:a1e264ff1dd19be77f7a3852965bad1c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock"><p>基于引用计数的内存池 </p>
@@ -120,6 +127,30 @@ gcText包含gcSprite，我们使PoolList&lt;gcText&gt;先释放即可 </dd></dl>
 
 <p class="definition">在文件 <a class="el" href="dl__memory__pool_8h_source.html">dl_memory_pool.h</a> 中定义.</p>
 </div><h2 class="groupheader">变量说明</h2>
+<a id="a020806b9ca69ce6d6d50205576feb741" name="a020806b9ca69ce6d6d50205576feb741"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a020806b9ca69ce6d6d50205576feb741">&#9670;&#160;</a></span>OUTPUT_ADD</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool OUTPUT_ADD = true</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__memory__pool_8h_source.html">dl_memory_pool.h</a> 第 <a class="el" href="dl__memory__pool_8h_source.html#l00030">30</a> 行定义.</p>
+
+</div>
+</div>
 <a id="ad6bd092b3e266aa0935d7e5b16c6230e" name="ad6bd092b3e266aa0935d7e5b16c6230e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad6bd092b3e266aa0935d7e5b16c6230e">&#9670;&#160;</a></span>OUTPUT_DEBUG</h2>
 
@@ -130,7 +161,7 @@ gcText包含gcSprite，我们使PoolList&lt;gcText&gt;先释放即可 </dd></dl>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool OUTPUT_DEBUG = false</td>
+          <td class="memname">bool OUTPUT_DEBUG = true</td>
         </tr>
       </table>
   </td>
@@ -140,7 +171,55 @@ gcText包含gcSprite，我们使PoolList&lt;gcText&gt;先释放即可 </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__memory__pool_8h_source.html">dl_memory_pool.h</a> 第 <a class="el" href="dl__memory__pool_8h_source.html#l00023">23</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__memory__pool_8h_source.html">dl_memory_pool.h</a> 第 <a class="el" href="dl__memory__pool_8h_source.html#l00029">29</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aa5bc91b0e910898584fd4497c943359f" name="aa5bc91b0e910898584fd4497c943359f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5bc91b0e910898584fd4497c943359f">&#9670;&#160;</a></span>OUTPUT_MOVE</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool OUTPUT_MOVE = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__memory__pool_8h_source.html">dl_memory_pool.h</a> 第 <a class="el" href="dl__memory__pool_8h_source.html#l00031">31</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a1e264ff1dd19be77f7a3852965bad1c8" name="a1e264ff1dd19be77f7a3852965bad1c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e264ff1dd19be77f7a3852965bad1c8">&#9670;&#160;</a></span>OUTPUT_STACK</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool OUTPUT_STACK = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__memory__pool_8h_source.html">dl_memory_pool.h</a> 第 <a class="el" href="dl__memory__pool_8h_source.html#l00032">32</a> 行定义.</p>
 
 </div>
 </div>

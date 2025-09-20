@@ -67,6 +67,9 @@ $(function(){ initResizable(false); });
 </div><!--header-->
 <div class="contents">
 
+<p>时间  
+ <a href="#details">更多...</a></p>
+
 <p><code>#include &lt;<a class="el" href="dl__time_8h_source.html">dl_time.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -109,18 +112,21 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:ae888f7ed49773019c7fc9bda3d274bb1" id="r_ae888f7ed49773019c7fc9bda3d274bb1"><td class="memItemLeft" align="right" valign="top">time_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae888f7ed49773019c7fc9bda3d274bb1">GetFrameTimeStamp</a> ()</td></tr>
 <tr class="memdesc:ae888f7ed49773019c7fc9bda3d274bb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回当前帧时间戳  <br /></td></tr>
 <tr class="separator:ae888f7ed49773019c7fc9bda3d274bb1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9971a4fe59e4954bfa7930909ba4a94e" id="r_a9971a4fe59e4954bfa7930909ba4a94e"><td class="memItemLeft" align="right" valign="top">time_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9971a4fe59e4954bfa7930909ba4a94e">GetFrameTimeStampMill</a> ()</td></tr>
-<tr class="memdesc:a9971a4fe59e4954bfa7930909ba4a94e"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回当前帧时间戳  <br /></td></tr>
-<tr class="separator:a9971a4fe59e4954bfa7930909ba4a94e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa396c76e459ca7291bd3b19b119ff5d1" id="r_aa396c76e459ca7291bd3b19b119ff5d1"><td class="memItemLeft" align="right" valign="top">time_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa396c76e459ca7291bd3b19b119ff5d1">GetFrameTimeStampMs</a> ()</td></tr>
+<tr class="memdesc:aa396c76e459ca7291bd3b19b119ff5d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回当前帧时间戳（毫秒）  <br /></td></tr>
+<tr class="separator:aa396c76e459ca7291bd3b19b119ff5d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af8f90939fbc835e46bbe157ca1876c94" id="r_af8f90939fbc835e46bbe157ca1876c94"><td class="memItemLeft" align="right" valign="top">unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8f90939fbc835e46bbe157ca1876c94">GetFrameTkc</a> ()</td></tr>
+<tr class="memdesc:af8f90939fbc835e46bbe157ca1876c94"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回当前帧tick（毫秒）  <br /></td></tr>
+<tr class="separator:af8f90939fbc835e46bbe157ca1876c94"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 静态 Public 成员函数</h2></td></tr>
 <tr class="memitem:a43772c5801fe0a8a6cbefcbaaecbb09a" id="r_a43772c5801fe0a8a6cbefcbaaecbb09a"><td class="memItemLeft" align="right" valign="top">static time_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43772c5801fe0a8a6cbefcbaaecbb09a">GetTimeStamp</a> ()</td></tr>
 <tr class="memdesc:a43772c5801fe0a8a6cbefcbaaecbb09a"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回时间戳  <br /></td></tr>
 <tr class="separator:a43772c5801fe0a8a6cbefcbaaecbb09a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adc14865bbd9a6617c8d2ddb578462eff" id="r_adc14865bbd9a6617c8d2ddb578462eff"><td class="memItemLeft" align="right" valign="top">static time_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc14865bbd9a6617c8d2ddb578462eff">GetTimeStampMillisecond</a> ()</td></tr>
-<tr class="memdesc:adc14865bbd9a6617c8d2ddb578462eff"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回时间戳，毫秒  <br /></td></tr>
-<tr class="separator:adc14865bbd9a6617c8d2ddb578462eff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae516f1fdfdd5d973ebe5598e28146411" id="r_ae516f1fdfdd5d973ebe5598e28146411"><td class="memItemLeft" align="right" valign="top">static time_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae516f1fdfdd5d973ebe5598e28146411">GetTimeStampMs</a> ()</td></tr>
+<tr class="memdesc:ae516f1fdfdd5d973ebe5598e28146411"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回时间戳(毫秒)  <br /></td></tr>
+<tr class="separator:ae516f1fdfdd5d973ebe5598e28146411"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afb0f1876740bd614bf5f934daa69df2b" id="r_afb0f1876740bd614bf5f934daa69df2b"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb0f1876740bd614bf5f934daa69df2b">TimeStampDelta2String</a> (time_t t)</td></tr>
 <tr class="memdesc:afb0f1876740bd614bf5f934daa69df2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">时间戳间隔 -&gt; xx:xx:xx  <br /></td></tr>
 <tr class="separator:afb0f1876740bd614bf5f934daa69df2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -136,7 +142,8 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:af18a9ee98e70982bfe2975391d7221a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock">
+<div class="textblock"><p>时间 </p>
+
 <p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00022">22</a> 行定义.</p>
 </div><h2 class="groupheader">成员枚举类型说明</h2>
 <a id="a0c2076ba3fa2674c91a8d0496544a69a" name="a0c2076ba3fa2674c91a8d0496544a69a"></a>
@@ -162,7 +169,7 @@ Public 成员函数</h2></td></tr>
 <tr><td class="fieldname"><a id="a0c2076ba3fa2674c91a8d0496544a69aad2ab2bf88a2a9034ba0eedc38e433890" name="a0c2076ba3fa2674c91a8d0496544a69aad2ab2bf88a2a9034ba0eedc38e433890"></a>ET_YMD_HMS&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00109">109</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00117">117</a> 行定义.</p>
 
 </div>
 </div>
@@ -218,7 +225,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00129">129</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00137">137</a> 行定义.</p>
 
 </div>
 </div>
@@ -367,8 +374,8 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
-<a id="a9971a4fe59e4954bfa7930909ba4a94e" name="a9971a4fe59e4954bfa7930909ba4a94e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9971a4fe59e4954bfa7930909ba4a94e">&#9670;&#160;</a></span>GetFrameTimeStampMill()</h2>
+<a id="aa396c76e459ca7291bd3b19b119ff5d1" name="aa396c76e459ca7291bd3b19b119ff5d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa396c76e459ca7291bd3b19b119ff5d1">&#9670;&#160;</a></span>GetFrameTimeStampMs()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -377,7 +384,7 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">time_t dl::Time::GetFrameTimeStampMill </td>
+          <td class="memname">time_t dl::Time::GetFrameTimeStampMs </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -390,9 +397,39 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>返回当前帧时间戳 </p>
+<p>返回当前帧时间戳（毫秒） </p>
 
 <p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00089">89</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af8f90939fbc835e46bbe157ca1876c94" name="af8f90939fbc835e46bbe157ca1876c94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8f90939fbc835e46bbe157ca1876c94">&#9670;&#160;</a></span>GetFrameTkc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned dl::Time::GetFrameTkc </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回当前帧tick（毫秒） </p>
+<dl class="section note"><dt>注解</dt><dd>自启动程序时间 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00097">97</a> 行定义.</p>
 
 </div>
 </div>
@@ -423,8 +460,8 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
-<a id="adc14865bbd9a6617c8d2ddb578462eff" name="adc14865bbd9a6617c8d2ddb578462eff"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adc14865bbd9a6617c8d2ddb578462eff">&#9670;&#160;</a></span>GetTimeStampMillisecond()</h2>
+<a id="ae516f1fdfdd5d973ebe5598e28146411" name="ae516f1fdfdd5d973ebe5598e28146411"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae516f1fdfdd5d973ebe5598e28146411">&#9670;&#160;</a></span>GetTimeStampMs()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -433,7 +470,7 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static time_t dl::Time::GetTimeStampMillisecond </td>
+          <td class="memname">static time_t dl::Time::GetTimeStampMs </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -446,7 +483,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>返回时间戳，毫秒 </p>
+<p>返回时间戳(毫秒) </p>
 
 </div>
 </div>

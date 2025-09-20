@@ -64,6 +64,9 @@ $(function(){ initResizable(false); });
   <div class="headertitle"><div class="title">dl_locator.h 文件参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>2d定位器  
+<a href="#details">更多...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="dl__log_8h_source.html">io/dl_log.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__math_8h_source.html">math/dl_math.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__layout_8h_source.html">misc/dl_layout.h</a>&quot;</code><br />
@@ -73,7 +76,7 @@ $(function(){ initResizable(false); });
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_locator.html">dl::Locator</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">定位器  <a href="classdl_1_1_locator.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">2d定位器  <a href="classdl_1_1_locator.html#details">更多...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdl_1_1_locator_1_1_s_l.html">dl::Locator::SL</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建参数  <a href="structdl_1_1_locator_1_1_s_l.html#details">更多...</a><br /></td></tr>
@@ -86,17 +89,24 @@ $(function(){ initResizable(false); });
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:a4b951c0e3b96eb34581f6bbd44dde6b9" id="r_a4b951c0e3b96eb34581f6bbd44dde6b9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_locator.html">Locator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a4b951c0e3b96eb34581f6bbd44dde6b9">dl::createLocatorX</a> (float dx, std::size_t num=0, float dy=32.0f)</td></tr>
-<tr class="memdesc:a4b951c0e3b96eb34581f6bbd44dde6b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建定位器，横向布局  <br /></td></tr>
-<tr class="separator:a4b951c0e3b96eb34581f6bbd44dde6b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5207714dd8e04105f6272c1e6074858e" id="r_a5207714dd8e04105f6272c1e6074858e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_locator.html">Locator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a5207714dd8e04105f6272c1e6074858e">dl::createLocatorY</a> (float dy, std::size_t num=0, float dx=32.0f)</td></tr>
-<tr class="separator:a5207714dd8e04105f6272c1e6074858e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afae6d6e450b7f01be3696645bfd5ff3e" id="r_afae6d6e450b7f01be3696645bfd5ff3e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_locator.html">Locator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#afae6d6e450b7f01be3696645bfd5ff3e">dl::createLocatorX</a> (float dx, std::size_t num=0, float dy=32.0f, <a class="el" href="classdl_1_1_locator.html#af885d35d0863057fd2958e4b48033851">Locator::Mode</a> mode=<a class="el" href="classdl_1_1_locator.html#af885d35d0863057fd2958e4b48033851a4c5d06b02c97731aaa976179c62dcf76">Locator::Mode::DIRECT</a>)</td></tr>
+<tr class="memdesc:afae6d6e450b7f01be3696645bfd5ff3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建定位器，横向布局  <br /></td></tr>
+<tr class="separator:afae6d6e450b7f01be3696645bfd5ff3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac4482efb52ec29903546e6250e160e62" id="r_ac4482efb52ec29903546e6250e160e62"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_locator.html">Locator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ac4482efb52ec29903546e6250e160e62">dl::createLocatorY</a> (float dy, std::size_t num=0, float dx=32.0f, <a class="el" href="classdl_1_1_locator.html#af885d35d0863057fd2958e4b48033851">Locator::Mode</a> mode=<a class="el" href="classdl_1_1_locator.html#af885d35d0863057fd2958e4b48033851a4c5d06b02c97731aaa976179c62dcf76">Locator::Mode::DIRECT</a>)</td></tr>
+<tr class="separator:ac4482efb52ec29903546e6250e160e62"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aee68d405dd2e6f813341fb339b99008c" id="r_aee68d405dd2e6f813341fb339b99008c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_locator.html">Locator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#aee68d405dd2e6f813341fb339b99008c">dl::createLocatorZero</a> ()</td></tr>
+<tr class="memdesc:aee68d405dd2e6f813341fb339b99008c"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回start位置  <br /></td></tr>
 <tr class="separator:aee68d405dd2e6f813341fb339b99008c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a28296f64212d347f7a504043b9b30871" id="r_a28296f64212d347f7a504043b9b30871"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_locator.html">Locator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a28296f64212d347f7a504043b9b30871">dl::createLocatorNone</a> ()</td></tr>
-<tr class="separator:a28296f64212d347f7a504043b9b30871"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-</div><!-- contents -->
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>2d定位器 </p>
+<dl class="section version"><dt>版本</dt><dd>1.1 </dd></dl>
+<dl class="section author"><dt>作者</dt><dd>lveyou </dd></dl>
+<dl class="section date"><dt>日期</dt><dd>22-10-06</dd></dl>
+<dl class="section note"><dt>注解</dt><dd>默认值为不定位 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dl__locator_8h_source.html">dl_locator.h</a> 中定义.</p>
+</div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
 制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1

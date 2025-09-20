@@ -64,6 +64,9 @@ $(function(){ initResizable(false); });
   <div class="headertitle"><div class="title">dl_transform.h 文件参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>具有矩阵的坐标系  
+<a href="#details">更多...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="dl__matrix_8h_source.html">dl_matrix.h</a>&quot;</code><br />
 </div>
 <p><a href="dl__transform_8h_source.html">浏览该文件的源代码.</a></p>
@@ -71,7 +74,7 @@ $(function(){ initResizable(false); });
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_transform.html">dl::Transform</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">3D坐标系  <a href="classdl_1_1_transform.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">3d坐标系  <a href="classdl_1_1_transform.html#details">更多...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
@@ -88,7 +91,37 @@ $(function(){ initResizable(false); });
 <tr class="memitem:a42295066729661c7d492fe92154f3190" id="r_a42295066729661c7d492fe92154f3190"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a198d5c2099caa2edaf0b2cc32822faf7">Position3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a42295066729661c7d492fe92154f3190">dl::AXIS_Z</a> = { 0.0f, 0.0f, 1.0f }</td></tr>
 <tr class="separator:a42295066729661c7d492fe92154f3190"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-</div><!-- contents -->
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>具有矩阵的坐标系 </p>
+<dl class="section version"><dt>版本</dt><dd>1.1 </dd></dl>
+<dl class="section author"><dt>作者</dt><dd>lveyou </dd></dl>
+<dl class="section date"><dt>日期</dt><dd>21-08-11</dd></dl>
+<dl class="section note"><dt>注解</dt><dd>使用y向上的右手坐标系 </dd>
+<dd>
+Transform为变换统称。Translation为平移、Rotation为旋转、Scaling为缩放</dd>
+<dd>
+使用右手坐标系，因为2d是右手坐标系（vulkan是右手坐标系） </dd>
+<dd>
+Transform为变换统称。Translation为平移、Rotation为旋转、Scaling为缩放 </dd>
+<dd>
+接口顺序为TRS，但变换顺序为SRT </dd>
+<dd>
+我们使用右手坐标系（+Z 指向上方）</dd>
+<dd>
+从正z向原点看，物体逆时针旋转（与2d一致）</dd>
+<dd>
+无须对应到CBV，Actor必须变换到世界坐标系，才对应CBV </dd>
+<dd>
+上传之前使用XMMatrixTranspose转置矩阵 </dd>
+<dd>
+对于XMMatrix来说，左边为先变换，且 a *= b等价于 a = a * b </dd>
+<dd>
+TODO 以上作废</dd>
+<dd>
+glm为矩阵右乘法，即与函数调用顺序相反（现在不使用glm） </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dl__transform_8h_source.html">dl_transform.h</a> 中定义.</p>
+</div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
 制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.1

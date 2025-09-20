@@ -72,7 +72,6 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>{</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">class </span><a class="code hl_class" href="classdl_1_1_coor.html">Coor</a>;</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
 <div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classdl_1_1_graphics.html">   23</a></span><span class="keyword">class </span><a class="code hl_function" href="classdl_1_1_graphics.html#a0611d5d6956f7f4daa79ca9148fdd23d">Graphics</a></div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>{</div>
@@ -161,53 +160,46 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        _col = col;</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    }</div>
 </div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    [[deprecated]]</div>
-<div class="foldopen" id="foldopen00122" data-start="{" data-end="}">
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="classdl_1_1_graphics.html#a6adee636019364d6c736b158e83c6133">  122</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_graphics.html#a6adee636019364d6c736b158e83c6133">SetZ</a>(<span class="keywordtype">float</span> z)</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    {</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        _order = z;</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    }   </div>
+<div class="foldopen" id="foldopen00121" data-start="{" data-end="}">
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="classdl_1_1_graphics.html#ade5916f68b7ae26db6f65525f89860ac">  121</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_graphics.html#ade5916f68b7ae26db6f65525f89860ac">SetOrder</a>(<span class="keywordtype">float</span> order)</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        _order = order;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    }</div>
 </div>
-<div class="foldopen" id="foldopen00126" data-start="{" data-end="}">
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="classdl_1_1_graphics.html#ade5916f68b7ae26db6f65525f89860ac">  126</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_graphics.html#ade5916f68b7ae26db6f65525f89860ac">SetOrder</a>(<span class="keywordtype">float</span> order)</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    {</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        _order = order;</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    }</div>
-</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <a class="code hl_class" href="classdl_1_1_transform.html">Transform</a>* _tsf;</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <a class="code hl_class" href="classdl_1_1_coor.html">Coor</a>* _coor;</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordtype">float</span> _order;<span class="comment">// 2d的z</span></div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    std::vector&lt;Color&gt; _col; <span class="comment">// 至少4个，超过需要判断越界</span></div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <a class="code hl_typedef" href="namespacedl.html#ae44d3266f7c6cde69c9780dd70a8c96f">Color</a> _colorDefault;</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    std::array&lt;size_t, 3&gt; _colIndex;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <a class="code hl_class" href="classdl_1_1_transform.html">Transform</a>* _tsf;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <a class="code hl_class" href="classdl_1_1_coor.html">Coor</a>* _coor;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keywordtype">float</span> _order;<span class="comment">// 2d的z</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    std::vector&lt;Color&gt; _col; <span class="comment">// 至少4个，超过需要判断越界</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <a class="code hl_typedef" href="namespacedl.html#ae44d3266f7c6cde69c9780dd70a8c96f">Color</a> _colorDefault;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    std::array&lt;size_t, 3&gt; _colIndex;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordtype">void</span> _reset_col_index()</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    {</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        <a class="code hl_function" href="namespacedl_1_1_fill.html#a44a24d9b2d6ebd789c24f751112e47eb">Fill::Sequence</a>(_colIndex, 0);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    }</div>
 <div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <span class="keywordtype">void</span> _reset_col_index()</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <a class="code hl_typedef" href="namespacedl.html#ae44d3266f7c6cde69c9780dd70a8c96f">Color</a> _get_color(<span class="keywordtype">size_t</span> i)</div>
 <div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    {</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        <a class="code hl_function" href="namespacedl_1_1_fill.html#a44a24d9b2d6ebd789c24f751112e47eb">Fill::Sequence</a>(_colIndex, 0);</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    }</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <a class="code hl_typedef" href="namespacedl.html#ae44d3266f7c6cde69c9780dd70a8c96f">Color</a> _get_color(<span class="keywordtype">size_t</span> i)</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    {</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        assert(i &lt; _colIndex.size());</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        <span class="keywordflow">if</span>(_colIndex[i] &gt;= _col.size())</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>            <span class="keywordflow">return</span> _colorDefault;</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        <span class="keywordflow">return</span> _col[_colIndex[i]];</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    }</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <a class="code hl_typedef" href="namespacedl.html#a198d5c2099caa2edaf0b2cc32822faf7">Position3</a> _get_pos_2d(<a class="code hl_typedef" href="namespacedl.html#af79aeaab585a0cab19330c96706ac456">Position2</a> pos)</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    {</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespacedl.html#a2b07b05a226c5327b2636dc227a7ef81">toLonger</a>(_coor ? _coor-&gt;ThisToWorld(pos) : pos, _order);</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    }</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>};</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        assert(i &lt; _colIndex.size());</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        <span class="keywordflow">if</span>(_colIndex[i] &gt;= _col.size())</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>            <span class="keywordflow">return</span> _colorDefault;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        <span class="keywordflow">return</span> _col[_colIndex[i]];</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    }</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <a class="code hl_typedef" href="namespacedl.html#a198d5c2099caa2edaf0b2cc32822faf7">Position3</a> _get_pos_2d(<a class="code hl_typedef" href="namespacedl.html#af79aeaab585a0cab19330c96706ac456">Position2</a> pos)</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    {</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespacedl.html#a2b07b05a226c5327b2636dc227a7ef81">toLonger</a>(_coor ? _coor-&gt;ThisToWorld(pos) : pos, _order);</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    }</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>};</div>
 </div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span><span class="keyword">extern</span> <a class="code hl_class" href="classdl_1_1_graphics.html">Graphics</a>* <a class="code hl_variable" href="namespacedl.html#a4614f3e5b6322ad7bbef9cbf837c6188">g_gfx</a>;</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>}</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span> </div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span><span class="keyword">extern</span> <a class="code hl_class" href="classdl_1_1_graphics.html">Graphics</a>* <a class="code hl_variable" href="namespacedl.html#a4614f3e5b6322ad7bbef9cbf837c6188">g_gfx</a>;</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>}</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aclassdl_1_1_coor_html"><div class="ttname"><a href="classdl_1_1_coor.html">dl::Coor</a></div><div class="ttdoc">2d坐标系</div><div class="ttdef"><b>定义</b> <a href="dl__coor_8h_source.html#l00026">dl_coor.h:27</a></div></div>
-<div class="ttc" id="aclassdl_1_1_graphics_html"><div class="ttname"><a href="classdl_1_1_graphics.html">dl::Graphics</a></div><div class="ttdef"><b>定义</b> <a href="#l00023">dl_graphics.h:24</a></div></div>
+<div class="ttc" id="aclassdl_1_1_graphics_html"><div class="ttname"><a href="classdl_1_1_graphics.html">dl::Graphics</a></div><div class="ttdoc">基础图形绘图</div><div class="ttdef"><b>定义</b> <a href="#l00023">dl_graphics.h:24</a></div></div>
 <div class="ttc" id="aclassdl_1_1_graphics_html_a0611d5d6956f7f4daa79ca9148fdd23d"><div class="ttname"><a href="classdl_1_1_graphics.html#a0611d5d6956f7f4daa79ca9148fdd23d">dl::Graphics::Graphics</a></div><div class="ttdeci">Graphics()</div><div class="ttdef"><b>定义</b> <a href="#l00026">dl_graphics.h:26</a></div></div>
 <div class="ttc" id="aclassdl_1_1_graphics_html_a0f14c2a5311d96c8305893364dade401"><div class="ttname"><a href="classdl_1_1_graphics.html#a0f14c2a5311d96c8305893364dade401">dl::Graphics::PolygonRegular2D</a></div><div class="ttdeci">void PolygonRegular2D(const Position2 &amp;pos, Float r, unsigned n)</div></div>
 <div class="ttc" id="aclassdl_1_1_graphics_html_a10b46f6e0c69ce505df1762a4ecd5718"><div class="ttname"><a href="classdl_1_1_graphics.html#a10b46f6e0c69ce505df1762a4ecd5718">dl::Graphics::Rectangle2D</a></div><div class="ttdeci">void Rectangle2D(const Position2 &amp;p0, const Position2 &amp;p1)</div><div class="ttdoc">矩形</div></div>
@@ -217,7 +209,6 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="aclassdl_1_1_graphics_html_a4c2a7d44fcab7f70deb177646a3a7df7"><div class="ttname"><a href="classdl_1_1_graphics.html#a4c2a7d44fcab7f70deb177646a3a7df7">dl::Graphics::SetColor</a></div><div class="ttdeci">void SetColor(const Color &amp;col)</div><div class="ttdoc">设置颜色</div><div class="ttdef"><b>定义</b> <a href="#l00112">dl_graphics.h:112</a></div></div>
 <div class="ttc" id="aclassdl_1_1_graphics_html_a54ebf50cf31af8b88ec8c6b4462b8fc4"><div class="ttname"><a href="classdl_1_1_graphics.html#a54ebf50cf31af8b88ec8c6b4462b8fc4">dl::Graphics::Line</a></div><div class="ttdeci">void Line(const Position3 &amp;p0, const Position3 &amp;p1)</div></div>
 <div class="ttc" id="aclassdl_1_1_graphics_html_a65053b574bff17e54cfc6371835701ba"><div class="ttname"><a href="classdl_1_1_graphics.html#a65053b574bff17e54cfc6371835701ba">dl::Graphics::Quad2D</a></div><div class="ttdeci">void Quad2D(const dl::Quad &amp;quad)</div><div class="ttdef"><b>定义</b> <a href="#l00070">dl_graphics.h:70</a></div></div>
-<div class="ttc" id="aclassdl_1_1_graphics_html_a6adee636019364d6c736b158e83c6133"><div class="ttname"><a href="classdl_1_1_graphics.html#a6adee636019364d6c736b158e83c6133">dl::Graphics::SetZ</a></div><div class="ttdeci">void SetZ(float z)</div><div class="ttdef"><b>定义</b> <a href="#l00122">dl_graphics.h:122</a></div></div>
 <div class="ttc" id="aclassdl_1_1_graphics_html_a70ba031550602d4056cf621dbbfc3261"><div class="ttname"><a href="classdl_1_1_graphics.html#a70ba031550602d4056cf621dbbfc3261">dl::Graphics::SetColor</a></div><div class="ttdeci">void SetColor(const std::vector&lt; Color &gt; &amp;col)</div><div class="ttdef"><b>定义</b> <a href="#l00117">dl_graphics.h:117</a></div></div>
 <div class="ttc" id="aclassdl_1_1_graphics_html_a7e54b67b93e52253ffd177b8ec004c36"><div class="ttname"><a href="classdl_1_1_graphics.html#a7e54b67b93e52253ffd177b8ec004c36">dl::Graphics::Quad2D</a></div><div class="ttdeci">void Quad2D(const Position2 &amp;p0, const Position2 &amp;p1, const Position2 &amp;p2, const Position2 &amp;p3)</div></div>
 <div class="ttc" id="aclassdl_1_1_graphics_html_a871a47ce0c2003f834ae817eb89b8794"><div class="ttname"><a href="classdl_1_1_graphics.html#a871a47ce0c2003f834ae817eb89b8794">dl::Graphics::QuadSolid2D</a></div><div class="ttdeci">void QuadSolid2D(const dl::Quad &amp;quad)</div><div class="ttdef"><b>定义</b> <a href="#l00075">dl_graphics.h:75</a></div></div>
@@ -238,19 +229,19 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="aclassdl_1_1_graphics_html_ad34b481ef0808550ad18cb5380522757"><div class="ttname"><a href="classdl_1_1_graphics.html#ad34b481ef0808550ad18cb5380522757">dl::Graphics::SetCoor</a></div><div class="ttdeci">void SetCoor(Coor *coor)</div><div class="ttdoc">设置变换</div><div class="ttdef"><b>定义</b> <a href="#l00109">dl_graphics.h:109</a></div></div>
 <div class="ttc" id="aclassdl_1_1_graphics_html_ad875dcf8366dca4ef923e65bc9991a85"><div class="ttname"><a href="classdl_1_1_graphics.html#ad875dcf8366dca4ef923e65bc9991a85">dl::Graphics::PolygonRegularSolid2D</a></div><div class="ttdeci">void PolygonRegularSolid2D(const Position2 &amp;pos, Float r, unsigned n)</div></div>
 <div class="ttc" id="aclassdl_1_1_graphics_html_adc0188d63287c56255756a33dab244a2"><div class="ttname"><a href="classdl_1_1_graphics.html#adc0188d63287c56255756a33dab244a2">dl::Graphics::Triangle</a></div><div class="ttdeci">void Triangle(const Position3 &amp;p0, const Position3 &amp;p1, const Position3 &amp;p2)</div><div class="ttdoc">三角形</div></div>
-<div class="ttc" id="aclassdl_1_1_graphics_html_ade5916f68b7ae26db6f65525f89860ac"><div class="ttname"><a href="classdl_1_1_graphics.html#ade5916f68b7ae26db6f65525f89860ac">dl::Graphics::SetOrder</a></div><div class="ttdeci">void SetOrder(float order)</div><div class="ttdef"><b>定义</b> <a href="#l00126">dl_graphics.h:126</a></div></div>
+<div class="ttc" id="aclassdl_1_1_graphics_html_ade5916f68b7ae26db6f65525f89860ac"><div class="ttname"><a href="classdl_1_1_graphics.html#ade5916f68b7ae26db6f65525f89860ac">dl::Graphics::SetOrder</a></div><div class="ttdeci">void SetOrder(float order)</div><div class="ttdef"><b>定义</b> <a href="#l00121">dl_graphics.h:121</a></div></div>
 <div class="ttc" id="aclassdl_1_1_graphics_html_ae7aa1cac288f684a9db48ad53c9da5d3"><div class="ttname"><a href="classdl_1_1_graphics.html#ae7aa1cac288f684a9db48ad53c9da5d3">dl::Graphics::Polygon2D</a></div><div class="ttdeci">void Polygon2D(const std::vector&lt; Position2 &gt; &amp;vec_pos)</div><div class="ttdoc">多边形</div></div>
 <div class="ttc" id="aclassdl_1_1_graphics_html_aec45ef61109ddd2099aaad21cb213e0b"><div class="ttname"><a href="classdl_1_1_graphics.html#aec45ef61109ddd2099aaad21cb213e0b">dl::Graphics::StrokeLine</a></div><div class="ttdeci">void StrokeLine(const Position2 &amp;p0, const Position2 &amp;p1, Float width=1.0_f, bool round=false)</div><div class="ttdoc">带粗度线条</div></div>
-<div class="ttc" id="aclassdl_1_1_transform_html"><div class="ttname"><a href="classdl_1_1_transform.html">dl::Transform</a></div><div class="ttdoc">3D坐标系</div><div class="ttdef"><b>定义</b> <a href="dl__transform_8h_source.html#l00042">dl_transform.h:43</a></div></div>
+<div class="ttc" id="aclassdl_1_1_transform_html"><div class="ttname"><a href="classdl_1_1_transform.html">dl::Transform</a></div><div class="ttdoc">3d坐标系</div><div class="ttdef"><b>定义</b> <a href="dl__transform_8h_source.html#l00040">dl_transform.h:41</a></div></div>
 <div class="ttc" id="adl__color_8h_html"><div class="ttname"><a href="dl__color_8h.html">dl_color.h</a></div><div class="ttdoc">颜色</div></div>
 <div class="ttc" id="adl__coor_8h_html"><div class="ttname"><a href="dl__coor_8h.html">dl_coor.h</a></div><div class="ttdoc">2d坐标系</div></div>
-<div class="ttc" id="adl__transform_8h_html"><div class="ttname"><a href="dl__transform_8h.html">dl_transform.h</a></div></div>
+<div class="ttc" id="adl__transform_8h_html"><div class="ttname"><a href="dl__transform_8h.html">dl_transform.h</a></div><div class="ttdoc">具有矩阵的坐标系</div></div>
 <div class="ttc" id="adl__type_8h_html"><div class="ttname"><a href="dl__type_8h.html">dl_type.h</a></div><div class="ttdoc">通用类型</div></div>
-<div class="ttc" id="anamespacedl_1_1_color_def_html"><div class="ttname"><a href="namespacedl_1_1_color_def.html">dl::ColorDef</a></div><div class="ttdef"><b>定义</b> <a href="dl__color_8h_source.html#l00275">dl_color.h:276</a></div></div>
-<div class="ttc" id="anamespacedl_1_1_fill_html_a44a24d9b2d6ebd789c24f751112e47eb"><div class="ttname"><a href="namespacedl_1_1_fill.html#a44a24d9b2d6ebd789c24f751112e47eb">dl::Fill::Sequence</a></div><div class="ttdeci">void Sequence(C &amp;c, const T &amp;a, const T &amp;d=1)</div><div class="ttdoc">填充等差数列</div><div class="ttdef"><b>定义</b> <a href="dl__range__fill_8h_source.html#l00043">dl_range_fill.h:43</a></div></div>
-<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>定义</b> <a href="dl__array2_8h_source.html#l00017">dl_array2.h:18</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_color_def_html"><div class="ttname"><a href="namespacedl_1_1_color_def.html">dl::ColorDef</a></div><div class="ttdoc">颜色预定义</div><div class="ttdef"><b>定义</b> <a href="dl__color_8h_source.html#l00262">dl_color.h:263</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_fill_html_a44a24d9b2d6ebd789c24f751112e47eb"><div class="ttname"><a href="namespacedl_1_1_fill.html#a44a24d9b2d6ebd789c24f751112e47eb">dl::Fill::Sequence</a></div><div class="ttdeci">void Sequence(C &amp;c, const T &amp;a, const T &amp;d=1)</div><div class="ttdoc">填充等差数列</div><div class="ttdef"><b>定义</b> <a href="dl__range__fill_8h_source.html#l00044">dl_range_fill.h:44</a></div></div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>定义</b> <a href="dl__array2_8h_source.html#l00018">dl_array2.h:19</a></div></div>
 <div class="ttc" id="anamespacedl_html_a198d5c2099caa2edaf0b2cc32822faf7"><div class="ttname"><a href="namespacedl.html#a198d5c2099caa2edaf0b2cc32822faf7">dl::Position3</a></div><div class="ttdeci">std::array&lt; Float, 3 &gt; Position3</div><div class="ttdef"><b>定义</b> <a href="dl__type__def_8h_source.html#l00041">dl_type_def.h:41</a></div></div>
-<div class="ttc" id="anamespacedl_html_a2b07b05a226c5327b2636dc227a7ef81"><div class="ttname"><a href="namespacedl.html#a2b07b05a226c5327b2636dc227a7ef81">dl::toLonger</a></div><div class="ttdeci">constexpr std::array&lt; T, N+M &gt; toLonger(const std::array&lt; T, N &gt; &amp;a, const T &amp;v={})</div><div class="ttdoc">长度+M</div><div class="ttdef"><b>定义</b> <a href="dl__type__convert_8h_source.html#l00201">dl_type_convert.h:201</a></div></div>
+<div class="ttc" id="anamespacedl_html_a2b07b05a226c5327b2636dc227a7ef81"><div class="ttname"><a href="namespacedl.html#a2b07b05a226c5327b2636dc227a7ef81">dl::toLonger</a></div><div class="ttdeci">constexpr std::array&lt; T, N+M &gt; toLonger(const std::array&lt; T, N &gt; &amp;a, const T &amp;v={})</div><div class="ttdoc">长度+M</div><div class="ttdef"><b>定义</b> <a href="dl__type__convert_8h_source.html#l00202">dl_type_convert.h:202</a></div></div>
 <div class="ttc" id="anamespacedl_html_a2deb3e79723ed0c188c47443a48744b7"><div class="ttname"><a href="namespacedl.html#a2deb3e79723ed0c188c47443a48744b7">dl::Float</a></div><div class="ttdeci">float Float</div><div class="ttdef"><b>定义</b> <a href="dl__type__def_8h_source.html#l00037">dl_type_def.h:37</a></div></div>
 <div class="ttc" id="anamespacedl_html_a4614f3e5b6322ad7bbef9cbf837c6188"><div class="ttname"><a href="namespacedl.html#a4614f3e5b6322ad7bbef9cbf837c6188">dl::g_gfx</a></div><div class="ttdeci">Graphics * g_gfx</div></div>
 <div class="ttc" id="anamespacedl_html_a4b8de3cfcb72496babdc6a901288137c"><div class="ttname"><a href="namespacedl.html#a4b8de3cfcb72496babdc6a901288137c">dl::Quad</a></div><div class="ttdeci">std::array&lt; Position, 4 &gt; Quad</div><div class="ttdef"><b>定义</b> <a href="dl__type__def_8h_source.html#l00047">dl_type_def.h:47</a></div></div>

@@ -61,129 +61,147 @@ $(function(){ initResizable(false); });
 </div><!--header-->
 <div class="contents">
 <a href="dl__array2_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#pragma once</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="foldopen" id="foldopen00017" data-start="{" data-end="}">
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="namespacedl.html">   17</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keywordtype">size_t</span> W, <span class="keywordtype">size_t</span> H&gt;</div>
-<div class="foldopen" id="foldopen00021" data-start="{" data-end="};">
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html">   21</a></span><span class="keyword">class </span><a class="code hl_function" href="classdl_1_1_array2.html#ad2f9085fe5d1e526959f9b0fdb5f0595">Array2</a></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>{</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">public</span>:</div>
-<div class="foldopen" id="foldopen00027" data-start="{" data-end="}">
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#a8e35e5dc7479c640d56b968e8058e3b4">   27</a></span>    <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>* <a class="code hl_function" href="classdl_1_1_array2.html#a8e35e5dc7479c640d56b968e8058e3b4">operator[]</a>(std::size_t j)</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    {</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        assert(j &lt; _ptrLine.size());</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        <span class="keywordflow">return</span> _ptrLine[j];</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    }</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="}">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="namespacedl.html">   18</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>{</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keywordtype">size_t</span> W, <span class="keywordtype">size_t</span> H&gt;</div>
+<div class="foldopen" id="foldopen00022" data-start="{" data-end="};">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html">   22</a></span><span class="keyword">class </span><a class="code hl_function" href="classdl_1_1_array2.html#ad2f9085fe5d1e526959f9b0fdb5f0595">Array2</a></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>{</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="}">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#a8e35e5dc7479c640d56b968e8058e3b4">   28</a></span>    <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>* <a class="code hl_function" href="classdl_1_1_array2.html#a8e35e5dc7479c640d56b968e8058e3b4">operator[]</a>(std::size_t j)</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        assert(j &lt; _ptrLine.size());</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="keywordflow">return</span> _ptrLine[j];</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    }</div>
 </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
-<div class="foldopen" id="foldopen00035" data-start="{" data-end="}">
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#ae0be8050171e7ddefcb4876b1fa1fc53">   35</a></span>    <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>* <a class="code hl_function" href="classdl_1_1_array2.html#ae0be8050171e7ddefcb4876b1fa1fc53">operator[]</a>(std::size_t j)<span class="keyword"> const</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        assert(j &lt; _ptrLine.size());</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="keywordflow">return</span> _ptrLine[j];</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    }</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
+<div class="foldopen" id="foldopen00036" data-start="{" data-end="}">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#ae0be8050171e7ddefcb4876b1fa1fc53">   36</a></span>    <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>* <a class="code hl_function" href="classdl_1_1_array2.html#ae0be8050171e7ddefcb4876b1fa1fc53">operator[]</a>(std::size_t j)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        assert(j &lt; _ptrLine.size());</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <span class="keywordflow">return</span> _ptrLine[j];</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    }</div>
 </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
-<div class="foldopen" id="foldopen00044" data-start="{" data-end="}">
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#a2db4fd51a49f2ae48a810ca7c1578f50">   44</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_array2.html#a2db4fd51a49f2ae48a810ca7c1578f50">Fill</a>(<span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; v)</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    {</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _data)</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>            iter = v;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    }</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="foldopen" id="foldopen00042" data-start="{" data-end="}">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#a60af3f910621c09b430b5ed652929b97">   42</a></span>    <span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; <a class="code hl_function" href="classdl_1_1_array2.html#a60af3f910621c09b430b5ed652929b97">Get</a>(<span class="keywordtype">size_t</span> j, <span class="keywordtype">size_t</span> i)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        assert(j &lt; <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196">H</a>);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        assert(i &lt; <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276">W</a>);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keywordflow">return</span> _ptrLine[j][i];</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    }</div>
 </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="foldopen" id="foldopen00050" data-start="{" data-end="}">
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#abdcb9fc74c214c8f870e0c98585874a5">   50</a></span>    std::byte* <a class="code hl_function" href="classdl_1_1_array2.html#abdcb9fc74c214c8f870e0c98585874a5">GetBuffer</a>()</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    {</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="keywordflow">return</span> (std::byte*)_data.data();</div>
+<div class="foldopen" id="foldopen00048" data-start="{" data-end="}">
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#a286e76156c5d96c577107b6d40725cfe">   48</a></span>    <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; <a class="code hl_function" href="classdl_1_1_array2.html#a286e76156c5d96c577107b6d40725cfe">GetRef</a>(<span class="keywordtype">size_t</span> j, <span class="keywordtype">size_t</span> i)</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        assert(j &lt; <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196">H</a>);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        assert(i &lt; <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276">W</a>);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="keywordflow">return</span> _ptrLine[j][i];</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    }</div>
 </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="foldopen" id="foldopen00055" data-start="{" data-end="}">
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#aaa7a2f95debf007472907884cbd7972d">   55</a></span>    <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>* <a class="code hl_function" href="classdl_1_1_array2.html#aaa7a2f95debf007472907884cbd7972d">GetData</a>()</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    {</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <span class="keywordflow">return</span> _data.data();</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    }</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="foldopen" id="foldopen00058" data-start="{" data-end="}">
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#a2db4fd51a49f2ae48a810ca7c1578f50">   58</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_array2.html#a2db4fd51a49f2ae48a810ca7c1578f50">Fill</a>(<span class="keyword">const</span> <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&amp; v)</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _data)</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            iter = v;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
 </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
-<div class="foldopen" id="foldopen00060" data-start="{" data-end="}">
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#ad2ec76ac7d4f6c27b1dc2ca209a870c4">   60</a></span>    <span class="keywordtype">unsigned</span> <a class="code hl_function" href="classdl_1_1_array2.html#ad2ec76ac7d4f6c27b1dc2ca209a870c4">GetWidth</a>()</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    {</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordflow">return</span> (<span class="keywordtype">unsigned</span>)<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276">W</a>;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="foldopen" id="foldopen00064" data-start="{" data-end="}">
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#abdcb9fc74c214c8f870e0c98585874a5">   64</a></span>    std::byte* <a class="code hl_function" href="classdl_1_1_array2.html#abdcb9fc74c214c8f870e0c98585874a5">GetBuffer</a>()</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordflow">return</span> (std::byte*)_data.data();</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    }</div>
 </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
-<div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#a852ef4b6d6aabce2b8eedc7fde1e2bf0">   65</a></span>    <span class="keywordtype">unsigned</span> <a class="code hl_function" href="classdl_1_1_array2.html#a852ef4b6d6aabce2b8eedc7fde1e2bf0">GetHeight</a>()</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    {</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">return</span> (<span class="keywordtype">unsigned</span>)<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196">H</a>;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="foldopen" id="foldopen00069" data-start="{" data-end="}">
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#aaa7a2f95debf007472907884cbd7972d">   69</a></span>    <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>* <a class="code hl_function" href="classdl_1_1_array2.html#aaa7a2f95debf007472907884cbd7972d">GetData</a>()</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    {</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keywordflow">return</span> _data.data();</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    }</div>
 </div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="foldopen" id="foldopen00070" data-start="{" data-end="}">
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#af05858c3e98de89ff9b31e2af4d74c5b">   70</a></span>    <a class="code hl_typedef" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> <a class="code hl_function" href="classdl_1_1_array2.html#af05858c3e98de89ff9b31e2af4d74c5b">GetSize</a>()</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    {</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keywordflow">return</span> { (unsigned)<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276">W</a>, (<span class="keywordtype">unsigned</span>)<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196">H</a> };</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    }</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="foldopen" id="foldopen00074" data-start="{" data-end="}">
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#ad2ec76ac7d4f6c27b1dc2ca209a870c4">   74</a></span>    <span class="keywordtype">unsigned</span> <a class="code hl_function" href="classdl_1_1_array2.html#ad2ec76ac7d4f6c27b1dc2ca209a870c4">GetWidth</a>()</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    {</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <span class="keywordflow">return</span> (<span class="keywordtype">unsigned</span>)<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276">W</a>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    }</div>
 </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
-<div class="foldopen" id="foldopen00075" data-start="{" data-end="}">
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#a86b97a034746f70fcde14cefa38e395d">   75</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classdl_1_1_array2.html#a86b97a034746f70fcde14cefa38e395d">GetSizeByte</a>()</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    {</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordflow">return</span> _data.size() * <span class="keyword">sizeof</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>);</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    }</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="foldopen" id="foldopen00079" data-start="{" data-end="}">
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#a852ef4b6d6aabce2b8eedc7fde1e2bf0">   79</a></span>    <span class="keywordtype">unsigned</span> <a class="code hl_function" href="classdl_1_1_array2.html#a852ef4b6d6aabce2b8eedc7fde1e2bf0">GetHeight</a>()</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keywordflow">return</span> (<span class="keywordtype">unsigned</span>)<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196">H</a>;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    }</div>
 </div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
-<div class="foldopen" id="foldopen00080" data-start="{" data-end="}">
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#a9f6faa4b0ef5cdf41954d4ff653e8ce5">   80</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classdl_1_1_array2.html#a9f6faa4b0ef5cdf41954d4ff653e8ce5">begin</a>()</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    {</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        <span class="keywordflow">return</span> _data.begin();</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    }</div>
-</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
 <div class="foldopen" id="foldopen00084" data-start="{" data-end="}">
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#a2fac0734b9025780eb8b5202837259fc">   84</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classdl_1_1_array2.html#a2fac0734b9025780eb8b5202837259fc">end</a>()</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#af05858c3e98de89ff9b31e2af4d74c5b">   84</a></span>    <a class="code hl_typedef" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> <a class="code hl_function" href="classdl_1_1_array2.html#af05858c3e98de89ff9b31e2af4d74c5b">GetSize</a>()</div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    {</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">return</span> _data.end();</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">return</span> { (unsigned)<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276">W</a>, (<span class="keywordtype">unsigned</span>)<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196">H</a> };</div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    }</div>
 </div>
 <div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
 <div class="foldopen" id="foldopen00089" data-start="{" data-end="}">
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#ad2f9085fe5d1e526959f9b0fdb5f0595">   89</a></span>    <a class="code hl_function" href="classdl_1_1_array2.html#ad2f9085fe5d1e526959f9b0fdb5f0595">Array2</a>()</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#a86b97a034746f70fcde14cefa38e395d">   89</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classdl_1_1_array2.html#a86b97a034746f70fcde14cefa38e395d">GetSizeByte</a>()</div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    {</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j = 0; j &lt; <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196">H</a>; ++j)</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            _ptrLine[j] = &amp;_data[j * <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276">W</a>];</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    }</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keywordflow">return</span> _data.size() * <span class="keyword">sizeof</span>(<a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    }</div>
 </div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    std::array&lt;T, W * H&gt; _data;</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    std::array&lt;T*, H&gt; _ptrLine;</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>};</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="foldopen" id="foldopen00094" data-start="{" data-end="}">
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#a9f6faa4b0ef5cdf41954d4ff653e8ce5">   94</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classdl_1_1_array2.html#a9f6faa4b0ef5cdf41954d4ff653e8ce5">begin</a>()</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keywordflow">return</span> _data.begin();</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    }</div>
 </div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>}</div>
+<div class="foldopen" id="foldopen00098" data-start="{" data-end="}">
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#a2fac0734b9025780eb8b5202837259fc">   98</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classdl_1_1_array2.html#a2fac0734b9025780eb8b5202837259fc">end</a>()</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    {</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        <span class="keywordflow">return</span> _data.end();</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    }</div>
 </div>
-<div class="ttc" id="aclassdl_1_1_array2_html_a2db4fd51a49f2ae48a810ca7c1578f50"><div class="ttname"><a href="classdl_1_1_array2.html#a2db4fd51a49f2ae48a810ca7c1578f50">dl::Array2::Fill</a></div><div class="ttdeci">void Fill(const T &amp;v)</div><div class="ttdoc">填充值</div><div class="ttdef"><b>定义</b> <a href="#l00044">dl_array2.h:44</a></div></div>
-<div class="ttc" id="aclassdl_1_1_array2_html_a2fac0734b9025780eb8b5202837259fc"><div class="ttname"><a href="classdl_1_1_array2.html#a2fac0734b9025780eb8b5202837259fc">dl::Array2::end</a></div><div class="ttdeci">auto end()</div><div class="ttdef"><b>定义</b> <a href="#l00084">dl_array2.h:84</a></div></div>
-<div class="ttc" id="aclassdl_1_1_array2_html_a852ef4b6d6aabce2b8eedc7fde1e2bf0"><div class="ttname"><a href="classdl_1_1_array2.html#a852ef4b6d6aabce2b8eedc7fde1e2bf0">dl::Array2::GetHeight</a></div><div class="ttdeci">unsigned GetHeight()</div><div class="ttdef"><b>定义</b> <a href="#l00065">dl_array2.h:65</a></div></div>
-<div class="ttc" id="aclassdl_1_1_array2_html_a86b97a034746f70fcde14cefa38e395d"><div class="ttname"><a href="classdl_1_1_array2.html#a86b97a034746f70fcde14cefa38e395d">dl::Array2::GetSizeByte</a></div><div class="ttdeci">size_t GetSizeByte()</div><div class="ttdef"><b>定义</b> <a href="#l00075">dl_array2.h:75</a></div></div>
-<div class="ttc" id="aclassdl_1_1_array2_html_a8e35e5dc7479c640d56b968e8058e3b4"><div class="ttname"><a href="classdl_1_1_array2.html#a8e35e5dc7479c640d56b968e8058e3b4">dl::Array2::operator[]</a></div><div class="ttdeci">T * operator[](std::size_t j)</div><div class="ttdoc">返回第j行</div><div class="ttdef"><b>定义</b> <a href="#l00027">dl_array2.h:27</a></div></div>
-<div class="ttc" id="aclassdl_1_1_array2_html_a9f6faa4b0ef5cdf41954d4ff653e8ce5"><div class="ttname"><a href="classdl_1_1_array2.html#a9f6faa4b0ef5cdf41954d4ff653e8ce5">dl::Array2::begin</a></div><div class="ttdeci">auto begin()</div><div class="ttdef"><b>定义</b> <a href="#l00080">dl_array2.h:80</a></div></div>
-<div class="ttc" id="aclassdl_1_1_array2_html_aaa7a2f95debf007472907884cbd7972d"><div class="ttname"><a href="classdl_1_1_array2.html#aaa7a2f95debf007472907884cbd7972d">dl::Array2::GetData</a></div><div class="ttdeci">T * GetData()</div><div class="ttdef"><b>定义</b> <a href="#l00055">dl_array2.h:55</a></div></div>
-<div class="ttc" id="aclassdl_1_1_array2_html_abdcb9fc74c214c8f870e0c98585874a5"><div class="ttname"><a href="classdl_1_1_array2.html#abdcb9fc74c214c8f870e0c98585874a5">dl::Array2::GetBuffer</a></div><div class="ttdeci">std::byte * GetBuffer()</div><div class="ttdef"><b>定义</b> <a href="#l00050">dl_array2.h:50</a></div></div>
-<div class="ttc" id="aclassdl_1_1_array2_html_ad2ec76ac7d4f6c27b1dc2ca209a870c4"><div class="ttname"><a href="classdl_1_1_array2.html#ad2ec76ac7d4f6c27b1dc2ca209a870c4">dl::Array2::GetWidth</a></div><div class="ttdeci">unsigned GetWidth()</div><div class="ttdef"><b>定义</b> <a href="#l00060">dl_array2.h:60</a></div></div>
-<div class="ttc" id="aclassdl_1_1_array2_html_ad2f9085fe5d1e526959f9b0fdb5f0595"><div class="ttname"><a href="classdl_1_1_array2.html#ad2f9085fe5d1e526959f9b0fdb5f0595">dl::Array2::Array2</a></div><div class="ttdeci">Array2()</div><div class="ttdef"><b>定义</b> <a href="#l00089">dl_array2.h:89</a></div></div>
-<div class="ttc" id="aclassdl_1_1_array2_html_ae0be8050171e7ddefcb4876b1fa1fc53"><div class="ttname"><a href="classdl_1_1_array2.html#ae0be8050171e7ddefcb4876b1fa1fc53">dl::Array2::operator[]</a></div><div class="ttdeci">const T * operator[](std::size_t j) const</div><div class="ttdoc">返回第j行</div><div class="ttdef"><b>定义</b> <a href="#l00035">dl_array2.h:35</a></div></div>
-<div class="ttc" id="aclassdl_1_1_array2_html_af05858c3e98de89ff9b31e2af4d74c5b"><div class="ttname"><a href="classdl_1_1_array2.html#af05858c3e98de89ff9b31e2af4d74c5b">dl::Array2::GetSize</a></div><div class="ttdeci">Size GetSize()</div><div class="ttdef"><b>定义</b> <a href="#l00070">dl_array2.h:70</a></div></div>
-<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>定义</b> <a href="#l00017">dl_array2.h:18</a></div></div>
-<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276">dl::KeyCode::W</a></div><div class="ttdeci">@ W</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00123">dl_input.h:123</a></div></div>
-<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::KeyCode::T</a></div><div class="ttdeci">@ T</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00120">dl_input.h:120</a></div></div>
-<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196">dl::KeyCode::H</a></div><div class="ttdeci">@ H</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00108">dl_input.h:108</a></div></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="foldopen" id="foldopen00103" data-start="{" data-end="}">
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="classdl_1_1_array2.html#ad2f9085fe5d1e526959f9b0fdb5f0595">  103</a></span>    <a class="code hl_function" href="classdl_1_1_array2.html#ad2f9085fe5d1e526959f9b0fdb5f0595">Array2</a>()</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    {</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j = 0; j &lt; <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196">H</a>; ++j)</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            _ptrLine[j] = &amp;_data[j * <a class="code hl_enumvalue" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276">W</a>];</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    }</div>
+</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    std::array&lt;T, W * H&gt; _data;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    std::array&lt;T*, H&gt; _ptrLine;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>};</div>
+</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>}</div>
+</div>
+<div class="ttc" id="aclassdl_1_1_array2_html_a286e76156c5d96c577107b6d40725cfe"><div class="ttname"><a href="classdl_1_1_array2.html#a286e76156c5d96c577107b6d40725cfe">dl::Array2::GetRef</a></div><div class="ttdeci">T &amp; GetRef(size_t j, size_t i)</div><div class="ttdef"><b>定义</b> <a href="#l00048">dl_array2.h:48</a></div></div>
+<div class="ttc" id="aclassdl_1_1_array2_html_a2db4fd51a49f2ae48a810ca7c1578f50"><div class="ttname"><a href="classdl_1_1_array2.html#a2db4fd51a49f2ae48a810ca7c1578f50">dl::Array2::Fill</a></div><div class="ttdeci">void Fill(const T &amp;v)</div><div class="ttdoc">填充值</div><div class="ttdef"><b>定义</b> <a href="#l00058">dl_array2.h:58</a></div></div>
+<div class="ttc" id="aclassdl_1_1_array2_html_a2fac0734b9025780eb8b5202837259fc"><div class="ttname"><a href="classdl_1_1_array2.html#a2fac0734b9025780eb8b5202837259fc">dl::Array2::end</a></div><div class="ttdeci">auto end()</div><div class="ttdef"><b>定义</b> <a href="#l00098">dl_array2.h:98</a></div></div>
+<div class="ttc" id="aclassdl_1_1_array2_html_a60af3f910621c09b430b5ed652929b97"><div class="ttname"><a href="classdl_1_1_array2.html#a60af3f910621c09b430b5ed652929b97">dl::Array2::Get</a></div><div class="ttdeci">const T &amp; Get(size_t j, size_t i) const</div><div class="ttdef"><b>定义</b> <a href="#l00042">dl_array2.h:42</a></div></div>
+<div class="ttc" id="aclassdl_1_1_array2_html_a852ef4b6d6aabce2b8eedc7fde1e2bf0"><div class="ttname"><a href="classdl_1_1_array2.html#a852ef4b6d6aabce2b8eedc7fde1e2bf0">dl::Array2::GetHeight</a></div><div class="ttdeci">unsigned GetHeight()</div><div class="ttdef"><b>定义</b> <a href="#l00079">dl_array2.h:79</a></div></div>
+<div class="ttc" id="aclassdl_1_1_array2_html_a86b97a034746f70fcde14cefa38e395d"><div class="ttname"><a href="classdl_1_1_array2.html#a86b97a034746f70fcde14cefa38e395d">dl::Array2::GetSizeByte</a></div><div class="ttdeci">size_t GetSizeByte()</div><div class="ttdef"><b>定义</b> <a href="#l00089">dl_array2.h:89</a></div></div>
+<div class="ttc" id="aclassdl_1_1_array2_html_a8e35e5dc7479c640d56b968e8058e3b4"><div class="ttname"><a href="classdl_1_1_array2.html#a8e35e5dc7479c640d56b968e8058e3b4">dl::Array2::operator[]</a></div><div class="ttdeci">T * operator[](std::size_t j)</div><div class="ttdoc">返回第j行</div><div class="ttdef"><b>定义</b> <a href="#l00028">dl_array2.h:28</a></div></div>
+<div class="ttc" id="aclassdl_1_1_array2_html_a9f6faa4b0ef5cdf41954d4ff653e8ce5"><div class="ttname"><a href="classdl_1_1_array2.html#a9f6faa4b0ef5cdf41954d4ff653e8ce5">dl::Array2::begin</a></div><div class="ttdeci">auto begin()</div><div class="ttdef"><b>定义</b> <a href="#l00094">dl_array2.h:94</a></div></div>
+<div class="ttc" id="aclassdl_1_1_array2_html_aaa7a2f95debf007472907884cbd7972d"><div class="ttname"><a href="classdl_1_1_array2.html#aaa7a2f95debf007472907884cbd7972d">dl::Array2::GetData</a></div><div class="ttdeci">T * GetData()</div><div class="ttdef"><b>定义</b> <a href="#l00069">dl_array2.h:69</a></div></div>
+<div class="ttc" id="aclassdl_1_1_array2_html_abdcb9fc74c214c8f870e0c98585874a5"><div class="ttname"><a href="classdl_1_1_array2.html#abdcb9fc74c214c8f870e0c98585874a5">dl::Array2::GetBuffer</a></div><div class="ttdeci">std::byte * GetBuffer()</div><div class="ttdef"><b>定义</b> <a href="#l00064">dl_array2.h:64</a></div></div>
+<div class="ttc" id="aclassdl_1_1_array2_html_ad2ec76ac7d4f6c27b1dc2ca209a870c4"><div class="ttname"><a href="classdl_1_1_array2.html#ad2ec76ac7d4f6c27b1dc2ca209a870c4">dl::Array2::GetWidth</a></div><div class="ttdeci">unsigned GetWidth()</div><div class="ttdef"><b>定义</b> <a href="#l00074">dl_array2.h:74</a></div></div>
+<div class="ttc" id="aclassdl_1_1_array2_html_ad2f9085fe5d1e526959f9b0fdb5f0595"><div class="ttname"><a href="classdl_1_1_array2.html#ad2f9085fe5d1e526959f9b0fdb5f0595">dl::Array2::Array2</a></div><div class="ttdeci">Array2()</div><div class="ttdef"><b>定义</b> <a href="#l00103">dl_array2.h:103</a></div></div>
+<div class="ttc" id="aclassdl_1_1_array2_html_ae0be8050171e7ddefcb4876b1fa1fc53"><div class="ttname"><a href="classdl_1_1_array2.html#ae0be8050171e7ddefcb4876b1fa1fc53">dl::Array2::operator[]</a></div><div class="ttdeci">const T * operator[](std::size_t j) const</div><div class="ttdoc">返回第j行</div><div class="ttdef"><b>定义</b> <a href="#l00036">dl_array2.h:36</a></div></div>
+<div class="ttc" id="aclassdl_1_1_array2_html_af05858c3e98de89ff9b31e2af4d74c5b"><div class="ttname"><a href="classdl_1_1_array2.html#af05858c3e98de89ff9b31e2af4d74c5b">dl::Array2::GetSize</a></div><div class="ttdeci">Size GetSize()</div><div class="ttdef"><b>定义</b> <a href="#l00084">dl_array2.h:84</a></div></div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>定义</b> <a href="#l00018">dl_array2.h:19</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276">dl::KeyCode::W</a></div><div class="ttdeci">@ W</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00125">dl_input.h:125</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">dl::KeyCode::T</a></div><div class="ttdeci">@ T</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00122">dl_input.h:122</a></div></div>
+<div class="ttc" id="anamespacedl_html_a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196"><div class="ttname"><a href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196">dl::KeyCode::H</a></div><div class="ttdeci">@ H</div><div class="ttdef"><b>定义</b> <a href="dl__input_8h_source.html#l00110">dl_input.h:110</a></div></div>
 <div class="ttc" id="anamespacedl_html_af4b025efbd5dae0045cce4cbc9546416"><div class="ttname"><a href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">dl::Size</a></div><div class="ttdeci">PointU Size</div><div class="ttdef"><b>定义</b> <a href="dl__type__def_8h_source.html#l00034">dl_type_def.h:34</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->

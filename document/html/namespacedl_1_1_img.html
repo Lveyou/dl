@@ -64,6 +64,9 @@ $(function(){ initResizable(false); });
   <div class="headertitle"><div class="title">dl::Img 命名空间参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>图像操作  
+<a href="#details">更多...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
@@ -103,10 +106,14 @@ $(function(){ initResizable(false); });
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 变量</h2></td></tr>
-<tr class="memitem:ab63d0ee77f71e56c8da9ecf18075279c" id="r_ab63d0ee77f71e56c8da9ecf18075279c"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab63d0ee77f71e56c8da9ecf18075279c">REGEX_FORMAT</a> = &quot;.(jpg|png|tag|bmp|psd|gif|hdr|pic)$&quot;</td></tr>
+<tr class="memitem:ab63d0ee77f71e56c8da9ecf18075279c" id="r_ab63d0ee77f71e56c8da9ecf18075279c"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab63d0ee77f71e56c8da9ecf18075279c">REGEX_FORMAT</a> = &quot;.(jpg|png|tag|bmp|gif|hdr|pic)$&quot;</td></tr>
 <tr class="separator:ab63d0ee77f71e56c8da9ecf18075279c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aade43d0137b5cfeb56cbef5c413d479c" id="r_aade43d0137b5cfeb56cbef5c413d479c"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aade43d0137b5cfeb56cbef5c413d479c">REGEX_FORMAT_JSON</a> = &quot;.(jpg|png|tag|bmp|gif|hdr|pic|<a class="el" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>)$&quot;</td></tr>
+<tr class="separator:aade43d0137b5cfeb56cbef5c413d479c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">枚举类型说明</h2>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>图像操作 </p>
+</div><h2 class="groupheader">枚举类型说明</h2>
 <a id="adc377cb0ff3212e35fbdfeb9b2135a9c" name="adc377cb0ff3212e35fbdfeb9b2135a9c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adc377cb0ff3212e35fbdfeb9b2135a9c">&#9670;&#160;</a></span>ExtendMode</h2>
 
@@ -131,7 +138,7 @@ $(function(){ initResizable(false); });
 <tr><td class="fieldname"><a id="adc377cb0ff3212e35fbdfeb9b2135a9cae8606d021da140a92c7eba8d9b8af84f" name="adc377cb0ff3212e35fbdfeb9b2135a9cae8606d021da140a92c7eba8d9b8af84f"></a>COPY&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="dl__image_8h_source.html">dl_image.h</a> 第 <a class="el" href="dl__image_8h_source.html#l00128">128</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__image_8h_source.html">dl_image.h</a> 第 <a class="el" href="dl__image_8h_source.html#l00130">130</a> 行定义.</p>
 
 </div>
 </div>
@@ -230,7 +237,7 @@ $(function(){ initResizable(false); });
 <p>计算返回最小包围盒（去除边缘的全透明像素） </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">rect</td><td>传入包围盒，返回缩小后的 </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">rect</td><td>传入包围盒，返回缩小后的，可能返回空矩形（全透明） </td></tr>
   </table>
   </dd>
 </dl>
@@ -333,7 +340,7 @@ $(function(){ initResizable(false); });
 </dl>
 <dl class="section note"><dt>注解</dt><dd>依赖stb_image库，注意必须全小写 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__image_8h_source.html">dl_image.h</a> 第 <a class="el" href="dl__image_8h_source.html#l00076">76</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__image_8h_source.html">dl_image.h</a> 第 <a class="el" href="dl__image_8h_source.html#l00077">77</a> 行定义.</p>
 
 </div>
 </div>
@@ -418,7 +425,7 @@ $(function(){ initResizable(false); });
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::string_view dl::Img::REGEX_FORMAT = &quot;.(jpg|png|tag|bmp|psd|gif|hdr|pic)$&quot;</td>
+          <td class="memname">std::string_view dl::Img::REGEX_FORMAT = &quot;.(jpg|png|tag|bmp|gif|hdr|pic)$&quot;</td>
         </tr>
       </table>
   </td>
@@ -428,7 +435,31 @@ $(function(){ initResizable(false); });
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__image_8h_source.html">dl_image.h</a> 第 <a class="el" href="dl__image_8h_source.html#l00088">88</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__image_8h_source.html">dl_image.h</a> 第 <a class="el" href="dl__image_8h_source.html#l00089">89</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aade43d0137b5cfeb56cbef5c413d479c" name="aade43d0137b5cfeb56cbef5c413d479c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aade43d0137b5cfeb56cbef5c413d479c">&#9670;&#160;</a></span>REGEX_FORMAT_JSON</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string_view dl::Img::REGEX_FORMAT_JSON = &quot;.(jpg|png|tag|bmp|gif|hdr|pic|<a class="el" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>)$&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__image_8h_source.html">dl_image.h</a> 第 <a class="el" href="dl__image_8h_source.html#l00090">90</a> 行定义.</p>
 
 </div>
 </div>

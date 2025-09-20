@@ -66,6 +66,9 @@ $(function(){ initResizable(false); });
 </div><!--header-->
 <div class="contents">
 
+<p>2d文本绘制对象  
+ <a href="#details">更多...</a></p>
+
 <p><code>#include &lt;<a class="el" href="dl__text_8h_source.html">dl_text.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
@@ -83,7 +86,7 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a757ea4c408d44b274c5f696a8098f4ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置是否要格式化字符串（默认为否）  <br /></td></tr>
 <tr class="separator:a757ea4c408d44b274c5f696a8098f4ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5512b70d705102d2ee53ea4ad2ee6539" id="r_a5512b70d705102d2ee53ea4ad2ee6539"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5512b70d705102d2ee53ea4ad2ee6539">SetLayoutAlign</a> (<a class="el" href="namespacedl_1_1_align.html#a5151d3d49e4c178180183ec07e428129">Align::Direction</a> dir_h)</td></tr>
-<tr class="memdesc:a5512b70d705102d2ee53ea4ad2ee6539"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置布局属性（单行而已）  <br /></td></tr>
+<tr class="memdesc:a5512b70d705102d2ee53ea4ad2ee6539"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置布局属性（多行内的单行）  <br /></td></tr>
 <tr class="separator:a5512b70d705102d2ee53ea4ad2ee6539"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa31328fee11fd51ffc4ee66042b82370" id="r_aa31328fee11fd51ffc4ee66042b82370"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa31328fee11fd51ffc4ee66042b82370">SetPositionAlign</a> (const <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> &amp;pos={}, const <a class="el" href="namespacedl_1_1_align.html#a0fefef282a8c452f163d40135c44055b">Align::Direction2</a> &amp;dir=<a class="el" href="namespacedl_1_1_align.html#ad84b240b963cebbd1b30aa69916dee5b">Align::LT</a>)</td></tr>
 <tr class="memdesc:aa31328fee11fd51ffc4ee66042b82370"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置Coor位置，来整体对齐  <br /></td></tr>
@@ -141,6 +144,9 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a0fbbe095cbceb31623e1673c4f0cf784" id="r_a0fbbe095cbceb31623e1673c4f0cf784"><td class="memItemLeft" align="right" valign="top">unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0fbbe095cbceb31623e1673c4f0cf784">GetFontSize</a> (<a class="el" href="namespacedl.html#a240b6479a55993be684ab4755151a1ab">TextParam</a> type=<a class="el" href="namespacedl.html#a240b6479a55993be684ab4755151a1aba1e23852820b9154316c7c06e2b7ba051">TextParam::NORMAL</a>)</td></tr>
 <tr class="memdesc:a0fbbe095cbceb31623e1673c4f0cf784"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回字体大小  <br /></td></tr>
 <tr class="separator:a0fbbe095cbceb31623e1673c4f0cf784"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf5b4743f8302a3c221352efca8c8785" id="r_acf5b4743f8302a3c221352efca8c8785"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf5b4743f8302a3c221352efca8c8785">SetUI</a> (bool ui)</td></tr>
+<tr class="memdesc:acf5b4743f8302a3c221352efca8c8785"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否被光标选中  <br /></td></tr>
+<tr class="separator:acf5b4743f8302a3c221352efca8c8785"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3b3cf8171ebec0f58d29723714c8135c" id="r_a3b3cf8171ebec0f58d29723714c8135c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b3cf8171ebec0f58d29723714c8135c">IsPickup</a> ()</td></tr>
 <tr class="memdesc:a3b3cf8171ebec0f58d29723714c8135c"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否被光标选中  <br /></td></tr>
 <tr class="separator:a3b3cf8171ebec0f58d29723714c8135c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -162,6 +168,8 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a24dd81a076fe9c64efc3f0ee89e0263b" id="r_a24dd81a076fe9c64efc3f0ee89e0263b"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24dd81a076fe9c64efc3f0ee89e0263b">Pos2CursorIndex</a> (const <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> &amp;pos)</td></tr>
 <tr class="memdesc:a24dd81a076fe9c64efc3f0ee89e0263b"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回所在位置（本地坐标系）的光标下标  <br /></td></tr>
 <tr class="separator:a24dd81a076fe9c64efc3f0ee89e0263b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea6c3f837a7c6c041fad378e98ac3279" id="r_aea6c3f837a7c6c041fad378e98ac3279"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea6c3f837a7c6c041fad378e98ac3279">RenderDebug</a> ()</td></tr>
+<tr class="separator:aea6c3f837a7c6c041fad378e98ac3279"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af090c11863cdc6ca6e18cefd855473ec" id="r_af090c11863cdc6ca6e18cefd855473ec"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af090c11863cdc6ca6e18cefd855473ec">~Text</a> ()</td></tr>
 <tr class="separator:af090c11863cdc6ca6e18cefd855473ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -173,7 +181,8 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:a443ba6a748f86909895043413a661e02"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock">
+<div class="textblock"><p>2d文本绘制对象 </p>
+
 <p class="definition">在文件 <a class="el" href="dl__text_8h_source.html">dl_text.h</a> 第 <a class="el" href="dl__text_8h_source.html#l00100">100</a> 行定义.</p>
 </div><h2 class="groupheader">构造及析构函数说明</h2>
 <a id="af090c11863cdc6ca6e18cefd855473ec" name="af090c11863cdc6ca6e18cefd855473ec"></a>
@@ -547,6 +556,23 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
+<a id="aea6c3f837a7c6c041fad378e98ac3279" name="aea6c3f837a7c6c041fad378e98ac3279"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea6c3f837a7c6c041fad378e98ac3279">&#9670;&#160;</a></span>RenderDebug()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::Text::RenderDebug </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="adc4a73f523cc838a4afe031f64b0e6e4" name="adc4a73f523cc838a4afe031f64b0e6e4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adc4a73f523cc838a4afe031f64b0e6e4">&#9670;&#160;</a></span>SetBackground() <span class="overload">[1/2]</span></h2>
 
@@ -733,7 +759,7 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>设置布局属性（单行而已） </p>
+<p>设置布局属性（多行内的单行） </p>
 
 <p class="definition">在文件 <a class="el" href="dl__text_8h_source.html">dl_text.h</a> 第 <a class="el" href="dl__text_8h_source.html#l00143">143</a> 行定义.</p>
 
@@ -948,6 +974,35 @@ Public 成员函数</h2></td></tr>
  </dd>
 <dd>
 特殊的 [c]、[f] 还原到字体本身颜色和字体 </dd></dl>
+
+</div>
+</div>
+<a id="acf5b4743f8302a3c221352efca8c8785" name="acf5b4743f8302a3c221352efca8c8785"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf5b4743f8302a3c221352efca8c8785">&#9670;&#160;</a></span>SetUI()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::Text::SetUI </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>ui</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否被光标选中 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__text_8h_source.html">dl_text.h</a> 第 <a class="el" href="dl__text_8h_source.html#l00289">289</a> 行定义.</p>
 
 </div>
 </div>

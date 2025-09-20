@@ -93,6 +93,7 @@ $(function(){ initResizable(false); });
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html">dl</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_string.html">dl::String</a></td></tr>
+<tr class="memdesc:namespacedl_1_1_string"><td class="mdescLeft">&#160;</td><td class="mdescRight">字符串操作 <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
@@ -119,6 +120,10 @@ $(function(){ initResizable(false); });
 <tr class="memitem:ac9c6f52a83269773e129f7f39a60774e"><td class="memTemplItemLeft" align="right" valign="top">std::string&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#ac9c6f52a83269773e129f7f39a60774e">dl::to_string</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;arr, std::string_view delimiter=&quot;, &quot;)</td></tr>
 <tr class="memdesc:ac9c6f52a83269773e129f7f39a60774e"><td class="mdescLeft">&#160;</td><td class="mdescRight">array通用to_string  <br /></td></tr>
 <tr class="separator:ac9c6f52a83269773e129f7f39a60774e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a28769e749afd618378f3684dfbc7ae85" id="r_a28769e749afd618378f3684dfbc7ae85"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:a28769e749afd618378f3684dfbc7ae85"><td class="memTemplItemLeft" align="right" valign="top">std::string&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a28769e749afd618378f3684dfbc7ae85">dl::to_string_ex</a> (const std::vector&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; &amp;vec, std::string_view delimiter=&quot;, &quot;)</td></tr>
+<tr class="memdesc:a28769e749afd618378f3684dfbc7ae85"><td class="mdescLeft">&#160;</td><td class="mdescRight">vector通用to_string  <br /></td></tr>
+<tr class="separator:a28769e749afd618378f3684dfbc7ae85"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a82ae260a1a91c19499e68a18b77051a5" id="r_a82ae260a1a91c19499e68a18b77051a5"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a82ae260a1a91c19499e68a18b77051a5">dl::to_string</a> (std::error_code code)</td></tr>
 <tr class="memdesc:a82ae260a1a91c19499e68a18b77051a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">错误码信息  <br /></td></tr>
 <tr class="separator:a82ae260a1a91c19499e68a18b77051a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -129,12 +134,15 @@ $(function(){ initResizable(false); });
 <tr class="memitem:a3f1a419c5311078a687a43f1ed493505" id="r_a3f1a419c5311078a687a43f1ed493505"><td class="memItemLeft" align="right" valign="top">template&lt;&gt; </td></tr>
 <tr class="memitem:a3f1a419c5311078a687a43f1ed493505"><td class="memTemplItemLeft" align="right" valign="top">std::string&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a3f1a419c5311078a687a43f1ed493505">dl::to_string&lt; Buffer &gt;</a> (<a class="el" href="namespacedl.html#a6e3289cc5115dab4f1818f19fb766e94">Buffer</a> buf)</td></tr>
 <tr class="separator:a3f1a419c5311078a687a43f1ed493505"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aee85e8067cbc4e62b25fe13ad66616e4" id="r_aee85e8067cbc4e62b25fe13ad66616e4"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#aee85e8067cbc4e62b25fe13ad66616e4">dl::to_string_check</a> (<a class="el" href="namespacedl.html#a0e44c1b516814389464e02ec1e842e7f">BufferView</a> buf)</td></tr>
-<tr class="memdesc:aee85e8067cbc4e62b25fe13ad66616e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">buf转为utf8字符串（进行检查）  <br /></td></tr>
-<tr class="separator:aee85e8067cbc4e62b25fe13ad66616e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad97b944061c98603d1f241dbf82de593" id="r_ad97b944061c98603d1f241dbf82de593"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ad97b944061c98603d1f241dbf82de593">dl::to_string_check</a> (<a class="el" href="namespacedl.html#a0e44c1b516814389464e02ec1e842e7f">BufferView</a> buf, bool tips=true)</td></tr>
+<tr class="memdesc:ad97b944061c98603d1f241dbf82de593"><td class="mdescLeft">&#160;</td><td class="mdescRight">buf转为utf8字符串（进行检查）  <br /></td></tr>
+<tr class="separator:ad97b944061c98603d1f241dbf82de593"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aee28672107f87058104e2c57ca4d7d93" id="r_aee28672107f87058104e2c57ca4d7d93"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#aee28672107f87058104e2c57ca4d7d93">dl::to_string_hex</a> (<a class="el" href="namespacedl.html#a0e44c1b516814389464e02ec1e842e7f">BufferView</a> buf, bool add_tag=false)</td></tr>
 <tr class="memdesc:aee28672107f87058104e2c57ca4d7d93"><td class="mdescLeft">&#160;</td><td class="mdescRight">buf转为16进制字符串  <br /></td></tr>
 <tr class="separator:aee28672107f87058104e2c57ca4d7d93"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabddf788aef6db706892fec8787d5f54" id="r_aabddf788aef6db706892fec8787d5f54"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#aabddf788aef6db706892fec8787d5f54">dl::to_string_auto</a> (<a class="el" href="namespacedl.html#a0e44c1b516814389464e02ec1e842e7f">BufferView</a> buf, bool add_tag=false)</td></tr>
+<tr class="memdesc:aabddf788aef6db706892fec8787d5f54"><td class="mdescLeft">&#160;</td><td class="mdescRight">buf转为字符串，若不为utf8则转为16进制  <br /></td></tr>
+<tr class="separator:aabddf788aef6db706892fec8787d5f54"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adebc4d068c47c4ac30860fdda5d12b09" id="r_adebc4d068c47c4ac30860fdda5d12b09"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a2deb3e79723ed0c188c47443a48744b7">Float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl_1_1_string.html#adebc4d068c47c4ac30860fdda5d12b09">dl::String::toFloat</a> (std::string_view str)</td></tr>
 <tr class="memdesc:adebc4d068c47c4ac30860fdda5d12b09"><td class="mdescLeft">&#160;</td><td class="mdescRight">字符串 -&gt; <a class="el" href="namespacedl.html#a2deb3e79723ed0c188c47443a48744b7">Float</a>  <br /></td></tr>
 <tr class="separator:adebc4d068c47c4ac30860fdda5d12b09"><td class="memSeparator" colspan="2">&#160;</td></tr>

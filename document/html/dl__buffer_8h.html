@@ -70,6 +70,7 @@ $(function(){ initResizable(false); });
 <div class="textblock"><code>#include &lt;vector&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &lt;span&gt;</code><br />
+<code>#include &lt;cstring&gt;</code><br />
 </div>
 <p><a href="dl__buffer_8h_source.html">浏览该文件的源代码.</a></p>
 <table class="memberdecls">
@@ -94,15 +95,14 @@ $(function(){ initResizable(false); });
 <tr class="memdesc:a7d3ded67a5e3463c8348bba2162051f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建buffer视图  <br /></td></tr>
 <tr class="separator:a7d3ded67a5e3463c8348bba2162051f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad6a32dae158cc7b7bee1ef87c3448ce6" id="r_ad6a32dae158cc7b7bee1ef87c3448ce6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a0e44c1b516814389464e02ec1e842e7f">BufferView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ad6a32dae158cc7b7bee1ef87c3448ce6">dl::CreateBufferView</a> (unsigned char *p, size_t i)</td></tr>
-<tr class="memdesc:ad6a32dae158cc7b7bee1ef87c3448ce6"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建buffer视图  <br /></td></tr>
 <tr class="separator:ad6a32dae158cc7b7bee1ef87c3448ce6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8bc099c2c8ef53ef167e17d64227be8" id="r_ad8bc099c2c8ef53ef167e17d64227be8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a0e44c1b516814389464e02ec1e842e7f">BufferView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ad8bc099c2c8ef53ef167e17d64227be8">dl::CreateBufferView</a> (<a class="el" href="namespacedl.html#a0e44c1b516814389464e02ec1e842e7f">BufferView</a> buf, size_t i)</td></tr>
+<tr class="separator:ad8bc099c2c8ef53ef167e17d64227be8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a829c1182111504baf9f1e769cbfe278f" id="r_a829c1182111504baf9f1e769cbfe278f"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, size_t N&gt; </td></tr>
 <tr class="memitem:a829c1182111504baf9f1e769cbfe278f"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a0e44c1b516814389464e02ec1e842e7f">BufferView</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a829c1182111504baf9f1e769cbfe278f">dl::CreateBufferView</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;v)</td></tr>
-<tr class="memdesc:a829c1182111504baf9f1e769cbfe278f"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建buffer视图  <br /></td></tr>
 <tr class="separator:a829c1182111504baf9f1e769cbfe278f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a417e43a2f182fb1a616cd48cf100ba99" id="r_a417e43a2f182fb1a616cd48cf100ba99"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
 <tr class="memitem:a417e43a2f182fb1a616cd48cf100ba99"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a0e44c1b516814389464e02ec1e842e7f">BufferView</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a417e43a2f182fb1a616cd48cf100ba99">dl::CreateBufferView</a> (const std::vector&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &gt; &amp;v)</td></tr>
-<tr class="memdesc:a417e43a2f182fb1a616cd48cf100ba99"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建buffer视图  <br /></td></tr>
 <tr class="separator:a417e43a2f182fb1a616cd48cf100ba99"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad10d3da4262741df97331a04dbb4e276" id="r_ad10d3da4262741df97331a04dbb4e276"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ad10d3da4262741df97331a04dbb4e276">dl::BufferAppend</a> (<a class="el" href="namespacedl.html#a6e3289cc5115dab4f1818f19fb766e94">Buffer</a> &amp;buf, <a class="el" href="namespacedl.html#a0e44c1b516814389464e02ec1e842e7f">BufferView</a> buf_app)</td></tr>
 <tr class="memdesc:ad10d3da4262741df97331a04dbb4e276"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加数据  <br /></td></tr>

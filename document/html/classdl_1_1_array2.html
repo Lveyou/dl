@@ -64,6 +64,9 @@ $(function(){ initResizable(false); });
 </div><!--header-->
 <div class="contents">
 
+<p>二维array  
+ <a href="#details">更多...</a></p>
+
 <p><code>#include &lt;<a class="el" href="dl__array2_8h_source.html">dl_array2.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -74,6 +77,10 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:ae0be8050171e7ddefcb4876b1fa1fc53" id="r_ae0be8050171e7ddefcb4876b1fa1fc53"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0be8050171e7ddefcb4876b1fa1fc53">operator[]</a> (std::size_t j) const</td></tr>
 <tr class="memdesc:ae0be8050171e7ddefcb4876b1fa1fc53"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回第j行  <br /></td></tr>
 <tr class="separator:ae0be8050171e7ddefcb4876b1fa1fc53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60af3f910621c09b430b5ed652929b97" id="r_a60af3f910621c09b430b5ed652929b97"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a60af3f910621c09b430b5ed652929b97">Get</a> (size_t j, size_t i) const</td></tr>
+<tr class="separator:a60af3f910621c09b430b5ed652929b97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a286e76156c5d96c577107b6d40725cfe" id="r_a286e76156c5d96c577107b6d40725cfe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a286e76156c5d96c577107b6d40725cfe">GetRef</a> (size_t j, size_t i)</td></tr>
+<tr class="separator:a286e76156c5d96c577107b6d40725cfe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2db4fd51a49f2ae48a810ca7c1578f50" id="r_a2db4fd51a49f2ae48a810ca7c1578f50"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2db4fd51a49f2ae48a810ca7c1578f50">Fill</a> (const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v)</td></tr>
 <tr class="memdesc:a2db4fd51a49f2ae48a810ca7c1578f50"><td class="mdescLeft">&#160;</td><td class="mdescRight">填充值  <br /></td></tr>
 <tr class="separator:a2db4fd51a49f2ae48a810ca7c1578f50"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -98,8 +105,9 @@ Public 成员函数</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, size_t W, size_t H&gt;<br />
-class dl::Array2&lt; T, W, H &gt;</div>
-<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00021">21</a> 行定义.</p>
+class dl::Array2&lt; T, W, H &gt;</div><p>二维array </p>
+
+<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00022">22</a> 行定义.</p>
 </div><h2 class="groupheader">构造及析构函数说明</h2>
 <a id="ad2f9085fe5d1e526959f9b0fdb5f0595" name="ad2f9085fe5d1e526959f9b0fdb5f0595"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad2f9085fe5d1e526959f9b0fdb5f0595">&#9670;&#160;</a></span>Array2()</h2>
@@ -126,7 +134,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00089">89</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00103">103</a> 行定义.</p>
 
 </div>
 </div>
@@ -156,7 +164,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00080">80</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00094">94</a> 行定义.</p>
 
 </div>
 </div>
@@ -185,7 +193,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00084">84</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00098">98</a> 行定义.</p>
 
 </div>
 </div>
@@ -216,7 +224,40 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>填充值 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00044">44</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00058">58</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a60af3f910621c09b430b5ed652929b97" name="a60af3f910621c09b430b5ed652929b97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60af3f910621c09b430b5ed652929b97">&#9670;&#160;</a></span>Get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, size_t W, size_t H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp; <a class="el" href="classdl_1_1_array2.html">dl::Array2</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276">W</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196">H</a> &gt;::Get </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>i</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00042">42</a> 行定义.</p>
 
 </div>
 </div>
@@ -245,7 +286,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00050">50</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00064">64</a> 行定义.</p>
 
 </div>
 </div>
@@ -274,7 +315,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00055">55</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00069">69</a> 行定义.</p>
 
 </div>
 </div>
@@ -303,7 +344,40 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00065">65</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00079">79</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a286e76156c5d96c577107b6d40725cfe" name="a286e76156c5d96c577107b6d40725cfe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a286e76156c5d96c577107b6d40725cfe">&#9670;&#160;</a></span>GetRef()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, size_t W, size_t H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp; <a class="el" href="classdl_1_1_array2.html">dl::Array2</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a61e9c06ea9a85a5088a499df6458d276">W</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ac1d9f50f86825a1a2302ec2449c17196">H</a> &gt;::GetRef </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>i</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00048">48</a> 行定义.</p>
 
 </div>
 </div>
@@ -332,7 +406,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00070">70</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00084">84</a> 行定义.</p>
 
 </div>
 </div>
@@ -361,7 +435,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00075">75</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00089">89</a> 行定义.</p>
 
 </div>
 </div>
@@ -390,7 +464,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00060">60</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00074">74</a> 行定义.</p>
 
 </div>
 </div>
@@ -421,7 +495,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回第j行 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00027">27</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00028">28</a> 行定义.</p>
 
 </div>
 </div>
@@ -452,7 +526,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回第j行 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00035">35</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__array2_8h_source.html">dl_array2.h</a> 第 <a class="el" href="dl__array2_8h_source.html#l00036">36</a> 行定义.</p>
 
 </div>
 </div>

@@ -70,6 +70,7 @@ $(function(){ initResizable(false); });
 <div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;cassert&gt;</code><br />
 <code>#include &lt;stack&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 <code>#include &quot;<a class="el" href="dl__concept_8h_source.html">base/dl_concept.h</a>&quot;</code><br />
 </div>
@@ -108,6 +109,9 @@ $(function(){ initResizable(false); });
 <tr class="memitem:a95c240df3f9d27c78d881ddd586f4baf"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a95c240df3f9d27c78d881ddd586f4baf">dl::limit_bigger</a> (std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;a, const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;limit)</td></tr>
 <tr class="memdesc:a95c240df3f9d27c78d881ddd586f4baf"><td class="mdescLeft">&#160;</td><td class="mdescRight">限制到大于某个值，如果修改了原值则返回true  <br /></td></tr>
 <tr class="separator:a95c240df3f9d27c78d881ddd586f4baf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5da7124e2917c29d69fd25cd410c7c51" id="r_a5da7124e2917c29d69fd25cd410c7c51"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:a5da7124e2917c29d69fd25cd410c7c51"><td class="memTemplItemLeft" align="right" valign="top">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#a5da7124e2917c29d69fd25cd410c7c51">dl::as_const</a> (<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;a)</td></tr>
+<tr class="separator:a5da7124e2917c29d69fd25cd410c7c51"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aea1295180977bdc90874f6863bc839e6" id="r_aea1295180977bdc90874f6863bc839e6"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce">V</a>&gt; </td></tr>
 <tr class="memitem:aea1295180977bdc90874f6863bc839e6"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedl.html#aea1295180977bdc90874f6863bc839e6">dl::erase_head_from_last</a> (<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;container, const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a5206560a306a2e085a437fd258eb57ce">V</a> &amp;a)</td></tr>
 <tr class="memdesc:aea1295180977bdc90874f6863bc839e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">从容器container中移除 最后 匹配到的a元素 之前（包含a）的所有元素，如果没有匹配到，则什么都不做。  <br /></td></tr>
