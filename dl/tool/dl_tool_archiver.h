@@ -24,7 +24,7 @@ namespace dl::Tool
 	constexpr uint16_t ARCHIVER_TYPE = 0x4002;
 	constexpr uint8_t ARCHIVER_VERSION = 1;
 
-//! 
+//! 文件夹打包解包器
 class Archiver
 {
 public:

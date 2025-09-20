@@ -18,6 +18,7 @@
 #include "io/dl_log.h"
 #include "base/dl_string.h"
 
+//! 方向、对齐定义
 namespace dl::Align
 {
 enum class Direction : int

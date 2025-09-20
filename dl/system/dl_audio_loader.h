@@ -17,7 +17,7 @@
 
 namespace dl
 {
-
+//! 音频文件解析器
 class AudioLoader
 {
 public:
@@ -38,7 +38,7 @@ public:
 	~AudioLoader();
 };
 
-//16字节
+//! wav格式信息 16字节
 struct WAVEFormat 
 {
 	int16_t audioFormat;

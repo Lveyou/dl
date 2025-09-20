@@ -96,7 +96,7 @@ private:
 		return false;
 	}
 };
-
+//! xml文件处理
 class FileXml
 {
 public:

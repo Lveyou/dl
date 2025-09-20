@@ -17,7 +17,7 @@
 
 namespace dl
 {
-
+//! 3d相机
 class Camera
 {
 	friend class VK;

@@ -49,19 +49,3 @@
 #include <tool/dl_tool_archiver.h>
 #include <tool/dl_tool_manager.h>
 #include <tool/dl_tool_ctrl_2d.h>
-
-
-//#include <render/dl_factory.h>
-//#include <dl_type.h>
-//#include <dl_io.h>
-//#include <dl_string.h>
-//#include <dl_system.h>
-//#include <dl_time.h>
-//#include <render/dl_sprite.h>
-//#include <render/dl_factory.h>
-//#include <dl_engine.h>
-//#include <io/dl_file.h>
-//#include <render/dl_graphics.h>
-//#include <io/dl_file_xlsx.h>
-//#include <misc/dl_code_writer.h>
-//#include <script/dl_tss.h>

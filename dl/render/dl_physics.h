@@ -38,7 +38,7 @@ public:
 	//btMotionState* _motion;//运动状态，可选 动态物体才有
 	size_t _idShape;//形状id
 };
-
+//! 3d刚体物理系统
 class Physics
 {
 public:

@@ -17,6 +17,7 @@
 
 namespace dl
 {
+//! 配置代码生成器
 class JsonConfig
 {
 public:

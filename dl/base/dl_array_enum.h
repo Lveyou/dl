@@ -16,7 +16,7 @@
 
 namespace dl
 {
-
+//! 枚举类数组
 template<typename V, auto N>
 class ArrayEnum
 {

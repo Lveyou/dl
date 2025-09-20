@@ -16,6 +16,7 @@
 
 namespace dl
 {
+//! 动作系统管理器
 class ActionManager
 {
 public:

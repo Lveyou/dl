@@ -60,6 +60,7 @@ inline ElementType String2ElementType(std::string_view str)
 
 class EditBox;
 
+//! UI面板
 class Panel
 {
 	friend class Manager;

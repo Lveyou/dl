@@ -1,14 +1,11 @@
 /**
-* @file		dl_factory.h
-* @brief	资源工厂
+* @file		dl_factory_imp.h
+* @brief	资源工厂实现
 *
 *
 * @version	1.1
 * @author	lveyou
 * @date		21-08-06
-*
-* @note		精灵是不具名的，存在于精灵表的序列之中。而精灵表具名。
-* @note		默认精灵与默认演员的隐含名字为“:”。
 */
 #pragma once
 

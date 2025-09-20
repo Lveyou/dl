@@ -16,8 +16,11 @@
 #include "tool/dl_tool_debug_info.h"
 #include "tool/dl_tool_ruler.h"
 
+//! 常用工具
 namespace dl::Tool
 {
+
+//! 工具集合
 class Manager
 {
 public:

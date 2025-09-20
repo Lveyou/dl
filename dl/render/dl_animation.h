@@ -29,6 +29,7 @@ enum class AnimationEnd
 	DISAPPEAR,	//!< 播完后不显示
 	START,		//!< 播完后回到起始
 };
+//! 2D帧动画
 class Animation
 {
 public:

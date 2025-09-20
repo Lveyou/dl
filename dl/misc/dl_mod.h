@@ -15,7 +15,7 @@
 
 namespace dl
 {
-//! 模组框架
+//! 模组
 class Mod
 {
 	friend class ModManager;
@@ -41,7 +41,7 @@ private:
 
 	bool _load_config(json& j);
 };
-
+//! 模组管理器
 class ModManager
 {
 public:	

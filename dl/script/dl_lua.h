@@ -26,6 +26,7 @@
 struct lua_State;
 namespace dl
 {
+//! lua脚本语言
 class LuaScript
 {
 public:

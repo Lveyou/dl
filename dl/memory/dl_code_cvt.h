@@ -16,7 +16,7 @@
 #include <string>
 
 #include "dl_buffer.h"
-
+//! 字符编码转换
 namespace dl::CodeCvt
 {
 
@@ -25,7 +25,7 @@ namespace dl::CodeCvt
 */
 Buffer CvtString(std::string_view from, std::string_view to, BufferView buf);
 
-
+//! utf8编码
 namespace Utf8
 {
 /**

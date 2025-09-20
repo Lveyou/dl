@@ -21,7 +21,7 @@
 
 namespace dl
 {
-
+//! 二维表（低优先级）
 template<typename T>
 class Table2
 {

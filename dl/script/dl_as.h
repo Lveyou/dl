@@ -21,6 +21,7 @@
 
 namespace dl
 {
+//! AngelScirpt脚本语言（低优先级支持，或废弃）
 class AngelScript
 {
 public:

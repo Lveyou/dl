@@ -26,7 +26,7 @@
 
 namespace dl
 { 
-
+//! freetype库字体解析
 class FreeType
 {
 public:

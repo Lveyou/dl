@@ -1,6 +1,6 @@
 /**
-* @file		dl_scene.h
-* @brief	场景
+* @file		dl_ui_scene.h
+* @brief	ui场景
 *
 *
 * @version	1.0

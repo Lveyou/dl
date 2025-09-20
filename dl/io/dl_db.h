@@ -16,8 +16,12 @@
 #include "base/dl_vector2.h"
 
 struct sqlite3;
+
+//! 数据库
 namespace dl::DB
 {
+
+//! SQLite 数据库
 class Sqlite
 {
 public:

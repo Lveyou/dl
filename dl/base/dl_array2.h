@@ -17,7 +17,7 @@
 
 namespace dl
 {
-
+//! 二维array
 template<typename T, size_t W, size_t H>
 class Array2
 {

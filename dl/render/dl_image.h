@@ -64,6 +64,7 @@ Image* createImageWebp(BufferView buf);
 */
 bool saveImage(const Image* img, std::string_view path_name);
 
+//! 图像操作
 namespace Img
 {
 /**

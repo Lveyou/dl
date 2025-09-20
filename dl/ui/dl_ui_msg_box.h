@@ -20,6 +20,7 @@ namespace dl::UI
 //! 消息框最大按钮数量
 constexpr size_t NUM_MSG_BOX_BTN = 10;
 
+//! UI消息框
 class MsgBox
 {
 public:

@@ -1,13 +1,13 @@
 /**
-* @file		dl_ui_button_modern.h
-* @brief	现代风格按钮
+* @file		dl_ui_button_normal.h
+* @brief	常见通用按钮
 *
 *
 * @version	1.0
 * @author	lveyou
 * @date		23-08-21
 *
-* @note		现代风格
+* @note		满足大部分情况
 */
 #pragma once
 

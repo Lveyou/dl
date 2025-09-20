@@ -23,6 +23,8 @@ namespace dl
 // Start	-1 -> 0
 // 完成		0 -> 1
 // Clear	1 -> -1
+
+//! 线程
 class Thread
 {
 	friend class ThreadManager;
@@ -81,6 +83,8 @@ private:
 // 1.创建线程对象
 // 2.运行线程（传入函数、自定义数据）
 // 3.删除线程对象
+
+//! 线程管理器
 class ThreadManager
 {
 public:

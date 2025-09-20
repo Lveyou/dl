@@ -41,7 +41,7 @@ enum class PadCode
 	X = 0x4000,
 	Y = 0x8000
 };
-
+//! 手柄
 class GamePad
 {
 	friend class InputImp;
@@ -208,6 +208,7 @@ enum class KeyCode : int
 
 class InputImp;
 class Coor;
+//! 键盘、鼠标、手柄等输入检测
 class Input
 {
 	friend class System;

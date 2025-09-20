@@ -24,7 +24,7 @@ enum class MenuNodeType
 	SWITCH,		// 开关
 	DIR			// 目录
 };
-//! 单个节点
+//! 菜单单个节点
 class MenuNode
 {
 	friend class Menu;
@@ -89,7 +89,7 @@ public:
 private:
 	std::vector<MenuTop> _allTop;
 };
-
+//! 菜单单个节点UI
 struct MenuNodeUI
 {
 	// 图标（开关）	文本（Alt控制键）	快捷键

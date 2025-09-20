@@ -47,7 +47,6 @@ namespace Cpt
 		T _v;
 	};
 
-	//! 函数，注意模板参数 需要实例化后不重复
 	//! 由于this指针在构造完成之前无效，不能在初始化列表构造
 	template<typename T, uint64_t UID>
 	class Function
@@ -131,7 +130,7 @@ private:
 #endif
 };
 
-
+//! 任意对象容器（组件）
 class VectorAny
 {
 public:
@@ -204,11 +203,11 @@ private:
 	std::vector<AnyType> _vec;
 };
 
-//! any表示实际的对象（比如UI::Text）
-//! any为空则为Components
+//! 组件容器
 class Components
 {
 public:
+	//! any表示实际的对象（比如UI::Text），any为空则为Components
 	template <typename T>
 	Components(T* p) : _any(p)
 	{

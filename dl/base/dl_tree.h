@@ -1,5 +1,5 @@
 /**
-* @file		dl_tree.ixx
+* @file		dl_tree.h
 * @brief	N叉树
 *
 *
@@ -22,7 +22,7 @@
 
 namespace dl
 {
-
+//! N叉树
 template<typename T>
 class NTree
 {

@@ -27,7 +27,7 @@ enum class FullScreenMode
 	FULL,
 	FULL_WINDOW
 };
-
+//! 创建窗口参数
 struct ParamWindow
 {
 	std::string _strTitle;
@@ -51,6 +51,7 @@ enum class SystemStep
 };
 
 class SystemImp;
+//! 系统
 class System
 {
 public:

@@ -1,5 +1,5 @@
 /**
-* @file		DND.UI.Text.ixx
+* @file		dl_ui_text.h
 * @brief	UI之文本
 *
 *

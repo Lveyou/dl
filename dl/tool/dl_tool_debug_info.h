@@ -1,5 +1,5 @@
 /**
-* @file		DND.ToolShowFps.ixx
+* @file		dl_tool_debug_info.h
 * @brief	显示FPS等信息
 *
 *
@@ -16,6 +16,8 @@
 
 namespace dl::Tool
 {
+
+//! 常见调试信息打印
 class DebugInfo
 {
 public:

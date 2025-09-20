@@ -22,7 +22,7 @@
 namespace dl
 {
 	constexpr uint32_t NETWORK_MESSAGE_TAG = 0x1efe9722;
-
+//! 网络消息头
 struct MsgHead
 {
 	uint32_t _magic;
@@ -30,14 +30,14 @@ struct MsgHead
 	uint32_t _check;
 	bool _compress;
 };
-
+//! upd消息
 struct UdpMessage
 {
 	std::string _ip;
 	uint16_t _port;
 	Buffer _buf;
 };
-
+//! 多线程队列
 template<typename T>
 struct ListMultiThread
 {
@@ -78,6 +78,7 @@ using BufferList = ListMultiThread<Buffer>;
 using UdpMessageList = ListMultiThread<UdpMessage>;
 
 class ClientImp;
+//! TCP客户端
 class Client
 {
 public:
@@ -97,6 +98,7 @@ private:
 
 
 class ServerImp;
+//! TCP服务器
 class Server
 {
 public:
@@ -113,6 +115,7 @@ private:
 };
 
 class ClientUdpImp;
+//! UDP客户端
 class ClientUdp
 {
 public:
@@ -136,6 +139,7 @@ private:
 };
 
 class ServerUdpImp;
+//! UDP服务器
 class ServerUdp
 {
 	friend class ServerUdpImp;
@@ -154,7 +158,7 @@ private:
 
 	static void _thread_run(void*);
 };
-
+//! 网络框架
 class Network
 {
 public:

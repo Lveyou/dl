@@ -24,7 +24,7 @@
 
 namespace dl
 {
-
+//! 2维vector
 template<typename T>
 class Vector2
 {

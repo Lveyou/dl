@@ -1,5 +1,5 @@
 /**
-* @file		DND.Transform.ixx
+* @file		dl_transform.h
 * @brief	具有矩阵的坐标系
 *
 *
@@ -36,9 +36,7 @@ constexpr Position3 AXIS_X = { 1.0f, 0.0f, 0.0f };
 constexpr Position3 AXIS_Y = { 0.0f, 1.0f, 0.0f };
 constexpr Position3 AXIS_Z = { 0.0f, 0.0f, 1.0f };
 
-/**
-* @brief	3D坐标系
-*/
+//! 3d坐标系
 class Transform
 {
 public:

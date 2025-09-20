@@ -147,7 +147,7 @@ private:
 		}
 	}
 };
-
+//! 内存池数据
 template<typename T>
 class PoolList
 {

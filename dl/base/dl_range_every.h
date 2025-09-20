@@ -15,7 +15,7 @@
 #include <cmath>
 
 #include "math/dl_algorithm.h"
-
+//! 多对一操作
 namespace dl::Every
 {
 /**

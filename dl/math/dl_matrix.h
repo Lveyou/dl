@@ -26,7 +26,7 @@
 
 namespace dl
 {
-
+//! 矩阵
 template<typename T, std::size_t M, std::size_t N>
 class Matrix
 {
@@ -279,7 +279,7 @@ std::array<T, M> operator*(const Matrix<T, M, N>& a, const std::array<T, N>& v)
 	}
 	return ret;
 }
-
+//! 矩阵操作
 namespace Mat
 {
 /**

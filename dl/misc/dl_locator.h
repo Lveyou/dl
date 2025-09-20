@@ -1,6 +1,6 @@
 /**
-* @file		dl_locator.ixx
-* @brief	定位器2d
+* @file		dl_locator.h
+* @brief	2d定位器
 *
 *
 * @version	1.1
@@ -17,7 +17,7 @@
 
 namespace dl
 {
-//! 定位器
+//! 2d定位器
 class Locator
 {
 public:

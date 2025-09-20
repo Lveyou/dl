@@ -14,7 +14,7 @@
 #include <string_view>
 
 #include "render/dl_image.h"
-
+//! 二维码生成
 namespace dl::QR
 {
 	//! 纠错等级

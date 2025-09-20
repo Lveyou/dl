@@ -134,7 +134,6 @@ bool saveImage(const Image* img, std::string_view path_name)
 
 
 
-
 namespace Img
 {
 void CalcLeastRect(const Image* img, RectU& rect)

@@ -1,6 +1,6 @@
 /**
-* @file		dl_action_color.h
-* @brief	颜色变化动作
+* @file		dl_action_def.h
+* @brief	动作定义
 *
 *
 * @version	1.0
@@ -21,6 +21,7 @@
 
 namespace dl
 {
+//! 动作系统对象
 class Action
 {
 	friend class ActionManager;

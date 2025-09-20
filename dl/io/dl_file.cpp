@@ -21,8 +21,6 @@
 
 namespace dl::File
 {
-
-
 #if (DL_PLATFORM == DL_PLATFORM_ANDROID)
 std::string_view CastU8StringView(std::string_view str)
 {

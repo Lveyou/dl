@@ -14,6 +14,7 @@
 
 namespace dl
 {
+//! 随机数
 class Random
 {
 public:

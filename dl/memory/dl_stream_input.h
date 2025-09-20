@@ -1,6 +1,6 @@
 /**
-* @file		dl_stream_output.h
-* @brief	输出流
+* @file		dl_stream_input.h
+* @brief	输入流
 *
 *
 * @version	1.0
@@ -27,7 +27,7 @@ namespace dl
 
 constexpr size_t SIZE_STREAM_INPUT_CONTAINER_CHECK = 100000000;
 
-//! 注释参考StreamOutput
+//! 二进制输入流
 class StreamInput
 {
 public:

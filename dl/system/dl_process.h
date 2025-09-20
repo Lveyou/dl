@@ -17,6 +17,7 @@
 
 namespace dl
 {
+//! 系统进程（平台相关）
 class Process
 {
 public:

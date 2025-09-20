@@ -35,7 +35,7 @@ constexpr Quad QUAD_DEFAULT_SPRITE = createQuad(POS_ZERO, POS_NORMAL);
 constexpr Position SIZE_DEFAULT_SPRITE = { LENGTH_NORMAL, LENGTH_NORMAL };
 
 using UV = std::array<float, 2>;
-
+//! 精灵id
 struct SpriteID
 {
 	std::size_t _tex;	//!< 纹理下标
@@ -54,7 +54,7 @@ inline std::string to_string(const SpriteID& id)
 {
 	return fmt::format("tex: {}, rect: {}", id._tex, id._rect);
 }
-
+//! 2d绘图精灵
 class Sprite
 {
 	friend class VK;

@@ -96,7 +96,7 @@ struct TextNode
 		return _xy + Position{ _advance, _lineH - _ascent };
 	}
 };
-
+//! 2d文本绘制对象
 class Text
 {
 	friend class Factory;

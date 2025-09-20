@@ -32,7 +32,7 @@ constexpr std::array<std::string_view, 9> DL_LOG_SYSTEM_LEVLE_NAME = {
 	"damage", "err", "warn", "notice", "msg", "info", "test", "pause",
 };
 
-
+//! 日志系统
 class LogSystem
 {
 public:
@@ -163,7 +163,7 @@ private:
 	std::mutex _mutexOutput; // 输出锁
 };
 extern LogSystem* g_log;
-
+//! 日志打印限制
 class LogLimit
 {
 public:
@@ -177,6 +177,7 @@ public:
 		g_log->PopLevelLimit();
 	}
 };
+//! 日志打开调用堆栈
 class LogStackTrack
 {
 public:

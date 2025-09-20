@@ -35,10 +35,7 @@ constexpr std::string_view STR_PATH_3D = "3d/";
 
 class FactoryImp;
 class Camera;
-/**
-* @brief	资源工厂
-* @info		加载、管理、创建各种资源
-*/
+//! 资源工厂，加载、管理、创建各种资源
 class Factory
 {
 	friend class System;

@@ -16,7 +16,7 @@
 namespace dl
 {
 class MidiImp;
-//! 
+//! midi系统（低优先级）
 class Midi
 {
 public:

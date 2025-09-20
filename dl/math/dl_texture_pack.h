@@ -20,6 +20,7 @@
 
 #include "dl_type.h"
 
+//! 纹理打包算法
 namespace dl::TexturePack
 {
 

@@ -18,7 +18,7 @@
 
 namespace dl
 {
-
+//! 时间
 class Time
 {
 	friend class System;

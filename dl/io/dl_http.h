@@ -22,6 +22,7 @@
 
 namespace dl
 {
+//! http协议
 class Http
 {
 public:

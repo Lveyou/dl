@@ -37,6 +37,7 @@
 #include "ui/dl_ui_tree.h"
 #include "ui/dl_ui_menu.h"
 
+//! UI系统
 namespace dl::UI
 {
 	enum class SizeType
@@ -48,6 +49,7 @@ namespace dl::UI
 		MAX_NUM
 	};
 
+//! UI系统管理器
 class Manager
 {
 public:

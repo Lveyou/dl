@@ -258,7 +258,7 @@ constexpr uint32_t ToABGR(uint32_t dw_col)
 }
 
 }
-
+//! 颜色预定义
 namespace ColorDef
 {
 	constexpr Color NONE = { 0.0f, 0.0f, 0.0f, 0.0f };

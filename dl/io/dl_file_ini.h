@@ -94,7 +94,7 @@ private:
 	std::vector<size_t> _allSectionNode;
 	FileIni* _ini;
 };
-
+//! ini文件解析
 class FileIni
 {
 	friend class FileIniSection;

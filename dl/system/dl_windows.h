@@ -18,6 +18,7 @@
 #include "system/dl_platform.h"
 #include "dl_type.h"
 
+//! Windows平台接口
 namespace dl::Win32
 {
 	//! 多开限制，返回真表示可以启动

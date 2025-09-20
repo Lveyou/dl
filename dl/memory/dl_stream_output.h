@@ -24,7 +24,7 @@
 
 namespace dl
 {
-
+//! 二进制输出流
 class StreamOutput
 {
 public:

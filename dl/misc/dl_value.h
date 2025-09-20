@@ -21,7 +21,7 @@
 
 namespace dl
 {
-	// 实际类型
+	//! 实际类型
 	enum class ValueType
 	{
 		NONE,
@@ -43,7 +43,7 @@ namespace dl
 		VECTOR,	// 为空时类型不确定
 		MAP,
 	};
-
+	//! 类型信息
 	struct ValueTypeInfo
 	{
 		ValueType _type0;
@@ -72,7 +72,7 @@ namespace dl
 
 	class ValueVector;
 	class ValueStruct;
-	// 任意类型
+	//! 任意类型
 	class Value
 	{
 	private:

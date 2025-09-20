@@ -13,9 +13,9 @@
 
 #include "system/dl_process.h"
 
-// svn命令封装
 namespace dl
 {
+	//! svn命令封装
 	class Svn
 	{
 		friend class SvnManager;
@@ -116,7 +116,7 @@ namespace dl
 
 		void* _userData;
 	};
-
+	//! svn管理器
 	class SvnManager
 	{
 	public:

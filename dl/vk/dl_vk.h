@@ -135,6 +135,7 @@ constexpr std::size_t NUM_GFX_QUAD = NUM_GFX / 4;
 // 持久映射2d ubo（效率似乎差不多）
 constexpr bool USE_MAPPED_2D_UBO = false;
 
+//! vulkan底层
 class VK
 {
 public:

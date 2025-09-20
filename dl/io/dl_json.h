@@ -18,6 +18,7 @@
 
 using json = nlohmann::json;
 
+//! json格式
 namespace dl::Json
 {
 
@@ -28,6 +29,7 @@ namespace dl::Json
 */
 void SetLog(bool open);
 
+//! 临时关闭json日志
 struct DisableLog
 {
 	DisableLog() { SetLog(false); }

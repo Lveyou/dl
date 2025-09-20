@@ -1,6 +1,6 @@
 /**
-* @file		dl_action_color.h
-* @brief	颜色变化动作
+* @file		dl_render_def.h
+* @brief	绘图相关常量定义
 *
 *
 * @version	1.0

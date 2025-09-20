@@ -13,15 +13,16 @@
 #include <list>
 #include <map>
 
+
 namespace dl::Memory
 {
 
 //! new内存复用
 template<typename T>
-class MemoryReuse
+class Reuse
 {
 public:
-	MemoryReuse()
+	Reuse()
 	{}
 
 	template<typename... Args>
@@ -45,7 +46,7 @@ public:
 		((T*)p)->~T();
 		_list.push_back(p);
 	}
-	~MemoryReuse()
+	~Reuse()
 	{
 		for (auto& iter : _list)
 			free(iter);
@@ -54,6 +55,7 @@ private:
 	std::vector<void*> _list;
 };
 
+//! new内存复用（带检查）
 template<typename T>
 class ReuseCheck
 {

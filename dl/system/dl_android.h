@@ -19,7 +19,7 @@
 #include <android/asset_manager.h>
 namespace dl
 {
-
+//! 安卓平台特有句柄
 struct AndroidData
 {
     JNIEnv* _env;

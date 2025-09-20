@@ -150,7 +150,7 @@ enum class StringType
 	INTGER,
 	FLOAT
 };
-
+//! 字符串操作
 namespace String
 { 
 /**
