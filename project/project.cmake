@@ -63,6 +63,8 @@ include_directories(${CMAKE_SOURCE_DIR}/third/angelscript/angelscript/include)
 include_directories(${CMAKE_SOURCE_DIR}/third/lua)
 # lua bridge
 include_directories(${CMAKE_SOURCE_DIR}/third/LuaBridge3/Source)
+# infoware
+include_directories(${CMAKE_SOURCE_DIR}/third/infoware/include)
 
 
 # dl资源文件夹

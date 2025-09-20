@@ -385,6 +385,8 @@ void LogSystem::SetLogFile(std::string_view path, std::string_view name /*= {}*/
 	File::CreateFolder(File::GetFilePath(_logFile));
 }
 
+std::string LogSystem::_logFile;
+
 }
 
 

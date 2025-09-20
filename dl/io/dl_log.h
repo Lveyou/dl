@@ -69,7 +69,7 @@ public:
 	* @brief 设置日志文件路径（非线程安全）
 	* @param[in] path 日志文件夹（为空时不生成）
 	* @param[in] name 日志名（为空时自动取名）
-	* @note 请在Engine::Init后 调用一次
+	* @note 允许在Engine::Init之前调用
 	*/
 	void SetLogFile(std::string_view path, std::string_view name = {});
 	std::string GetLogFile()
@@ -157,7 +157,7 @@ private:
 	std::stack<Setting> _stackSetting;
 	std::stack<Level> _stackLevel;
 	Level _levelMsgBox;// 弹窗等级
-	std::string _logFile;// 日志文件夹（为空时不生成）
+	static std::string _logFile;// 日志文件夹（为空时不生成）
 	std::recursive_mutex _mutexSetting;// 当前设置锁
 	std::recursive_mutex _mutexLevel; // level锁
 	std::mutex _mutexOutput; // 输出锁

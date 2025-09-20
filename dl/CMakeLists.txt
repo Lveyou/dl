@@ -169,6 +169,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE angelscript)
 target_link_libraries(${PROJECT_NAME} PRIVATE lua)
 # lua bridge
 target_link_libraries(${PROJECT_NAME} PRIVATE LuaBridge)
+# infoware
+target_link_libraries(${PROJECT_NAME} PRIVATE infoware)
 
 # curl
 if (NOT DL_DISABLE_CURL)

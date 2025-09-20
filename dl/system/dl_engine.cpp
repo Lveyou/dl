@@ -20,6 +20,7 @@
 #include "io/dl_file.h"
 #include "system/dl_audio.h"
 #include "system/dl_android.h"
+#include "system/dl_infoware.h"
 #include "ui/dl_ui_scene.h"
 #include "io/dl_http.h"
 #include "misc/dl_language.h"
@@ -65,6 +66,7 @@ void Engine::Init()
 	}
 
 	g_log = new LogSystem;
+	Infoware::DumpSimple();
 	log_msg0("----------------开始初始化引擎----------------");
 	log_msg0("1.日志系统初始化完成！");
 	g_thread = new ThreadManager;
@@ -105,7 +107,6 @@ void Engine::Init()
 
 	if (_param._showInfo)
 	{
-		//LogLimit l;
 		log_msg0("C++ drawing libaray");
 		log_msg0("基于vulkan图形接口");
 		log_msg0("最新C++标准，高性能2d绘图库");

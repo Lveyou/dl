@@ -211,6 +211,7 @@ void Release()
 
 int Main()
 {
+	g_log->SetLogFile("log/");
 	Engine::Init();
 	{
 
@@ -220,7 +221,6 @@ int Main()
 		FileIniSection sec = ini.GetSection("Setup");
 		std::string v = sec.Get("HomePage");
 	}
-	g_log->SetLogFile("log/");
 	Test();
 
 	g_mod->LoadModAll("mod/");
