@@ -79,6 +79,7 @@ if(DEFINED FT_REQUIRE_ZLIB)
 endif()
 option(FT_REQUIRE_ZLIB "freetype查找外部zlib" ON)
 
+
 include_directories(${CMAKE_SOURCE_DIR}/third/other)
 message("------------------解析第三方库------------------")
 message("------------------lz4 压缩库-------------------")
@@ -134,6 +135,9 @@ add_subdirectory ("third/lua")
 add_subdirectory ("third/LuaBridge3")
 message("------------------infoware 硬件信息库-----------")
 add_subdirectory ("third/infoware")
+message("------------------wcwidth 字符宽度检测-----------")
+set (INFOWARE_PCI_IDS_PATH "third/wcwidth")
+add_subdirectory ("third/wcwidth")
 
 message("------------------其余库以其他形式链接----------")
 message("------------------nlohmann-json json库---------")

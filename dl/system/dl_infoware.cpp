@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include "io/dl_log.h"
+#include "base/dl_string.h"
 
 namespace dl::Infoware
 {
@@ -301,19 +302,17 @@ namespace dl::Infoware
 
 		{
 			const auto quantities = iware::cpu::quantities();
-			//ret += fmt::format("{:=^64}\n", "CPU信息");
-			ret += fmt::format("{}\n\n", iware::cpu::model_name());
+			ret += fmt::format("{:-^64}\n", iware::cpu::model_name());
 			ret += fmt::format("内核       ：{}\n", quantities.physical);
 			ret += fmt::format("逻辑处理器 ：{}\n", quantities.logical);
-
 			ret += fmt::format("架构       ：{}\n", architecture_name(iware::cpu::architecture()));
 			float freq = iware::cpu::frequency() / 1000.0f;
 			freq /= 1000.0f;
 			freq /= 1000.0f;
-
 			ret += fmt::format("频率       ：{:.2f}GHz\n", freq);
 			ret += fmt::format("字节序     ：{}\n", endianness_name(iware::cpu::endianness()));
 
+			ret += fmt::format("{:-^64}\n", "指令集");
 			for (auto&& set : { std::make_pair("3D-now!", iware::cpu::instruction_set_t::s3d_now),  //
 								std::make_pair("MMX    ", iware::cpu::instruction_set_t::mmx),      //
 								std::make_pair("SSE    ", iware::cpu::instruction_set_t::sse),      //
@@ -325,25 +324,28 @@ namespace dl::Infoware
 		}
 		{
 
-			ret += fmt::format("\n鼠标       ：{}\n", iware::system::mouse_amount());
+			ret += fmt::format("{:-^64}\n", "IO设备");
+			ret += fmt::format("鼠标       ：{}\n", iware::system::mouse_amount());
 			ret += fmt::format("键盘       ：{}\n", iware::system::keyboard_amount());
 			ret += fmt::format("其他       ：{}\n", iware::system::other_HID_amount());
 
 			{
+				ret += fmt::format("{:-^64}\n", "内存");
 				double k = 1024 * 1024 * 1024;
 				const auto memory = iware::system::memory();
-				ret += fmt::format("物理内存   ：{:.2f}/{:.2f}GB\n", memory.physical_available / k, memory.physical_total / k);
+				ret += fmt::format("总计       ：{:.2f}GB\n", memory.physical_total / k);
+				ret += fmt::format("空闲       ：{:.2f}GB\n", memory.physical_available / k);
 			}
 
 			{
 				const auto OS_info = iware::system::OS_info();
-				ret += fmt::format("\n{}\n", OS_info.full_name);
+				ret += fmt::format("{:-^64}\n", OS_info.full_name);
 				ret += fmt::format("系统       ：{}\n", OS_info.name);
 				ret += fmt::format("版本       ：{}.{}.{} build {}\n", OS_info.major, OS_info.minor, OS_info.patch, OS_info.build_number);
 			}
 
 		}
-		log_msg0(ret);
+		log_msg0(String::FillEndl(ret, '|'));
 	}
 
 }

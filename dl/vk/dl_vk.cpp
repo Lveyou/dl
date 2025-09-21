@@ -152,6 +152,24 @@ void VK::_create_physical_device()
 		log_err0("没有物理设备支持所要求的特性！");
 		return;
 	}
+
+	std::string str_gpu;
+	VkPhysicalDeviceProperties properties{};
+	vkGetPhysicalDeviceProperties(_physicalDevice, &properties);
+	VkPhysicalDeviceMemoryProperties memoryProperties;
+	vkGetPhysicalDeviceMemoryProperties(_physicalDevice, &memoryProperties);
+
+	str_gpu += fmt::format("{}\n", properties.deviceName);
+	for (size_t i = 0; i < memoryProperties.memoryHeapCount; ++i)
+	{
+		if(memoryProperties.memoryHeaps[i].flags != VK_MEMORY_HEAP_DEVICE_LOCAL_BIT)
+			continue;
+		double k = 1024 * 1024 * 1024;
+		str_gpu += fmt::format("显存：{:.2f}GB\n", memoryProperties.memoryHeaps[i].size / k);
+	}
+	str_gpu.pop_back();
+
+	log_msg0(str_gpu);
 }
 
 bool VK::_is_device_suitable(VkPhysicalDevice device)

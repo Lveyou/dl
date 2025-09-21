@@ -3,6 +3,8 @@
 #include <cstdarg>
 #include <cstdio>
 
+#include <wcwidth.h>
+
 
 namespace dl
 {
@@ -216,6 +218,52 @@ std::vector<std::string> ParseCommand(std::string_view cmd)
 	// 添加最后一个参数
 	if (!temp.empty())
 		ret.push_back(temp);
+	return ret;
+}
+
+std::string FillEndl(std::string_view str, char ch /*= ' '*/)
+{
+	std::wstring wstr = CodeCvt::Utf8ToWideChar(str);
+
+	size_t max_w = 0;
+	size_t count = 0;
+	for (auto& iter : wstr)
+	{
+		if (iter != L'\n')
+			count += Wcwidth(iter);
+		else
+		{
+			if (count > max_w)
+				max_w = count;
+			count = 0;
+		}
+	}
+	std::wstring ret;
+	count = 0;
+	for (auto& iter : wstr)
+	{
+		if (iter != L'\n')
+		{
+			ret.push_back(iter);
+			count += Wcwidth(iter);
+		}
+		else
+		{
+			for (; count < max_w; ++count)
+				ret.push_back(ch);
+			ret.push_back(L'\n');
+			count = 0;
+		}
+	}
+	return CodeCvt::WideCharToUtf8(ret);
+}
+
+size_t Wcwidth(wchar_t ch)
+{
+	int ret = wcwidth(ch);
+	//log_warn("{}:{}", GetUtf8ByWchar(ch), ret);
+	if (ret < 0)
+		ret = 0;
 	return ret;
 }
 

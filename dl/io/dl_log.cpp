@@ -179,6 +179,17 @@ void log_imp(std::string_view str, const std::source_location location)
 	// 等级、内容
 	SetLevelColor(setting._level);
 	bool short_str = str.size() < remain_size;
+	if (short_str)
+	{
+		for (auto& iter : str)
+		{
+			if (iter == '\n')
+			{
+				short_str = false;
+				break;
+			}
+		}
+	}
 	std::string s;
 	s += fmt::format("|{:<7}", LogSystem::Level2String(setting._level));
 	if(short_str)

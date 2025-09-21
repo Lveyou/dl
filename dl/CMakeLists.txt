@@ -171,6 +171,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE lua)
 target_link_libraries(${PROJECT_NAME} PRIVATE LuaBridge)
 # infoware
 target_link_libraries(${PROJECT_NAME} PRIVATE infoware)
+# wcwidth
+target_link_libraries(${PROJECT_NAME} PRIVATE wcwidth)
 
 # curl
 if (NOT DL_DISABLE_CURL)

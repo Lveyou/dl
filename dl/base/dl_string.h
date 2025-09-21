@@ -264,7 +264,9 @@ constexpr StringType GetType(std::string_view str)
 	}
 	return has_dot ? StringType::FLOAT : StringType::INTGER;
 }
-
+/**
+* @brief 两侧添加引号
+*/
 inline std::string AddQuotes(std::string_view str, char quotes = '\"')
 {
 	std::string ret;
@@ -274,7 +276,15 @@ inline std::string AddQuotes(std::string_view str, char quotes = '\"')
 	ret += quotes;
 	return ret;
 }
-
+/**
+* @brief 获取宽字符宽度（控制台显示优化）
+*/
+size_t Wcwidth(wchar_t ch);
+/**
+* @brief 多行文本填充字符至一样宽（控制台显示优化）
+* @note 假设为等宽字符，中文算2个
+*/
+std::string FillEndl(std::string_view str, char ch = ' ');
 /**
 * @brief 返回不能作为文件名的字符
 */
@@ -470,7 +480,7 @@ inline std::string EraseBlankHead(std::string_view str)
 /**
 * @brief wchar_t字符返回utf8
 */
-inline std::string GetUtf8ByWchar(wchar_t wc, size_t offset)
+inline std::string GetUtf8ByWchar(wchar_t wc, size_t offset = 0)
 {
 	// 某些平台wchar_t是4字节，必须使用u32string
 	std::u32string s{ (char32_t)(wc + offset) };
