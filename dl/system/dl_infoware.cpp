@@ -323,6 +323,26 @@ namespace dl::Infoware
 
 				ret += fmt::format("{}    ：{}\n", set.first, iware::cpu::instruction_set_supported(set.second));
 		}
+		{
+
+			ret += fmt::format("\n鼠标       ：{}\n", iware::system::mouse_amount());
+			ret += fmt::format("键盘       ：{}\n", iware::system::keyboard_amount());
+			ret += fmt::format("其他       ：{}\n", iware::system::other_HID_amount());
+
+			{
+				double k = 1024 * 1024 * 1024;
+				const auto memory = iware::system::memory();
+				ret += fmt::format("物理内存   ：{:.2f}/{:.2f}GB\n", memory.physical_available / k, memory.physical_total / k);
+			}
+
+			{
+				const auto OS_info = iware::system::OS_info();
+				ret += fmt::format("\n{}\n", OS_info.full_name);
+				ret += fmt::format("系统       ：{}\n", OS_info.name);
+				ret += fmt::format("版本       ：{}.{}.{} build {}\n", OS_info.major, OS_info.minor, OS_info.patch, OS_info.build_number);
+			}
+
+		}
 		log_msg0(ret);
 	}
 
