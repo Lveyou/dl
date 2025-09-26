@@ -11,6 +11,7 @@
 
 #include <random>
 #include "io/dl_log.h"
+#include "base/dl_type_def.h"
 
 namespace dl
 {
@@ -32,7 +33,6 @@ public:
 		else
 			_re.seed(_seed = seed);
 	}
-
 	/**
 	* @brief 返回[min,max)区间的 浮点数随机值
 	* @note 如果min等于max，则返回min。如果min大于max则交换位置后比较，但会发出一条警告。
@@ -108,6 +108,34 @@ public:
 		auto iter = container.begin();
 		advance(iter, index);
 		return *iter;
+	}
+
+	/**
+	* @brief 从容器随机选择一个，并且从容器移除
+	* @param[in] container 容器（不能为空）
+	* @retval 返回引用
+	*/
+	template <typename C>
+	static auto SelectErase(C& container)
+	{
+		assert(!container.empty());
+		size_t index = Integer<size_t>(0, container.size() - 1);
+		auto iter = container.begin();
+		advance(iter, index);
+		auto ret = *iter;
+		container.erase(iter);
+		return ret;
+	}
+
+	static PointU ExPointU(const PointU& p0, const PointU& p1)
+	{
+		return { Uint(p0[0], p1[0]), Uint(p0[1], p1[1]) };
+	}
+
+	//! 一般不使用，传给标准库接口才使用
+	static std::default_random_engine& GetEngine()
+	{
+		return _re;
 	}
 private:
 	static uint32_t _seed;//! 种子值

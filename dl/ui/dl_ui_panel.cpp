@@ -446,7 +446,7 @@ void Panel::_update_cpt_drag(Components* cpt)
 	if (drag->_bControlPanel)
 	{
 		_posPixel += pos_dt;
-		log_info("拖拽：{} dt {}", to_string(_posPixel), to_string(pos_dt));
+		//log_info("拖拽：{} dt {}", to_string(_posPixel), to_string(pos_dt));
 	}
 }
 

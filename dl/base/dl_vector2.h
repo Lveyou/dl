@@ -67,12 +67,16 @@ public:
 
 	/**
 	* @brief 调整为指定大小
-	* @note 保留原有值 todo
+	* @note 保留原有值
 	*/
 	void Resize(const Size& size)
 	{
-		assert(_w == 0);
+		Vector2 temp{ *this };
+		
 		_init(size);
+		Fill({});
+
+		CopyCross(temp);
 	}
 
 	/**
@@ -145,7 +149,26 @@ public:
 		for (auto& iter : _data)
 			iter = v;
 	}
-
+	void Clear()
+	{
+		_data.clear();
+		_w = 0;
+		_ptrLine.clear();
+	}
+	/**
+	* @brief 从b拷贝重复的面积
+	* @note 其余地方不变
+	*/
+	void CopyCross(const Vector2& b)
+	{
+		size_t i_max = (std::min)(_w, b._w);
+		size_t j_max = (std::min)(_ptrLine.size(), b._ptrLine.size());
+		for(size_t j = 0; j < j_max; ++j)
+			for (size_t i = 0; i < i_max; ++i)
+			{
+				GetRef(j, i) = b.Get(j, i);
+			}
+	}
 	/**
 	* @brief 插入行
 	* @note 会使 y+1

@@ -202,9 +202,9 @@ template<size_t M = 1, typename T, size_t N>
 constexpr std::array<T, N + M> toLonger(const std::array<T, N>& a, const T& v = {})
 {
 	std::array<T, N + M> ret;
-	for (int i = 0; i < N; ++i)
+	for (size_t i = 0; i < N; ++i)
 		ret[i] = a[i];
-	for (int i = N; i < N + M; ++i)
+	for (size_t i = N; i < N + M; ++i)
 		ret[i] = v;
 	return ret;
 }
@@ -212,8 +212,8 @@ template<size_t M = 1, typename T>
 constexpr std::array<T, M + 1> toLonger(const T& v)
 {
 	std::array<T, M + 1> ret;
-	for (int i = 0; i < M + 1; ++i)
-		ret[i] =v;
+	for (size_t i = 0; i < M + 1; ++i)
+		ret[i] = v;
 	return ret;
 }
 /**
