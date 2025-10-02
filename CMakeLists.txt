@@ -194,4 +194,7 @@ endif()
 
 
 
-message("需要执行批处理进行资源软连接，请以管理员权限运行ide！")
+message("若解析Cmake失败，有以下几个常见原因：")
+message("1.未安装VulkanSDK")
+message("2.需要以管理员权限运行ide（执行批处理以进行资源软连接）")
+message("CMake生成完成后，请选择dl_test项目调试")
