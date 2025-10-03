@@ -249,7 +249,38 @@ T DistancePow2(const std::array<T, 2>& a, const std::array<T, 2>& b)
 {
 	return DistancePow2(b - a);
 }
+//-------------------------------无符号 加 有符号-----------------------------
+/**
+* @brief 无符号 加 有符号，防止小于0
+*/
+template <IsUnsigned T0, IsSigned T1>
+T0 AddU(T0 a, T1 b)
+{
+	if (b >= 0)
+		return a + (T0)b;
+	T0 nag_b = (T0)-b;
+	return nag_b < a ? a - nag_b : 0;
+}
+/**
+* @brief 无符号 加 有符号，负数转为0
+*/
+template <IsUnsigned T0, IsSigned T1, size_t N>
+void AddU(std::array<T0, N>& a, const std::array<T1, N>& b)
+{
+	for (size_t i = 0; i < N; ++i)
+		a[i] = AddU(a[i], b[i]);
+}
 
+template <IsUnsigned T0, IsSigned T1, size_t N>
+[[nodiscard]]
+std::array<T0, N> AddU(const std::array<T0, N>& a, const std::array<T1, N>& b)
+{
+	std::array<T0, N> ret = a;
+	for (size_t i = 0; i < N; ++i)
+		AddU(ret, b[i]);
+	return ret;
+}
+//-------------------------------无符号操作-----------------------------
 /**
 * @brief 无符号类型相减，负数转为0
 */
@@ -300,18 +331,7 @@ T DisU(T a, T b)
 	return a > b ? a - b : b - a;
 }
 
-/**
-* @brief 无符号 加 有符号，防止小于0
-*/
-template <IsUnsigned T0, IsSigned T1>
-[[nodiscard]]
-T0 AddU(T0 a, T1 b)
-{
-	if (b < 0 && (T0)(-b) > a)
-		return 0;
-	else
-		return a + b;
-}
+
 
 
 /**
