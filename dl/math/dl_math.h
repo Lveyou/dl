@@ -68,22 +68,6 @@ namespace dl::Numeric
 namespace dl::Math
 {
 /**
-* @brief 限制数值到 闭区间
-* @note 注意无符号误区
-* @note 请使用Every::Clamp
-*/
-template<typename T>
-[[deprecated]]
-constexpr T Limit(const T& v, const T& v_min, const T& v_max)
-{
-	if (v < v_min)
-		return v_min;
-	if (v_max < v)
-		return v_max;
-	return v;
-}
-
-/**
 * @brief 判断数值是否越界（前闭后开）
 */
 template<typename T>
@@ -273,6 +257,38 @@ template <IsUnsigned T>
 T SubU(T a, T b)
 {
 	return a > b ? a - b : 0;
+}
+/**
+* @brief 无符号减有符号，结果负数转为0
+*/
+template <IsUnsigned T0, IsSigned T1>
+T0 SubU(T0 a, T1 b)
+{
+	if (b <= 0)
+		return a + -b;
+	return SubU(a, (T0)b);
+}
+/**
+* @brief 无符号类型相减，负数转为0
+*/
+template <IsUnsigned T, size_t N>
+std::array<T, N> SubU(const std::array<T, N>& a, const std::array<T, N>& b)
+{
+	std::array<T, N> ret;
+	for (size_t i = 0; i < N; ++i)
+		ret[i] = SubU(a[i], b[i]);
+	return ret;
+}
+/**
+* @brief 无符号减有符号，负数转为0
+*/
+template <IsUnsigned T0, IsSigned T1, size_t N>
+std::array<T0, N> SubU(const std::array<T0, N>& a, const std::array<T1, N>& b)
+{
+	std::array<T0, N> ret;
+	for (size_t i = 0; i < N; ++i)
+		ret[i] = SubU(a[i], b[i]);
+	return ret;
 }
 //---------------------------------无符号距离----------------------------------------
 /**

@@ -44,24 +44,28 @@ std::array<T, N> Max(const std::array<T, N>& a, const std::array<T, N>& b)
 	}
 	return ret;
 }
-
 /**
 * @brief 限制元素到 前闭后开区间（过大自动减1）
-* @note 不能是浮点型
+* @note 不能是浮点型，闭区间请用Clamp
 */
 template<IsInteger T, size_t N>
-std::array<T, N> Limit(const std::array<T, N>& a, const std::array<T, N>& b, const std::array<T, N>& c)
+void Limit(std::array<T, N>& a, const std::array<T, N>& min, const std::array<T, N>& max)
 {
-	std::array<T, N> ret;
 	for (size_t i = 0; i < N; ++i)
 	{
-		if (a[i] < b[i])
-			ret[i] = b[i];
-		else if (a[i] >= c[i])
-			ret[i] = c[i] - 1;
-		else
-			ret[i] = a[i];
+		if (a[i] < min[i])
+			a[i] = min[i];
+		else if (a[i] >= max[i])
+			a[i] = max[i] - 1;
 	}
+}
+
+template<IsInteger T, size_t N>
+[[nodiscard]]
+std::array<T, N> Limit(const std::array<T, N>& a, const std::array<T, N>& min, const std::array<T, N>& max)
+{
+	std::array<T, N> ret = a;
+	Limit(ret, min, max);
 	return ret;
 }
 

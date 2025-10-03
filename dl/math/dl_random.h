@@ -18,6 +18,7 @@ namespace dl
 //! 随机数
 class Random
 {
+	using FloatType = Float;
 public:
 	/**
 	* @brief 设置随机数种子
@@ -74,6 +75,36 @@ public:
 		dist_int.param(P{min, max});
 		return dist_int(_re);
 	}
+
+	/**
+	* @brief 返回期望为u，标准差为o的正态分布随机值
+	* @note 标准正态分布 1)34% 2)13.5% 3)2.5%
+	*/
+	template <typename T>
+	static T Normal(T u = 0, T o = 1)
+	{
+		static std::normal_distribution<T> dist;
+		//设定区间
+		using D = std::decay_t<decltype(dist)>;
+		using P = typename D::param_type;
+		dist.param(P{ u, o });
+		return dist(_re);
+	}
+
+	static FloatType FloatNormal(FloatType u = 0_f, FloatType o = 1_f)
+	{
+		return Normal(u, o);
+	}
+	/**
+	* @brief 返回标准正态分布的缩放值，且限制到指定值
+	*/
+	static FloatType FloatNormalX(
+		FloatType scale = 1/3_f,
+		FloatType min = -1, FloatType max = 1)
+	{
+		return std::clamp(FloatNormal() * scale, min, max);
+	}
+
 
 	static bool Bool()
 	{

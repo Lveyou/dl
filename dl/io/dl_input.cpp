@@ -11,7 +11,7 @@ Input* g_input;
 
 dl::Point Input::GetCursorPosition()
 {
-	return Each::Limit(_cursorPos, {}, toPoint(g_system->GetWindowSize()));
+	return Each::Limit(std::as_const(_cursorPos), {}, toPoint(g_system->GetWindowSize()));
 }
 
 void Input::_update_late()
