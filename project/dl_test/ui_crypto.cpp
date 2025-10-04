@@ -2,7 +2,7 @@
 
 UICrypto::UICrypto()
 {
-	uint32_t v =Crypto::HashCrc32(CreateBufferView("lveyou"));
+	uint32_t v = Crypto::HashCrc32(CreateBufferView("lveyou"));
 	auto x = Crypto::HashMd5(CreateBufferView("lveyou"));
 	std::string str = to_string_hex(CreateBufferView(x));
 

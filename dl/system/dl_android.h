@@ -25,10 +25,12 @@ struct AndroidData
     JNIEnv* _env;
     jobject _surface;
     AAssetManager* _assetManager;
+    bool _bEnd;
     AndroidData():
     _env{nullptr},
     _surface{nullptr},
-    _assetManager{nullptr}
+    _assetManager{nullptr},
+        _bEnd{false}
     {}
 };
 extern AndroidData* g_android;

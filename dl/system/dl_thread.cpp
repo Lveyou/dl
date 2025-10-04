@@ -12,8 +12,10 @@ namespace dl
 	{
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 		TerminateThread(_t.native_handle(), -1);
-#else
+#elif DL_PLATFORM == DL_PLATFORM_LINUX
 		pthread_cancel(_t.native_handle());
+#else
+        log_damage0("本平台暂未支持中止线程！");
 #endif
 		_state = 1;
 	}

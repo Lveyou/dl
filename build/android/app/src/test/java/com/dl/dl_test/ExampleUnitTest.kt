@@ -1,4 +1,4 @@
-package com.dl.dltest
+package com.dl.dl_test
 
 import org.junit.Test
 

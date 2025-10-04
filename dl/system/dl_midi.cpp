@@ -2,6 +2,7 @@
 
 #include "io/dl_log.h"
 
+#if DL_PLATFORM == DL_PLATFORM_WIN32
 #include <RtMidi.h>
 
 namespace dl
@@ -105,3 +106,6 @@ namespace dl
 	}
 
 }
+#else
+
+#endif

@@ -90,8 +90,8 @@ namespace dl
 				node._dir = info._dir;
 			if (!Json::Get(iter, "count", node._count))
 				node._count = info._count;
-			auto iter = info._allAni.find(name);
-			if (iter != info._allAni.end())
+			auto iter1 = info._allAni.find(name);
+			if (iter1 != info._allAni.end())
 			{
 				log_warn("子动画名重复，将覆盖：{}", name);
 			}

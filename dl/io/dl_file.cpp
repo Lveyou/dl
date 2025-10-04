@@ -26,7 +26,7 @@ std::string_view CastU8StringView(std::string_view str)
 {
 	return { str.data(), str.size() };
 }
-std::string ToString(std::string_view str)
+std::string ToString(std::u8string_view str)
 {
     return { (char*)str.data(), str.size() };
 }

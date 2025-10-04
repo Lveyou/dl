@@ -27,7 +27,7 @@ win32
 1. 安装 vs2022（包含C++环境、cmake工具）
 2. 安装 vulkan-sdk：https://vulkan.lunarg.com/sdk/home
 3. 使用 vs打开项目文件夹，选中根目录CMakeLists.txt
-4. 上方选中 A.Windows x64 Debug，然后选择dltest.exe编译执行
+4. 上方选中 A.Windows x64 Debug，然后选择dl_test.exe编译执行
 5. 或 用vs打开build/windows/dl.sln 编译执行（未完善）
 
 linux
@@ -54,7 +54,7 @@ sudo apt install vulkan-sdk
 
 3. 打开 项目文件夹，选中根目录CMakeLists.txt生成
 4. 安装 vscode相关插件，cmake、C++等
-5. 下方选中 B.Linux Clang 编译执行dltest
+5. 下方选中 B.Linux Clang 编译执行dl_test
 
 android
 1. 安装 Android Studio
@@ -63,7 +63,7 @@ android
 
 #### 使用说明
 
-编译dltest查看测试程序
+编译dl_test查看测试程序
 
 #### 参与贡献
 

@@ -4,11 +4,14 @@ plugins {
 }
 
 android {
-    namespace = "com.dl.dltest"
-    compileSdk = 35
+    namespace = "com.dl.dl_test"
+    compileSdk = 36
 
+    android {
+        ndkVersion = "29.0.14033849" // e.g.,  ndkVersion "21.3.6528147"
+    }
     defaultConfig {
-        applicationId = "com.dl.dltest"
+        applicationId = "com.dl.dl_test"
         minSdk = 34
         targetSdk = 35
         versionCode = 1
@@ -44,7 +47,7 @@ android {
     externalNativeBuild {
         cmake {
             path = file("../../../CMakeLists.txt")
-            version = "3.22.1"
+            version = "3.31.6"
         }
     }
 }

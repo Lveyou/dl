@@ -1,5 +1,7 @@
 #include "dl_input.h"
 
+#include <type_traits>
+
 #ifndef DL_DISABLE_RENDER
 #include "system/dl_system.h"
 #include "system/dl_time.h"
@@ -11,7 +13,7 @@ Input* g_input;
 
 dl::Point Input::GetCursorPosition()
 {
-	return Each::Limit(std::as_const(_cursorPos), {}, toPoint(g_system->GetWindowSize()));
+	return Each::Limit(dl::as_const(_cursorPos), {}, toPoint(g_system->GetWindowSize()));
 }
 
 void Input::_update_late()

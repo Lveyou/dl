@@ -11,20 +11,23 @@
 */
 #pragma once
 
+#include "dl_platform.h"
+#if DL_PLATFORM != DL_PLATFORM_ANDROID
 #include <infoware/infoware.hpp>
+#endif
 
 namespace dl::Infoware
 {
 	void DumpCpu();
 	void DumpGpu();
 	void DumpPci();
-	void DumpSytem();
+	void DumpSystem();
 	inline void DumpAll()
 	{
 		DumpCpu();
 		DumpGpu();
 		DumpPci();
-		DumpSytem();
+        DumpSystem();
 	}
 
 	void DumpSimple();

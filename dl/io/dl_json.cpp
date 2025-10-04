@@ -23,7 +23,6 @@ json Parse(std::string_view path_name)
 	}
 	try
 	{
-		//j = json::parse(buf.data(), buf.data() + buf.size());
 		json j = json::parse(ifs);
 		return j;
 	}
@@ -39,7 +38,11 @@ json Parse(BufferView buf)
 {
 	try
 	{
+#if DL_PLATFORM == DL_PLATFORM_WIN32
 		json j = json::parse(buf.data(), buf.data() + buf.size());
+#else
+        json j = json::parse((char*)buf.data(), (char*)buf.data() + buf.size());
+#endif
 		return j;
 	}
 	catch (nlohmann::detail::exception& e)

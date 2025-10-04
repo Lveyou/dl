@@ -56,10 +56,13 @@ inline void glfwPollEvents(){}
 inline void glfwDestroyWindow(GLFWwindow* window){}
 inline void glfwTerminate(){}
 inline void glfwSetCursorPos(GLFWwindow* window, int x, int y){}
+inline void glfwSetWindowShouldClose(GLFWwindow* window, int){}
+inline void glfwSetClipboardString(void*, const char*){}
+inline const char* glfwGetClipboardString(void*){}
+
 
 inline void glfwGetWindowSize(GLFWwindow* window, int* w, int* h){}
 inline void glfwGetMonitorWorkarea(GLFWmonitor* monitor, int* x, int* y, int* w, int* h){}
 inline void glfwGetWindowSize(GLFWwindow* window, int x, int y){}
 inline void glfwSetWindowPos(GLFWwindow* window, int x, int y){}
-
 }

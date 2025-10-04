@@ -45,8 +45,6 @@ bool DecodeHan256(const std::wstring& str, Buffer& buf);
 */
 uint32_t HashCrc32(BufferView buf, uint32_t crc = 0);
 
-#ifndef DL_DISABLE_OPENSSL
-
 /**
 * @brief base64编码
 * @param buf 缓冲区
@@ -68,7 +66,5 @@ bool DecodeBase64(std::string_view str, Buffer& buf);
 * @note 不会失败
 */
 std::array<std::byte, 16> HashMd5(BufferView buf);
-
-#endif
 
 }

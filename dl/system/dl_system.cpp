@@ -1,24 +1,26 @@
 #include "dl_system.h"
 
 #ifndef DL_DISABLE_RENDER
-#if (DL_PLATFORM == DL_PLATFORM_WIN32)
+#if DL_PLATFORM == DL_PLATFORM_WIN32
 #include <Windows.h>
 #pragma comment(lib, "Winmm.lib")
 #endif
 
-#if (DL_PLATFORM != DL_PLATFORM_ANDROID)
+#if DL_PLATFORM != DL_PLATFORM_ANDROID
 // glfw必须包含在windows.h后面
 #include <GLFW/glfw3.h>
 
-#if (DL_PLATFORM == DL_PLATFORM_WIN32)
+#if DL_PLATFORM == DL_PLATFORM_WIN32
 #define GLFW_EXPOSE_NATIVE_WIN32
 #include <GLFW/glfw3native.h>
-#elif (DL_PLATFORM == DL_PLATFORM_LINUX)
+#elif DL_PLATFORM == DL_PLATFORM_LINUX
 #define GLFW_EXPOSE_NATIVE_X11
 #include <GLFW/glfw3native.h>
 #undef Bool
 #endif
 
+#else
+#include "system/dl_android.h"
 #endif
 
 
@@ -325,6 +327,9 @@ void System::Start(std::string_view json_window, std::string_view json_path)
 
 void System::Exit()
 {
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+	g_android->_bEnd = true;
+#endif
 	glfwSetWindowShouldClose(_imp->_window, 1);
 }
 
@@ -425,6 +430,7 @@ void System::ShowMessageBox(std::string_view title, std::string_view text)
 
 void System::SetFullScreen(FullScreenMode mode, const Size& size /*= {}*/)
 {
+#if DL_PLATFORM != DL_PLATFORM_ANDROID
 	switch (_fullScreenMode)
 	{
 	case dl::FullScreenMode::WINDOW:
@@ -490,6 +496,7 @@ void System::SetFullScreen(FullScreenMode mode, const Size& size /*= {}*/)
 		break;
 	}
 	_fullScreenMode = mode;
+#endif
 }
 
 void System::SetWindowSize(const Size& size)

@@ -185,6 +185,13 @@ inline gcSound snd_play(std::string_view name, size_t group_id = 0, float volume
 }
 
 }
-
+#else
+#include <string_view>
+namespace dl
+{
+    inline void snd_play(std::string_view name, size_t group_id = 0, float volume = 1.0f)
+    {
+    }
+}
 
 #endif

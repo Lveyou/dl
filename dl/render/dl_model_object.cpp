@@ -1,9 +1,9 @@
+#include "dl_model_loader.h" // Android dl_concept.h 宏名字冲突需要前置
 #include "render/dl_model_object.h"
 
 #ifndef DL_DISABLE_RENDER
 
 #include "io/dl_log.h"
-#include "dl_model_loader.h"
 
 namespace dl
 {

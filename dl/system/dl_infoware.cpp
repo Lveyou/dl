@@ -5,6 +5,8 @@
 #include "io/dl_log.h"
 #include "base/dl_string.h"
 
+#if DL_PLATFORM != DL_PLATFORM_ANDROID
+
 namespace dl::Infoware
 {
 
@@ -349,3 +351,13 @@ namespace dl::Infoware
 	}
 
 }
+#else
+namespace dl::Infoware
+{
+    void DumpCpu() { log_warn0("本平台暂未支持！");}
+    void DumpGpu() { log_warn0("本平台暂未支持！");}
+    void DumpPci() { log_warn0("本平台暂未支持！");}
+    void DumpSystem() { log_warn0("本平台暂未支持！");}
+    void DumpSimple() { log_warn0("本平台暂未支持！");}
+}
+#endif

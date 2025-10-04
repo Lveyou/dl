@@ -102,7 +102,9 @@ void Engine::Init()
 	g_http = _param._useHttp ? new Http : nullptr;
 #endif
 	g_lang = _param._useLanguage ? new Language : nullptr;
+#if DL_PLATFORM != DL_PLATFORM_ANDROID
 	g_midi = _param._useMidi ? new Midi : nullptr;
+#endif
 	log_msg0("----------------完成初始化引擎----------------");
 
 	if (_param._showInfo)
@@ -127,7 +129,9 @@ void Engine::Release()
 #ifndef DL_DISABLE_AUDIO
 	MemoryPool::GetPoolList<Sound>().SetCallbackDelete(ReleaseAudio);
 #endif
+#if DL_PLATFORM != DL_PLATFORM_ANDROID
 	delete g_midi;
+#endif
 	delete g_lang;
 #ifndef DL_DISABLE_CURL
 	delete g_http;

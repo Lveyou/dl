@@ -29,6 +29,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "dltest"
+rootProject.name = "dl_test"
 include(":app")
  

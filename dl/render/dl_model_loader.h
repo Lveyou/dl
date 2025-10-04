@@ -7,7 +7,7 @@
 * @author	lveyou
 * @date		22-09-02
 *
-* @note		支持obj、gltf
+* @note		支持obj、gltf（未完）
 */
 #pragma once
 

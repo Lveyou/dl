@@ -191,6 +191,20 @@ std::array<std::byte, 16> HashMd5(BufferView buf)
 	MD5((unsigned char*)buf.data(), buf.size(), (unsigned char*)ret.data());
 	return ret;
 }
+#else
+    std::string EncodeBase64(BufferView buf)
+    {
+        return "not supprot!";
+    }
 
+    bool DecodeBase64(std::string_view str, Buffer& buf)
+    {
+        return false;
+    }
+
+    std::array<std::byte, 16> HashMd5(BufferView buf)
+    {
+        return {};
+    }
 #endif
 }

@@ -49,7 +49,10 @@ foreach(var ${SRC_LIST})
     message("${var}")
 endforeach()
 add_library (${PROJECT_NAME} ${SRC_LIST})
+
+if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 set_target_properties(${PROJECT_NAME} PROPERTIES COMPILE_FLAGS "/EHsc")
+endif()
 
 # 自包含头文件
 include_directories(${CMAKE_SOURCE_DIR}/dl)
@@ -149,13 +152,16 @@ if (NOT DL_DISABLE_AUDIO)
 	# mp3
 	include_directories(${CMAKE_SOURCE_DIR}/third/minimp3)
 	# openal
-	if (CMAKE_SYSTEM_NAME MATCHES "Windows")
+	if (NOT CMAKE_SYSTEM_NAME MATCHES "Linux")
 		target_link_libraries(${PROJECT_NAME} PRIVATE OpenAL)
 	else()
 		target_link_libraries(${PROJECT_NAME} PRIVATE libopenal.so)
 	endif()
 endif()
+#rtmidi
+if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 target_link_libraries(${PROJECT_NAME} PRIVATE rtmidi)
+endif()
 
 # ode
 if (CMAKE_SYSTEM_NAME MATCHES "Windows")
@@ -170,7 +176,9 @@ target_link_libraries(${PROJECT_NAME} PRIVATE lua)
 # lua bridge
 target_link_libraries(${PROJECT_NAME} PRIVATE LuaBridge)
 # infoware
+if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 target_link_libraries(${PROJECT_NAME} PRIVATE infoware)
+endif()
 # wcwidth
 target_link_libraries(${PROJECT_NAME} PRIVATE wcwidth)
 
@@ -229,7 +237,7 @@ if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 			Crypt32.lib)
 		endif()
 	endif()
-else()
+elseif (CMAKE_SYSTEM_NAME MATCHES "Linux")
 	target_link_libraries(${PROJECT_NAME} PRIVATE libcrypto.so)
 	target_link_libraries(${PROJECT_NAME} PRIVATE libssl.so)
 endif()
@@ -244,11 +252,15 @@ include_directories(${CMAKE_SOURCE_DIR}/third/tinyobjloader)
 # tinygltf
 include_directories(${CMAKE_SOURCE_DIR}/third/tinygltf)
 
+# 安卓必要库
 if (CMAKE_SYSTEM_NAME MATCHES "Android")
-	find_library(log-lib log)
-	target_link_libraries(${PROJECT_NAME} PRIVATE
-			android
-			${log-lib})
+	find_package(game-activity REQUIRED CONFIG)
+	target_link_libraries(${PROJECT_NAME} PUBLIC log android
+			game-activity::game-activity_static)
+	# 解决 UnsatisfiedLinkError 问题
+	set(CMAKE_SHARED_LINKER_FLAGS
+			"${CMAKE_SHARED_LINKER_FLAGS} -u \
+		Java_com_google_androidgamesdk_GameActivity_initializeNativeCode")
 endif()
 
 # 安装（方便修改，可以直接使用头文件）

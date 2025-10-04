@@ -32,9 +32,14 @@ else()
     set(DL_DISABLE_CONSOLE false) # 仅控制是否有控制台
     set(DL_USE_MT false)
 endif()
+# 安卓暂不使用openssl
+if (CMAKE_SYSTEM_NAME MATCHES "Android")
+    set(DL_DISABLE_OPENSSL true)
+    set(DL_DISABLE_CURL true)
+endif()
 
 if(DL_USE_MT)
-set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 endif()
 
 # release生成pdb
@@ -42,7 +47,9 @@ set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /Zi")
 set(CMAKE_EXE_LINKER_FLAGS_RELEASE "${CMAKE_EXE_LINKER_FLAGS_RELEASE} /DEBUG /OPT:REF /OPT:ICF")
 set(CMAKE_SHARED_LINKER_FLAGS_RELEASE "${CMAKE_SHARED_LINKER_FLAGS_RELEASE} /DEBUG /OPT:REF /OPT:ICF")
 
-set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} /Zi")
+if (CMAKE_SYSTEM_NAME MATCHES "Windows")
+    set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} /Zi")
+endif()
 
 set(CMAKE_CXX_STANDARD 23)
 
@@ -112,7 +119,7 @@ add_subdirectory ("third/vorbis")
 message("------------------flac 音频格式库-----------")
 add_subdirectory ("third/flac")
 message("------------------openal-soft 音频库-----------")
-if (CMAKE_SYSTEM_NAME MATCHES "Windows")
+if (NOT CMAKE_SYSTEM_NAME MATCHES "Linux")
 	add_subdirectory ("third/openal-soft")
 endif()
 message("------------------rtmidi midi库-----------")
@@ -134,9 +141,10 @@ message("------------------lua 脚本语言库-----------")
 add_subdirectory ("third/lua")
 add_subdirectory ("third/LuaBridge3")
 message("------------------infoware 硬件信息库-----------")
-set (INFOWARE_PCI_IDS_PATH ${CMAKE_SOURCE_DIR}/third/infoware/pci.ids)
-set (INFOWARE_PCI_IDS_REPOSITORY "")
+if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
+set(INFOWARE_PCI_IDS_PATH ${CMAKE_SOURCE_DIR}/third/infoware/pci.ids CACHE FILEPATH "使用本地piiids" FORCE)
 add_subdirectory ("third/infoware")
+endif()
 message("------------------wcwidth 字符宽度检测-----------")
 add_subdirectory ("third/wcwidth")
 
@@ -188,7 +196,8 @@ endif()
 
 message("------------------解析dl_console-----------------------")
 add_subdirectory ("project/dl_console")
-if(EXISTS ${CMAKE_SOURCE_DIR}/project/dl_config/CMakeLists.txt)
+if(EXISTS ${CMAKE_SOURCE_DIR}/project/dl_config/CMakeLists.txt AND
+        NOT CMAKE_SYSTEM_NAME MATCHES "Android")
     message("------------------解析dl_config-----------------------")
     add_subdirectory ("project/dl_config")
 endif()

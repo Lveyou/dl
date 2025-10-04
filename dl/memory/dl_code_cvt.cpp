@@ -12,14 +12,14 @@
 
 namespace dl::CodeCvt
 {
-#if (DL_PLATFORM == DL_PLATFORM_ANDROID)
-std::string CvtString(std::string_view from, std::string_view to, const char* buf, size_t buf_size)
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+Buffer CvtString(std::string_view from, std::string_view to, BufferView buf)
 {
 	//前置条件检查
-	if (buf_size == 0)
+	if (buf.empty())
 		return {};
 
-	return {buf, buf_size};
+	return CreateBuffer(buf);
 }
 #else
 Buffer CvtString(std::string_view from, std::string_view to, BufferView buf)
