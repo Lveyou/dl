@@ -112,6 +112,44 @@ Buffer GetBuffer(std::string_view path_name)
 //}
 
 
+// 目录迭代器
+inline std::filesystem::directory_iterator MakeDirectoryIterator(std::string_view path)
+{
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+    std::string str{path};
+    if(str.empty() || str[0] != '/')
+    {
+        str = PathCurrent() + str;
+    }
+    return std::filesystem::directory_iterator{ str };
+#else
+    return std::filesystem::directory_iterator{ CastU8StringView(path) };
+#endif
+}
+// 生成路径
+inline std::filesystem::path MakePath(std::string_view path)
+{
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+    std::string str{path};
+    if(str.empty() || str[0] != '/')
+    {
+        str = PathCurrent() + str;
+    }
+    return std::filesystem::path{ str };
+#else
+    return std::filesystem::path{ CastU8StringView(path) };
+#endif
+}
+// 还原至安卓的相对路径
+inline void RevertPath(std::string& path)
+{
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+    if(!Erase::HeadSub(path, PathCurrent()))
+        log_err("RevertPath 失败！");
+#endif
+}
+
+
 void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 	std::string_view regex, bool recursion)
 {
@@ -119,8 +157,8 @@ void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 	std::list<directory_iterator> vec_path;
 
 	try
-	{
-		directory_iterator path_iter{ CastU8StringView(path) };
+    {
+		directory_iterator path_iter = MakeDirectoryIterator(path);
 		vec_path.push_back(path_iter);
 	}
 	catch (std::filesystem::filesystem_error& e)
@@ -156,6 +194,7 @@ void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 
 					if (no_reg || std::regex_search(path_name, reg))
 					{
+                        RevertPath(path_name);
 						ret.push_back(path_name);
 					}
 				}
@@ -171,7 +210,7 @@ void GetPathContent(std::string_view path, std::vector<std::string>& ret,
 
 	try
 	{
-		path_iter = directory_iterator{ CastU8StringView(path) };
+		path_iter = MakeDirectoryIterator(path);
 	}
 	catch (std::filesystem::filesystem_error& e)
 	{
@@ -195,6 +234,7 @@ void GetPathContent(std::string_view path, std::vector<std::string>& ret,
 			{
 				std::string path = fe.path().string();
 				String::CvtPathSeparator(path);
+                RevertPath(path);
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 				path = dl::CodeCvt::MultiByteToUtf8(path.c_str());
 #endif
@@ -207,10 +247,10 @@ void GetPathContent(std::string_view path, std::vector<std::string>& ret,
 			{
 				std::string path_name = fe.path().string();
 				String::CvtPathSeparator(path_name);
+                RevertPath(path_name);
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 				path_name = dl::CodeCvt::MultiByteToUtf8(path_name.c_str());
 #endif
-
 				if (no_reg || std::regex_search(path_name, reg))
 					ret.push_back(path_name);
 			}
@@ -230,56 +270,16 @@ FILE* GetFile(std::string_view path_name, bool is_binary /*= true*/)
 	return ret;
 }
 
-// clang 暂不支持string_view传参
-#if (DL_PLATFORM == DL_PLATFORM_WIN32)
-#define DL_FILE_MAKE_STRING(str) str
-#else
-#define DL_FILE_MAKE_STRING(str) std::string{ str }
-#endif
-
 
 std::ifstream Get(std::string_view path_name, bool is_binary /*= true*/)
 {
 	if(path_name.empty())
 		return {};
-	std::string str {path_name};
-#if DL_PLATFORM == DL_PLATFORM_ANDROID
-	if(str[0] != '/')
-	{// 不是绝对路径，则读assets
-		AAsset* asset = AAssetManager_open(g_android->_assetManager, str.data(), AASSET_MODE_BUFFER);
-		if (!asset)
-		{
-			return {};
-		}
-
-		Buffer buf;
-		auto size = AAsset_getLength(asset);
-		buf.resize(size);
-
-		int size_read = AAsset_read(asset, buf.data(), size);
-		AAsset_close(asset);
-
-		if (size_read < size)
-			return {};
-
-		//
-        std::string str_temp = PathStorage() + str;
-        File::CreateFolder(File::GetFilePath(str_temp));
-        std::ofstream ofs;
-		ofs.open(str_temp);
-		ofs.write((char*)buf.data(), buf.size());
-		ofs.close();
-
-		std::ifstream ret;
-		ret.open(str_temp, is_binary ? (std::ifstream::binary | std::ifstream::in) : std::ifstream::in);
-		return ret;
-	}
-#endif
 
 	try
 	{
 		std::ifstream ret;
-		std::filesystem::path p{ CastU8StringView(str) };
+		std::filesystem::path p = MakePath(path_name);
 		ret.open(p, is_binary ? (std::ifstream::binary | std::ifstream::in) : std::ifstream::in);
 		return ret;
 	}
@@ -333,7 +333,7 @@ bool ConvertMb2U8(std::string_view path_name, std::string_view out)
 
 
 	std::ofstream ofs;
-	ofs.open(DL_FILE_MAKE_STRING(out));
+	ofs.open(out);
 	if (!ofs.is_open())
 	{
 		log_err("转换文件编码，文件创建失败：{}", out );
@@ -746,10 +746,6 @@ struct FileImp
     std::string _pathExternalStorageDirectory;
     void Build()
     {
-		// TODO
-		_pathFilesDir = "/data/user/0/com.lveyou.dltest/files/";
-		_pathExternalFilesDir = "/storage/emulated/0/Android/data/com.lveyou.dltest/files/";
-		_pathExternalStorageDirectory = "/storage/emulated/0/";
     }
 };
 #elif DL_PLATFORM == DL_PLATFORM_LINUX
@@ -773,7 +769,6 @@ void InitFileSystem()
 	g_fileImp.Build();
 }
 
-
 std::string PathCurrent()
 {
 #if DL_PLATFORM != DL_PLATFORM_ANDROID
@@ -784,7 +779,7 @@ std::string PathCurrent()
 	String::CvtPathSeparator(ret);
 	return ret;
 #else
-	return {};
+	return PathStorage() + "assets/";
 #endif
 }
 
@@ -810,7 +805,7 @@ std::string PathStorageRoot()
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 	return g_fileImp._pathAppDataLocal;
 #elif DL_PLATFORM == DL_PLATFORM_ANDROID
-	return g_fileImp._pathExternalFilesDir;
+	return PathPublic();
 #endif
 }
 
@@ -1009,3 +1004,30 @@ bool Rename(std::string_view src, std::string_view tar)
 
 
 }
+
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+
+std::string Android_JstringToString(JNIEnv *env, jstring j_str)
+{
+    const char *cstr = env->GetStringUTFChars(j_str, NULL);
+    std::string ret = std::string(cstr);
+    env->ReleaseStringUTFChars(j_str, cstr);
+    return ret;
+}
+
+extern "C"
+JNIEXPORT void JNICALL
+Java_com_dl_dl_1test_MainActivity_SetStoragePath(JNIEnv *env, jobject thiz,
+                                                 jstring str_private,
+                                                 jstring str_storage,
+                                                 jstring str_public)
+{
+    dl::File::g_fileImp._pathFilesDir = Android_JstringToString(env, str_private);
+    dl::File::g_fileImp._pathExternalFilesDir = Android_JstringToString(env, str_storage);
+    dl::File::g_fileImp._pathExternalStorageDirectory = Android_JstringToString(env, str_public);
+    dl::File::g_fileImp._pathFilesDir += "/";
+    dl::File::g_fileImp._pathExternalFilesDir += "/";
+    dl::File::g_fileImp._pathExternalStorageDirectory += "/";
+}
+
+#endif

@@ -23,6 +23,7 @@
 #include "memory/dl_code_cvt.h"
 #include "dl_font.h"
 #include "base/dl_color.h"
+#include "io/dl_file.h"
 
 namespace dl
 { 
@@ -109,15 +110,17 @@ public:
 	//! 加载字体文件，返回编号，-1为失败
 	size_t LoadFace(std::string_view path_name)
 	{
+		Buffer buf = File::GetBuffer(path_name);
+		if (buf.empty())
+			return -1;
 		FT_Face face;
-		if (FT_New_Face(_library, CodeCvt::Utf8ToMultiByte(path_name).c_str(), 0, &face))
+		if (FT_New_Memory_Face(_library, (FT_Byte*)buf.data(), (FT_Long)buf.size(), 
+			0, &face))
 		{
 			log_err("字体文件加载失败: {}", path_name);
 			return -1;
 		}
 		assert(FT_IS_SCALABLE(face));
-		//从内存加载
-		//FT_New_Memory_Face(library, (FT_Byte*)buffer, size, 0, &face.face)
 
 		//打印一些属性
 		log_msg("成功加载一个字体：{}，{}", _vecFace.size(), path_name);
@@ -126,7 +129,7 @@ public:
 		//debug(format("包围盒：({}, {})，({}, {})",
 		//	face->bbox.xMin, face->bbox.xMax,
 		//	face->bbox.yMin, face->bbox.yMax));
-		
+        _vecBuffer.push_back(buf);
 		_vecFace.push_back(face);
 		_vecProperty.push_back({});
 		return _vecFace.size() - 1;
@@ -314,6 +317,7 @@ public:
 	}
 private:
 	FT_Library _library;
+    std::vector<Buffer> _vecBuffer;
 	std::vector<FT_Face> _vecFace;
 	std::vector<std::unordered_map<int, Property>> _vecProperty;
 };

@@ -210,6 +210,9 @@ private:
 	{
 		std::string _funcUpdate;
 	}_lua;
+
+	bool _start_init(const ParamWindow& param);
+	void _start_loop();
 };
 extern System* g_system;
 }

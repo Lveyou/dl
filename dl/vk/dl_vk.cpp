@@ -336,12 +336,13 @@ void VK::_create_surface(GLFWwindow* window)
     surfaceCreateInfo.sType = VK_STRUCTURE_TYPE_ANDROID_SURFACE_CREATE_INFO_KHR;
 
     // 创建新的窗口用于视频显示
-    ANativeWindow*& native_window = window->_window;
-    native_window = ANativeWindow_fromSurface(g_android->_env, g_android->_surface);
+//    ANativeWindow*& native_window = g_android->_app->window;
+//    native_window = ANativeWindow_fromSurface(
+//            g_android->_app->activity->env, g_android->_surface);
     // 设置窗口属性
     // ANativeWindow_setBuffersGeometry(native_window, 1080, 2340,  WINDOW_FORMAT_RGBA_8888);
 
-    surfaceCreateInfo.window = native_window;
+    surfaceCreateInfo.window = g_android->_app->window;
     if(vkCreateAndroidSurfaceKHR(_instance, &surfaceCreateInfo, nullptr, &_surface) != VK_SUCCESS)
     {
         log_err0("创建窗口表面失败！");
@@ -352,7 +353,7 @@ void VK::_create_surface(GLFWwindow* window)
 		log_err0("创建窗口表面失败！");
 	}
 #endif
-	// 安卓模拟器返回真，但有_surface为空的情况
+	// 安卓模拟器返回真，但有_surface为空的情况（应该是代码没有等待的问题，已经修正）
 	assert(_surface);
 }
 

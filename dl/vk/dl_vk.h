@@ -24,7 +24,7 @@
 #else
 #include <vulkan/vulkan.h>
 #include <vulkan/vulkan_android.h>
-#include "system/dl_wrap_glfw.h"
+#include "system/dl_android.h"
 #endif
 
 #include "io/dl_log.h"

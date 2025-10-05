@@ -144,90 +144,10 @@ System::~System()
 
 void System::Start(const ParamWindow& param)
 {
-#if (DL_PLATFORM != DL_PLATFORM_ANDROID)
-	//------------------创建窗口------------------------
-	GLFWmonitor* monitor = glfwGetPrimaryMonitor();
-	const GLFWvidmode* mode = glfwGetVideoMode(monitor);
-
-	_fullScreenMode = param._fullScreenMode;
-	_desktopSize = toSize(mode->width, mode->width);
-	switch (_fullScreenMode)
-	{
-	case dl::FullScreenMode::WINDOW:
-		_imp->_window = glfwCreateWindow((int)param._size[0], (int)param._size[1],
-			param._strTitle.c_str(), nullptr, nullptr);
-		break;
-	case dl::FullScreenMode::FULL:
-		_imp->_window = glfwCreateWindow((int)param._size[0], (int)param._size[1],
-			param._strTitle.c_str(), glfwGetPrimaryMonitor(), nullptr);
-		break;
-	case dl::FullScreenMode::FULL_WINDOW:
-	{
-		GLFWmonitor* monitor = glfwGetPrimaryMonitor();
-		const GLFWvidmode* mode = glfwGetVideoMode(monitor);
-		glfwWindowHint(GLFW_RED_BITS, mode->redBits);
-		glfwWindowHint(GLFW_GREEN_BITS, mode->greenBits);
-		glfwWindowHint(GLFW_BLUE_BITS, mode->blueBits);
-		glfwWindowHint(GLFW_REFRESH_RATE, mode->refreshRate);
-
-		_imp->_window = glfwCreateWindow(mode->width, mode->height,
-			param._strTitle.c_str(), monitor, nullptr);
-	}
-		break;
-	default:
-		assert(0);
-		break;
-	}
-
-	if (!_imp->_window)
-	{
-		log_err("窗口创建失败！");
+	if (!_start_init(param))
 		return;
-	}
-	//SetWindowCenter();
 
-	// 设置大小变化回调
-	glfwSetFramebufferSizeCallback(_imp->_window, CallbackFrameBufferResize);
-	// 设置按键回调
-	glfwSetKeyCallback(_imp->_window, CallbackKey);
-	// 设置输入回调
-	glfwSetCharCallback(_imp->_window, CallbackChar);
-	// 设置光标位置回调
-	glfwSetCursorPosCallback(_imp->_window, CallbackCursorPos);
-	// 设置鼠标按键回调
-	glfwSetMouseButtonCallback(_imp->_window, CallbackMouseButton);
-	// 设置滚动回调
-	glfwSetScrollCallback(_imp->_window, CallbackScroll);
-	// 拖入文件回调
-	glfwSetDropCallback(_imp->_window, CallbackDrop);
-
-#elif DL_PLATFORM == DL_PLATFORM_ANDROID
-	_imp->_window = new GLFWwindow;
-	_imp->_monitor = new GLFWmonitor;
-#endif
-
-	//------------------创建VK------------------------
-	g_vk = new VK(_imp->_window);
-	g_factory->_init_path();
-	g_factory->_init_defualt_res();
-	g_audio->_load();
-	g_ui->_resize();			// 初始化ui大小
-	if (_funcInit) _funcInit();	// 初始化函数
-	g_factory->_save_cache();
-	//-----------------游戏循环-----------------------
-#if (DL_PLATFORM == DL_PLATFORM_WIN32)
-	timeBeginPeriod(1);
-#endif
-
-	// 获取窗口句柄
-	glfwWindowShouldClose(_imp->_window);
-#if DL_PLATFORM == DL_PLATFORM_WIN32
-	_nativeWindow = glfwGetWin32Window(_imp->_window);
-#elif DL_PLATFORM == DL_PLATFORM_LINUX
-	//_nativeWindow = glfwGetX11Window(_imp->_window);
-#elif DL_PLATFORM == DL_PLATFORM_ANDROID
-#endif
-	//glfwGetCocoaWindow macos
+//#if DL_PLATFORM != DL_PLATFORM_ANDROID
 
 	//
 	while (!glfwWindowShouldClose(_imp->_window))
@@ -327,9 +247,6 @@ void System::Start(std::string_view json_window, std::string_view json_path)
 
 void System::Exit()
 {
-#if DL_PLATFORM == DL_PLATFORM_ANDROID
-	g_android->_bEnd = true;
-#endif
 	glfwSetWindowShouldClose(_imp->_window, 1);
 }
 
@@ -380,8 +297,7 @@ bool System::IsWindowExist()
 void System::SetCursorMode(CursorMode mode)
 {
 #if (DL_PLATFORM == DL_PLATFORM_ANDROID)
-	assert(0);
-	return;
+
 #else
 	if (_cursorMode == mode)
 		return;
@@ -547,6 +463,92 @@ void System::ScreenShot(std::string_view path_name)
 	g_vk->ScreenShot(path_name);
 }
 
+
+bool System::_start_init(const ParamWindow& param)
+{
+#if (DL_PLATFORM != DL_PLATFORM_ANDROID)
+	//------------------创建窗口------------------------
+	GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+	const GLFWvidmode* mode = glfwGetVideoMode(monitor);
+
+	_fullScreenMode = param._fullScreenMode;
+	_desktopSize = toSize(mode->width, mode->width);
+	switch (_fullScreenMode)
+	{
+	case dl::FullScreenMode::WINDOW:
+		_imp->_window = glfwCreateWindow((int)param._size[0], (int)param._size[1],
+			param._strTitle.c_str(), nullptr, nullptr);
+		break;
+	case dl::FullScreenMode::FULL:
+		_imp->_window = glfwCreateWindow((int)param._size[0], (int)param._size[1],
+			param._strTitle.c_str(), glfwGetPrimaryMonitor(), nullptr);
+		break;
+	case dl::FullScreenMode::FULL_WINDOW:
+	{
+		GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+		const GLFWvidmode* mode = glfwGetVideoMode(monitor);
+		glfwWindowHint(GLFW_RED_BITS, mode->redBits);
+		glfwWindowHint(GLFW_GREEN_BITS, mode->greenBits);
+		glfwWindowHint(GLFW_BLUE_BITS, mode->blueBits);
+		glfwWindowHint(GLFW_REFRESH_RATE, mode->refreshRate);
+
+		_imp->_window = glfwCreateWindow(mode->width, mode->height,
+			param._strTitle.c_str(), monitor, nullptr);
+	}
+	break;
+	default:
+		assert(0);
+		break;
+	}
+
+	if (!_imp->_window)
+	{
+		log_err("窗口创建失败！");
+		return false;
+	}
+	//SetWindowCenter();
+
+	// 设置大小变化回调
+	glfwSetFramebufferSizeCallback(_imp->_window, CallbackFrameBufferResize);
+	// 设置按键回调
+	glfwSetKeyCallback(_imp->_window, CallbackKey);
+	// 设置输入回调
+	glfwSetCharCallback(_imp->_window, CallbackChar);
+	// 设置光标位置回调
+	glfwSetCursorPosCallback(_imp->_window, CallbackCursorPos);
+	// 设置鼠标按键回调
+	glfwSetMouseButtonCallback(_imp->_window, CallbackMouseButton);
+	// 设置滚动回调
+	glfwSetScrollCallback(_imp->_window, CallbackScroll);
+	// 拖入文件回调
+	glfwSetDropCallback(_imp->_window, CallbackDrop);
+
+#elif DL_PLATFORM == DL_PLATFORM_ANDROID
+#endif
+
+	//------------------创建VK------------------------
+	g_vk = new VK(_imp->_window);
+	g_factory->_init_path();
+	g_factory->_init_defualt_res();
+	g_audio->_load();
+	g_ui->_resize();			// 初始化ui大小
+	if (_funcInit) _funcInit();	// 初始化函数
+	g_factory->_save_cache();
+	//-----------------游戏循环-----------------------
+#if (DL_PLATFORM == DL_PLATFORM_WIN32)
+	timeBeginPeriod(1);
+#endif
+
+	// 获取窗口句柄
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+	_nativeWindow = glfwGetWin32Window(_imp->_window);
+#elif DL_PLATFORM == DL_PLATFORM_LINUX
+	//_nativeWindow = glfwGetX11Window(_imp->_window);
+#elif DL_PLATFORM == DL_PLATFORM_ANDROID
+#endif
+	//glfwGetCocoaWindow macos
+	return true;
+}
 
 }
 

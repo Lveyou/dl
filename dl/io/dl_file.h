@@ -45,7 +45,7 @@ namespace dl::File
 * @param[out] ret 返回的文件名
 * @param[in] regex 正则表达式，例如 .(png|jpg)$
 * @param[in] recursion 递归文件夹
-* @retval 返回绝对路径
+* @retval 返回相对路径
 */
 void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 	std::string_view regex = "", bool recursion = true);
@@ -59,7 +59,7 @@ void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 * @param[in] folder 是否包含目录
 * @param[in] file 是否包含文件
 * @note 排除特定文件写法：^(?!a.png$|b.jpg$).*.(png|jpg)$
-* @retval 返回绝对路径
+* @retval 返回相对路径
 */
 void GetPathContent(std::string_view path, std::vector<std::string>& ret,
 	std::string_view regex = "", bool folder = true, bool file = true);
@@ -301,7 +301,7 @@ bool CheckPathFileModified(std::string_view path_name, std::string_view regex, s
 * @brief 返回资源路径
 * @note	windows rw	exe	
 * 		linux	rw
-* 		android	r	空（assets通过特殊方式读取，没有路径）
+* 		android	rw	PathStorage + "assets/"
 */
 std::string PathCurrent();
 /**
@@ -311,18 +311,24 @@ std::string PathCurrent();
 */
 std::string PathTemp();
 /**
-* @brief 返回存储路径 rw（安卓只读）
-* @note windows AppData/Local/
+* @brief 返回存储路径 rw
+* @note windows AppData/Local/dl_test/
 * 		linux
-* 		android /storage/emulated/0/Android/data/org.dl.test/files
+* 		android /storage/emulated/0/Android/data/com.dl.dl_test/files
 */
 std::string PathStorage();
+/**
+* @brief 返回存储路径根位置 rw
+* @note windows AppData/Local/
+* 		linux
+* 		android 与PathPublic等价
+*/
 std::string PathStorageRoot();
 /**
 * @brief 返回私有路径 rw
-* @note windows AppData/LocalLow/
+* @note windows AppData/LocalLow/dl_test
 * 		linux
-* 		android /data/data/org.dl.test/files/
+* 		android /data/user/0/com.dl.dl_test/files
 * 安卓容量有限
 */
 std::string PathPrivate();

@@ -189,7 +189,7 @@ void Audio::Load(std::string_view name, std::string_view path_name)
 	{
 		if (!AudioLoader::ReadFlac(path_name, pcm))
 		{
-			log_err("解析ogg文件失败：{}", path_name);
+			log_err("解析flac文件失败：{}", path_name);
 			return;
 		}
 	}

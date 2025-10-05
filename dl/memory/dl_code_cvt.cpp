@@ -2,6 +2,7 @@
 
 #include <cassert>
 
+// windows使用预编译的库、linux通过apt安装、android使用ndk带的
 #include <iconv.h>
 
 #include "io/dl_log.h"
@@ -12,16 +13,16 @@
 
 namespace dl::CodeCvt
 {
-#if DL_PLATFORM == DL_PLATFORM_ANDROID
-Buffer CvtString(std::string_view from, std::string_view to, BufferView buf)
-{
-	//前置条件检查
-	if (buf.empty())
-		return {};
-
-	return CreateBuffer(buf);
-}
-#else
+//#if DL_PLATFORM == DL_PLATFORM_ANDROID
+//Buffer CvtString(std::string_view from, std::string_view to, BufferView buf)
+//{
+//	//前置条件检查
+//	if (buf.empty())
+//		return {};
+//
+//	return CreateBuffer(buf);
+//}
+//#else
 Buffer CvtString(std::string_view from, std::string_view to, BufferView buf)
 {
 	//前置条件检查
@@ -79,7 +80,7 @@ Buffer CvtString(std::string_view from, std::string_view to, BufferView buf)
 	iconv_close(cd);
 	return ret;
 }
-#endif
+//#endif
 
 namespace Utf8
 {

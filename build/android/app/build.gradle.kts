@@ -12,7 +12,7 @@ android {
     }
     defaultConfig {
         applicationId = "com.dl.dl_test"
-        minSdk = 34
+        minSdk = 29
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
@@ -48,6 +48,11 @@ android {
         cmake {
             path = file("../../../CMakeLists.txt")
             version = "3.31.6"
+        }
+    }
+    sourceSets {
+        getByName("main"){
+            assets.srcDirs("../../../project/dl_test/res")
         }
     }
 }

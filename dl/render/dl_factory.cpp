@@ -1038,7 +1038,9 @@ void Factory::_load_sprite()
 	const std::string PATH_CACHE = GetPathBinary2D();
 	File::CreateFolder(PATH_CACHE);
 
-
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+    _bUseBinary = true; // 提高加载速度
+#endif
 	// 如果文件没有修改（或发布模式），则尝试从out目录加载纹理
 	if (_bUseBinary)
 	{

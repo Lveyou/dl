@@ -194,8 +194,11 @@ if(NOT DL_DISABLE_RENDER)
     endif()
 endif()
 
+if(NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 message("------------------解析dl_console-----------------------")
 add_subdirectory ("project/dl_console")
+endif()
+
 if(EXISTS ${CMAKE_SOURCE_DIR}/project/dl_config/CMakeLists.txt AND
         NOT CMAKE_SYSTEM_NAME MATCHES "Android")
     message("------------------解析dl_config-----------------------")

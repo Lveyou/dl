@@ -31,10 +31,13 @@ dl::Image* createImage(const Size& size, const Color& col)
 
 dl::Image* createImage(std::string_view path_name)
 {
-	int texWidth, texHeight, texChannels;
-	stbi_uc* pixels = stbi_load(CodeCvt::Utf8ToMultiByte(path_name).c_str(),
-		&texWidth, &texHeight, &texChannels, STBI_rgb_alpha);
+	Buffer buf = File::GetBuffer(path_name);
+	if (buf.empty())
+		return nullptr;
 
+	int texWidth, texHeight, texChannels;
+	stbi_uc* pixels = stbi_load_from_memory((const stbi_uc*)buf.data(), (int)buf.size(),
+		&texWidth, &texHeight, &texChannels, STBI_rgb_alpha);
 	if (!pixels)
 	{
 		log_err("加载图像失败：{}", path_name);
