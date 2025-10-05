@@ -27,6 +27,8 @@
 
 namespace dl
 { 
+	//! 最大加载字体数
+	constexpr size_t NUM_MAX_FONT = 16;
 //! freetype库字体解析
 class FreeType
 {
@@ -106,11 +108,18 @@ public:
 			log_err0("FreeType初始化失败！");
 			_library = nullptr;
 		}
+		_vecBuffer.resize(NUM_MAX_FONT);
 	}
 	//! 加载字体文件，返回编号，-1为失败
 	size_t LoadFace(std::string_view path_name)
 	{
-		Buffer buf = File::GetBuffer(path_name);
+		if (_vecFace.size() >= NUM_MAX_FONT)
+		{
+			log_err0("字体数加载超过上限！你可以修改 NUM_MAX_FONT值来支持更多。");
+			return -1;
+		}
+		Buffer& buf =_vecBuffer[_vecFace.size()];
+		buf = File::GetBuffer(path_name);
 		if (buf.empty())
 			return -1;
 		FT_Face face;
@@ -129,7 +138,6 @@ public:
 		//debug(format("包围盒：({}, {})，({}, {})",
 		//	face->bbox.xMin, face->bbox.xMax,
 		//	face->bbox.yMin, face->bbox.yMax));
-        _vecBuffer.push_back(buf);
 		_vecFace.push_back(face);
 		_vecProperty.push_back({});
 		return _vecFace.size() - 1;

@@ -3,8 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Declare that this app uses Vulkan -->
-    <uses-feature android:name="android.hardware.vulkan.version" android:version="0x400003" android:required="true" />
-    <uses-feature android:name="android.hardware.vulkan.level" android:version="0" android:required="true" />
+<!--    <uses-feature android:name="android.hardware.vulkan.version" android:version="0x400003" android:required="true" />-->
+<!--    <uses-feature android:name="android.hardware.vulkan.level" android:version="0" android:required="true" />-->
 
     <application
         android:allowBackup="true"
@@ -17,6 +17,7 @@
         android:theme="@style/Theme.dl_test">
         <activity
             android:name=".MainActivity"
+            android:configChanges="keyboardHidden|screenSize"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
