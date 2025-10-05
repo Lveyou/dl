@@ -3612,9 +3612,15 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 		0.0f, 1.0f);
 
 	ubo._viewProj = mat_proj * mat_view;
-	//向下平移h
+	// 向下平移h
 	Mat::ApplyTranslation(ubo._viewProj,
 		Position3{ 0.0f, -(Float)_extentSwapChain.height, 0.0f });
+
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+	// 安卓横屏处理
+	Matrix4 mat_r = Mat::CreateRotation({ 0.0f, 0.0f, 1.0f }, Math::PI(1, 2));
+	ubo._viewProj = mat_r * ubo._viewProj;
+#endif
 
 	if (USE_MAPPED_2D_UBO)
 	{

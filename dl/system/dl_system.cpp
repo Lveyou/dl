@@ -290,7 +290,11 @@ void System::SetWindowTitle(std::string_view str)
 
 bool System::IsWindowExist()
 {
-	return _imp->_window;
+#if DL_PLATFORM != DL_PLATFORM_ANDROID
+    return _imp->_window;
+#else
+    return g_android->_bSurfaceReady;
+#endif
 }
 
 void System::SetCursorMode(CursorMode mode)
@@ -529,6 +533,7 @@ bool System::_start_init(const ParamWindow& param)
 	glfwSetDropCallback(_imp->_window, CallbackDrop);
 
 #elif DL_PLATFORM == DL_PLATFORM_ANDROID
+    // 此时安卓窗口和surface已经创建完毕
 #endif
 
 	//------------------创建VK------------------------
@@ -536,8 +541,8 @@ bool System::_start_init(const ParamWindow& param)
 	g_factory->_init_path();
 	g_factory->_init_defualt_res();
 	g_audio->_load();
-	g_ui->_resize();			// 初始化ui大小
-	if (_funcInit) _funcInit();	// 初始化函数
+    g_ui->_resize();			// 初始化ui大小（不缩放，默认值）
+	if (_funcInit) _funcInit();	// 初始化函数（此时设置ui标准大小）
 	g_factory->_save_cache();
 	//-----------------游戏循环-----------------------
 #if (DL_PLATFORM == DL_PLATFORM_WIN32)

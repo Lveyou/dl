@@ -4,6 +4,14 @@ plugins {
 }
 
 android {
+    signingConfigs {
+        create("release") {
+            storeFile = file("D:\\dl\\build\\android\\key")
+            storePassword = "123456"
+            keyPassword = "123456"
+            keyAlias = "dl"
+        }
+    }
     namespace = "com.dl.dl_test"
     compileSdk = 36
 
@@ -32,6 +40,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {

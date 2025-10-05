@@ -634,7 +634,7 @@ void Manager::_resize()
 	// 窗口大小为0，可能是最小化
 	if (Any::Zero(g_system->GetWindowSize()))
 		return;
-	// 更新ui缩放
+	// 更新ui缩放（未设置则不缩放）
 	_refresh_standard_size();
 
 	_resize_panel_root();
