@@ -52,8 +52,8 @@ public:
 	{}
 
 	GLFWwindow* _window;
-	GLFWmonitor* _monitor;//主显示器
-	//是否清空光标差值
+	GLFWmonitor* _monitor;// 主显示器
+	// 是否清空光标差值（切换光标模式时使用，移动平台始终为false）
 	bool _bClearCursorDt;
 };
 
@@ -61,8 +61,7 @@ public:
 //大小变化回调函数（创建窗口不会调用）
 static void CallbackFrameBufferResize(GLFWwindow* window, int width, int height)
 {
-	g_vk->SetFrameBufferResize();
-	g_ui->_resize();
+	g_system->_resize();
 }
 static void CallbackKey(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
@@ -441,6 +440,12 @@ void System::_init_glfw()
 void System::_delete_glfw()
 {
 	glfwTerminate();
+}
+
+void System::_resize()
+{
+	g_vk->SetFrameBufferResize();
+	g_ui->_resize();
 }
 
 void System::lua_SetFuncUpdate(std::string_view str)

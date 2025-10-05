@@ -189,6 +189,8 @@ public:
 	void _init_glfw();
 	void _delete_glfw();
 
+	// 触发窗口大小变更（用户请勿调用）
+	void _resize();
 	//--------------------------lua----------------------------
 	void lua_SetFuncUpdate(std::string_view str);
 private:

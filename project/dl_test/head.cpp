@@ -16,8 +16,9 @@ Tool::Manager* g_Tool;
 void Init()
 {
 	g_Tool = Tool::Manager::Create();
+
 	g_Tool->SetVisible(false);
-	g_Tool->SetSwitchAll(false);
+	g_Tool->SetSwitchAll(true);
 
 	g_ui->SetStandardSize({ 800, 600 });
 	g_ui->RegisterAll("ui/");

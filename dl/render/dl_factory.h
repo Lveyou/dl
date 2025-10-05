@@ -452,9 +452,8 @@ private:
 	void _save_cache();
 
 	// 加载精灵
-	//_init_path里调用
 	void _load_sprite();
-
+    void _load_animation();
 	// 从缓存加载
 	void _load_sprite_binary();
 	// 加载子目录

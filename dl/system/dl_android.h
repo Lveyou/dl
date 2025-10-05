@@ -19,6 +19,7 @@
 #include <android/asset_manager.h>
 
 #include "io/dl_log.h"
+#include "base/dl_type_def.h"
 
 namespace dl
 {
@@ -37,9 +38,11 @@ struct AndroidData
 {
     android_app* _app;
     bool _bSurfaceReady;
+    Point _sizeWindow;
     AndroidData(android_app* app):
         _app{app},
-        _bSurfaceReady{false}
+        _bSurfaceReady{false},
+        _sizeWindow{}
     {}
     void Init()
     {
@@ -108,7 +111,11 @@ inline const char* glfwGetClipboardString(void *)
 }
 
 
-inline void glfwGetWindowSize(void *window, int *w, int *h) {}
+inline void glfwGetWindowSize(void *window, int *w, int *h)
+{
+    *w = g_android->_sizeWindow[0];
+    *h = g_android->_sizeWindow[1];
+}
 
 inline void glfwGetMonitorWorkarea(void *monitor, int *x, int *y, int *w, int *h) {}
 

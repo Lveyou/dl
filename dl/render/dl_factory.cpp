@@ -1042,68 +1042,31 @@ void Factory::_load_sprite()
     _bUseBinary = true; // 提高加载速度
 #endif
 	// 如果文件没有修改（或发布模式），则尝试从out目录加载纹理
-	if (_bUseBinary)
+	if (!_bUseBinary)
 	{
-		_load_sprite_binary();
-		return;
+        for (auto& iter : _mapPathImage)
+        {
+            std::string name = iter.first;
+            std::string path = iter.second;
+
+            std::string path_out = PATH_CACHE + name;
+            if (!name.empty())
+                path_out += '/';
+
+            File::CreateFolder(path_out);
+            if (File::CheckPathFileModified(path, Img::REGEX_FORMAT_JSON, path_out + "files.json", true))
+            {
+                log_msg("开始读取2d资源从：{}，并生成到：{} -> {}", path, path_out, name);
+                _load_sprite_sub(path, name, path_out);
+            }
+            else
+            {
+                log_msg("跳过读取2d资源从：{}，{} -> {}", path, path_out, name);
+            }
+        }
 	}
-
-	for (auto& iter : _mapPathImage)
-	{
-		std::string name = iter.first;
-		std::string path = iter.second;
-
-		std::string path_out = PATH_CACHE + name;
-		if (!name.empty())
-			path_out += '/';
-
-		File::CreateFolder(path_out);
-		if (File::CheckPathFileModified(path, Img::REGEX_FORMAT_JSON, path_out + "files.json", true))
-		{
-			log_msg("开始读取2d资源从：{}，并生成到：{} -> {}", path, path_out, name);
-			_load_sprite_sub(path, name, path_out);
-		}
-		else
-		{
-			log_msg("跳过读取2d资源从：{}，{} -> {}", path, path_out, name);
-		}
-	}
-
 	_load_sprite_binary();
-
-	// 动画加载
-	for (auto& iter : _mapPathImage)
-	{
-		std::string name = iter.first;
-		std::string path = iter.second;
-
-		// 遍历所有文件夹下的 __animation.json
-		std::vector<std::string> mul_file;
-		File::GetPathFileAll(path, mul_file, "__animation.json");
-
-
-		for (std::string& path_name : mul_file)
-		{
-			log_info("开始加载动画：{}", path_name);
-			json j = Json::Parse(path_name);
-			if(j.is_null())
-				continue;
-			std::string res_name = String::GetResName(path, path_name);
-			String::EraseExtension(res_name);
-			auto iter = _mapAnimationInfo.find(res_name);
-			if (iter != _mapAnimationInfo.end())
-			{
-				log_err("重复添加动画：{}", path_name);
-				continue;
-			}
-
-			AnimationInfo info = j;
-			_mapAnimationInfo[res_name] = info;
-			log_info("加载动画成功：{}\n"
-				"资源名：{}\n"
-				"数量：{}", path_name, res_name, info._allAni.size());
-		}
-	}
+    _load_animation();
 }
 
 void Factory::_load_sprite_binary()
@@ -1503,6 +1466,42 @@ void Factory::_load_sprite_sub(std::string_view path, std::string_view name, std
 	File::SaveString(j.dump(4), path_out + "sprite.json");
 
 	log_msg("合并图集并导出信息完成：{} -> {}", name, path_out);
+}
+
+void Factory::_load_animation()
+{
+    // 动画加载
+    for (auto& iter : _mapPathImage)
+    {
+        std::string name = iter.first;
+        std::string path = iter.second;
+
+        // 遍历所有文件夹下的 __animation.json
+        std::vector<std::string> mul_file;
+        File::GetPathFileAll(path, mul_file, "__animation.json");
+
+        for (std::string& path_name : mul_file)
+        {
+            log_info("开始加载动画：{}", path_name);
+            json j = Json::Parse(path_name);
+            if(j.is_null())
+                continue;
+            std::string res_name = String::GetResName(path, path_name);
+            String::EraseExtension(res_name);
+            auto iter = _mapAnimationInfo.find(res_name);
+            if (iter != _mapAnimationInfo.end())
+            {
+                log_err("重复添加动画：{}", path_name);
+                continue;
+            }
+
+            AnimationInfo info = j;
+            _mapAnimationInfo[res_name] = info;
+            log_info("加载动画成功：{}\n"
+                     "资源名：{}\n"
+                     "数量：{}", path_name, res_name, info._allAni.size());
+        }
+    }
 }
 
 Factory::Factory() :

@@ -1,6 +1,10 @@
 #include "dl_android.h"
 
 #if DL_PLATFORM == DL_PLATFORM_ANDROID
+
+#include "io/dl_input.h"
+#include "system/dl_system.h"
+
 namespace dl
 {
 
@@ -14,7 +18,8 @@ namespace dl
 			{
 				auto* event = &ib->motionEvents[i];
 				int32_t ptrIdx = 0;
-				switch (event->action & AMOTION_EVENT_ACTION_MASK)
+                int32_t act = event->action & AMOTION_EVENT_ACTION_MASK;
+				switch (act)
 				{
 				case AMOTION_EVENT_ACTION_POINTER_DOWN:
 				case AMOTION_EVENT_ACTION_POINTER_UP:
@@ -29,6 +34,8 @@ namespace dl
 					int y = GameActivityPointerAxes_getAxisValue(
 						&event->pointers[ptrIdx], AMOTION_EVENT_AXIS_Y);
 					dl::log_msg("安卓事件：{},{}", x, y);
+                    g_input->_set_cursor(x, y, false);
+                    g_input->_set_key_mouse((int)MouseCode::LEFT, act == AMOTION_EVENT_ACTION_DOWN);
 				}
 				break;
 				case AMOTION_EVENT_ACTION_MOVE:
@@ -83,17 +90,19 @@ namespace dl
 		{
 		case APP_CMD_INIT_WINDOW:
 		{
-//			platform->resize(ANativeWindow_getWidth(app->window),
-//				ANativeWindow_getHeight(app->window));
+            g_android->_sizeWindow[0] = ANativeWindow_getWidth(app->window);
+            g_android->_sizeWindow[1] = ANativeWindow_getHeight(app->window);
 			g_android->_bSurfaceReady = true;
 			break;
 		}
 		case APP_CMD_CONTENT_RECT_CHANGED:
 		{
 			// Get the new size
-//			auto width = app->contentRect.right - app->contentRect.left;
-//			auto height = app->contentRect.bottom - app->contentRect.top;
-//			platform->resize(width, height);
+			auto width = app->contentRect.right - app->contentRect.left;
+			auto height = app->contentRect.bottom - app->contentRect.top;
+            g_android->_sizeWindow[0] = width;
+            g_android->_sizeWindow[1] = height;
+            g_system->_resize();
 			break;
 		}
 		case APP_CMD_GAINED_FOCUS:
