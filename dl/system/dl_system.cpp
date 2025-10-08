@@ -146,8 +146,6 @@ void System::Start(const ParamWindow& param)
 	if (!_start_init(param))
 		return;
 
-//#if DL_PLATFORM != DL_PLATFORM_ANDROID
-
 	//
 	while (!glfwWindowShouldClose(_imp->_window))
 	{
@@ -293,7 +291,7 @@ bool System::IsWindowExist()
 #if DL_PLATFORM != DL_PLATFORM_ANDROID
     return _imp->_window;
 #else
-    return g_android->_bSurfaceReady;
+    return g_android->_surfaceState == 2;
 #endif
 }
 

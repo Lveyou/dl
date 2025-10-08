@@ -347,6 +347,7 @@ void VK::_create_surface(GLFWwindow* window)
     {
         log_err0("创建窗口表面失败！");
     }
+    g_android->_surfaceState = 2;
 #else
 	if (glfwCreateWindowSurface(_instance, window, nullptr, &_surface) != VK_SUCCESS)
 	{
@@ -1220,15 +1221,30 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 void VK::Render(GLFWwindow* window,
 	const std::vector<DrawCall>& list_dc, const std::vector<DrawCall>& list_dc_translucent)
 {
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+    // 不绘制，但处理事件
+    if(g_android->_bPause || g_android->_surfaceState == 0)
+        return;
+    if(g_android->_surfaceState == 1)
+    {
+        // 状态为1则安卓surface已经创建
+        _rebuild_swap_chain(window);
+    }
+#endif
+
 	constexpr auto TIME_OUT = std::numeric_limits<uint64_t>::max();
 	vkWaitForFences(_device, 1, &_allFenceInFlight[_currentFrame], VK_TRUE, TIME_OUT);
 	vkResetFences(_device, 1, &_allFenceInFlight[_currentFrame]);
-	//获得交换链图像
+	// 获得交换链图像
 	uint32_t index_image;
 	VkResult result = vkAcquireNextImageKHR(_device, _swapChain, TIME_OUT,
 		_allSemaphoreImageAvailable[_currentFrame], VK_NULL_HANDLE, &index_image);
 	if (result == VK_ERROR_OUT_OF_DATE_KHR)
-	{//重建交换链
+	{// 重建交换链
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+        // 标记安卓surface失效
+        g_android->_sizeWindow = {};
+#endif
 		_rebuild_swap_chain(window);
 		return;
 	}
@@ -1237,6 +1253,7 @@ void VK::Render(GLFWwindow* window,
 		log_damage0("获取交换链图像失败！");
 		return;
 	}
+next:
 	//只有在我们提交工作时才重置围栏
 	vkResetFences(_device, 1, &_allFenceInFlight[_currentFrame]);
 
@@ -1289,6 +1306,10 @@ void VK::Render(GLFWwindow* window,
 		|| _bFrameBufferResize)
 	{
 		_bFrameBufferResize = false;
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+        // 标记安卓surface失效
+        g_android->_sizeWindow = {};
+#endif
 		_rebuild_swap_chain(window);
 	}
 	else if (result != VK_SUCCESS)
@@ -1364,7 +1385,7 @@ void VK::_release_swap_chain()
 
 void VK::_rebuild_swap_chain(GLFWwindow* window)
 {
-	//最小化则等待
+	// 最小化（surface失效）则等待
 	int width = 0, height = 0;
 	glfwGetFramebufferSize(window, &width, &height);
 	while (width == 0 || height == 0)
@@ -1376,12 +1397,16 @@ void VK::_rebuild_swap_chain(GLFWwindow* window)
 	vkDeviceWaitIdle(_device);
 
 	_release_swap_chain();
-
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+    // 安卓需要重建surface，其他平台待观察
+    _create_surface(window);
+#endif
 	_create_swap_chain(window);
 	_create_image_view();
 	_create_color_resources();
 	_create_depth_resources();
 	_create_frame_buffer();
+
 }
 
 

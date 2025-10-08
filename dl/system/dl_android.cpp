@@ -84,17 +84,24 @@ namespace dl
 	void Android_OnAppCmd(android_app* app, int32_t cmd)
 	{
 		//auto platform = reinterpret_cast<AndroidPlatform*>(app->userData);
-
-
 		switch (cmd)
 		{
 		case APP_CMD_INIT_WINDOW:
-		{
+		{// 启动、丢失后重建会触发
             g_android->_sizeWindow[0] = ANativeWindow_getWidth(app->window);
             g_android->_sizeWindow[1] = ANativeWindow_getHeight(app->window);
-			g_android->_bSurfaceReady = true;
+			g_android->_surfaceState = 1;
+            log_info("安卓重建Surface：{}, {}", g_android->_sizeWindow[0], g_android->_sizeWindow[1]);
 			break;
 		}
+        case APP_CMD_TERM_WINDOW:
+        {// 结束、丢失后会触发
+            g_android->_sizeWindow[0] = 0;
+            g_android->_sizeWindow[1] = 0;
+            g_android->_surfaceState = 0;
+            log_info0("安卓销毁Surface");
+            break;
+        }
 		case APP_CMD_CONTENT_RECT_CHANGED:
 		{
 			// Get the new size
@@ -105,18 +112,35 @@ namespace dl
             g_system->_resize();
 			break;
 		}
-		case APP_CMD_GAINED_FOCUS:
-		{
-			//platform->set_focus(true);
-			break;
-		}
-		case APP_CMD_LOST_FOCUS:
-		{
-			//platform->set_focus(false);
-			break;
-		}
+        // 这里的事件需要轮询才能触发，所以直接通过java层的Activity触发，才来得及处理
+//        case APP_CMD_CONFIG_CHANGED:
+//        {
+//            uint32_t ret = AConfiguration_getOrientation(nullptr);
+//            break;
+//        }
+//		case APP_CMD_GAINED_FOCUS:
+//		{
+//
+//			break;
+//		}
+//		case APP_CMD_LOST_FOCUS:
+//		{
+//			break;
+//		}
 		}
 	}
 
+}
+
+
+extern "C"
+JNIEXPORT void JNICALL
+Java_com_dl_dl_1test_MainActivity_DispatchOnPause(JNIEnv* env, jobject thiz) {
+	dl::g_android->_bPause = true;
+}
+extern "C"
+JNIEXPORT void JNICALL
+Java_com_dl_dl_1test_MainActivity_DispatchOnResume(JNIEnv* env, jobject thiz) {
+    dl::g_android->_bPause = false;
 }
 #endif

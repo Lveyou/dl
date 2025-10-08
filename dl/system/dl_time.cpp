@@ -74,6 +74,10 @@ std::string Time::TimeStamp2String(time_t t, Type type,
 	}
 	return ret;
 }
+void Time::Sleep(unsigned t)
+{
+    std::this_thread::sleep_for(std::chrono::milliseconds(t));
+}
 
 void Time::_update()
 {

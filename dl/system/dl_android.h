@@ -20,6 +20,7 @@
 
 #include "io/dl_log.h"
 #include "base/dl_type_def.h"
+#include "system/dl_time.h"
 
 namespace dl
 {
@@ -37,12 +38,16 @@ void Android_OnAppCmd(android_app *app, int32_t cmd);
 struct AndroidData
 {
     android_app* _app;
-    bool _bSurfaceReady;
-    Point _sizeWindow;
+    int _surfaceState;// 0.无效 1.安卓已创建，但未重置交换链 2.正常
+    Point _sizeWindow; // 0表示窗口未就绪
+    bool _bRequestDestroy;// 用户层的中止
+    bool _bPause;// Activity触发onPause等切换，会丢失surface
     AndroidData(android_app* app):
-        _app{app},
-        _bSurfaceReady{false},
-        _sizeWindow{}
+            _app{app},
+            _surfaceState{0},
+            _sizeWindow{},
+            _bRequestDestroy{false},
+            _bPause{false}
     {}
     void Init()
     {
@@ -61,7 +66,7 @@ struct AndroidData
                 log_info0("Android app has been destroyed by the OS!");
 				return ;//ExitCode::Close;
 			}
-		} while (!_bSurfaceReady);
+		} while (_surfaceState == 0);
     }
 };
 extern AndroidData* g_android;
@@ -72,16 +77,19 @@ struct GLFWmonitor{};
 
 inline bool glfwInit() { return true; }
 
-inline bool glfwWindowShouldClose(void *window) {
-    return g_android->_app->destroyRequested;
+inline bool glfwWindowShouldClose(void *window)
+{
+    return g_android->_app->destroyRequested || g_android->_bRequestDestroy;
 }
 
-inline void glfwGetFramebufferSize(void *window, int *w, int *h) {
-    *w = 800;
-    *h = 600;
+inline void glfwGetFramebufferSize(void *window, int *w, int *h)
+{
+    *w = g_android->_sizeWindow[0];
+    *h = g_android->_sizeWindow[1];
 }
 
-inline const char **glfwGetRequiredInstanceExtensions(uint32_t *count) {
+inline const char **glfwGetRequiredInstanceExtensions(uint32_t *count)
+{
     static const char *ret[] = {
             "VK_KHR_surface",
             "VK_KHR_android_surface"
@@ -90,24 +98,39 @@ inline const char **glfwGetRequiredInstanceExtensions(uint32_t *count) {
     return ret;
 }
 
-inline void glfwWaitEvents() {}
+inline void glfwWaitEvents()
+{
+    Android_ProcessEvent(g_android->_app);
+}
 
-inline void glfwDestroyWindow(void *window) {}
+inline void glfwDestroyWindow(void *window)
+{
+    // nothing to do
+}
 
-inline void glfwTerminate() {}
+inline void glfwTerminate()
+{
+    // nothing to do
+}
 
-inline void glfwSetCursorPos(void *window, int x, int y) {}
+inline void glfwSetCursorPos(void *window, int x, int y)
+{
+    // nothing to do
+}
 
 inline void glfwSetWindowShouldClose(void *window, int)
 {
-
+    g_android->_bRequestDestroy = true;
 }
 
-inline void glfwSetClipboardString(void *, const char *) {}
+inline void glfwSetClipboardString(void *, const char *)
+{
+    // todo
+}
 
 inline const char* glfwGetClipboardString(void *)
 {
-    return "not supprot!";
+    return "glfwGetClipboardString not support!";
 }
 
 
@@ -117,11 +140,18 @@ inline void glfwGetWindowSize(void *window, int *w, int *h)
     *h = g_android->_sizeWindow[1];
 }
 
-inline void glfwGetMonitorWorkarea(void *monitor, int *x, int *y, int *w, int *h) {}
+inline void glfwGetMonitorWorkarea(void *monitor, int *x, int *y, int *w, int *h)
+{
+    *x = 0;
+    *y = 0;
+    *w = g_android->_sizeWindow[0];
+    *h = g_android->_sizeWindow[1];
+}
 
-inline void glfwGetWindowSize(void *window, int x, int y) {}
-
-inline void glfwSetWindowPos(void *window, int x, int y) {}
+inline void glfwSetWindowPos(void *window, int x, int y)
+{
+    // nothing to do
+}
 
 inline void glfwPollEvents()
 {

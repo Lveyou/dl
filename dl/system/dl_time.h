@@ -50,7 +50,7 @@ public:
 		return _fps;
 	}
 	/**
-	* @brief 返回fps
+	* @brief 设置fps
 	*/
 	void SetFPS(unsigned fps)
 	{
@@ -138,6 +138,10 @@ public:
 	{
 		return TimeStamp2String(GetTimeStamp(), ET_YMD_HMS, "", "", "", "-", "", "");
 	}
+    /**
+    * @brief 阻塞线程毫秒数（不精确）
+    */
+    static void Sleep(unsigned t = 0);
 private:
 	FloatTime _delta;			//(s)真实间隔时间
 	FloatTime _deltaExpect;		//(s)一帧应该运行的时间

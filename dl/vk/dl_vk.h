@@ -1269,7 +1269,6 @@ private:
 
 	//创建逻辑设备
 	void _create_logical_device();
-
 	//创建窗口表面
 	void _create_surface(GLFWwindow* window);
 
@@ -1315,9 +1314,10 @@ private:
 	//记录命令
 	void _record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_image,
 		const std::vector<DrawCall>& list_dc, const std::vector<DrawCall>& list_dc_translucent);
-
+public:
 	//重建交换链
 	void _rebuild_swap_chain(GLFWwindow* window);
+private:
 	//释放交换链相关资源
 	void _release_swap_chain();
 
