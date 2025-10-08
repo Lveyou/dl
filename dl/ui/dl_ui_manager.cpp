@@ -683,6 +683,7 @@ void Manager::_render()
 
 void Manager::_resize_panel_root()
 {
+	// 需要拉伸填充
 	Size size = g_system->GetWindowSize();
 	_panelRoot->SetSize(toPosition(size) / _uiScale);
 }

@@ -219,6 +219,11 @@ public:
 		_sizeStandard = size;
 		_refresh_standard_size();
 	}
+	Size GetStandardSize()
+	{
+		return Any::Zero(_sizeStandard) ?
+			g_system->GetWindowSize() : _sizeStandard;
+	}
 	/**
 	* @brief 返回ui缩放
 	*/

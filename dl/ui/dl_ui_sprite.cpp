@@ -4,6 +4,7 @@
 #include "system/dl_system.h"
 #include "render/dl_factory.h"
 #include "ui/dl_ui_panel.h"
+#include "ui/dl_ui_manager.h"
 
 namespace dl::UI
 {
@@ -22,10 +23,10 @@ void Sprite::SetMode(AutoSize auto_size, FillMode mode)
 	case AutoSize::PANEL:
 		size = _panel ?
 			toPosition(_panel->GetSize()) :
-			toPosition(g_system->GetWindowSize());
+			toPosition(g_system->GetWindowSize()) / g_ui->GetScale();
 		break;
 	case AutoSize::WINDOW:
-		size = toPosition(g_system->GetWindowSize());
+		size = toPosition(g_system->GetWindowSize()) / g_ui->GetScale();
 		break;
 	default:
 		assert(0);

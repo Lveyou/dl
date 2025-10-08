@@ -271,8 +271,8 @@ void Panel::_refresh_size()
 			_size = _node->GetParent()->GetValue()->_size;
 		}
 		else
-		{
-			_size = toPosition(g_system->GetWindowSize());
+		{// 顶层以窗口大小
+			_size = toPosition(g_system->GetWindowSize()) / g_ui->GetScale();
 		}
 	}
 

@@ -541,7 +541,7 @@ bool System::_start_init(const ParamWindow& param)
 	g_factory->_init_path();
 	g_factory->_init_defualt_res();
 	g_audio->_load();
-    g_ui->_resize();			// 初始化ui大小（不缩放，默认值）
+	//g_ui->_resize();			// 不应该调用（默认值就应该正确）
 	if (_funcInit) _funcInit();	// 初始化函数（此时设置ui标准大小）
 	g_factory->_save_cache();
 	//-----------------游戏循环-----------------------

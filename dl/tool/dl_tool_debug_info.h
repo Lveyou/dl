@@ -50,7 +50,7 @@ public:
 			"dc3d:[t_4][c_yellow]{}[c]\n"
 			"actor:[t_4][c_yellow]{}[c]\n"
 			"light:[t_4][c_yellow]{}, {}, {}[c]\n"
-			"size:[t_4][c_yellow]{}[c]\n"
+			"size:[t_4][c_yellow]{}({})[c]\n"
 			"mouse:[t_4][c_yellow]{}[c]\n"
 			"camera:[t_4][c_yellow]{}[c]",
 			g_time->GetFPS(),
@@ -60,7 +60,7 @@ public:
 			ri_3d._numDrawCall,
 			ri_3d._numActor,
 			ri_3d._numLightDir, ri_3d._numLightDot, ri_3d._numLightSpot,
-			to_string(g_system->GetWindowSize()),
+			to_string(g_system->GetWindowSize()), to_string(g_ui->GetStandardSize()),
 			to_string(g_input->GetCursorPosition()),
 			to_string(g_factory->GetCamera()->GetPosition()));
 

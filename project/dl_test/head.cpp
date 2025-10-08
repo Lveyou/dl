@@ -20,7 +20,7 @@ void Init()
 	g_Tool->SetVisible(false);
 	g_Tool->SetSwitchAll(true);
 
-	g_ui->SetStandardSize({ 800, 600 });
+    g_ui->SetStandardSize({ 800, 600 });
 	g_ui->RegisterAll("ui/");
 	//g_scene->Add("main", new UIMain);
 	g_scene->Add("game", new GameSudo);
