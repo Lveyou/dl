@@ -532,6 +532,8 @@ bool System::_start_init(const ParamWindow& param)
 
 #elif DL_PLATFORM == DL_PLATFORM_ANDROID
     // 此时安卓窗口和surface已经创建完毕
+	_fullScreenMode = FullScreenMode::FULL;
+	_desktopSize = toSize(g_android->_sizeWindow);
 #endif
 
 	//------------------创建VK------------------------
