@@ -1,40 +1,41 @@
 # dl
 
-#### 介绍
-C++ drawing library
+## 介绍
+这是一个基于C++的绘图库，利用Vulkan图形API进行高性能渲染。
 
-#### 软件架构
-基于vulkan的绘图框架
-#### 支持平台
+## 软件架构
+该库是基于Vulkan的绘图框架，适用于开发2D和3D图形应用。
+
+## 支持平台
 
 | Windows 10 | Ubuntu 22.04 | Android | IOS  |
 |---------|------|---------|------|
 |OK  | OK     | TODO    | TODO |
 
-#### 示例截图
-2d绘图性能测试
+## 示例截图
+2D绘图性能测试
 
-![2d绘图性能测试](document/%E6%B5%8B%E8%AF%95%E6%88%AA%E5%9B%BE/%E5%90%8C%E5%B1%8F10%E4%B8%87%E7%B2%BE%E7%81%B540%E5%B8%A7%EF%BC%88GTX3060%EF%BC%89.png)
-#### 注意事项
-:heavy_exclamation_mark: `拉取仓库时，请勿勾选拉取子模块`
+![2D绘图性能测试](document/测试截图/同屏10万精灵40帧（GTX3060）.png)
 
-:heavy_exclamation_mark: `暂无发布版本，非商业化，欢迎志同道合的人加入`
+## 注意事项
+:heavy_exclamation_mark: 拉取仓库时，请勿勾选拉取子模块
 
+:heavy_exclamation_mark: 本项目暂无发布版本，非商业化项目，欢迎志同道合的朋友加入
 
-#### 安装教程
+## 安装教程
 
-win32
-1. 安装 vs2022（包含C++环境、cmake工具）
-2. 安装 vulkan-sdk：https://vulkan.lunarg.com/sdk/home
-3. 使用 vs打开项目文件夹，选中根目录CMakeLists.txt
-4. 上方选中 A.Windows x64 Debug，然后选择dl_test.exe编译执行
-5. 或 用vs打开build/windows/dl.sln 编译执行（未完善）
+### Windows
+1. 安装 Visual Studio 2022（需包含C++开发环境和CMake工具）
+2. 安装 Vulkan SDK：https://vulkan.lunarg.com/sdk/home
+3. 使用 Visual Studio 打开项目文件夹，选择根目录下的CMakeLists.txt
+4. 在上方选择 A.Windows x64 Debug，然后编译执行dl_test.exe
+5. 或者使用Visual Studio打开build/windows/dl.sln进行编译执行（该方式尚未完善）
 
-linux
-1. 下载 vscode：https://code.visualstudio.com/#alt-downloads
-2. 安装 vscode、git、vulkan-sdk、glfw等环境
+### Linux
+1. 下载并安装 VSCode：https://code.visualstudio.com/#alt-downloads
+2. 安装VSCode、Git、Vulkan SDK、GLFW等环境
 
-```
+```bash
 // 为了提高下载速度，请先在“软件和更新”中设置国内镜像
 sudo apt update
 //---------------------安装 vscode-----------------------
@@ -52,19 +53,17 @@ sudo apt update
 sudo apt install vulkan-sdk
 ```
 
-3. 打开 项目文件夹，选中根目录CMakeLists.txt生成
-4. 安装 vscode相关插件，cmake、C++等
-5. 下方选中 B.Linux Clang 编译执行dl_test
+3. 打开项目文件夹，选择根目录下的CMakeLists.txt生成构建文件
+4. 安装VSCode相关插件，如CMake、C++等
+5. 在下方选择 B.Linux Clang 编译执行dl_test
 
-android
+### Android
 1. 安装 Android Studio
-2. 安装 vulkan-sdk：https://vulkan.lunarg.com/sdk/home
-3. 使用 Android Studio打开build/android目录编译执行（未完善）
+2. 安装 Vulkan SDK：https://vulkan.lunarg.com/sdk/home
+3. 使用 Android Studio 打开 build/android 目录进行编译执行（该方式尚未完善）
 
-#### 使用说明
+## 使用说明
+编译并运行dl_test以查看测试程序。
 
-编译dl_test查看测试程序
-
-#### 参与贡献
-
+## 参与贡献
 QQ群：512001256
