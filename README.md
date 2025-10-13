@@ -4,15 +4,21 @@
 C++ drawing library
 
 #### 软件架构
-基于vulkan的绘图框架
+基于vulkan的C++绘图框架
 #### 支持平台
 
-| Windows 10 | Ubuntu 22.04 | Android | IOS  |
-|---------|------|---------|------|
-|OK  | OK     | TODO    | TODO |
+| 平台 | Windows  | Ubuntu      | Android | IOS |
+|------|------------|--------------|--------|------|
+| 编译 | OK         | OK           | OK    | TODO |
+| 绘图 | OK         | OK           | OK    | TODO |
+| 文件 | OK         | OK           | OK    | TODO |
+| 音效 | OK         | OK           | 部分  | TODO |
+| OPENSSL | OK      | OK          | TODO   | TODO |
+| 输入 | OK         | OK          | TODO   | TODO |
+
 
 #### 示例截图
-2d绘图性能测试
+2d绘图性能测试（10万精灵40帧）
 
 ![2d绘图性能测试](document/%E6%B5%8B%E8%AF%95%E6%88%AA%E5%9B%BE/%E5%90%8C%E5%B1%8F10%E4%B8%87%E7%B2%BE%E7%81%B540%E5%B8%A7%EF%BC%88GTX3060%EF%BC%89.png)
 #### 注意事项
@@ -28,7 +34,6 @@ win32
 2. 安装 vulkan-sdk：https://vulkan.lunarg.com/sdk/home
 3. 使用 vs打开项目文件夹，选中根目录CMakeLists.txt
 4. 上方选中 A.Windows x64 Debug，然后选择dl_test.exe编译执行
-5. 或 用vs打开build/windows/dl.sln 编译执行（未完善）
 
 linux
 1. 下载 vscode：https://code.visualstudio.com/#alt-downloads
@@ -59,7 +64,7 @@ sudo apt install vulkan-sdk
 android
 1. 安装 Android Studio
 2. 安装 vulkan-sdk：https://vulkan.lunarg.com/sdk/home
-3. 使用 Android Studio打开build/android目录编译执行（未完善）
+3. 使用 Android Studio打开build/android目录编译执行
 
 #### 使用说明
 
