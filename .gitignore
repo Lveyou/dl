@@ -47,3 +47,4 @@
 /build/dltest/*.user
 /build/android/.idea
 /build/android/app/release
+/project/dl_test/res/screen_shot.png

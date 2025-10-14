@@ -93,6 +93,9 @@ namespace dl::Tool
 			g_system->SetFullScreen(FullScreenMode::FULL, { 800, 600 });
 		else if (g_input->KeyUp(KeyCode::KEY3))
 			g_system->SetFullScreen(FullScreenMode::FULL_WINDOW);*/
+
+		if (g_input->KeyDown(KeyCode::P))
+			g_system->ScreenShot("screen_shot.png");
 	}
 
 }
