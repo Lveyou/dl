@@ -116,6 +116,11 @@ namespace dl
 //        case APP_CMD_CONFIG_CHANGED:
 //        {
 //            uint32_t ret = AConfiguration_getOrientation(nullptr);
+//                g_system->_set_dir(WindowDirection::UP);
+//            if(ret == 2)
+//                g_system->_set_dir(WindowDirection::RIGHT);
+//            else
+//                g_system->_set_dir(WindowDirection::UP);
 //            break;
 //        }
 //		case APP_CMD_GAINED_FOCUS:

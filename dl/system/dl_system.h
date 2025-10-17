@@ -27,6 +27,15 @@ enum class FullScreenMode
 	FULL,
 	FULL_WINDOW
 };
+//! 屏幕方向
+enum class WindowDirection
+{
+	UP,
+	RIGHT,
+	DOWN,
+	LEFT
+};
+
 //! 创建窗口参数
 struct ParamWindow
 {
@@ -174,6 +183,9 @@ public:
 	//! 设置窗口大小
 	void SetWindowSize(const Size& size);
 
+    //! 返回屏幕方向
+    WindowDirection GetWindowDirection(){return _dir;}
+
 	//! 返回引擎运行状态
 	SystemStep GetStep() { return _step; }
 
@@ -191,6 +203,8 @@ public:
 
 	// 触发窗口大小变更（用户请勿调用）
 	void _resize();
+    // 设置屏幕方向（用户请勿调用）
+    void _set_dir(WindowDirection dir){_dir = dir;}
 	//--------------------------lua----------------------------
 	void lua_SetFuncUpdate(std::string_view str);
 private:
@@ -207,6 +221,7 @@ private:
 	std::vector<std::string> _vecDropFile;
 	FullScreenMode _fullScreenMode;
 	Size _desktopSize;// 仅用于恢复全屏到窗口全屏使用
+	WindowDirection _dir;
 
 	struct
 	{

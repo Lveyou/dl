@@ -131,7 +131,8 @@ System::System() :
 	_funcInit{ nullptr },
 	_funcRun{ nullptr },
 	_fullScreenMode{ FullScreenMode::WINDOW },
-	_step{ SystemStep::START }
+	_step{ SystemStep::START },
+	_dir{ WindowDirection::UP }
 {
 	_imp = new SystemImp;
 }

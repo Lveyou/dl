@@ -17,8 +17,8 @@
         android:theme="@style/Theme.dl_test">
         <activity
             android:name=".MainActivity"
-            android:configChanges="keyboardHidden|screenSize|orientation"
-            android:screenOrientation="landscape"
+            android:configChanges="keyboardHidden|orientation"
+            android:screenOrientation="portrait"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -3,6 +3,7 @@
 #ifndef DL_DISABLE_RENDER
 #include <set>
 
+#include "system/dl_system.h"
 #include "system/dl_android.h"
 
 namespace dl
@@ -397,7 +398,19 @@ void VK::_create_swap_chain(GLFWwindow* window)
 		createInfo.queueFamilyIndexCount = 0; // Optional
 		createInfo.pQueueFamilyIndices = nullptr; // Optional
 	}
-	createInfo.preTransform = swapChainSupport._capabilities.currentTransform;
+
+	VkSurfaceTransformFlagBitsKHR preTransform;
+	if (swapChainSupport._capabilities.supportedTransforms &
+		VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR) 
+	{
+		preTransform = VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR;
+	}
+	else 
+	{
+		preTransform = swapChainSupport._capabilities.currentTransform;
+	}
+
+	createInfo.preTransform = preTransform;
 	createInfo.compositeAlpha = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
 	createInfo.presentMode = presentMode;
 	createInfo.clipped = VK_TRUE;
@@ -3627,32 +3640,45 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 	VK2D::UBO ubo{};
 
 
-#if DL_PLATFORM != DL_PLATFORM_ANDROID
-    Matrix4 mat_view = Mat::CreateLookTo(
-		Position3{ 0.0f, 0.0f, 0.0f },
-		Position3{ 0.0f, 0.0f, 1.0f },
-		Position3{ 0.0f, -1.0f, 0.0f });
-    Matrix4 mat_proj = Mat::CreateOrthogonal(
-		0.0f, 0.0f,
-		(Float)_extentSwapChain.width, (Float)_extentSwapChain.height,
-		0.0f, 1.0f);
-    ubo._viewProj = mat_proj * mat_view;
-    Mat::ApplyTranslation(ubo._viewProj,
-                          Position3{ 0.0f, -(Float)_extentSwapChain.height, 0.0f });
-#else
-    // 安卓横屏处理
-    Matrix4 mat_view = Mat::CreateLookTo(
-            Position3{ 0.0f, 0.0f, 0.0f },
-            Position3{ 0.0f, 0.0f, 1.0f },
-            Position3{ -1.0f, 0.0f, 0.0f });
-    Matrix4 mat_proj = Mat::CreateOrthogonal(
-            -(Float)_extentSwapChain.height, 0.0f,
-            0.0f, (Float)_extentSwapChain.width,
-            0.0f, 1.0f);
-    ubo._viewProj = mat_proj * mat_view;
-    Mat::ApplyTranslation(ubo._viewProj,
-                          Position3{ -(Float)_extentSwapChain.width, 0.0f, 0.0f });
-#endif
+	switch (g_system->GetWindowDirection())
+	{
+	case WindowDirection::UP:
+	{
+		Matrix4 mat_view = Mat::CreateLookTo(
+			Position3{ 0.0f, 0.0f, 0.0f },
+			Position3{ 0.0f, 0.0f, 1.0f },
+			Position3{ 0.0f, -1.0f, 0.0f });
+		Matrix4 mat_proj = Mat::CreateOrthogonal(
+			0.0f, 0.0f,
+			(Float)_extentSwapChain.width, (Float)_extentSwapChain.height,
+			0.0f, 1.0f);
+		ubo._viewProj = mat_proj * mat_view;
+		Mat::ApplyTranslation(ubo._viewProj,
+			Position3{ 0.0f, -(Float)_extentSwapChain.height, 0.0f });
+	}
+		break;
+	case WindowDirection::RIGHT:
+	{
+		Matrix4 mat_view = Mat::CreateLookTo(
+			Position3{ 0.0f, 0.0f, 0.0f },
+			Position3{ 0.0f, 0.0f, 1.0f },
+			Position3{ -1.0f, 0.0f, 0.0f });
+		Matrix4 mat_proj = Mat::CreateOrthogonal(
+			-(Float)_extentSwapChain.width, 0.0f,
+			0.0f, (Float)_extentSwapChain.height,
+			0.0f, 1.0f);
+		ubo._viewProj = mat_proj * mat_view;
+		Mat::ApplyTranslation(ubo._viewProj,
+			Position3{ -(Float)_extentSwapChain.height, 0.0f, 0.0f });
+	}
+		break;
+	case WindowDirection::DOWN:
+	case WindowDirection::LEFT:
+	default:
+		assert(0); // TODO
+		break;
+	}
+
 
 	if (USE_MAPPED_2D_UBO)
 	{
