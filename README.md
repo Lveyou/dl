@@ -21,6 +21,10 @@ C++ drawing library
 2d绘图性能测试（10万精灵40帧）
 
 ![2d绘图性能测试](document/%E6%B5%8B%E8%AF%95%E6%88%AA%E5%9B%BE/%E5%90%8C%E5%B1%8F10%E4%B8%87%E7%B2%BE%E7%81%B540%E5%B8%A7%EF%BC%88GTX3060%EF%BC%89.png)
+
+安卓模拟器编译
+
+![安卓模拟器编译](document/%E6%B5%8B%E8%AF%95%E6%88%AA%E5%9B%BE/%E5%AE%89%E5%8D%93%E6%A8%A1%E6%8B%9F%E5%99%A8%E7%BC%96%E8%AF%91%E9%80%9A%E8%BF%87.png)
 #### 注意事项
 :heavy_exclamation_mark: `拉取仓库时，请勿勾选拉取子模块`
 
