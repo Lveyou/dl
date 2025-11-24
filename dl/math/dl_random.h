@@ -162,6 +162,13 @@ public:
 	{
 		return { Uint(p0[0], p1[0]), Uint(p0[1], p1[1]) };
 	}
+	/**
+	* @brief 返回百分比命中
+	*/
+	static bool Percent(int v)
+	{
+		return Int(0, 99) < 50;
+	}
 
 	//! 一般不使用，传给标准库接口才使用
 	static std::default_random_engine& GetEngine()
