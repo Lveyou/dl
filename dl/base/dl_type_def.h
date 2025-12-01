@@ -47,7 +47,7 @@ using Triangle = std::array<Position, 3>;
 using Quad = std::array<Position, 4>;
 
 using FloatTime = float;
-using Color = std::array<float, 4>;
+using Color = std::array<float, 4>; //! < rgba
 
 // 一维使用std::size_t 故不额外定义
 using SizeT = std::array<std::size_t, 2>;

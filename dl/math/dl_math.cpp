@@ -3,38 +3,29 @@
 namespace dl::Math
 {
 
-std::vector<dl::PointU> getCircle(const Size& size, const PointU& xy, unsigned rad)
+std::vector<dl::PointU> GetCircle(const Size& size, const PointU& xy, unsigned rad)
 {
 	if (rad == 0)
 		return { xy };
 
 	std::vector<PointU> ret;
 
-	//遍历 宽度为 1 + r * 2
-	unsigned w = rad * 2 + 1;
-	//中心坐标为 (r, r)
-	PointU center = { rad,rad };
+	PointU r = { rad, rad };
+	PointU lt = Math::SubU(xy, r);
+	PointU rb = Each::Limit(xy + r, {}, size);
 
-	for (unsigned j = 0; j < w; ++j)
+	for (unsigned j = lt[1]; j <= rb[1]; ++j)
 	{
-		for (unsigned i = 0; i < w; ++i)
+		for (unsigned i = lt[0]; i <= rb[0]; ++i)
 		{
-			if (DistancePow2U(PointU{ i, j }, center) <= rad * rad)
-			{
-				PointU out_xy = PointU{ i, j } - xy;
-				if (out_xy[0] < size[0]
-					&& out_xy[1] < size[1])
-				{
-					ret.push_back(out_xy);
-				}
-			}
-
+			if (Math::DistancePow2U({i, j}, xy) <= rad * rad)
+				ret.push_back(PointU{ i, j });
 		}
 	}
 	return ret;
 }
 
-std::vector<dl::Point> getCircle(const Point& xy, unsigned rad)
+std::vector<dl::Point> GetCircle(const Point& xy, unsigned rad)
 {
 	if (rad == 0)
 		return { xy };

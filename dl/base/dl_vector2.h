@@ -119,6 +119,10 @@ public:
 		assert(i < _w);
 		return _ptrLine[j][i];
 	}
+	T& GetRef(const PointU& xy)
+	{
+		return GetRef(xy[1], xy[0]);
+	}
 	/**
 	* @brief 返回元素地址，失败返回空
 	*/

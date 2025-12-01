@@ -249,6 +249,7 @@ T DistancePow2(const std::array<T, 2>& a, const std::array<T, 2>& b)
 {
 	return DistancePow2(b - a);
 }
+
 //-------------------------------无符号 加 有符号-----------------------------
 /**
 * @brief 无符号 加 有符号，防止小于0
@@ -345,7 +346,11 @@ T DistancePow2U(const std::array<T, 2>& a, const std::array<T, 2>& b)
 	unsigned dy = DisU(a[1], b[1]);
 	return dx * dx + dy * dy;
 }
-
+template <IsUnsigned T>
+T DistanceU(const std::array<T, 2>& a, const std::array<T, 2>& b)
+{
+	return static_cast<T>(std::sqrt(DistancePow2U(a, b)));
+}
 /**
 * @brief 向量单位化
 */
@@ -372,13 +377,13 @@ std::array<T, N> Normalize(const std::array<T, N>& v)
   * @param[in] rad 传入0返回1个节点、传入1返回4个节点、传入2返回13个节点，依次类推
   * @todo 暂未测试
 */
-std::vector<PointU> getCircle(const Size& size, const PointU& xy, unsigned rad);
+std::vector<PointU> GetCircle(const Size& size, const PointU& xy, unsigned rad);
 
 /**
   * @brief 返回圆形范围的节点，不考虑越界
   * @param[in] rad 传入0返回1个节点、传入1返回4个节点、传入2返回13个节点，依次类推
 */
-std::vector<Point> getCircle(const Point& xy, unsigned rad);
+std::vector<Point> GetCircle(const Point& xy, unsigned rad);
 
 
 /**
