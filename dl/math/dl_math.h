@@ -375,10 +375,8 @@ std::array<T, N> Normalize(const std::array<T, N>& v)
 /**
   * @brief 返回圆形范围的节点，考虑越界
   * @param[in] rad 传入0返回1个节点、传入1返回4个节点、传入2返回13个节点，依次类推
-  * @todo 暂未测试
 */
 std::vector<PointU> GetCircle(const Size& size, const PointU& xy, unsigned rad);
-
 /**
   * @brief 返回圆形范围的节点，不考虑越界
   * @param[in] rad 传入0返回1个节点、传入1返回4个节点、传入2返回13个节点，依次类推

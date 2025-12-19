@@ -113,6 +113,10 @@ public:
 		assert(i < _w);
 		return _ptrLine[j][i];
 	}
+	const T& Get(const PointU& xy) const
+	{
+		return Get(xy[1], xy[0]);
+	}
 	T& GetRef(size_t j, size_t i)
 	{
 		assert(j < _ptrLine.size());

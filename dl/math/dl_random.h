@@ -158,9 +158,18 @@ public:
 		return ret;
 	}
 
+	static Point ExPoint(const Point& p0, const Point& p1)
+	{
+		return { Int(p0[0], p1[0]), Int(p0[1], p1[1]) };
+	}
 	static PointU ExPointU(const PointU& p0, const PointU& p1)
 	{
 		return { Uint(p0[0], p1[0]), Uint(p0[1], p1[1]) };
+	}
+	static Position ExDirection()
+	{
+		float r = Random::Angle();
+		return { std::cos(r), std::sin(r)};
 	}
 	/**
 	* @brief 返回百分比命中
@@ -168,6 +177,13 @@ public:
 	static bool Percent(int v)
 	{
 		return Int(0, 99) < 50;
+	}
+	/**
+	* @brief 返回角度（弧度制）
+	*/
+	static float Angle(float min = 0, float max = 3.1415926f * 2.0f)
+	{
+		return Float(min, max);
 	}
 
 	//! 一般不使用，传给标准库接口才使用
