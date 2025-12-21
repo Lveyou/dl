@@ -212,7 +212,7 @@ void Segment::Output(std::string_view path_name)
 	File::SaveBuffer(CreateBufferView(str), path_name);
 }
 
-Segment* Create(const Vector2<std::string>& vec2)
+Segment* Create(const Vector2<std::string, size_t>& vec2)
 {
 	Segment* ret = new Segment;
 
@@ -237,7 +237,7 @@ Segment* Create(const Vector2<std::string>& vec2)
 	bool is_struct = false;
 	Struct s;
 	using namespace std::literals;
-	for (std::size_t j = 0; j < vec2.GetHeight(); ++j)
+	for (unsigned j = 0; j < vec2.GetHeight(); ++j)
 	{
 		std::span<std::string> vec = vec2[j];
 		std::string_view comment = vec[E_COMMENT];

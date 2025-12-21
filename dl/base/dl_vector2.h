@@ -21,14 +21,17 @@
 
 #include "dl_type.h"
 #include "base/dl_range_accumulate.h"
+#include "math/dl_math.h"
 
 namespace dl
 {
 //! 2维vector
-template<typename T>
+template<typename T, typename Index = unsigned>
 class Vector2
 {
 public:
+	using Size = std::array<Index, 2>;
+	using PointU = Size;
 	/**
 	* @brief 空构造
 	*/
@@ -62,7 +65,7 @@ public:
 	Vector2(const Vector2& b)
 	{
 		*this = b;
-		_rebuild_ptr_line(b._ptrLine.size());
+		_rebuild_ptr_line((Index)b._ptrLine.size());
 	}
 
 	/**
@@ -82,7 +85,7 @@ public:
 	/**
 	* @brief 返回第j行
 	*/
-	std::span<T> operator[](std::size_t j)
+	std::span<T> operator[](Index j)
 	{
 		assert(j < _ptrLine.size());
 		return { _ptrLine[j], _w };
@@ -90,7 +93,7 @@ public:
 	/**
 	* @brief 返回第j行
 	*/
-	const std::span<T> operator[](std::size_t j) const
+	const std::span<T> operator[](Index j) const
 	{
 		assert(j < _ptrLine.size());
 		return { _ptrLine[j], _w };
@@ -107,7 +110,7 @@ public:
 		return _ptrLine[j][i];
 	}*/
 
-	const T& Get(size_t j, size_t i) const
+	const T& Get(Index j, Index i) const
 	{
 		assert(j < _ptrLine.size());
 		assert(i < _w);
@@ -117,7 +120,7 @@ public:
 	{
 		return Get(xy[1], xy[0]);
 	}
-	T& GetRef(size_t j, size_t i)
+	T& GetRef(Index j, Index i)
 	{
 		assert(j < _ptrLine.size());
 		assert(i < _w);
@@ -130,19 +133,26 @@ public:
 	/**
 	* @brief 返回元素地址，失败返回空
 	*/
-	T* GetPointer(size_t j, size_t i)
+	T* GetPointer(Index j, Index i)
 	{
 		if (j >= _ptrLine.size()
 			|| i >= _w)
 			return nullptr;
 		return &_ptrLine[j][i];
 	}
-	T* GetPointer(const SizeT& xy)
+	T* GetPointer(const PointU& xy)
 	{
 		return GetPointer(xy[1], xy[0]);
 	}
+	T* GetPointerOffset(const PointU& xy, const Point& offset)
+	{
+		Point xy_out = toPoint(xy) + offset;
+		if (xy_out[0] < 0 || xy_out[1] < 0)
+			return nullptr;
+		return GetPointer((Index)xy_out[1], (Index)xy_out[0]);
+	}
 
-	void Set(size_t j, size_t i, const T& v)
+	void Set(Index j, Index i, const T& v)
 	{
 		assert(j < _ptrLine.size());
 		assert(i < _w);
@@ -169,10 +179,10 @@ public:
 	*/
 	void CopyCross(const Vector2& b)
 	{
-		size_t i_max = (std::min)(_w, b._w);
-		size_t j_max = (std::min)(_ptrLine.size(), b._ptrLine.size());
-		for(size_t j = 0; j < j_max; ++j)
-			for (size_t i = 0; i < i_max; ++i)
+		Index i_max = (std::min)(_w, b._w);
+		Index j_max = (Index)(std::min)(_ptrLine.size(), b._ptrLine.size());
+		for(Index j = 0; j < j_max; ++j)
+			for (Index i = 0; i < i_max; ++i)
 			{
 				GetRef(j, i) = b.Get(j, i);
 			}
@@ -185,7 +195,7 @@ public:
 	{
 		assert(vec.size() == _w);
 		_data.insert(_data.end(), vec.begin(), vec.end());
-		_rebuild_ptr_line(_ptrLine.size() + 1);
+		_rebuild_ptr_line((Index)_ptrLine.size() + 1);
 	}
 
 
@@ -206,14 +216,14 @@ public:
 		return _data.data();
 	}
 
-	unsigned GetWidth() const
+	Index GetWidth() const
 	{
 		return _w;
 	}
 
-	unsigned GetHeight() const
+	Index GetHeight() const
 	{
-		return (unsigned)_ptrLine.size();
+		return (Index)_ptrLine.size();
 	}
 
 	Size GetSize() const
@@ -222,14 +232,14 @@ public:
 	}
 	
 	// 由于标准库 size与 length等价，不使用length命令
-	unsigned GetSizeMul() const
+	Index GetSizeMul() const
 	{
 		return GetWidth() * GetHeight();
 	}
 
-	size_t GetSizeByte()
+	Index GetSizeByte()
 	{
-		return _data.size() * sizeof(T);
+		return (Index)(_data.size() * sizeof(T));
 	}
 
 	auto begin()
@@ -246,9 +256,9 @@ public:
 		Vector2 ret;
 		ret.Resize({ v.GetHeight(), v.GetWidth() });
 
-		for (unsigned j = 0; j < v.GetHeight(); ++j)
+		for (Index j = 0; j < v.GetHeight(); ++j)
 		{
-			for (unsigned i = 0; i < v.GetWidth(); ++i)
+			for (Index i = 0; i < v.GetWidth(); ++i)
 			{
 				ret[i][v.GetHeight() - j - 1] = v[j][i];
 			}
@@ -257,7 +267,7 @@ public:
 	}
 private:
 	std::vector<T> _data;
-	unsigned _w;// 宽
+	Index _w;// 宽
 	std::vector<T*> _ptrLine; // 行指针
 
 	void _init(const Size& size)
@@ -267,10 +277,10 @@ private:
 		_rebuild_ptr_line(size[1]);
 	}
 	// 重建行指针
-	void _rebuild_ptr_line(std::size_t h)
+	void _rebuild_ptr_line(Index h)
 	{
 		_ptrLine.resize(h);
-		for (std::size_t i = 0; i < _ptrLine.size(); ++i)
+		for (Index i = 0; i < _ptrLine.size(); ++i)
 			_ptrLine[i] = _data.data() + i * _w;
 	}
 };

@@ -105,6 +105,6 @@ struct Segment
 	std::vector<Struct> _allStruct;// 所有成员
 };
 
-Segment* Create(const Vector2<std::string>& vec2);
+Segment* Create(const Vector2<std::string, size_t>& vec2);
 
 }

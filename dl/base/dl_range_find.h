@@ -37,21 +37,21 @@ size_t FirstIndex(const T& container, const V& v)
 * @brief find，返回下标
 * @note 失败返回 -1, -1
 */
-template<typename T, typename V>
-SizeT FirstIndex(const Vector2<T>& container, const V& v)
-{
-	for (size_t j = 0; j < container.GetHeight(); ++j)
-	{
-		for (size_t i = 0; i < container.GetWidth(); ++i)
-		{
-			if (container.Get(j, i) == v)
-			{
-				return { i, j };
-			}
-		}
-	}
-	return { -1_zu, -1_zu };
-}
+//template<typename T, typename V>
+//SizeT FirstIndex(const Vector2<T, size_t>& container, const V& v)
+//{
+//	for (size_t j = 0; j < container.GetHeight(); ++j)
+//	{
+//		for (size_t i = 0; i < container.GetWidth(); ++i)
+//		{
+//			if (container.Get(j, i) == v)
+//			{
+//				return { i, j };
+//			}
+//		}
+//	}
+//	return { -1_zu, -1_zu };
+//}
 
 /**
 * @brief find，返回指针

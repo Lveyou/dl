@@ -24,7 +24,7 @@
 
 namespace dl{
 
-using Image = Vector2<uint32_t>;
+using Image = Vector2<uint32_t, unsigned>;
 
 /**
 * @brief 创建图像

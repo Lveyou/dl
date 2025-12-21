@@ -11,7 +11,7 @@
 namespace dl::FileXlsx
 {
 
-bool Read(std::string_view path_name, Vector2<std::string>& ret)
+bool Read(std::string_view path_name, Vector2<std::string, size_t>& ret)
 {
 	assert(ret.IsEmpty());
 
@@ -37,7 +37,7 @@ bool Read(std::string_view path_name, Vector2<std::string>& ret)
 		XLWorksheet sheet = workbook.worksheet(sheet_name);
 		uint16_t count_x = sheet.columnCount();
 		uint32_t count_y = sheet.rowCount();
-		ret.Resize(toSize(count_x, 0));
+		ret.Resize(toSizeT(count_x, 0));
 		for (uint32_t y = 0; y < count_y; ++y)
 		{
 			std::vector<std::string> line;

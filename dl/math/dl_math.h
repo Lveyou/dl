@@ -281,6 +281,33 @@ std::array<T0, N> AddU(const std::array<T0, N>& a, const std::array<T1, N>& b)
 		AddU(ret, b[i]);
 	return ret;
 }
+/**
+* @brief 无符号 加 有符号，检查负数
+*/
+template <IsUnsigned T0, IsSigned T1>
+bool AddUCheck(T0 a, T1 b, T0& ret)
+{
+	if (b >= 0)
+		return a + (T0)b;
+	T0 nag_b = (T0)-b;
+	if (nag_b > a)
+		return false;
+	ret = a - nag_b;
+	return true;
+}
+/**
+* @brief 无符号 加 有符号，检查负数
+*/
+template <IsUnsigned T0, IsSigned T1, size_t N>
+bool AddUCheck(const std::array<T0, N>& a, const std::array<T1, N>& b, const std::array<T0, N>& ret)
+{
+	for (size_t i = 0; i < N; ++i)
+	{
+		if (!AddUCheck(a[i], b[i], ret[i]))
+			return false;
+	}
+	return true;
+}
 //-------------------------------无符号操作-----------------------------
 /**
 * @brief 无符号类型相减，负数转为0

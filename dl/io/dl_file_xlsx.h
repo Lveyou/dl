@@ -27,6 +27,6 @@ namespace dl::FileXlsx
 *
 * @note 每行宽度固定
 */
-bool Read(std::string_view path_name, Vector2<std::string>& ret);
+bool Read(std::string_view path_name, Vector2<std::string, size_t>& ret);
 
 }

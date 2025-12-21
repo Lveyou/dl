@@ -17,7 +17,7 @@ Language::Language() :
 
 void Language::LoadXlsx(std::string_view path_name)
 {
-	Vector2<std::string> mul_str;
+	Vector2<std::string, size_t> mul_str;
 	if (!FileXlsx::Read(path_name, mul_str))
 		return;
 	if (mul_str.GetHeight() < 0)
