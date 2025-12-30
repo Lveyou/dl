@@ -27,6 +27,8 @@ public:
 	float _scaleSpeed = 5.0f;
 	Position _scaleRange = { 0.25f, 2.0f };
 	bool _bScaleWithMouse = true;			// 随鼠标位置缩放，否则以窗口中心缩放
+	std::vector<float> _scaleLevel;			// 不为空时使用
+	size_t _scaleLevelCur = 0;
 	MouseCode _keyDrag = MouseCode::MIDDLE;
 	
 	void Update(Coor* coor)
@@ -58,9 +60,20 @@ public:
 
 				Position pos_in_map = coor->WorldToThis(pos0);
 
-				coor->DtScale(-y * _scaleSpeed * g_time->GetDelta());
-				float s = std::clamp(coor->GetScale()[0], _scaleRange[0], _scaleRange[1]);
-				coor->SetScale(s);
+				if (_scaleLevel.empty())
+				{
+					coor->DtScale(-y * _scaleSpeed * g_time->GetDelta());
+					float s = std::clamp(coor->GetScale()[0], _scaleRange[0], _scaleRange[1]);
+					coor->SetScale(s);
+				}
+				else
+				{
+					if (y > 0 && _scaleLevelCur > 0)
+						--_scaleLevelCur;
+					else if (y < 0 && _scaleLevelCur + 1 < _scaleLevel.size())
+						++_scaleLevelCur;
+					coor->SetScale(_scaleLevel[_scaleLevelCur]);
+				}
 
 				Position pos1 = coor->ThisToWorld(pos_in_map);
 				coor->DtPosition(pos0 - pos1);
