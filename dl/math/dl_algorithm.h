@@ -519,17 +519,42 @@ void for_couple(const C& container, F func, bool ring = false)
 		return;
 	}
 
-	auto iter_pre = begin(container);
+	auto iter_pre = std::begin(container);
 	auto iter_cur = iter_pre + 1;
 
-	for (; iter_cur != end(container);)
+	for (; iter_cur != std::end(container);)
 	{
 		func(*iter_pre, *iter_cur);
 		++iter_pre;
 		++iter_cur;
 	}
 	if (ring)
-		func(*iter_pre, *begin(container));
+		func(*iter_pre, *std::begin(container));
+}
+
+/**
+* @brief 反向成对遍历
+* @note 参考for_couple
+*/
+template<typename C, typename F>
+void for_couple_r(const C& container, F func, bool ring = false)
+{
+	if (container.empty())
+	{
+		return;
+	}
+
+	auto iter_pre = std::rbegin(container);
+	auto iter_cur = iter_pre + 1;
+
+	for (; iter_cur != std::rend(container);)
+	{
+		func(*iter_pre, *iter_cur);
+		++iter_pre;
+		++iter_cur;
+	}
+	if (ring)
+		func(*iter_pre, *std::rbegin(container));
 }
 
 /**
