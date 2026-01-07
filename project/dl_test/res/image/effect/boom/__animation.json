@@ -1,0 +1,11 @@
+{
+	"format": "{1:6<0}",
+	"dir": 1,
+	"ani":[
+		{
+		"name": "normal",
+		"beg":170,
+		"count":10,
+		"ftime":45
+	}]
+}
