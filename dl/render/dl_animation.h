@@ -13,6 +13,7 @@
 
 #include "dl_type.h"
 #include "render/dl_sprite.h"
+#include "base/dl_color.h"
 
 namespace dl
 {
@@ -32,6 +33,7 @@ enum class AnimationEnd
 //! 2D帧动画
 class Animation
 {
+	friend class Factory;
 public:
 	//! 从头开始播放
 	void Replay(unsigned tkc);
@@ -48,15 +50,40 @@ public:
 	}
 
 	void SetPlayCountMax(unsigned count_max) { _countMax = count_max; }
+	void SetBlend(Sprite::Blend type)
+	{
+		for (auto& spr : _vecSpr)
+		{
+			spr->SetBlend(type);
+		}
+	}
+	void SetOrder(float z)
+	{
+		_order = z;
+		for (auto& spr : _vecSpr)
+		{
+			spr->SetOrder(z);
+		}
+	}
+	void SetColor(const Color& color)
+	{
+		_color = color;
+		for (auto& spr : _vecSpr)
+		{
+			spr->SetColor(_color);
+		}
+	}
 
 	unsigned GetPlayCount() { return _count; }
 	unsigned GetPlayCountMax() { return _countMax; }
 	size_t GetFrameCount() { return _vecFtime.size(); }
 	std::string GetName() { return _name; }
 	unsigned GetDir() { return _dir; }
+	unsigned GetFrameTime(size_t i);
+	Color GetColor() { return _color; }
 
 
-	void Render(unsigned tkc);
+	void Render(unsigned tkc = 0);
 
 	void PushBack(gcSprite spr, unsigned ftime = 0);
 	void SetFrameTime(unsigned ftime);
@@ -71,12 +98,13 @@ public:
 	}
 
 	Coor* GetCoor() { return _coor; }
+	float GetOrder() { return _order; }
 
 	std::string Dump(unsigned tkc);
 
 	Animation(std::string_view name, unsigned dir) :
 		_name{ name },
-		_dir{ dir }, 
+		_dir{ dir },
 		_countMax{ 1 },
 		_speed{ 1.0f },
 		_tkcPlayed{ 0 },
@@ -85,6 +113,8 @@ public:
 		_count{ 0 },
 		_state{ AnimationState::NORMAL },
 		_end{ AnimationEnd::STOP },
+		_order{ Z_DEFAULT },
+		_color{ ColorDef::WHITE },
 		_coor{ nullptr }
 	{ }
 	~Animation()
@@ -105,6 +135,9 @@ private:
 	unsigned _count;	// 当前播放次数
 	AnimationState _state;
 	AnimationEnd _end;
+	
+	float _order;
+	Color _color;
 
 	Coor* _coor;
 	unsigned _get_played(unsigned tkc);

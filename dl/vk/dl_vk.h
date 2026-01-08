@@ -189,13 +189,14 @@ public:
 	};
 
 	using Viewport = std::array<float, 4>;
-	//2dDrawCall 按 以下优先级排序拆分（每一项都不同产生拆分，所以跨Canvas必然产生拆分）
-	//1.半透明最后（放入单独的list处理）
-	//2.Canvas（顶点 + 纹理）
-	//3.矩阵
-	//4.视口
-	//5.裁剪
-	//6.采样器
+	// 2dDrawCall 按 以下优先级排序拆分（每一项都不同产生拆分，所以跨Canvas必然产生拆分）
+	// 1.半透明最后（放入单独的list处理）
+	// 2.Canvas（顶点 + 纹理）
+	// 3.矩阵
+	// 4.视口
+	// 5.裁剪
+	// 6.采样器
+	// 7.混合
 	struct DrawCall
 	{
 		Canvas* _canvas;
@@ -203,8 +204,9 @@ public:
 		Viewport* _viewport;
 		Rect* _scissorRect;
 		unsigned _sampler;
+		unsigned _blend;
 
-		//现修改为顶点位置
+		// 现修改为顶点位置
 		size_t _beg;
 		size_t _end;
 
@@ -214,10 +216,11 @@ public:
 				&& _rootCoor == b._rootCoor
 				&& _viewport == b._viewport
 				&& _scissorRect == b._scissorRect
-				&& _sampler == b._sampler;
+				&& _sampler == b._sampler
+				&& _blend == b._blend;
 		}
 	};
-	//dc和它拥有的sprite
+	// dc和它拥有的sprite
 	struct DrawCallList
 	{
 		DrawCall _dc;
@@ -227,7 +230,7 @@ public:
 			return _dc == b._dc;
 		}
 	};
-	//按z排序
+	// 按z排序
 	struct DrawCallZ
 	{
 		float _z;

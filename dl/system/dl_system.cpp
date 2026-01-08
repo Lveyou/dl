@@ -173,6 +173,7 @@ void System::Start(const ParamWindow& param)
 
 		_step = SystemStep::RENDER;
 		g_factory->_clear_pickup(); // 统一在Render处理OrderPickup
+		g_factory->_auto_render();
 		g_ui->_render();
 		g_scene->_render();
 		g_factory->_render_pickup();

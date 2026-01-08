@@ -24,6 +24,13 @@ UISprite::UISprite()
 		UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
 			UI::Manager::ButtonStyle::LONG);
 		btn->SetMode(UI::ButtonMode::RADIO);
+		btn->SetString("特效绘制");
+		panel_menu->Add(btn);
+	}
+	{
+		UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
+			UI::Manager::ButtonStyle::LONG);
+		btn->SetMode(UI::ButtonMode::RADIO);
 		btn->SetString("层级嵌套");
 		panel_menu->Add(btn);
 	}
@@ -51,31 +58,86 @@ UISprite::UISprite()
 	_panelMenu = panel_menu;
 
 	//
-	UI::Panel* panel_base = CreatePanel("base");
-	panel_base->SetAutoRun(false);
-	panel_base->SetPosPixel({ 0, 320 });
-	panel_base->SetLocator(createLocatorY(32, 2, 64));
-	g_ui->SetPanelParent(panel_base, panel_menu);
-
-	std::array vec_control = { "X+", "X-", "Y+", "Y-", "S+", "S-", "R+", "R-", "A+", "A-" };
-
-	for (auto& iter : vec_control)
 	{
-		UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
-			UI::Manager::ButtonStyle::NORMAL);
-		btn->SetString(iter);
-		panel_base->Add(btn);
-	}
-	_panelBase = panel_base;
+		UI::Panel* panel_base = CreatePanel("base");
+		panel_base->SetAutoRun(false);
+		panel_base->SetPosPixel({ 0, 320 });
+		panel_base->SetLocator(createLocatorY(32, 2, 64));
+		g_ui->SetPanelParent(panel_base, panel_menu);
 
-	_sprPanda = g_factory->CreateSprite("panda");
-	QuadParam p;
-	p._exAnchor = "center";
-	p._exScale = 0.25f;
-	_sprPanda->SetQuad(p);
-	_sprPanda->CreateCoor();
-	_sprPanda->GetCoor()->SetParent(panel_menu->GetCoorRef());
-	_sprPanda->GetCoor()->SetPosition({ 233, 177 });
+		std::array vec_control = { "X+", "X-", "Y+", "Y-", "S+", "S-", "R+", "R-", "A+", "A-" };
+
+		for (auto& iter : vec_control)
+		{
+			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
+				UI::Manager::ButtonStyle::NORMAL);
+			btn->SetString(iter);
+			panel_base->Add(btn);
+		}
+		_panelBase = panel_base;
+
+		_sprPanda = g_factory->CreateSprite("panda");
+		QuadParam p;
+		p._exAnchor = "center";
+		p._exScale = 0.25f;
+		_sprPanda->SetQuad(p);
+		_sprPanda->SetOrder(0.75f);
+		_sprPanda->CreateCoor();
+		_sprPanda->GetCoor()->SetParent(panel_menu->GetCoorRef());
+		_sprPanda->GetCoor()->SetPosition({ 233, 177 });
+	}
+	
+
+	{
+		UI::Panel* panel = CreatePanel("effect");
+		panel->SetAutoRun(false);
+		panel->SetPosPixel({ 0, 320 });
+		panel->SetLocator(createLocatorY(32, 2, 64));
+		g_ui->SetPanelParent(panel, panel_menu);
+
+		std::array vec_control = { "Z+", "Z-", "A+", "A-" };
+
+		for (auto& iter : vec_control)
+		{
+			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
+				UI::Manager::ButtonStyle::NORMAL);
+			btn->SetString(iter);
+			panel->Add(btn);
+		}
+		_panelEffect = panel;
+
+		_sprBoard = g_factory->CreateSpriteDefault();
+		_sprBoard->SetQuad(createQuad(Size{500, 240}, false));
+		_sprBoard->SetOrder(0.75f);
+		_sprBoard->CreateCoor();
+		_sprBoard->GetCoor()->SetParent(panel_menu->GetCoorRef());
+		_sprBoard->GetCoor()->SetPosition({ 0, 60 });
+		_sprBoard->SetColor(ColorDef::BLACK);
+
+		_aniEffect = g_factory->CreateAnimation("effect.boom", "normal");
+		_aniEffect->SetBlend(Sprite::Blend::EFFECT);
+		_aniEffect->CreateCoor();
+		_aniEffect->GetCoor()->SetParent(panel_menu->GetCoorRef());
+		_aniEffect->GetCoor()->SetPosition({ 50 + 100 * 0, 177 });
+		_aniEffect->SetPlayCountMax(0);
+		_aniEffect->Play(g_time->GetFrameTkc());
+		_aniEffect->SetOrder(0.75f);
+
+		_aniEffectOver = g_factory->CloneAnimation(_aniEffect);
+		_aniEffectOver->SetOrder(0.65f);
+		_aniEffectOver->GetCoor()->SetPosition({ 50 + 100 * 1, 177 });
+		_aniEffectUnder = g_factory->CloneAnimation(_aniEffect);
+		_aniEffectUnder->SetOrder(0.85f);
+		_aniEffectUnder->GetCoor()->SetPosition({ 50 + 100 * 2, 177 });
+		_aniEffectColor = g_factory->CloneAnimation(_aniEffect);
+		_aniEffectColor->SetOrder(0.65f);
+		_aniEffectColor->SetColor(ColorDef::GREEN);
+		_aniEffectColor->GetCoor()->SetPosition({ 50 + 100 * 3, 177 });
+		_aniEffectAlpha = g_factory->CloneAnimation(_aniEffect);
+		_aniEffectAlpha->SetOrder(0.65f);
+		_aniEffectAlpha->SetColor(createColor(ColorDef::WHITE, 0.25f));
+		_aniEffectAlpha->GetCoor()->SetPosition({ 50 + 100 * 4, 177 });
+	}
 
 	//
 	{
@@ -112,7 +174,7 @@ UISprite::UISprite()
 
 	for (auto& iter : arr_ani)
 	{
-		gcAnimation ani = g_factory->CreateAnimation("player." + iter, 0);
+		gcAnimation ani = g_factory->CreateAnimation("player", iter, 0);
 		ani->CreateCoor();
 		ani->GetCoor()->SetScale(2.0_f);
 		ani->GetCoor()->SetParent(panel_menu->GetCoorRef());
@@ -139,12 +201,14 @@ void UISprite::Update()
 	if (index == 0)
 		_update_base();
 	else if (index == 1)
-		_udpate_link();
+		_update_effect();
 	else if (index == 2)
-		_update_performance();
+		_udpate_link();
 	else if (index == 3)
-		_update_tile();
+		_update_performance();
 	else if (index == 4)
+		_update_tile();
+	else if (index == 5)
 		_update_animation();
 }
 
@@ -179,6 +243,51 @@ void UISprite::_update_base()
 	else if (i == 9)
 		_sprPanda->SetColor(_sprPanda->GetColor() + Color{ 0, 0, 0, -speed_alpha });
 	_sprPanda->Render();
+
+}
+
+void UISprite::_update_effect()
+{
+	_panelEffect->Update();
+	size_t i = _panelEffect->GetDownIndex();
+	Float speed = 100 * g_time->GetDelta();
+	Float speed_order = 1.0_f * g_time->GetDelta();
+	Float speed_alpha = 0.2_f * g_time->GetDelta();
+	if (i == 0)
+		_sprBoard->SetOrder(_sprBoard->GetOrder() + speed_order);
+	else if (i == 1)
+		_sprBoard->SetOrder(_sprBoard->GetOrder() - speed_order);
+	else if (i == 2)
+		_sprBoard->SetColor(_sprBoard->GetColor() + Color{ 0, 0, 0, speed_alpha });
+	else if (i == 3)
+		_sprBoard->SetColor(_sprBoard->GetColor() + Color{ 0, 0, 0, -speed_alpha });
+	_sprBoard->Render();
+
+	gcText txt = g_factory->RenderText();
+	txt->GetCoor()->SetParent(_sprBoard->GetCoor());
+	txt->SetString(fmt::format("z: {}\na: {}", _sprBoard->GetOrder(), _sprBoard->GetColor()[3]));
+	txt->SetOrder(0.1f);
+	txt->SetColor(ColorDef::GREEN);
+
+
+
+	_aniEffect->Render();
+	_aniEffectOver->Render();
+	_aniEffectUnder->Render();
+	_aniEffectColor->Render();
+	_aniEffectAlpha->Render();
+
+	auto fn_render_text = [](gcAnimation ani) {
+		gcText txt = g_factory->RenderText();
+		txt->GetCoor()->SetParent(ani->GetCoor());
+		txt->SetString(fmt::format("z: {}\na: {}", ani->GetOrder(), ani->GetColor()[3]));
+		txt->SetOrder(0.1f);
+		};
+	fn_render_text(_aniEffect);
+	fn_render_text(_aniEffectOver);
+	fn_render_text(_aniEffectUnder);
+	fn_render_text(_aniEffectColor);
+	fn_render_text(_aniEffectAlpha);
 }
 
 void UISprite::_update_performance()
@@ -335,14 +444,14 @@ void UISprite::_update_animation()
 		
 		if (cur->IsPlayEnd())
 		{
-			if (cur->GetName() == "player.run")
+			if (cur->GetName() == "player:run")
 			{
 				if (run)
 					_fsmAni.SetState("run");
 				else
 					_fsmAni.SetState("stand");
 			}
-			else if (cur->GetName() == "player.attack")
+			else if (cur->GetName() == "player:attack")
 			{
 				if (attack)
 					fn_attack();

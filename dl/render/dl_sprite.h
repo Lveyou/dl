@@ -66,6 +66,11 @@ public:
 		NORMAL,
 		PIXEL
 	};
+	enum class Blend
+	{
+		NORMAL,
+		EFFECT
+	};
 	/**
 	* @brief 绘制
 	*/
@@ -124,6 +129,13 @@ public:
 	void SetSampler(Sampler type)
 	{
 		_sampler = (unsigned)type;
+	}
+	/**
+	* @brief 设置混合模式
+	*/
+	void SetBlend(Blend type)
+	{
+		_blend = (unsigned)type;
 	}
 
 	/**
@@ -196,6 +208,7 @@ private:
 		_viewport(nullptr),
 		_scissorRect(nullptr),
 		_sampler(0),
+		_blend{ 0 }, 
 		_ui(false),
 		_bOwnCoor{ false }
 	{}
@@ -209,6 +222,7 @@ private:
 	Position4* _viewport;
 	Rect* _scissorRect;
 	unsigned _sampler;
+	unsigned _blend;
 
 	//id
 	SpriteID _id;//1为纹理区域，可以为-1代表失效（手动指定uv的情况）

@@ -18,6 +18,14 @@ private:
 	UI::Panel *_panelBase;
 	gcSprite _sprPanda;
 
+	UI::Panel* _panelEffect;
+	gcSprite _sprBoard;
+	gcAnimation _aniEffect;
+	gcAnimation _aniEffectOver;
+	gcAnimation _aniEffectUnder;
+	gcAnimation _aniEffectColor;
+	gcAnimation _aniEffectAlpha;
+
 	UI::Panel *_panelLink;
 
 	// 性能测试
@@ -73,6 +81,7 @@ private:
 
 	void _init_tile_map();
 	void _update_base();
+	void _update_effect();
 	void _udpate_link()
 	{
 		// SetVisibleOnly(_panelLink);

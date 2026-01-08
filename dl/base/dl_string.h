@@ -215,10 +215,19 @@ inline bool getInt(std::string_view str, int& ret)
 template<std::size_t N>
 std::array<int, N> toPoint(std::string_view str, char d = ',')
 {
-	std::vector<std::string> vec;
-	split(std::string(str), d, vec);
-	assert(vec.size() == N);
-	return { stoi(vec[0]), stoi(vec[1]) };
+	std::vector<std::string_view> vec;
+	split(str, d, vec);
+	if (vec.size() == 0)
+	{
+		log_warn("分割后数量为0！");
+		return {};
+	}
+	else if (vec.size() == 1)
+	{
+		log_warn("分割后数量为1！");
+		return { toInt(vec[0]) , 0};
+	}
+	return { toInt(vec[0]), toInt(vec[1]) };
 }
 /**
 * @brief 字符串 -> Position
@@ -226,9 +235,18 @@ std::array<int, N> toPoint(std::string_view str, char d = ',')
 template<std::size_t N>
 std::array<Float, N> toPosition(std::string_view str, char d = ',')
 {
-	std::vector<std::string> vec;
-	split(std::string(str), d, vec);
-	assert(vec.size() == N);
+	std::vector<std::string_view> vec;
+	split(str, d, vec);
+	if (vec.size() == 0)
+	{
+		log_warn("分割后数量为0！");
+		return {};
+	}
+	else if (vec.size() == 1)
+	{
+		log_warn("分割后数量为1！");
+		return { toFloat(vec[0]) , 0 };
+	}
 	return { toFloat(vec[0]), toFloat(vec[1]) };
 }
 

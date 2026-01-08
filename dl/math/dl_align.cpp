@@ -50,7 +50,7 @@ Position Anchor2Position(const Position &size, std::string_view anchor)
 {
     if (anchor.empty())
 		return {};
-	if (isdigit(anchor[0]))
+	if (isdigit(anchor[0]) || anchor[0] == '-' || anchor[0] == '+')
 	{//数字直接返回
 		return String::toPosition2(anchor);
 	}

@@ -86,7 +86,7 @@ inline bool IsSupportFormat(std::string_view str, bool read)
 
 // 不读取psd
 constexpr std::string_view REGEX_FORMAT = ".(jpg|png|tag|bmp|gif|hdr|pic)$";
-constexpr std::string_view REGEX_FORMAT_JSON = ".(jpg|png|tag|bmp|gif|hdr|pic|json)$";
+constexpr std::string_view REGEX_FORMAT_CONFIG = ".(jpg|png|tag|bmp|gif|hdr|pic|json|txt)$";
 
 
 /**

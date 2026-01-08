@@ -1094,10 +1094,24 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	_curPushConstant = 1;
 	//--------------------------------2d---------------------------------------
 	// 单个dc
-	auto fn_render_dc = [&](const std::vector<DrawCall>& list_dc)
+	VkPipeline pipeline_last = 0;
+	auto fn_render_dc = [&](const std::vector<DrawCall>& list_dc, bool is_trans)
 		{
 			for (const DrawCall& dc : list_dc)
 			{
+				// 切换管线
+				VkPipeline pipeline;
+				if (dc._blend == 1)
+					pipeline = _2d._graphicsPipelineEffect;
+				else
+					pipeline = is_trans ? _2d._graphicsPipelineTrans : _2d._graphicsPipeline;
+
+				if (pipeline != pipeline_last)
+				{
+					pipeline_last = pipeline;
+					vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
+				}
+				
 				// 设置视口
 				if (dc._viewport)
 				{
@@ -1152,10 +1166,10 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	if (!list_dc.empty())
 	{
 		// 绑定管线
-		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _2d._graphicsPipeline);
+		//vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _2d._graphicsPipeline);
 		// 绑定索引缓冲
 		vkCmdBindIndexBuffer(command_buffer, _2d._indexBuffer, 0, VK_INDEX_TYPE_UINT32);
-		fn_render_dc(list_dc);
+		fn_render_dc(list_dc, false);
 	}
 	//--------------------gfx 不透明----------------
 	// 设置视口
@@ -1186,13 +1200,13 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	if (!list_dc_translucent.empty())
 	{
 		// 绑定管线
-		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _2d._graphicsPipelineTrans);
+		//vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _2d._graphicsPipelineTrans);
 		if (list_dc.empty())
 		{// 前面没绑，这里绑一次
 			// 绑定索引缓冲
 			vkCmdBindIndexBuffer(command_buffer, _2d._indexBuffer, 0, VK_INDEX_TYPE_UINT32);
 		}
-		fn_render_dc(list_dc_translucent);
+		fn_render_dc(list_dc_translucent, true);
 	}
 
 	//--------------------gfx 透明----------------
@@ -3505,6 +3519,7 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 			dc._scissorRect = spr->_scissorRect;
 			dc._viewport = spr->_viewport;
 			dc._sampler = spr->_sampler;
+			dc._blend = spr->_blend;
 
 			auto iter1 = find(draw_call.begin(), draw_call.end(), dcl);
 			if (iter1 == draw_call.end())
@@ -3581,6 +3596,7 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 			dc._scissorRect = spr->_scissorRect;
 			dc._viewport = spr->_viewport;
 			dc._sampler = spr->_sampler;
+			dc._blend = spr->_blend;
 
 			auto iter1 = find(vec_dc_z.begin(), vec_dc_z.end(), dcz);
 			if (iter1 == vec_dc_z.end())
