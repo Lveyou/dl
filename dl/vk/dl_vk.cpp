@@ -1095,6 +1095,7 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	//--------------------------------2d---------------------------------------
 	// 单个dc
 	VkPipeline pipeline_last = 0;
+	_2d._renderInfo._numSwitchPso = 0;
 	auto fn_render_dc = [&](const std::vector<DrawCall>& list_dc, bool is_trans)
 		{
 			for (const DrawCall& dc : list_dc)
@@ -1108,8 +1109,9 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 
 				if (pipeline != pipeline_last)
 				{
-					pipeline_last = pipeline;
 					vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
+					pipeline_last = pipeline;
+					++_2d._renderInfo._numSwitchPso;
 				}
 				
 				// 设置视口
@@ -3561,7 +3563,15 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 					v._pos[1] = (float)pos[1];
 					v._pos[2] = spr->_order;
 
-					v._color = spr->_col[i];
+					if (spr->_blend)
+					{// blend模式的 alpha需要作用到颜色上才能实现透明
+						v._color = spr->_col[i];
+						v._color[0] *= v._color[3];
+						v._color[1] *= v._color[3];
+						v._color[2] *= v._color[3];
+					}
+					else
+						v._color = spr->_col[i];
 					v._uv = spr->_uv[i];
 				}
 				j += 4;
