@@ -45,6 +45,13 @@ GameSudo::GameSudo() :
 
 	_coor = Coor::Create();
 
+	//{
+	//	// 安卓
+	//	Position offset = toPosition(g_system->GetWindowSize()) - toPosition(800, 600);
+	//	_coor->SetPosition(offset);
+	//	GetPanelRoot()->SetPosPixel(offset);
+	//}
+
 	// 背景
 	{
 		gcSprite spr = g_factory->CreateSpriteDefault();
@@ -376,6 +383,14 @@ void GameSudo::Render()
 	}
 	else
 		g_system->SetCursorMode(System::CursorMode::NORMAL);
+
+//	UI::Button* btn = UI::Button::GetClickControl();
+//	if (btn)
+//	{
+//		gcText txt = g_factory->RenderText();
+//		txt->GetCoor()->SetParent(btn->GetCoor());
+//		txt->SetString("___________");
+//	}
 }
 
 void GameSudo::CreateSudo(int fixed_num)

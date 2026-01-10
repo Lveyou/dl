@@ -31,7 +31,7 @@ public:
 	enum class State
 	{
 		NORMAL, //!< 普通
-		OVER,	//!< 经过
+		OVER,	//!< 经过（仅有光标时使用）
 		DOWN,	//!< 按下
 		DISABLE,//!< 禁用
 		DOWN_OVER, //!< 按下经过（Switch使用）
@@ -51,6 +51,7 @@ public:
 		_statePre{ State::NORMAL },
 		_mode{ Mode::BUTTON },
 		_bOpen{ false },
+		_isClick{ false },
 		_bDisable{false},
 		_cpt{ this }
 	{
@@ -64,6 +65,7 @@ public:
 		_statePre{ b._statePre },
 		_mode{ b._mode },
 		_bOpen{ b._bOpen },
+		_isClick{ b._isClick },
 		_bDisable{ b._bDisable },
 		_cptElemData{ b._cptElemData },
 		_cpt{ this }
@@ -147,6 +149,12 @@ public:
 
 	Mode GetMode() { return _mode; }
 
+	// not use
+	static Button* GetClickControl()
+	{
+		return _clickControl;
+	}
+
 	virtual ~Button()
 	{
 		delete _coor;
@@ -158,7 +166,7 @@ private:
 
 	Mode _mode;
 	bool _bOpen;//! 普通按钮不使用
-	bool _isSwitchClick;//! 开关按钮辅助判断
+	bool _isClick;//! 点击
 
 	//! 经过与点击音效
 	std::string _strSndClick;
@@ -189,6 +197,14 @@ protected:
 		_cptElemData._anchor = GetAnchor();
 	}
 
+	constexpr bool _use_over()
+	{
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+		return false;
+#else
+		return true;
+#endif
+	}
 private:
 	//--------------------------组件------------------------
 	Components _cpt;

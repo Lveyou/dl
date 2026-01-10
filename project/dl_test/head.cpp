@@ -72,6 +72,9 @@ int Main()
 	g_time->SetFPS(60);
 	g_system->SetFuncInit(Init);
 	g_system->SetFuncRun(Run);
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+	g_system->SetWindowDirection(WindowDirection::RIGHT);
+#endif
 	ParamWindow p;
 	p._size = { 1920, 1080 };
 	p._fullScreenMode = FullScreenMode::WINDOW;

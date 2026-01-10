@@ -742,6 +742,14 @@ void Manager::_debug_render()
 			}
 		}
 	}
+
+	Button* btn = Button::GetClickControl();
+	if (btn)
+	{
+		gcText txt = g_factory->RenderText();
+		txt->GetCoor()->SetParent(btn->GetCoor());
+		txt->SetString("当前锁定");
+	}
 }
 
 void Manager::_on_char(char32_t ch)

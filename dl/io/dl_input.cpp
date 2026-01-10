@@ -16,6 +16,16 @@ dl::Point Input::GetCursorPosition()
 	return Each::Limit(dl::as_const(_cursorPos), {}, toPoint(g_system->GetWindowSize()));
 }
 
+void Input::_set_cursor(int xpos, int ypos, bool b_clear_cursor_dt)
+{
+	Point xy{ (int)xpos, (int)ypos };
+	g_system->_convert_glfw_to_system(xy);
+
+	_cursorPos = xy;
+	if (b_clear_cursor_dt)
+		_clear_cursor_dt();
+}
+
 void Input::_update_late()
 {
 	if (!KeyDown(MouseCode::LEFT))

@@ -173,10 +173,10 @@ void System::Start(const ParamWindow& param)
 
 		_step = SystemStep::RENDER;
 		g_factory->_clear_pickup(); // 统一在Render处理OrderPickup
-		g_factory->_auto_render();
 		g_ui->_render();
 		g_scene->_render();
 		g_factory->_render_pickup();
+		g_factory->_auto_render();
 		g_vk->GfxUnlock();
 		//-----------------vk------------------
 		std::vector<VK::DrawCall> list_dc;
@@ -249,8 +249,60 @@ void System::Exit()
 	glfwSetWindowShouldClose(_imp->_window, 1);
 }
 
+
+void System::_convert_glfw_to_system(Point& xy)
+{
+	switch (_dir)
+	{
+	case dl::WindowDirection::UP:
+		break;
+	case dl::WindowDirection::RIGHT:
+	{
+		int width, height;
+		glfwGetWindowSize(_imp->_window, &width, &height);
+		int x = xy[1];
+		int y = width - xy[0];
+		xy[0] = x;
+		xy[1] = y;
+	}
+	break;
+	case dl::WindowDirection::DOWN:
+		break;
+	case dl::WindowDirection::LEFT:
+		break;
+	default:
+		break;
+	}
+}
+
+void System::_convert_system_to_glfw(Point& xy)
+{
+	switch (_dir)
+	{
+	case dl::WindowDirection::UP:
+		break;
+	case dl::WindowDirection::RIGHT:
+	{
+		int width, height;
+		glfwGetWindowSize(_imp->_window, &width, &height);
+		int x = xy[1];
+		int y = width - xy[0];
+		xy[0] = x;
+		xy[1] = y;
+	}
+	break;
+	case dl::WindowDirection::DOWN:
+		break;
+	case dl::WindowDirection::LEFT:
+		break;
+	default:
+		break;
+	}
+}
+
 void System::SetCursorPosition(Point xy)
 {
+	_convert_system_to_glfw(xy);
 	glfwSetCursorPos(_imp->_window, xy[0], xy[1]);
 }
 
@@ -258,6 +310,8 @@ Size System::GetWindowSize()
 {
 	int width, height;
 	glfwGetWindowSize(_imp->_window, &width, &height);
+	if (_dir == WindowDirection::RIGHT || _dir == WindowDirection::LEFT)
+		std::swap(width, height);
 	return toSizeNeg2Zero(Point{ width, height });
 }
 
@@ -350,18 +404,24 @@ void System::ShowMessageBox(std::string_view title, std::string_view text)
 void System::SetFullScreen(FullScreenMode mode, const Size& size /*= {}*/)
 {
 #if DL_PLATFORM != DL_PLATFORM_ANDROID
+	int w = (int)size[0];
+	int h = (int)size[1];
+	if (_dir == WindowDirection::RIGHT || _dir == WindowDirection::LEFT)
+		std::swap(w, h);
+	
+
 	switch (_fullScreenMode)
 	{
 	case dl::FullScreenMode::WINDOW:
 		if (mode == FullScreenMode::WINDOW)
 		{
-			glfwSetWindowSize(_imp->_window, (int)size[0], (int)size[1]);
+			glfwSetWindowSize(_imp->_window, w, h);
 			SetWindowCenter();
 		}
 		else if (mode == FullScreenMode::FULL)
 		{
 			glfwSetWindowMonitor(_imp->_window, glfwGetPrimaryMonitor(),
-				0, 0, (int)size[0], (int)size[1],
+				0, 0, w, h,
 				GLFW_DONT_CARE);
 		}
 		else if (mode == FullScreenMode::FULL_WINDOW)
@@ -374,8 +434,11 @@ void System::SetFullScreen(FullScreenMode mode, const Size& size /*= {}*/)
 	case dl::FullScreenMode::FULL:
 		if (mode == FullScreenMode::WINDOW)
 		{
+			// 使用旧大小
 			int w, h;
 			glfwGetWindowSize(_imp->_window, &w, &h);
+			if (_dir == WindowDirection::RIGHT || _dir == WindowDirection::LEFT)
+				std::swap(w, h);
 			glfwSetWindowMonitor(_imp->_window, nullptr,
 				0, 0, w, h, GLFW_DONT_CARE);
 			SetWindowCenter();
@@ -397,13 +460,13 @@ void System::SetFullScreen(FullScreenMode mode, const Size& size /*= {}*/)
 		if (mode == FullScreenMode::WINDOW)
 		{
 			glfwSetWindowMonitor(_imp->_window, nullptr,
-				0, 0, (int)size[0], (int)size[1], GLFW_DONT_CARE);
+				0, 0, w, h, GLFW_DONT_CARE);
 			SetWindowCenter();
 		}
 		else if (mode == FullScreenMode::FULL)
 		{
 			glfwSetWindowMonitor(_imp->_window, glfwGetPrimaryMonitor(),
-				0, 0, (int)size[0], (int)size[1], GLFW_DONT_CARE);
+				0, 0, w, h, GLFW_DONT_CARE);
 		}
 		else if (mode == FullScreenMode::FULL_WINDOW)
 		{
@@ -451,6 +514,7 @@ void System::_resize()
 	g_vk->SetFrameBufferResize();
 	g_ui->_resize();
 }
+
 
 void System::lua_SetFuncUpdate(std::string_view str)
 {

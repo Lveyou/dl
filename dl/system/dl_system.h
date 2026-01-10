@@ -183,8 +183,13 @@ public:
 	//! 设置窗口大小
 	void SetWindowSize(const Size& size);
 
+	void SetWindowDirection(WindowDirection dir)
+	{
+		_dir = dir;
+	}
+
     //! 返回屏幕方向
-    WindowDirection GetWindowDirection(){return _dir;}
+	WindowDirection GetWindowDirection() { return _dir; }
 
 	//! 返回引擎运行状态
 	SystemStep GetStep() { return _step; }
@@ -204,7 +209,10 @@ public:
 	// 触发窗口大小变更（用户请勿调用）
 	void _resize();
     // 设置屏幕方向（用户请勿调用）
-    void _set_dir(WindowDirection dir){_dir = dir;}
+	void _set_dir(WindowDirection dir) { _dir = dir; }
+	// 屏幕方向处理glfw输入坐标
+	void _convert_glfw_to_system(Point& xy);
+	void _convert_system_to_glfw(Point& xy);
 	//--------------------------lua----------------------------
 	void lua_SetFuncUpdate(std::string_view str);
 private:
