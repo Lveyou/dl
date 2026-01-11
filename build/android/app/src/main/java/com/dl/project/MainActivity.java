@@ -1,4 +1,4 @@
-package com.dl.dl_test;
+package com.dl.project;
 
 import android.content.res.Configuration;
 import android.os.Bundle;
@@ -7,17 +7,16 @@ import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
 
+import com.dl.dl_chess.BuildConfig;
 import com.google.androidgamesdk.GameActivity;
 
 import java.io.File;
 
 public class MainActivity extends GameActivity {
+    static String TAG = BuildConfig.DL_PROJECT_NAME;
     static {
-        System.loadLibrary("dl_test");
-
-
+        System.loadLibrary(TAG);
     }
-    String TAG = "dl_test";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
