@@ -146,12 +146,12 @@ namespace dl
 
 extern "C"
 JNIEXPORT void JNICALL
-Java_com_dl_dl_1test_MainActivity_DispatchOnPause(JNIEnv* env, jobject thiz) {
+Java_com_dl_project_MainActivity_DispatchOnPause(JNIEnv* env, jobject thiz) {
 	dl::g_android->_bPause = true;
 }
 extern "C"
 JNIEXPORT void JNICALL
-Java_com_dl_dl_1test_MainActivity_DispatchOnResume(JNIEnv* env, jobject thiz) {
+Java_com_dl_project_MainActivity_DispatchOnResume(JNIEnv* env, jobject thiz) {
     dl::g_android->_bPause = false;
 }
 #endif

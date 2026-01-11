@@ -14,9 +14,9 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.dl_test">
+        android:theme="@style/Theme.dl">
         <activity
-            android:name=".MainActivity"
+            android:name="com.dl.project.MainActivity"
             android:configChanges="keyboardHidden|orientation"
             android:screenOrientation="portrait"
             android:exported="true">
@@ -27,7 +27,7 @@
 
             <meta-data
                 android:name="android.app.lib_name"
-                android:value="dl_test" />
+                android:value="@string/DL_PROJECT_NAME" />
         </activity>
     </application>
 

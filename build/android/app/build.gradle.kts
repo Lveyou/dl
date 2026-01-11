@@ -3,6 +3,9 @@ plugins {
     alias(libs.plugins.kotlin.android)
 }
 
+var DL_APPLICATION_ID = "com.dl.dl_chess"
+var DL_PROJECT_NAME = "dl_chess"
+
 android {
     signingConfigs {
         create("release") {
@@ -12,14 +15,14 @@ android {
             keyAlias = "dl"
         }
     }
-    namespace = "com.dl.dl_test"
+    namespace = DL_APPLICATION_ID
     compileSdk = 36
 
     android {
         ndkVersion = "29.0.14033849" // e.g.,  ndkVersion "21.3.6528147"
     }
     defaultConfig {
-        applicationId = "com.dl.dl_test"
+        applicationId = DL_APPLICATION_ID
         minSdk = 29
         targetSdk = 35
         versionCode = 1
@@ -34,7 +37,14 @@ android {
     }
 
     buildTypes {
+        debug{
+            buildConfigField("String", "DL_PROJECT_NAME", "\"${DL_PROJECT_NAME}\"")
+            resValue("string", "DL_PROJECT_NAME", DL_PROJECT_NAME)
+        }
         release {
+            buildConfigField("String", "DL_PROJECT_NAME", "\"${DL_PROJECT_NAME}\"")
+            resValue("string", "DL_PROJECT_NAME", DL_PROJECT_NAME)
+
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -52,6 +62,7 @@ android {
     }
     buildFeatures {
         prefab = true
+        buildConfig = true
     }
     externalNativeBuild {
         cmake {
@@ -61,7 +72,7 @@ android {
     }
     sourceSets {
         getByName("main"){
-            assets.srcDirs("../../../project/dl_test/res")
+            assets.srcDirs("../../../project/$DL_PROJECT_NAME/res")
         }
     }
 }

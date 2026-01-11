@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Theme.dl_test" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="Theme.dl" parent="Theme.AppCompat.Light.NoActionBar">
         <!-- 全屏、占满刘海屏 -->
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>

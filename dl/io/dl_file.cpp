@@ -1017,7 +1017,7 @@ std::string Android_JstringToString(JNIEnv *env, jstring j_str)
 
 extern "C"
 JNIEXPORT void JNICALL
-Java_com_dl_dl_1test_MainActivity_SetStoragePath(JNIEnv *env, jobject thiz,
+Java_com_dl_project_MainActivity_SetStoragePath(JNIEnv *env, jobject thiz,
                                                  jstring str_private,
                                                  jstring str_storage,
                                                  jstring str_public)
