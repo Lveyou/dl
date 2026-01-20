@@ -6,6 +6,12 @@ int main(int argc, char* argv[])
 {
 	Engine::Init();
 
+	while (true)
+	{
+		log_msg("{:x}", UidGenerator::CreateUid());
+	}
+	
+
 	log_info("程序名: {}", argv[0]);
 	log_info("参数总数: {}", argc - 1);
 	for (int i = 1; i < argc; i++) {

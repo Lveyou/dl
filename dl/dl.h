@@ -21,6 +21,8 @@
 #include <memory/dl_stream_output.h>
 #include <memory/dl_memory_reuse.h>
 
+#include <math/dl_guid.h>
+
 #include <system/dl_platform.h>
 #include <system/dl_time.h>
 #include <system/dl_engine.h>
