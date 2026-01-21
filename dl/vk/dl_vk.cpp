@@ -3579,7 +3579,7 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 					}
 
 					// 取整像素
-					if (true)
+					if (spr->_bRoundPixel)
 					{
 						Every::Round(pos);
 					}
@@ -3590,7 +3590,7 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 					v._pos[1] = (float)pos[1];
 					v._pos[2] = spr->_order;
 
-					if (spr->_blend)
+					if (spr->_blend == 1)
 					{// blend模式的 alpha需要作用到颜色上才能实现透明
 						v._color = spr->_col[i];
 						v._color[0] *= v._color[3];
@@ -3599,6 +3599,13 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 					}
 					else
 						v._color = spr->_col[i];
+					// 亮度
+					if (spr->_bright != 1.0f)
+					{// 可超过1.0
+						v._color[0] = v._color[0] * spr->_bright;
+						v._color[1] = v._color[1] * spr->_bright;
+						v._color[2] = v._color[2] * spr->_bright;
+					}
 					v._uv = spr->_uv[i];
 				}
 				j += 4;

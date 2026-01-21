@@ -259,7 +259,7 @@ void UISprite::_update_base()
 	if (_sprPanda->IsPickup())
 	{
 		_sprPandaEffect = g_factory->CloneSprite(_sprPanda);
-		_sprPandaEffect->SetBlend(Sprite::Blend::EFFECT);
+		_sprPandaEffect->SetBright(1.25f);
 		_sprPandaEffect->Render();
 	}
 }
