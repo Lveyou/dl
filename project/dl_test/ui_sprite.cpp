@@ -137,6 +137,18 @@ UISprite::UISprite()
 		_aniEffectAlpha->SetOrder(0.65f);
 		_aniEffectAlpha->SetColor(createColor(ColorDef::WHITE, 0.25f));
 		_aniEffectAlpha->GetCoor()->SetPosition({ 50 + 100 * 4, 177 });
+
+		_aniNormal = g_factory->CreateAnimation("ani.drink", "normal");
+		_aniNormal->CreateCoor();
+		_aniNormal->GetCoor()->SetParent(panel_menu->GetCoorRef());
+		_aniNormal->GetCoor()->SetPosition({ 165 + 100 * 0, 273 + 40 * 1 });
+		_aniNormal->SetPlayCountMax(0);
+		_aniNormal->Play(g_time->GetFrameTkc());
+		_aniNormal->SetOrder(0.75f);
+
+		_aniGray = g_factory->CloneAnimation(_aniNormal);
+		_aniGray->GetCoor()->SetPosition({ 165 + 100 * 1, 273 + 40 * 1 });
+		_aniGray->SetBlend(Sprite::Blend::GRAY);
 	}
 
 	//
@@ -244,6 +256,12 @@ void UISprite::_update_base()
 		_sprPanda->SetColor(_sprPanda->GetColor() + Color{ 0, 0, 0, -speed_alpha });
 	_sprPanda->Render();
 
+	if (_sprPanda->IsPickup())
+	{
+		_sprPandaEffect = g_factory->CloneSprite(_sprPanda);
+		_sprPandaEffect->SetBlend(Sprite::Blend::EFFECT);
+		_sprPandaEffect->Render();
+	}
 }
 
 void UISprite::_update_effect()
@@ -276,6 +294,8 @@ void UISprite::_update_effect()
 	_aniEffectUnder->Render();
 	_aniEffectColor->Render();
 	_aniEffectAlpha->Render();
+	_aniNormal->Render();
+	_aniGray->Render();
 
 	auto fn_render_text = [](gcAnimation ani) {
 		gcText txt = g_factory->RenderText();
@@ -288,6 +308,8 @@ void UISprite::_update_effect()
 	fn_render_text(_aniEffectUnder);
 	fn_render_text(_aniEffectColor);
 	fn_render_text(_aniEffectAlpha);
+	fn_render_text(_aniNormal);
+	fn_render_text(_aniGray);
 }
 
 void UISprite::_update_performance()

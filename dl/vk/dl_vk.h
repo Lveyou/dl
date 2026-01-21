@@ -257,9 +257,10 @@ public:
 
 
 		VkPipelineLayout _pipelineLayout;				//	管线布局
-		VkPipeline _graphicsPipeline;					//	图形管线
+		VkPipeline _graphicsPipeline;					//	图形管线（无半透明）
 		VkPipeline _graphicsPipelineTrans;				//	图形管线（alpha混合）
 		VkPipeline _graphicsPipelineEffect;				//	图形管线（特效混合）
+		VkPipeline _graphicsPipelineGray;				//	图形管线（灰度绘制）
 		VkDescriptorSetLayout _descriptorSetLayout;		//	描述符集合布局
 		std::vector<VkBuffer> _uniformBuffers;				// 统一缓冲
 		std::vector<VkDeviceMemory> _uniformBuffersMemory;	// 统一缓冲内存

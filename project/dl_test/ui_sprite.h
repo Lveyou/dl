@@ -17,6 +17,7 @@ private:
 
 	UI::Panel *_panelBase;
 	gcSprite _sprPanda;
+	gcSprite _sprPandaEffect;
 
 	UI::Panel* _panelEffect;
 	gcSprite _sprBoard;
@@ -25,6 +26,8 @@ private:
 	gcAnimation _aniEffectUnder;
 	gcAnimation _aniEffectColor;
 	gcAnimation _aniEffectAlpha;
+	gcAnimation _aniNormal;
+	gcAnimation _aniGray;
 
 	UI::Panel *_panelLink;
 

@@ -1104,6 +1104,8 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 				VkPipeline pipeline;
 				if (dc._blend == 1)
 					pipeline = _2d._graphicsPipelineEffect;
+				else if (dc._blend == 2)
+					pipeline = _2d._graphicsPipelineGray;
 				else
 					pipeline = is_trans ? _2d._graphicsPipelineTrans : _2d._graphicsPipeline;
 
@@ -2395,9 +2397,11 @@ void VK::_create_2d()
 	// 加载shader文件
 	Buffer vertShaderCode = File::GetBuffer("dl/shader/vert_2d.spv");
 	Buffer fragShaderCode = File::GetBuffer("dl/shader/frag_2d.spv");
+	Buffer fragShaderCodeGray = File::GetBuffer("dl/shader/frag_2d_gray.spv");
 	// 创建shader模块
 	VkShaderModule vertShaderModule = CreateShaderModule(vertShaderCode);
 	VkShaderModule fragShaderModule = CreateShaderModule(fragShaderCode);
+	VkShaderModule fragShaderModuleGray = CreateShaderModule(fragShaderCodeGray);
 
 	VkPipelineShaderStageCreateInfo vertShaderStageInfo{};
 	vertShaderStageInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
@@ -2411,7 +2415,14 @@ void VK::_create_2d()
 	fragShaderStageInfo.module = fragShaderModule;
 	fragShaderStageInfo.pName = "main";
 
+	VkPipelineShaderStageCreateInfo fragShaderStageInfoGray{};
+	fragShaderStageInfoGray.sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
+	fragShaderStageInfoGray.stage = VK_SHADER_STAGE_FRAGMENT_BIT;
+	fragShaderStageInfoGray.module = fragShaderModuleGray;
+	fragShaderStageInfoGray.pName = "main";
+
 	VkPipelineShaderStageCreateInfo shaderStages[] = { vertShaderStageInfo, fragShaderStageInfo };
+	VkPipelineShaderStageCreateInfo shaderStagesGray[] = { vertShaderStageInfo, fragShaderStageInfoGray };
 
 	// 顶点输入状态
 	auto bindingDescription = Vertex2D::getBindingDescription();
@@ -2556,7 +2567,7 @@ void VK::_create_2d()
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
 		&_2d._graphicsPipeline) != VK_SUCCESS)
 	{
-		log_damage0("2d图形管线创建失败0！");
+		log_damage0("2d图形管线创建失败！");
 		return;
 	}
 
@@ -2567,10 +2578,20 @@ void VK::_create_2d()
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
 		&_2d._graphicsPipelineTrans) != VK_SUCCESS)
 	{
-		log_damage0("2d图形管线创建失败1！");
+		log_damage0("2d图形管线创建失败！Trans");
 		return;
 	}
 
+	pipelineInfo.pStages = shaderStagesGray;	//引用shader
+
+	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
+		&_2d._graphicsPipelineGray) != VK_SUCCESS)
+	{
+		log_damage0("2d图形管线创建失败！Gray");
+		return;
+	}
+
+	pipelineInfo.pStages = shaderStages;	// 引用shader
 	colorBlendAttachment.srcColorBlendFactor = VK_BLEND_FACTOR_ONE_MINUS_DST_COLOR;
 	colorBlendAttachment.dstColorBlendFactor = VK_BLEND_FACTOR_ONE;
 	colorBlendAttachment.colorBlendOp = VK_BLEND_OP_ADD;
@@ -2581,17 +2602,22 @@ void VK::_create_2d()
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
 		&_2d._graphicsPipelineEffect) != VK_SUCCESS)
 	{
-		log_damage0("2d图形管线创建失败2！");
+		log_damage0("2d图形管线创建失败！Effect");
 		return;
 	}
 
 	// 资源释放
-	vkDestroyShaderModule(_device, fragShaderModule, nullptr);
 	vkDestroyShaderModule(_device, vertShaderModule, nullptr);
+	vkDestroyShaderModule(_device, fragShaderModule, nullptr);
+	vkDestroyShaderModule(_device, fragShaderModuleGray, nullptr);
 	vertShaderCode.clear();
 	vertShaderCode.shrink_to_fit();
 	fragShaderCode.clear();
 	fragShaderCode.shrink_to_fit();
+	fragShaderCodeGray.clear();
+	fragShaderCodeGray.shrink_to_fit();
+
+
 	// 3.纹理采样器
 	VkSamplerCreateInfo samplerInfo{};
 	samplerInfo.sType = VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO;
@@ -2737,6 +2763,7 @@ void VK::_delete_2d()
 	vkDestroyPipeline(_device, _2d._graphicsPipeline, nullptr);
 	vkDestroyPipeline(_device, _2d._graphicsPipelineTrans, nullptr);
 	vkDestroyPipeline(_device, _2d._graphicsPipelineEffect, nullptr);
+	vkDestroyPipeline(_device, _2d._graphicsPipelineGray, nullptr);
 	vkDestroyPipelineLayout(_device, _2d._pipelineLayout, nullptr);
 }
 

@@ -14,13 +14,18 @@ copy frag_bone.spv ..\res\dl\shader\
 del vert_bone.spv
 del frag_bone.spv
 
+::2d
 glslc.exe shader_2d.vert -o vert_2d.spv
 glslc.exe shader_2d.frag -o frag_2d.spv
+glslc.exe shader_2d_gray.frag -o frag_2d_gray.spv
 copy vert_2d.spv ..\res\dl\shader\
 copy frag_2d.spv ..\res\dl\shader\
+copy frag_2d_gray.spv ..\res\dl\shader\
 del vert_2d.spv
 del frag_2d.spv
+del frag_2d_gray.spv
 
+::gfx
 glslc.exe shader_gfx.vert -o vert_gfx.spv
 glslc.exe shader_gfx.frag -o frag_gfx.spv
 copy vert_gfx.spv ..\res\dl\shader\

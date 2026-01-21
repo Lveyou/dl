@@ -69,7 +69,8 @@ public:
 	enum class Blend
 	{
 		NORMAL,
-		EFFECT
+		EFFECT,
+		GRAY
 	};
 	/**
 	* @brief 绘制
