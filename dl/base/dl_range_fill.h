@@ -54,9 +54,9 @@ void Sequence(C& c, const T& a, const T& d = 1)
 * @brief 填充array
 */
 template<typename T, size_t N>
-constexpr std::array<T, N> Array(const T& v)
+constexpr Array<T, N> ArrayX(const T& v)
 {
-	std::array<T, N> ret;
+	Array<T, N> ret;
 	for (size_t i = 0; i < N; ++i)
 	{
 		ret[i] = v;
@@ -67,9 +67,9 @@ constexpr std::array<T, N> Array(const T& v)
 * @brief 填充array
 */
 template<std::size_t N, typename T>
-constexpr std::array<Size::value_type, N> Size(const T& v)
+constexpr Array<Size::value_type, N> Size(const T& v)
 {
-	return Array<Size::value_type, N>(v);
+	return ArrayX<Size::value_type, N>(v);
 }
 
 }

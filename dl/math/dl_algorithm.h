@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "base/dl_concept.h"
+#include "base/dl_array.h"
 
 namespace dl
 {
@@ -43,7 +44,7 @@ constexpr T is_saturate(const T& x)
 * @brief 向量叉乘
 */
 template<typename T>
-constexpr std::array<T, 3> cross(const std::array<T, 3>& a, const std::array<T, 3>& b)
+constexpr Array<T, 3> cross(const Array<T, 3>& a, const Array<T, 3>& b)
 {
 	return {
 		a[1] * b[2] - a[2] * b[1],
@@ -69,7 +70,7 @@ inline T cast_dynamic(void* p)
 * @brief 限制到大于某个值，如果修改了原值则返回true
 */
 template<typename T, size_t N>
-bool limit_bigger(std::array<T, N>& a, const std::array<T, N>& limit)
+bool limit_bigger(Array<T, N>& a, const Array<T, N>& limit)
 {
 	bool ret = false;
 	for (int i = 0; i != N; ++i)

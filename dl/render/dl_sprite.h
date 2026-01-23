@@ -29,12 +29,12 @@ constexpr float Z_DEFAULT_UI = Math::OffsetOrder(Z_DEFAULT);
 constexpr float Z_DEFAULT_PANEL = Math::OffsetOrder(Z_DEFAULT_UI);
 
 constexpr Float LENGTH_NORMAL = 32.0f;
-constexpr Position POS_ZERO = { 0 ,0 };
+constexpr Position POS_ZERO = { 0, 0 };
 constexpr Position POS_NORMAL = { LENGTH_NORMAL ,LENGTH_NORMAL };
 constexpr Quad QUAD_DEFAULT_SPRITE = createQuad(POS_ZERO, POS_NORMAL);
 constexpr Position SIZE_DEFAULT_SPRITE = { LENGTH_NORMAL, LENGTH_NORMAL };
 
-using UV = std::array<float, 2>;
+using UV = Array<float, 2>;
 //! 精灵id
 struct SpriteID
 {

@@ -84,6 +84,19 @@ std::string to_string(T v)
 * @brief array通用to_string
 */
 template<typename T, size_t N>
+std::string to_string(const Array<T, N>& arr, std::string_view delimiter = ", ")
+{
+	static_assert(N != 0);
+	std::string ret;
+	for (size_t i = 0; i < N - 1; ++i)
+	{
+		ret += dl::to_string(arr[i]);
+		ret += delimiter;
+	}
+	ret += dl::to_string(arr[N - 1]);
+	return ret;
+}
+template<typename T, size_t N>
 std::string to_string(const std::array<T, N>& arr, std::string_view delimiter = ", ")
 {
 	static_assert(N != 0);
@@ -213,7 +226,7 @@ inline bool getInt(std::string_view str, int& ret)
 * @brief 字符串 -> Point
 */
 template<std::size_t N>
-std::array<int, N> toPoint(std::string_view str, char d = ',')
+Array<int, N> toPoint(std::string_view str, char d = ',')
 {
 	std::vector<std::string_view> vec;
 	split(str, d, vec);
@@ -233,7 +246,7 @@ std::array<int, N> toPoint(std::string_view str, char d = ',')
 * @brief 字符串 -> Position
 */
 template<std::size_t N>
-std::array<Float, N> toPosition(std::string_view str, char d = ',')
+Array<Float, N> toPosition(std::string_view str, char d = ',')
 {
 	std::vector<std::string_view> vec;
 	split(str, d, vec);
@@ -881,10 +894,10 @@ std::vector<std::string> ParseCommand(std::string_view cmd);
 * @note 例如：a,  bcde,  cd
 */
 template<size_t W, size_t H>
-std::array<std::string, H> FormatString2(const Array2<std::string, W, H>& arr)
+Array<std::string, H> FormatString2(const Array2<std::string, W, H>& arr)
 {
 	//每一列得到一个最大宽度
-	std::array<size_t, W> mul_col{};
+	Array<size_t, W> mul_col{};
 	for (size_t j = 0; j < H; ++j)
 	{
 		for (size_t i = 0; i < W; ++i)
@@ -894,7 +907,7 @@ std::array<std::string, H> FormatString2(const Array2<std::string, W, H>& arr)
 		}
 	}
 	//合并每行
-	std::array<std::string, H> ret;
+	Array<std::string, H> ret;
 	for (size_t i = 0; i < W; ++i)
 	{
 		std::string fmt = std::string("{:<") + std::to_string(mul_col[i] + 1) + "}";
@@ -950,7 +963,7 @@ inline std::string to_string(const Vector2<std::string>& vec2)
 //* @note 
 //*/
 //template<typename T, size_t N, typename CharT>
-//struct std::formatter<std::array<T, N>, CharT> : std::formatter<std::string, CharT>
+//struct std::formatter<Array<T, N>, CharT> : std::formatter<std::string, CharT>
 //{
 //	template <typename FormatParseContext>
 //	auto parse(FormatParseContext& pc)

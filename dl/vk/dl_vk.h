@@ -188,7 +188,7 @@ public:
 		}
 	};
 
-	using Viewport = std::array<float, 4>;
+	using Viewport = Array<float, 4>;
 	// 2dDrawCall 按 以下优先级排序拆分（每一项都不同产生拆分，所以跨Canvas必然产生拆分）
 	// 1.半透明最后（放入单独的list处理）
 	// 2.Canvas（顶点 + 纹理）

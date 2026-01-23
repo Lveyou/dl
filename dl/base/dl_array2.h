@@ -27,29 +27,29 @@ public:
 	*/
 	T* operator[](std::size_t j)
 	{
-		assert(j < _ptrLine.size());
-		return _ptrLine[j];
+		assert(j < H);
+		return &_data[j * W];
 	}
 	/**
 	* @brief 返回第j行
 	*/
 	const T* operator[](std::size_t j) const
 	{
-		assert(j < _ptrLine.size());
-		return _ptrLine[j];
+		assert(j < H);
+		return &_data[j * W];
 	}
 
 	const T& Get(size_t j, size_t i) const
 	{
 		assert(j < H);
 		assert(i < W);
-		return _ptrLine[j][i];
+		return _data[j * W + i];
 	}
 	T& GetRef(size_t j, size_t i)
 	{
 		assert(j < H);
 		assert(i < W);
-		return _ptrLine[j][i];
+		return _data[j * W + i];
 	}
 
 	/**
@@ -99,15 +99,8 @@ public:
 	{
 		return _data.end();
 	}
-
-	Array2()
-	{
-		for (size_t j = 0; j < H; ++j)
-			_ptrLine[j] = &_data[j * W];
-	}
 private:
     std::array<T, W * H> _data;
-    std::array<T*, H> _ptrLine;
 };
 
 

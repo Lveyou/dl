@@ -33,11 +33,12 @@ void Test()
 		5, 6, 7, 8
 		});
 	Matrix mat4 = mat2 * mat3;
-	decltype(mat4) mat5({
+
+	decltype(mat4) mat5{
 		11,	14,	17,	20,
 		23,	30,	37,	44,
 		35,	46,	57,	68
-		});
+		};
 	assert(mat4 == mat5);
 
 	mat0.Dump();

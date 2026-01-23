@@ -186,6 +186,15 @@ public:
 		std::string_view name,
 		std::size_t index = 0);
 	/**
+	* @brief 创建一个精灵，随机选中下标
+	* @param[in] name 名字，例如“ui.btn0”
+	*/
+	gcSprite CreateSpriteRandom(std::string_view name)
+	{
+		// TODO
+		return CreateSprite(name, Random::SizeT(0, GetSpriteSheetNum(name) - 1));
+	}
+	/**
 	* @brief 注册一个精灵（动态）
 	* @param[in] name 命名
 	* @param[in] img 图像

@@ -30,7 +30,7 @@ template<typename T, typename Index = unsigned>
 class Vector2
 {
 public:
-	using Size = std::array<Index, 2>;
+	using Size = Array<Index, 2>;
 	using PointU = Size;
 	/**
 	* @brief 空构造

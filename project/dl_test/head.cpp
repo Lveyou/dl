@@ -55,6 +55,26 @@ int Main()
 {
 	g_log->SetLogFile("log/");
 	Engine::Init();
+
+
+	Position p0;
+	Position p1{};
+
+	log_info("{}", to_string(p0));
+	log_info("{}", to_string(p1));
+	p0.x = 100;
+	p0.y = 200;
+	log_info("{}", to_string(p0));
+
+	Size s0;
+	s0.w = 800;
+	s0.h = 600;
+	log_info("{}", to_string(s0));
+
+	Quad q0{};
+	q0.w = { 1, 2 };
+	log_info("{}", to_string(q0));
+
 	{
 
 		FileIni ini;

@@ -31,8 +31,8 @@ template<typename T, std::size_t M, std::size_t N>
 class Matrix
 {
 public:
-	using Row = std::array<T, N>;//一行的长度为N列
-	using Col = std::array<T, M>;//一列的长度为M行
+	using Row = Array<T, N>;//一行的长度为N列
+	using Col = Array<T, M>;//一列的长度为M行
 	static constexpr size_t MN = M * N;
 	Matrix() {}
 
@@ -45,7 +45,20 @@ public:
 	*		5, 6
 	*	});
 	*/
-	Matrix(const std::array<Row, M>& mul_fow)
+	Matrix(std::initializer_list<T> data)
+	{
+		size_t k = 0;
+		for (auto iter : data)
+		{
+			size_t j = k / M;
+			size_t i = k % M;
+			_col[j][i] = iter;
+			++k;
+			if (k >= MN)
+				return;
+		}
+	}
+	/*Matrix(const Array<Row, M>& mul_fow)
 	{
 		for (size_t j = 0; j < N; ++j)
 		{
@@ -54,7 +67,8 @@ public:
 				_col[j][i] = mul_fow[i][j];
 			}
 		}
-	}
+	}*/
+
 	/**
 	* @brief 传入地址构造，注意矩阵存储方式
 	*/
@@ -112,7 +126,7 @@ public:
 		static_assert(M == N);
 		for (size_t i = 0; i < M; ++i)
 		{//计算一行后再覆盖（避免提前覆盖旧值）
-			std::array<T, N> row{};
+			Array<T, N> row{};
 			for (size_t j = 0; j < N; ++j)
 			{
 				for (size_t k = 0; k < N; ++k)
@@ -200,7 +214,7 @@ public:
 			}
 		}
 		//合并为M行
-		std::array<std::string, M> str_fow = String::FormatString2(str_wh);
+		Array<std::string, M> str_fow = String::FormatString2(str_wh);
 		for (size_t i = 0; i < M; ++i)
 			log(str_fow[i]);
 
@@ -269,9 +283,9 @@ Matrix<T, M, N> operator*(const Matrix<T, M, P>& a, const Matrix<T, P, N>& b)
 * @note 返回的还是列向量
 */
 template<typename T, size_t M, size_t N>
-std::array<T, M> operator*(const Matrix<T, M, N>& a, const std::array<T, N>& v)
+Array<T, M> operator*(const Matrix<T, M, N>& a, const Array<T, N>& v)
 {
-	std::array<T, M> ret{};
+	Array<T, M> ret{};
 	for (size_t i = 0; i < M; ++i)
 	{
 		for (size_t j = 0; j < N; ++j)

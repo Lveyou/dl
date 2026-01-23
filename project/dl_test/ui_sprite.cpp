@@ -387,12 +387,12 @@ void UISprite::_init_tile_map()
 	_coorTileMap->SetPosition(toPosition(g_system->GetWindowSize() / 2u));
 
 	_tileMap.Resize({ 10, 10 });
-	for (size_t j = 0; j < _tileMap.GetHeight(); ++j)
+	for (unsigned j = 0; j < _tileMap.GetHeight(); ++j)
 	{
-		for (size_t i = 0; i < _tileMap.GetWidth(); ++i)
+		for (unsigned i = 0; i < _tileMap.GetWidth(); ++i)
 		{
 			MapNode& node = _tileMap.GetRef(j, i);
-			node._spr = g_factory->CreateSprite("tile.0");
+			node._spr = g_factory->CreateSpriteRandom("tile.all");
 			node._spr->SetQuad(node._spr->GetQuad() + toPosition(i, j) * SIZE_MAP_NODE);
 			node._spr->SetCoor(_coorTileMap);
 		}

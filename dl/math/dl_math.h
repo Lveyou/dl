@@ -39,7 +39,7 @@ namespace dl::Numeric
 {
 	//! 返回的是最小正数（假设有符号）
 	template<typename T, size_t N>
-	void Min(std::array<T, N>& container)
+	void Min(Array<T, N>& container)
 	{
 		for (size_t i = 0; i < N; ++i)
 		{
@@ -47,7 +47,7 @@ namespace dl::Numeric
 		}
 	}
 	template<typename T, size_t N>
-	void Max(std::array<T, N>& container)
+	void Max(Array<T, N>& container)
 	{
 		for (size_t i = 0; i < N; ++i)
 		{
@@ -202,7 +202,7 @@ inline float RSqrt(float x)
 * @brief 向量单位化，精度低速度快
 */
 template<size_t N>
-void NormalizeFast(std::array<float, N>& v)
+void NormalizeFast(Array<float, N>& v)
 {
 	float length = 0;
 	for (size_t i = 0; i < N; ++i)
@@ -223,19 +223,19 @@ void NormalizeFast(std::array<float, N>& v)
 * @note	有符号版本
 */
 template <IsSigned T>
-T DistancePow2(const std::array<T, 2>& a)
+T DistancePow2(const Array<T, 2>& a)
 {
 	return a[0] * a[0] + a[1] * a[1];
 }
 
 template <IsSigned T>
-T DistancePow2(const std::array<T, 3>& a)
+T DistancePow2(const Array<T, 3>& a)
 {
 	return a[0] * a[0] + a[1] * a[1] + a[2] * a[2];
 }
 
 template <IsSigned T>
-T DistancePow2(const std::array<T, 4>& a)
+T DistancePow2(const Array<T, 4>& a)
 {
 	return a[0] * a[0] + a[1] * a[1] + a[2] * a[2] + a[3] * a[3];
 }
@@ -245,7 +245,7 @@ T DistancePow2(const std::array<T, 4>& a)
 * @note	有符号版本
 */
 template <IsSigned T>
-T DistancePow2(const std::array<T, 2>& a, const std::array<T, 2>& b)
+T DistancePow2(const Array<T, 2>& a, const Array<T, 2>& b)
 {
 	return DistancePow2(b - a);
 }
@@ -266,7 +266,7 @@ T0 AddU(T0 a, T1 b)
 * @brief 无符号 加 有符号，负数转为0
 */
 template <IsUnsigned T0, IsSigned T1, size_t N>
-void AddU(std::array<T0, N>& a, const std::array<T1, N>& b)
+void AddU(Array<T0, N>& a, const Array<T1, N>& b)
 {
 	for (size_t i = 0; i < N; ++i)
 		a[i] = AddU(a[i], b[i]);
@@ -274,9 +274,9 @@ void AddU(std::array<T0, N>& a, const std::array<T1, N>& b)
 
 template <IsUnsigned T0, IsSigned T1, size_t N>
 [[nodiscard]]
-std::array<T0, N> AddU(const std::array<T0, N>& a, const std::array<T1, N>& b)
+Array<T0, N> AddU(const Array<T0, N>& a, const Array<T1, N>& b)
 {
-	std::array<T0, N> ret = a;
+	Array<T0, N> ret = a;
 	for (size_t i = 0; i < N; ++i)
 		AddU(ret, b[i]);
 	return ret;
@@ -299,7 +299,7 @@ bool AddUCheck(T0 a, T1 b, T0& ret)
 * @brief 无符号 加 有符号，检查负数
 */
 template <IsUnsigned T0, IsSigned T1, size_t N>
-bool AddUCheck(const std::array<T0, N>& a, const std::array<T1, N>& b, const std::array<T0, N>& ret)
+bool AddUCheck(const Array<T0, N>& a, const Array<T1, N>& b, const Array<T0, N>& ret)
 {
 	for (size_t i = 0; i < N; ++i)
 	{
@@ -331,9 +331,9 @@ T0 SubU(T0 a, T1 b)
 * @brief 无符号类型相减，负数转为0
 */
 template <IsUnsigned T, size_t N>
-std::array<T, N> SubU(const std::array<T, N>& a, const std::array<T, N>& b)
+Array<T, N> SubU(const Array<T, N>& a, const Array<T, N>& b)
 {
-	std::array<T, N> ret;
+	Array<T, N> ret;
 	for (size_t i = 0; i < N; ++i)
 		ret[i] = SubU(a[i], b[i]);
 	return ret;
@@ -342,9 +342,9 @@ std::array<T, N> SubU(const std::array<T, N>& a, const std::array<T, N>& b)
 * @brief 无符号减有符号，负数转为0
 */
 template <IsUnsigned T0, IsSigned T1, size_t N>
-std::array<T0, N> SubU(const std::array<T0, N>& a, const std::array<T1, N>& b)
+Array<T0, N> SubU(const Array<T0, N>& a, const Array<T1, N>& b)
 {
-	std::array<T0, N> ret;
+	Array<T0, N> ret;
 	for (size_t i = 0; i < N; ++i)
 		ret[i] = SubU(a[i], b[i]);
 	return ret;
@@ -367,14 +367,14 @@ T DisU(T a, T b)
 * @note	无符号版本
 */
 template <IsUnsigned T>
-T DistancePow2U(const std::array<T, 2>& a, const std::array<T, 2>& b)
+T DistancePow2U(const Array<T, 2>& a, const Array<T, 2>& b)
 {
 	unsigned dx = DisU(a[0], b[0]);
 	unsigned dy = DisU(a[1], b[1]);
 	return dx * dx + dy * dy;
 }
 template <IsUnsigned T>
-T DistanceU(const std::array<T, 2>& a, const std::array<T, 2>& b)
+T DistanceU(const Array<T, 2>& a, const Array<T, 2>& b)
 {
 	return static_cast<T>(std::sqrt(DistancePow2U(a, b)));
 }
@@ -382,7 +382,7 @@ T DistanceU(const std::array<T, 2>& a, const std::array<T, 2>& b)
 * @brief 向量单位化
 */
 template <IsSigned T, size_t N>
-void Normalize(std::array<T, N>& v)
+void Normalize(Array<T, N>& v)
 {
 	T length = DistancePow2(v);
 	length = sqrt(length);
@@ -392,9 +392,9 @@ void Normalize(std::array<T, N>& v)
 
 template <IsSigned T, size_t N>
 [[nodiscard]]
-std::array<T, N> Normalize(const std::array<T, N>& v)
+Array<T, N> Normalize(const Array<T, N>& v)
 {
-	std::array<T, N> ret = v;
+	Array<T, N> ret = v;
 	Normalize(ret);
 	return ret;
 }
@@ -605,7 +605,7 @@ constexpr Position3 CrossProduct(const Position3& a, const Position3& b)
 * @brief 点乘
 */
 template<typename T, size_t N>
-constexpr T DotProduct(const std::array<T, N>& a, const std::array<T, N>& b)
+constexpr T DotProduct(const Array<T, N>& a, const Array<T, N>& b)
 {
 	T ret = 0;
 	for (size_t i = 0; i < N; ++i)
@@ -717,7 +717,7 @@ void MergePathDirect(std::list<Point>& list_pos, F func_pass)
 * @note 空矩形也是有效的
 */
 template<typename T>
-constexpr bool IsRectValid(const std::array<T, 4>& rect)
+constexpr bool IsRectValid(const Array<T, 4>& rect)
 {
 	return rect[0] <= rect[2]
 		&& rect[1] <= rect[3];
@@ -727,7 +727,7 @@ constexpr bool IsRectValid(const std::array<T, 4>& rect)
 * @param[in] rect 矩形
 */
 template<typename T>
-constexpr bool IsRectEmpty(const std::array<T, 4>& rect)
+constexpr bool IsRectEmpty(const Array<T, 4>& rect)
 {
 	return rect[0] == rect[2]
 		&& rect[1] == rect[3];
@@ -738,7 +738,7 @@ constexpr bool IsRectEmpty(const std::array<T, 4>& rect)
 * @param[in] rect 矩形
 */
 template<typename T>
-constexpr bool IsRectInSize(const std::array<T, 4>& rect, const Size& size)
+constexpr bool IsRectInSize(const Array<T, 4>& rect, const Size& size)
 {
 	if (!IsRectValid(rect))
 		return false;

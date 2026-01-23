@@ -14,6 +14,7 @@
 #include <json.hpp>
 
 #include "io/dl_log.h"
+#include "base/dl_array.h"
 #include "memory/dl_buffer.h"
 
 using json = nlohmann::json;
@@ -112,3 +113,24 @@ inline std::string Dump(BufferView buf)
 
 }
 
+namespace dl
+{
+	template<typename T, size_t N>
+	void from_json(const json& j, Array<T, N>& arr)
+	{
+		for (size_t i = 0; i < N; ++i)
+		{
+			arr[i] = j.at(i).get<T>();
+		}
+	}
+
+	template<typename T, size_t N>
+	void to_json(json& j, const Array<T, N>& arr)
+	{
+		j = json::array();
+		for (size_t i = 0; i < N; ++i)
+		{
+			j.push_back(arr[i]);
+		}
+	}
+}
