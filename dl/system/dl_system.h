@@ -42,11 +42,13 @@ struct ParamWindow
 	std::string _strTitle;
 	Size _size;
 	FullScreenMode _fullScreenMode; //0.窗口 1.全屏 2.全屏窗口
+	bool _bHideTitle;
 
 	ParamWindow() :
 		_strTitle{ "C++ drawing library" },
 		_size{ 800,600 },
-		_fullScreenMode{ FullScreenMode::WINDOW }
+		_fullScreenMode{ FullScreenMode::WINDOW },
+		_bHideTitle{ false }
 	{}
 };
 

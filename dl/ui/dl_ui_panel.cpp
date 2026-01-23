@@ -369,6 +369,16 @@ void Panel::_refresh_order()
 	}
 }
 
+dl::UI::Button* Panel::ExGetButton(size_t n /*= 0*/, bool show_log /*= true*/)
+{
+	auto* btn = GetElement<UI::Button>(n);
+	if (btn)
+		return btn;
+	if (show_log)
+		log_warn("获取第{}个 Button失败！", n);
+	return nullptr;
+}
+
 dl::UI::ButtonSprite* Panel::ExGetButtonSprite(size_t n, bool show_log)
 {
 	auto* btn = GetElement<UI::Button>(n);

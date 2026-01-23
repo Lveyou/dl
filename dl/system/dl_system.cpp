@@ -544,6 +544,8 @@ bool System::_start_init(const ParamWindow& param)
 	GLFWmonitor* monitor = glfwGetPrimaryMonitor();
 	const GLFWvidmode* mode = glfwGetVideoMode(monitor);
 
+	if (param._bHideTitle)
+		glfwWindowHint(GLFW_DECORATED, GLFW_FALSE);
 	_fullScreenMode = param._fullScreenMode;
 	_desktopSize = toSize(mode->width, mode->width);
 	switch (_fullScreenMode)

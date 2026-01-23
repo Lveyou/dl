@@ -393,6 +393,7 @@ void UISprite::_init_tile_map()
 		{
 			MapNode& node = _tileMap.GetRef(j, i);
 			node._spr = g_factory->CreateSpriteRandom("tile.all");
+			node._spr->SetSampler(Sprite::Sampler::PIXEL);
 			node._spr->SetQuad(node._spr->GetQuad() + toPosition(i, j) * SIZE_MAP_NODE);
 			node._spr->SetCoor(_coorTileMap);
 		}

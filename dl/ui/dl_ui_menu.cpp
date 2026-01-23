@@ -33,11 +33,72 @@ namespace dl::UI
 			p->SetAutoRun(true);
 			p->SetName("menu_btn");
 			_panel->AddPanel(p);
+
+			_make_child_list(top._allNode, p, "");
 		}
 		SetMenuButtonOffset(_offsetMenu);
 		SetMenuBackgroundOffset(_offsetBg);
 		SetMenuBackgroundSize(_sizeBg);
 		_panel->RefreshOrder();
+	}
+
+	void Menu::_make_child_list(const std::vector<MenuNode>& vec,
+		Panel* parent, const std::string& name_perfix)
+	{
+		Panel* p_list = g_ui->CreatePanel(parent);
+		p_list->SetPosPixel(_bgCombox->GetOffset());
+		Locator loc = _locButton;
+		size_t i = 0;
+		for (const MenuNode& node : vec)
+		{
+			switch (node._type)
+			{
+			case MenuNodeType::NORMAL:
+			{
+				Panel* p = _panelBtn->Clone();
+				p->ExSetString(node._str);
+				p->SetAutoRun(true);
+				p->SetName("btn");
+				p->SetPosPixel(loc.Get(i));
+				p_list->AddPanel(p);
+				_tp._allButton.push_back(p);
+			}
+			break;
+			case MenuNodeType::SWITCH:
+			{
+				Panel* p = _panelBtn->Clone();
+				p->ExSetString(node._str);
+				p->SetAutoRun(true);
+				p->SetName("btn");
+				p->SetPosPixel(loc.Get(i));
+				p_list->AddPanel(p);
+			}
+			break;
+			case MenuNodeType::DIR:
+			{
+				Panel* p = _panelBtn->Clone();
+				p->ExSetString(node._str);
+				p->SetAutoRun(true);
+				p->SetName("btn");
+				p->SetPosPixel(loc.Get(i));
+				p_list->AddPanel(p);
+				_make_child_list(node._allNode, p);
+			}
+			break;
+			case MenuNodeType::GROUP:
+			{
+				Panel* p = _panelBtn->Clone();
+				p->ExSetString("-------------------------");
+				p->SetAutoRun(true);
+				p->SetName("group_btn");
+				p->SetPosPixel(loc.Get(i));
+				p_list->AddPanel(p);
+				_make_child_list(node._allNode, p);
+			}
+			break;
+			}
+			++i;
+		}
 	}
 
 	void Menu::SetOrder(float order)
@@ -111,13 +172,25 @@ namespace dl::UI
 
 	void Menu::Render()
 	{
-		if(_tp._bRenderCombox)
+		if (_tp._bRenderCombox)
+		{
 			_bgCombox->Render();
+		}
 	}
 
 	void Menu::RenderDebug()
 	{
 		_bgCombox->RenderDebug();
+	}
+
+	std::string Menu::GetClick()
+	{
+		for (auto& iter : _tp._allButton)
+		{
+			if (iter->GetClickIndex() != -1)
+				return iter->GetName();
+		}
+		return {};
 	}
 
 }
