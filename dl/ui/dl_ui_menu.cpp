@@ -51,49 +51,34 @@ namespace dl::UI
 		size_t i = 0;
 		for (const MenuNode& node : vec)
 		{
+			std::string name = fmt::format("{}.{}", name_perfix, node._str);
+			Panel* p = _panelBtn->Clone();
+			p->ExSetString(node._str);
+			p->SetAutoRun(true);
+			p->SetName(name);
+			p->SetPosPixel(loc.Get(i));
+			p_list->AddPanel(p);
+
 			switch (node._type)
 			{
 			case MenuNodeType::NORMAL:
 			{
-				Panel* p = _panelBtn->Clone();
-				p->ExSetString(node._str);
-				p->SetAutoRun(true);
-				p->SetName("btn");
-				p->SetPosPixel(loc.Get(i));
-				p_list->AddPanel(p);
 				_tp._allButton.push_back(p);
 			}
 			break;
 			case MenuNodeType::SWITCH:
 			{
-				Panel* p = _panelBtn->Clone();
-				p->ExSetString(node._str);
-				p->SetAutoRun(true);
-				p->SetName("btn");
-				p->SetPosPixel(loc.Get(i));
-				p_list->AddPanel(p);
 			}
 			break;
 			case MenuNodeType::DIR:
 			{
-				Panel* p = _panelBtn->Clone();
-				p->ExSetString(node._str);
-				p->SetAutoRun(true);
-				p->SetName("btn");
-				p->SetPosPixel(loc.Get(i));
-				p_list->AddPanel(p);
-				_make_child_list(node._allNode, p);
+				_make_child_list(node._allNode, p, name_perfix);
 			}
 			break;
 			case MenuNodeType::GROUP:
 			{
-				Panel* p = _panelBtn->Clone();
 				p->ExSetString("-------------------------");
-				p->SetAutoRun(true);
-				p->SetName("group_btn");
-				p->SetPosPixel(loc.Get(i));
-				p_list->AddPanel(p);
-				_make_child_list(node._allNode, p);
+				_make_child_list(node._allNode, p, name_perfix);
 			}
 			break;
 			}
