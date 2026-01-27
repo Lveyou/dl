@@ -9,6 +9,17 @@
 #include <LuaBridge/Array.h>
 #include <LuaBridge/Vector.h>
 
+
+// 枚举类绑定
+
+template <>
+struct luabridge::Stack<dl::File::CopyMode> : luabridge::Enum<dl::File::CopyMode,
+	dl::File::CopyMode::NONE,
+	dl::File::CopyMode::OVERRIDE,
+	dl::File::CopyMode::SKIP>
+{
+};
+
 namespace dl
 {
 	void lua_log(std::string_view str)
@@ -19,8 +30,13 @@ namespace dl
 
 	void lua_register_base(lua_State* L)
 	{
-		luabridge::getGlobalNamespace(L).
-			addFunction("log", lua_log);
+		luabridge::getGlobalNamespace(L)
+			.addFunction("log", lua_log);
+
+		luabridge::getGlobalNamespace(L)
+			.beginNamespace("String")
+			.addFunction("ErasePath", &String::ErasePath)
+			.endNamespace();
 	}
 
 	void lua_register_system(lua_State* L)
@@ -44,10 +60,25 @@ namespace dl
 	void lua_register_file(lua_State* L)
 	{
 		using namespace File::Lua;
+
+
+		luabridge::getGlobalNamespace(L)
+			.beginNamespace("g_file")
+			.beginNamespace("CopyMode")
+			.addVariable("NONE", File::CopyMode::NONE)
+			.addVariable("OVERRIDE", File::CopyMode::OVERRIDE)
+			.addVariable("SKIP",File::CopyMode::SKIP)
+			.endNamespace()
+			.endNamespace();
+
 		luabridge::getGlobalNamespace(L)
 			.beginNamespace("g_file")
 			.addFunction("GetPathFileAll", &lua_GetPathFileAll_3, &lua_GetPathFileAll_2, &lua_GetPathFileAll_1)
+			.addFunction("GetAbsolute", &File::GetAbsolute)
+			.addFunction("GetRelative", &File::GetRelative)
+			.addFunction("CreateFolder", &File::CreateFolder)
 			.addFunction("Rename", &File::Rename)
+			.addFunction("Copy", &File::Copy)
 			.addFunction("GetFilePath", &File::GetFilePath)
 			.addFunction("GetFileName", &File::GetFileName)
 			.endNamespace();

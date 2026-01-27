@@ -732,6 +732,15 @@ inline std::string GetFileStem(std::string_view path_name)
 		name.pop_back();
 	return name;
 }
+/**
+* @brief 移除路径（第一个子串）
+*/
+inline std::string ErasePath(std::string_view path_name, std::string_view path)
+{
+	std::string ret;
+	Erase::HeadSub(ret, std::string{ path });
+	return ret;
+}
 
 /**
 * @brief 相对路径返回真
