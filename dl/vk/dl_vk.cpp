@@ -1094,10 +1094,28 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	_curPushConstant = 1;
 	//--------------------------------2d---------------------------------------
 	// 单个dc
-	auto fn_render_dc = [&](const std::vector<DrawCall>& list_dc)
+	VkPipeline pipeline_last = 0;
+	_2d._renderInfo._numSwitchPso = 0;
+	auto fn_render_dc = [&](const std::vector<DrawCall>& list_dc, bool is_trans)
 		{
 			for (const DrawCall& dc : list_dc)
 			{
+				// 切换管线
+				VkPipeline pipeline;
+				if (dc._blend == 1)
+					pipeline = _2d._graphicsPipelineEffect;
+				else if (dc._blend == 2)
+					pipeline = _2d._graphicsPipelineGray;
+				else
+					pipeline = is_trans ? _2d._graphicsPipelineTrans : _2d._graphicsPipeline;
+
+				if (pipeline != pipeline_last)
+				{
+					vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
+					pipeline_last = pipeline;
+					++_2d._renderInfo._numSwitchPso;
+				}
+				
 				// 设置视口
 				if (dc._viewport)
 				{
@@ -1152,10 +1170,10 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	if (!list_dc.empty())
 	{
 		// 绑定管线
-		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _2d._graphicsPipeline);
+		//vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _2d._graphicsPipeline);
 		// 绑定索引缓冲
 		vkCmdBindIndexBuffer(command_buffer, _2d._indexBuffer, 0, VK_INDEX_TYPE_UINT32);
-		fn_render_dc(list_dc);
+		fn_render_dc(list_dc, false);
 	}
 	//--------------------gfx 不透明----------------
 	// 设置视口
@@ -1186,13 +1204,13 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	if (!list_dc_translucent.empty())
 	{
 		// 绑定管线
-		vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _2d._graphicsPipelineTrans);
+		//vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _2d._graphicsPipelineTrans);
 		if (list_dc.empty())
 		{// 前面没绑，这里绑一次
 			// 绑定索引缓冲
 			vkCmdBindIndexBuffer(command_buffer, _2d._indexBuffer, 0, VK_INDEX_TYPE_UINT32);
 		}
-		fn_render_dc(list_dc_translucent);
+		fn_render_dc(list_dc_translucent, true);
 	}
 
 	//--------------------gfx 透明----------------
@@ -2344,15 +2362,15 @@ void VK::RenderModel(VkCommandBuffer command_buffer, Model* model)
 void VK::_create_2d()
 {
 	//------------------------------2d--------------------------------
-	//0.描述符布局
-	//ubo
+	// 0.描述符布局
+	// ubo
 	VkDescriptorSetLayoutBinding uboLayoutBinding{};
 	uboLayoutBinding.binding = 0;
 	uboLayoutBinding.descriptorType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
 	uboLayoutBinding.descriptorCount = 1;
 	uboLayoutBinding.stageFlags = VK_SHADER_STAGE_VERTEX_BIT;
 	uboLayoutBinding.pImmutableSamplers = nullptr; // Optional
-	//贴图
+	// 贴图
 	VkDescriptorSetLayoutBinding texLayoutBinding0{};
 	texLayoutBinding0.binding = 1;
 	texLayoutBinding0.descriptorCount = 1;
@@ -2375,13 +2393,15 @@ void VK::_create_2d()
 		log_damage0("创建描述符集合失败！");
 		return;
 	}
-	//1.管线
-	//加载shader文件
+	// 1.管线
+	// 加载shader文件
 	Buffer vertShaderCode = File::GetBuffer("dl/shader/vert_2d.spv");
 	Buffer fragShaderCode = File::GetBuffer("dl/shader/frag_2d.spv");
-	//创建shader模块
+	Buffer fragShaderCodeGray = File::GetBuffer("dl/shader/frag_2d_gray.spv");
+	// 创建shader模块
 	VkShaderModule vertShaderModule = CreateShaderModule(vertShaderCode);
 	VkShaderModule fragShaderModule = CreateShaderModule(fragShaderCode);
+	VkShaderModule fragShaderModuleGray = CreateShaderModule(fragShaderCodeGray);
 
 	VkPipelineShaderStageCreateInfo vertShaderStageInfo{};
 	vertShaderStageInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
@@ -2395,9 +2415,16 @@ void VK::_create_2d()
 	fragShaderStageInfo.module = fragShaderModule;
 	fragShaderStageInfo.pName = "main";
 
-	VkPipelineShaderStageCreateInfo shaderStages[] = { vertShaderStageInfo, fragShaderStageInfo };
+	VkPipelineShaderStageCreateInfo fragShaderStageInfoGray{};
+	fragShaderStageInfoGray.sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
+	fragShaderStageInfoGray.stage = VK_SHADER_STAGE_FRAGMENT_BIT;
+	fragShaderStageInfoGray.module = fragShaderModuleGray;
+	fragShaderStageInfoGray.pName = "main";
 
-	//顶点输入状态
+	VkPipelineShaderStageCreateInfo shaderStages[] = { vertShaderStageInfo, fragShaderStageInfo };
+	VkPipelineShaderStageCreateInfo shaderStagesGray[] = { vertShaderStageInfo, fragShaderStageInfoGray };
+
+	// 顶点输入状态
 	auto bindingDescription = Vertex2D::getBindingDescription();
 	auto attributeDescriptions = Vertex2D::getAttributeDescriptions();
 
@@ -2408,14 +2435,14 @@ void VK::_create_2d()
 	vertexInputInfo.vertexAttributeDescriptionCount = (uint32_t)attributeDescriptions.size();
 	vertexInputInfo.pVertexAttributeDescriptions = attributeDescriptions.data(); // Optional
 
-	//顶点装配状态
+	// 顶点装配状态
 	VkPipelineInputAssemblyStateCreateInfo inputAssembly{};
 	inputAssembly.sType = VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO;
 	inputAssembly.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
 	inputAssembly.primitiveRestartEnable = VK_FALSE;
 
 
-	//管线动态状态
+	// 管线动态状态
 	std::vector<VkDynamicState> dynamicStates = {
 		VK_DYNAMIC_STATE_VIEWPORT,
 		VK_DYNAMIC_STATE_SCISSOR
@@ -2431,7 +2458,7 @@ void VK::_create_2d()
 	viewportState.viewportCount = 1;
 	viewportState.scissorCount = 1;
 
-	//光栅器状态
+	// 光栅器状态
 	VkPipelineRasterizationStateCreateInfo rasterizer{};
 	rasterizer.sType = VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO;
 	rasterizer.depthClampEnable = VK_FALSE;
@@ -2445,7 +2472,7 @@ void VK::_create_2d()
 	rasterizer.depthBiasClamp = 0.0f; // Optional
 	rasterizer.depthBiasSlopeFactor = 0.0f; // Optional
 
-	//多重采样状态
+	// 多重采样状态
 	VkPipelineMultisampleStateCreateInfo multisampling{};
 	multisampling.sType = VK_STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO;
 	multisampling.sampleShadingEnable = VK_FALSE;
@@ -2461,7 +2488,7 @@ void VK::_create_2d()
 		multisampling.minSampleShading = .2f;
 	}
 
-	//混合模式
+	// 混合模式
 	VkPipelineColorBlendAttachmentState colorBlendAttachment{};
 	colorBlendAttachment.colorWriteMask =
 		VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT
@@ -2485,13 +2512,13 @@ void VK::_create_2d()
 	colorBlending.blendConstants[2] = 0.0f; // Optional
 	colorBlending.blendConstants[3] = 0.0f; // Optional
 
-	//推送常量区
+	// 推送常量区
 	VkPushConstantRange pushConstantRange{};
 	pushConstantRange.stageFlags = VK_SHADER_STAGE_VERTEX_BIT;
 	pushConstantRange.offset = 0;
 	pushConstantRange.size = sizeof(VK2D::CBO);
 
-	//管线布局
+	// 管线布局
 	VkPipelineLayoutCreateInfo pipelineLayoutInfo{};
 	pipelineLayoutInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
 	pipelineLayoutInfo.setLayoutCount = 1; // Optional
@@ -2505,7 +2532,7 @@ void VK::_create_2d()
 		return;
 	}
 
-	//深度模板状态
+	// 深度模板状态
 	VkPipelineDepthStencilStateCreateInfo depthStencil{};
 	depthStencil.sType = VK_STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO;
 	depthStencil.depthTestEnable = VK_TRUE;
@@ -2518,7 +2545,7 @@ void VK::_create_2d()
 	depthStencil.front = {}; // Optional
 	depthStencil.back = {}; // Optional
 
-	//图形管线
+	// 图形管线
 	VkGraphicsPipelineCreateInfo pipelineInfo{};
 	pipelineInfo.sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO;
 	pipelineInfo.stageCount = 2;
@@ -2551,18 +2578,47 @@ void VK::_create_2d()
 	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
 		&_2d._graphicsPipelineTrans) != VK_SUCCESS)
 	{
-		log_damage0("2d图形管线创建失败！");
+		log_damage0("2d图形管线创建失败！Trans");
 		return;
 	}
 
-	//资源释放
-	vkDestroyShaderModule(_device, fragShaderModule, nullptr);
+	pipelineInfo.pStages = shaderStagesGray;	//引用shader
+
+	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
+		&_2d._graphicsPipelineGray) != VK_SUCCESS)
+	{
+		log_damage0("2d图形管线创建失败！Gray");
+		return;
+	}
+
+	pipelineInfo.pStages = shaderStages;	// 引用shader
+	colorBlendAttachment.srcColorBlendFactor = VK_BLEND_FACTOR_ONE_MINUS_DST_COLOR;
+	colorBlendAttachment.dstColorBlendFactor = VK_BLEND_FACTOR_ONE;
+	colorBlendAttachment.colorBlendOp = VK_BLEND_OP_ADD;
+	colorBlendAttachment.srcAlphaBlendFactor = VK_BLEND_FACTOR_SRC_ALPHA;
+	colorBlendAttachment.dstAlphaBlendFactor = VK_BLEND_FACTOR_DST_ALPHA;
+	colorBlendAttachment.alphaBlendOp = VK_BLEND_OP_ADD;
+
+	if (vkCreateGraphicsPipelines(_device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr,
+		&_2d._graphicsPipelineEffect) != VK_SUCCESS)
+	{
+		log_damage0("2d图形管线创建失败！Effect");
+		return;
+	}
+
+	// 资源释放
 	vkDestroyShaderModule(_device, vertShaderModule, nullptr);
+	vkDestroyShaderModule(_device, fragShaderModule, nullptr);
+	vkDestroyShaderModule(_device, fragShaderModuleGray, nullptr);
 	vertShaderCode.clear();
 	vertShaderCode.shrink_to_fit();
 	fragShaderCode.clear();
 	fragShaderCode.shrink_to_fit();
-	//3.纹理采样器
+	fragShaderCodeGray.clear();
+	fragShaderCodeGray.shrink_to_fit();
+
+
+	// 3.纹理采样器
 	VkSamplerCreateInfo samplerInfo{};
 	samplerInfo.sType = VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO;
 	samplerInfo.magFilter = VK_FILTER_NEAREST;// VK_FILTER_LINEAR;
@@ -2615,7 +2671,7 @@ void VK::_create_2d()
 	}
 	CreateIndexBuffer(indices, _2d._indexBuffer, _2d._indexBufferMemory);
 
-	//4.统一缓冲
+	// 4.统一缓冲
 	VkDeviceSize bufferSize = sizeof(VK2D::UBO);
 
 	_2d._uniformBuffers.resize(NUM_MAX_FRAME_IN_FLIGHT);
@@ -2706,6 +2762,8 @@ void VK::_delete_2d()
 	vkDestroyDescriptorSetLayout(_device, _2d._descriptorSetLayout, nullptr);
 	vkDestroyPipeline(_device, _2d._graphicsPipeline, nullptr);
 	vkDestroyPipeline(_device, _2d._graphicsPipelineTrans, nullptr);
+	vkDestroyPipeline(_device, _2d._graphicsPipelineEffect, nullptr);
+	vkDestroyPipeline(_device, _2d._graphicsPipelineGray, nullptr);
 	vkDestroyPipelineLayout(_device, _2d._pipelineLayout, nullptr);
 }
 
@@ -3490,6 +3548,7 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 			dc._scissorRect = spr->_scissorRect;
 			dc._viewport = spr->_viewport;
 			dc._sampler = spr->_sampler;
+			dc._blend = spr->_blend;
 
 			auto iter1 = find(draw_call.begin(), draw_call.end(), dcl);
 			if (iter1 == draw_call.end())
@@ -3520,7 +3579,7 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 					}
 
 					// 取整像素
-					if (true)
+					if (spr->_bRoundPixel)
 					{
 						Every::Round(pos);
 					}
@@ -3531,7 +3590,22 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 					v._pos[1] = (float)pos[1];
 					v._pos[2] = spr->_order;
 
-					v._color = spr->_col[i];
+					if (spr->_blend == 1)
+					{// blend模式的 alpha需要作用到颜色上才能实现透明
+						v._color = spr->_col[i];
+						v._color[0] *= v._color[3];
+						v._color[1] *= v._color[3];
+						v._color[2] *= v._color[3];
+					}
+					else
+						v._color = spr->_col[i];
+					// 亮度
+					if (spr->_bright != 1.0f)
+					{// 可超过1.0
+						v._color[0] = v._color[0] * spr->_bright;
+						v._color[1] = v._color[1] * spr->_bright;
+						v._color[2] = v._color[2] * spr->_bright;
+					}
 					v._uv = spr->_uv[i];
 				}
 				j += 4;
@@ -3566,6 +3640,7 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 			dc._scissorRect = spr->_scissorRect;
 			dc._viewport = spr->_viewport;
 			dc._sampler = spr->_sampler;
+			dc._blend = spr->_blend;
 
 			auto iter1 = find(vec_dc_z.begin(), vec_dc_z.end(), dcz);
 			if (iter1 == vec_dc_z.end())

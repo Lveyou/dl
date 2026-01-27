@@ -1,0 +1,12 @@
+{
+	"type": "multi",
+	"format": "{1:0>6}",
+	"dir": 1,
+	"ani":[
+		{
+		"name": "normal",
+		"beg":170,
+		"count":10,
+		"ftime":45
+	}]
+}

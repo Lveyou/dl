@@ -1,4 +1,4 @@
-package com.dl.dl_test
+package com.dl.project
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

@@ -44,7 +44,7 @@ public:
 
 		std::string str_all = fmt::format(
 			"fps:[t_4][c_yellow]{}[c]\n"
-			"dc2d:[t_4][c_yellow]{}+{}[c]\n"
+			"dc2d:[t_4][c_yellow]{}+{}({})[c]\n"
 			"spr:[t_4][c_yellow]{}+{}[c]\n"
 			"order:[t_4][c_yellow]{}[c]\n"
 			"dc3d:[t_4][c_yellow]{}[c]\n"
@@ -54,7 +54,7 @@ public:
 			"mouse:[t_4][c_yellow]{}[c]\n"
 			"camera:[t_4][c_yellow]{}[c]",
 			g_time->GetFPS(),
-			ri_2d._numDrawCall, ri_2d._numDrawCallTranslucent,
+			ri_2d._numDrawCall, ri_2d._numDrawCallTranslucent, ri_2d._numSwitchPso,
 			ri_2d._numSprite, ri_2d._numSpriteTranslucent,
 			g_factory->GetOrderPickup(),
 			ri_3d._numDrawCall,

@@ -12,45 +12,46 @@
 #pragma once
 
 #include <array>
+#include "base/dl_array.h"
 
 namespace dl
 {
-using Point0 = std::array<int, 0>;
-using Point1 = std::array<int, 1>;
-using Point2 = std::array<int, 2>;
-using Point3 = std::array<int, 3>;
-using Point4 = std::array<int, 4>;
+using Point0 = Array<int, 0>;
+using Point1 = Array<int, 1>;
+using Point2 = Array<int, 2>;
+using Point3 = Array<int, 3>;
+using Point4 = Array<int, 4>;
 using Point = Point2;
 
 using Rect = Point4;
 
-using Point0U = std::array<unsigned, 0>;
-using Point1U = std::array<unsigned, 1>;
-using Point2U = std::array<unsigned, 2>;
-using Point3U = std::array<unsigned, 3>;
-using Point4U = std::array<unsigned, 4>;
+using Point0U = Array<unsigned, 0>;
+using Point1U = Array<unsigned, 1>;
+using Point2U = Array<unsigned, 2>;
+using Point3U = Array<unsigned, 3>;
+using Point4U = Array<unsigned, 4>;
 using PointU = Point2U;
 
 using Size = PointU;
 using RectU = Point4U;
 
 using Float = float;
-using Position0 = std::array<Float, 0>;
-using Position1 = std::array<Float, 1>;
-using Position2 = std::array<Float, 2>;
-using Position3 = std::array<Float, 3>;
-using Position4 = std::array<Float, 4>;
+using Position0 = Array<Float, 0>;
+using Position1 = Array<Float, 1>;
+using Position2 = Array<Float, 2>;
+using Position3 = Array<Float, 3>;
+using Position4 = Array<Float, 4>;
 using Position = Position2;
 using RectF = Position4;
 
-using Triangle = std::array<Position, 3>;
-using Quad = std::array<Position, 4>;
+using Triangle = Array<Position, 3>;
+using Quad = Array<Position, 4>;
 
 using FloatTime = float;
-using Color = std::array<float, 4>; //! < rgba
+using Color = Array<float, 4>; //! < rgba
 
 // 一维使用std::size_t 故不额外定义
-using SizeT = std::array<std::size_t, 2>;
+using SizeT = Array<std::size_t, 2>;
 
 inline constexpr Float operator""_f(long double r)
 {

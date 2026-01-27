@@ -10,6 +10,7 @@ Button* Button::_clickControl = nullptr;
 
 void Button::_update_button()
 {
+	_isClick = false;
 	if (_clickControl == this)
 	{
 		if (IsPickup())
@@ -20,8 +21,9 @@ void Button::_update_button()
 			}
 			else
 			{
-				_state = State::OVER;
+				_state = _use_over() ? State::OVER : State::NORMAL;
 				_clickControl = nullptr;
+				_isClick = true;
 			}
 		}
 		else
@@ -48,7 +50,7 @@ void Button::_update_button()
 			}
 			else
 			{
-				if (_clickControl == nullptr)
+				if (_clickControl == nullptr && _use_over())
 				{
 					_state = State::OVER;
 				}
@@ -65,7 +67,7 @@ void Button::_update_button()
 
 void Button::_update_switch()
 {
-	_isSwitchClick = false;
+	_isClick = false;
 	if (_clickControl == this)
 	{
 		if (IsPickup())
@@ -77,9 +79,9 @@ void Button::_update_switch()
 			else
 			{
 				_bOpen = !_bOpen;
-				_state = _bOpen ? State::DOWN : State::OVER;
+				_state = (_bOpen || !_use_over()) ? State::DOWN :  State::OVER;
 				_clickControl = nullptr;
-				_isSwitchClick = true;
+				_isClick = true;
 			}
 		}
 		else
@@ -100,7 +102,7 @@ void Button::_update_switch()
 	{
 		if (IsPickup())
 		{
-			if (g_input->KeyState(MouseCode::LEFT))
+			if (g_input->KeyDown(MouseCode::LEFT))
 			{
 				_clickControl = this;
 				_state = State::DOWN;
@@ -109,15 +111,13 @@ void Button::_update_switch()
 			{
 				if (_clickControl == nullptr)
 				{
-					_state = _bOpen ? State::DOWN : State::OVER;
+					_state = (_bOpen || !_use_over()) ? State::DOWN : State::OVER;
 				}
 				else
 				{
 					_state = State::NORMAL;
 				}
 			}
-
-
 		}
 		else
 			_state = _bOpen ? State::DOWN : State::NORMAL;
@@ -126,27 +126,56 @@ void Button::_update_switch()
 
 void Button::_update_radio()
 {
+	_isClick = false;
 	//点击了里面，变为open（并不能撤销）
-	if (IsPickup())
+	if (_clickControl == this)
 	{
-		if (g_input->KeyUp(MouseCode::LEFT))
+		if (IsPickup())
 		{
-			_bOpen = true;
-			_state = State::DOWN;
+			if (g_input->KeyUp(MouseCode::LEFT))
+			{
+				_bOpen = true;
+				_state = State::DOWN;
+				_clickControl = nullptr;
+				_isClick = true;
+			}
+			else if (g_input->KeyState(MouseCode::LEFT))
+			{
+				_state = State::DOWN;
+			}
+			else if (_bOpen == false)
+			{
+				_state = _use_over() ? State::OVER : State::NORMAL;
+			}
 		}
-		else if (g_input->KeyState(MouseCode::LEFT))
+		else
 		{
-			_state = State::DOWN;
+			_state = _bOpen ? State::DOWN : State::NORMAL;
 		}
-		else if (_bOpen == false)
-		{
-			_state = State::OVER;
-		}
-
 	}
 	else
 	{
-		_state = _bOpen ? State::DOWN : State::NORMAL;
+		if (IsPickup())
+		{
+			if (g_input->KeyDown(MouseCode::LEFT))
+			{
+				_clickControl = this;
+				_state = State::DOWN;
+			}
+			else
+			{
+				if (_clickControl == nullptr)
+				{
+					_state = (_bOpen || !_use_over()) ? State::DOWN : State::OVER;
+				}
+				else
+				{
+					_state = State::NORMAL;
+				}
+			}
+		}
+		else
+			_state = _bOpen ? State::DOWN : State::NORMAL;
 	}
 }
 
@@ -208,17 +237,35 @@ void Button::SetSelect(bool open)
 
 bool Button::IsClick()
 {
-	switch (_mode)
+	return (!_bDisable && _isClick);
+	/*if (_use_over())
 	{
-	case Mode::BUTTON:
-		return (_statePre == State::DOWN) && (_state == State::OVER);
-	case Mode::SWITCH:
-		return (!_bDisable && _isSwitchClick);
-	case Mode::RADIO:
-		return (_statePre == State::OVER) && (_state == State::DOWN);
-	default:
-		return false;
+		switch (_mode)
+		{
+		case Mode::BUTTON:
+			return (_statePre == State::DOWN) && (_state == State::OVER);
+		case Mode::SWITCH:
+			
+		case Mode::RADIO:
+			return (_statePre == State::OVER) && (_state == State::DOWN);
+		default:
+			return false;
+		}
 	}
+	else
+	{
+		switch (_mode)
+		{
+		case Mode::BUTTON:
+			return (_statePre == State::DOWN) && (_state == State::NORMAL);
+		case Mode::SWITCH:
+			return (!_bDisable && _isClick);
+		case Mode::RADIO:
+			return (_statePre == State::NORMAL) && (_state == State::DOWN);
+		default:
+			return false;
+		}
+	}*/
 }
 
 bool Button::IsThrough()

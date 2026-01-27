@@ -412,27 +412,20 @@ dl::Color Factory::GetSpriteColor(const SpriteID& spr_id)
 	return spr_info->_color;
 }
 
-dl::gcAnimation Factory::CreateAnimation(std::string_view name, unsigned dir)
+dl::gcAnimation Factory::CreateAnimation(std::string_view name, std::string_view state, unsigned dir)
 {
-	std::vector<std::string_view> vec = String::Split(name, '.');
-	if (vec.size() != 2)
-	{
-		log_err("创建精灵动画失败：{}，不是合法的动画名（应该例如 player.stand）", name);
-		return {};
-	}
-	auto iter = _mapAnimationInfo.find(vec[0]);
+	auto iter = _mapAnimationInfo.find(name);
 	if (iter == _mapAnimationInfo.end())
 	{
-		log_err("创建精灵动画失败：{}，没有：{}", name, vec[0]);
+		log_err("创建精灵动画失败：{}:{}", name, state);
 		return {};
 	}
 	AnimationInfo& info = iter->second;
 
-
-	auto iter1 = info._allAni.find(vec[1]);
+	auto iter1 = info._allAni.find(state);
 	if (iter1 == info._allAni.end())
 	{
-		log_err("创建精灵动画失败：{}，没有：{}", name, vec[1]);
+		log_err("创建精灵动画失败：{}，没有：{}", name, state);
 		return {};
 	}
 	AnimationInfo::Node& node = iter1->second;
@@ -441,8 +434,8 @@ dl::gcAnimation Factory::CreateAnimation(std::string_view name, unsigned dir)
 	gcAnimation ret = get_gc<Animation>(name, dir);
 	if (info._type == "sheet")
 	{
-		std::string name_spr = fmt::vformat(info._format,
-			fmt::make_format_args(name));
+		std::string name_spr = name + "." + fmt::vformat(info._format,
+			fmt::make_format_args(state));
 		unsigned count = node._count ? node._count : (unsigned)g_factory->GetSpriteSheetNum(name_spr);
 		unsigned beg = node._beg + (count + node._skip) * dir;
 		
@@ -450,15 +443,41 @@ dl::gcAnimation Factory::CreateAnimation(std::string_view name, unsigned dir)
 		{
 			ret->PushBack(g_factory->CreateSprite(name_spr, i));
 		}
-		ret->SetFrameTime(info._ftime);
+		ret->SetFrameTime(node._ftime);
 		log_msg("创建动画：{}({})，{}", name, dir, ret->GetFrameCount());
 	}
 	else if (info._type == "multi")
 	{
+		unsigned count = node._count;
+		unsigned beg = node._beg + (count + node._skip) * dir;
 
+		for (unsigned i = beg; i < beg + count; ++i)
+		{
+			std::string name_spr = name + "." + fmt::vformat(info._format,
+				fmt::make_format_args(state, i));
+
+			ret->PushBack(g_factory->CreateSprite(name_spr, 0));
+		}
+		ret->SetFrameTime(node._ftime);
+		log_msg("创建动画：{}({})，{}", name, dir, ret->GetFrameCount());
 	}
 	else
 		assert(0);
+	return ret;
+}
+
+dl::gcAnimation Factory::CloneAnimation(gcAnimation ani)
+{
+	auto ret = get_gc<Animation>(*(ani.operator->()));
+	if (ani->_coor)
+		ret->_coor = ani->_coor->Clone();
+	ret->_vecSpr.clear();
+	for (auto& iter : ani->_vecSpr)
+	{
+		gcSprite spr = g_factory->CloneSprite(iter);
+		spr->SetCoor(ret->_coor);
+		ret->_vecSpr.push_back(spr);
+	}
 	return ret;
 }
 
@@ -475,9 +494,11 @@ dl::gcText Factory::RenderText()
 	return ret;
 }
 
-dl::gcAnimation Factory::RenderAnimation(std::string_view name, unsigned dir)
+dl::gcAnimation Factory::RenderAnimation(std::string_view name, std::string_view state, unsigned dir)
 {
-	gcAnimation ret = CreateAnimation(name, dir);
+	// todo animation不是一帧
+	gcAnimation ret = CreateAnimation(name, state, dir);
+	ret->Render();
 	_vecAnimation.push_back(ret);
 	return ret;
 }
@@ -775,6 +796,14 @@ void Factory::DeleteBinary(bool b_all, bool b_2d, bool b_3d)
 
 constexpr std::string_view NAME_CACHE_MODEL = "model.cache";
 
+void Factory::_auto_render()
+{
+	for (auto& iter : _vecSprite)
+		iter->Render();
+	for (auto& iter : _vecText)
+		iter->Render();
+}
+
 void Factory::_clear_render()
 {
 	_vecSprite.clear();
@@ -1054,7 +1083,7 @@ void Factory::_load_sprite()
                 path_out += '/';
 
             File::CreateFolder(path_out);
-            if (File::CheckPathFileModified(path, Img::REGEX_FORMAT_JSON, path_out + "files.json", true))
+            if (File::CheckPathFileModified(path, Img::REGEX_FORMAT_CONFIG, path_out + "files.json", true))
             {
                 log_msg("开始读取2d资源从：{}，并生成到：{} -> {}", path, path_out, name);
                 _load_sprite_sub(path, name, path_out);
@@ -1215,9 +1244,6 @@ void Factory::_load_sprite_sub(std::string_view path, std::string_view name, std
 		if (!image)
 			continue;
 		// 1.meta
-		std::string meta_name = path_name;
-		String::ReplaceExtension(meta_name, "json");
-
 		struct ParamSheet
 		{
 			struct Node
@@ -1237,28 +1263,50 @@ void Factory::_load_sprite_sub(std::string_view path, std::string_view name, std
 		};
 		ParamSheet _paramSheet;
 
-		std::ifstream ifs = File::Get(meta_name);
-		if (ifs.is_open())
+		bool read_meta = false;
+		if(!read_meta)
 		{
-			json j = json::parse(ifs);
-			Json::DisableLog l;
-			Json::Get(j, "split", _paramSheet._split);// 分割
-			Json::Get(j, "anchor", _paramSheet._anchor);// 锚点
+			// json meta
+			std::string meta_name = path_name;
+			String::ReplaceExtension(meta_name, "json");
+			std::ifstream ifs = File::Get(meta_name);
+			if (ifs.is_open())
+			{
+				read_meta = true;
+				json j = json::parse(ifs);
+				Json::DisableLog l;
+				Json::Get(j, "split", _paramSheet._split);// 分割
+				Json::Get(j, "anchor", _paramSheet._anchor);// 锚点
 
-			//子元素信息
-			for (unsigned y = 0; y < _paramSheet._split[1]; ++y)
-				for (unsigned x = 0; x < _paramSheet._split[0]; ++x)
-				{
-					size_t index = (size_t)(y * _paramSheet._split[0] + x);
-					ParamSheet::Node node;
-					json j_spr;
-					Json::Get(j, "sprite_" + to_string(index), j_spr);//独立信息
-					if (j_spr.empty())
-						continue;
-					Json::Get(j_spr, "anchor", _paramSheet._allSprite[index]._anchor);// 锚点
-					Json::Get(j_spr, "color", _paramSheet._allSprite[index]._color);// 颜色
-				}
+				//子元素信息
+				for (unsigned y = 0; y < _paramSheet._split[1]; ++y)
+					for (unsigned x = 0; x < _paramSheet._split[0]; ++x)
+					{
+						size_t index = (size_t)(y * _paramSheet._split[0] + x);
+						ParamSheet::Node node;
+						json j_spr;
+						Json::Get(j, "sprite_" + to_string(index), j_spr);//独立信息
+						if (j_spr.empty())
+							continue;
+						Json::Get(j_spr, "anchor", _paramSheet._allSprite[index]._anchor);// 锚点
+						Json::Get(j_spr, "color", _paramSheet._allSprite[index]._color);// 颜色
+					}
+			}
 		}
+		if (!read_meta)
+		{
+			// Placements meta
+			std::string meta_name = String::EraseFilename(std::string_view{ path_name });
+			meta_name = fmt::format("{}Placements/{}.txt", meta_name, String::GetFileStem(path_name));
+			std::string str = File::GetString(meta_name);
+			if (!str.empty())
+			{
+				read_meta = true;
+				Position pos = String::toPosition2(str, '\n');
+				_paramSheet._anchor = dl::to_string(-pos);
+			}
+		}
+		
 		Size wh = image->GetSize() / _paramSheet._split;//单图大小
 		Position anchor_pub = Align::Anchor2Position(toPosition(wh), _paramSheet._anchor);//公用锚点
 

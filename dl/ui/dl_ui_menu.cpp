@@ -33,11 +33,57 @@ namespace dl::UI
 			p->SetAutoRun(true);
 			p->SetName("menu_btn");
 			_panel->AddPanel(p);
+
+			_make_child_list(top._allNode, p, "");
 		}
 		SetMenuButtonOffset(_offsetMenu);
 		SetMenuBackgroundOffset(_offsetBg);
 		SetMenuBackgroundSize(_sizeBg);
 		_panel->RefreshOrder();
+	}
+
+	void Menu::_make_child_list(const std::vector<MenuNode>& vec,
+		Panel* parent, const std::string& name_perfix)
+	{
+		Panel* p_list = g_ui->CreatePanel(parent);
+		p_list->SetPosPixel(_bgCombox->GetOffset());
+		Locator loc = _locButton;
+		size_t i = 0;
+		for (const MenuNode& node : vec)
+		{
+			std::string name = fmt::format("{}.{}", name_perfix, node._str);
+			Panel* p = _panelBtn->Clone();
+			p->ExSetString(node._str);
+			p->SetAutoRun(true);
+			p->SetName(name);
+			p->SetPosPixel(loc.Get(i));
+			p_list->AddPanel(p);
+
+			switch (node._type)
+			{
+			case MenuNodeType::NORMAL:
+			{
+				_tp._allButton.push_back(p);
+			}
+			break;
+			case MenuNodeType::SWITCH:
+			{
+			}
+			break;
+			case MenuNodeType::DIR:
+			{
+				_make_child_list(node._allNode, p, name_perfix);
+			}
+			break;
+			case MenuNodeType::GROUP:
+			{
+				p->ExSetString("-------------------------");
+				_make_child_list(node._allNode, p, name_perfix);
+			}
+			break;
+			}
+			++i;
+		}
 	}
 
 	void Menu::SetOrder(float order)
@@ -111,13 +157,25 @@ namespace dl::UI
 
 	void Menu::Render()
 	{
-		if(_tp._bRenderCombox)
+		if (_tp._bRenderCombox)
+		{
 			_bgCombox->Render();
+		}
 	}
 
 	void Menu::RenderDebug()
 	{
 		_bgCombox->RenderDebug();
+	}
+
+	std::string Menu::GetClick()
+	{
+		for (auto& iter : _tp._allButton)
+		{
+			if (iter->GetClickIndex() != -1)
+				return iter->GetName();
+		}
+		return {};
 	}
 
 }

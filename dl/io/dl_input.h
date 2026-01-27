@@ -395,14 +395,9 @@ public:
 	}
 	/**
 	* @brief 设置光标位置
-	* @note 请勿调用，在轮询事件时会自动调用
+	* @note 请勿调用，在轮询事件时会自动调用（传入系统层坐标）
 	*/
-	void _set_cursor(int xpos, int ypos, bool b_clear_cursor_dt)
-	{
-		_cursorPos = { xpos, ypos };
-		if(b_clear_cursor_dt)
-			_clear_cursor_dt();
-	}
+	void _set_cursor(int xpos, int ypos, bool b_clear_cursor_dt);
 	/**
 	* @brief 设置滚轮
 	* @note 请勿调用，在轮询事件时会自动调用

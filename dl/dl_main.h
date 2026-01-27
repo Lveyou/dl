@@ -44,19 +44,3 @@ void android_main(android_app* app)
 }
 
 #endif
-
-//#if DL_PLATFORM == DL_PLATFORM_ANDROID
-//#include <jni.h>
-//#include <system/dl_android.h>
-//extern "C"
-//JNIEXPORT void JNICALL
-//Java_com_lveyou_dl_test_MainActivity_dl_1android_1main(JNIEnv *env, jobject activity, jobject surface, jobject asset_manager)
-//{
-//	g_android = new dl::AndroidData;
-//	g_android->_env = env;
-//	g_android->_surface = surface;
-//	g_android->_assetManager = AAssetManager_fromJava(env, asset_manager);
-//	main();
-//	delete g_android;
-//}
-//#endif

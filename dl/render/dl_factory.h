@@ -186,6 +186,15 @@ public:
 		std::string_view name,
 		std::size_t index = 0);
 	/**
+	* @brief 创建一个精灵，随机选中下标
+	* @param[in] name 名字，例如“ui.btn0”
+	*/
+	gcSprite CreateSpriteRandom(std::string_view name)
+	{
+		// TODO
+		return CreateSprite(name, Random::SizeT(0, GetSpriteSheetNum(name) - 1));
+	}
+	/**
 	* @brief 注册一个精灵（动态）
 	* @param[in] name 命名
 	* @param[in] img 图像
@@ -251,15 +260,17 @@ public:
 
 	/**
 	* @brief 创建精灵动画
-	* @param[in] name 资源名称
+	* @param[in] name 动画名（集合）
+	* @param[in] state 状态
 	* @param[in] dir 方向
 	*/
-	gcAnimation CreateAnimation(std::string_view name, unsigned dir = 0);
+	gcAnimation CreateAnimation(std::string_view name, std::string_view state, unsigned dir = 0);
+	gcAnimation CloneAnimation(gcAnimation ani);
 
 	//------------------------Render--------------------------
 	gcSprite RenderSprite(std::string_view name, size_t index = 0);
 	gcText RenderText();
-	gcAnimation RenderAnimation(std::string_view name, unsigned dir = 0);
+	gcAnimation RenderAnimation(std::string_view name, std::string_view state, unsigned dir = 0);
 
 	//------------------------Font--------------------------
 	/**
@@ -443,6 +454,7 @@ private:
 	std::vector<gcText> _vecText;
 	std::vector<gcAnimation> _vecAnimation;
 
+	void _auto_render();
 	void _clear_render();
 
 	//init之前会调用一次

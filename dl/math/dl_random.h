@@ -125,6 +125,13 @@ public:
 	{
 		return Integer(min, max);
 	}
+	/**
+	* @brief 返回[min,max]区间的 size_t型整数
+	*/
+	static size_t SizeT(size_t min, size_t max)
+	{
+		return Integer(min, max);
+	}
 
 	/**
 	* @brief 从容器随机选择一个

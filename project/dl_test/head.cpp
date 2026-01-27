@@ -55,6 +55,26 @@ int Main()
 {
 	g_log->SetLogFile("log/");
 	Engine::Init();
+
+
+	Position p0;
+	Position p1{};
+
+	log_info("{}", to_string(p0));
+	log_info("{}", to_string(p1));
+	p0.x = 100;
+	p0.y = 200;
+	log_info("{}", to_string(p0));
+
+	Size s0;
+	s0.w = 800;
+	s0.h = 600;
+	log_info("{}", to_string(s0));
+
+	Quad q0{};
+	q0.w = { 1, 2 };
+	log_info("{}", to_string(q0));
+
 	{
 
 		FileIni ini;
@@ -72,6 +92,9 @@ int Main()
 	g_time->SetFPS(60);
 	g_system->SetFuncInit(Init);
 	g_system->SetFuncRun(Run);
+#if DL_PLATFORM == DL_PLATFORM_ANDROID
+	g_system->SetWindowDirection(WindowDirection::RIGHT);
+#endif
 	ParamWindow p;
 	p._size = { 1920, 1080 };
 	p._fullScreenMode = FullScreenMode::WINDOW;
@@ -81,41 +104,6 @@ int Main()
 	Engine::Release();
 	return 0;
 }
-//
-//#if DL_DISABLE_CONSOLE
-//#include <windows.h>
-//int CALLBACK WinMain(
-//	__in  HINSTANCE hInstance,
-//	__in  HINSTANCE hPrevInstance,
-//	__in  LPSTR lpCmdLine,
-//	__in  int nCmdShow
-//)
-//{
-//	return Main();
-//}
-//#else
-//int main()
-//{
-//	return Main();
-//}
-//#endif
-//
-//#if DL_PLATFORM == DL_PLATFORM_ANDROID
-//#include <jni.h>
-//#include <system/dl_android.h>
-//extern "C"
-//JNIEXPORT void JNICALL
-//Java_com_lveyou_dl_test_MainActivity_dl_1android_1main(JNIEnv *env, jobject activity, jobject surface, jobject asset_manager)
-//{
-//	g_android = new dl::AndroidData;
-//	g_android->_env = env;
-//	g_android->_surface = surface;
-//	g_android->_assetManager = AAssetManager_fromJava(env, asset_manager);
-//	main();
-//	delete g_android;
-//}
-//#endif
-//
 
 
 //String::TestSplit();

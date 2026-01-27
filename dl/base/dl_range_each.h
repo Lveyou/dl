@@ -12,6 +12,8 @@
 #pragma once
 
 #include "dl_concept.h"
+#include "base/dl_array.h"
+
 //! 多对多遍历操作
 namespace dl::Each
 {
@@ -20,9 +22,9 @@ namespace dl::Each
 * @note 类型长度一致，所以用array
 */
 template<typename T, size_t N>
-std::array<T, N> Min(const std::array<T, N>& a, const std::array<T, N>& b)
+Array<T, N> Min(const Array<T, N>& a, const Array<T, N>& b)
 {
-	std::array<T, N> ret;
+	Array<T, N> ret;
 	for (size_t i = 0; i < N; ++i)
 	{
 		ret[i] = (std::min)(a[i], b[i]);
@@ -35,9 +37,9 @@ std::array<T, N> Min(const std::array<T, N>& a, const std::array<T, N>& b)
 * @note 类型长度一致，所以用array
 */
 template<typename T, size_t N>
-std::array<T, N> Max(const std::array<T, N>& a, const std::array<T, N>& b)
+Array<T, N> Max(const Array<T, N>& a, const Array<T, N>& b)
 {
-	std::array<T, N> ret;
+	Array<T, N> ret;
 	for (size_t i = 0; i < N; ++i)
 	{
 		ret[i] = (std::max)(a[i], b[i]);
@@ -49,7 +51,7 @@ std::array<T, N> Max(const std::array<T, N>& a, const std::array<T, N>& b)
 * @note 不能是浮点型，闭区间请用Clamp
 */
 template<IsInteger T, size_t N>
-void Limit(std::array<T, N>& a, const std::array<T, N>& min, const std::array<T, N>& max)
+void Limit(Array<T, N>& a, const Array<T, N>& min, const Array<T, N>& max)
 {
 	for (size_t i = 0; i < N; ++i)
 	{
@@ -62,9 +64,9 @@ void Limit(std::array<T, N>& a, const std::array<T, N>& min, const std::array<T,
 
 template<IsInteger T, size_t N>
 [[nodiscard]]
-std::array<T, N> Limit(const std::array<T, N>& a, const std::array<T, N>& min, const std::array<T, N>& max)
+Array<T, N> Limit(const Array<T, N>& a, const Array<T, N>& min, const Array<T, N>& max)
 {
-	std::array<T, N> ret = a;
+	Array<T, N> ret = a;
 	Limit(ret, min, max);
 	return ret;
 }
@@ -74,7 +76,7 @@ std::array<T, N> Limit(const std::array<T, N>& a, const std::array<T, N>& min, c
 * @note 类型长度一致，所以用array
 */
 template<typename T, size_t N>
-constexpr bool Less(const std::array<T, N>& a, const std::array<T, N>& b)
+constexpr bool Less(const Array<T, N>& a, const Array<T, N>& b)
 {
 	for (size_t i = 0; i < N; ++i)
 	{
@@ -90,9 +92,9 @@ constexpr bool Less(const std::array<T, N>& a, const std::array<T, N>& b)
 * @param[in] t 系数
 */
 template<IsReal T, size_t N>
-std::array<T, N> Lerp(const std::array<T, N>& a, const std::array<T, N>& b, T t)
+Array<T, N> Lerp(const Array<T, N>& a, const Array<T, N>& b, T t)
 {
-	std::array<T, N> ret;
+	Array<T, N> ret;
 	for (size_t i = 0; i < N; ++i)
 	{
 		ret[i] = std::lerp(a[i], b[i], t);
@@ -108,9 +110,9 @@ std::array<T, N> Lerp(const std::array<T, N>& a, const std::array<T, N>& b, T t)
 * @param[in] func 对结果的操作（比如round)
 */
 template<typename T, size_t N, IsReal R>
-std::array<T, N> Lerp(const std::array<T, N>& a, const std::array<T, N>& b, R t, R(*func)(R))
+Array<T, N> Lerp(const Array<T, N>& a, const Array<T, N>& b, R t, R(*func)(R))
 {
-	std::array<T, N> ret;
+	Array<T, N> ret;
 	for (size_t i = 0; i < N; ++i)
 	{
 		ret[i] = (T)func(std::lerp((R)a[i], (R)b[i], t));
@@ -122,9 +124,9 @@ std::array<T, N> Lerp(const std::array<T, N>& a, const std::array<T, N>& b, R t,
 * @brief 浮点数求模
 */
 template<typename T, size_t N>
-std::array<T, N> FMod(const std::array<T, N>& a, const std::array<T, N>& b)
+Array<T, N> FMod(const Array<T, N>& a, const Array<T, N>& b)
 {
-	std::array<T, N> ret;
+	Array<T, N> ret;
 	for (size_t i = 0; i < N; ++i)
 	{
 		ret[i] = std::fmod(a[i], b[i]);

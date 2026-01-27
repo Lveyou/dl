@@ -22,11 +22,13 @@ struct RenderInfo2D
 	size_t _numDrawCallTranslucent;//!< 半透明drawcall数量
 	size_t _numSprite;				//!< 绘制精灵数量
 	size_t _numSpriteTranslucent;	//!< 绘制半透明精灵数量
+	size_t _numSwitchPso;			//!< PSO切换次数
 	RenderInfo2D() :
 		_numDrawCall(0),
 		_numDrawCallTranslucent(0),
 		_numSprite(0),
-		_numSpriteTranslucent(0)
+		_numSpriteTranslucent(0),
+		_numSwitchPso{ 0 }
 	{}
 };
 //! 绘图信息3d

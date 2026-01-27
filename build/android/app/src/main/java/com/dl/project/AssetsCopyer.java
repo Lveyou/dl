@@ -5,12 +5,11 @@
  *Time:		2016年6月28日 下午3:31:49
  *
  /******************************************************************************************/
-package com.dl.dl_test;
+package com.dl.project;
 
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -18,7 +17,6 @@ import java.io.OutputStream;
 import android.content.Context;
 import android.content.res.AssetManager;
 import android.text.TextUtils;
-import android.util.Log;
 
 public class AssetsCopyer {
 

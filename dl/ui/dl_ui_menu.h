@@ -20,22 +20,35 @@ namespace dl::UI
 {
 enum class MenuNodeType
 {
-	NORMAL,		// 点击触发
-	SWITCH,		// 开关
-	DIR			// 目录
+	NORMAL,		//!< 点击触发
+	SWITCH,		//!< 开关
+	DIR,		//!< 目录
+	GROUP,		//!< 组
 };
 //! 菜单单个节点
 class MenuNode
 {
 	friend class Menu;
+	friend class MenuTop;
 public:
 	void SetString(std::string_view str)
 	{
 		_str = str;
 	}
+	MenuNode& Add(std::string_view str = {})
+	{
+		MenuNode ret;
+		ret._str = str;
+		_allNode.push_back(ret);
+		return _allNode.back();
+	}
+	MenuNode() :
+		_type{ MenuNodeType::NORMAL }
+	{
+	}
 private:
 	MenuNodeType _type;
-	std::vector<MenuNode> _subNode;
+	std::vector<MenuNode> _allNode;
 	std::string _spr0;	// 图片（普通）
 	std::string _spr1;	// 图片（选择）
 	std::string _str;	// 文本描述
@@ -43,37 +56,36 @@ private:
 	KeyCode _hotkey0;	// 快捷键0
 	KeyCode _hotkey1;	// 快捷键1（组合）
 };
-//! 菜单分组
-class MenuGroup
-{
-	friend class Menu;
-public:
-	MenuNode& AddNode()
-	{
-		_allNode.push_back({});
-		return _allNode.back();
-	}
-private:
-	std::vector<MenuNode> _allNode;
-};
+
 //! 菜单顶部
 class MenuTop
 {
 	friend class Menu;
+	friend class MenuData;
 public:
 	void SetString(std::string_view str)
 	{
 		_str = std::string{ str };
 	}
 	std::string GetString() const { return _str; }
-	MenuGroup& AddGroup()
+	MenuNode& Add(std::string_view str = {})
 	{
-		_allGroup.push_back({});
-		return _allGroup.back();
+		MenuNode ret;
+		ret._str = str;
+		_allNode.push_back(ret);
+		return _allNode.back();
+	}
+	MenuNode& AddGroup(std::string_view str = {})
+	{
+		MenuNode ret;
+		ret._type = MenuNodeType::DIR;
+		ret._str = str;
+		_allNode.push_back(ret);
+		return _allNode.back();
 	}
 private:
 	std::string _str;
-	std::vector<MenuGroup> _allGroup;
+	std::vector<MenuNode> _allNode;
 };
 
 //! 菜单数据
@@ -81,9 +93,11 @@ class MenuData
 {
 	friend class Menu;
 public:
-	MenuTop& AddTop()
+	MenuTop& AddTop(std::string_view str = {})
 	{
-		_allTop.push_back({});
+		MenuTop ret;
+		ret._str = str;
+		_allTop.push_back(ret);
 		return _allTop.back();
 	}
 private:
@@ -163,6 +177,7 @@ public:
 		return nullptr;
 	}
 
+	std::string GetClick();
 	//! 设置绘制顺序
 	void SetOrder(float order);
 
@@ -214,6 +229,7 @@ private:
 	struct Temp
 	{
 		bool _bRenderCombox;
+		std::vector<Panel*> _allButton;
 	}_tp;
 
 	Components _cpt;
@@ -248,6 +264,9 @@ private:
 	
 	void _init();
 	void _refresh_pos();
+
+	void _make_child_list(const std::vector<MenuNode>& vec, 
+		UI::Panel* parent, const std::string& name_perfix);
 };
 }
 

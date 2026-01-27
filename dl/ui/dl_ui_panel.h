@@ -584,6 +584,7 @@ public:
 	bool IsAutoRun() { return _bAutoRun; }
 	//----------------------------------辅助函数-----------------------------
 	//! 返回第n个按钮
+	UI::Button* ExGetButton(size_t n = 0, bool show_log = true);
 	UI::ButtonSprite* ExGetButtonSprite(size_t n = 0, bool show_log = true);
 	//! 返回第n个列表框
 	UI::EditBox* ExGetEditBox(size_t n = 0, bool show_log = true);

@@ -45,6 +45,12 @@ namespace dl
 					// no index embedded inside event->action for AMOTION_EVENT_ACTION_MOVE (there
 					// might be multiple pointers moved at the same time).
 					//...
+					int x = GameActivityPointerAxes_getAxisValue(
+						&event->pointers[ptrIdx], AMOTION_EVENT_AXIS_X);
+					int y = GameActivityPointerAxes_getAxisValue(
+						&event->pointers[ptrIdx], AMOTION_EVENT_AXIS_Y);
+					dl::log_msg("安卓事件：{},{}", x, y);
+					g_input->_set_cursor(x, y, false);
 					break;
 				}
 			}
@@ -140,12 +146,12 @@ namespace dl
 
 extern "C"
 JNIEXPORT void JNICALL
-Java_com_dl_dl_1test_MainActivity_DispatchOnPause(JNIEnv* env, jobject thiz) {
+Java_com_dl_project_MainActivity_DispatchOnPause(JNIEnv* env, jobject thiz) {
 	dl::g_android->_bPause = true;
 }
 extern "C"
 JNIEXPORT void JNICALL
-Java_com_dl_dl_1test_MainActivity_DispatchOnResume(JNIEnv* env, jobject thiz) {
+Java_com_dl_project_MainActivity_DispatchOnResume(JNIEnv* env, jobject thiz) {
     dl::g_android->_bPause = false;
 }
 #endif

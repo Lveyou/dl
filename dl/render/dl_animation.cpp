@@ -1,5 +1,7 @@
 #include "dl_animation.h"
 
+#include "system/dl_time.h"
+
 namespace dl
 {
 
@@ -42,6 +44,8 @@ void Animation::Stop()
 
 void Animation::Render(unsigned tkc)
 {
+	if (!tkc)
+		tkc = g_time->GetFrameTkc();
 	auto fn_play_end = [&](){
 		_tkcBegin = tkc;
 		switch (_end)
@@ -121,6 +125,8 @@ void Animation::Render(unsigned tkc)
 
 void Animation::PushBack(gcSprite spr, unsigned ftime)
 {
+	spr->SetOrder(_order);
+	spr->SetColor(_color);
 	_vecSpr.push_back(spr);
 	_vecFtime.push_back(ftime);
 }
@@ -133,11 +139,18 @@ void Animation::SetFrameTime(unsigned ftime)
 	}
 }
 
+unsigned Animation::GetFrameTime(size_t i)
+{
+	if (i >= _vecFtime.size())
+		return 0;
+	return _vecFtime[i];
+}
+
 std::string Animation::Dump(unsigned tkc)
 {
 	size_t t = (size_t)_get_played(tkc);
-	size_t t_max = (size_t)_vecFtime[_cur];
-	assert(t < t_max);
+	size_t t_max = (size_t)GetFrameTime(_cur);
+	//assert(t < t_max);
 
 	std::string str_t;
 	str_t.resize(t, ':');

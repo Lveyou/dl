@@ -29,7 +29,7 @@ enum class Direction : int
 	FARTHEST = std::numeric_limits<int>::lowest()
 };
 
-using Direction2 = std::array<Direction, 2>;
+using Direction2 = Array<Direction, 2>;
 
 constexpr Direction2 LT = { Direction::BACK, Direction::BACK };
 constexpr Direction2 LC = { Direction::BACK, Direction::ZERO };
@@ -164,9 +164,9 @@ enum class Corner
 * @note 例如{32, 24}居中对齐返回的是{16, 12}
 */
 template<IsSigned T, std::size_t N>
-constexpr std::array<T, N> Size2Anchor(const std::array<T, N>& size, const std::array<Direction, N>& dir)
+constexpr Array<T, N> Size2Anchor(const Array<T, N>& size, const Array<Direction, N>& dir)
 {
-	std::array<T, N> ret;
+	Array<T, N> ret;
 	for (std::size_t i = 0; i < N; ++i)
 	{
 		ret[i] = (size[i] / static_cast<T>(2)) * ((int)dir[i] + 1);
@@ -179,12 +179,12 @@ constexpr std::array<T, N> Size2Anchor(const std::array<T, N>& size, const std::
 * @note 例如{32, 24}居中对齐返回的是{16, 12}
 */
 template<IsSigned T, std::size_t N>
-constexpr std::array<T, N> Size2Anchor(
-	const std::array<T, N>& size,
-	const std::array<T, N>& size_self,
-	const std::array<Direction, N>& dir)
+constexpr Array<T, N> Size2Anchor(
+	const Array<T, N>& size,
+	const Array<T, N>& size_self,
+	const Array<Direction, N>& dir)
 {
-	std::array<T, N> ret;
+	Array<T, N> ret;
 	for (std::size_t i = 0; i < N; ++i)
 	{
 		ret[i] = ((size[i] - size_self[i]) / static_cast<T>(2)) * ((int)dir[i] + 1);
@@ -210,43 +210,43 @@ Position Anchor2Position(const Position& size, std::string_view anchor);
 
 //-----------------------获取Rect斜角方位-----------------------------
 template<typename T>
-constexpr std::array<T, 2> GetLT(const std::array<T, 4>& rect)
+constexpr Array<T, 2> GetLT(const Array<T, 4>& rect)
 {
 	return { rect[(size_t)LTRB::LEFT], rect[(size_t)LTRB::TOP] };
 }
 template<typename T>
-constexpr std::array<T, 2> GetRT(const std::array<T, 4>& rect)
+constexpr Array<T, 2> GetRT(const Array<T, 4>& rect)
 {
 	return { rect[(size_t)LTRB::RIGHT], rect[(size_t)LTRB::TOP] };
 }
 template<typename T>
-constexpr std::array<T, 2> GetRB(const std::array<T, 4>& rect)
+constexpr Array<T, 2> GetRB(const Array<T, 4>& rect)
 {
 	return { rect[(size_t)LTRB::RIGHT], rect[(size_t)LTRB::BOTTOM] };
 }
 template<typename T>
-constexpr std::array<T, 2> GetLB(const std::array<T, 4>& rect)
+constexpr Array<T, 2> GetLB(const Array<T, 4>& rect)
 {
 	return { rect[(size_t)LTRB::LEFT], rect[(size_t)LTRB::BOTTOM] };
 }
 //-----------------------获取Rect水平垂直方位-----------------------------
 template<typename T>
-constexpr T& GetLeft(std::array<T, 4>& rect)
+constexpr T& GetLeft(Array<T, 4>& rect)
 {
 	return rect[(size_t)LTRB::LEFT];
 }
 template<typename T>
-constexpr T& GetTop(std::array<T, 4>& rect)
+constexpr T& GetTop(Array<T, 4>& rect)
 {
 	return rect[(size_t)LTRB::TOP];
 }
 template<typename T>
-constexpr T& GetRight(std::array<T, 4>& rect)
+constexpr T& GetRight(Array<T, 4>& rect)
 {
 	return rect[(size_t)LTRB::RIGHT];
 }
 template<typename T>
-constexpr T& GetButtom(std::array<T, 4>& rect)
+constexpr T& GetButtom(Array<T, 4>& rect)
 {
 	return rect[(size_t)LTRB::BOTTOM];
 }
@@ -257,7 +257,7 @@ constexpr T& GetButtom(std::array<T, 4>& rect)
 * @param[in] rect 矩形
 */
 template<typename T>
-constexpr T GetHeight(const std::array<T, 4>& rect)
+constexpr T GetHeight(const Array<T, 4>& rect)
 {
 	return rect[3] - rect[1];
 }
@@ -267,7 +267,7 @@ constexpr T GetHeight(const std::array<T, 4>& rect)
 * @param[in] rect 矩形
 */
 template<typename T>
-constexpr T GetWidth(const std::array<T, 4>& rect)
+constexpr T GetWidth(const Array<T, 4>& rect)
 {
 	return rect[2] - rect[0];
 }
@@ -277,7 +277,7 @@ constexpr T GetWidth(const std::array<T, 4>& rect)
 * @param[in] rect 矩形
 */
 template<typename T>
-constexpr std::array<T, 2> GetSize(const std::array<T, 4>& rect)
+constexpr Array<T, 2> GetSize(const Array<T, 4>& rect)
 {
 	return { GetWidth(rect), GetHeight(rect) };
 }
@@ -286,7 +286,7 @@ constexpr std::array<T, 2> GetSize(const std::array<T, 4>& rect)
 * @param[in] rect 矩形
 */
 template<typename T>
-constexpr void Shrink(std::array<T, 4>& rect, const T& v)
+constexpr void Shrink(Array<T, 4>& rect, const T& v)
 {
 	rect[0] += v;
 	rect[1] += v;
@@ -294,9 +294,9 @@ constexpr void Shrink(std::array<T, 4>& rect, const T& v)
 	rect[3] -= v;
 }
 template<typename T>
-constexpr std::array<T, 4> Shrink(const std::array<T, 4>& rect, const T& v)
+constexpr Array<T, 4> Shrink(const Array<T, 4>& rect, const T& v)
 {
-	std::array<T, 4> ret = rect;
+	Array<T, 4> ret = rect;
 	Shrink(ret, v);
 	return ret;
 }
@@ -306,7 +306,7 @@ constexpr std::array<T, 4> Shrink(const std::array<T, 4>& rect, const T& v)
 * @brief 返回 Quad 的大小
 */
 template<typename T>
-constexpr T GetQuadSize(const std::array<T, 4>& quad)
+constexpr T GetQuadSize(const Array<T, 4>& quad)
 {
 	return quad[(size_t)Corner::RB] - quad[(size_t)Corner::LT];
 }
@@ -316,12 +316,12 @@ constexpr T GetQuadSize(const std::array<T, 4>& quad)
 * @note 顺时针绕序，0为右上方
 */
 template<typename T>
-constexpr std::array<T, 3> GetQuadTriangle0(const std::array<T, 4>& quad)
+constexpr Array<T, 3> GetQuadTriangle0(const Array<T, 4>& quad)
 {
 	return { quad[(size_t)Corner::LT], quad[(size_t)Corner::RT], quad[(size_t)Corner::RB] };
 }
 template<typename T>
-constexpr std::array<T, 3> GetQuadTriangle1(const std::array<T, 4>& quad)
+constexpr Array<T, 3> GetQuadTriangle1(const Array<T, 4>& quad)
 {
 	return { quad[(size_t)Corner::LT], quad[(size_t)Corner::RB], quad[(size_t)Corner::LB] };
 }
