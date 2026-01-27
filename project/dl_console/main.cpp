@@ -14,7 +14,8 @@ int main(int argc, char* argv[])
 
 	std::string lua_file;
 #ifndef NDEBUG
-	lua_file = "批量小写文件名.lua";
+	//lua_file = "批量小写文件名.lua";
+	lua_file = "批量缩放图片.lua";
 #else
 	lua_file = CodeCvt::MultiByteToUtf8(argv[1]);
 #endif

@@ -1,6 +1,9 @@
 {
     "Lua.diagnostics.globals": [
         "g_file",
-        "system"
+        "system",
+        "Img",
+        "createImage",
+        "saveImage"
     ]
 }

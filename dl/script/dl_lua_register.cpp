@@ -5,6 +5,7 @@
 #include "system/dl_system.h"
 #include "script/dl_lua.h"
 #include "ui/dl_ui_manager.h"
+#include "render/dl_image.h"
 
 #include <LuaBridge/Array.h>
 #include <LuaBridge/Vector.h>
@@ -37,6 +38,15 @@ namespace dl
 			.beginNamespace("String")
 			.addFunction("ErasePath", &String::ErasePath)
 			.endNamespace();
+
+		luabridge::getGlobalNamespace(L)
+			.beginNamespace("Img")
+			.addVariable("REGEX_FORMAT", &Img::REGEX_FORMAT)
+			.endNamespace();
+		luabridge::getGlobalNamespace(L)
+			.addFunction("createImage", &createImage)
+				//luabridge::overload<const Size&, const Color&>(&createImage))
+			.addFunction("saveImage", &saveImage);
 	}
 
 	void lua_register_system(lua_State* L)
