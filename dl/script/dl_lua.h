@@ -18,6 +18,7 @@
 #include <unordered_map>
 
 #define LUA_USE_APICHECK
+#define LUABRIDGE_HAS_EXCEPTIONS 0
 #include <lua.hpp>
 #include <LuaBridge/LuaBridge.h>
 

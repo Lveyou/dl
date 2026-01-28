@@ -250,6 +250,18 @@ public:
 	{
 		return _data.end();
 	}	
+	void reserve(size_t i)
+	{
+		_data.reserve(i);
+	}
+	void emplace_back(T&& t)
+	{
+		_data.emplace_back(t);
+	}
+	size_t size() const
+	{
+		return _data.size();
+	}
 	// 顺时针旋转90度
 	static Vector2 RotateRightAngle1(const Vector2& v)
 	{
