@@ -11,6 +11,82 @@
 #include <LuaBridge/Vector.h>
 
 
+// Array 绑定
+namespace luabridge {
+
+	//=================================================================================================
+	/**
+	 * @brief Stack specialization for `dl::Array`.
+	 */
+	template <class T, std::size_t Size>
+	struct Stack<dl::Array<T, Size>>
+	{
+		using Type = dl::Array<T, Size>;
+
+		[[nodiscard]] static Result push(lua_State* L, const Type& array)
+		{
+#if LUABRIDGE_SAFE_STACK_CHECKS
+			if (!lua_checkstack(L, 3))
+				return makeErrorCode(ErrorCode::LuaStackOverflow);
+#endif
+
+			StackRestore stackRestore(L);
+
+			lua_createtable(L, static_cast<int>(Size), 0);
+
+			for (std::size_t i = 0; i < Size; ++i)
+			{
+				lua_pushinteger(L, static_cast<lua_Integer>(i + 1));
+
+				auto result = Stack<T>::push(L, array[i]);
+				if (!result)
+					return result;
+
+				lua_settable(L, -3);
+			}
+
+			stackRestore.reset();
+			return {};
+		}
+
+		[[nodiscard]] static TypeResult<Type> get(lua_State* L, int index)
+		{
+			if (!lua_istable(L, index))
+				return makeErrorCode(ErrorCode::InvalidTypeCast);
+
+			if (get_length(L, index) != Size)
+				return makeErrorCode(ErrorCode::InvalidTableSizeInCast);
+
+			const StackRestore stackRestore(L);
+
+			Type array;
+
+			int absIndex = lua_absindex(L, index);
+			lua_pushnil(L);
+
+			int arrayIndex = 0;
+			while (lua_next(L, absIndex) != 0)
+			{
+				auto item = Stack<T>::get(L, -1);
+				if (!item)
+					return makeErrorCode(ErrorCode::InvalidTypeCast);
+
+				array[arrayIndex++] = *item;
+				lua_pop(L, 1);
+			}
+
+			return array;
+		}
+
+		[[nodiscard]] static bool isInstance(lua_State* L, int index)
+		{
+			return lua_istable(L, index) && get_length(L, index) == Size;
+		}
+	};
+
+} // namespace luabridge
+
+
 // 枚举类绑定
 
 template <>
@@ -28,6 +104,10 @@ namespace dl
 		log(str);
 	}
 
+	void lua_delete(Image* img)
+	{
+		delete img;
+	}
 
 	void lua_register_base(lua_State* L)
 	{
@@ -35,17 +115,31 @@ namespace dl
 			.addFunction("log", lua_log);
 
 		luabridge::getGlobalNamespace(L)
+			.addFunction("delete", lua_delete);
+
+		luabridge::getGlobalNamespace(L)
 			.beginNamespace("String")
-			.addFunction("ErasePath", &String::ErasePath)
+			.addFunction("ErasePath", String::ErasePath)
+			.addFunction("ReplaceExtension", 
+				luabridge::overload<std::string_view, std::string_view>(String::ReplaceExtension))
 			.endNamespace();
 
 		luabridge::getGlobalNamespace(L)
 			.beginNamespace("Img")
-			.addVariable("REGEX_FORMAT", &Img::REGEX_FORMAT)
+			.addVariable("REGEX_FORMAT", Img::REGEX_FORMAT)
+			.addFunction("ResizeImage", 
+				luabridge::overload<const Image*,float>(Img::ResizeImage),
+				luabridge::overload<const Image*, const Size&>(Img::ResizeImage))
 			.endNamespace();
+
 		luabridge::getGlobalNamespace(L)
-			.addFunction("createImage", &createImage)
-				//luabridge::overload<const Size&, const Color&>(&createImage))
+			.beginClass<Image>("Image")
+			.endClass();
+
+		luabridge::getGlobalNamespace(L)
+			.addFunction("createImage",
+				luabridge::overload<std::string_view>(&createImage),
+				luabridge::overload<const Size&, const Color&>(&createImage))
 			.addFunction("saveImage", &saveImage);
 	}
 

@@ -40,6 +40,7 @@ Image* createImage(const Size& size, const Color& col);
 */
 Image* createImage(std::string_view path_name);
 
+
 /**
 * @brief 创建图像 从svg
 * @param[in] path_name 路径
@@ -146,4 +147,5 @@ Image* Extend(const Image* img, unsigned i, ExtendMode mode = ExtendMode::ZERO);
 void BuildBorder(Image* img, unsigned i);
 
 }
+
 }

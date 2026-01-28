@@ -4,6 +4,8 @@
         "system",
         "Img",
         "createImage",
-        "saveImage"
+        "saveImage",
+        "delete",
+        "String"
     ]
 }
