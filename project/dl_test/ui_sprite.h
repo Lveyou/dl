@@ -29,7 +29,13 @@ private:
 	gcAnimation _aniNormal;
 	gcAnimation _aniGray;
 
+	//
 	UI::Panel *_panelLink;
+	gcSprite _sprSun;
+	gcSprite _sprEarth;
+	gcSprite _sprMoon;
+	std::list<Position2> _allMoonPos;
+	TimerRegular _tMoon;
 
 	// 性能测试
 	UI::Panel *_panelPerformance;
@@ -85,10 +91,7 @@ private:
 	void _init_tile_map();
 	void _update_base();
 	void _update_effect();
-	void _udpate_link()
-	{
-		// SetVisibleOnly(_panelLink);
-	}
+	void _udpate_link();
 	void _update_performance();
 	void _update_tile();
 	void _update_animation();

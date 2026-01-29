@@ -1,5 +1,6 @@
 #include "ui_sprite.h"
 #include "ui_def.h"
+#include "../../dl/render/dl_graphics.h"
 
 
 
@@ -87,6 +88,34 @@ UISprite::UISprite()
 		_sprPanda->GetCoor()->SetPosition({ 233, 177 });
 	}
 	
+	{
+		_sprSun = g_factory->CreateSprite("snowball");
+		_sprSun->CreateCoor();
+		_sprSun->GetCoor()->SetScale(4.0f);
+		_sprSun->SetColor(ColorDef::RED);
+		_sprSun->GetCoor()->SetParent(panel_menu->GetCoorRef());
+		_sprSun->GetCoor()->SetPosition({ 233, 177 });
+
+		_sprEarth = g_factory->CreateSprite("snowball");
+		_sprEarth->CreateCoor();
+		_sprEarth->GetCoor()->SetScale(0.5);
+		_sprEarth->SetColor(ColorDef::GREEN);
+
+		_sprMoon = g_factory->CreateSprite("snowball");
+		_sprMoon->CreateCoor();
+		_sprMoon->GetCoor()->SetScale(0.5f);
+		_sprMoon->SetColor(ColorDef::GRAY);
+
+		//
+		_sprEarth->GetCoor()->SetParent(_sprSun->GetCoor());
+		_sprEarth->GetCoor()->SetPosition({ 50, 0 });
+
+		_sprMoon->GetCoor()->SetParent(_sprEarth->GetCoor());
+		_sprMoon->GetCoor()->SetPosition({ 40, 0 });
+
+		_tMoon.Set(0.05f);
+	}
+
 
 	{
 		UI::Panel* panel = CreatePanel("effect");
@@ -310,6 +339,29 @@ void UISprite::_update_effect()
 	fn_render_text(_aniEffectAlpha);
 	fn_render_text(_aniNormal);
 	fn_render_text(_aniGray);
+}
+
+void UISprite::_udpate_link()
+{
+	_sprSun->GetCoor()->DtRotate(g_time->GetDelta() * Math::PI(1, 4));
+	_sprEarth->GetCoor()->DtRotate(g_time->GetDelta() * Math::PI(1, 4) * 1.5f);
+	_sprMoon->GetCoor()->DtRotate(g_time->GetDelta() * Math::PI(1, 4) * 2.0f);
+
+	_sprSun->Render();
+	_sprEarth->Render();
+	_sprMoon->Render();
+
+	if (_tMoon.Run(g_time->GetDelta()))
+	{
+		_allMoonPos.push_back(_sprMoon->GetCoor()->ThisToWorld({}));
+	}
+	g_gfx->SetCoor(nullptr);
+	g_gfx->SetColor(ColorDef::WHITE);
+	for (auto& iter : _allMoonPos)
+	{
+		g_gfx->Dot2D(iter);
+	}
+	
 }
 
 void UISprite::_update_performance()
