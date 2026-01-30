@@ -26,7 +26,7 @@ class EditBox
 {
 public:
 	//! 过滤字符
-	class Filter
+	class InputMode
 	{
 	public:
 		bool _number = true;
@@ -149,6 +149,10 @@ public:
 	}
 
 	void SetSingleLine(bool single_line);
+	void SetInputMode(InputMode mode) 
+	{ 
+		_inputMode = mode;
+	}
 
 	void SetColor(const std::vector<Color>& mul_col)
 	{
@@ -163,6 +167,8 @@ public:
 	{
 		return CodeCvt::Utf32ToUtf8(_str);
 	}
+	InputMode GetInputMode() { return _inputMode; }
+
 	std::string GetStringSelect();
 	gcText GetText() { return _txt; }
 	UI::Panel* GetPanel() { return _panel; }
@@ -206,6 +212,7 @@ private:
 	Color _colSelect;	// 提示文本颜色
 	bool _bClickLoseFocus;
 	bool _bPassword;	// 密码模式
+	InputMode _inputMode;		// 输入模式
 
 	std::size_t _maxSize;// 最大字符数（0表示不限制）
 	std::size_t _iCursor;// 光标位置（0表示起始或第一个精灵（精灵左侧），size表示end）

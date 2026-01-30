@@ -1193,12 +1193,12 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 		vkCmdBindDescriptorSets(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS,
 			_gfx._pipelineLayout, 0, 1, &_gfx._descriptorSets[index], 0, nullptr);
 		VertexBuffer& vb = _gfx._arrVB[i];
-		VkBuffer vertexBuffers[] = { vb._vertexBuffer };
+		VkBuffer vertexBuffers[] = { vb[_currentFrame]._vertexBuffer};
 		VkDeviceSize offsets[] = { 0 };
 		vkCmdBindVertexBuffers(command_buffer, 0, 1, vertexBuffers, offsets);
 
 		// 绘制
-		vkCmdDraw(command_buffer, (uint32_t)vb._index, 1, 0, 0);
+		vkCmdDraw(command_buffer, (uint32_t)vb[_currentFrame]._index, 1, 0, 0);
 	}
 	//--------------------2d 透明----------------------
 	if (!list_dc_translucent.empty())
@@ -1231,12 +1231,12 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 		vkCmdBindDescriptorSets(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS,
 			_gfx._pipelineLayout, 0, 1, &_gfx._descriptorSets[index], 0, nullptr);
 		VertexBuffer& vb = _gfx._arrVB[i];
-		VkBuffer vertexBuffers[] = { vb._vertexBuffer };
+		VkBuffer vertexBuffers[] = { vb[_currentFrame]._vertexBuffer};
 		VkDeviceSize offsets[] = { 0 };
 		vkCmdBindVertexBuffers(command_buffer, 0, 1, vertexBuffers, offsets);
 
 		//绘制
-		vkCmdDraw(command_buffer, (uint32_t)vb._index, 1, 0, 0);
+		vkCmdDraw(command_buffer, (uint32_t)vb[_currentFrame]._index, 1, 0, 0);
 	}
 
 	//结束
@@ -1442,7 +1442,7 @@ void VK::_rebuild_swap_chain(GLFWwindow* window)
 }
 
 
-void VK::CreateBuffer(VkDeviceSize size, VkBufferUsageFlags usage, VkMemoryPropertyFlags properties, VkBuffer& buffer, VkDeviceMemory& bufferMemory)
+bool VK::CreateBuffer(VkDeviceSize size, VkBufferUsageFlags usage, VkMemoryPropertyFlags properties, VkBuffer& buffer, VkDeviceMemory& bufferMemory)
 {
 	VkBufferCreateInfo bufferInfo{};
 	bufferInfo.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO;
@@ -1453,7 +1453,7 @@ void VK::CreateBuffer(VkDeviceSize size, VkBufferUsageFlags usage, VkMemoryPrope
 	if (vkCreateBuffer(_device, &bufferInfo, nullptr, &buffer) != VK_SUCCESS)
 	{
 		log_err0("创建缓冲区失败！");
-		return;
+		return false;
 	}
 
 	VkMemoryRequirements memRequirements;
@@ -1467,10 +1467,11 @@ void VK::CreateBuffer(VkDeviceSize size, VkBufferUsageFlags usage, VkMemoryPrope
 	if (vkAllocateMemory(_device, &allocInfo, nullptr, &bufferMemory) != VK_SUCCESS)
 	{
 		log_err0("分配缓冲区内存失败！");
-		return;
+		return false;
 	}
 
 	vkBindBufferMemory(_device, buffer, bufferMemory, 0);
+	return true;
 }
 
 void VK::CopyBuffer(VkBuffer srcBuffer, VkBuffer dstBuffer, VkDeviceSize size)
@@ -3104,9 +3105,12 @@ void VK::_create_gfx()
 	// 顶点缓存
 	for (VertexBuffer& vb : _gfx._arrVB)
 	{
-		vb._num = 10240;
-		CreateVertexBufferCPU<VertexGfx>(vb._num,
-			vb._vertexBuffer, vb._vertexBufferMemory, vb._vertexBufferSize);
+		for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; ++i)
+		{
+			vb[i]._num = NUM_GFX_VERTEX;
+			CreateVertexBufferCPU<VertexGfx>(vb[i]._num,
+				vb[i]._vertexBuffer, vb[i]._vertexBufferMemory, vb[i]._vertexBufferSize);
+		}
 	}
 }
 
@@ -3118,7 +3122,7 @@ void VK::_delete_gfx()
 	}
 	
 	//ub
-	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT * 2; i++)
+	for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT * 2; ++i)
 	{
 		vkDestroyBuffer(_device, _gfx._uniformBuffers[i], nullptr);
 		vkFreeMemory(_device, _gfx._uniformBuffersMemory[i], nullptr);
@@ -3130,6 +3134,47 @@ void VK::_delete_gfx()
 		vkDestroyPipeline(_device, iter, nullptr);
 	}
 	vkDestroyPipelineLayout(_device, _gfx._pipelineLayout, nullptr);
+}
+
+bool VK::_check_gfx_vertex(VertexBuffer& vb_old)
+{
+	VertexBuffer::Frame& f_old = vb_old[_currentFrame];
+
+
+	if (f_old._index >= f_old._num)
+	{
+		// 
+		VertexBuffer::Frame f;
+		f._num = f_old._num * 2;
+		constexpr auto TIME_OUT = std::numeric_limits<uint64_t>::max();
+		vkWaitForFences(_device, 1, &_allFenceInFlight[_currentFrame], VK_TRUE, TIME_OUT);
+		// 创建新f
+		if (!CreateVertexBufferCPU<VertexGfx>(f._num,
+			f._vertexBuffer, f._vertexBufferMemory, f._vertexBufferSize))
+		{
+			return false;
+		}
+		// 新f lock
+		vkMapMemory(_device, f._vertexBufferMemory, 0,
+			f._vertexBufferSize, 0, (void**)&f._vertex);
+		// 复制内容
+		memcpy(f._vertex, f_old._vertex, f_old._index);
+
+		// 旧f unlock并释放
+		vkUnmapMemory(_device, f_old._vertexBufferMemory);
+		vkDestroyBuffer(_device, f_old._vertexBuffer, nullptr);
+		vkFreeMemory(_device, f_old._vertexBufferMemory, nullptr);
+
+		// 设置回变量
+		f_old._vertexBuffer = f._vertexBuffer;
+		f_old._vertexBufferMemory = f._vertexBufferMemory;
+		f_old._vertexBufferSize = f._vertexBufferSize;
+		f_old._vertex = f._vertex; 
+		f_old._num = f._num;
+
+		log_info("gfx顶点扩容至：{}", f_old._num);
+	}
+	return true;
 }
 
 void VK::GenerateMipmaps(VkImage image, VkFormat imageFormat, int32_t texWidth, int32_t texHeight, uint32_t mipLevels)
@@ -3777,6 +3822,12 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 			vkUnmapMemory(_device, _gfx._uniformBuffersMemory[_currentFrame + NUM_MAX_FRAME_IN_FLIGHT]);
 		}
 		
+	}
+
+	//
+	for (size_t i = 0; i < NUM_GFX; ++i)
+	{
+		_2d._renderInfo._numGfx[i] = _gfx._arrVB[i][_currentFrame]._index;
 	}
 }
 

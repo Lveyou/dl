@@ -89,6 +89,31 @@ UISprite::UISprite()
 	}
 	
 	{
+		UI::Panel* panel = CreatePanel("link");
+		panel->SetAutoRun(false);
+		panel->SetPosPixel({ -150, 100 });
+		panel->SetLocator(createLocatorY(32, 2, 64));
+		g_ui->SetPanelParent(panel, panel_menu);
+
+		std::array vec_control = { "太阳为中心", "地球为中心" };
+
+		for (auto& iter : vec_control)
+		{
+			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
+				UI::Manager::ButtonStyle::NORMAL);
+			btn->SetString(iter);
+			btn->SetMode(UI::ButtonMode::RADIO);
+			panel->Add(btn);
+		}
+
+		{
+			UI::EditBox* edt = g_ui->CreateEditBoxDefault(true);
+			panel->Add(edt);
+			_edtSpeed = edt;
+		}
+
+		_panelLink = panel;
+
 		_sprSun = g_factory->CreateSprite("snowball");
 		_sprSun->CreateCoor();
 		_sprSun->GetCoor()->SetScale(4.0f);
@@ -343,9 +368,20 @@ void UISprite::_update_effect()
 
 void UISprite::_udpate_link()
 {
-	_sprSun->GetCoor()->DtRotate(g_time->GetDelta() * Math::PI(1, 4));
-	_sprEarth->GetCoor()->DtRotate(g_time->GetDelta() * Math::PI(1, 4) * 1.5f);
-	_sprMoon->GetCoor()->DtRotate(g_time->GetDelta() * Math::PI(1, 4) * 2.0f);
+	_panelLink->Update();
+
+
+	static float k = 1;
+	if (_edtSpeed->IsChange())
+	{
+		k = String::toFloat(_edtSpeed->GetString());
+		if(k != 0)
+			_tMoon.Set(0.05f / k);
+	}
+
+	_sprSun->GetCoor()->DtRotate(g_time->GetDelta() * Math::PI(1, 4) * k);
+	_sprEarth->GetCoor()->DtRotate(g_time->GetDelta() * Math::PI(1, 4) * 1.5f * k);
+	_sprMoon->GetCoor()->DtRotate(g_time->GetDelta() * Math::PI(1, 4) * 2.0f * k);
 
 	_sprSun->Render();
 	_sprEarth->Render();

@@ -511,7 +511,8 @@ void System::_delete_glfw()
 
 void System::_resize()
 {
-	g_vk->SetFrameBufferResize();
+	if (g_vk)
+		g_vk->SetFrameBufferResize();
 	g_ui->_resize();
 }
 

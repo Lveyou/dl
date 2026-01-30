@@ -89,7 +89,7 @@ int Main()
 	g_factory->SetPath("image/", "model/", "binary/", "temp/");
 	//g_factory->SetReleaseMode();
 	g_audio->Init("sound/config.json");
-	g_time->SetFPS(60);
+	g_time->SetFPS(0);
 	g_system->SetFuncInit(Init);
 	g_system->SetFuncRun(Run);
 #if DL_PLATFORM == DL_PLATFORM_ANDROID

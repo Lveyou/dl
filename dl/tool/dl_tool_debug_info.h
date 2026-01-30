@@ -46,6 +46,7 @@ public:
 			"fps:[t_4][c_yellow]{}[c]\n"
 			"dc2d:[t_4][c_yellow]{}+{}({})[c]\n"
 			"spr:[t_4][c_yellow]{}+{}[c]\n"
+			"gfx:[t_4][c_yellow]{}[c]\n"
 			"order:[t_4][c_yellow]{}[c]\n"
 			"dc3d:[t_4][c_yellow]{}[c]\n"
 			"actor:[t_4][c_yellow]{}[c]\n"
@@ -56,6 +57,7 @@ public:
 			g_time->GetFPS(),
 			ri_2d._numDrawCall, ri_2d._numDrawCallTranslucent, ri_2d._numSwitchPso,
 			ri_2d._numSprite, ri_2d._numSpriteTranslucent,
+			to_string(Accumulate::Add(ri_2d._numGfx)),
 			g_factory->GetOrderPickup(),
 			ri_3d._numDrawCall,
 			ri_3d._numActor,

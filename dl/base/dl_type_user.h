@@ -12,6 +12,7 @@
 #pragma once
 
 #include <string>
+#include <array>
 
 namespace dl
 {
@@ -23,12 +24,14 @@ struct RenderInfo2D
 	size_t _numSprite;				//!< 绘制精灵数量
 	size_t _numSpriteTranslucent;	//!< 绘制半透明精灵数量
 	size_t _numSwitchPso;			//!< PSO切换次数
+	std::array<size_t, /*NUM_GFX*/16> _numGfx;//!< GFX顶点数
 	RenderInfo2D() :
 		_numDrawCall(0),
 		_numDrawCallTranslucent(0),
 		_numSprite(0),
 		_numSpriteTranslucent(0),
-		_numSwitchPso{ 0 }
+		_numSwitchPso{ 0 },
+		_numGfx{}
 	{}
 };
 //! 绘图信息3d

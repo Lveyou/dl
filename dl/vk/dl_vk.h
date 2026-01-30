@@ -127,6 +127,8 @@ constexpr bool ENABLE_VALIDATION_LAYERS = false;
 // 最大演员实例数量
 constexpr size_t NUM_MAX_ACTOR = 10240;
 
+// gfx顶点数
+constexpr std::size_t NUM_GFX_VERTEX = 1024;
 // gfx数量（点、线、三角形、2d点、2d线、2d三角形）透明再x2
 constexpr std::size_t NUM_GFX = 12;
 constexpr std::size_t NUM_GFX_HALF = NUM_GFX / 2;
@@ -280,18 +282,61 @@ public:
 
 	struct VertexBuffer
 	{
-		VkBuffer _vertexBuffer;						// 顶点缓冲（每帧改变）
-		VkDeviceMemory _vertexBufferMemory;			// 顶点缓冲内存
-		VkDeviceSize _vertexBufferSize;				// 顶点缓冲大小
+		struct Frame
+		{
+			VkBuffer _vertexBuffer;						// 顶点缓冲（每帧改变）
+			VkDeviceMemory _vertexBufferMemory;			// 顶点缓冲内存
+			VkDeviceSize _vertexBufferSize;				// 顶点缓冲大小
 
-		VertexGfx* _vertex;
-		std::size_t _index;
-		std::size_t _num;
+			VertexGfx* _vertex;
+			std::size_t _index;
+			std::size_t _num;
 
+			void Lock(VkDevice device)
+			{
+				vkMapMemory(device, _vertexBufferMemory, 0, _vertexBufferSize, 0, (void**)&_vertex);
+			}
+			void Unlock(VkDevice device)
+			{
+				vkUnmapMemory(device, _vertexBufferMemory);
+			}
+			void Delete(VkDevice device)
+			{
+				vkDestroyBuffer(device, _vertexBuffer, nullptr);
+				vkFreeMemory(device, _vertexBufferMemory, nullptr);
+			}
+			void PushDot(const VertexGfx& p)
+			{
+				_vertex[_index++] = p;
+			}
+		}_frame[NUM_MAX_FRAME_IN_FLIGHT];
+		
+		Frame& operator[](size_t i)
+		{
+			return _frame[i];
+		}
+
+
+		void Lock(VkDevice device)
+		{
+			for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; ++i)
+			{
+				_frame[i].Lock(device);
+			}
+		}
+		void Unlock(VkDevice device)
+		{
+			for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; ++i)
+			{
+				_frame[i].Unlock(device);
+			}
+		}
 		void Delete(VkDevice device)
 		{
-			vkDestroyBuffer(device, _vertexBuffer, nullptr);
-			vkFreeMemory(device, _vertexBufferMemory, nullptr);
+			for (size_t i = 0; i < NUM_MAX_FRAME_IN_FLIGHT; ++i)
+			{
+				_frame[i].Delete(device);
+			}
 		}
 	};
 
@@ -394,7 +439,7 @@ public:
 	/**
 	* @brief 创建缓冲区
 	*/
-	void CreateBuffer(VkDeviceSize size,
+	bool CreateBuffer(VkDeviceSize size,
 		VkBufferUsageFlags usage, VkMemoryPropertyFlags properties,
 		VkBuffer& buffer, VkDeviceMemory& bufferMemory);
 	/**
@@ -447,11 +492,11 @@ public:
 	* @brief 创建顶点缓冲（CPU可访问，用于2d管线）
 	*/
 	template <typename T>
-	void CreateVertexBufferCPU(size_t vertex_num,
+	bool CreateVertexBufferCPU(size_t vertex_num,
 		VkBuffer& vertexBuffer, VkDeviceMemory& vertexBufferMemory, VkDeviceSize& bufferSize)
 	{
 		bufferSize = sizeof(T) * vertex_num;
-		CreateBuffer(bufferSize, VK_BUFFER_USAGE_VERTEX_BUFFER_BIT,
+		return CreateBuffer(bufferSize, VK_BUFFER_USAGE_VERTEX_BUFFER_BIT,
 			VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT,
 			vertexBuffer, vertexBufferMemory);
 
@@ -1365,97 +1410,82 @@ private:
 	void _create_gfx();
 	void _delete_gfx();
 
+	bool _check_gfx_vertex(VertexBuffer& vb_old);
 public:
 
 	void GfxLock()
 	{
 		for (VertexBuffer& vb : _gfx._arrVB)
 		{
-			vkMapMemory(_device, vb._vertexBufferMemory, 0,
-				vb._vertexBufferSize, 0, (void**)&vb._vertex);
-			vb._index = 0;
+			for (auto& iter : vb._frame)
+				iter._index = 0;
+		}
+		for (VertexBuffer& vb : _gfx._arrVB)
+		{
+			vb.Lock(_device);
 		}
 	}
 	void GfxUnlock()
 	{
 		for (VertexBuffer& vb : _gfx._arrVB)
 		{
-			vkUnmapMemory(_device, vb._vertexBufferMemory);
+			vb.Unlock(_device);
 		}
-
 	}
 
 	void GfxPushDot(const VertexGfx& v)
 	{
 		bool opaque = isColorOpaque(v._color);
 		VertexBuffer& vb = _gfx._arrVB[0 + !opaque * NUM_GFX_HALF];
-		if (vb._index == vb._num)
-		{
-			log_err0("超过上限！");
+		if (!_check_gfx_vertex(vb))
 			return;
-		}
-		vb._vertex[vb._index++] = v;
+		vb[_currentFrame].PushDot(v);
 	}
 	void GfxPushLine(const VertexGfx& v0, const VertexGfx& v1)
 	{
 		bool opaque = isColorOpaque(v0._color) && isColorOpaque(v1._color);
 		VertexBuffer& vb = _gfx._arrVB[1 + !opaque * NUM_GFX_HALF];
-		if (vb._index == vb._num)
-		{
-			log_err0("超过上限！");
+		if (!_check_gfx_vertex(vb))
 			return;
-		}
-		vb._vertex[vb._index++] = v0;
-		vb._vertex[vb._index++] = v1;
+		vb[_currentFrame].PushDot(v0);
+		vb[_currentFrame].PushDot(v1);
 	}
 	void GfxPushTriangle(const VertexGfx& v0, const VertexGfx& v1, const VertexGfx& v2)
 	{
 		bool opaque = isColorOpaque(v0._color) && isColorOpaque(v1._color) && isColorOpaque(v2._color);
 		VertexBuffer& vb = _gfx._arrVB[2 + !opaque * NUM_GFX_HALF];
-		if (vb._index == vb._num)
-		{
-			log_err0("超过上限！");
+		if (!_check_gfx_vertex(vb))
 			return;
-		}
-		vb._vertex[vb._index++] = v0;
-		vb._vertex[vb._index++] = v1;
-		vb._vertex[vb._index++] = v2;
+		vb[_currentFrame].PushDot(v0);
+		vb[_currentFrame].PushDot(v1);
+		vb[_currentFrame].PushDot(v2);
 	}
 	void GfxPushDot2D(const VertexGfx& v)
 	{
 		bool opaque = isColorOpaque(v._color);
 		VertexBuffer& vb = _gfx._arrVB[0 + !opaque * NUM_GFX_HALF + NUM_GFX_QUAD];
-		if (vb._index == vb._num)
-		{
-			log_err0("超过上限！");
+		if (!_check_gfx_vertex(vb))
 			return;
-		}
-		vb._vertex[vb._index++] = v;
+		vb[_currentFrame].PushDot(v);
 	}
 	void GfxPushLine2D(const VertexGfx& v0, const VertexGfx& v1)
 	{
 		bool opaque = isColorOpaque(v0._color) && isColorOpaque(v1._color);
 		VertexBuffer& vb = _gfx._arrVB[1 + !opaque * NUM_GFX_HALF + NUM_GFX_QUAD];
-		if (vb._index == vb._num)
-		{
-			log_err0("超过上限！");
+		if (!_check_gfx_vertex(vb))
 			return;
-		}
-		vb._vertex[vb._index++] = v0;
-		vb._vertex[vb._index++] = v1;
+		vb[_currentFrame].PushDot(v0);
+		vb[_currentFrame].PushDot(v1);
 	}
 	void GfxPushTriangle2D(const VertexGfx& v0, const VertexGfx& v1, const VertexGfx& v2)
 	{
 		bool opaque = isColorOpaque(v0._color) && isColorOpaque(v1._color) && isColorOpaque(v2._color);
 		VertexBuffer& vb = _gfx._arrVB[2 + !opaque * NUM_GFX_HALF + NUM_GFX_QUAD];
-		if (vb._index == vb._num)
-		{
-			log_err0("超过上限！");
+		if (!_check_gfx_vertex(vb))
 			return;
-		}
-		vb._vertex[vb._index++] = v0;
-		vb._vertex[vb._index++] = v1;
-		vb._vertex[vb._index++] = v2;
+		vb[_currentFrame].PushDot(v0);
+		vb[_currentFrame].PushDot(v1);
+		vb[_currentFrame].PushDot(v2);
 	}
 
 	Coor* GetRootCoor(size_t index);

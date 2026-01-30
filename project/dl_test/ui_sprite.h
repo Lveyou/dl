@@ -31,6 +31,7 @@ private:
 
 	//
 	UI::Panel *_panelLink;
+	UI::EditBox *_edtSpeed;
 	gcSprite _sprSun;
 	gcSprite _sprEarth;
 	gcSprite _sprMoon;

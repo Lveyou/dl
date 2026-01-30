@@ -168,13 +168,35 @@ namespace String
 { 
 /**
 * @brief 字符串 -> Float
+* @note 失败返回0
 */
-inline Float toFloat(std::string_view str)
+inline Float toFloat(std::string_view str, Float default_v = 0)
 {
+	if (str.empty())
+		return default_v;
+	
 	if constexpr (std::is_same_v<Float, float>)
-		return stof(std::string{str});
+	{
+		try
+		{
+			return std::stof(str.data());
+		}
+		catch (...)
+		{
+			return default_v;
+		}
+	}
 	else if constexpr (std::is_same_v<Float, double>)
-		return stod(std::string{str});
+	{
+		try
+		{
+			return std::stod(str.data());
+		}
+		catch (...)
+		{
+			return default_v;
+		}
+	}
 }
 /**
 * @brief 转为整数，失败返回设定的默认值
