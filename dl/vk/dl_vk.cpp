@@ -461,9 +461,14 @@ SwapChainSupportDetails VK::_query_swap_chain_support(VkPhysicalDevice device)
 
 VkSurfaceFormatKHR VK::_choose_swap_surface_format(const std::vector<VkSurfaceFormatKHR>& availableFormats)
 {
+	if (availableFormats.size() == 1 && availableFormats[0].format == VK_FORMAT_UNDEFINED) 
+	{
+		return { DL_VK_FORMAT_SURFACE, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR };
+	}
+
 	for (const auto& availableFormat : availableFormats)
 	{
-		if (availableFormat.format == VK_FORMAT_R8G8B8A8_SRGB
+		if (availableFormat.format == DL_VK_FORMAT_SURFACE
 			&& availableFormat.colorSpace == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR)
 		{
 			return availableFormat;
@@ -1605,7 +1610,7 @@ void VK::CreateImage(uint32_t w, uint32_t h, uint32_t mip_level, VkSampleCountFl
 	vkBindImageMemory(_device, image, imageMemory, 0);
 }
 
-size_t VK::CreateTextureReal(Image* image, bool delete_image)
+size_t VK::CreateTextureReal(Image* image, bool srgb, bool delete_image)
 {
 	assert(image);
 
@@ -1630,15 +1635,16 @@ size_t VK::CreateTextureReal(Image* image, bool delete_image)
 
 	if (delete_image)
 		delete image;
+	VkFormat format = srgb ? DL_VK_FORMAT_SRGB_TEXTURE : DL_VK_FORMAT_UNORM_TEXTURE;
 	//创建显存图像，VK_IMAGE_USAGE_TRANSFER_SRC_BIT用于生成mipmap
 	CreateImage((uint32_t)size[0], (uint32_t)size[1], tex._mipLevel, VK_SAMPLE_COUNT_1_BIT,
-		VK_FORMAT_R8G8B8A8_SRGB,
+		format,
 		VK_IMAGE_TILING_OPTIMAL,
 		VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT,
 		VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
 		tex._textureImage, tex._textureImageMemory);
 	//转换状态 为 复制目标
-	TransitionImageLayout(tex._textureImage, VK_FORMAT_R8G8B8A8_SRGB,
+	TransitionImageLayout(tex._textureImage, format,
 		VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
 		tex._mipLevel);
 	//暂存缓冲 -> 显存缓冲
@@ -1646,7 +1652,7 @@ size_t VK::CreateTextureReal(Image* image, bool delete_image)
 		(uint32_t)size[0], (uint32_t)size[1]);
 
 	//生成mipmap，并 转换状态 为 着色器资源
-	GenerateMipmaps(tex._textureImage, VK_FORMAT_R8G8B8A8_SRGB,
+	GenerateMipmaps(tex._textureImage, format,
 		(int32_t)size[0], (int32_t)size[1], tex._mipLevel);
 
 
@@ -1654,7 +1660,7 @@ size_t VK::CreateTextureReal(Image* image, bool delete_image)
 	vkFreeMemory(_device, stagingBufferMemory, nullptr);
 
 	tex._textureImageView = CreateImageView(tex._textureImage,
-		VK_FORMAT_R8G8B8A8_SRGB, VK_IMAGE_ASPECT_COLOR_BIT, tex._mipLevel);
+		format, VK_IMAGE_ASPECT_COLOR_BIT, tex._mipLevel);
 
 	_allTexture3D.push_back(tex);
 	return _allTexture3D.size() - 1;
@@ -3176,6 +3182,169 @@ bool VK::_check_gfx_vertex(VertexBuffer& vb_old)
 	return true;
 }
 
+void VK::ExportTexture(Texture tex, std::string_view path_name)
+{
+	uint32_t width = tex._width;
+	uint32_t height = tex._height;
+	bool support_blit = true;
+	VkFormat format = DL_VK_FORMAT_SRGB_TEXTURE;
+
+	// 检查是否支持 blit操作
+	VkFormatProperties format_props;
+
+	vkGetPhysicalDeviceFormatProperties(_physicalDevice, format, &format_props);
+	if (!(format_props.optimalTilingFeatures & VK_FORMAT_FEATURE_BLIT_SRC_BIT))
+	{
+		log("不支持blit，将使用copy替代！");
+		support_blit = false;
+	}
+
+	// 检查是否支持 blit到线性image
+	vkGetPhysicalDeviceFormatProperties(_physicalDevice, format, &format_props);
+	if (!(format_props.linearTilingFeatures & VK_FORMAT_FEATURE_BLIT_DST_BIT))
+	{
+		log("不支持blit到指定格式，将使用copy替代！");
+		support_blit = false;
+	}
+
+	// 创建线性布局目标图像
+	VkImageCreateInfo create_info{};
+	create_info.sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
+	create_info.imageType = VK_IMAGE_TYPE_2D;
+	create_info.format = format;
+	create_info.extent.width = width;
+	create_info.extent.height = height;
+	create_info.extent.depth = 1;
+	create_info.arrayLayers = 1;
+	create_info.mipLevels = 1;
+	create_info.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+	create_info.samples = VK_SAMPLE_COUNT_1_BIT;
+	create_info.tiling = VK_IMAGE_TILING_LINEAR;
+	create_info.usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT;
+
+	VkImage dst_image;
+	if (vkCreateImage(_device, &create_info, nullptr, &dst_image) != VK_SUCCESS)
+	{
+		log_err0("创建dst_image失败！");
+		return;
+	}
+	// 创建图像内存
+	VkMemoryRequirements memRequirements;
+	VkMemoryAllocateInfo memAllocInfo{};
+	VkDeviceMemory dstImageMemory;
+	vkGetImageMemoryRequirements(_device, dst_image, &memRequirements);
+	memAllocInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
+	memAllocInfo.allocationSize = memRequirements.size;
+	// 内存本地可见，且可作为复制目标
+	memAllocInfo.memoryTypeIndex = FindMemoryType(memRequirements.memoryTypeBits,
+		VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+	if (vkAllocateMemory(_device, &memAllocInfo, nullptr, &dstImageMemory) != VK_SUCCESS)
+	{
+		log_err0("分配指定内存失败！");
+		return;
+	}
+	if (vkBindImageMemory(_device, dst_image, dstImageMemory, 0) != VK_SUCCESS)
+	{
+		log_err0("绑定图像与内存失败！");
+		return;
+	}
+
+	VkImage src_image = tex._textureImage;
+
+	// 将dst_image变为传输目标状态
+	TransitionImageLayout(dst_image, format,
+		VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1);
+
+	// 将src_image变为传输源状态
+	TransitionImageLayout(src_image, format,
+		VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, 1);
+
+	//
+	VkCommandBuffer commandBuffer = BeginSingleTimeCommands();
+	if (support_blit)
+	{
+		VkOffset3D blitSize;
+		blitSize.x = width;
+		blitSize.y = height;
+		blitSize.z = 1;
+		VkImageBlit imageBlitRegion{};
+		imageBlitRegion.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+		imageBlitRegion.srcSubresource.layerCount = 1;
+		imageBlitRegion.srcOffsets[1] = blitSize;
+		imageBlitRegion.dstSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+		imageBlitRegion.dstSubresource.layerCount = 1;
+		imageBlitRegion.dstOffsets[1] = blitSize;
+
+		vkCmdBlitImage(
+			commandBuffer,
+			src_image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+			dst_image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+			1,
+			&imageBlitRegion,
+			VK_FILTER_NEAREST);
+	}
+	else
+	{
+		VkImageCopy imageCopyRegion{};
+		imageCopyRegion.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+		imageCopyRegion.srcSubresource.layerCount = 1;
+		imageCopyRegion.dstSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+		imageCopyRegion.dstSubresource.layerCount = 1;
+		imageCopyRegion.extent.width = width;
+		imageCopyRegion.extent.height = height;
+		imageCopyRegion.extent.depth = 1;
+
+		vkCmdCopyImage(
+			commandBuffer,
+			src_image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+			dst_image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+			1,
+			&imageCopyRegion);
+	}
+	EndSingleTimeCommands(commandBuffer);
+
+	//将dst_image变为 生成状态
+	TransitionImageLayout(dst_image, format,
+		VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_GENERAL, 1);
+
+	//将src_image变为 初始状态
+	TransitionImageLayout(src_image, format,
+		VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, 1);
+
+
+	//返回图像布局
+	VkImageSubresource sub_res{ VK_IMAGE_ASPECT_COLOR_BIT, 0, 0 };
+	VkSubresourceLayout sub_res_layout;
+	vkGetImageSubresourceLayout(_device, dst_image, &sub_res, &sub_res_layout);
+
+	//映射内存
+	const char* data;
+	vkMapMemory(_device, dstImageMemory, 0, VK_WHOLE_SIZE, 0, (void**)&data);
+	data += sub_res_layout.offset;
+
+	Image* image = createImage({ width, height }, ColorDef::CYAN);
+	uint32_t* p = image->GetData();
+	//复制像素（a通道并未填充，需要自己赋ff）
+	for (uint32_t y = 0; y < height; y++)
+	{
+		uint32_t* row = (uint32_t*)data;
+		for (uint32_t x = 0; x < width; x++)
+		{
+			*p = *row;
+			++p;
+			++row;
+		}
+		data += sub_res_layout.rowPitch;
+	}
+	saveImage(image, path_name);
+	delete image;
+
+	//清理资源
+	vkUnmapMemory(_device, dstImageMemory);
+	vkFreeMemory(_device, dstImageMemory, nullptr);
+	vkDestroyImage(_device, dst_image, nullptr);
+}
+
 void VK::GenerateMipmaps(VkImage image, VkFormat imageFormat, int32_t texWidth, int32_t texHeight, uint32_t mipLevels)
 {
 	//检查线性过滤 可用
@@ -3300,7 +3469,7 @@ VkSampleCountFlagBits VK::GetMaxUsableSampleCount()
 	return VK_SAMPLE_COUNT_1_BIT;
 }
 
-size_t VK::CreateTexture(std::string_view path_name)
+size_t VK::CreateTexture(std::string_view path_name, bool srgb)
 {
 	std::string str = std::string{ path_name };
 	auto iter = _mapPath2Texture.find(str);
@@ -3312,7 +3481,7 @@ size_t VK::CreateTexture(std::string_view path_name)
 	Image* image = createImage(str);
 	if (!image)
 		return 0;
-	size_t ret = CreateTextureReal(image, true);
+	size_t ret = CreateTextureReal(image, srgb, true);
 	if (ret != 0)
 		_mapPath2Texture[str] = ret;
 	return ret;
@@ -3398,23 +3567,24 @@ Texture VK::CreateTexture2D(const std::array<Image*, NUM_MIPMAP_2D>& vec_image)
 		memcpy(data, vec_image[i]->GetBuffer(), static_cast<size_t>(imageSize));
 		vkUnmapMemory(_device, vec_buffer_stag_mem[i]);
 	}
+	VkFormat format = DL_VK_FORMAT_SRGB_TEXTURE;
 	// 创建显存图像，VK_IMAGE_USAGE_TRANSFER_SRC_BIT用于生成mipmap
 	// 还用于导出图像
 	CreateImage((uint32_t)vec_size[0][0], (uint32_t)vec_size[0][1], tex._mipLevel, VK_SAMPLE_COUNT_1_BIT,
-		VK_FORMAT_R8G8B8A8_SRGB,
+		format,
 		VK_IMAGE_TILING_OPTIMAL,
 		VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT,
 		VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
 		tex._textureImage, tex._textureImageMemory);
 	// 转换状态 为 复制目标
-	TransitionImageLayout(tex._textureImage, VK_FORMAT_R8G8B8A8_SRGB,
+	TransitionImageLayout(tex._textureImage, format,
 		VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
 		tex._mipLevel);
 
 	// 暂存缓冲 -> 显存缓冲
 	CopyBufferToImageMulti(vec_buffer_stag, tex._textureImage, vec_size);
 	// 转换状态 为 着色器资源
-	TransitionImageLayout(tex._textureImage, VK_FORMAT_R8G8B8A8_SRGB,
+	TransitionImageLayout(tex._textureImage, format,
 		VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, tex._mipLevel);
 
 	// 释放
@@ -3426,7 +3596,7 @@ Texture VK::CreateTexture2D(const std::array<Image*, NUM_MIPMAP_2D>& vec_image)
 
 	// 创建视图
 	tex._textureImageView = CreateImageView(tex._textureImage,
-		VK_FORMAT_R8G8B8A8_SRGB, VK_IMAGE_ASPECT_COLOR_BIT, tex._mipLevel);
+		format, VK_IMAGE_ASPECT_COLOR_BIT, tex._mipLevel);
 
 	tex._width = (uint32_t)vec_size[0][0];
 	tex._height = (uint32_t)vec_size[0][1];
@@ -3477,8 +3647,9 @@ void VK::UpdateTexture2D(Texture tex, const PointU& xy, Image* image, const Rect
 		vkUnmapMemory(_device, vec_buffer_stag_mem[i]);
 	}
 
+	VkFormat format = DL_VK_FORMAT_SRGB_TEXTURE;
 	//转换状态 为 复制目标
-	TransitionImageLayout(tex._textureImage, VK_FORMAT_R8G8B8A8_SRGB,
+	TransitionImageLayout(tex._textureImage, format,
 		VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
 		tex._mipLevel);
 	//暂存缓冲 -> 显存缓冲
@@ -3518,7 +3689,7 @@ void VK::UpdateTexture2D(Texture tex, const PointU& xy, Image* image, const Rect
 	EndSingleTimeCommands(commandBuffer);
 
 	//转换状态 为 着色器资源
-	TransitionImageLayout(tex._textureImage, VK_FORMAT_R8G8B8A8_SRGB,
+	TransitionImageLayout(tex._textureImage, format,
 		VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, tex._mipLevel);
 
 	// 释放
@@ -3531,6 +3702,185 @@ void VK::UpdateTexture2D(Texture tex, const PointU& xy, Image* image, const Rect
 	{
 		delete vec_image[i]._img;
 	}
+}
+
+void VK::ScreenShot(std::string_view path_name)
+{
+	uint32_t width = _extentSwapChain.width;
+	uint32_t height = _extentSwapChain.height;
+	bool support_blit = true;
+
+	// 检查是否支持 blit操作
+	VkFormatProperties format_props;
+
+	vkGetPhysicalDeviceFormatProperties(_physicalDevice, _formatSwapChainImage, &format_props);
+	if (!(format_props.optimalTilingFeatures & VK_FORMAT_FEATURE_BLIT_SRC_BIT))
+	{
+		log("不支持blit，将使用copy替代！");
+		support_blit = false;
+	}
+
+	VkFormat format = DL_VK_FORMAT_SRGB_TEXTURE;
+	// 检查是否支持 blit到 指定格式
+	vkGetPhysicalDeviceFormatProperties(_physicalDevice, format, &format_props);
+	if (!(format_props.linearTilingFeatures & VK_FORMAT_FEATURE_BLIT_DST_BIT))
+	{
+		log("不支持blit到线性布局image，将使用copy替代！");
+		support_blit = false;
+	}
+
+	// 当前交换链图像
+	VkImage src_image = _allImageSwapChain[_currentFrame];
+
+	// 创建线性布局目标图像
+	VkImageCreateInfo create_info{};
+	create_info.sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
+	create_info.imageType = VK_IMAGE_TYPE_2D;
+	create_info.format = format;
+	create_info.extent.width = width;
+	create_info.extent.height = height;
+	create_info.extent.depth = 1;
+	create_info.arrayLayers = 1;
+	create_info.mipLevels = 1;
+	create_info.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+	create_info.samples = VK_SAMPLE_COUNT_1_BIT;
+	create_info.tiling = VK_IMAGE_TILING_LINEAR;
+	create_info.usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT;
+
+	VkImage dst_image;
+	if (vkCreateImage(_device, &create_info, nullptr, &dst_image) != VK_SUCCESS)
+	{
+		log_err0("创建dst_image失败！");
+		return;
+	}
+	// 创建内存内存
+	VkMemoryRequirements memRequirements;
+	VkMemoryAllocateInfo memAllocInfo{};
+	VkDeviceMemory dstImageMemory;
+	vkGetImageMemoryRequirements(_device, dst_image, &memRequirements);
+	memAllocInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
+	memAllocInfo.allocationSize = memRequirements.size;
+	// 内存本地可见，且可作为复制目标
+	memAllocInfo.memoryTypeIndex = FindMemoryType(memRequirements.memoryTypeBits,
+		VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+	if (vkAllocateMemory(_device, &memAllocInfo, nullptr, &dstImageMemory) != VK_SUCCESS)
+	{
+		log_err0("分配指定内存失败！");
+		return;
+	}
+	if (vkBindImageMemory(_device, dst_image, dstImageMemory, 0) != VK_SUCCESS)
+	{
+		log_err0("绑定图像与内存失败！");
+		return;
+	}
+
+	// 将dst_image变为传输目标状态
+	TransitionImageLayout(dst_image, format,
+		VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1);
+
+	// 将src_image变为传输源状态
+	TransitionImageLayout(src_image, _formatSwapChainImage,
+		VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, 1);
+
+	//
+	VkCommandBuffer commandBuffer = BeginSingleTimeCommands();
+	if (support_blit)
+	{
+		VkOffset3D blitSize;
+		blitSize.x = width;
+		blitSize.y = height;
+		blitSize.z = 1;
+		VkImageBlit imageBlitRegion{};
+		imageBlitRegion.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+		imageBlitRegion.srcSubresource.layerCount = 1;
+		imageBlitRegion.srcOffsets[1] = blitSize;
+		imageBlitRegion.dstSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+		imageBlitRegion.dstSubresource.layerCount = 1;
+		imageBlitRegion.dstOffsets[1] = blitSize;
+
+		vkCmdBlitImage(
+			commandBuffer,
+			src_image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+			dst_image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+			1,
+			&imageBlitRegion,
+			VK_FILTER_NEAREST);
+	}
+	else
+	{
+		VkImageCopy imageCopyRegion{};
+		imageCopyRegion.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+		imageCopyRegion.srcSubresource.layerCount = 1;
+		imageCopyRegion.dstSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+		imageCopyRegion.dstSubresource.layerCount = 1;
+		imageCopyRegion.extent.width = width;
+		imageCopyRegion.extent.height = height;
+		imageCopyRegion.extent.depth = 1;
+
+		vkCmdCopyImage(
+			commandBuffer,
+			src_image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+			dst_image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+			1,
+			&imageCopyRegion);
+	}
+	EndSingleTimeCommands(commandBuffer);
+
+	// 将dst_image变为 生成状态
+	TransitionImageLayout(dst_image, format,
+		VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_GENERAL, 1);
+
+	// 将src_image变为 初始状态
+	TransitionImageLayout(src_image, _formatSwapChainImage,
+		VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, 1);
+
+
+	// 返回图像布局
+	VkImageSubresource sub_res{ VK_IMAGE_ASPECT_COLOR_BIT, 0, 0 };
+	VkSubresourceLayout sub_res_layout;
+	vkGetImageSubresourceLayout(_device, dst_image, &sub_res, &sub_res_layout);
+
+	// 映射内存
+	const char* data;
+	vkMapMemory(_device, dstImageMemory, 0, VK_WHOLE_SIZE, 0, (void**)&data);
+	data += sub_res_layout.offset;
+
+	// 使用交换链支持的颜色格式
+	bool color_bgr = false;
+	if (!support_blit)
+	{
+		std::vector<VkFormat> formatsBGR = { VK_FORMAT_B8G8R8A8_SRGB, VK_FORMAT_B8G8R8A8_UNORM, VK_FORMAT_B8G8R8A8_SNORM };
+		color_bgr = (std::find(formatsBGR.begin(), formatsBGR.end(), _formatSwapChainImage) != formatsBGR.end());
+	}
+	Image* image = createImage({ width, height }, ColorDef::CYAN);
+	uint32_t* p = image->GetData();
+	//复制像素（a通道并未填充，需要自己赋ff）
+	for (uint32_t y = 0; y < height; y++)
+	{
+		uint32_t* row = (uint32_t*)data;
+		for (uint32_t x = 0; x < width; x++)
+		{
+			if (color_bgr)
+			{//颜色转换
+				uint32_t abgr = ARGB::ToABGR(*row);
+				*p = 0xff000000 | (abgr << 8 >> 8);
+			}
+			else
+			{
+				*p = *row;
+			}
+			++p;
+			++row;
+		}
+		data += sub_res_layout.rowPitch;
+	}
+	saveImage(image, path_name);
+	delete image;
+
+	//清理资源
+	vkUnmapMemory(_device, dstImageMemory);
+	vkFreeMemory(_device, dstImageMemory, nullptr);
+	vkDestroyImage(_device, dst_image, nullptr);
 }
 
 void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_translucent)

@@ -44,10 +44,10 @@ namespace dl::Tool
 		}
 		{
 			_panelBtn = g_ui->CreatePanel(_panel);
-			_panelBtn->SetLocator(createLocatorY(20));
+			_panelBtn->SetLocator(createLocatorY(40));
 			_panelBtn->SetPosPixel({ 60 + 400, 54 });
 
-			auto arr = { "清除缓存" };
+			auto arr = { "清除缓存", "截图", "导出纹理" };
 			for (auto& str : arr)
 			{
 				auto btn = g_ui->CreateButtonSpriteDefault(UI::Manager::ButtonStyle::NORMAL);
@@ -85,7 +85,14 @@ namespace dl::Tool
 		{
 			g_factory->DeleteBinary(false, true, false);
 		}
-
+		else if (_panelBtn->GetClickIndex() == 1)
+		{
+			g_system->ScreenShot("temp/screeshot.png");
+		}
+		else if (_panelBtn->GetClickIndex() == 2)
+		{
+			g_factory->ExportTexture2D();
+		}
 		// 分辨率控制
 		/*if (g_input->KeyUp(KeyCode::KEY1))
 			g_system->SetFullScreen(FullScreenMode::WINDOW, { 800, 600 });

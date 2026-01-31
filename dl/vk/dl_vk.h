@@ -137,6 +137,13 @@ constexpr std::size_t NUM_GFX_QUAD = NUM_GFX / 4;
 // 持久映射2d ubo（效率似乎差不多）
 constexpr bool USE_MAPPED_2D_UBO = false;
 
+// 交换链表面格式
+constexpr VkFormat DL_VK_FORMAT_SURFACE = VK_FORMAT_B8G8R8A8_SRGB;
+constexpr VkFormat DL_VK_FORMAT_SRGB = VK_FORMAT_B8G8R8A8_SRGB;
+constexpr VkFormat DL_VK_FORMAT_UNORM = VK_FORMAT_B8G8R8A8_UNORM;
+constexpr VkFormat DL_VK_FORMAT_SRGB_TEXTURE = VK_FORMAT_R8G8B8A8_SRGB;
+constexpr VkFormat DL_VK_FORMAT_UNORM_TEXTURE = VK_FORMAT_R8G8B8A8_UNORM;
+
 //! vulkan底层
 class VK
 {
@@ -674,14 +681,14 @@ public:
 
 
 	//! 真正的创建一个纹理，失败返回0
-	size_t CreateTextureReal(Image* image, bool delete_image);
+	size_t CreateTextureReal(Image* image, bool srgb, bool delete_image);
 
 	/**
 	* @brief 创建Texture
 	* @note 如果图像已创建，则直接返回id。失败返回0
 	* @note 空路径返回0
 	*/
-	size_t CreateTexture(std::string_view path_name);
+	size_t CreateTexture(std::string_view path_name, bool srgb = true);
 
 
 	//! 创建Canvas（2d管线资源）
@@ -708,346 +715,10 @@ public:
 	void UpdateTexture2D(Texture tex, const PointU& xy, Image* image, const RectU& rect);
 
 	//！导出交换链图像
-	void ScreenShot(std::string_view path_name)
-	{
-		uint32_t width = _extentSwapChain.width;
-		uint32_t height = _extentSwapChain.height;
-		bool support_blit = true;
-
-		//检查是否支持 blit操作
-		VkFormatProperties format_props;
-
-		vkGetPhysicalDeviceFormatProperties(_physicalDevice, _formatSwapChainImage, &format_props);
-		if (!(format_props.optimalTilingFeatures & VK_FORMAT_FEATURE_BLIT_SRC_BIT))
-		{
-			log("不支持blit，将使用copy替代！");
-			support_blit = false;
-		}
-
-		//检查是否支持 blit到线性image
-		vkGetPhysicalDeviceFormatProperties(_physicalDevice, VK_FORMAT_R8G8B8A8_UNORM, &format_props);
-		if (!(format_props.linearTilingFeatures & VK_FORMAT_FEATURE_BLIT_DST_BIT))
-		{
-			log("不支持blit到线性布局image，将使用copy替代！");
-			support_blit = false;
-		}
-
-		//当前交换链图像
-		VkImage src_image = _allImageSwapChain[_currentFrame];
-
-		//创建线性布局目标图像
-		VkImageCreateInfo create_info{};
-		create_info.sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
-		create_info.imageType = VK_IMAGE_TYPE_2D;
-		create_info.format = VK_FORMAT_R8G8B8A8_UNORM;
-		create_info.extent.width = width;
-		create_info.extent.height = height;
-		create_info.extent.depth = 1;
-		create_info.arrayLayers = 1;
-		create_info.mipLevels = 1;
-		create_info.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
-		create_info.samples = VK_SAMPLE_COUNT_1_BIT;
-		create_info.tiling = VK_IMAGE_TILING_LINEAR;
-		create_info.usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT;
-
-		VkImage dst_image;
-		if (vkCreateImage(_device, &create_info, nullptr, &dst_image) != VK_SUCCESS)
-		{
-			log_err0("创建dst_image失败！");
-			return;
-		}
-		//创建内存内存
-		VkMemoryRequirements memRequirements;
-		VkMemoryAllocateInfo memAllocInfo{};
-		VkDeviceMemory dstImageMemory;
-		vkGetImageMemoryRequirements(_device, dst_image, &memRequirements);
-		memAllocInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
-		memAllocInfo.allocationSize = memRequirements.size;
-		//内存本地可见，且可作为复制目标
-		memAllocInfo.memoryTypeIndex = FindMemoryType(memRequirements.memoryTypeBits,
-			VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
-		if (vkAllocateMemory(_device, &memAllocInfo, nullptr, &dstImageMemory) != VK_SUCCESS)
-		{
-			log_err0("分配指定内存失败！");
-			return;
-		}
-		if (vkBindImageMemory(_device, dst_image, dstImageMemory, 0) != VK_SUCCESS)
-		{
-			log_err0("绑定图像与内存失败！");
-			return;
-		}
-
-		//将dst_image变为传输目标状态
-		TransitionImageLayout(dst_image, VK_FORMAT_R8G8B8A8_UNORM,
-			VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1);
-
-		//将src_image变为传输源状态
-		TransitionImageLayout(src_image, _formatSwapChainImage,
-			VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, 1);
-
-		//
-		VkCommandBuffer commandBuffer = BeginSingleTimeCommands();
-		if (support_blit)
-		{
-			VkOffset3D blitSize;
-			blitSize.x = width;
-			blitSize.y = height;
-			blitSize.z = 1;
-			VkImageBlit imageBlitRegion{};
-			imageBlitRegion.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-			imageBlitRegion.srcSubresource.layerCount = 1;
-			imageBlitRegion.srcOffsets[1] = blitSize;
-			imageBlitRegion.dstSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-			imageBlitRegion.dstSubresource.layerCount = 1;
-			imageBlitRegion.dstOffsets[1] = blitSize;
-
-			vkCmdBlitImage(
-				commandBuffer,
-				src_image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
-				dst_image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-				1,
-				&imageBlitRegion,
-				VK_FILTER_NEAREST);
-		}
-		else
-		{
-			VkImageCopy imageCopyRegion{};
-			imageCopyRegion.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-			imageCopyRegion.srcSubresource.layerCount = 1;
-			imageCopyRegion.dstSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-			imageCopyRegion.dstSubresource.layerCount = 1;
-			imageCopyRegion.extent.width = width;
-			imageCopyRegion.extent.height = height;
-			imageCopyRegion.extent.depth = 1;
-
-			vkCmdCopyImage(
-				commandBuffer,
-				src_image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
-				dst_image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-				1,
-				&imageCopyRegion);
-		}
-		EndSingleTimeCommands(commandBuffer);
-
-		//将dst_image变为 生成状态
-		TransitionImageLayout(dst_image, VK_FORMAT_R8G8B8A8_UNORM,
-			VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_GENERAL, 1);
-
-		//将src_image变为 初始状态
-		TransitionImageLayout(src_image, _formatSwapChainImage,
-			VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, 1);
-
-
-		//返回图像布局
-		VkImageSubresource sub_res{ VK_IMAGE_ASPECT_COLOR_BIT, 0, 0 };
-		VkSubresourceLayout sub_res_layout;
-		vkGetImageSubresourceLayout(_device, dst_image, &sub_res, &sub_res_layout);
-
-		//映射内存
-		const char* data;
-		vkMapMemory(_device, dstImageMemory, 0, VK_WHOLE_SIZE, 0, (void**)&data);
-		data += sub_res_layout.offset;
-
-		//交换链可能是BGR格式（其他均使用RGBA）
-		bool color_bgr = false;
-		if (!support_blit)
-		{
-			std::vector<VkFormat> formatsBGR = { VK_FORMAT_B8G8R8A8_SRGB, VK_FORMAT_B8G8R8A8_UNORM, VK_FORMAT_B8G8R8A8_SNORM };
-			color_bgr = (std::find(formatsBGR.begin(), formatsBGR.end(), _formatSwapChainImage) != formatsBGR.end());
-		}
-		Image* image = createImage({ width, height }, ColorDef::CYAN);
-		uint32_t* p = image->GetData();
-		//复制像素（a通道并未填充，需要自己赋ff）
-		for (uint32_t y = 0; y < height; y++)
-		{
-			uint32_t* row = (uint32_t*)data;
-			for (uint32_t x = 0; x < width; x++)
-			{
-				if (color_bgr)
-				{//颜色转换
-					uint32_t abgr = ARGB::ToABGR(*row);
-					*p = 0xff000000 | (abgr << 8 >> 8);
-				}
-				else
-				{
-					*p = *row;
-				}
-				++p;
-				++row;
-			}
-			data += sub_res_layout.rowPitch;
-		}
-		saveImage(image, path_name);
-		delete image;
-
-		//清理资源
-		vkUnmapMemory(_device, dstImageMemory);
-		vkFreeMemory(_device, dstImageMemory, nullptr);
-		vkDestroyImage(_device, dst_image, nullptr);
-	}
+	void ScreenShot(std::string_view path_name);
 
 	//！导出图像
-	void ExportTexture(Texture tex, std::string_view path_name)
-	{
-		uint32_t width = tex._width;
-		uint32_t height = tex._height;
-		bool support_blit = true;
-
-		//检查是否支持 blit操作
-		VkFormatProperties format_props;
-
-		vkGetPhysicalDeviceFormatProperties(_physicalDevice, VK_FORMAT_R8G8B8A8_UNORM, &format_props);
-		if (!(format_props.optimalTilingFeatures & VK_FORMAT_FEATURE_BLIT_SRC_BIT))
-		{
-			log("不支持blit，将使用copy替代！");
-			support_blit = false;
-		}
-
-		//检查是否支持 blit到线性image
-		vkGetPhysicalDeviceFormatProperties(_physicalDevice, VK_FORMAT_R8G8B8A8_UNORM, &format_props);
-		if (!(format_props.linearTilingFeatures & VK_FORMAT_FEATURE_BLIT_DST_BIT))
-		{
-			log("不支持blit到线性布局image，将使用copy替代！");
-			support_blit = false;
-		}
-
-		//创建线性布局目标图像
-		VkImageCreateInfo create_info{};
-		create_info.sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
-		create_info.imageType = VK_IMAGE_TYPE_2D;
-		create_info.format = VK_FORMAT_R8G8B8A8_UNORM;
-		create_info.extent.width = width;
-		create_info.extent.height = height;
-		create_info.extent.depth = 1;
-		create_info.arrayLayers = 1;
-		create_info.mipLevels = 1;
-		create_info.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
-		create_info.samples = VK_SAMPLE_COUNT_1_BIT;
-		create_info.tiling = VK_IMAGE_TILING_LINEAR;
-		create_info.usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT;
-
-		VkImage dst_image;
-		if (vkCreateImage(_device, &create_info, nullptr, &dst_image) != VK_SUCCESS)
-		{
-			log_err0("创建dst_image失败！");
-			return;
-		}
-		//创建图像内存
-		VkMemoryRequirements memRequirements;
-		VkMemoryAllocateInfo memAllocInfo{};
-		VkDeviceMemory dstImageMemory;
-		vkGetImageMemoryRequirements(_device, dst_image, &memRequirements);
-		memAllocInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
-		memAllocInfo.allocationSize = memRequirements.size;
-		//内存本地可见，且可作为复制目标
-		memAllocInfo.memoryTypeIndex = FindMemoryType(memRequirements.memoryTypeBits,
-			VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
-		if (vkAllocateMemory(_device, &memAllocInfo, nullptr, &dstImageMemory) != VK_SUCCESS)
-		{
-			log_err0("分配指定内存失败！");
-			return;
-		}
-		if (vkBindImageMemory(_device, dst_image, dstImageMemory, 0) != VK_SUCCESS)
-		{
-			log_err0("绑定图像与内存失败！");
-			return;
-		}
-
-		VkImage src_image = tex._textureImage;
-
-		//将dst_image变为传输目标状态
-		TransitionImageLayout(dst_image, VK_FORMAT_R8G8B8A8_UNORM,
-			VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1);
-
-		//将src_image变为传输源状态
-		TransitionImageLayout(src_image, VK_FORMAT_R8G8B8A8_UNORM,
-			VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, 1);
-
-		//
-		VkCommandBuffer commandBuffer = BeginSingleTimeCommands();
-		if (support_blit)
-		{
-			VkOffset3D blitSize;
-			blitSize.x = width;
-			blitSize.y = height;
-			blitSize.z = 1;
-			VkImageBlit imageBlitRegion{};
-			imageBlitRegion.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-			imageBlitRegion.srcSubresource.layerCount = 1;
-			imageBlitRegion.srcOffsets[1] = blitSize;
-			imageBlitRegion.dstSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-			imageBlitRegion.dstSubresource.layerCount = 1;
-			imageBlitRegion.dstOffsets[1] = blitSize;
-
-			vkCmdBlitImage(
-				commandBuffer,
-				src_image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
-				dst_image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-				1,
-				&imageBlitRegion,
-				VK_FILTER_NEAREST);
-		}
-		else
-		{
-			VkImageCopy imageCopyRegion{};
-			imageCopyRegion.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-			imageCopyRegion.srcSubresource.layerCount = 1;
-			imageCopyRegion.dstSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-			imageCopyRegion.dstSubresource.layerCount = 1;
-			imageCopyRegion.extent.width = width;
-			imageCopyRegion.extent.height = height;
-			imageCopyRegion.extent.depth = 1;
-
-			vkCmdCopyImage(
-				commandBuffer,
-				src_image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
-				dst_image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-				1,
-				&imageCopyRegion);
-		}
-		EndSingleTimeCommands(commandBuffer);
-
-		//将dst_image变为 生成状态
-		TransitionImageLayout(dst_image, VK_FORMAT_R8G8B8A8_UNORM,
-			VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_GENERAL, 1);
-
-		//将src_image变为 初始状态
-		TransitionImageLayout(src_image, VK_FORMAT_R8G8B8A8_UNORM,
-			VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, 1);
-
-
-		//返回图像布局
-		VkImageSubresource sub_res{ VK_IMAGE_ASPECT_COLOR_BIT, 0, 0 };
-		VkSubresourceLayout sub_res_layout;
-		vkGetImageSubresourceLayout(_device, dst_image, &sub_res, &sub_res_layout);
-
-		//映射内存
-		const char* data;
-		vkMapMemory(_device, dstImageMemory, 0, VK_WHOLE_SIZE, 0, (void**)&data);
-		data += sub_res_layout.offset;
-
-		Image* image = createImage({ width, height }, ColorDef::CYAN);
-		uint32_t* p = image->GetData();
-		//复制像素（a通道并未填充，需要自己赋ff）
-		for (uint32_t y = 0; y < height; y++)
-		{
-			uint32_t* row = (uint32_t*)data;
-			for (uint32_t x = 0; x < width; x++)
-			{
-				*p = *row;
-				++p;
-				++row;
-			}
-			data += sub_res_layout.rowPitch;
-		}
-		saveImage(image, path_name);
-		delete image;
-
-		//清理资源
-		vkUnmapMemory(_device, dstImageMemory);
-		vkFreeMemory(_device, dstImageMemory, nullptr);
-		vkDestroyImage(_device, dst_image, nullptr);
-	}
+	void ExportTexture(Texture tex, std::string_view path_name);
 
 	//! 生成mipmap
 	void GenerateMipmaps(VkImage image, VkFormat imageFormat, int32_t texWidth, int32_t texHeight, uint32_t mipLevels);
@@ -1262,7 +933,7 @@ private:
 
 		//创建默认3d管线贴图
 		Image* image = createImage({ 32, 32 }, ColorDef::GRAY);
-		size_t id = CreateTextureReal(image, true);
+		size_t id = CreateTextureReal(image, true, true);
 		assert(id == 0);
 		_mapPath2Texture[""] = 0;
 
