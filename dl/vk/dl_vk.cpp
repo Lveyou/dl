@@ -383,7 +383,7 @@ void VK::_create_swap_chain(GLFWwindow* window)
 	createInfo.imageArrayLayers = 1;
 	createInfo.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
 		| VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
-	//截图必须依赖 VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+	// 截图必须依赖 VK_IMAGE_USAGE_TRANSFER_SRC_BIT
 
 	QueueFamilyIndices indices = _find_queue_families(_physicalDevice);
 	uint32_t queueFamilyIndices[] = { indices._graphicsFamily.value(), indices._presentFamily.value() };
@@ -1636,7 +1636,7 @@ size_t VK::CreateTextureReal(Image* image, bool srgb, bool delete_image)
 	if (delete_image)
 		delete image;
 	VkFormat format = srgb ? DL_VK_FORMAT_SRGB_TEXTURE : DL_VK_FORMAT_UNORM_TEXTURE;
-	//创建显存图像，VK_IMAGE_USAGE_TRANSFER_SRC_BIT用于生成mipmap
+	// 创建显存图像，VK_IMAGE_USAGE_TRANSFER_SRC_BIT用于生成mipmap
 	CreateImage((uint32_t)size[0], (uint32_t)size[1], tex._mipLevel, VK_SAMPLE_COUNT_1_BIT,
 		format,
 		VK_IMAGE_TILING_OPTIMAL,
@@ -3568,12 +3568,12 @@ Texture VK::CreateTexture2D(const std::array<Image*, NUM_MIPMAP_2D>& vec_image)
 		vkUnmapMemory(_device, vec_buffer_stag_mem[i]);
 	}
 	VkFormat format = DL_VK_FORMAT_SRGB_TEXTURE;
-	// 创建显存图像，VK_IMAGE_USAGE_TRANSFER_SRC_BIT用于生成mipmap
-	// 还用于导出图像
+	// 创建显存图像
+	// VK_IMAGE_USAGE_TRANSFER_SRC_BIT 用于导出图像
 	CreateImage((uint32_t)vec_size[0][0], (uint32_t)vec_size[0][1], tex._mipLevel, VK_SAMPLE_COUNT_1_BIT,
 		format,
 		VK_IMAGE_TILING_OPTIMAL,
-		VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT,
+		VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT,
 		VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
 		tex._textureImage, tex._textureImageMemory);
 	// 转换状态 为 复制目标
