@@ -1264,10 +1264,11 @@ void VK::Render(GLFWwindow* window,
     }
 #endif
 
+	// 等待GPU完成
 	constexpr auto TIME_OUT = std::numeric_limits<uint64_t>::max();
 	vkWaitForFences(_device, 1, &_allFenceInFlight[_currentFrame], VK_TRUE, TIME_OUT);
 	vkResetFences(_device, 1, &_allFenceInFlight[_currentFrame]);
-	// 获得交换链图像
+	// 获得交换链图像（wait semaphore锁住）
 	uint32_t index_image;
 	VkResult result = vkAcquireNextImageKHR(_device, _swapChain, TIME_OUT,
 		_allSemaphoreImageAvailable[_currentFrame], VK_NULL_HANDLE, &index_image);
@@ -1286,9 +1287,6 @@ void VK::Render(GLFWwindow* window,
 		return;
 	}
 next:
-	//只有在我们提交工作时才重置围栏
-	vkResetFences(_device, 1, &_allFenceInFlight[_currentFrame]);
-
 	//更新统一缓冲
 	_update_uniform_buffer(_currentFrame);
 
@@ -1314,7 +1312,7 @@ next:
 	VkSemaphore signalSemaphores[] = { _allSemaphoreRenderFinished[_currentFrame] };
 	submitInfo.signalSemaphoreCount = 1;
 	submitInfo.pSignalSemaphores = signalSemaphores;
-	//提交
+	//提交（等待wait semaphore解锁，并将signal semaphore锁住）
 	if (vkQueueSubmit(_graphicsQueue, 1, &submitInfo, _allFenceInFlight[_currentFrame]) != VK_SUCCESS)
 	{
 		log_damage0("命令缓冲区提交失败！");
@@ -1332,6 +1330,7 @@ next:
 	presentInfo.pImageIndices = &index_image;
 	presentInfo.pResults = nullptr; // Optional
 
+	// 等待signal semaphore解锁
 	result = vkQueuePresentKHR(_presentQueue, &presentInfo);
 	if (result == VK_ERROR_OUT_OF_DATE_KHR
 		|| result == VK_SUBOPTIMAL_KHR
