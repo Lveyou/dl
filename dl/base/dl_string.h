@@ -172,31 +172,8 @@ namespace String
 */
 inline Float toFloat(std::string_view str, Float default_v = 0)
 {
-	if (str.empty())
-		return default_v;
-	
-	if constexpr (std::is_same_v<Float, float>)
-	{
-		try
-		{
-			return std::stof(str.data());
-		}
-		catch (...)
-		{
-			return default_v;
-		}
-	}
-	else if constexpr (std::is_same_v<Float, double>)
-	{
-		try
-		{
-			return std::stod(str.data());
-		}
-		catch (...)
-		{
-			return default_v;
-		}
-	}
+	std::from_chars(str.data(), str.data() + str.size(), default_v);
+	return default_v;
 }
 /**
 * @brief 转为整数，失败返回设定的默认值
@@ -204,14 +181,8 @@ inline Float toFloat(std::string_view str, Float default_v = 0)
 */
 inline int toInt(std::string_view str, int default_v = 0)
 {
-	try
-	{
-		return std::stoi(str.data());
-	}
-	catch (...)
-	{
-		return default_v;
-	}
+	std::from_chars(str.data(), str.data() + str.size(), default_v);
+	return default_v;
 }
 /**
 * @brief 转为整数，失败返回设定的默认值
@@ -219,29 +190,16 @@ inline int toInt(std::string_view str, int default_v = 0)
 */
 inline int64_t toInt64(std::string_view str, int64_t default_v = 0)
 {
-	try
-	{
-		return std::stoll(str.data());
-	}
-	catch (...)
-	{
-		return default_v;
-	}
+	std::from_chars(str.data(), str.data() + str.size(), default_v);
+	return default_v;
 }
 /**
 * @brief 转为整数，失败不修改原值
 */
 inline bool getInt(std::string_view str, int& ret)
 {
-	try
-	{
-		ret = std::stoi(str.data());
-	}
-	catch (...)
-	{
-		return false;
-	}
-	return true;
+	std::from_chars_result r = std::from_chars(str.data(), str.data() + str.size(), ret);
+	return r.ec == std::errc();
 }
 
 /**

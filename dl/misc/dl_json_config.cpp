@@ -245,7 +245,7 @@ using json = nlohmann::json;
 		}
 		// json get函数
 		str += fmt::format(R"(
-namespace dl::Json
+namespace Json
 {{
 /**
 * @brief 从json返回值，不存在则返回false
