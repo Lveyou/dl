@@ -2,7 +2,7 @@ project('SIMDe', 'c', 'cpp',
         default_options: ['c_std=c99'],
         license: 'MIT',
         meson_version : '>=0.54.0',
-        version: '0.8.2')
+        version: '0.8.4')
 # also update SIMDE_VESION_* in simde/simde-common.h
 
 cc = meson.get_compiler('c')
@@ -351,11 +351,13 @@ simde_avx512_families = [
   'dpwssd',
   'dpwssds',
   'expand',
+  'expandloadu',
   'extract',
   'fixupimm',
   'fixupimm_round',
   'flushsubnormal',
   'fmadd',
+  'fmaddsub',
   'fmsub',
   'fnmadd',
   'fnmsub',
@@ -499,6 +501,7 @@ if not meson.is_subproject()
       'simde/x86/avx512.h',
       'simde/x86/avx2.h',
       'simde/x86/avx.h',
+      'simde/x86/bmi.h',
       'simde/x86/clmul.h',
       'simde/x86/fma.h',
       'simde/x86/f16c.h',

@@ -27,7 +27,7 @@ RUN \
   apt-get upgrade -y && \
   apt-get install -yq --no-install-recommends \
     git build-essential vim \
-    ccache cmake ninja-build \
+    ccache ninja-build \
     '^clang-[0-9\.]+$' \
     '^llvm-[0-9\.]+$' \
     '^g(cc|\+\+)-[0-9\.]+$' \
@@ -39,7 +39,7 @@ RUN \
 
 # Meson on stable is too old, and we want to make sure we keep 0.55
 # working for a while.
-RUN pipx install meson==0.55.0
+RUN pipx install meson==0.55.1
 
 # GCC cross-compilers
 RUN \
@@ -54,7 +54,7 @@ RUN \
     PACKAGES_TO_INSTALL="${PACKAGES_TO_INSTALL} $(apt-file search -x "/usr/bin/$(/tmp/simde-bin/arch2gcc.sh ${ARCH})-(ar|g(cc|\+\+)-[0-9\.]+)" | awk -F: '{ print $1}')"; \
   done; \
   echo ${PACKAGES_TO_INSTALL} ; \
-  apt-get install -yq ${PACKAGES_TO_INSTALL}
+  apt-get install -yq $(echo ${PACKAGES_TO_INSTALL} | tr ' ' '\n' | grep -v -- -9- | tr '\n' ' ')
 
 ENV PATH="/usr/lib/ccache:$PATH:/root/.local/bin:/root/.jsvu/bin"
 
