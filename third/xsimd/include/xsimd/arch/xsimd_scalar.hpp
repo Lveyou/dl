@@ -32,6 +32,11 @@
 
 namespace xsimd
 {
+    template <class T, class A>
+    class batch;
+    template <class T, class A>
+    class batch_bool;
+
     using std::abs;
 
     using std::acos;
@@ -83,16 +88,53 @@ namespace xsimd
     using std::tgamma;
     using std::trunc;
 
-    template <typename T>
-    XSIMD_INLINE constexpr typename std::enable_if<std::is_integral<T>::value && std::is_signed<T>::value, T>::type
-    abs(T v) noexcept
+    XSIMD_INLINE signed char abs(signed char v)
     {
         return v < 0 ? -v : v;
     }
 
-    template <typename T>
-    XSIMD_INLINE constexpr typename std::enable_if<std::is_integral<T>::value && std::is_unsigned<T>::value, T>::type
-    abs(T v) noexcept
+    namespace detail
+    {
+        // Use templated type here to prevent automatic instantiation that may
+        // ends up in a warning
+        template <typename char_type>
+        XSIMD_INLINE char abs(char_type v, std::true_type)
+        {
+            return v;
+        }
+        template <typename char_type>
+        XSIMD_INLINE char abs(char_type v, std::false_type)
+        {
+            return v < 0 ? -v : v;
+        }
+    }
+
+    XSIMD_INLINE char abs(char v)
+    {
+        return detail::abs(v, std::is_unsigned<char>::type {});
+    }
+
+    XSIMD_INLINE short abs(short v)
+    {
+        return v < 0 ? -v : v;
+    }
+    XSIMD_INLINE unsigned char abs(unsigned char v)
+    {
+        return v;
+    }
+    XSIMD_INLINE unsigned short abs(unsigned short v)
+    {
+        return v;
+    }
+    XSIMD_INLINE unsigned int abs(unsigned int v)
+    {
+        return v;
+    }
+    XSIMD_INLINE unsigned long abs(unsigned long v)
+    {
+        return v;
+    }
+    XSIMD_INLINE unsigned long long abs(unsigned long long v)
     {
         return v;
     }
@@ -258,27 +300,10 @@ namespace xsimd
         return x << shift;
     }
 
-    template <size_t shift, class T>
-    XSIMD_INLINE typename std::enable_if<std::is_integral<T>::value, T>::type
-    bitwise_lshift(T x) noexcept
-    {
-        constexpr auto bits = std::numeric_limits<T>::digits + std::numeric_limits<T>::is_signed;
-        static_assert(shift < bits, "Count must be less than the number of bits in T");
-        return x << shift;
-    }
-
     template <class T0, class T1>
     XSIMD_INLINE typename std::enable_if<std::is_integral<T0>::value && std::is_integral<T1>::value, T0>::type
     bitwise_rshift(T0 x, T1 shift) noexcept
     {
-        return x >> shift;
-    }
-    template <size_t shift, class T>
-    XSIMD_INLINE typename std::enable_if<std::is_integral<T>::value, T>::type
-    bitwise_rshift(T x) noexcept
-    {
-        constexpr auto bits = std::numeric_limits<T>::digits + std::numeric_limits<T>::is_signed;
-        static_assert(shift < bits, "Count must be less than the number of bits in T");
         return x >> shift;
     }
 
@@ -422,32 +447,16 @@ namespace xsimd
     XSIMD_INLINE typename std::enable_if<std::is_integral<T0>::value && std::is_integral<T1>::value, T0>::type
     rotl(T0 x, T1 shift) noexcept
     {
-        constexpr auto bits = std::numeric_limits<T0>::digits + std::numeric_limits<T0>::is_signed;
-        return (x << shift) | (x >> (bits - shift));
-    }
-    template <size_t count, class T>
-    XSIMD_INLINE typename std::enable_if<std::is_integral<T>::value, T>::type
-    rotl(T x) noexcept
-    {
-        constexpr auto bits = std::numeric_limits<T>::digits + std::numeric_limits<T>::is_signed;
-        static_assert(count < bits, "Count must be less than the number of bits in T");
-        return (x << count) | (x >> (bits - count));
+        constexpr auto N = std::numeric_limits<T0>::digits;
+        return (x << shift) | (x >> (N - shift));
     }
 
     template <class T0, class T1>
     XSIMD_INLINE typename std::enable_if<std::is_integral<T0>::value && std::is_integral<T1>::value, T0>::type
     rotr(T0 x, T1 shift) noexcept
     {
-        constexpr auto bits = std::numeric_limits<T0>::digits + std::numeric_limits<T0>::is_signed;
-        return (x >> shift) | (x << (bits - shift));
-    }
-    template <size_t count, class T>
-    XSIMD_INLINE typename std::enable_if<std::is_integral<T>::value, T>::type
-    rotr(T x) noexcept
-    {
-        constexpr auto bits = std::numeric_limits<T>::digits + std::numeric_limits<T>::is_signed;
-        static_assert(count < bits, "Count must be less than the number of bits in T");
-        return (x >> count) | (x << (bits - count));
+        constexpr auto N = std::numeric_limits<T0>::digits;
+        return (x >> shift) | (x << (N - shift));
     }
 
     template <class T>
@@ -501,11 +510,7 @@ namespace xsimd
     template <class T, class = typename std::enable_if<std::is_scalar<T>::value>::type>
     XSIMD_INLINE bool is_flint(const T& x) noexcept
     {
-#ifdef __FAST_MATH__
-        return (x - std::trunc(x)) == T(0);
-#else
         return std::isnan(x - x) ? false : (x - std::trunc(x)) == T(0);
-#endif
     }
 
     template <class T, class = typename std::enable_if<std::is_scalar<T>::value>::type>
@@ -737,6 +742,20 @@ namespace xsimd
 
     namespace detail
     {
+        template <class T>
+        struct value_type_or_type_helper
+        {
+            using type = T;
+        };
+        template <class T, class A>
+        struct value_type_or_type_helper<batch<T, A>>
+        {
+            using type = T;
+        };
+
+        template <class T>
+        using value_type_or_type = typename value_type_or_type_helper<T>::type;
+
         template <class T0, class T1>
         XSIMD_INLINE typename std::enable_if<std::is_integral<T1>::value, T0>::type
         ipow(const T0& x, const T1& n) noexcept
@@ -745,7 +764,7 @@ namespace xsimd
             T0 a = x;
             T1 b = n;
             bool const recip = b < 0;
-            T0 r(static_cast<T0>(1));
+            T0 r(static_cast<value_type_or_type<T0>>(1));
             while (1)
             {
                 if (b & 1)
@@ -1104,24 +1123,24 @@ namespace xsimd
         XSIMD_HASSINCOS_TRAIT(__sincos);
         XSIMD_HASSINCOS_TRAIT(__sincosf);
 
-        struct common_sincosf
+        struct generic_sincosf
         {
             template <class T>
-            XSIMD_INLINE typename std::enable_if<XSIMD_HASSINCOS(sincosf, T)>::type
+            XSIMD_INLINE typename std::enable_if<XSIMD_HASSINCOS(sincosf, T), void>::type
             operator()(float val, T& s, T& c)
             {
                 sincosf(val, &s, &c);
             }
 
             template <class T>
-            XSIMD_INLINE typename std::enable_if<!XSIMD_HASSINCOS(sincosf, T) && XSIMD_HASSINCOS(__sincosf, T)>::type
+            XSIMD_INLINE typename std::enable_if<!XSIMD_HASSINCOS(sincosf, T) && XSIMD_HASSINCOS(__sincosf, T), void>::type
             operator()(float val, T& s, T& c)
             {
                 __sincosf(val, &s, &c);
             }
 
             template <class T>
-            XSIMD_INLINE typename std::enable_if<!XSIMD_HASSINCOS(sincosf, T) && !XSIMD_HASSINCOS(__sincosf, T)>::type
+            XSIMD_INLINE typename std::enable_if<!XSIMD_HASSINCOS(sincosf, T) && !XSIMD_HASSINCOS(__sincosf, T), void>::type
             operator()(float val, T& s, T& c)
             {
                 s = std::sin(val);
@@ -1129,24 +1148,24 @@ namespace xsimd
             }
         };
 
-        struct common_sincos
+        struct generic_sincos
         {
             template <class T>
-            XSIMD_INLINE typename std::enable_if<XSIMD_HASSINCOS(sincos, T)>::type
+            XSIMD_INLINE typename std::enable_if<XSIMD_HASSINCOS(sincos, T), void>::type
             operator()(double val, T& s, T& c)
             {
                 sincos(val, &s, &c);
             }
 
             template <class T>
-            XSIMD_INLINE typename std::enable_if<!XSIMD_HASSINCOS(sincos, T) && XSIMD_HASSINCOS(__sincos, T)>::type
+            XSIMD_INLINE typename std::enable_if<!XSIMD_HASSINCOS(sincos, T) && XSIMD_HASSINCOS(__sincos, T), void>::type
             operator()(double val, T& s, T& c)
             {
                 __sincos(val, &s, &c);
             }
 
             template <class T>
-            XSIMD_INLINE typename std::enable_if<!XSIMD_HASSINCOS(sincos, T) && !XSIMD_HASSINCOS(__sincos, T)>::type
+            XSIMD_INLINE typename std::enable_if<!XSIMD_HASSINCOS(sincos, T) && !XSIMD_HASSINCOS(__sincos, T), void>::type
             operator()(double val, T& s, T& c)
             {
                 s = std::sin(val);
@@ -1161,14 +1180,14 @@ namespace xsimd
     XSIMD_INLINE std::pair<float, float> sincos(float val) noexcept
     {
         float s, c;
-        detail::common_sincosf {}(val, s, c);
+        detail::generic_sincosf {}(val, s, c);
         return std::make_pair(s, c);
     }
 
     XSIMD_INLINE std::pair<double, double> sincos(double val) noexcept
     {
         double s, c;
-        detail::common_sincos {}(val, s, c);
+        detail::generic_sincos {}(val, s, c);
         return std::make_pair(s, c);
     }
 
@@ -1187,7 +1206,7 @@ namespace xsimd
     }
 #endif
 
-    template <class T, class = typename std::enable_if<std::is_floating_point<T>::value>::type>
+    template <class T, class _ = typename std::enable_if<std::is_floating_point<T>::value, void>::type>
     XSIMD_INLINE T frexp(T const& val, int& exp) noexcept
     {
         return std::frexp(val, &exp);
@@ -1199,18 +1218,6 @@ namespace xsimd
         return cond ? true_br : false_br;
     }
 
-    template <class T>
-    XSIMD_INLINE constexpr bool batch_bool_cast(bool b) noexcept
-    {
-        return b;
-    }
-
-    template <class T_out, class T_in>
-    XSIMD_INLINE constexpr T_out batch_cast(T_in const& val) noexcept
-    {
-        static_assert(!std::is_same<T_out, bool>::value, "cannot convert to bool, use !x or x != 0");
-        return static_cast<T_out>(val);
-    }
 }
 
 #endif

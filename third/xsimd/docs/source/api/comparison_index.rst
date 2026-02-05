@@ -26,7 +26,7 @@
    }
    </style>
 
-Comparison Operators
+Comparison operators
 ====================
 
 Ordering:

@@ -239,8 +239,8 @@ struct batch_int_test
             array_type expected;
             std::transform(lhs.cbegin(), lhs.cend(), expected.begin(),
                            [nb_sh](const value_type& v)
-                           { return xsimd::abs(v) << nb_sh; });
-            batch_type res = abs(batch_lhs()) << nb_sh;
+                           { return v << nb_sh; });
+            batch_type res = batch_lhs() << nb_sh;
             INFO("batch << scalar");
             CHECK_BATCH_EQ(res, expected);
         }
@@ -249,8 +249,8 @@ struct batch_int_test
             array_type expected;
             std::transform(lhs.cbegin(), lhs.cend(), shift.cbegin(), expected.begin(),
                            [](const value_type& l, const value_type& r)
-                           { return xsimd::abs(l) << r; });
-            batch_type res = abs(batch_lhs()) << batch_shift();
+                           { return l << r; });
+            batch_type res = batch_lhs() << batch_shift();
             INFO("batch << batch");
             CHECK_BATCH_EQ(res, expected);
         }
@@ -285,15 +285,21 @@ struct batch_int_test
         for (int32_t i = 0; i < s; ++i)
         {
             res = lhs << i;
-            batch_type expected(value_type(1) << i);
-            CHECK_BATCH_EQ(res, expected);
+            value_type expected = value_type(1) << i;
+            for (std::size_t j = 0; j < size; ++j)
+            {
+                CHECK_EQ(res.get(j), expected);
+            }
         }
         lhs = batch_type(std::numeric_limits<value_type>::max());
         for (int32_t i = 0; i < s; ++i)
         {
-            res = lhs >> i;
-            batch_type expected(std::numeric_limits<value_type>::max() >> i);
-            CHECK_BATCH_EQ(res, expected);
+            res = lhs >> value_type(i);
+            value_type expected = std::numeric_limits<value_type>::max() >> i;
+            for (std::size_t j = 0; j < size; ++j)
+            {
+                CHECK_EQ(res.get(j), expected);
+            }
         }
     }
 

@@ -4,26 +4,24 @@
 
    The full license is in the file LICENSE, distributed with this software.
 
-Batch of Complex Numbers
+Batch of complex numbers
 ========================
 
 .. doxygenclass:: xsimd::batch< std::complex< T >, A >
    :project: xsimd
    :members:
 
-Operations Specific to Batches of Complex Numbers
+Operations specific to batches of complex numbers
 -------------------------------------------------
 
 .. doxygengroup:: batch_complex
    :project: xsimd
    :content-only:
 
-XTL Complex Support
+XTL complex support
 -------------------
 
 If the preprocessor token ``XSIMD_ENABLE_XTL_COMPLEX`` is defined, ``xsimd``
 provides constructors of ``xsimd::batch< std::complex< T >, A >`` from
-``xtl::xcomplex``, similar to those for ``std::complex``.  This requires `XTL`_
+``xtl::xcomplex``, similar to those for ``std::complex``.  This requires ``xtl``
 to be installed.
-
-.. _XTL: https://github.com/xtensor-stack/xtl

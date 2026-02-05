@@ -14,7 +14,6 @@
 
 #include "test_utils.hpp"
 
-#ifndef __FAST_MATH__
 namespace detail
 {
     template <class T, bool is_int = std::is_integral<typename T::value_type>::value>
@@ -50,7 +49,6 @@ namespace detail
         }
     };
 }
-#endif
 
 template <class B>
 struct basic_math_test
@@ -71,7 +69,7 @@ struct basic_math_test
         {
             lhs[i] = value_type(i) / 4 + value_type(1.2) * std::sqrt(value_type(i + 0.25)) + value_type(1.);
             rhs[i] = value_type(10.2) / (i + 2) + value_type(0.25) + value_type(1.);
-            clip_input[i] = static_cast<value_type>(i) * value_type(0.25);
+            clip_input[i] = i * value_type(0.25);
             from_input[i] = rhs[i] - value_type(1);
         }
     }
@@ -122,7 +120,6 @@ struct basic_math_test
         CHECK_BATCH_EQ(res, expected);
     }
 
-#ifndef __FAST_MATH__
     void test_isfinite()
     {
         detail::infinity_tester<batch_type>::test_isfinite();
@@ -132,7 +129,6 @@ struct basic_math_test
     {
         detail::infinity_tester<batch_type>::test_isinf();
     }
-#endif
 
     void test_nextafter()
     {
@@ -174,10 +170,8 @@ TEST_CASE_TEMPLATE("[basic math tests]", B, BATCH_MATH_TYPES)
     SUBCASE("remainder") { Test.test_remainder(); }
     SUBCASE("fdim") { Test.test_fdim(); }
     SUBCASE("clip") { Test.test_clip(); }
-#ifndef __FAST_MATH__
     SUBCASE("isfinite") { Test.test_isfinite(); }
     SUBCASE("isinf") { Test.test_isinf(); }
-#endif
     SUBCASE("nextafter") { Test.test_nextafter(); }
 }
 #endif

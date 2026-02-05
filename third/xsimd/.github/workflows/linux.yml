@@ -8,36 +8,41 @@ defaults:
     shell: bash -l {0}
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-20.04
     name: '${{ matrix.sys.compiler }} ${{ matrix.sys.version }} - ${{ matrix.sys.flags }}'
     strategy:
       matrix:
         sys:
-          - { compiler: 'gcc',   version: '12',  flags: 'force_no_instr_set' }
-          - { compiler: 'gcc',   version: '13',  flags: 'enable_xtl_complex' }
-          - { compiler: 'gcc',   version: '14',  flags: 'avx' }
-          - { compiler: 'gcc',   version: '13', flags: 'avx512' }
-          - { compiler: 'gcc',   version: '12', flags: 'i386' }
-          - { compiler: 'gcc',   version: '13', flags: 'avx512pf' }
-          - { compiler: 'gcc',   version: '13', flags: 'avx512vbmi' }
-          - { compiler: 'gcc',   version: '14', flags: 'avx512vbmi2' }
-          - { compiler: 'gcc',   version: '13', flags: 'avx512vnni' }
-          - { compiler: 'clang', version: '16',  flags: 'force_no_instr_set' }
-          - { compiler: 'clang', version: '16', flags: 'enable_xtl_complex' }
-          - { compiler: 'clang', version: '17', flags: 'avx' }
-          - { compiler: 'clang', version: '17', flags: 'sse3' }
-          - { compiler: 'clang', version: '18', flags: 'avx512' }
+          - { compiler: 'gcc',   version: '7',  flags: 'force_no_instr_set' }
+          - { compiler: 'gcc',   version: '8',  flags: 'enable_xtl_complex' }
+          - { compiler: 'gcc',   version: '9',  flags: 'avx' }
+          #- { compiler: 'gcc',   version: '10', flags: 'avx512' } buggy
+          - { compiler: 'gcc',   version: '11', flags: 'avx512' }
+          - { compiler: 'gcc',   version: '11', flags: 'i386' }
+          - { compiler: 'gcc',   version: '11', flags: 'avx512pf' }
+          - { compiler: 'gcc',   version: '11', flags: 'avx512vbmi' }
+          - { compiler: 'gcc',   version: '11', flags: 'avx512vnni' }
+          - { compiler: 'clang', version: '8',  flags: 'force_no_instr_set' }
+          - { compiler: 'clang', version: '10', flags: 'enable_xtl_complex' }
+          - { compiler: 'clang', version: '12', flags: 'avx' }
+          - { compiler: 'clang', version: '13', flags: 'sse3' }
+          - { compiler: 'clang', version: '14', flags: 'avx512' }
     steps:
     - name: Setup compiler
-      if: ${{ matrix.sys.compiler == 'gcc' }}
+      if: ${{ matrix.sys.compiler == 'gcc' }}
       run: |
         GCC_VERSION=${{ matrix.sys.version }}
-        sudo apt-get update
-        sudo apt-get --no-install-suggests --no-install-recommends install g++-$GCC_VERSION
-        sudo dpkg --add-architecture i386
-        sudo add-apt-repository ppa:ubuntu-toolchain-r/test
-        sudo apt-get update
-        sudo apt-get --no-install-suggests --no-install-recommends install gcc-$GCC_VERSION-multilib g++-$GCC_VERSION-multilib linux-libc-dev:i386
+        if [[ $GCC_VERSION == '6' || $GCC_VERSION == '7' || $GCC_VERSION == '8' ]]; then
+        #sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+          sudo apt-get update
+          sudo apt-get --no-install-suggests --no-install-recommends install g++-$GCC_VERSION
+        fi
+        if [[ '${{ matrix.sys.flags }}' -eq 'i386' ]]; then
+          sudo dpkg --add-architecture i386
+          sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+          sudo apt-get update
+          sudo apt-get --no-install-suggests --no-install-recommends install gcc-$GCC_VERSION-multilib g++-$GCC_VERSION-multilib linux-libc-dev:i386
+        fi
         CC=gcc-$GCC_VERSION
         echo "CC=$CC" >> $GITHUB_ENV
         CXX=g++-$GCC_VERSION
@@ -45,10 +50,17 @@ jobs:
     - name: Setup compiler
       if: ${{ matrix.sys.compiler == 'clang' }}
       run: |
-        LLVM_VERSION=${{ matrix.sys.version }}
+        LLVM_VERSION=${{ matrix.sys.version }}
+        #sudo add-apt-repository ppa:ubuntu-toolchain-r/test || exit 1
+        wget -O - https://apt.llvm.org/llvm-snapshot.gpg.key | sudo apt-key add - || exit 1
+        if [[ $LLVM_VERSION -ge 13 ]]; then
+          sudo add-apt-repository "deb http://apt.llvm.org/focal/ llvm-toolchain-focal-$LLVM_VERSION main" || exit 1
+        else
+          sudo add-apt-repository "deb http://apt.llvm.org/focal/ llvm-toolchain-focal main" || exit 1
+        fi || exit 1
         sudo apt-get update || exit 1
         sudo apt-get --no-install-suggests --no-install-recommends install clang-$LLVM_VERSION || exit 1
-        sudo apt-get --no-install-suggests --no-install-recommends install g++ g++-multilib || exit 1
+        sudo apt-get --no-install-suggests --no-install-recommends install g++-9 g++-9-multilib || exit 1
         sudo ln -s /usr/include/asm-generic /usr/include/asm
         CC=clang-$LLVM_VERSION
         echo "CC=$CC" >> $GITHUB_ENV
@@ -57,7 +69,7 @@ jobs:
     - name: Checkout xsimd
       uses: actions/checkout@v3
     - name: Install mamba
-      uses: mamba-org/setup-micromamba@v2
+      uses: mamba-org/setup-micromamba@v1
       with:
         environment-file: environment.yml
     - name: Setup SDE
@@ -66,7 +78,7 @@ jobs:
     - name: Configure build
       env:
         CC: ${{ env.CC }}
-        CXX: ${{ env.CXX }}
+        CXX: ${{ env.CXX }}
       run: |
         if [[ '${{ matrix.sys.flags }}' == 'enable_xtl_complex' ]]; then
           CMAKE_EXTRA_ARGS="$CMAKE_EXTRA_ARGS -DENABLE_XTL_COMPLEX=ON"
@@ -85,9 +97,6 @@ jobs:
         fi
         if [[ '${{ matrix.sys.flags }}' == 'avx512vbmi' ]]; then
           CMAKE_EXTRA_ARGS="$CMAKE_EXTRA_ARGS -DTARGET_ARCH=cannonlake"
-        fi
-        if [[ '${{ matrix.sys.flags }}' == 'avx512vbmi2' ]]; then
-          CMAKE_EXTRA_ARGS="$CMAKE_EXTRA_ARGS -DTARGET_ARCH=icelake-server"
         fi
         if [[ '${{ matrix.sys.flags }}' == 'avx512vnni' ]]; then
           CMAKE_EXTRA_ARGS="$CMAKE_EXTRA_ARGS -DTARGET_ARCH=knm"
@@ -122,7 +131,7 @@ jobs:
         cd _build
         cd test
         if echo '${{ matrix.sys.flags }}' | grep -q 'avx512' ; then
-          ../../sde-external-9.48.0-2024-11-25-lin/sde64 -tgl -- ./test_xsimd
+          ../../sde-external-8.69.1-2021-07-18-lin/sde64 -skx -- ./test_xsimd
         else
           ./test_xsimd
         fi

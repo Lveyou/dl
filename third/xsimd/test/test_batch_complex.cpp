@@ -176,12 +176,6 @@ struct batch_complex_test
         }
     }
 
-    void test_first_element() const
-    {
-        batch_type res = batch_lhs();
-        CHECK_EQ(res.first(), lhs[0]);
-    }
-
     void test_arithmetic() const
     {
         // +batch
@@ -578,12 +572,6 @@ struct batch_complex_test
             value_type res = reduce_add(batch_lhs());
             CHECK_SCALAR_EQ(res, expected);
         }
-        // reduce_mul
-        {
-            value_type expected = std::accumulate(lhs.cbegin(), lhs.cend(), value_type(1), std::multiplies<value_type>());
-            value_type res = reduce_mul(batch_lhs());
-            CHECK_SCALAR_EQ(res, expected);
-        }
     }
 
     void test_fused_operations() const
@@ -640,7 +628,6 @@ struct batch_complex_test
         }
     }
 
-#ifndef __FAST_MATH__
     void test_isnan() const
     {
         {
@@ -652,7 +639,6 @@ struct batch_complex_test
             CHECK_BATCH_EQ(res, expected);
         }
     }
-#endif
 
 private:
     batch_type batch_lhs() const
@@ -687,8 +673,6 @@ TEST_CASE_TEMPLATE("[xsimd complex batches]", B, BATCH_COMPLEX_TYPES)
 
     SUBCASE("access_operator") { Test.test_access_operator(); }
 
-    SUBCASE("first element") { Test.test_first_element(); }
-
     SUBCASE("arithmetic") { Test.test_arithmetic(); }
 
     SUBCASE("computed_assignment") { Test.test_computed_assignment(); }
@@ -705,8 +689,6 @@ TEST_CASE_TEMPLATE("[xsimd complex batches]", B, BATCH_COMPLEX_TYPES)
 
     SUBCASE("boolean_conversion") { Test.test_boolean_conversion(); }
 
-#ifndef __FAST_MATH__
     SUBCASE("isnan") { Test.test_isnan(); }
-#endif
 }
 #endif

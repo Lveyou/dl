@@ -4,9 +4,7 @@
 
    The full license is in the file LICENSE, distributed with this software.
 
-.. _Batch Types:
-
-Batch Types
+Batch types
 ===========
 
 .. toctree::

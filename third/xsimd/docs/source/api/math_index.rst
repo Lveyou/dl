@@ -27,7 +27,7 @@
    </style>
 
 
-Mathematical Functions
+Mathematical functions
 ======================
 
 Basic functions:

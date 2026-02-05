@@ -3,7 +3,6 @@
  * Martin Renou                                                             *
  * Copyright (c) QuantStack                                                 *
  * Copyright (c) Serge Guelton                                              *
- * Copyright (c) Marco Barbone                                              *
  *                                                                          *
  * Distributed under the terms of the BSD 3-Clause License.                 *
  *                                                                          *
@@ -15,180 +14,101 @@
 
 #include "test_utils.hpp"
 
-// Compile time tests for include/xsimd/arch/common/xsimd_common_swizzle.hpp
 namespace xsimd
 {
-    namespace kernel
+    template <typename T, std::size_t N>
+    struct init_swizzle_base
     {
-        namespace detail
-        {
-            // ────────────────────────────────────────────────────────────────────────
-            //  compile-time tests (identity, all-different, dup-lo, dup-hi)
-            //  8-lane identity
-            static_assert(is_identity<std::uint32_t, 0, 1, 2, 3, 4, 5, 6, 7>(), "identity failed");
-            // 8-lane reverse is not identity
-            static_assert(!is_identity<std::uint32_t, 7, 6, 5, 4, 3, 2, 1, 0>(), "identity on reverse");
-            // 8-lane dup-lo (repeat 0..3 twice)
-            static_assert(is_dup_lo<std::uint32_t, 0, 1, 2, 3, 0, 1, 2, 3>(), "dup_lo failed");
-            static_assert(!is_dup_hi<std::uint32_t, 0, 1, 2, 3, 0, 1, 2, 3>(), "dup_hi on dup_lo");
-            // 8-lane dup-hi (repeat 4..7 twice)
-            static_assert(is_dup_hi<std::uint32_t, 4, 5, 6, 7, 4, 5, 6, 7>(), "dup_hi failed");
-            static_assert(!is_dup_lo<std::uint32_t, 4, 5, 6, 7, 4, 5, 6, 7>(), "dup_lo on dup_hi");
-            // 8-lane is-only-from-hi (repeat 4..7 twice)
-            static_assert(is_only_from_hi<std::uint32_t, 4, 5, 6, 7, 7, 7, 7, 7>(), "only_from_hi on hi");
-            static_assert(!is_only_from_hi<std::uint32_t, 4, 5, 6, 7, 7, 1, 7, 7>(), "only_from_hi failed");
-            // 8-lane is-only-from-lo (repeat 4..7 twice)
-            static_assert(is_only_from_lo<std::uint32_t, 0, 1, 2, 3, 3, 2, 1, 0>(), "only_from_lo on lo");
-            static_assert(!is_only_from_lo<std::uint32_t, 0, 1, 2, 7, 3, 2, 1, 0>(), "only_from_lo failed");
-            // ────────────────────────────────────────────────────────────────────────
-            //  4-lane identity
-            static_assert(is_identity<std::uint32_t, 0, 1, 2, 3>(), "4-lane identity failed");
-            // 4-lane reverse is not identity
-            static_assert(!is_identity<std::uint32_t, 3, 2, 1, 0>(), "4-lane identity on reverse");
-            // 4-lane dup-lo (repeat 0..1 twice)
-            static_assert(is_dup_lo<std::uint32_t, 0, 1, 0, 1>(), "4-lane dup_lo failed");
-            static_assert(!is_dup_hi<std::uint32_t, 0, 1, 0, 1>(), "4-lane dup_hi on dup_lo");
-            // 4-lane dup-hi (repeat 2..3 twice)
-            static_assert(is_dup_hi<std::uint32_t, 2, 3, 2, 3>(), "4-lane dup_hi failed");
-            static_assert(!is_dup_lo<std::uint32_t, 2, 3, 2, 3>(), "4-lane dup_lo on dup_hi");
+        using swizzle_vector_type = std::array<T, N>;
+        swizzle_vector_type lhs_in, exped_reverse, exped_fill, exped_dup, exped_ror, exped_rol;
 
-            static_assert(is_cross_lane<0, 1, 0, 1>(), "dup-lo only → crossing");
-            static_assert(is_cross_lane<2, 3, 2, 3>(), "dup-hi only → crossing");
-            static_assert(is_cross_lane<0, 3, 3, 3>(), "one low + rest high → crossing");
-            static_assert(!is_cross_lane<1, 0, 2, 3>(), "mixed low/high → no crossing");
-            static_assert(!is_cross_lane<0, 1, 2, 3>(), "mixed low/high → no crossing");
+        template <int... Indices>
+        std::vector<swizzle_vector_type> create_swizzle_vectors()
+        {
+            std::vector<swizzle_vector_type> vects;
+
+            /* Generate input data */
+            for (std::size_t i = 0; i < N; ++i)
+            {
+                lhs_in[i] = 2 * i + 1;
+            }
+            vects.push_back(std::move(lhs_in));
+
+            /* Expected reversed data */
+            for (std::size_t i = 0; i < N; ++i)
+            {
+                exped_reverse[i] = lhs_in[N - 1 - i];
+                exped_fill[i] = lhs_in[N - 1];
+                exped_dup[i] = lhs_in[2 * (i / 2)];
+                exped_ror[i] = lhs_in[(i - 1) % N];
+                exped_rol[i] = lhs_in[(i + 1) % N];
+            }
+            vects.push_back(std::move(exped_reverse));
+            vects.push_back(std::move(exped_fill));
+            vects.push_back(std::move(exped_dup));
+            vects.push_back(std::move(exped_ror));
+            vects.push_back(std::move(exped_rol));
+
+            return vects;
         }
-    }
+    };
 }
 
-namespace xsimd
+template <class T>
+struct Reversor
 {
-    template <template <class> class Pattern, class Vec>
-    void fill_pattern(Vec& dst, const Vec& src)
+    static constexpr T get(T i, T n)
     {
-        using size_type = typename Vec::size_type;
-        for (size_type i = 0; i < src.size(); ++i)
-        {
-            dst[i] = src[Pattern<size_type>::get(i, static_cast<size_type>(src.size()))];
-        }
+        return n - 1 - i;
     }
+};
 
-    template <class T>
-    struct Reversor
+template <class T>
+struct Last
+{
+    static constexpr T get(T, T n)
     {
-        static constexpr T get(T i, T n) { return n - 1 - i; }
-    };
-    template <class T>
-    struct Last
-    {
-        static constexpr T get(T, T n) { return n - 1; }
-    };
-    template <class T>
-    struct DupReal
-    {
-        static constexpr T get(T i, T) { return (i & ~T { 1 }); }
-    };
+        return n - 1;
+    }
+};
 
-    template <class T>
-    struct DupImag
+template <class T>
+struct Dup
+{
+    static constexpr T get(T i, T)
     {
-        static constexpr T get(T i, T) { return (i & ~T { 1 }) + 1; }
-    };
-    template <class T>
-    struct SwapRI
-    {
-        static constexpr T get(T i, T)
-        {
-            return i ^ T { 1 };
-        }
-    };
-    template <class T>
-    struct Identity
-    {
-        static constexpr T get(T i, T) { return i; }
-    };
-    template <class T>
-    struct DupLowPair
-    {
-        static constexpr T get(T i, T) { return i / 2; }
-    };
-    template <class T>
-    struct DupHighPair
-    {
-        static constexpr T get(T i, T n) { return n / 2 + i / 2; }
-    };
+        return 2 * (i / 2);
+    }
+};
 
-    template <class T>
-    struct RotateRight1
-    {
-        static constexpr T get(T i, T n) { return (i + n - 1) % n; }
-    };
-    template <class T>
-    struct RotateLeft1
-    {
-        static constexpr T get(T i, T n) { return (i + 1) % n; }
-    };
+template <class T>
+struct as_index
+{
+    using type = xsimd::as_unsigned_integer_t<T>;
+};
 
-    template <class T>
-    struct ReversePairs
-    {
-        static constexpr T get(T i, T) { return (i & ~T { 1 }) | (1 - (i & T { 1 })); }
-    };
-    template <class T>
-    struct EvenThenOdd
-    {
-        static constexpr T get(T i, T n)
-        {
-            return (i < n / 2 ? 2 * i : 2 * (i - n / 2) + 1);
-        }
-    };
-    template <class T>
-    struct OddThenEven
-    {
-        static constexpr T get(T i, T n)
-        {
-            return (i < n / 2 ? 2 * i + 1 : 2 * (i - n / 2));
-        }
-    };
-    template <class T>
-    struct InterleavePairs
-    {
-        static constexpr T get(T i, T n)
-        {
-            return (i & 1) ? (i / 2 + n / 2) : (i / 2);
-        }
-    };
-    template <class T>
-    struct as_index
-    {
-        using type = xsimd::as_unsigned_integer_t<T>;
-    };
+template <class T>
+struct as_index<std::complex<T>> : as_index<T>
+{
+};
 
-    template <class T>
-    struct as_index<std::complex<T>> : as_index<T>
-    {
-    };
-} // namespace xsimd
-
-//------------------------------------------------------------------------------
-// insert_test: unchanged from original
-//------------------------------------------------------------------------------
 template <class B>
 struct insert_test
 {
     using batch_type = B;
     using value_type = typename B::value_type;
+    static constexpr size_t size = B::size;
 
     void insert_first()
     {
         value_type fill_value = 0;
         value_type sentinel_value = 1;
         batch_type v(fill_value);
-        batch_type w = xsimd::insert(v, sentinel_value, xsimd::index<0>());
-        std::array<value_type, batch_type::size> data {};
+        batch_type w = insert(v, sentinel_value, ::xsimd::index<0>());
+        std::array<value_type, batch_type::size> data;
         w.store_unaligned(data.data());
         CHECK_SCALAR_EQ(data.front(), sentinel_value);
-        for (std::size_t i = 1; i < batch_type::size; ++i)
+        for (size_t i = 1; i < batch_type::size; ++i)
             CHECK_SCALAR_EQ(data[i], fill_value);
     }
 
@@ -197,11 +117,10 @@ struct insert_test
         value_type fill_value = 0;
         value_type sentinel_value = 1;
         batch_type v(fill_value);
-        batch_type w = xsimd::insert(v, sentinel_value,
-                                     xsimd::index<batch_type::size - 1>());
-        std::array<value_type, batch_type::size> data {};
+        batch_type w = insert(v, sentinel_value, ::xsimd::index<batch_type::size - 1>());
+        std::array<value_type, batch_type::size> data;
         w.store_unaligned(data.data());
-        for (std::size_t i = 0; i < batch_type::size - 1; ++i)
+        for (size_t i = 0; i < batch_type::size - 1; ++i)
             CHECK_SCALAR_EQ(data[i], fill_value);
         CHECK_SCALAR_EQ(data.back(), sentinel_value);
     }
@@ -210,8 +129,15 @@ struct insert_test
 TEST_CASE_TEMPLATE("[insert_test]", B, BATCH_TYPES)
 {
     insert_test<B> Test;
-    SUBCASE("insert_first") { Test.insert_first(); }
-    SUBCASE("insert_last") { Test.insert_last(); }
+    SUBCASE("insert_first")
+    {
+        Test.insert_first();
+    }
+
+    SUBCASE("insert_last")
+    {
+        Test.insert_last();
+    }
 }
 
 template <class B>
@@ -220,88 +146,120 @@ struct swizzle_test
     using batch_type = B;
     using value_type = typename B::value_type;
     using arch_type = typename B::arch_type;
-    static constexpr std::size_t N = B::size;
-    using vec_t = std::array<value_type, N>;
-
-    // Build the input [1,3,5,...,2N-1]
-    static vec_t make_lhs()
-    {
-        vec_t v;
-        for (std::size_t i = 0; i < N; ++i)
-            v[i] = static_cast<value_type>(2 * i + 1);
-        return v;
-    }
-
-    template <template <class> class Pattern>
-    void run()
-    {
-        vec_t lhs = make_lhs();
-        vec_t expect = lhs;
-        xsimd::fill_pattern<Pattern>(expect, lhs);
-
-        auto b_lhs = batch_type::load_unaligned(lhs.data());
-        auto b_expect = batch_type::load_unaligned(expect.data());
-
-        using idx_t = typename xsimd::as_index<value_type>::type;
-        auto idx_batch = xsimd::make_batch_constant<idx_t, Pattern<idx_t>, arch_type>();
-
-        CAPTURE(idx_batch.as_batch());
-        CHECK_BATCH_EQ(xsimd::swizzle(b_lhs, idx_batch), b_expect);
-        CHECK_BATCH_EQ(xsimd::swizzle(b_lhs,
-                                      static_cast<xsimd::batch<idx_t, arch_type>>(idx_batch)),
-                       b_expect);
-    }
+    static constexpr size_t size = B::size;
 
     void rotate_right()
     {
-        vec_t lhs = make_lhs(), expect;
-        std::rotate_copy(lhs.begin(), lhs.end() - 1, lhs.end(), expect.begin());
-        CHECK_BATCH_EQ(xsimd::rotate_right<1>(batch_type::load_unaligned(lhs.data())),
-                       batch_type::load_unaligned(expect.data()));
+        xsimd::init_swizzle_base<value_type, size> swizzle_base;
+        auto swizzle_vecs = swizzle_base.create_swizzle_vectors();
+        auto v_lhs = swizzle_vecs[0];
+        auto v_exped = swizzle_vecs[4];
+
+        B b_lhs = B::load_unaligned(v_lhs.data());
+        B b_exped = B::load_unaligned(v_exped.data());
+
+        B b_res = xsimd::rotate_right<1>(b_lhs);
+        CHECK_BATCH_EQ(b_res, b_exped);
     }
+
     void rotate_left()
     {
-        vec_t lhs = make_lhs(), expect;
-        std::rotate_copy(lhs.begin(), lhs.begin() + 1, lhs.end(), expect.begin());
-        CHECK_BATCH_EQ(xsimd::rotate_left<1>(batch_type::load_unaligned(lhs.data())),
-                       batch_type::load_unaligned(expect.data()));
+        xsimd::init_swizzle_base<value_type, size> swizzle_base;
+        auto swizzle_vecs = swizzle_base.create_swizzle_vectors();
+        auto v_lhs = swizzle_vecs[0];
+        auto v_exped = swizzle_vecs[5];
+
+        B b_lhs = B::load_unaligned(v_lhs.data());
+        B b_exped = B::load_unaligned(v_exped.data());
+
+        B b_res = xsimd::rotate_left<1>(b_lhs);
+        CHECK_BATCH_EQ(b_res, b_exped);
     }
-    void rotate_left_inv()
+
+    void swizzle_reverse()
     {
-        vec_t lhs = make_lhs(), expect;
-        std::rotate_copy(lhs.begin(), lhs.end() - 1, lhs.end(), expect.begin());
-        CHECK_BATCH_EQ(xsimd::rotate_left<N - 1>(batch_type::load_unaligned(lhs.data())),
-                       batch_type::load_unaligned(expect.data()));
+        xsimd::init_swizzle_base<value_type, size> swizzle_base;
+        auto swizzle_vecs = swizzle_base.create_swizzle_vectors();
+        auto v_lhs = swizzle_vecs[0];
+        auto v_exped = swizzle_vecs[1];
+
+        B b_lhs = B::load_unaligned(v_lhs.data());
+        B b_exped = B::load_unaligned(v_exped.data());
+
+        using index_type = typename as_index<value_type>::type;
+        auto index_batch = xsimd::make_batch_constant<index_type, arch_type, Reversor<index_type>>();
+
+        B b_res = xsimd::swizzle(b_lhs, index_batch);
+        CHECK_BATCH_EQ(b_res, b_exped);
+
+        B b_dyres = xsimd::swizzle(b_lhs, (xsimd::batch<index_type, arch_type>)index_batch);
+        CHECK_BATCH_EQ(b_dyres, b_exped);
+    }
+
+    void swizzle_fill()
+    {
+        xsimd::init_swizzle_base<value_type, size> swizzle_base;
+        auto swizzle_vecs = swizzle_base.create_swizzle_vectors();
+        auto v_lhs = swizzle_vecs[0];
+        auto v_exped = swizzle_vecs[2];
+
+        B b_lhs = B::load_unaligned(v_lhs.data());
+        B b_exped = B::load_unaligned(v_exped.data());
+
+        using index_type = typename as_index<value_type>::type;
+        auto index_batch = xsimd::make_batch_constant<index_type, arch_type, Last<index_type>>();
+
+        B b_res = xsimd::swizzle(b_lhs, index_batch);
+        CHECK_BATCH_EQ(b_res, b_exped);
+
+        B b_dyres = xsimd::swizzle(b_lhs, (xsimd::batch<index_type, arch_type>)index_batch);
+        CHECK_BATCH_EQ(b_dyres, b_exped);
+    }
+
+    void swizzle_dup()
+    {
+        xsimd::init_swizzle_base<value_type, size> swizzle_base;
+        auto swizzle_vecs = swizzle_base.create_swizzle_vectors();
+        auto v_lhs = swizzle_vecs[0];
+        auto v_exped = swizzle_vecs[3];
+
+        B b_lhs = B::load_unaligned(v_lhs.data());
+        B b_exped = B::load_unaligned(v_exped.data());
+
+        using index_type = typename as_index<value_type>::type;
+        auto index_batch = xsimd::make_batch_constant<index_type, arch_type, Dup<index_type>>();
+
+        B b_res = xsimd::swizzle(b_lhs, index_batch);
+        CHECK_BATCH_EQ(b_res, b_exped);
+
+        B b_dyres = xsimd::swizzle(b_lhs, (xsimd::batch<index_type, arch_type>)index_batch);
+        CHECK_BATCH_EQ(b_dyres, b_exped);
     }
 };
 
-// Macro to instantiate one SUBCASE per pattern
-#define XSIMD_SWIZZLE_PATTERN_CASE(PAT) \
-    SUBCASE(#PAT) { swizzle_test<B>().template run<xsimd::PAT>(); }
-
 TEST_CASE_TEMPLATE("[swizzle]", B, BATCH_SWIZZLE_TYPES)
 {
-    // All existing patterns:
-    XSIMD_SWIZZLE_PATTERN_CASE(Reversor);
-    XSIMD_SWIZZLE_PATTERN_CASE(Last);
-    XSIMD_SWIZZLE_PATTERN_CASE(DupReal);
-    XSIMD_SWIZZLE_PATTERN_CASE(DupImag);
-    XSIMD_SWIZZLE_PATTERN_CASE(SwapRI);
-    XSIMD_SWIZZLE_PATTERN_CASE(Identity);
-    XSIMD_SWIZZLE_PATTERN_CASE(DupLowPair);
-    XSIMD_SWIZZLE_PATTERN_CASE(DupHighPair);
-    XSIMD_SWIZZLE_PATTERN_CASE(RotateRight1);
-    XSIMD_SWIZZLE_PATTERN_CASE(RotateLeft1);
-    XSIMD_SWIZZLE_PATTERN_CASE(ReversePairs);
-    XSIMD_SWIZZLE_PATTERN_CASE(EvenThenOdd);
-    XSIMD_SWIZZLE_PATTERN_CASE(OddThenEven);
-    XSIMD_SWIZZLE_PATTERN_CASE(InterleavePairs);
-    // Rotation checks:
-    SUBCASE("rotate_left") { swizzle_test<B>().rotate_left(); }
-    SUBCASE("rotate_left_inv") { swizzle_test<B>().rotate_left_inv(); }
-    SUBCASE("rotate_right") { swizzle_test<B>().rotate_right(); }
+    swizzle_test<B> Test;
+    SUBCASE("reverse")
+    {
+        Test.swizzle_reverse();
+    }
+
+    SUBCASE("rotate")
+    {
+        Test.rotate_left();
+        Test.rotate_right();
+    }
+
+    SUBCASE("fill")
+    {
+        Test.swizzle_fill();
+    }
+
+    SUBCASE("dup")
+    {
+        Test.swizzle_dup();
+    }
 }
 
-#undef XSIMD_SWIZZLE_PATTERN_CASE
-
-#endif /* XSIMD_NO_SUPPORTED_ARCHITECTURE */
+#endif

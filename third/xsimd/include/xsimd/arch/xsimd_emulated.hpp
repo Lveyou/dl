@@ -39,9 +39,9 @@ namespace xsimd
 
         // fwd
         template <class A, class T, size_t I>
-        XSIMD_INLINE batch<T, A> insert(batch<T, A> const& self, T val, index<I>, requires_arch<common>) noexcept;
+        XSIMD_INLINE batch<T, A> insert(batch<T, A> const& self, T val, index<I>, requires_arch<generic>) noexcept;
         template <class A, typename T, typename ITy, ITy... Indices>
-        XSIMD_INLINE batch<T, A> shuffle(batch<T, A> const& x, batch<T, A> const& y, batch_constant<ITy, A, Indices...>, requires_arch<common>) noexcept;
+        XSIMD_INLINE batch<T, A> shuffle(batch<T, A> const& x, batch<T, A> const& y, batch_constant<ITy, A, Indices...>, requires_arch<generic>) noexcept;
 
         namespace detail
         {
@@ -228,13 +228,6 @@ namespace xsimd
             std::array<T, size> r;
             std::fill(r.begin(), r.end(), val);
             return r;
-        }
-
-        // first
-        template <class A, class T, size_t N = 8 * sizeof(T) * batch<T, A>::size>
-        T XSIMD_INLINE first(batch<T, A> const& self, requires_arch<emulated<N>>) noexcept
-        {
-            return self.data[0];
         }
 
 #if 0
@@ -433,7 +426,7 @@ namespace xsimd
         }
 
         // isnan
-        template <class A, typename T, size_t N = 8 * sizeof(T) * batch<T, A>::size, class = typename std::enable_if<std::is_floating_point<T>::value>::type>
+        template <class A, typename T, size_t N = 8 * sizeof(T) * batch<T, A>::size, class = typename std::enable_if<std::is_floating_point<T>::value, void>::type>
         XSIMD_INLINE batch_bool<T, A> isnan(batch<T, A> const& self, requires_arch<emulated<N>>) noexcept
         {
             return detail::emulated_apply([](T v)
@@ -599,16 +592,6 @@ namespace xsimd
         {
             return std::accumulate(self.data.begin() + 1, self.data.end(), *self.data.begin(), [](T const& x, T const& y)
                                    { return xsimd::min(x, y); });
-        }
-
-        // reduce_mul
-        template <class A, class T, size_t N = 8 * sizeof(T) * batch<T, A>::size>
-        XSIMD_INLINE T reduce_mul(batch<T, A> const& self, requires_arch<emulated<N>>) noexcept
-        {
-            constexpr size_t size = batch<T, A>::size;
-            std::array<T, size> buffer;
-            self.store_unaligned(buffer.data());
-            return std::accumulate(buffer.begin() + 1, buffer.end(), *buffer.begin(), std::multiplies<T>());
         }
 
         // rsqrt

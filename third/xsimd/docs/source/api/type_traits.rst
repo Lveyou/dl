@@ -32,14 +32,8 @@ Type Traits
 ===========
 
 `xsimd` provides a few type traits to interact with scalar and batch types in an
-uniform manner.
+uniformeous manner.
 
-
-Combined traits:
-
-+---------------------------------------+----------------------------------------------------+
-| :cpp:class:`batch_traits`             | batch types and proprties                          |
-+---------------------------------------+----------------------------------------------------+
 
 Type check:
 

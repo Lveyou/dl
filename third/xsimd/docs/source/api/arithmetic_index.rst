@@ -26,10 +26,8 @@
    }
    </style>
 
-.. _Arithmetic Operations:
-
-Arithmetic Operations
-=====================
+Arithmetic operators
+====================
 
 Binary operations:
 

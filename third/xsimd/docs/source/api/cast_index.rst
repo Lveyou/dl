@@ -27,7 +27,7 @@
    </style>
 
 
-Type Conversion
+Type conversion
 ===============
 
 Cast:
@@ -46,8 +46,6 @@ Conversion:
 | :cpp:func:`to_float`                  | per slot conversion to floating point              |
 +---------------------------------------+----------------------------------------------------+
 | :cpp:func:`to_int`                    | per slot conversion to integer                     |
-+---------------------------------------+----------------------------------------------------+
-| :cpp:func:`widen`                     | per slot conversion to twice as big type           |
 +---------------------------------------+----------------------------------------------------+
 
 ----

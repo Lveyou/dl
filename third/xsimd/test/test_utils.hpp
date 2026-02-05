@@ -152,8 +152,8 @@ namespace xsimd
     template <class T, class A, size_t N>
     inline bool operator==(const batch<T, A>& lhs, const std::array<T, N>& rhs)
     {
-        alignas(A::alignment()) std::array<T, N> tmp;
-        lhs.store_aligned(tmp.data());
+        std::array<T, N> tmp;
+        lhs.store_unaligned(tmp.data());
         return tmp == rhs;
     }
 
@@ -166,8 +166,8 @@ namespace xsimd
     template <class T, class A, size_t N, bool i3ec>
     inline bool operator==(const batch<std::complex<T>, A>& lhs, const std::array<xtl::xcomplex<T, T, i3ec>, N>& rhs)
     {
-        alignas(A::alignment()) std::array<xtl::xcomplex<T, T, i3ec>, N> tmp;
-        lhs.store_aligned(tmp.data());
+        std::array<xtl::xcomplex<T, T, i3ec>, N> tmp;
+        lhs.store_unaligned(tmp.data());
         return tmp == rhs;
     }
 
@@ -181,7 +181,6 @@ namespace xsimd
 
 namespace detail
 {
-#ifndef __FAST_MATH__
     namespace utils
     {
         // define some overloads here as integer versions do not exist for msvc
@@ -209,7 +208,6 @@ namespace detail
             return false;
         }
     }
-#endif
 
     inline unsigned char uabs(unsigned char val)
     {
@@ -291,7 +289,7 @@ namespace detail
             {
                 return lhs == rhs;
             }
-#ifndef __FAST_MATH__
+
             if (utils::isnan(lhs))
             {
                 return utils::isnan(rhs);
@@ -301,7 +299,6 @@ namespace detail
             {
                 return utils::isinf(rhs) && (lhs * rhs > 0) /* same sign */;
             }
-#endif
 
             T relative_precision = precision_t::max * std::numeric_limits<T>::epsilon();
             T absolute_zero_prox = precision_t::max * std::numeric_limits<T>::epsilon();
@@ -401,16 +398,16 @@ namespace detail
     template <class T, size_t N, class A>
     bool expect_batch_near(const ::xsimd::batch<T, A>& lhs, const std::array<T, N>& rhs)
     {
-        alignas(A::alignment()) std::array<T, N> tmp;
-        lhs.store_aligned(tmp.data());
+        std::array<T, N> tmp;
+        lhs.store_unaligned(tmp.data());
         return expect_array_near(tmp, rhs);
     }
 
     template <class T, size_t N, class A>
     bool expect_batch_near(const std::array<T, N>& lhs, const ::xsimd::batch<T, A>& rhs)
     {
-        alignas(A::alignment()) std::array<T, N> tmp;
-        rhs.store_aligned(tmp.data());
+        std::array<T, N> tmp;
+        rhs.store_unaligned(tmp.data());
         return expect_array_near(lhs, tmp);
     }
 
@@ -418,24 +415,24 @@ namespace detail
     bool expect_batch_near(const ::xsimd::batch<T, A>& lhs, const ::xsimd::batch<T, A>& rhs)
     {
         constexpr auto N = xsimd::batch<T, A>::size;
-        alignas(A::alignment()) std::array<T, N> tmp;
-        lhs.store_aligned(tmp.data());
+        std::array<T, N> tmp;
+        lhs.store_unaligned(tmp.data());
         return expect_batch_near(tmp, rhs);
     }
 
     template <class T, size_t N, class A>
     bool expect_batch_near(const ::xsimd::batch_bool<T, A>& lhs, const std::array<bool, N>& rhs)
     {
-        alignas(A::alignment()) std::array<bool, N> tmp;
-        lhs.store_aligned(tmp.data());
+        std::array<bool, N> tmp;
+        lhs.store_unaligned(tmp.data());
         return expect_array_near(tmp, rhs);
     }
 
     template <class T, size_t N, class A>
     bool expect_batch_near(const std::array<bool, N>& lhs, const ::xsimd::batch_bool<T, A>& rhs)
     {
-        alignas(A::alignment()) std::array<bool, N> tmp;
-        rhs.store_aligned(tmp.data());
+        std::array<bool, N> tmp;
+        rhs.store_unaligned(tmp.data());
         return expect_array_near(lhs, tmp);
     }
 
@@ -443,8 +440,8 @@ namespace detail
     bool expect_batch_near(const ::xsimd::batch_bool<T, A>& lhs, const ::xsimd::batch_bool<T, A>& rhs)
     {
         constexpr auto N = xsimd::batch<T, A>::size;
-        alignas(A::alignment()) std::array<bool, N> tmp;
-        lhs.store_aligned(tmp.data());
+        std::array<bool, N> tmp;
+        lhs.store_unaligned(tmp.data());
         return expect_batch_near(tmp, rhs);
     }
 
@@ -594,7 +591,13 @@ namespace xsimd
 #define BATCH_TYPES BATCH_INT_TYPES, BATCH_FLOAT_TYPES
 #define BATCH_MATH_TYPES xsimd::batch<int32_t>, BATCH_FLOAT_TYPES
 
-#define BATCH_SWIZZLE_TYPES BATCH_FLOAT_TYPES, BATCH_COMPLEX_TYPES, BATCH_INT_TYPES
+#if !XSIMD_WITH_AVX || XSIMD_WITH_AVX2
+#define BATCH_SWIZZLE_TAIL , xsimd::batch<uint32_t>, xsimd::batch<int32_t>, xsimd::batch<uint64_t>, xsimd::batch<int64_t>
+#else
+#define BATCH_SWIZZLE_TAIL
+#endif
+
+#define BATCH_SWIZZLE_TYPES BATCH_FLOAT_TYPES, BATCH_COMPLEX_TYPES BATCH_SWIZZLE_TAIL
 
 /********************
  * conversion utils *

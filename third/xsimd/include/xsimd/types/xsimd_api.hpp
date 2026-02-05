@@ -373,12 +373,6 @@ namespace xsimd
         detail::static_check_supported_config<T, A>();
         return kernel::bitwise_lshift<A>(x, shift, A {});
     }
-    template <size_t shift, class T, class A>
-    XSIMD_INLINE batch<T, A> bitwise_lshift(batch<T, A> const& x) noexcept
-    {
-        detail::static_check_supported_config<T, A>();
-        return kernel::bitwise_lshift<shift, A>(x, A {});
-    }
 
     /**
      * @ingroup batch_bitwise
@@ -457,12 +451,6 @@ namespace xsimd
     {
         detail::static_check_supported_config<T, A>();
         return kernel::bitwise_rshift<A>(x, shift, A {});
-    }
-    template <size_t shift, class T, class A>
-    XSIMD_INLINE batch<T, A> bitwise_rshift(batch<T, A> const& x) noexcept
-    {
-        detail::static_check_supported_config<T, A>();
-        return kernel::bitwise_rshift<shift, A>(x, A {});
     }
 
     /**
@@ -647,7 +635,7 @@ namespace xsimd
     }
 
     /**
-     * @ingroup batch_bool_reducers
+     * @ingroup batch_reducers
      *
      * Count the number of values set to true in the batch \c x
      * @param x boolean or batch of boolean
@@ -1004,21 +992,6 @@ namespace xsimd
     }
 
     /**
-     * @ingroup batch_arithmetic
-     *
-     * Computes <tt>-(x*y) - z</tt> in a single instruction when possible.
-     * @param x a batch of integer or floating point values.
-     * @param y a batch of integer or floating point values.
-     * @param z a batch of integer or floating point values.
-     * @return  a batch where each even-indexed element is computed as <tt>x * y - z</tt> and each odd-indexed element as <tt>x * y + z</tt>
-     */
-    template <class T, class A>
-    XSIMD_INLINE batch<T, A> fmas(batch<T, A> const& x, batch<T, A> const& y, batch<T, A> const& z) noexcept
-    {
-        detail::static_check_supported_config<T, A>();
-        return kernel::fmas<A>(x, y, z, A {});
-    }
-    /**
      * @ingroup batch_fp
      *
      * Split split the number x into a normalized fraction and an exponent which is stored in exp
@@ -1141,7 +1114,6 @@ namespace xsimd
         return kernel::incr_if<A>(x, mask, A {});
     }
 
-#ifndef __FAST_MATH__
     /**
      * @ingroup batch_constant
      *
@@ -1156,7 +1128,6 @@ namespace xsimd
         detail::static_check_supported_config<T, A>();
         return B(std::numeric_limits<T>::infinity());
     }
-#endif
 
     /**
      * @ingroup batch_data_transfer
@@ -1414,45 +1385,6 @@ namespace xsimd
     {
         detail::static_check_supported_config<From, A>();
         return load_as<From, A>(ptr, unaligned_mode {});
-    }
-
-    /**
-     * @ingroup batch_data_transfer
-     *
-     * Creates a batch from the buffer \c ptr using a mask. Elements
-     * corresponding to \c false in the mask are not accessed in memory and are
-     * zero-initialized in the resulting batch.
-     * @param ptr the memory buffer to read
-     * @param mask selection mask for the elements to load
-     * @return a new batch instance
-     */
-    template <class T, class A = default_arch, bool... Values, class From>
-    XSIMD_INLINE batch<T, A> load(From const* ptr,
-                                  batch_bool_constant<T, A, Values...> const& mask,
-                                  aligned_mode = {}) noexcept
-    {
-        detail::static_check_supported_config<T, A>();
-        return batch<T, A>::load(ptr, mask, aligned_mode {});
-    }
-
-    /**
-     * @ingroup batch_data_transfer
-     *
-     * Creates a batch from the buffer \c ptr using a mask. Elements
-     * corresponding to \c false in the mask are not accessed in memory and are
-     * zero-initialized in the resulting batch.
-     * @param ptr the memory buffer to read. The buffer does not need to be
-     *            aligned.
-     * @param mask selection mask for the elements to load
-     * @return a new batch instance
-     */
-    template <class T, class A = default_arch, bool... Values, class From>
-    XSIMD_INLINE batch<T, A> load(From const* ptr,
-                                  batch_bool_constant<T, A, Values...> const& mask,
-                                  unaligned_mode) noexcept
-    {
-        detail::static_check_supported_config<T, A>();
-        return batch<T, A>::load(ptr, mask, unaligned_mode {});
     }
 
     /**
@@ -1822,7 +1754,7 @@ namespace xsimd
      * @param y batch of integral values.
      * @return \c x raised to the power \c y.
      */
-    template <class T, class ITy, class A, class = typename std::enable_if<std::is_integral<ITy>::value>::type>
+    template <class T, class ITy, class A, class = typename std::enable_if<std::is_integral<ITy>::value, void>::type>
     XSIMD_INLINE batch<T, A> pow(batch<T, A> const& x, ITy y) noexcept
     {
         detail::static_check_supported_config<T, A>();
@@ -1866,7 +1798,7 @@ namespace xsimd
      * @param x batch of floating point numbers.
      * @return the reciprocal.
      */
-    template <class T, class A, class = typename std::enable_if<std::is_floating_point<T>::value>::type>
+    template <class T, class A, class = typename std::enable_if<std::is_floating_point<T>::value, void>::type>
     XSIMD_INLINE batch<T, A> reciprocal(batch<T, A> const& x) noexcept
     {
         detail::static_check_supported_config<T, A>();
@@ -1928,20 +1860,6 @@ namespace xsimd
     {
         detail::static_check_supported_config<T, A>();
         return kernel::reduce_min<A>(x, A {});
-    }
-
-    /**
-     * @ingroup batch_reducers
-     *
-     * Multiplies of all the scalars of the batch \c x.
-     * @param x batch involved in the reduction
-     * @return the result of the reduction.
-     */
-    template <class T, class A>
-    XSIMD_INLINE T reduce_mul(batch<T, A> const& x) noexcept
-    {
-        detail::static_check_supported_config<T, A>();
-        return kernel::reduce_mul<A>(x, A {});
     }
 
     /**
@@ -2031,12 +1949,6 @@ namespace xsimd
         detail::static_check_supported_config<T, A>();
         return kernel::rotl<A>(x, shift, A {});
     }
-    template <size_t count, class T, class A>
-    XSIMD_INLINE batch<T, A> rotl(batch<T, A> const& x) noexcept
-    {
-        detail::static_check_supported_config<T, A>();
-        return kernel::rotl<count, A>(x, A {});
-    }
 
     /**
      * @ingroup batch_bitwise
@@ -2058,12 +1970,6 @@ namespace xsimd
     {
         detail::static_check_supported_config<T, A>();
         return kernel::rotr<A>(x, shift, A {});
-    }
-    template <size_t count, class T, class A>
-    XSIMD_INLINE batch<T, A> rotr(batch<T, A> const& x) noexcept
-    {
-        detail::static_check_supported_config<T, A>();
-        return kernel::rotr<count, A>(x, A {});
     }
 
     /**
@@ -2139,27 +2045,6 @@ namespace xsimd
     }
 
     /**
-     * @ingroup batch_bool_logical
-     *
-     * Ternary operator for conditions: selects values from the batches \c true_br or \c false_br
-     * depending on the boolean values in the constant batch \c cond. Equivalent to
-     * \code{.cpp}
-     * for(std::size_t i = 0; i < N; ++i)
-     *     res[i] = cond[i] ? true_br[i] : false_br[i];
-     * \endcode
-     * @param cond batch condition.
-     * @param true_br batch values for truthy condition.
-     * @param false_br batch value for falsy condition.
-     * @return the result of the selection.
-     */
-    template <class T, class A>
-    XSIMD_INLINE batch_bool<T, A> select(batch_bool<T, A> const& cond, batch_bool<T, A> const& true_br, batch_bool<T, A> const& false_br) noexcept
-    {
-        detail::static_check_supported_config<T, A>();
-        return kernel::select<A>(cond, true_br, false_br, A {});
-    }
-
-    /**
      * @ingroup batch_cond
      *
      * Ternary operator for batches: selects values from the batches \c true_br or \c false_br
@@ -2202,27 +2087,6 @@ namespace xsimd
     }
 
     /**
-     * @ingroup batch_cond
-     *
-     * Ternary operator for mask batches: selects values from the masks \c true_br or \c false_br
-     * depending on the boolean values in the constant batch \c cond. Equivalent to
-     * \code{.cpp}
-     * for(std::size_t i = 0; i < N; ++i)
-     *     res[i] = cond[i] ? true_br[i] : false_br[i];
-     * \endcode
-     * @param cond constant batch condition.
-     * @param true_br batch values for truthy condition.
-     * @param false_br batch value for falsy condition.
-     * @return the result of the selection.
-     */
-    template <class T, class A, bool... Values>
-    XSIMD_INLINE batch_bool<T, A> select(batch_bool_constant<T, A, Values...> const& cond, batch_bool<T, A> const& true_br, batch_bool<T, A> const& false_br) noexcept
-    {
-        detail::static_check_supported_config<T, A>();
-        return kernel::select<A>(cond, true_br, false_br, A {});
-    }
-
-    /**
      * @ingroup batch_data_transfer
      *
      * Combine elements from \c x and \c y according to selector \c mask
@@ -2243,7 +2107,6 @@ namespace xsimd
     shuffle(batch<T, A> const& x, batch<T, A> const& y, batch_constant<Vt, A, Values...> mask) noexcept
     {
         static_assert(sizeof(T) == sizeof(Vt), "consistent mask");
-        static_assert(std::is_unsigned<Vt>::value, "mask must hold unsigned indices");
         detail::static_check_supported_config<T, A>();
         return kernel::shuffle<A>(x, y, mask, A {});
     }
@@ -2325,9 +2188,6 @@ namespace xsimd
      * Slide the whole batch to the left by \c n bytes. This is different from
      * \c bitwise_lshift that shifts each batch element to the left.
      *
-     * @warning The behavior of this function is platform-dependent on big
-     * endian architectures.
-     *
      * @tparam N Amount of bytes to slide to the left.
      * @param x batch of integer values.
      * @return slided batch.
@@ -2345,9 +2205,6 @@ namespace xsimd
      *
      * Slide the whole batch to the right by \c N bytes. This is different from
      * \c bitwise_rshift that shifts each batch element to the right.
-     *
-     * @warning The behavior of this function is platform-dependent on big
-     * endian architectures.
      *
      * @tparam N Amount of bytes to slide to the right.
      * @param x batch of integer values.
@@ -2497,46 +2354,6 @@ namespace xsimd
     /**
      * @ingroup batch_data_transfer
      *
-     * Copy selected elements of batch \c val to the buffer \c mem using
-     * a mask. Elements corresponding to \c false in the mask are not
-     * written to memory.
-     * @param mem the memory buffer to write to
-     * @param val the batch to copy from
-     * @param mask selection mask for the elements to store
-     */
-    template <class T, class A = default_arch, bool... Values>
-    XSIMD_INLINE void store(T* mem,
-                            batch<T, A> const& val,
-                            batch_bool_constant<T, A, Values...> const& mask,
-                            aligned_mode = {}) noexcept
-    {
-        detail::static_check_supported_config<T, A>();
-        val.store(mem, mask, aligned_mode {});
-    }
-
-    /**
-     * @ingroup batch_data_transfer
-     *
-     * Copy selected elements of batch \c val to the buffer \c mem using a mask.
-     * Elements corresponding to \c false in the mask are not written to memory.
-     * @param mem the memory buffer to write to. The buffer does not need to be
-     *            aligned.
-     * @param val the batch to copy from
-     * @param mask selection mask for the elements to store
-     */
-    template <class T, class A = default_arch, bool... Values>
-    XSIMD_INLINE void store(T* mem,
-                            batch<T, A> const& val,
-                            batch_bool_constant<T, A, Values...> const& mask,
-                            unaligned_mode) noexcept
-    {
-        detail::static_check_supported_config<T, A>();
-        val.store(mem, mask, unaligned_mode {});
-    }
-
-    /**
-     * @ingroup batch_data_transfer
-     *
      * Copy content of batch \c val to the buffer \c mem. The
      * memory needs to be aligned.
      * @param mem the memory buffer to write to
@@ -2599,7 +2416,6 @@ namespace xsimd
     XSIMD_INLINE batch<std::complex<T>, A> swizzle(batch<std::complex<T>, A> const& x, batch_constant<Vt, A, Values...> mask) noexcept
     {
         static_assert(sizeof(T) == sizeof(Vt), "consistent mask");
-        static_assert(std::is_unsigned<Vt>::value, "mask must hold unsigned indices");
         detail::static_check_supported_config<T, A>();
         return kernel::swizzle<A>(x, mask, A {});
     }
@@ -2838,21 +2654,6 @@ namespace xsimd
     {
         detail::static_check_supported_config<T, A>();
         return !xsimd::any(x);
-    }
-
-    /**
-     * @ingroup batch_conversion
-     *
-     * Widen batch \c x from type \c T to a type with twice as many bytes and
-     * the same sign (for integers) or from float to double.
-     * @param x batch of \c T
-     * @return two batches of \c widen_t<T>
-     */
-    template <class T, class A>
-    XSIMD_INLINE std::array<batch<widen_t<T>, A>, 2> widen(batch<T, A> const& x) noexcept
-    {
-        detail::static_check_supported_config<T, A>();
-        return kernel::widen<A>(x, A {});
     }
 
     /**

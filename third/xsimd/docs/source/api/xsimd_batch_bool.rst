@@ -4,7 +4,7 @@
 
    The full license is in the file LICENSE, distributed with this software.
 
-Batch of Conditions
+Batch of conditions
 ===================
 
 .. _xsimd-batch-bool-ref:
@@ -13,14 +13,12 @@ Batch of Conditions
    :project: xsimd
    :members:
 
-Logical Operators
+Logical operators
 -----------------
 
 .. doxygengroup:: batch_bool_logical
    :project: xsimd
    :content-only:
-
-.. _xsimd-batch-bool-reducers:
 
 Reducers
 --------

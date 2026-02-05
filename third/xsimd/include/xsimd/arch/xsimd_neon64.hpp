@@ -28,13 +28,6 @@ namespace xsimd
     {
         using namespace types;
 
-        // first
-        template <class A>
-        XSIMD_INLINE double first(batch<double, A> const& self, requires_arch<neon64>) noexcept
-        {
-            return vgetq_lane_f64(self, 0);
-        }
-
         /*******
          * all *
          *******/
@@ -175,16 +168,6 @@ namespace xsimd
         XSIMD_INLINE void store_unaligned(double* dst, batch<double, A> const& src, requires_arch<neon64>) noexcept
         {
             return store_aligned<A>(dst, src, A {});
-        }
-
-        /*********************
-         * store<batch_bool> *
-         *********************/
-
-        template <class A>
-        XSIMD_INLINE void store(batch_bool<double, A> b, bool* mem, requires_arch<neon>) noexcept
-        {
-            store(batch_bool<uint64_t, A>(b.data), mem, A {});
         }
 
         /****************
@@ -1546,15 +1529,6 @@ namespace xsimd
                                                             requires_arch<neon64>) noexcept
         {
             return batch<std::complex<double>>(swizzle(self.real(), idx, A()), swizzle(self.imag(), idx, A()));
-        }
-
-        /*********
-         * widen *
-         *********/
-        template <class A>
-        XSIMD_INLINE std::array<batch<double, A>, 2> widen(batch<float, A> const& x, requires_arch<neon64>) noexcept
-        {
-            return { batch<double, A>(vcvt_f64_f32(vget_low_f32(x))), batch<double, A>(vcvt_high_f64_f32(x)) };
         }
     }
 }

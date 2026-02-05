@@ -29,7 +29,7 @@ namespace detail
     is_convertible(T_in value)
     {
         int64_t signed_value = static_cast<int64_t>(value);
-        return signed_value < static_cast<int64_t>(std::numeric_limits<T_out>::max()) && signed_value >= static_cast<int64_t>(std::numeric_limits<T_out>::lowest());
+        return signed_value <= static_cast<int64_t>(std::numeric_limits<T_out>::max()) && signed_value >= static_cast<int64_t>(std::numeric_limits<T_out>::lowest());
     }
 
     template <class T_out, class T_in>
@@ -43,7 +43,7 @@ namespace detail
     inline typename std::enable_if<std::is_floating_point<T_in>::value && std::is_integral<T_out>::value, bool>::type
     is_convertible(T_in value)
     {
-        return value < static_cast<T_in>(std::numeric_limits<T_out>::max()) && value >= static_cast<T_in>(std::numeric_limits<T_out>::lowest());
+        return value <= static_cast<T_in>(std::numeric_limits<T_out>::max()) && value >= static_cast<T_in>(std::numeric_limits<T_out>::lowest());
     }
 
     template <class T_out, class T_in>
@@ -207,7 +207,7 @@ struct batch_cast_test
 
 #if 0 && XSIMD_X86_INSTR_SET >= XSIMD_X86_AVX_VERSION
     template <size_t Align = A>
-    typename std::enable_if<Align >= 32>::type test_cast_sizeshift1() const
+    typename std::enable_if<Align >= 32, void>::type test_cast_sizeshift1() const
     {
         for (const auto& test_value : int_test_values)
         {
@@ -264,14 +264,14 @@ struct batch_cast_test
     }
 
     template <size_t Align = A>
-    typename std::enable_if<Align < 32>::type test_cast_sizeshift1() const
+    typename std::enable_if<Align < 32, void>::type test_cast_sizeshift1() const
     {
     }
 #endif
 
 #if 0 && XSIMD_X86_INSTR_SET >= XSIMD_X86_AVX512_VERSION
     template <size_t Align = A>
-    typename std::enable_if<Align >= 64>::type test_cast_sizeshift2() const
+    typename std::enable_if<Align >= 64, void>::type test_cast_sizeshift2() const
     {
         for (const auto& test_value : int_test_values)
         {
@@ -314,7 +314,7 @@ struct batch_cast_test
     }
 
     template <size_t Align = A>
-    typename std::enable_if<Align < 64>::type test_cast_sizeshift2() const
+    typename std::enable_if<Align < 64, void>::type test_cast_sizeshift2() const
     {
     }
 #endif
@@ -328,20 +328,12 @@ private:
         using B_common_in = xsimd::batch<T_in>;
         using B_common_out = xsimd::batch<T_out>;
 
-        auto clamp = [](T v)
-        {
-            return static_cast<T_in>(xsimd::min(v, static_cast<T>(std::numeric_limits<T_in>::max() - 1)));
-        };
-
-        T_in in_test_value = clamp(test_value);
+        T_in in_test_value = static_cast<T_in>(test_value);
         if (detail::is_convertible<T_out>(in_test_value))
         {
             B_common_out res = xsimd::batch_cast<T_out>(B_common_in(in_test_value));
             INFO(name);
-            T_out scalar_ref = static_cast<T_out>(in_test_value);
-            T_out scalar_res = res.get(0);
-            CHECK_SCALAR_EQ(scalar_ref, scalar_res);
-            CHECK_SCALAR_EQ(scalar_ref, xsimd::batch_cast<T_out>(in_test_value));
+            CHECK_SCALAR_EQ(res.get(0), static_cast<T_out>(in_test_value));
         }
     }
 
@@ -357,13 +349,11 @@ private:
         B_common_out all_true_res = xsimd::batch_bool_cast<T_out>(all_true_in);
         INFO(name);
         CHECK_SCALAR_EQ(all_true_res.get(0), true);
-        CHECK_SCALAR_EQ(xsimd::batch_bool_cast<B_out>(true), true);
 
         B_common_in all_false_in(false);
         B_common_out all_false_res = xsimd::batch_bool_cast<T_out>(all_false_in);
         INFO(name);
         CHECK_SCALAR_EQ(all_false_res.get(0), false);
-        CHECK_SCALAR_EQ(xsimd::batch_bool_cast<B_out>(false), false);
     }
 };
 

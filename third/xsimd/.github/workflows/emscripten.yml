@@ -11,11 +11,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v3
 
-      - uses: mamba-org/setup-micromamba@v2
+      - uses: mamba-org/setup-micromamba@v1
         with:
             environment-name: xsimd
             create-args: >-
-                microsoft::playwright=1.50.0
+                microsoft::playwright
                 python
             init-shell: bash
 

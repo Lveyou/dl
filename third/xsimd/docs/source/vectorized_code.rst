@@ -4,9 +4,7 @@
 
    The full license is in the file LICENSE, distributed with this software.
 
-.. _Writing Vectorized Code:
-
-Writing Vectorized Code
+Writing vectorized code
 =======================
 
 Assume that we have a simple function that computes the mean of two vectors, something like:
@@ -15,7 +13,7 @@ Assume that we have a simple function that computes the mean of two vectors, som
 
 How can we use `xsimd` to take advantage of vectorization?
 
-Explicit Use of an Instruction Set
+Explicit use of an instruction set
 ----------------------------------
 
 `xsimd` provides the template class :cpp:class:`xsimd::batch` parametrized by ``T`` and ``A`` types where ``T`` is the type of the values involved in SIMD
@@ -24,14 +22,12 @@ of ``batch``. For instance, assuming the AVX instruction set is available, the p
 
 .. literalinclude:: ../../test/doc/explicit_use_of_an_instruction_set_mean.cpp
 
-Note that the code is written in a form that's independent from the actual
-vector register width.
 
 However, if you want to write code that is portable, you cannot rely on the use of ``batch<double, xsimd::avx>``.
 Indeed this won't compile on a CPU where only SSE2 instruction set is available for instance. Fortunately, if you don't set the second template parameter, `xsimd` picks the best architecture among the one available, based on the compiler flag you use.
 
 
-Aligned vs Unaligned Memory
+Aligned vs unaligned memory
 ---------------------------
 
 In the previous example, you may have noticed the :cpp:func:`xsimd::batch::load_unaligned` and :cpp:func:`xsimd::batch::store_unaligned` functions. These
@@ -46,7 +42,7 @@ with STL containers. Let's change the previous code so it can take advantage of 
 .. literalinclude:: ../../test/doc/explicit_use_of_an_instruction_set_mean_aligned.cpp
 
 
-Memory Alignment and Tag Dispatching
+Memory alignment and tag dispatching
 ------------------------------------
 
 You may need to write code that can operate on any type of vectors or arrays, not only the STL ones. In that
@@ -64,7 +60,7 @@ of a ``get_alignment_tag`` meta-function in the code, the previous code can be i
 
     mean(a, b, res, get_alignment_tag<decltype(a)>());
 
-Writing Arch-Independent Code
+Writing arch-independent code
 -----------------------------
 
 If your code may target either SSE2, AVX2 or AVX512 instruction set, `xsimd`
@@ -72,12 +68,6 @@ make it possible to make your code even more generic by using the architecture
 as a template parameter:
 
 .. literalinclude:: ../../test/doc/explicit_use_of_an_instruction_set_mean_arch_independent.cpp
-
-Then you just need to ``#include`` that file, force instantiation for a specific
-architecture and pass the appropriate flag to the compiler. For instance:
-
-.. literalinclude:: ../../test/doc/sum_sse2.cpp
-
 
 This can be useful to implement runtime dispatching, based on the instruction set detected at runtime. `xsimd` provides a generic machinery :cpp:func:`xsimd::dispatch()` to implement
 this pattern. Based on the above example, instead of calling ``mean{}(arch, a, b, res, tag)``, one can use ``xsimd::dispatch(mean{})(a, b, res, tag)``. More about this can be found in the :ref:`Arch Dispatching` section.

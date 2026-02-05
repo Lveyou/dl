@@ -152,12 +152,6 @@ struct batch_test
         }
     }
 
-    void test_first_element() const
-    {
-        batch_type res = batch_lhs();
-        CHECK_EQ(res.first(), lhs[0]);
-    }
-
     void test_arithmetic() const
     {
         // +batch
@@ -477,11 +471,6 @@ struct batch_test
             auto res = batch_lhs() < batch_rhs();
             INFO("batch < batch");
             CHECK_BATCH_EQ(res, expected);
-
-            std::fill(expected.begin(), expected.end(), false);
-            res = batch_lhs() < batch_lhs();
-            INFO("batch < (self)");
-            CHECK_BATCH_EQ(res, expected);
         }
         // batch < scalar
         {
@@ -506,11 +495,6 @@ struct batch_test
                            { return l <= r; });
             auto res = batch_lhs() <= batch_rhs();
             INFO("batch <= batch");
-            CHECK_BATCH_EQ(res, expected);
-
-            std::fill(expected.begin(), expected.end(), true);
-            res = batch_lhs() <= batch_lhs();
-            INFO("batch < (self)");
             CHECK_BATCH_EQ(res, expected);
         }
         // batch <= scalar
@@ -537,11 +521,6 @@ struct batch_test
             auto res = batch_lhs() > batch_rhs();
             INFO("batch > batch");
             CHECK_BATCH_EQ(res, expected);
-
-            std::fill(expected.begin(), expected.end(), false);
-            res = batch_lhs() > batch_lhs();
-            INFO("batch > (self)");
-            CHECK_BATCH_EQ(res, expected);
         }
         // batch > scalar
         {
@@ -565,11 +544,6 @@ struct batch_test
                            { return l >= r; });
             auto res = batch_lhs() >= batch_rhs();
             INFO("batch >= batch");
-            CHECK_BATCH_EQ(res, expected);
-
-            std::fill(expected.begin(), expected.end(), true);
-            res = batch_lhs() >= batch_lhs();
-            INFO("batch >= (self)");
             CHECK_BATCH_EQ(res, expected);
         }
         // batch >= scalar
@@ -737,20 +711,6 @@ struct batch_test
             INFO("fnms");
             CHECK_BATCH_EQ(res, expected);
         }
-        // fmas
-        {
-            array_type expected;
-            for (std::size_t i = 0; i < expected.size(); ++i)
-            {
-                // even lanes: x*y - z, odd lanes: x*y + z
-                expected[i] = (i & 1u) == 0
-                    ? lhs[i] * rhs[i] - rhs[i]
-                    : lhs[i] * rhs[i] + rhs[i];
-            }
-            batch_type res = fmas(batch_lhs(), batch_rhs(), batch_rhs());
-            INFO("fmas");
-            CHECK_BATCH_EQ(res, expected);
-        }
     }
 
     void test_abs() const
@@ -786,7 +746,7 @@ struct batch_test
                            {
                                if (std::is_integral<value_type>::value)
                                {
-                                   return static_cast<value_type>(((long long)l + r) / 2);
+                                   return ((long long)l + r) / 2;
                                }
                                else
                                {
@@ -804,7 +764,7 @@ struct batch_test
                            {
                                if (std::is_integral<value_type>::value)
                                {
-                                   return static_cast<value_type>(((long long)l + r) / 2 + ((long long)(l + r) & 1));
+                                   return ((long long)l + r) / 2 + ((long long)(l + r) & 1);
                                }
                                else
                                {
@@ -840,27 +800,20 @@ struct batch_test
             INFO("reduce_min");
             CHECK_SCALAR_EQ(res, expected);
         }
-        // reduce_mul
-        {
-            value_type expected = std::accumulate(lhs.cbegin(), lhs.cend(), value_type(1), std::multiplies<value_type>());
-            value_type res = reduce_mul(batch_lhs());
-            INFO("reduce_mul");
-            CHECK_SCALAR_EQ(res, expected);
-        }
     }
 
     template <size_t N>
-    typename std::enable_if<4 <= N>::type test_common_horizontal_operations(std::integral_constant<size_t, N>) const
+    typename std::enable_if<4 <= N, void>::type test_generic_horizontal_operations(std::integral_constant<size_t, N>) const
     {
-        // reduce common
+        // reduce generic
         {
             value_type expected = std::accumulate(lhs.cbegin(), lhs.cend(), value_type(1), std::multiplies<value_type>());
             value_type res = reduce(xsimd::mul<typename B::value_type, typename B::arch_type>, batch_lhs());
-            INFO("common reduce");
+            INFO("generic reduce");
             CHECK_SCALAR_EQ(res, expected);
         }
     }
-    void test_common_horizontal_operations(...) const { }
+    void test_generic_horizontal_operations(...) const { }
 
     void test_boolean_conversions() const
     {
@@ -926,12 +879,12 @@ private:
         for (size_t i = 0; i < size; ++i)
         {
             bool negative_lhs = std::is_signed<T>::value && (i % 2 == 1);
-            lhs[i] = value_type(i) * (negative_lhs ? -3 : 3);
+            lhs[i] = value_type(i) * (negative_lhs ? -10 : 10);
             if (lhs[i] == value_type(0))
             {
                 lhs[i] += value_type(1);
             }
-            rhs[i] = value_type(i) + value_type(2);
+            rhs[i] = value_type(i) + value_type(4);
         }
         scalar = value_type(3);
     }
@@ -979,11 +932,6 @@ TEST_CASE_TEMPLATE("[batch]", B, BATCH_TYPES)
     SUBCASE("access_operator")
     {
         Test.test_access_operator();
-    }
-
-    SUBCASE("first element")
-    {
-        Test.test_first_element();
     }
 
     SUBCASE("arithmetic")
@@ -1038,7 +986,7 @@ TEST_CASE_TEMPLATE("[batch]", B, BATCH_TYPES)
     SUBCASE("horizontal_operations")
     {
         Test.test_horizontal_operations();
-        Test.test_common_horizontal_operations(std::integral_constant<size_t, sizeof(typename B::value_type)>());
+        Test.test_generic_horizontal_operations(std::integral_constant<size_t, sizeof(typename B::value_type)>());
     }
 
     SUBCASE("boolean_conversions")
