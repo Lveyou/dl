@@ -44,6 +44,7 @@ private:
 	{
 		gcSprite _spr;
 		Position _v;
+		Position _pos;
 	};
 	std::vector<Ball> _vecBall;
 

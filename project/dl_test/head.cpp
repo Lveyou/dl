@@ -22,7 +22,6 @@ void Init()
 	g_ui->RegisterAll("ui/");
 	//g_scene->Add("main", new UIMain);
 	g_scene->Add("game", new GameSudo);
-
 }
 
 void Run()

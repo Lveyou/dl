@@ -207,7 +207,7 @@ size_t Text::Pos2CursorIndex(const Position& pos)
 	{
 		TextNode& node = _allNode[ret];
 		Quad quad = node._spr->GetQuad();
-		Position center = quad.Add(0, 2) / 2_f;
+		Position center = quad.Sum(0, 2) / 2_f;
 		if (pos[0] > center[0])
 			++ret;
 	}

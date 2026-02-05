@@ -106,12 +106,24 @@ inline Quad createQuad(const Position& p0, const Position& p1, Float d)
 
 	Float dy = d * cosf(at) / 2_f;
 	Float dx = d * sinf(at) / 2_f;
-
+#if DL_NOT_USE_ARRAY_S
 	return{
 		p0 + Position{dx, -dy},
 		p1 + Position{dx, -dy},
 		p1 + Position{-dx, dy},
 		p0 + Position{-dx, dy} };
+#else
+	Quad ret;
+	ret.x[0] = p0[0] + dx;
+	ret.x[1] = p1[0] + dx;
+	ret.x[2] = p1[0] - dx;
+	ret.x[3] = p0[0] - dx;
+	ret.y[0] = p0[1] - dy;
+	ret.y[1] = p1[1] - dy;
+	ret.y[2] = p1[1] + dy;
+	ret.y[3] = p0[1] + dy;
+	return ret;
+#endif
 }
 
 /**
@@ -121,6 +133,7 @@ inline Quad createQuad(const Position& p0, const Position& p1, Float d)
 template<IsBase T>
 constexpr Quad createQuad(T size, bool center = true)
 {
+#if DL_NOT_USE_ARRAY_S
 	if (center)
 	{
 		Float size_half = (Float)size / 2_f;
@@ -132,6 +145,35 @@ constexpr Quad createQuad(T size, bool center = true)
 		return { Position{}, Position{(Float)size, 0},
 			Position{(Float)size, (Float)size}, Position{0, (Float)size} };
 	}
+#else
+	if (center)
+	{
+		Float size_half = (Float)size / 2_f;
+		Quad ret;
+		ret.x[0] = -size_half;
+		ret.x[1] = size_half;
+		ret.x[2] = size_half;
+		ret.x[3] = -size_half;
+		ret.y[0] = -size_half;
+		ret.y[1] = -size_half;
+		ret.y[2] = size_half;
+		ret.y[3] = size_half;
+		return ret;
+	}
+	else
+	{
+		Quad ret;
+		ret.x[0] = 0;
+		ret.x[1] = (Float)size;
+		ret.x[2] = (Float)size;
+		ret.x[3] = 0;
+		ret.y[0] = 0;
+		ret.y[1] = 0;
+		ret.y[2] = (Float)size;
+		ret.y[3] = (Float)size;
+		return ret;
+	}
+#endif
 }
 
 
@@ -141,6 +183,7 @@ constexpr Quad createQuad(T size, bool center = true)
 */
 inline constexpr Quad createQuad(Position size, bool center = true)
 {
+#if DL_NOT_USE_ARRAY_S
 	if (center)
 	{
 		Float w_half = size[0] / 2.0f;
@@ -151,6 +194,36 @@ inline constexpr Quad createQuad(Position size, bool center = true)
 	{
 		return { Position{}, Position{size[0], 0}, Position{size[0], size[1]}, Position{0, size[1]} };
 	}
+#else
+	if (center)
+	{
+		Float w_half = size[0] / 2.0f;
+		Float h_half = size[1] / 2.0f;
+		Quad ret;
+		ret.x[0] = -w_half;
+		ret.x[1] = w_half;
+		ret.x[2] = w_half;
+		ret.x[3] = -w_half;
+		ret.y[0] = -h_half;
+		ret.y[1] = -h_half;
+		ret.y[2] = h_half;
+		ret.y[3] = h_half;
+		return ret;
+	}
+	else
+	{
+		Quad ret;
+		ret.x[0] = 0;
+		ret.x[1] = size[0];
+		ret.x[2] = size[0];
+		ret.x[3] = 0;
+		ret.y[0] = 0;
+		ret.y[1] = 0;
+		ret.y[2] = size[1];
+		ret.y[3] = size[1];
+		return ret;
+	}
+#endif
 }
 
 /**

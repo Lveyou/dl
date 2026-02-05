@@ -44,6 +44,9 @@ using Position3 = Array<Float, 3>;
 using Position4 = Array<Float, 4>;
 using Position = Position2;
 
+constexpr size_t SIZE_P2 = sizeof(Position2);
+constexpr size_t SIZE_P3 = sizeof(Position3);
+constexpr size_t SIZE_P4 = sizeof(Position4);
 
 using Rect = Point4;
 using RectU = Point4U;

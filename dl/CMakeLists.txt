@@ -51,7 +51,8 @@ add_library (${PROJECT_NAME} ${SRC_LIST})
 
 if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 	set_target_properties(${PROJECT_NAME} PROPERTIES COMPILE_FLAGS "/EHsc")
-	target_compile_options(${PROJECT_NAME} PRIVATE "/Qvec-report:2")
+	#target_compile_options(${PROJECT_NAME} PRIVATE "/Qvec-report:2")
+	#target_compile_options(${PROJECT_NAME} PRIVATE "/arch:AVX")
 endif()
 
 
@@ -182,6 +183,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE infoware)
 endif()
 # wcwidth
 target_link_libraries(${PROJECT_NAME} PRIVATE wcwidth)
+# simde
+target_link_libraries(${PROJECT_NAME} PRIVATE simde)
 
 # curl
 if (NOT DL_DISABLE_CURL)

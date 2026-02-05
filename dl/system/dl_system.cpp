@@ -142,6 +142,7 @@ System::~System()
 	delete _imp;
 }
 
+
 void System::Start(const ParamWindow& param)
 {
 	if (!_start_init(param))

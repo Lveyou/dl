@@ -65,6 +65,8 @@ include_directories(${CMAKE_SOURCE_DIR}/third/lua)
 include_directories(${CMAKE_SOURCE_DIR}/third/LuaBridge3/Source)
 # infoware
 include_directories(${CMAKE_SOURCE_DIR}/third/infoware/include)
+# simd
+include_directories(${CMAKE_SOURCE_DIR}/third/simde)
 
 
 # dl资源文件夹

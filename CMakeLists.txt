@@ -147,6 +147,8 @@ add_subdirectory ("third/infoware")
 endif()
 message("------------------wcwidth 字符宽度检测-----------")
 add_subdirectory ("third/wcwidth")
+message("------------------simde 向量化计算-----------")
+add_subdirectory ("third/simde")
 
 message("------------------其余库以其他形式链接----------")
 message("------------------nlohmann-json json库---------")

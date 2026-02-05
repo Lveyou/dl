@@ -720,7 +720,7 @@ void MergePathDirect(std::list<Point>& list_pos, F func_pass)
 template<typename T>
 constexpr T GetQuadSize(const Array<T, 4>& quad)
 {
-	return quad[(size_t)Corner::RB] - quad[(size_t)Corner::LT];
+	return quad[2] - quad[0];
 }
 
 /**
@@ -730,12 +730,12 @@ constexpr T GetQuadSize(const Array<T, 4>& quad)
 template<typename T>
 constexpr Array<T, 3> GetQuadTriangle0(const Array<T, 4>& quad)
 {
-	return { quad[(size_t)Corner::LT], quad[(size_t)Corner::RT], quad[(size_t)Corner::RB] };
+	return { quad[0], quad[1], quad[2] };
 }
 template<typename T>
 constexpr Array<T, 3> GetQuadTriangle1(const Array<T, 4>& quad)
 {
-	return { quad[(size_t)Corner::LT], quad[(size_t)Corner::RB], quad[(size_t)Corner::LB] };
+	return { quad[0], quad[2], quad[3] };
 }
 #else
 /**
@@ -744,7 +744,7 @@ constexpr Array<T, 3> GetQuadTriangle1(const Array<T, 4>& quad)
 template<typename T>
 constexpr Array<T, 2> GetQuadSize(const ArrayS2<T, 4>& quad)
 {
-	return { quad.x[1] - quad.x[0], quad.y[1] - quad.y[0] };
+	return { quad.x[2] - quad.x[0], quad.y[2] - quad.y[0] };
 }
 
 /**

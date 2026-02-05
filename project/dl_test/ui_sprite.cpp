@@ -400,6 +400,8 @@ void UISprite::_udpate_link()
 	
 }
 
+constexpr bool DL_TEST_SPRITE_COOR = false;
+
 void UISprite::_update_performance()
 {
 	_panelPerformance->Update();
@@ -412,7 +414,12 @@ void UISprite::_update_performance()
 	Position size_window = toPosition(g_system->GetWindowSize());
 	for (auto& ball : _vecBall)
 	{
-		Position pos = ball._spr->GetCoor()->GetPosition();
+		Position pos;
+		if (DL_TEST_SPRITE_COOR)
+			pos = ball._spr->GetCoor()->GetPosition();
+		else
+			pos = ball._pos;
+
 		Position pos_next = pos + ball._v * g_time->GetDelta();
 
 		if (pos_next[0] < 0)
@@ -437,7 +444,16 @@ void UISprite::_update_performance()
 			pos_next[1] = size_window[1];
 		}
 
-		ball._spr->GetCoor()->SetPosition(pos_next);
+		
+		if (DL_TEST_SPRITE_COOR)
+			ball._spr->GetCoor()->SetPosition(pos_next);
+		else
+		{
+			ball._pos = pos_next;
+			ball._spr->SetQuad(
+				createQuad(g_factory->GetSpriteTexSize(ball._spr))
+				+ pos_next);
+		}
 		ball._spr->Render();
 	}
 }
@@ -457,10 +473,20 @@ void UISprite::_add_test()
 
 		ball._spr = g_factory->CreateSprite(Random::Select(vec));
 		ball._spr->SetOrder(0.5f);
-		ball._spr->CreateCoor();
-		ball._spr->GetCoor()->SetPosition(toPosition(g_system->GetWindowSize() / 2u));
-		ball._spr->GetCoor()->SetRotate(Random::Float(0.0f, (float)Math::PI(2)));
-		ball._spr->GetCoor()->SetScale(Random::Float(0.5f, 2.0f));
+
+		if (DL_TEST_SPRITE_COOR)
+		{
+			ball._spr->CreateCoor();
+			ball._spr->GetCoor()->SetPosition(toPosition(g_system->GetWindowSize() / 2u));
+			ball._spr->GetCoor()->SetRotate(Random::Float(0.0f, (float)Math::PI(2)));
+			ball._spr->GetCoor()->SetScale(Random::Float(0.5f, 2.0f));
+		}
+		else
+		{
+			ball._pos = toPosition(g_system->GetWindowSize() / 2u);
+		}
+
+		
 		_vecBall.push_back(ball);
 	}
 }

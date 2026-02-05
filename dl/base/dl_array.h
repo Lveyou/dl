@@ -19,6 +19,9 @@
 #if 1
 namespace dl
 {
+//#define DL_ALIGN16
+//#define DL_ALIGN16 alignas(16)
+
 //! Array
 template<typename T, size_t N>
 class Array
@@ -95,16 +98,14 @@ public:
 
 	constexpr Array(std::initializer_list<T> data)
 	{
-		size_t i = 0;
-		for (auto iter : data)
-		{
-			_data[i] = iter;
-			++i;
-			if (i >= 2)
-				return;
-		}
-		for (; i < 2; ++i)
-			_data[i] = {};
+		size_t N_LIST = std::size(data);
+		for (size_t i = 0; i < 2; ++i)
+			_data[i] = i < N_LIST ? *(data.begin() + i) : T{};
+	}
+	constexpr const T& Get(size_t i) const
+	{
+		assert(i < 2);
+		return _data[i];
 	}
 	constexpr T& operator[](size_t i)
 	{
@@ -166,16 +167,14 @@ public:
 
 	constexpr Array(std::initializer_list<T> data)
 	{
-		size_t i = 0;
-		for (auto iter : data)
-		{
-			_data[i] = iter;
-			++i;
-			if (i >= 3)
-				return;
-		}
-		for (; i < 3; ++i)
-			_data[i] = {};
+		size_t N_LIST = std::size(data);
+		for (size_t i = 0; i < 3; ++i)
+			_data[i] = i < N_LIST ? *(data.begin() + i) : T{};
+	}	
+	constexpr const T& Get(size_t i) const
+	{
+		assert(i < 3);
+		return _data[i];
 	}
 	constexpr T& operator[](size_t i)
 	{
@@ -239,16 +238,20 @@ public:
 
 	constexpr Array(std::initializer_list<T> data)
 	{
-		size_t i = 0;
-		for (auto iter : data)
-		{
-			_data[i] = iter;
-			++i;
-			if (i >= 4)
-				return;
-		}
-		for (; i < 4; ++i)
-			_data[i] = {};
+		size_t N_LIST = std::size(data);
+		for (size_t i = 0; i < 4; ++i)
+			_data[i] = i < N_LIST ? *(data.begin() + i) : T{};
+	}
+	constexpr const T& Get(size_t i) const
+	{
+		assert(i < 4);
+		return _data[i];
+	}
+	constexpr T Sum(size_t i, size_t j) const
+	{
+		assert(i < 4);
+		assert(j < 4);
+		return _data[i] + _data[j];
 	}
 	constexpr T& operator[](size_t i)
 	{

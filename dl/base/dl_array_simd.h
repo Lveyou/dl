@@ -1,15 +1,31 @@
 /**
 * @file		dl_array_simd.h
-* @brief	类似std::array<Position, 4>，但便于编译器优化为simd指令
+* @brief	向量化容器
 *
 *
 * @version	1.0
 * @author	lveyou
 * @date		26-02-05
 *
-* @note		
+* @note		基于simde库
+* @note		经测试，使用此容器替代 Array，在185000个Quad时，帧率为187，提高12%
 */
 #pragma once
+
+#include <simde/x86/sse.h>
+
+#define DL_SIMD_OP(op) \
+simde__m128 vec_ax = simde_mm_loadu_ps(a.x);\
+simde__m128 vec_bx = simde_mm_set1_ps(b.x);\
+vec_ax = ##op(vec_ax, vec_bx);\
+simde_mm_storeu_ps(ret.x, vec_ax);\
+\
+simde__m128 vec_ay = simde_mm_loadu_ps(a.y);\
+simde__m128 vec_by = simde_mm_set1_ps(b.y);\
+vec_ay = ##op(vec_ay, vec_by);\
+simde_mm_storeu_ps(ret.y, vec_ay)
+
+
 
 
 namespace dl
@@ -27,8 +43,8 @@ public:
 			T x[N];
 			T y[N];
 		};
-		
 	};
+	
 
 	ArrayS2() = default;
 
@@ -37,7 +53,7 @@ public:
 	{
 		return { x[i], y[i] };
 	}
-	constexpr Array<T, 2> Add(size_t i, size_t j) const
+	constexpr Array<T, 2> Sum(size_t i, size_t j) const
 	{
 		Array<T, 2> ret;
 		ret[0] = x[i] + x[j];
@@ -51,91 +67,68 @@ public:
 
 	constexpr ArrayS2(std::initializer_list<Array<T, 2>> data)
 	{
-		size_t i = 0;
-		for (auto iter : data)
-		{
-			x[i] = iter.x;
-			++i;
-			if (i >= N)
-				return;
-		}
-		i = 0;
-		for (auto iter : data)
-		{
-			y[i] = iter.y;
-			++i;
-			if (i >= N)
-				return;
-		}
-		for (; i < N; ++i)
-			x[i] = {};
-		for (; i < N; ++i)
-			y[i] = {};
+		size_t N_LIST = std::size(data);
+		for (size_t i = 0; i < N; ++i)
+			x[i] = i < N_LIST ? data.x : T{};
+		for (size_t i = 0; i < N; ++i)
+			y[i] = i < N_LIST ? data.y : T{};
 	}
 };
 
 template<typename T, std::size_t N>
 constexpr ArrayS2<T, N>& operator+=(ArrayS2<T, N>& a, const Array<T, 2>& b)
 {
-	for (std::size_t i = 0; i < N; ++i)
-		a.x[i] += b.x;
-	for (std::size_t i = 0; i < N; ++i)
-		a.y[i] += b.y;
+	a = a + b;
 	return a;
 }
 template<typename T, std::size_t N>
 constexpr ArrayS2<T, N> operator+(const ArrayS2<T, N>& a, const Array<T, 2>& b)
 {
-	ArrayS2<T, N> ret = a;
-	return ret += b;
+	ArrayS2<T, N> ret;
+	DL_SIMD_OP(simde_mm_add_ps);
+	return ret;
 }
 
 template<typename T, std::size_t N>
 constexpr ArrayS2<T, N>& operator-=(ArrayS2<T, N>& a, const Array<T, 2>& b)
 {
-	for (std::size_t i = 0; i < N; ++i)
-		a.x[i] -= b.x;
-	for (std::size_t i = 0; i < N; ++i)
-		a.y[i] -= b.y;
+	a = a - b;
 	return a;
 }
 template<typename T, std::size_t N>
 constexpr ArrayS2<T, N> operator-(const ArrayS2<T, N>& a, const Array<T, 2>& b)
 {
-	ArrayS2<T, N> ret = a;
-	return ret -= b;
+	ArrayS2<T, N> ret;
+	DL_SIMD_OP(simde_mm_sub_ps);
+	return ret;
 }
 
 template<typename T, std::size_t N>
 constexpr ArrayS2<T, N>& operator*=(ArrayS2<T, N>& a, const Array<T, 2>& b)
 {
-	for (std::size_t i = 0; i < N; ++i)
-		a.x[i] *= b.x;
-	for (std::size_t i = 0; i < N; ++i)
-		a.y[i] *= b.y;
+	a = a * b;
 	return a;
 }
 template<typename T, std::size_t N>
 constexpr ArrayS2<T, N> operator*(const ArrayS2<T, N>& a, const Array<T, 2>& b)
 {
 	ArrayS2<T, N> ret = a;
-	return ret *= b;
+	DL_SIMD_OP(simde_mm_mul_ps);
+	return ret;
 }
 
 template<typename T, std::size_t N>
 constexpr ArrayS2<T, N>& operator/=(ArrayS2<T, N>& a, const Array<T, 2>& b)
 {
-	for (std::size_t i = 0; i < N; ++i)
-		a.x[i] /= b.x;
-	for (std::size_t i = 0; i < N; ++i)
-		a.y[i] /= b.y;
+	a = a / b;
 	return a;
 }
 template<typename T, std::size_t N>
 constexpr ArrayS2<T, N> operator/(const ArrayS2<T, N>& a, const Array<T, 2>& b)
 {
 	ArrayS2<T, N> ret = a;
-	return ret /= b;
+	DL_SIMD_OP(simde_mm_div_ps);
+	return ret;
 }
 
 
