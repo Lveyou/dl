@@ -69,12 +69,12 @@ public:
 	void Quad2D(const Position2& p0, const Position2& p1, const Position2& p2, const Position2& p3);
 	void Quad2D(const dl::Quad& quad)
 	{
-		Quad2D(quad[0], quad[1], quad[2], quad[3]);
+		Quad2D(quad.Get(0), quad.Get(1), quad.Get(2), quad.Get(3));
 	}
 	void QuadSolid2D(const Position2& p0, const Position2& p1, const Position2& p2, const Position2& p3);
 	void QuadSolid2D(const dl::Quad& quad)
 	{
-		QuadSolid2D(quad[0], quad[1], quad[2], quad[3]);
+		QuadSolid2D(quad.Get(0), quad.Get(1), quad.Get(2), quad.Get(3));
 	}
 
 	//! 矩形

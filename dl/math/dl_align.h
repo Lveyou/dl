@@ -301,28 +301,4 @@ constexpr Array<T, 4> Shrink(const Array<T, 4>& rect, const T& v)
 	return ret;
 }
 
-//----------------Quad和Rect的操作不同，Quad需要加名字-------
-/**
-* @brief 返回 Quad 的大小
-*/
-template<typename T>
-constexpr T GetQuadSize(const Array<T, 4>& quad)
-{
-	return quad[(size_t)Corner::RB] - quad[(size_t)Corner::LT];
-}
-
-/**
-* @brief 返回 Quad的三角形
-* @note 顺时针绕序，0为右上方
-*/
-template<typename T>
-constexpr Array<T, 3> GetQuadTriangle0(const Array<T, 4>& quad)
-{
-	return { quad[(size_t)Corner::LT], quad[(size_t)Corner::RT], quad[(size_t)Corner::RB] };
-}
-template<typename T>
-constexpr Array<T, 3> GetQuadTriangle1(const Array<T, 4>& quad)
-{
-	return { quad[(size_t)Corner::LT], quad[(size_t)Corner::RB], quad[(size_t)Corner::LB] };
-}
 }

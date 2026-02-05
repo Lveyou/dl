@@ -1,8 +1,6 @@
 #include "head.h"
 
 
-
-
 #include "ui_main.h"
 #include "game_sudo.h"
 
@@ -56,7 +54,6 @@ int Main()
 	g_log->SetLogFile("log/");
 	Engine::Init();
 
-
 	Position p0;
 	Position p1{};
 
@@ -72,7 +69,8 @@ int Main()
 	log_info("{}", to_string(s0));
 
 	Quad q0{};
-	q0.w = { 1, 2 };
+	q0.x[0] = 1;
+	q0.y[0] = 2;
 	log_info("{}", to_string(q0));
 
 	{

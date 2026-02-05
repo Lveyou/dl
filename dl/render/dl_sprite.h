@@ -177,10 +177,10 @@ public:
 
 
 	//! 返回大小（一般情况下意义上的大小）
-	Position GetSize() { return Align::GetQuadSize(_quad); }
+	Position GetSize() { return Math::GetQuadSize(_quad); }
 
 	//! 返回锚点（一般情况下意义上的锚点）
-	Position GetAnchor() { return -_quad[(size_t)Align::Corner::LT]; }
+	Position GetAnchor() { return -_quad.Get((size_t)Align::Corner::LT); }
 
 	//! 返回颜色
 	Color GetColor(size_t i = 0)

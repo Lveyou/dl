@@ -3965,7 +3965,7 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 			{
 				for (size_t i = 0; i != 4; ++i)
 				{
-					Position pos = spr->_quad[i];
+					Position pos = spr->_quad.Get(i);
 					// 坐标变换
 					if (spr->_coor)
 					{

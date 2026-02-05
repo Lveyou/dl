@@ -84,6 +84,19 @@ std::string to_string(T v)
 * @brief array通用to_string
 */
 template<typename T, size_t N>
+std::string to_string(const std::array<T, N>& arr, std::string_view delimiter = ", ")
+{
+	static_assert(N != 0);
+	std::string ret;
+	for (size_t i = 0; i < N - 1; ++i)
+	{
+		ret += dl::to_string(arr[i]);
+		ret += delimiter;
+	}
+	ret += dl::to_string(arr[N - 1]);
+	return ret;
+}
+template<typename T, size_t N>
 std::string to_string(const Array<T, N>& arr, std::string_view delimiter = ", ")
 {
 	static_assert(N != 0);
@@ -97,16 +110,20 @@ std::string to_string(const Array<T, N>& arr, std::string_view delimiter = ", ")
 	return ret;
 }
 template<typename T, size_t N>
-std::string to_string(const std::array<T, N>& arr, std::string_view delimiter = ", ")
+std::string to_string(const ArrayS2<T, N>& arr, std::string_view delimiter = ", ")
 {
 	static_assert(N != 0);
 	std::string ret;
 	for (size_t i = 0; i < N - 1; ++i)
 	{
-		ret += dl::to_string(arr[i]);
+		ret += dl::to_string(arr.x[i]);
+		ret += delimiter;
+		ret += dl::to_string(arr.y[i]);
 		ret += delimiter;
 	}
-	ret += dl::to_string(arr[N - 1]);
+	ret += dl::to_string(arr.x[N - 1]);
+	ret += delimiter;
+	ret += dl::to_string(arr.y[N - 1]);
 	return ret;
 }
 /**

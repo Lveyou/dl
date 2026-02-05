@@ -43,13 +43,49 @@ struct QuadParam
 };
 
 /**
+* @brief 创建一个Quad
+*/
+inline constexpr Quad createQuad(const Position& p0, const Position& p1, const Position& p2, const Position& p3)
+{
+#if DL_NOT_USE_ARRAY_S
+	return { p0, p1, p2, p3 };
+#else
+	Quad ret;
+	ret.x[0] = p0[0];
+	ret.x[1] = p1[0];
+	ret.x[2] = p2[0];
+	ret.x[3] = p3[0];
+
+	ret.y[0] = p0[1];
+	ret.y[1] = p1[1];
+	ret.y[2] = p2[1];
+	ret.y[3] = p3[1];
+	return ret;
+#endif
+}
+
+/**
 * @brief 创建一个Quad，通过左上角和右下角的坐标
 * @param[in] lt 左上角坐标
 * @param[in] rb 右下角坐标
 */
 inline constexpr Quad createQuad(const Position& lt, const Position& rb)
 {
+#if DL_NOT_USE_ARRAY_S
 	return { lt, {rb[0], lt[1]}, rb, {lt[0], rb[1]} };
+#else
+	Quad ret;
+	ret.x[0] = lt[0];
+	ret.x[1] = rb[0];
+	ret.x[2] = rb[0];
+	ret.x[3] = lt[0];
+
+	ret.y[0] = lt[1];
+	ret.y[1] = lt[1];
+	ret.y[2] = rb[1];
+	ret.y[3] = rb[1];
+	return ret;
+#endif
 }
 
 inline constexpr Quad createQuad(const Rect& rect)

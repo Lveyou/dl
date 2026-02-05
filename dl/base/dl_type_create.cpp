@@ -28,13 +28,10 @@ Quad createQuad(const QuadParam& param)
 		ret *= toLonger(param._exScale.value());
 	else
 	{
-		for(auto& iter : ret)
-		{
-			iter[0] *= param._scaleX;
-			iter[1] *= param._scaleY;
-		}
+		ret *= { param._scaleX, param._scaleY};
 	}
 
+#if DL_NOT_USE_ARRAY_S
 	if(param._filpX)
 	{
 		std::swap(ret[0][0], ret[1][0]);
@@ -45,6 +42,18 @@ Quad createQuad(const QuadParam& param)
 		std::swap(ret[0][1], ret[3][1]);
 		std::swap(ret[1][1], ret[2][1]);
 	}
+#else
+	if (param._filpX)
+	{
+		std::swap(ret.x[0], ret.x[1]);
+		std::swap(ret.x[2], ret.x[3]);
+	}
+	if (param._filpY)
+	{
+		std::swap(ret.y[0], ret.y[3]);
+		std::swap(ret.y[1], ret.y[2]);
+	}
+#endif
 	return ret;
 }
 

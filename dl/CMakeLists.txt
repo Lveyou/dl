@@ -17,7 +17,6 @@ if (DL_DISABLE_CURL)
 	add_compile_definitions(DL_DISABLE_CURL)
 endif()
 
-
 # 禁用windows min max宏（兼容性起见，还是不禁用）
 # add_definitions(-DNOMINMAX)
 # 关闭windows相关警告
@@ -51,8 +50,10 @@ endforeach()
 add_library (${PROJECT_NAME} ${SRC_LIST})
 
 if (CMAKE_SYSTEM_NAME MATCHES "Windows")
-set_target_properties(${PROJECT_NAME} PROPERTIES COMPILE_FLAGS "/EHsc")
+	set_target_properties(${PROJECT_NAME} PROPERTIES COMPILE_FLAGS "/EHsc")
+	target_compile_options(${PROJECT_NAME} PRIVATE "/Qvec-report:2")
 endif()
+
 
 # 自包含头文件
 include_directories(${CMAKE_SOURCE_DIR}/dl)

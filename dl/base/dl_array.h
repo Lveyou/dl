@@ -329,7 +329,6 @@ constexpr bool operator==(const Array<T, N>& a, const Array<T, N>& b)
 	}
 	return true;
 }
-
 }
 #else
 template<typename T, size_t N>

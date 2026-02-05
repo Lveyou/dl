@@ -207,7 +207,7 @@ size_t Text::Pos2CursorIndex(const Position& pos)
 	{
 		TextNode& node = _allNode[ret];
 		Quad quad = node._spr->GetQuad();
-		Position center = (quad[0] + quad[2]) / 2_f;
+		Position center = quad.Add(0, 2) / 2_f;
 		if (pos[0] > center[0])
 			++ret;
 	}
@@ -222,8 +222,8 @@ void Text::RenderDebug()
 	Quad quad = createQuad(_areaSize, false);
 	g_gfx->QuadSolid2D(quad);
 	g_gfx->SetColor(createColor(ColorDef::RED, 1.0f));
-	g_gfx->Line2D(quad[0], quad[2]);
-	g_gfx->Line2D(quad[1], quad[3]);
+	g_gfx->Line2D(quad.Get(0), quad.Get(2));
+	g_gfx->Line2D(quad.Get(1), quad.Get(3));
 }
 
 Text::~Text()

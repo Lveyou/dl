@@ -25,7 +25,6 @@ public:
 			break;
 		case MapNodeState::FOOD:
 			_spr = g_factory->CreateSpriteDefault(ColorDef::RED);
-			_spr->SetQuad({10,10});
 			_spr->SetQuad(createQuad(Position{10.0f,10.0f}, false));
 			_spr->SetOrder(0.8);
 			_spr->AddCoor();
@@ -33,7 +32,6 @@ public:
 			break;
 		case MapNodeState::BODY:
 			_spr = g_factory->CreateSpriteDefault(ColorDef::YELLOW);
-			_spr->SetQuad({ 10,10 });
 			_spr->SetQuad(createQuad(Position{ 10.0f,10.0f }, false));
 			_spr->SetOrder(0.8);
 			_spr->AddCoor();

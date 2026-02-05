@@ -12,7 +12,10 @@
 #pragma once
 
 #include <array>
+
+#define DL_NOT_USE_ARRAY_S 0
 #include "base/dl_array.h"
+#include "base/dl_array_simd.h"
 
 namespace dl
 {
@@ -23,7 +26,6 @@ using Point3 = Array<int, 3>;
 using Point4 = Array<int, 4>;
 using Point = Point2;
 
-using Rect = Point4;
 
 using Point0U = Array<unsigned, 0>;
 using Point1U = Array<unsigned, 1>;
@@ -31,9 +33,8 @@ using Point2U = Array<unsigned, 2>;
 using Point3U = Array<unsigned, 3>;
 using Point4U = Array<unsigned, 4>;
 using PointU = Point2U;
-
 using Size = PointU;
-using RectU = Point4U;
+
 
 using Float = float;
 using Position0 = Array<Float, 0>;
@@ -42,10 +43,25 @@ using Position2 = Array<Float, 2>;
 using Position3 = Array<Float, 3>;
 using Position4 = Array<Float, 4>;
 using Position = Position2;
+
+
+using Rect = Point4;
+using RectU = Point4U;
 using RectF = Position4;
+
+#if DL_NOT_USE_ARRAY_S
 
 using Triangle = Array<Position, 3>;
 using Quad = Array<Position, 4>;
+
+#else
+
+using Triangle = ArrayS2<float, 3>;
+using Quad = ArrayS2<float, 4>;
+
+#endif
+
+
 
 using FloatTime = float;
 using Color = Array<float, 4>; //! < rgba

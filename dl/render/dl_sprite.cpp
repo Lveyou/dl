@@ -118,8 +118,8 @@ bool Sprite::IsPickup()
 	// 鼠标转换到自己坐标系
 	Position pos = _coor ? _coor->WorldToThis(toPosition(g_input->GetCursorPosition())) 
 		: toPosition(g_input->GetCursorPosition());
-	bool ret = Math::IsDotInTriangle(pos, Align::GetQuadTriangle0(_quad))
-		|| Math::IsDotInTriangle(pos, Align::GetQuadTriangle1(_quad));
+	bool ret = Math::IsDotInTriangle(pos, Math::GetQuadTriangle0(_quad))
+		|| Math::IsDotInTriangle(pos, Math::GetQuadTriangle1(_quad));
 	return ret;
 }
 
@@ -130,8 +130,8 @@ void Sprite::RenderDebug()
 	g_gfx->SetColor(createColor(ColorDef::GREEN, 0.2f));
 	g_gfx->QuadSolid2D(_quad);
 	g_gfx->SetColor(createColor(ColorDef::RED, 1.0f));
-	g_gfx->Line2D(_quad[0], _quad[2]);
-	g_gfx->Line2D(_quad[1], _quad[3]);
+	g_gfx->Line2D(_quad.Get(0), _quad.Get(2));
+	g_gfx->Line2D(_quad.Get(1), _quad.Get(3));
 }
 
 //-----------------------------------------SpriteSheet-----------------------------------------
