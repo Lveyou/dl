@@ -17,8 +17,10 @@
 #include <list>
 #include <cassert>
 #include <functional>
+#include <cstdlib>
 
 #include "io/dl_log.h"
+#include "math/dl_math.h"
 
 #ifdef NDEBUG
 constexpr bool OUTPUT_DEBUG = false;
@@ -34,9 +36,11 @@ constexpr bool OUTPUT_STACK = false;
 
 namespace dl
 {
+
 struct GcRefInfo
 {
 	uint32_t _count;
+	uint32_t _pad;
 };
 
 
@@ -158,6 +162,10 @@ public:
 	{
 		_cbDelete = func;
 	}
+	constexpr unsigned GetNodeSize()
+	{
+		return sizeof(T) + sizeof(GcRefInfo);
+	}
 private:
 	PoolList() {}
 	// 取一个位置
@@ -195,15 +203,15 @@ private:
 			
 		// Used列表的内存强行回收
 		for (auto& iter : _listUsed)
-			free(iter);
+			_aligned_free(iter);
 
 		for (auto& iter : _listFree)
-			free(iter);
+			_aligned_free(iter);
 
 		if (OUTPUT_DEBUG)
 		{
 			log_easy(fmt::format("释放 {}({}byte)内存，(已使用{}+空闲{})个\n",
-				typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), _listUsed.size(), _listFree.size()));
+				typeid(T).name(), GetNodeSize(), _listUsed.size(), _listFree.size()));
 		}
 
 		if(_cbDelete)
@@ -250,7 +258,10 @@ private:
 			size_t num = _listUsed.size() + 10;
 			for (size_t i = 0; i != num; ++i)
 			{
-				void* p = malloc(sizeof(GcRefInfo) + sizeof(T));
+				unsigned MEM_SIZE = Math::AlignPow2(GetNodeSize(), 16);
+				log_info("{}", MEM_SIZE);
+				void* p = _aligned_malloc(16, MEM_SIZE);
+
 				if (p == nullptr)
 				{
 					log("malloc失败！");
