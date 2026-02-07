@@ -51,7 +51,7 @@ namespace dl
 {
 template<typename T, size_t N>
 	requires std::is_arithmetic_v<T>
-class ArrayS2
+class alignas(16) ArrayS2
 {
 public:
 	union

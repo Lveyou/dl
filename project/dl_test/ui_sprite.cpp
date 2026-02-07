@@ -454,8 +454,11 @@ void UISprite::_update_performance()
 				createQuad(g_factory->GetSpriteTexSize(ball._spr))
 				+ pos_next);
 		}
-		ball._spr->Render();
+		//ball._spr->Render();
 	}
+	gcText txt = g_factory->RenderText();
+	txt->GetCoor()->SetPosition(toPosition(g_input->GetCursorPosition()));
+	txt->SetString(fmt::format("ball num: {}", _vecBall.size()));
 }
 
 void UISprite::_add_test()

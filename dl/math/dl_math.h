@@ -525,17 +525,23 @@ constexpr T Align(T x, T align)
 }
 
 /**
+* @brief 是否2的幂
+*/
+constexpr unsigned IsPow2(unsigned x)
+{
+	return x && !(x & (x - 1));
+}
+
+/**
 * @brief 对齐align的倍数
 * @param[in] align 必须是2的幂，否则返回0
 */
 constexpr unsigned AlignPow2(unsigned x, unsigned align)
 {
-	if ((0 == align) || (align & (align - 1)))
-	{
+	if (!IsPow2(align))
 		return 0;
-	}
 
-	return ((x + (align - 1)) & ~(align - 1));
+	return (x + align - 1) & ~(align - 1);
 }
 
 /**

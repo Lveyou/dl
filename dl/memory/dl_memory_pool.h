@@ -203,10 +203,10 @@ private:
 			
 		// Used列表的内存强行回收
 		for (auto& iter : _listUsed)
-			_aligned_free(iter);
+			free(iter);// _aligned_free(iter);
 
 		for (auto& iter : _listFree)
-			_aligned_free(iter);
+			free(iter);// _aligned_free(iter);
 
 		if (OUTPUT_DEBUG)
 		{
@@ -246,7 +246,7 @@ private:
 			{
 				LogStackTrack l{ OUTPUT_STACK };
 				log_test("转移 {}({}byte)内存，({})个",
-					typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), count);
+					typeid(T).name(), GetNodeSize(), count);
 			}
 		}
 
@@ -258,9 +258,8 @@ private:
 			size_t num = _listUsed.size() + 10;
 			for (size_t i = 0; i != num; ++i)
 			{
-				unsigned MEM_SIZE = Math::AlignPow2(GetNodeSize(), 16);
-				log_info("{}", MEM_SIZE);
-				void* p = _aligned_malloc(16, MEM_SIZE);
+				unsigned MEM_SIZE = GetNodeSize();// Math::CeilToPow2(GetNodeSize());
+				void* p = malloc(MEM_SIZE);// _aligned_malloc(MEM_SIZE, 16);
 
 				if (p == nullptr)
 				{
@@ -273,7 +272,7 @@ private:
 			{
 				LogStackTrack l{ OUTPUT_STACK };
 				log_test("分配 {}({}byte)内存，({})个",
-					typeid(T).name(), sizeof(GcRefInfo) + sizeof(T), _listFree.size());
+					typeid(T).name(), GetNodeSize(), _listFree.size());
 			}
 		}
 
