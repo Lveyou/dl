@@ -719,7 +719,6 @@ void MergePathDirect(std::list<Point>& list_pos, F func_pass)
 
 
 //----------------Quad和Rect的操作不同，Quad需要加名字-------
-#if DL_NOT_USE_ARRAY_S
 /**
 * @brief 返回 Quad 的大小
 */
@@ -743,45 +742,6 @@ constexpr Array<T, 3> GetQuadTriangle1(const Array<T, 4>& quad)
 {
 	return { quad[0], quad[2], quad[3] };
 }
-#else
-/**
-* @brief 返回 Quad 的大小
-*/
-template<typename T>
-constexpr Array<T, 2> GetQuadSize(const ArrayS2<T, 4>& quad)
-{
-	return { quad.x[2] - quad.x[0], quad.y[2] - quad.y[0] };
-}
-
-/**
-* @brief 返回 Quad的三角形
-* @note 顺时针绕序，0为右上方
-*/
-template<typename T>
-constexpr ArrayS2<T, 3> GetQuadTriangle0(const ArrayS2<T, 4>& quad)
-{
-	ArrayS2<T, 3> triangle;
-	triangle.x[0] = quad.x[0];
-	triangle.x[1] = quad.x[1];
-	triangle.x[2] = quad.x[2];
-	triangle.y[0] = quad.y[0];
-	triangle.y[1] = quad.y[1];
-	triangle.y[2] = quad.y[2];
-	return triangle;
-}
-template<typename T>
-constexpr ArrayS2<T, 3> GetQuadTriangle1(const ArrayS2<T, 4>& quad)
-{
-	ArrayS2<T, 3> triangle;
-	triangle.x[0] = quad.x[0];
-	triangle.x[1] = quad.x[2];
-	triangle.x[2] = quad.x[3];
-	triangle.y[0] = quad.y[0];
-	triangle.y[1] = quad.y[2];
-	triangle.y[2] = quad.y[3];
-	return triangle;
-}
-#endif
 
 /**
 * @brief 判断 矩形 是否有效
@@ -850,7 +810,6 @@ constexpr bool IsXyInRect(const Point& xy, const Rect& rect)
 */
 constexpr bool IsDotInTriangle(const Position& dot, const Triangle& triangle)
 {
-#if DL_NOT_USE_ARRAY_S
 	Position pa = triangle[0] - dot;
 	Position pb = triangle[1] - dot;
 	Position pc = triangle[2] - dot;
@@ -860,16 +819,6 @@ constexpr bool IsDotInTriangle(const Position& dot, const Triangle& triangle)
 	return t1 * t2 >= 0 &&
 		t1 * t3 >= 0 &&
 		t2 * t3 >= 0;
-#else
-	Triangle t = triangle;
-	t -= dot;
-	Float t1 = t.x[0] * t.y[1] - t.y[0] * t.x[1];
-	Float t2 = t.x[1] * t.y[2] - t.y[1] * t.x[2];
-	Float t3 = t.x[2] * t.y[0] - t.y[2] * t.x[0];
-	return t1 * t2 >= 0 &&
-		t1 * t3 >= 0 &&
-		t2 * t3 >= 0;
-#endif
 }
 
 /**

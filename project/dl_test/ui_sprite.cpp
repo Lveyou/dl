@@ -222,6 +222,15 @@ UISprite::UISprite()
 			btn->SetString(iter);
 			panel->Add(btn);
 		}
+		std::array vec_switch = { "使用Coor", "绘制" };
+
+		for (auto& iter : vec_switch)
+		{
+			UI::ButtonSprite* btn = g_ui->CreateButtonSpriteDefault(
+				UI::Manager::ButtonStyle::SWITCH);
+			btn->SetString(iter);
+			panel->Add(btn);
+		}
 		_panelPerformance = panel;
 	}
 
@@ -400,8 +409,6 @@ void UISprite::_udpate_link()
 	
 }
 
-constexpr bool DL_TEST_SPRITE_COOR = false;
-
 void UISprite::_update_performance()
 {
 	_panelPerformance->Update();
@@ -410,17 +417,35 @@ void UISprite::_update_performance()
 		_add_test();
 	else if (i == 1)
 		_del_test();
+	_bUseCoor = _panelPerformance->ExGetButton(2)->IsSelect();
+	_bRender = _panelPerformance->ExGetButton(3)->IsSelect();
 
 	Position size_window = toPosition(g_system->GetWindowSize());
 	for (auto& ball : _vecBall)
 	{
 		Position pos;
-		if (DL_TEST_SPRITE_COOR)
+		Position pos_dt = ball._v * g_time->GetDelta();
+		if (_bUseCoor)
+		{
+			if (!ball._spr->IsOwnCoor())
+			{
+				ball._spr->CreateCoor();
+				ball._spr->GetCoor()->SetPosition(toPosition(g_system->GetWindowSize() / 2u));
+				ball._spr->GetCoor()->SetRotate(Random::Float(0.0f, (float)Math::PI(2)));
+				ball._spr->GetCoor()->SetScale(Random::Float(0.5f, 2.0f));
+			}
 			pos = ball._spr->GetCoor()->GetPosition();
+		}
 		else
+		{
+			if (ball._spr->IsOwnCoor())
+			{
+				ball._spr->DeleteCoor();
+			}
 			pos = ball._pos;
+		}
 
-		Position pos_next = pos + ball._v * g_time->GetDelta();
+		Position pos_next = pos + pos_dt;
 
 		if (pos_next[0] < 0)
 		{
@@ -445,20 +470,26 @@ void UISprite::_update_performance()
 		}
 
 		
-		if (DL_TEST_SPRITE_COOR)
+		if (_bUseCoor)
 			ball._spr->GetCoor()->SetPosition(pos_next);
 		else
 		{
 			ball._pos = pos_next;
-			ball._spr->SetQuad(
-				createQuad(g_factory->GetSpriteTexSize(ball._spr))
-				+ pos_next);
+			ball._spr->//SetQuad(ball._spr->GetQuad() + pos_next - pos);
+				DtQuadOffset(pos_next - pos);
 		}
-		//ball._spr->Render();
+		if (_bRender)
+		{
+			ball._spr->Render();
+		}
+		
 	}
-	gcText txt = g_factory->RenderText();
-	txt->GetCoor()->SetPosition(toPosition(g_input->GetCursorPosition()));
-	txt->SetString(fmt::format("ball num: {}", _vecBall.size()));
+	if (!_bRender)
+	{
+		gcText txt = g_factory->RenderText();
+		txt->GetCoor()->SetPosition(toPosition(g_input->GetCursorPosition()));
+		txt->SetString(fmt::format("ball num: {}", _vecBall.size()));
+	}
 }
 
 void UISprite::_add_test()
@@ -477,7 +508,7 @@ void UISprite::_add_test()
 		ball._spr = g_factory->CreateSprite(Random::Select(vec));
 		ball._spr->SetOrder(0.5f);
 
-		if (DL_TEST_SPRITE_COOR)
+		if (_bUseCoor)
 		{
 			ball._spr->CreateCoor();
 			ball._spr->GetCoor()->SetPosition(toPosition(g_system->GetWindowSize() / 2u));

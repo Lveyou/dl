@@ -91,6 +91,10 @@ public:
 	void SetOrder(float order);
 
 	void SetQuad(const Quad& quad);
+	void DtQuadOffset(const Position& offset)
+	{
+		_quad += offset;
+	}
 
 	/**
 	* @brief 根据原图设置quad
@@ -106,7 +110,7 @@ public:
 		_bOwnCoor = own;
 	}
 	/**
-	* @brief 创建自己拥有的Coor
+	* @brief 创建自己拥有的Coor，并指向父Coor
 	*/
 	void CreateCoor()
 	{
@@ -123,6 +127,18 @@ public:
 			}
 			SetCoor(Coor::Create(_coor), true);
 		}
+	}
+	/**
+	* @brief 删除自己拥有的Coor
+	* @note	若有其他Coor引用自己，则会崩溃
+	*/
+	void DeleteCoor()
+	{
+		if (!_bOwnCoor)
+			return;
+		delete _coor;
+		_coor = nullptr;
+		_bOwnCoor = false;
 	}
 	/**
 	* @brief 设置采样器，对于像素图来说应该设置为 SamplerType::PIXEL

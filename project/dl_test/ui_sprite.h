@@ -47,6 +47,8 @@ private:
 		Position _pos;
 	};
 	std::vector<Ball> _vecBall;
+	bool _bUseCoor;
+	bool _bRender;
 
 	// 瓦片地图
 	struct MapNode

@@ -40,7 +40,6 @@ namespace dl
 struct GcRefInfo
 {
 	uint32_t _count;
-	uint32_t _pad;
 };
 
 
@@ -189,9 +188,9 @@ private:
 		_listUsed.push_back(p);
 
 		GC<T> ret;
-		ret._ref = new (p) GcRefInfo;
+		ret._p = new (p) T(args...);
+		ret._ref = new ((unsigned char*)p + sizeof(T)) GcRefInfo;
 		ret._ref->_count = 1;
-		ret._p = new ((GcRefInfo*)p + 1) T(args...);
 
 		return ret;
 	}
@@ -233,7 +232,8 @@ private:
 		{
 			for (auto iter = _listUsed.begin(); iter != _listUsed.end();)
 			{
-				if (((GcRefInfo*)*iter)->_count == 0)
+				void* p = (unsigned char*)*iter + sizeof(T);
+				if (((GcRefInfo*)p)->_count == 0)
 				{
 					_listFree.push_back(*iter);
 					_listUsed.erase(iter++);

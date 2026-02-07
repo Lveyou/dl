@@ -13,7 +13,6 @@
 
 #include <array>
 
-#define DL_NOT_USE_ARRAY_S 0
 #include "base/dl_array.h"
 #include "base/dl_array_simd.h"
 
@@ -52,18 +51,8 @@ using Rect = Point4;
 using RectU = Point4U;
 using RectF = Position4;
 
-#if DL_NOT_USE_ARRAY_S
-
 using Triangle = Array<Position, 3>;
 using Quad = Array<Position, 4>;
-
-#else
-
-using Triangle = ArrayS2<float, 3>;
-using Quad = ArrayS2<float, 4>;
-
-#endif
-
 
 
 using FloatTime = float;

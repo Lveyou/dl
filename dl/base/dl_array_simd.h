@@ -8,19 +8,17 @@
 * @date		26-02-05
 *
 * @note		基于simde库
-* @note		经测试，使用此容器替代 Array，在185000个Quad时，帧率为187，提高12%
+* @note		经测试，N较小时没有性能没有明显提升，且增加代码复杂度，还要求内存对齐（所以有特定需求才使用）
 */
 #pragma once
 
 #include <simde/x86/sse.h>
 
-#define DL_ALIGN alignas(16)
-
 namespace dl
 {
 	template<typename T, size_t N>
 		requires std::is_arithmetic_v<T>
-	class ArrayS2;
+	class alignas(16) ArrayS2;
 
 	template<size_t N>
 	ArrayS2<float, N> simd_m128u_op(simde__m128(*op)(simde__m128, simde__m128), 
