@@ -100,16 +100,21 @@ public:
 private:
 	Coor() :
 		_position{},
-		_scale{1.0f, 1.0f},
+		_scale{ 1.0f, 1.0f },
 		_rotate{},
-		_parent{nullptr},
-		_rootIndex{-1}
-	{}
+		_cosR{ 1.0f },
+		_sinRNag{ 0 },
+		_parent{ nullptr },
+		_rootIndex{ -1 }
+	{
+	}
 	Position _position;
 	Position _scale;
 	Float _rotate;
-	Coor* _parent;		// 为nullptr时代表窗口坐标系
+	Float _cosR;
+	Float _sinRNag;
 	int _rootIndex;	// 非-1是根坐标系，根坐标系parent必须为nullptr
+	Coor* _parent;		// 为nullptr时代表窗口坐标系
 };
 
 }
