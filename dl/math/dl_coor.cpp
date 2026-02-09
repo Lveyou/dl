@@ -164,13 +164,23 @@ Position Coor::ThisToWorld(Position pos) const
 
 Position Coor::WorldToThis(Position pos) const
 {
+	std::array<const Coor*, 8> stack;
+	size_t i = 0;
 	const Coor* coor = this;
+
+	stack[i++] = coor;
 	while (coor->_parent)
 	{
-		pos = coor->ParentToThis(pos);
+		stack[i++] = coor->_parent;
 		coor = coor->_parent;
 	}
-	return coor->ParentToThis(pos);
+
+	while (i > 0)
+	{
+		coor = stack[--i];
+		pos = coor->ParentToThis(pos);
+	}
+	return pos;
 }
 
 Position Coor::ThisToRoot(Position pos) const
