@@ -180,11 +180,9 @@ void System::Start(const ParamWindow& param)
 		g_factory->_auto_render();
 		g_vk->GfxUnlock();
 		//-----------------vk------------------
-		std::vector<VK::DrawCall> list_dc;
-		std::vector<VK::DrawCall> list_dc_translucent;
-		g_vk->Update(list_dc, list_dc_translucent);
+		g_vk->Update();
 		g_factory->_clear_render();
-		g_vk->Render(_imp->_window, list_dc, list_dc_translucent);
+		g_vk->Render(_imp->_window);
 		//
 
 		g_time->_sleep();// 延时

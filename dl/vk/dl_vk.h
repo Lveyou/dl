@@ -285,6 +285,9 @@ public:
 		Matrix4 _mat2D;									// 2d世界坐标系
 		std::vector<Canvas*> _allCanvas;				// 所有画布
 		RenderInfo2D _renderInfo;						// 绘制信息
+		// 生成的DrawCall
+		std::vector<VK::DrawCall> _vecDc;
+		std::vector<VK::DrawCall> _vecDcTrans;
 	};
 
 	struct VertexBuffer
@@ -389,13 +392,12 @@ public:
 	/**
 	* @brief 一帧逻辑（无需等待上帧完成的操作）
 	*/
-	void Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_translucent);
+	void Update();
 
 	/**
 	* @brief 绘制一帧
 	*/
-	void Render(GLFWwindow* window,
-		const std::vector<DrawCall>& list_dc, const std::vector<DrawCall>& list_dc_translucent);
+	void Render(GLFWwindow* window);
 
 	/**
 	* @brief 设置帧缓冲大小发生变化
@@ -1033,8 +1035,7 @@ private:
 	void _create_sync_objects();
 
 	//记录命令
-	void _record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_image,
-		const std::vector<DrawCall>& list_dc, const std::vector<DrawCall>& list_dc_translucent);
+	void _record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_image);
 public:
 	//重建交换链
 	void _rebuild_swap_chain(GLFWwindow* window);

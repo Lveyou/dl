@@ -1036,8 +1036,7 @@ void VK::_create_command_buffer()
 	}
 }
 
-void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_image,
-	const std::vector<DrawCall>& list_dc, const std::vector<DrawCall>& list_dc_translucent)
+void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_image)
 {
 	VkCommandBufferBeginInfo beginInfo{};
 	beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
@@ -1172,13 +1171,13 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 
 
 	//------------------2d 不透明----------------
-	if (!list_dc.empty())
+	if (!_2d._vecDc.empty())
 	{
 		// 绑定管线
 		//vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _2d._graphicsPipeline);
 		// 绑定索引缓冲
 		vkCmdBindIndexBuffer(command_buffer, _2d._indexBuffer, 0, VK_INDEX_TYPE_UINT32);
-		fn_render_dc(list_dc, false);
+		fn_render_dc(_2d._vecDc, false);
 	}
 	//--------------------gfx 不透明----------------
 	// 设置视口
@@ -1206,16 +1205,16 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 		vkCmdDraw(command_buffer, (uint32_t)vb[_currentFrame]._index, 1, 0, 0);
 	}
 	//--------------------2d 透明----------------------
-	if (!list_dc_translucent.empty())
+	if (!_2d._vecDcTrans.empty())
 	{
 		// 绑定管线
 		//vkCmdBindPipeline(command_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, _2d._graphicsPipelineTrans);
-		if (list_dc.empty())
+		if (_2d._vecDc.empty())
 		{// 前面没绑，这里绑一次
 			// 绑定索引缓冲
 			vkCmdBindIndexBuffer(command_buffer, _2d._indexBuffer, 0, VK_INDEX_TYPE_UINT32);
 		}
-		fn_render_dc(list_dc_translucent, true);
+		fn_render_dc(_2d._vecDcTrans, true);
 	}
 
 	//--------------------gfx 透明----------------
@@ -1255,8 +1254,7 @@ void VK::_record_command_buffer(VkCommandBuffer command_buffer, uint32_t index_i
 	}
 }
 
-void VK::Render(GLFWwindow* window,
-	const std::vector<DrawCall>& list_dc, const std::vector<DrawCall>& list_dc_translucent)
+void VK::Render(GLFWwindow* window)
 {
 #if DL_PLATFORM == DL_PLATFORM_ANDROID
     // 不绘制，但处理事件
@@ -1299,8 +1297,7 @@ next:
 	vkResetCommandBuffer(_allCommandBuffer[_currentFrame], 0);
 
 
-	_record_command_buffer(_allCommandBuffer[_currentFrame], index_image,
-		list_dc, list_dc_translucent);
+	_record_command_buffer(_allCommandBuffer[_currentFrame], index_image);
 
 
 	VkSubmitInfo submitInfo{};
@@ -3883,10 +3880,12 @@ void VK::ScreenShot(std::string_view path_name)
 	vkDestroyImage(_device, dst_image, nullptr);
 }
 
-void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_translucent)
+void VK::Update()
 {
 	_2d._renderInfo._numSprite = 0;
 	_2d._renderInfo._numSpriteTranslucent = 0;
+	_2d._vecDc.clear();
+	_2d._vecDcTrans.clear();
 
 	//画布逻辑，更新顶点和cbo
 	//半透明需要排序，后面生成dc
@@ -3930,11 +3929,10 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 		}
 		//1.拆分所有精灵到不同drawCall
 		//（由于后render的在后面，所以反过来添加，这样同order先Render的就不能通过z测试）
-
 		std::list<DrawCallList> draw_call;
-		for (auto iter = canvas->_allSprite.rbegin(); iter != canvas->_allSprite.rend(); ++iter)
+		for (int i = (int)canvas->_allSprite.size() - 1; i >= 0; --i)
 		{
-			Sprite* spr = *iter;
+			Sprite* spr = canvas->_allSprite[i];
 			DrawCallList dcl;
 			DrawCall& dc = dcl._dc;
 			dc._canvas = canvas;
@@ -3955,6 +3953,7 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 				iter1->_listSpr.push_back(spr);
 			}
 		}
+
 		Vertex2D* vertex;// 顶点内存
 		vkMapMemory(_device, canvas->_vertexBufferMemory[_currentFrame], 0,
 			canvas->_vertexBufferSize[_currentFrame], 0, (void**)&vertex);
@@ -4005,7 +4004,7 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 				j += 4;
 			};
 
-		//3.按DrawCall写入内存，记录顶点位置
+		// 3.按DrawCall写入内存，记录顶点位置
 		for (auto& iter : draw_call)
 		{
 			DrawCall dc = iter._dc;//复制一份
@@ -4016,16 +4015,14 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 				fn_add_spr_vertex(iter1);
 			}
 			dc._end = j;
-			list_dc.emplace_back(dc);
+			_2d._vecDc.emplace_back(dc);
 		}
-		//4.生成按z的drawCall（意味着z值不同不能合并，目前为止。只有z值相同，且Dc相同才能合并）
-		//半透精灵 z测试是 LESS_EQUAL，所以 后Render的 后添加
+		// 4.生成按z的drawCall（意味着z值不同不能合并，目前为止。只有z值相同，且Dc相同才能合并）
+		// 半透精灵 z测试是 LESS_EQUAL，所以 后Render的 后添加
 		std::vector<DrawCallZ> vec_dc_z;
-		for (auto iter = canvas->_allSpriteTrans.begin();
-			iter != canvas->_allSpriteTrans.end();
-			++iter)
+		for (size_t i = 0; i < canvas->_allSpriteTrans.size(); ++i)
 		{
-			Sprite* spr = *iter;
+			Sprite* spr = canvas->_allSpriteTrans[i];
 			DrawCallZ dcz;
 			dcz._z = spr->GetOrder();
 			DrawCall& dc = dcz._dcl._dc;
@@ -4083,13 +4080,13 @@ void VK::Update(std::vector<DrawCall>& list_dc, std::vector<DrawCall>& list_dc_t
 		}
 		else
 		{
-			list_dc_translucent.push_back(dc);
-			pre = &list_dc_translucent.back();
+			_2d._vecDcTrans.push_back(dc);
+			pre = &_2d._vecDcTrans.back();
 		}
 	}
 
-	_2d._renderInfo._numDrawCall = list_dc.size();
-	_2d._renderInfo._numDrawCallTranslucent = list_dc_translucent.size();
+	_2d._renderInfo._numDrawCall = _2d._vecDc.size();
+	_2d._renderInfo._numDrawCallTranslucent = _2d._vecDcTrans.size();
 
 	//更新cbo
 	for (size_t i = 0; i < NUM_MAX_ROOT_COOR; ++i)

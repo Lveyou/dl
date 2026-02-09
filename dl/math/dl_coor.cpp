@@ -175,7 +175,7 @@ Position Coor::WorldToThis(Position pos) const
 
 Position Coor::ThisToRoot(Position pos) const
 {
-	//是根节点，或者判断其父亲，直到没有parent
+	// 是根节点，或者判断其父亲，直到没有parent
 	if (_rootIndex != -1)
 		return pos;
 
