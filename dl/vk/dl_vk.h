@@ -287,7 +287,6 @@ public:
 		std::vector<Canvas*> _allCanvas;				// 所有画布
 		RenderInfo2D _renderInfo;						// 绘制信息
 		//------------------------缓存区域（避免每帧重分配内存）-----------------------
-		// 生成的DrawCall
 		std::vector<VK::DrawCall> _vecDc;
 		std::vector<VK::DrawCall> _vecDcTrans;
 		VectorReuse<DrawCallList> _vecDcList;

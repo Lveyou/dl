@@ -13,6 +13,7 @@
 
 #include <mutex>
 
+#include "system/dl_thread.h"
 
 namespace dl
 {
@@ -74,6 +75,23 @@ public:
 		_vecTaskTemp.clear();
 		_vecTask.clear();
 		_mutexTask.unlock();
+	}
+	/**
+	* @brief 等待任务完成
+	*/
+	void Wait()
+	{
+		while (!_bEnd)
+		{
+			_mutexTask.lock();
+			if (_vecTask.empty())
+			{
+				_mutexTask.unlock();
+				break;
+			}
+			_mutexTask.unlock();
+			std::this_thread::sleep_for(std::chrono::milliseconds(1));
+		}
 	}
 
 	~MultiThreadTask()
