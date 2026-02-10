@@ -46,11 +46,11 @@ namespace dl
 		}
 		auto begin()
 		{
-			return &_data[0];
+			return _data.data();
 		}
 		auto end()
 		{
-			return &_data[_i];
+			return _data.data() + _i;
 		}
 
 		VectorReuse() :

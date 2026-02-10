@@ -291,6 +291,8 @@ public:
 		std::vector<VK::DrawCall> _vecDc;
 		std::vector<VK::DrawCall> _vecDcTrans;
 		VectorReuse<DrawCallList> _vecDcList;
+		VectorReuse<DrawCallZ> _vecDcListZ;
+		DrawCallZ _tempDcListZ;
 	};
 
 	struct VertexBuffer

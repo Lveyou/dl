@@ -4007,7 +4007,7 @@ void VK::Update()
 		// 3.按DrawCall写入内存，记录顶点位置
 		for (DrawCallList*& iter : _2d._vecDcList)
 		{
-			DrawCall dc = iter->_dc;//复制一份
+			DrawCall dc = iter->_dc; // 复制一份
 
 			dc._beg = j;
 			for (auto& iter1 : iter->_listSpr)
@@ -4019,12 +4019,14 @@ void VK::Update()
 		}
 		// 4.生成按z的drawCall（意味着z值不同不能合并，目前为止。只有z值相同，且Dc相同才能合并）
 		// 半透精灵 z测试是 LESS_EQUAL，所以 后Render的 后添加
-		std::vector<DrawCallZ> vec_dc_z;
+		_2d._vecDcListZ.Reset();
 		for (size_t i = 0; i < canvas->_allSpriteTrans.size(); ++i)
 		{
 			Sprite* spr = canvas->_allSpriteTrans[i];
-			DrawCallZ dcz;
+			DrawCallZ& dcz = _2d._tempDcListZ;
 			dcz._z = spr->GetOrder();
+			dcz._dcl._listSpr.clear();
+
 			DrawCall& dc = dcz._dcl._dc;
 			dc._canvas = canvas;
 			dc._rootCoor = spr->GetCoor() ? spr->GetCoor()->GetRoot() : nullptr;
@@ -4033,22 +4035,21 @@ void VK::Update()
 			dc._sampler = spr->_sampler;
 			dc._blend = spr->_blend;
 
-			auto iter1 = find(vec_dc_z.begin(), vec_dc_z.end(), dcz);
-			if (iter1 == vec_dc_z.end())
+			DrawCallZ* dcz_x = _2d._vecDcListZ.Find(dcz);
+			if (dcz_x == nullptr)
 			{
 				dcz._dcl._listSpr.push_back(spr);
-				vec_dc_z.push_back(dcz);
+				_2d._vecDcListZ.Add(dcz);
 			}
 			else
 			{
-				iter1->_dcl._listSpr.push_back(spr);
+				dcz_x->_dcl._listSpr.push_back(spr);
 			}
 		}
 		//5.写入顶点
-		for (auto& iter : vec_dc_z)
+		for (DrawCallZ*& iter : _2d._vecDcListZ)
 		{
-			DrawCallZ dcz = iter;//复制一份
-			DrawCallList& dcl = dcz._dcl;
+			DrawCallList dcl = iter->_dcl;//复制一份
 
 			dcl._dc._beg = j;
 			for (auto& iter1 : dcl._listSpr)
@@ -4057,7 +4058,7 @@ void VK::Update()
 			}
 			dcl._dc._end = j;
 
-			map_dc_translucent.insert({ dcz._z, dcl._dc });
+			map_dc_translucent.insert({ iter->_z, dcl._dc });
 		}
 		vkUnmapMemory(_device, canvas->_vertexBufferMemory[_currentFrame]);
 
@@ -4088,7 +4089,7 @@ void VK::Update()
 	_2d._renderInfo._numDrawCall = _2d._vecDc.size();
 	_2d._renderInfo._numDrawCallTranslucent = _2d._vecDcTrans.size();
 
-	//更新cbo
+	// 更新cbo
 	for (size_t i = 0; i < NUM_MAX_ROOT_COOR; ++i)
 	{
 		Coor* coor = _2d._allRootCoor[i];
@@ -4102,7 +4103,7 @@ void VK::Update()
 		}
 	}
 
-	//更新统一常量ubo
+	// 更新统一常量ubo
 	VK2D::UBO ubo{};
 
 

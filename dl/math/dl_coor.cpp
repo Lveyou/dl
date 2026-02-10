@@ -193,11 +193,8 @@ Position Coor::ThisToRoot(Position pos) const
 	const Coor* coor = _parent;
 
 	//
-	while (coor)
+	while (coor && coor->_rootIndex == -1)
 	{
-		if (coor->_rootIndex != -1)
-			return pos;
-
 		pos = coor->ThisToParent(pos);
 		coor = coor->_parent;
 	}
