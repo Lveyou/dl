@@ -3995,9 +3995,9 @@ void VK::Update()
 					// 亮度
 					if (spr->_bright != 1.0f)
 					{// 可超过1.0
-						v._color[0] = v._color[0] * spr->_bright;
-						v._color[1] = v._color[1] * spr->_bright;
-						v._color[2] = v._color[2] * spr->_bright;
+						v._color[0] *= spr->_bright;
+						v._color[1] *= spr->_bright;
+						v._color[2] *= spr->_bright;
 					}
 					v._uv = spr->_uv[i];
 				}
