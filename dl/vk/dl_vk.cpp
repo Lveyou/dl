@@ -1289,7 +1289,7 @@ void VK::Render(GLFWwindow* window)
 		log_damage0("获取交换链图像失败！");
 		return;
 	}
-next:
+//next:
 	//更新统一缓冲
 	_update_uniform_buffer(_currentFrame);
 
@@ -3929,7 +3929,7 @@ void VK::Update()
 		}
 		//1.拆分所有精灵到不同drawCall
 		//（由于后render的在后面，所以反过来添加，这样同order先Render的就不能通过z测试）
-		std::list<DrawCallList> draw_call;
+		_2d._vecDcList.Reset();
 		for (int i = (int)canvas->_allSprite.size() - 1; i >= 0; --i)
 		{
 			Sprite* spr = canvas->_allSprite[i];
@@ -3942,15 +3942,15 @@ void VK::Update()
 			dc._sampler = spr->_sampler;
 			dc._blend = spr->_blend;
 
-			auto iter1 = find(draw_call.begin(), draw_call.end(), dcl);
-			if (iter1 == draw_call.end())
+			DrawCallList* dcl_x = _2d._vecDcList.Find(dcl);
+			if (dcl_x == nullptr)
 			{
 				dcl._listSpr.push_back(spr);
-				draw_call.push_back(dcl);
+				_2d._vecDcList.Add(dcl);
 			}
 			else
 			{
-				iter1->_listSpr.push_back(spr);
+				dcl_x->_listSpr.push_back(spr);
 			}
 		}
 
@@ -4005,17 +4005,17 @@ void VK::Update()
 			};
 
 		// 3.按DrawCall写入内存，记录顶点位置
-		for (auto& iter : draw_call)
+		for (DrawCallList*& iter : _2d._vecDcList)
 		{
-			DrawCall dc = iter._dc;//复制一份
+			DrawCall dc = iter->_dc;//复制一份
 
 			dc._beg = j;
-			for (auto& iter1 : iter._listSpr)
+			for (auto& iter1 : iter->_listSpr)
 			{
 				fn_add_spr_vertex(iter1);
 			}
 			dc._end = j;
-			_2d._vecDc.emplace_back(dc);
+			_2d._vecDc.push_back(dc);
 		}
 		// 4.生成按z的drawCall（意味着z值不同不能合并，目前为止。只有z值相同，且Dc相同才能合并）
 		// 半透精灵 z测试是 LESS_EQUAL，所以 后Render的 后添加

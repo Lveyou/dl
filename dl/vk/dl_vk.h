@@ -39,6 +39,7 @@
 #include "render/dl_model_object.h"
 #include "render/dl_camera.h"
 #include "render/dl_render_def.h"
+#include "base/dl_vector_reuse.h"
 
 namespace dl
 {
@@ -285,9 +286,11 @@ public:
 		Matrix4 _mat2D;									// 2d世界坐标系
 		std::vector<Canvas*> _allCanvas;				// 所有画布
 		RenderInfo2D _renderInfo;						// 绘制信息
+		//------------------------缓存区域（避免每帧重分配内存）-----------------------
 		// 生成的DrawCall
 		std::vector<VK::DrawCall> _vecDc;
 		std::vector<VK::DrawCall> _vecDcTrans;
+		VectorReuse<DrawCallList> _vecDcList;
 	};
 
 	struct VertexBuffer
