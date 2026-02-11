@@ -36,11 +36,11 @@ class Animation
 	friend class Factory;
 public:
 	//! 从头开始播放
-	void Replay(unsigned tkc);
+	void Replay(unsigned tkc = 0);
 	//! 从当前位置开始播放
-	void Play(unsigned tkc);
+	void Play(unsigned tkc = 0);
 	//! 暂停播放
-	void Pause(unsigned tkc);
+	void Pause(unsigned tkc = 0);
 	//! 停止播放，并回到开始
 	void Stop();
 	//! 是否播放完成
@@ -112,7 +112,7 @@ public:
 		return _vecSpr[_cur]->IsPickup();
 	}
 
-	std::string Dump(unsigned tkc);
+	std::string Dump(unsigned tkc = 0);
 
 	Animation(std::string_view name, unsigned dir) :
 		_name{ name },

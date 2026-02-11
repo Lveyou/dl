@@ -160,11 +160,19 @@ private:
 		time_t _timeStamp;
 		time_t _timeStampMs;
 		unsigned _tkc;
+		Frame() :
+			_timeStamp{},
+			_timeStampMs{},
+			_tkc{}
+		{
+		}
 	};
 	Frame _frame;
 
-	//帧末尾，计算这一帧花费时间（但是下一帧才访问到）
+	// 帧末尾，计算这一帧花费时间（但是下一帧才访问到）
 	void _update();
+	// 帧时间信息
+	void _update_pre();
 
 	// 根据期望fps计算期望delta
 	void _cacl_expect();

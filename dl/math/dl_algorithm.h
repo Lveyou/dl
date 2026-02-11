@@ -521,7 +521,7 @@ void for_couple(const C& container, F func, bool ring = false)
 	}
 
 	auto iter_pre = std::begin(container);
-	auto iter_cur = iter_pre + 1;
+	auto iter_cur = std::next(iter_pre);
 
 	for (; iter_cur != std::end(container);)
 	{
@@ -546,7 +546,7 @@ void for_couple_r(const C& container, F func, bool ring = false)
 	}
 
 	auto iter_pre = std::rbegin(container);
-	auto iter_cur = iter_pre + 1;
+	auto iter_cur = std::next(iter_pre);
 
 	for (; iter_cur != std::rend(container);)
 	{

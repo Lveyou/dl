@@ -7,6 +7,9 @@ namespace dl
 
 void Animation::Replay(unsigned tkc)
 {
+	if (!tkc)
+		tkc = g_time->GetFrameTkc();
+
 	_state = AnimationState::NORMAL;
 	_tkcBegin = tkc;
 	_tkcPlayed = 0;
@@ -16,6 +19,9 @@ void Animation::Replay(unsigned tkc)
 
 void Animation::Play(unsigned tkc)
 {
+	if (!tkc)
+		tkc = g_time->GetFrameTkc();
+
 	_state = AnimationState::NORMAL;
 	if (_tkcPlayed <= tkc)
 	{
@@ -30,6 +36,9 @@ void Animation::Play(unsigned tkc)
 
 void Animation::Pause(unsigned tkc)
 {
+	if (!tkc)
+		tkc = g_time->GetFrameTkc();
+
 	_state = AnimationState::PAUSE;
 	_tkcPlayed = _get_played(tkc);
 }
@@ -148,6 +157,9 @@ unsigned Animation::GetFrameTime(size_t i)
 
 std::string Animation::Dump(unsigned tkc)
 {
+	if (!tkc)
+		tkc = g_time->GetFrameTkc();
+
 	size_t t = (size_t)_get_played(tkc);
 	size_t t_max = (size_t)GetFrameTime(_cur);
 	//assert(t < t_max);

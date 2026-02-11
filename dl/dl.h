@@ -39,6 +39,7 @@
 #include <misc/dl_mod.h>
 #include <misc/dl_json_config.h>
 #include <misc/dl_tilemap.h>
+#include <misc/dl_astar.h>
 
 #include <script/dl_script.h>
 #include <script/dl_script_test.h>

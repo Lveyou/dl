@@ -82,12 +82,6 @@ void Time::Sleep(unsigned t)
 void Time::_update()
 {
 	auto current = std::chrono::high_resolution_clock::now();
-	_frame._timeStamp = Time::GetTimeStamp();
-	_frame._timeStampMs = Time::GetTimeStampMs();
-	_frame._tkc = (unsigned)std::chrono::duration_cast<std::chrono::milliseconds>
-		(current - _start).count();
-
-
 	_delta = std::chrono::duration<FloatTime, std::chrono::seconds::period>
 		(current - _last).count();
 
@@ -109,6 +103,16 @@ void Time::_update()
 		_countFrame = 0;
 		_countSec -= 1.0_ft;
 	}
+}
+
+void Time::_update_pre()
+{
+	auto current = std::chrono::high_resolution_clock::now();
+	_frame._timeStamp = Time::GetTimeStamp();
+	_frame._timeStampMs = Time::GetTimeStampMs();
+	_frame._tkc = (unsigned)std::chrono::duration_cast<std::chrono::milliseconds>
+		(current - _start).count();
+	// 初始化是否算第一帧内，还是单独算一帧，有待考量
 }
 
 void Time::_cacl_expect()

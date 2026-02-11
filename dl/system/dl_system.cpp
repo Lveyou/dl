@@ -152,6 +152,7 @@ void System::Start(const ParamWindow& param)
 	while (!glfwWindowShouldClose(_imp->_window))
 	{
 		_step = SystemStep::UPDATE;
+		g_time->_update_pre();//计时
 
 		g_input->_update();// 覆盖旧状态
 		glfwPollEvents();
