@@ -50,6 +50,21 @@ namespace dl::File
 void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 	std::string_view regex = "", bool recursion = true);
 
+struct SearchRule
+{
+	std::vector<std::string> _vecFmt;	// 要求的格式
+	std::vector<std::string> _vecFilter;// 过滤的文件
+};
+/**
+* @brief 获取文件夹所有文件
+* @param[in] path 路径
+* @param[out] ret 返回的文件名
+* @param[in] rule 匹配规则
+* @param[in] recursion 递归文件夹
+* @retval 返回相对路径
+*/
+void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
+	const SearchRule& rule, bool recursion = true);
 
 /**
 * @brief 获取文件夹当前内容
@@ -287,7 +302,7 @@ time_t GetLastWriteTime(std::string_view path_name);
 /**
 * @brief 判断路径内的文件是否有修改（包括增加、删除文件）
 * @param[in] path_name 路径名称
-* @param[in] regex 类型匹配
+* @param[in] rule 匹配规则
 * @param[in] cache 用于生成和保存的文件信息的文件
 * @param[in] update cache文件如果存在且不匹配，是否更新cache
 *
@@ -295,7 +310,7 @@ time_t GetLastWriteTime(std::string_view path_name);
 * 发生错误返回真
 * @note 根据文件修改时间判断
 */
-bool CheckPathFileModified(std::string_view path_name, std::string_view regex, std::string_view cache, bool update);
+bool CheckPathFileModified(std::string_view path_name, const SearchRule& rule, std::string_view cache, bool update);
 
 //----------------------------常见路径----------------------------
 /**

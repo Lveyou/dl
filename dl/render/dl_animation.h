@@ -73,6 +73,14 @@ public:
 			spr->SetColor(_color);
 		}
 	}
+	void SetBright(float bright)
+	{
+		_bright = bright;
+		for (auto& spr : _vecSpr)
+		{
+			spr->SetBright(_bright);
+		}
+	}
 
 	unsigned GetPlayCount() { return _count; }
 	unsigned GetPlayCountMax() { return _countMax; }
@@ -99,6 +107,10 @@ public:
 
 	Coor* GetCoor() { return _coor; }
 	float GetOrder() { return _order; }
+	bool IsPickup()
+	{
+		return _vecSpr[_cur]->IsPickup();
+	}
 
 	std::string Dump(unsigned tkc);
 
@@ -114,6 +126,7 @@ public:
 		_state{ AnimationState::NORMAL },
 		_end{ AnimationEnd::STOP },
 		_order{ Z_DEFAULT },
+		_bright{ 1.0f },
 		_color{ ColorDef::WHITE },
 		_coor{ nullptr }
 	{ }
@@ -137,6 +150,7 @@ private:
 	AnimationEnd _end;
 	
 	float _order;
+	float _bright;
 	Color _color;
 
 	Coor* _coor;

@@ -1083,7 +1083,18 @@ void Factory::_load_sprite()
                 path_out += '/';
 
             File::CreateFolder(path_out);
-            if (File::CheckPathFileModified(path, Img::REGEX_FORMAT_CONFIG, path_out + "files.json", true))
+			File::SearchRule rule;
+			rule._vecFmt.push_back("jpg");
+			rule._vecFmt.push_back("png");
+			rule._vecFmt.push_back("tag");
+			rule._vecFmt.push_back("bmp");
+			rule._vecFmt.push_back("gif");
+			rule._vecFmt.push_back("hdr");
+			rule._vecFmt.push_back("pic");
+			rule._vecFmt.push_back("json");
+			rule._vecFmt.push_back("txt");
+			rule._vecFilter.push_back("__animation.json");
+            if (File::CheckPathFileModified(path, rule, path_out + "files.json", true))
             {
                 log_msg("开始读取2d资源从：{}，并生成到：{} -> {}", path, path_out, name);
                 _load_sprite_sub(path, name, path_out);
@@ -1534,7 +1545,9 @@ void Factory::_load_animation()
             json j = Json::Parse(path_name);
             if(j.is_null())
                 continue;
-            std::string res_name = String::GetResName(path, path_name);
+			std::string res_name = fmt::format("{}.{}",
+				name,
+				String::GetResName(path, path_name));
             String::EraseExtension(res_name);
             auto iter = _mapAnimationInfo.find(res_name);
             if (iter != _mapAnimationInfo.end())

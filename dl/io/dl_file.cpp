@@ -202,6 +202,68 @@ void GetPathFileAll(std::string_view path, std::vector<std::string>& ret,
 		});
 }
 
+void GetPathFileAll(std::string_view path, std::vector<std::string>& ret, const SearchRule& rule, bool recursion)
+{
+	using directory_iterator = std::filesystem::directory_iterator;
+	std::list<directory_iterator> vec_path;
+
+	try
+	{
+		directory_iterator path_iter = MakeDirectoryIterator(path);
+		vec_path.push_back(path_iter);
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err0(e);
+		return;
+	}
+
+	operate_front(vec_path, [&](const directory_iterator& iter_path)
+		{
+			for (auto& fe : iter_path)
+			{
+				if (fe.status().type() == std::filesystem::file_type::directory)
+				{
+					if (recursion)
+						vec_path.push_back(directory_iterator{ fe });
+				}
+				else
+				{
+					std::string path_name = fe.path().string();
+					String::CvtPathSeparator(path_name);
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+					path_name = dl::CodeCvt::MultiByteToUtf8(path_name.c_str());
+#endif
+					bool match = false;
+					for (auto& iter : rule._vecFmt)
+					{
+						if (Sub::IsTail(path_name, iter))
+						{
+							match = true;
+							break;
+						}
+					}
+					if (match)
+					{
+						for (auto& iter : rule._vecFilter)
+						{
+							if (Sub::IsTail(path_name, iter))
+							{
+								match = false;
+								break;
+							}
+						}
+						if (match)
+						{
+							RevertPath(path_name);
+							ret.push_back(path_name);
+						}
+					}
+				}
+			}
+		});
+}
+
 void GetPathContent(std::string_view path, std::vector<std::string>& ret,
 	std::string_view regex, bool folder, bool file)
 {
@@ -352,12 +414,24 @@ bool ConvertMb2U8(std::string_view path_name, std::string_view out)
 
 time_t GetLastWriteTime(std::string_view path_name)
 {
-	using namespace std::filesystem;
-	using namespace std::chrono;
-	file_time_type t = last_write_time(path_name);
-	file_clock::time_point tp = file_time_type::clock::time_point(t);
-	nanoseconds dt = tp.time_since_epoch();
-	return (time_t)duration_cast<seconds>(dt).count();
+	try
+	{
+		std::filesystem::path p{ CastU8StringView(path_name) };
+		std::filesystem::file_time_type t = last_write_time(p);
+		std::chrono::file_clock::time_point tp = std::filesystem::file_time_type::clock::time_point(t);
+		std::chrono::nanoseconds dt = tp.time_since_epoch();
+		return (time_t)duration_cast<std::chrono::seconds>(dt).count();
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err("{}", e.what());
+	}
+	catch (...)
+	{
+		log_err("未知异常！");
+	}
+	return 0;
+
 	// struct _stat64 fileInfo;
 	// std::string p = CodeCvt::Utf8ToMultiByte(path_name);
 	// if (_stat64(p.c_str(), &fileInfo) != 0)
@@ -365,30 +439,31 @@ time_t GetLastWriteTime(std::string_view path_name)
 	// 	log_err("获取文件信息失败: {}", path_name);
 	// }
 	// return fileInfo.st_mtime;
-
-
-//	return std::asctime(std::localtime(&cftime));
+	//	return std::asctime(std::localtime(&cftime));
 }
 struct FileInfoCrc
 {
-	uint32_t _crc32;
 	std::string _pathName;
+	time_t _t;
+	uint32_t _crc32;
 };
 void to_json(json& j, const FileInfoCrc& info) 
 {
-	j = json{ 
-		{"crc", info._crc32},
-		{"path", info._pathName}
+	j = json{
+		{"path", info._pathName},
+		{"t", info._t},
+		{"crc", info._crc32}
 	};
 }
 
 void from_json(const json& j, FileInfoCrc& info) 
 {
-	j.at("crc").get_to(info._crc32);
 	j.at("path").get_to(info._pathName);
+	j.at("t").get_to(info._t);
+	j.at("crc").get_to(info._crc32);
 }
 
-bool CheckPathFileModified(std::string_view path_name, std::string_view regex, std::string_view cache, bool update)
+bool CheckPathFileModified(std::string_view path_name, const SearchRule& rule, std::string_view cache, bool update)
 {
 	log_info("尝试对文件夹进行改动检查：{}，缓存文件：{}", path_name, cache);
 
@@ -403,7 +478,7 @@ bool CheckPathFileModified(std::string_view path_name, std::string_view regex, s
 		std::vector<FileInfoCrc> vec_file;
 
 		std::vector<std::string> mul_file;
-		GetPathFileAll(path_name, mul_file, regex);
+		GetPathFileAll(path_name, mul_file, rule);
 
 		// 遍历文件夹所有文件，记录{path_name, write_time}
 		for (auto& iter : mul_file)
@@ -412,6 +487,7 @@ bool CheckPathFileModified(std::string_view path_name, std::string_view regex, s
 			FileInfoCrc info;
 			info._crc32 = crc32;
 			info._pathName = iter;
+			info._t = GetLastWriteTime(iter);
 
 			vec_file.push_back(info);
 		}
@@ -448,11 +524,13 @@ bool CheckPathFileModified(std::string_view path_name, std::string_view regex, s
 		bool not_match = false;
 
 		std::vector<std::string> mul_file;
-		GetPathFileAll(path_name, mul_file, regex);
+		GetPathFileAll(path_name, mul_file, rule);
 
 		// 数量不一致
 		if (vec_file.size() != mul_file.size())
 		{
+			log_msg("增加了文件：{} -> {}",
+				vec_file.size(), mul_file.size());
 			not_match = true;
 		}
 		else
@@ -461,25 +539,31 @@ bool CheckPathFileModified(std::string_view path_name, std::string_view regex, s
 			//遍历文件夹所有文件
 			for (auto& iter_file : mul_file)
 			{
-				//已经数据不够，说明新增加了文件
-				if (iter == vec_file.end())
+				////已经数据不够，说明新增加了文件
+				//if (iter == vec_file.end())
+				//{
+				//	not_match = true;
+				//	break;
+				//}
+
+				// 比较操作
+				time_t t = GetLastWriteTime(iter_file);
+				if (t != iter->_t)
 				{
-					not_match = true;
-					break;
+					log_msg("此文件时间戳变化：{}，t：{} -> {}",
+						iter_file, iter->_t, t);
+
+					uint32_t crc32 = GetCrc32(iter_file);
+
+					if (crc32 != iter->_crc32
+						|| iter_file != iter->_pathName)
+					{
+						log_msg("此文件内容被修改：{}，crc32：{} -> {}",
+							iter_file, iter->_crc32, crc32);
+						not_match = true;
+						break;
+					}
 				}
-
-				//比较操作
-				uint32_t crc32 = GetCrc32(iter_file);
-
-				if (crc32 != iter->_crc32
-					|| iter_file != iter->_pathName)
-				{
-					log_msg("此文件发生了修改（或新增）：{}，crc32：{} -> {}",
-						iter_file, iter->_crc32, crc32);
-					not_match = true;
-					break;
-				}
-
 				++iter;
 			}
 		}
@@ -492,7 +576,7 @@ bool CheckPathFileModified(std::string_view path_name, std::string_view regex, s
 			Delete(cache);
 
 			//再重建
-			if (CheckPathFileModified(path_name, regex, cache, false) == false)
+			if (CheckPathFileModified(path_name, rule, cache, false) == false)
 				log_err0("此处应该返回真。");
 		}
 		return not_match;
