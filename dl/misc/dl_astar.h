@@ -19,8 +19,15 @@
 #include <algorithm>
 #include <cassert>
 
+#include "io/dl_log.h"
+#include "base/dl_string.h"
+
 namespace dl
 {
+
+
+	constexpr bool ASTAR_SHOW_LOG = false;
+
 //! A星寻路算法
 template<typename T, typename COST>
 class AStar
@@ -159,6 +166,8 @@ public:
 		std::list<AStarPoint>& list_path,
 		std::list<AStarPoint>* fail_path = nullptr)
 	{
+		if (ASTAR_SHOW_LOG)
+			log_msg("{} -> {}", source, target);
 		//清空
 		_bankCur = 0;
 		_masterNode.clear();
@@ -178,6 +187,8 @@ public:
 		{
 			//取出 消耗值 最小的节点
 			_nodeBest = _queueOpen.Pop();
+			if (ASTAR_SHOW_LOG)
+				log_info("当前最佳节点为：{}", _nodeBest->_xy);
 			//是目标节点
 			if (_nodeBest->_xy == target
 				|| (target_near && _is_link_node(_nodeBest->_xy, target)))
@@ -261,6 +272,9 @@ public:
 					//新的 代价更小 才刷新
 					if (new_total < actual_node->_total)
 					{
+						if (ASTAR_SHOW_LOG)
+							log_info("更新节点：{}，{}->{}", actual_node->_xy, actual_node->_cost, new_cost);
+
 						actual_node->_parent = _nodeBest;
 						actual_node->_cost = new_cost;
 						actual_node->_total = new_total;
@@ -275,6 +289,9 @@ public:
 
 					_queueOpen.Push(actual_node);
 					actual_node->_open = true;
+
+					if (ASTAR_SHOW_LOG)
+						log_info("增加节点：{}，{}", actual_node->_xy, actual_node->_cost);
 				}
 			}
 		}
@@ -358,9 +375,9 @@ private:
 			if (p.x > 0)
 				AddNode({ p.x - 1, p.y }, ASTAR_K0);
 			if (p.y + 1 < _size.h)
-				AddNode({ p.y, p.y + 1 }, ASTAR_K0);
+				AddNode({ p.x, p.y + 1 }, ASTAR_K0);
 			if (p.y > 0)
-				AddNode({ p.y, p.y - 1}, ASTAR_K0);
+				AddNode({ p.x, p.y - 1}, ASTAR_K0);
 				
 			if (_bDiagonal)
 			{

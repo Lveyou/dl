@@ -993,3 +993,71 @@ inline std::string to_string(const Vector2<std::string>& vec2)
 //};
 //#endif
 }
+
+
+
+
+
+namespace fmt
+{
+	//
+	template <typename T>
+	struct formatter<dl::Array<T, 2>>
+	{
+		// 解析格式化参数（这里简化，不处理自定义格式）
+		constexpr auto parse(fmt::format_parse_context& ctx) -> decltype(ctx.begin())
+		{
+			// 检查是否有多余的格式符
+			auto it = ctx.begin();
+			if (it != ctx.end() && *it != '}')
+				throw fmt::format_error("invalid format specifier for dl::Array<T, 2>");
+			return it;
+		}
+
+		// 格式化逻辑
+		template <typename FormatContext>
+		auto format(const dl::Array<T, 2>& arr, FormatContext& ctx) const -> decltype(ctx.out())
+		{
+			return fmt::format_to(ctx.out(), "{}, {}", arr.x, arr.y);
+		}
+	};
+
+	//
+	template <typename T>
+	struct formatter<dl::Array<T, 3>>
+	{
+		constexpr auto parse(fmt::format_parse_context& ctx) -> decltype(ctx.begin())
+		{
+			auto it = ctx.begin();
+			if (it != ctx.end() && *it != '}')
+				throw fmt::format_error("invalid format specifier for dl::Array<T, 3>");
+			return it;
+		}
+
+		template <typename FormatContext>
+		auto format(const dl::Array<T, 3>& arr, FormatContext& ctx) const -> decltype(ctx.out())
+		{
+			return fmt::format_to(ctx.out(), "{}, {}, {}", arr.x, arr.y, arr.z);
+		}
+	};
+
+	//
+	template <typename T>
+	struct formatter<dl::Array<T, 4>>
+	{
+		constexpr auto parse(fmt::format_parse_context& ctx) -> decltype(ctx.begin())
+		{
+			auto it = ctx.begin();
+			if (it != ctx.end() && *it != '}')
+				throw fmt::format_error("invalid format specifier for dl::Array<T, 4>");
+			return it;
+		}
+
+		template <typename FormatContext>
+		auto format(const dl::Array<T, 4>& arr, FormatContext& ctx) const -> decltype(ctx.out())
+		{
+			return fmt::format_to(ctx.out(), "{}, {}, {}, {}", arr.x, arr.y, arr.z, arr.w);
+		}
+	};
+
+}

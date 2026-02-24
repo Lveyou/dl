@@ -123,7 +123,7 @@ public:
 		if (i < 2)
 			return _data[i];
 		else
-			throw std::out_of_range();
+			throw std::out_of_range("dl::Array::at outrange");
 	}
 	constexpr const T& at(size_t i) const
 	{
@@ -131,7 +131,7 @@ public:
 		if (i < 2)
 			return _data[i];
 		else
-			throw std::out_of_range();
+			throw std::out_of_range("dl::Array::at outrange");
 	}
 
 	T* begin() { return &x; }
@@ -337,3 +337,4 @@ constexpr bool operator==(const Array<T, N>& a, const Array<T, N>& b)
 template<typename T, size_t N>
 using Array = std::array<T, N>;
 #endif
+
