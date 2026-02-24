@@ -1545,9 +1545,15 @@ void Factory::_load_animation()
             json j = Json::Parse(path_name);
             if(j.is_null())
                 continue;
-			std::string res_name = fmt::format("{}.{}",
-				name,
-				String::GetResName(path, path_name));
+			std::string res_name;
+			if (!name.empty())
+			{
+				res_name = fmt::format("{}.{}", name,
+					String::GetResName(path, path_name));
+			}
+			else
+				res_name = String::GetResName(path, path_name);
+				
             String::EraseExtension(res_name);
             auto iter = _mapAnimationInfo.find(res_name);
             if (iter != _mapAnimationInfo.end())
