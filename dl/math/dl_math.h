@@ -356,10 +356,20 @@ Array<T0, N> SubU(const Array<T0, N>& a, const Array<T1, N>& b)
 template <IsUnsigned T>
 T DisU(T a, T b)
 {
-	return a > b ? a - b : b - a;
+	return a < b ? b - a : a - b;
 }
 
-
+/**
+* @brief 返回无符号类型的差值
+*/
+template <IsUnsigned T, size_t N>
+Array<T, N> DisU(const Array<T, N>& a, const Array<T, N>& b)
+{
+	Array<T, N> ret;
+	for (size_t i = 0; i < N; ++i)
+		ret[i] = DisU(a[i], b[i]);
+	return ret;
+}
 
 
 /**

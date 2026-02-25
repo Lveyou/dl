@@ -99,8 +99,8 @@ public:
 	inline AStarPoint AbsPoint(const AStarPoint& a, const AStarPoint& b)
 	{
 		AStarPoint ret{
-			a.x > b.x ? (a.x - b.x) : (b.x - a.x),
-			a.y > b.y ? (a.y - b.y) : (b.y - a.y)
+			a.x < b.x ? (b.x - a.x) : (a.x - b.x),
+			a.y < b.y ? (b.y - a.y) : (a.y - b.y)
 		};
 		return ret;
 	}

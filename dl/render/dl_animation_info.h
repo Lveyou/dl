@@ -36,6 +36,7 @@ namespace dl
 		unsigned _ftime = ANIMATION_FTIME;
 		unsigned _dir = 1;
 		unsigned _count = 0;	// sheet.0表示sheet的所有精灵 multi.表示1张
+		Position _offset = {}; // 整体偏移
 		
 		std::unordered_map<std::string, Node, string_hash, std::equal_to<>> _allAni;
 	};
@@ -49,6 +50,7 @@ namespace dl
 			{"ftime", info._ftime},
 			{"dir", info._dir},
 			{"count", info._count},
+			{"offset", info._offset},
 		};
 		json j_ani = {};
 		for (auto& iter : info._allAni)
@@ -74,6 +76,7 @@ namespace dl
 		Json::Get(j, "ftime", info._ftime);
 		Json::Get(j, "dir", info._dir);
 		Json::Get(j, "count", info._count);
+		Json::Get(j, "offset", info._offset);
 		json j_ani;
 		Json::Get(j, "ani", j_ani);
 		for (auto& iter : j_ani)

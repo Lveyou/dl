@@ -441,7 +441,9 @@ dl::gcAnimation Factory::CreateAnimation(std::string_view name, std::string_view
 		
 		for (unsigned i = beg; i < beg + count; ++i)
 		{
-			ret->PushBack(g_factory->CreateSprite(name_spr, i));
+			gcSprite spr = g_factory->CreateSprite(name_spr, i);
+			spr->DtQuadOffset(info._offset);
+			ret->PushBack(spr);
 		}
 		ret->SetFrameTime(node._ftime);
 		log_msg("创建动画：{}({})，{}", name, dir, ret->GetFrameCount());
@@ -456,7 +458,9 @@ dl::gcAnimation Factory::CreateAnimation(std::string_view name, std::string_view
 			std::string name_spr = name + "." + fmt::vformat(info._format,
 				fmt::make_format_args(state, i));
 
-			ret->PushBack(g_factory->CreateSprite(name_spr, 0));
+			gcSprite spr = g_factory->CreateSprite(name_spr, 0);
+			spr->DtQuadOffset(info._offset);
+			ret->PushBack(spr);
 		}
 		ret->SetFrameTime(node._ftime);
 		log_msg("创建动画：{}({})，{}", name, dir, ret->GetFrameCount());
