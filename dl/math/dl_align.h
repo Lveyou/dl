@@ -60,8 +60,66 @@ enum class Dir8
 	LEFT,
 	LT,
 	TOP,
-	RT
+	RT,
+	NONE
 };
+
+constexpr Dir8 GetDir8(const PointU& p0, const PointU& p1)
+{
+	if (p0.x + 1 == p1.x)
+	{
+		if (p0.y == p1.y)
+			return Dir8::RIGHT;
+		else if (p0.y + 1 == p1.y)
+			return Dir8::RB;
+		else if(p0.y == p1.y + 1)
+			return Dir8::RT;
+	}
+	else if (p0.x == p1.x)
+	{
+		if (p0.y == p1.y)
+			;
+		else if (p0.y + 1 == p1.y)
+			return Dir8::BOTTOM;
+		else if (p0.y == p1.y + 1)
+			return Dir8::TOP;
+	}
+	else if (p0.x == p1.x + 1)
+	{
+		if (p0.y == p1.y)
+			return Dir8::LEFT;
+		else if (p0.y + 1 == p1.y)
+			return Dir8::LB;
+		else if (p0.y == p1.y + 1)
+			return Dir8::LT;
+	}
+	return Dir8::NONE;
+}
+
+
+constexpr Dir8 GetDir8R(Dir8 dir)
+{
+	switch (dir)
+	{
+	case Dir8::RIGHT:
+		return Dir8::LEFT;
+	case Dir8::RB:
+		return Dir8::LT;
+	case Dir8::BOTTOM:
+		return Dir8::TOP;
+	case Dir8::LB:
+		return Dir8::RT;
+	case Dir8::LEFT:
+		return Dir8::RIGHT;
+	case Dir8::LT:
+		return Dir8::RB;
+	case Dir8::TOP:
+		return Dir8::BOTTOM;
+	case Dir8::RT:
+		return Dir8::LB;
+	}
+	return Dir8::NONE;
+}
 
 //! 9方向定义（包含0为中心），以x正轴，朝y轴旋转
 //enum class Direction
@@ -101,6 +159,15 @@ enum class Corner
 	RT = 1,
 	RB = 2,
 	LB = 3,
+};
+
+//! 斜角位置掩码（按象限顺序编号）
+enum class CornerMask
+{
+	RB = 1,
+	LB = 2,
+	LT = 4,
+	RT = 8
 };
 
 //! 垂直位置

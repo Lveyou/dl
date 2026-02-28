@@ -26,6 +26,10 @@ namespace dl::TileMap
 		{
 			return toPosition(xy) * TILE_SIZE;
 		}
+		constexpr Position Map2World(const PointU& xy)
+		{
+			return Map2World(toPoint(xy));
+		}
 
 		/**
 		* @brief 世界坐标 -> 地图坐标
