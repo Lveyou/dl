@@ -157,13 +157,13 @@ void ButtonSprite::AddTextDefault()
 
 void ButtonSprite::RenderDebug()
 {
-	{
+	/*{
 		Position p0 = GetSpriteCurrent()->GetCoor()->GetPosition();
 		Position p1 = p0 + GetSpriteCurrent()->GetSize();
 		g_gfx->SetCoor(_coor);
 		g_gfx->SetColor(createColor(ColorDef::PURPLE, 1.0f));
 		g_gfx->Rectangle2D(p0, p1);
-	}
+	}*/
 	if (_txtData)
 	{
 		Position p0 = _txtData->_txt->GetCoor()->GetPosition();

@@ -818,7 +818,12 @@ void Manager::SetFocusEditBox(EditBox* edt, bool focus /*= true*/)
 
 void Manager::RenderDebugElementData(Coor* coor, const Cpt::ElementData& elem_data)
 {
-	Position p0 = coor->GetPosition() - elem_data.GetAnchor();
+	//Position p0 = coor->GetPosition() - elem_data.GetAnchor();
+	//Position p1 = p0 + elem_data.GetSize();
+	//g_gfx->SetCoor(coor->GetParent());
+	//g_gfx->SetColor(createColor(ColorDef::PURPLE, 1.0f));
+	//g_gfx->Rectangle2D(p0, p1);
+	Position p0 = coor->GetPosition();
 	Position p1 = p0 + elem_data.GetSize();
 	g_gfx->SetCoor(coor->GetParent());
 	g_gfx->SetColor(createColor(ColorDef::PURPLE, 1.0f));

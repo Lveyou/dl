@@ -24,9 +24,10 @@ class Graphics
 {
 public:
 	Graphics() :
-		_order{0},
+		_order{ 0 },
 		_tsf{ nullptr },
 		_coor{ nullptr },
+		_bRound{ true },
 		_colorDefault{ ColorDef::WHITE }
 	{
 		_col.resize(4);
@@ -126,6 +127,7 @@ private:
 	Transform* _tsf;
 	Coor* _coor;
 	float _order;// 2d的z
+	bool _bRound;// 坐标取整（2d）
 	std::vector<Color> _col; // 至少4个，超过需要判断越界
 	Color _colorDefault;
 	std::array<size_t, 3> _colIndex;
@@ -144,7 +146,10 @@ private:
 	}
 	Position3 _get_pos_2d(Position2 pos)
 	{
-		return toLonger(_coor ? _coor->ThisToWorld(pos) : pos, _order);
+		pos = _coor ? _coor->ThisToWorld(pos) : pos;
+		if (_bRound)
+			Every::Round(pos);
+		return toLonger(pos, _order);
 	}
 };
 

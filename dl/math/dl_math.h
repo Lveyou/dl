@@ -495,7 +495,7 @@ constexpr double PI(unsigned n = 1, unsigned d = 1)
 template<IsReal T>
 constexpr T AlignF(T x, T align)
 {
-	dnd_assert(align > 0);
+	assert(align > 0);
 
 	if (x < 0)
 	{

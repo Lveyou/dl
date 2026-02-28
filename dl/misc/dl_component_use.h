@@ -57,7 +57,7 @@ namespace Cpt
 			_bRenderAble{true}
 		{}
 		//! 位置偏移（实际coor位置）
-		Position GetOffset()
+		Position GetOffset() const
 		{
 			return _pos - (Align::Size2Anchor(_size, _hv) + _anchor);
 		}

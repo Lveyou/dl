@@ -157,6 +157,8 @@ public:
 
 	virtual ~Button()
 	{
+		if (_clickControl == this)
+			_clickControl = nullptr;
 		delete _coor;
 	}
 private:
