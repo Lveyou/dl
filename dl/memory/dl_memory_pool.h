@@ -99,8 +99,6 @@ public:
 		{
 			assert(_ref && _ref->_count > 0);
 			--_ref->_count;
-			_p = nullptr;
-			_ref = nullptr;
 			_check_dtor();
 		}
 	}
