@@ -184,9 +184,14 @@ void ListBox::_refresh_select()
 	for (size_t i = 0; i < _allItem.size(); ++i)
 	{
 		Panel* panel = _allItem[i];
-		for (auto& j : _vecSelect)
+		if (_vecSelect.empty())
+			panel->SetSelectAll(false);
+		else
 		{
-			panel->SetSelectAll(i + cur == j);
+			for (auto& j : _vecSelect)
+			{
+				panel->SetSelectAll(i + cur == j);
+			}
 		}
 	}
 }
@@ -224,9 +229,12 @@ void ListBox::Update()
 		}
 	}
 	// 合法性处理
-	if (i_select < _vecItemData.size())
+	if (i_select == -1)
+		;
+	else
 	{
-		_limit_select(i_select);
+		if(i_select < _vecItemData.size())
+			_limit_select(i_select);
 		_refresh_select();
 	}
 }
