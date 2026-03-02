@@ -197,7 +197,7 @@ public:
 		对于可靠协议，数据由服务提供商保留，直到通过调用具有足够大缓冲区的 RECV 成功读取数据。*/
 
 		UdpMessage msg;
-		msg._buf = _buf;
+		msg._buf = { _buf.begin(), _buf.begin() + length };
 		msg._ip = _endpoint.address().to_string();
 		msg._port = _endpoint.port();
 		_parent->_listMsg.Add(msg);
@@ -468,6 +468,16 @@ void ServerUdp::Start(std::string_view ip, uint16_t port)
 
 	_t = g_thread->Create();
 	_t->Start(_thread_run, this);
+}
+
+std::string ServerUdp::GetIp()
+{
+	return _imp->_endpoint.address().to_string();
+}
+
+uint16_t ServerUdp::GetPort()
+{
+	return _imp->_endpoint.port();
 }
 
 ServerUdp::ServerUdp()

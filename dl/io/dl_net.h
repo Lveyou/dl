@@ -121,6 +121,10 @@ class ClientUdp
 public:
 	void SetAddress(std::string_view ip, uint16_t port, bool broadcast = false);
 	void Send(BufferView buf);
+	void Send(std::string_view str)
+	{
+		Send(CreateBufferView(str));
+	}
 	Buffer* GetPopMsg() { return _bufListRecv.Beg(); }
 	void PopMsg() { _bufListRecv.End(); }
 
@@ -148,6 +152,9 @@ public:
 
 	UdpMessage* GetPopMsg() { return _listMsg.Beg(); }
 	void PopMsg() { _listMsg.End(); }
+
+	std::string GetIp();
+	uint16_t GetPort();
 
 	ServerUdp();
 	~ServerUdp();

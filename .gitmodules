@@ -19,3 +19,6 @@
 [submodule "project/ds"]
 	path = project/ds
 	url = https://gitee.com/lveyou/ds.git
+[submodule "project/dl_chess_server"]
+	path = project/dl_chess_server
+	url = https://gitee.com/lveyou/dl_chess_server.git
