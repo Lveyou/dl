@@ -26,7 +26,8 @@ namespace dl
 			_t.join();
 		while (true)
 		{
-			if (_state != 0)
+			// 必须完成线程后，才能删除自己
+			if (_state == 1)
 				break;
 			std::this_thread::sleep_for(std::chrono::seconds(0));
 		}

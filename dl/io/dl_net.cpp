@@ -157,7 +157,6 @@ public:
 	}
 	~ServerUdpImp()
 	{
-		_ioContext.stop();
 	}
 
 	void _init(const asio::ip::address& addr, asio::ip::port_type port)
@@ -207,6 +206,11 @@ public:
 			to_string_auto(CreateBufferView(_buf, length)));
 #endif
 		_read();
+	}
+
+	void _stop()
+	{
+		_ioContext.stop();
 	}
 };
 
@@ -487,8 +491,10 @@ ServerUdp::ServerUdp()
 
 ServerUdp::~ServerUdp()
 {
-	delete _imp;
+	_imp->_stop();
+	// 先删除线程，等待执行完后，再删自己
 	delete _t;
+	delete _imp;
 }
 
 void ServerUdp::_thread_run(void* p)
