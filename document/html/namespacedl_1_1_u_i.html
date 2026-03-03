@@ -108,9 +108,6 @@ $(function(){ initResizable(false); });
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_menu_data.html">MenuData</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">菜单数据  <a href="classdl_1_1_u_i_1_1_menu_data.html#details">更多...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_menu_group.html">MenuGroup</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">菜单分组  <a href="classdl_1_1_u_i_1_1_menu_group.html#details">更多...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdl_1_1_u_i_1_1_menu_node.html">MenuNode</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">菜单单个节点  <a href="classdl_1_1_u_i_1_1_menu_node.html#details">更多...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -164,6 +161,7 @@ $(function(){ initResizable(false); });
 <tr class="memitem:ad728eccd73364cdba6c225aef672ba0a" id="r_ad728eccd73364cdba6c225aef672ba0a"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad728eccd73364cdba6c225aef672ba0a">MenuNodeType</a> { <a class="el" href="#ad728eccd73364cdba6c225aef672ba0aa1e23852820b9154316c7c06e2b7ba051">NORMAL</a>
 , <a class="el" href="#ad728eccd73364cdba6c225aef672ba0aa4239f063a3d4fb9d38a0182be6e39e76">SWITCH</a>
 , <a class="el" href="#ad728eccd73364cdba6c225aef672ba0aac1561b120842fabe1310417083827590">DIR</a>
+, <a class="el" href="#ad728eccd73364cdba6c225aef672ba0aa720909a4b948fc9e33633b61960d6b3c">GROUP</a>
  }</td></tr>
 <tr class="separator:ad728eccd73364cdba6c225aef672ba0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a07bf576cab44ac48e691d8da9e49ffcd" id="r_a07bf576cab44ac48e691d8da9e49ffcd"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07bf576cab44ac48e691d8da9e49ffcd">ElementType</a> { <br />
@@ -205,7 +203,7 @@ $(function(){ initResizable(false); });
       </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00261">261</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00279">279</a> 行定义.</p>
 
 </div>
 </div>
@@ -221,7 +219,7 @@ $(function(){ initResizable(false); });
       </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00262">262</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__ui__button__base_8h_source.html">dl_ui_button_base.h</a> 第 <a class="el" href="dl__ui__button__base_8h_source.html#l00280">280</a> 行定义.</p>
 
 </div>
 </div>
@@ -279,9 +277,14 @@ $(function(){ initResizable(false); });
 </table>
 </div><div class="memdoc">
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ad728eccd73364cdba6c225aef672ba0aa1e23852820b9154316c7c06e2b7ba051" name="ad728eccd73364cdba6c225aef672ba0aa1e23852820b9154316c7c06e2b7ba051"></a>NORMAL&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ad728eccd73364cdba6c225aef672ba0aa4239f063a3d4fb9d38a0182be6e39e76" name="ad728eccd73364cdba6c225aef672ba0aa4239f063a3d4fb9d38a0182be6e39e76"></a>SWITCH&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ad728eccd73364cdba6c225aef672ba0aac1561b120842fabe1310417083827590" name="ad728eccd73364cdba6c225aef672ba0aac1561b120842fabe1310417083827590"></a>DIR&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ad728eccd73364cdba6c225aef672ba0aa1e23852820b9154316c7c06e2b7ba051" name="ad728eccd73364cdba6c225aef672ba0aa1e23852820b9154316c7c06e2b7ba051"></a>NORMAL&#160;</td><td class="fielddoc"><p>点击触发 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ad728eccd73364cdba6c225aef672ba0aa4239f063a3d4fb9d38a0182be6e39e76" name="ad728eccd73364cdba6c225aef672ba0aa4239f063a3d4fb9d38a0182be6e39e76"></a>SWITCH&#160;</td><td class="fielddoc"><p>开关 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ad728eccd73364cdba6c225aef672ba0aac1561b120842fabe1310417083827590" name="ad728eccd73364cdba6c225aef672ba0aac1561b120842fabe1310417083827590"></a>DIR&#160;</td><td class="fielddoc"><p>目录 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ad728eccd73364cdba6c225aef672ba0aa720909a4b948fc9e33633b61960d6b3c" name="ad728eccd73364cdba6c225aef672ba0aa720909a4b948fc9e33633b61960d6b3c"></a>GROUP&#160;</td><td class="fielddoc"><p>组 </p>
+</td></tr>
 </table>
 
 <p class="definition">在文件 <a class="el" href="dl__ui__menu_8h_source.html">dl_ui_menu.h</a> 第 <a class="el" href="dl__ui__menu_8h_source.html#l00021">21</a> 行定义.</p>

@@ -73,7 +73,7 @@ $(function(){ initResizable(false); });
 <code>#include &quot;<a class="el" href="dl__platform_8h_source.html">system/dl_platform.h</a>&quot;</code><br />
 <code>#include &lt;vulkan/vulkan.h&gt;</code><br />
 <code>#include &lt;vulkan/vulkan_android.h&gt;</code><br />
-<code>#include &quot;<a class="el" href="dl__wrap__glfw_8h_source.html">system/dl_wrap_glfw.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="dl__android_8h_source.html">system/dl_android.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__log_8h_source.html">io/dl_log.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__matrix_8h_source.html">math/dl_matrix.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__sprite_8h_source.html">render/dl_sprite.h</a>&quot;</code><br />
@@ -86,6 +86,7 @@ $(function(){ initResizable(false); });
 <code>#include &quot;<a class="el" href="dl__model__object_8h_source.html">render/dl_model_object.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__camera_8h_source.html">render/dl_camera.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dl__render__def_8h_source.html">render/dl_render_def.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="dl__vector__reuse_8h_source.html">base/dl_vector_reuse.h</a>&quot;</code><br />
 </div>
 <p><a href="dl__vk_8h_source.html">浏览该文件的源代码.</a></p>
 <table class="memberdecls">
@@ -124,6 +125,8 @@ $(function(){ initResizable(false); });
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdl_1_1_v_k_1_1_v_k2_d_1_1_c_b_o.html">dl::VK::VK2D::CBO</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdl_1_1_v_k_1_1_vertex_buffer.html">dl::VK::VertexBuffer</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdl_1_1_v_k_1_1_vertex_buffer_1_1_frame.html">dl::VK::VertexBuffer::Frame</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdl_1_1_v_k_1_1_v_k_gfx.html">dl::VK::VKGfx</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -169,6 +172,8 @@ $(function(){ initResizable(false); });
 <tr class="separator:ae433fd10f0aa99f31a68a2c0433f6248"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aea4572df7c53151559eb665c602a3563" id="r_aea4572df7c53151559eb665c602a3563"><td class="memItemLeft" align="right" valign="top">constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#aea4572df7c53151559eb665c602a3563">dl::NUM_MAX_ACTOR</a> = 10240</td></tr>
 <tr class="separator:aea4572df7c53151559eb665c602a3563"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff4273cc453678ff7acffd4bf49659ab" id="r_aff4273cc453678ff7acffd4bf49659ab"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#aff4273cc453678ff7acffd4bf49659ab">dl::NUM_GFX_VERTEX</a> = 1024</td></tr>
+<tr class="separator:aff4273cc453678ff7acffd4bf49659ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad2bcc4930ed09d7c5a82b91da2a12f56" id="r_ad2bcc4930ed09d7c5a82b91da2a12f56"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#ad2bcc4930ed09d7c5a82b91da2a12f56">dl::NUM_GFX</a> = 12</td></tr>
 <tr class="separator:ad2bcc4930ed09d7c5a82b91da2a12f56"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a57ac63e0d6397a43de97df0b39079f6b" id="r_a57ac63e0d6397a43de97df0b39079f6b"><td class="memItemLeft" align="right" valign="top">constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a57ac63e0d6397a43de97df0b39079f6b">dl::NUM_GFX_HALF</a> = <a class="el" href="namespacedl.html#ad2bcc4930ed09d7c5a82b91da2a12f56">NUM_GFX</a> / 2</td></tr>
@@ -177,6 +182,16 @@ $(function(){ initResizable(false); });
 <tr class="separator:a196a0a58b762289cd8d8f5aa46a423b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1fd7d6b85400017524ef3bbaf8796c36" id="r_a1fd7d6b85400017524ef3bbaf8796c36"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a1fd7d6b85400017524ef3bbaf8796c36">dl::USE_MAPPED_2D_UBO</a> = false</td></tr>
 <tr class="separator:a1fd7d6b85400017524ef3bbaf8796c36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39050300432fb6f42f458fa14f4b22ac" id="r_a39050300432fb6f42f458fa14f4b22ac"><td class="memItemLeft" align="right" valign="top">constexpr VkFormat&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a39050300432fb6f42f458fa14f4b22ac">dl::DL_VK_FORMAT_SURFACE</a> = VK_FORMAT_B8G8R8A8_SRGB</td></tr>
+<tr class="separator:a39050300432fb6f42f458fa14f4b22ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60cddf3b9c8fee3342852de4c234d6d4" id="r_a60cddf3b9c8fee3342852de4c234d6d4"><td class="memItemLeft" align="right" valign="top">constexpr VkFormat&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a60cddf3b9c8fee3342852de4c234d6d4">dl::DL_VK_FORMAT_SRGB</a> = VK_FORMAT_B8G8R8A8_SRGB</td></tr>
+<tr class="separator:a60cddf3b9c8fee3342852de4c234d6d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1cb492c10e54ad38c343604042dbcc73" id="r_a1cb492c10e54ad38c343604042dbcc73"><td class="memItemLeft" align="right" valign="top">constexpr VkFormat&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a1cb492c10e54ad38c343604042dbcc73">dl::DL_VK_FORMAT_UNORM</a> = VK_FORMAT_B8G8R8A8_UNORM</td></tr>
+<tr class="separator:a1cb492c10e54ad38c343604042dbcc73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a772647ed3c402de7e89258810346639b" id="r_a772647ed3c402de7e89258810346639b"><td class="memItemLeft" align="right" valign="top">constexpr VkFormat&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a772647ed3c402de7e89258810346639b">dl::DL_VK_FORMAT_SRGB_TEXTURE</a> = VK_FORMAT_R8G8B8A8_SRGB</td></tr>
+<tr class="separator:a772647ed3c402de7e89258810346639b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa305f9d3c5ff152f8f4f2d23ce56864a" id="r_aa305f9d3c5ff152f8f4f2d23ce56864a"><td class="memItemLeft" align="right" valign="top">constexpr VkFormat&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#aa305f9d3c5ff152f8f4f2d23ce56864a">dl::DL_VK_FORMAT_UNORM_TEXTURE</a> = VK_FORMAT_R8G8B8A8_UNORM</td></tr>
+<tr class="separator:aa305f9d3c5ff152f8f4f2d23ce56864a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2a529100d9a24ebc78d54dae30c13b70" id="r_a2a529100d9a24ebc78d54dae30c13b70"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_v_k.html">VK</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedl.html#a2a529100d9a24ebc78d54dae30c13b70">dl::g_vk</a></td></tr>
 <tr class="separator:a2a529100d9a24ebc78d54dae30c13b70"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>

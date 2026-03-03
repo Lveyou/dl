@@ -71,8 +71,8 @@ $(function(){ initResizable(false); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 类型定义</h2></td></tr>
-<tr class="memitem:a0fefef282a8c452f163d40135c44055b" id="r_a0fefef282a8c452f163d40135c44055b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a> = std::array&lt;<a class="el" href="#a5151d3d49e4c178180183ec07e428129">Direction</a>, 2&gt;</td></tr>
-<tr class="separator:a0fefef282a8c452f163d40135c44055b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48cd0eba7de9d3427adf72f9d9bf50f5" id="r_a48cd0eba7de9d3427adf72f9d9bf50f5"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a> = <a class="el" href="classdl_1_1_array.html">Array</a>&lt;<a class="el" href="#a5151d3d49e4c178180183ec07e428129">Direction</a>, 2&gt;</td></tr>
+<tr class="separator:a48cd0eba7de9d3427adf72f9d9bf50f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
@@ -98,6 +98,8 @@ $(function(){ initResizable(false); });
 , <a class="el" href="#a4a2717e37f7f86f1ebba6f7518652f86ac562607189d77eb9dfb707464c1e7b0b">LT</a>
 , <a class="el" href="#a4a2717e37f7f86f1ebba6f7518652f86a6705777b712ee811e76fb07162081d63">TOP</a>
 , <a class="el" href="#a4a2717e37f7f86f1ebba6f7518652f86a705610ed3e5ec724f5cb0d76a5fd3aa1">RT</a>
+, <br />
+&#160;&#160;<a class="el" href="#a4a2717e37f7f86f1ebba6f7518652f86ab50339a10e1de285ac99d4c3990b8693">NONE</a>
 <br />
  }</td></tr>
 <tr class="separator:a4a2717e37f7f86f1ebba6f7518652f86"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -115,18 +117,29 @@ $(function(){ initResizable(false); });
  }</td></tr>
 <tr class="memdesc:ae1eaa667a7b7247b7950dd50568dc550"><td class="mdescLeft">&#160;</td><td class="mdescRight">水平位置  <a href="#ae1eaa667a7b7247b7950dd50568dc550">更多...</a><br /></td></tr>
 <tr class="separator:ae1eaa667a7b7247b7950dd50568dc550"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6919c06bdd6b7d91992eaaabb4413758" id="r_a6919c06bdd6b7d91992eaaabb4413758"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6919c06bdd6b7d91992eaaabb4413758">CornerMask</a> { <a class="el" href="#a6919c06bdd6b7d91992eaaabb4413758ac8ee22e1fc2165dfd3d2b04aef93b2f2">RB</a> = 1
+, <a class="el" href="#a6919c06bdd6b7d91992eaaabb4413758ac951270e425b15fc20c64da4341c1d89">LB</a> = 2
+, <a class="el" href="#a6919c06bdd6b7d91992eaaabb4413758ac562607189d77eb9dfb707464c1e7b0b">LT</a> = 4
+, <a class="el" href="#a6919c06bdd6b7d91992eaaabb4413758a705610ed3e5ec724f5cb0d76a5fd3aa1">RT</a> = 8
+ }</td></tr>
+<tr class="memdesc:a6919c06bdd6b7d91992eaaabb4413758"><td class="mdescLeft">&#160;</td><td class="mdescRight">斜角位置掩码（按象限顺序编号）  <a href="#a6919c06bdd6b7d91992eaaabb4413758">更多...</a><br /></td></tr>
+<tr class="separator:a6919c06bdd6b7d91992eaaabb4413758"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:a1a321cfe6ccec3fa21d370532631122d" id="r_a1a321cfe6ccec3fa21d370532631122d"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T, std::size_t N&gt; </td></tr>
-<tr class="memitem:a1a321cfe6ccec3fa21d370532631122d"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a1a321cfe6ccec3fa21d370532631122d">Size2Anchor</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;size, const std::array&lt; <a class="el" href="#a5151d3d49e4c178180183ec07e428129">Direction</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;dir)</td></tr>
-<tr class="memdesc:a1a321cfe6ccec3fa21d370532631122d"><td class="mdescLeft">&#160;</td><td class="mdescRight">垂直位置  <br /></td></tr>
-<tr class="separator:a1a321cfe6ccec3fa21d370532631122d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeb4621da64344f9803cbd9d92ff3d058" id="r_aeb4621da64344f9803cbd9d92ff3d058"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T, std::size_t N&gt; </td></tr>
-<tr class="memitem:aeb4621da64344f9803cbd9d92ff3d058"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#aeb4621da64344f9803cbd9d92ff3d058">Size2Anchor</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;size, const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;size_self, const std::array&lt; <a class="el" href="#a5151d3d49e4c178180183ec07e428129">Direction</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;dir)</td></tr>
-<tr class="memdesc:aeb4621da64344f9803cbd9d92ff3d058"><td class="mdescLeft">&#160;</td><td class="mdescRight">根据大小和对齐，计算锚点  <br /></td></tr>
-<tr class="separator:aeb4621da64344f9803cbd9d92ff3d058"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a79009de32340c0a32fd5f4f4f65756cd" id="r_a79009de32340c0a32fd5f4f4f65756cd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79009de32340c0a32fd5f4f4f65756cd">Anchor2Direction</a> (std::string_view anchor)</td></tr>
+<tr class="memitem:a5371d8f109bc49105b803b381008bf07" id="r_a5371d8f109bc49105b803b381008bf07"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a4a2717e37f7f86f1ebba6f7518652f86">Dir8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5371d8f109bc49105b803b381008bf07">GetDir8</a> (const <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a> &amp;p0, const <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a> &amp;p1)</td></tr>
+<tr class="separator:a5371d8f109bc49105b803b381008bf07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12ce7f2b903017ba79df1c04af28ffe2" id="r_a12ce7f2b903017ba79df1c04af28ffe2"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a4a2717e37f7f86f1ebba6f7518652f86">Dir8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12ce7f2b903017ba79df1c04af28ffe2">GetDir8R</a> (<a class="el" href="#a4a2717e37f7f86f1ebba6f7518652f86">Dir8</a> dir)</td></tr>
+<tr class="separator:a12ce7f2b903017ba79df1c04af28ffe2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad714df65beaef3ed8c4a3c51747b142f" id="r_ad714df65beaef3ed8c4a3c51747b142f"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T, std::size_t N&gt; </td></tr>
+<tr class="memitem:ad714df65beaef3ed8c4a3c51747b142f"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ad714df65beaef3ed8c4a3c51747b142f">Size2Anchor</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;size, const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="#a5151d3d49e4c178180183ec07e428129">Direction</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;dir)</td></tr>
+<tr class="memdesc:ad714df65beaef3ed8c4a3c51747b142f"><td class="mdescLeft">&#160;</td><td class="mdescRight">垂直位置  <br /></td></tr>
+<tr class="separator:ad714df65beaef3ed8c4a3c51747b142f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a770916af1526e09b23aba60dd337d777" id="r_a770916af1526e09b23aba60dd337d777"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T, std::size_t N&gt; </td></tr>
+<tr class="memitem:a770916af1526e09b23aba60dd337d777"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a770916af1526e09b23aba60dd337d777">Size2Anchor</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;size, const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;size_self, const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="#a5151d3d49e4c178180183ec07e428129">Direction</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;dir)</td></tr>
+<tr class="memdesc:a770916af1526e09b23aba60dd337d777"><td class="mdescLeft">&#160;</td><td class="mdescRight">根据大小和对齐，计算锚点  <br /></td></tr>
+<tr class="separator:a770916af1526e09b23aba60dd337d777"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79009de32340c0a32fd5f4f4f65756cd" id="r_a79009de32340c0a32fd5f4f4f65756cd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79009de32340c0a32fd5f4f4f65756cd">Anchor2Direction</a> (std::string_view anchor)</td></tr>
 <tr class="memdesc:a79009de32340c0a32fd5f4f4f65756cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">锚点（字符串）返回 对齐  <br /></td></tr>
 <tr class="separator:a79009de32340c0a32fd5f4f4f65756cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a124e957ef2aa87de0f09352e5219409d" id="r_a124e957ef2aa87de0f09352e5219409d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a124e957ef2aa87de0f09352e5219409d">Anchor2Point</a> (const <a class="el" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> &amp;size, std::string_view anchor)</td></tr>
@@ -134,93 +147,82 @@ $(function(){ initResizable(false); });
 <tr class="separator:a124e957ef2aa87de0f09352e5219409d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a146b85edb873f3951c061924b878e428" id="r_a146b85edb873f3951c061924b878e428"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a146b85edb873f3951c061924b878e428">Anchor2Position</a> (const <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> &amp;size, std::string_view anchor)</td></tr>
 <tr class="separator:a146b85edb873f3951c061924b878e428"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0006aded0ae0ba42086833ac807833de" id="r_a0006aded0ae0ba42086833ac807833de"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:a0006aded0ae0ba42086833ac807833de"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a0006aded0ae0ba42086833ac807833de">GetLT</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
-<tr class="separator:a0006aded0ae0ba42086833ac807833de"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac5a5fc104e644470e0d528cc90b9948e" id="r_ac5a5fc104e644470e0d528cc90b9948e"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:ac5a5fc104e644470e0d528cc90b9948e"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ac5a5fc104e644470e0d528cc90b9948e">GetRT</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
-<tr class="separator:ac5a5fc104e644470e0d528cc90b9948e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa9ae2ca07592cf9646e24c4c71891dbf" id="r_aa9ae2ca07592cf9646e24c4c71891dbf"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:aa9ae2ca07592cf9646e24c4c71891dbf"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#aa9ae2ca07592cf9646e24c4c71891dbf">GetRB</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
-<tr class="separator:aa9ae2ca07592cf9646e24c4c71891dbf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7cdddd37ea1c2211bc857b31b5abf387" id="r_a7cdddd37ea1c2211bc857b31b5abf387"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:a7cdddd37ea1c2211bc857b31b5abf387"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a7cdddd37ea1c2211bc857b31b5abf387">GetLB</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
-<tr class="separator:a7cdddd37ea1c2211bc857b31b5abf387"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ace8cd384378f3bfbfe44bf2677b9f82c" id="r_ace8cd384378f3bfbfe44bf2677b9f82c"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:ace8cd384378f3bfbfe44bf2677b9f82c"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ace8cd384378f3bfbfe44bf2677b9f82c">GetLeft</a> (std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
-<tr class="separator:ace8cd384378f3bfbfe44bf2677b9f82c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af9984c1c27fca4ed4e4785e61d98e5b2" id="r_af9984c1c27fca4ed4e4785e61d98e5b2"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:af9984c1c27fca4ed4e4785e61d98e5b2"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#af9984c1c27fca4ed4e4785e61d98e5b2">GetTop</a> (std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
-<tr class="separator:af9984c1c27fca4ed4e4785e61d98e5b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a05add7f06458cefe2048f8d1b7051dc1" id="r_a05add7f06458cefe2048f8d1b7051dc1"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:a05add7f06458cefe2048f8d1b7051dc1"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a05add7f06458cefe2048f8d1b7051dc1">GetRight</a> (std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
-<tr class="separator:a05add7f06458cefe2048f8d1b7051dc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af9482317166676b00698d853d625e521" id="r_af9482317166676b00698d853d625e521"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:af9482317166676b00698d853d625e521"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#af9482317166676b00698d853d625e521">GetButtom</a> (std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
-<tr class="separator:af9482317166676b00698d853d625e521"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9346283f9737b6ddfdda718d51aa501b" id="r_a9346283f9737b6ddfdda718d51aa501b"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:a9346283f9737b6ddfdda718d51aa501b"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a9346283f9737b6ddfdda718d51aa501b">GetHeight</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
-<tr class="memdesc:a9346283f9737b6ddfdda718d51aa501b"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算返回 矩形 右下角坐标y 减去 左上角坐标y  <br /></td></tr>
-<tr class="separator:a9346283f9737b6ddfdda718d51aa501b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a88831040e538040e96d44315f1180abc" id="r_a88831040e538040e96d44315f1180abc"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:a88831040e538040e96d44315f1180abc"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a88831040e538040e96d44315f1180abc">GetWidth</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
-<tr class="memdesc:a88831040e538040e96d44315f1180abc"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算返回 矩形 右下角坐标x 减去 左上角坐标x  <br /></td></tr>
-<tr class="separator:a88831040e538040e96d44315f1180abc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0f5625bb49e6ff73f1340453026e9d90" id="r_a0f5625bb49e6ff73f1340453026e9d90"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:a0f5625bb49e6ff73f1340453026e9d90"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a0f5625bb49e6ff73f1340453026e9d90">GetSize</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
-<tr class="memdesc:a0f5625bb49e6ff73f1340453026e9d90"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算返回 矩形 宽和高  <br /></td></tr>
-<tr class="separator:a0f5625bb49e6ff73f1340453026e9d90"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae5baf32ee7411e86fdf9bc13f0de0161" id="r_ae5baf32ee7411e86fdf9bc13f0de0161"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:ae5baf32ee7411e86fdf9bc13f0de0161"><td class="memTemplItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ae5baf32ee7411e86fdf9bc13f0de0161">Shrink</a> (std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect, const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v)</td></tr>
-<tr class="memdesc:ae5baf32ee7411e86fdf9bc13f0de0161"><td class="mdescLeft">&#160;</td><td class="mdescRight">拓展矩形  <br /></td></tr>
-<tr class="separator:ae5baf32ee7411e86fdf9bc13f0de0161"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a545ee350a7fa92fd9e2ef0dffa06e066" id="r_a545ee350a7fa92fd9e2ef0dffa06e066"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:a545ee350a7fa92fd9e2ef0dffa06e066"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a545ee350a7fa92fd9e2ef0dffa06e066">Shrink</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect, const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v)</td></tr>
-<tr class="separator:a545ee350a7fa92fd9e2ef0dffa06e066"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa7a66379c8cffd36628f37e85612d37c" id="r_aa7a66379c8cffd36628f37e85612d37c"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:aa7a66379c8cffd36628f37e85612d37c"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#aa7a66379c8cffd36628f37e85612d37c">GetQuadSize</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;quad)</td></tr>
-<tr class="memdesc:aa7a66379c8cffd36628f37e85612d37c"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 <a class="el" href="namespacedl.html#a4b8de3cfcb72496babdc6a901288137c">Quad</a> 的大小  <br /></td></tr>
-<tr class="separator:aa7a66379c8cffd36628f37e85612d37c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae720fac02093a09ecae223a4b2a28318" id="r_ae720fac02093a09ecae223a4b2a28318"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:ae720fac02093a09ecae223a4b2a28318"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 3 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ae720fac02093a09ecae223a4b2a28318">GetQuadTriangle0</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;quad)</td></tr>
-<tr class="memdesc:ae720fac02093a09ecae223a4b2a28318"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 Quad的三角形  <br /></td></tr>
-<tr class="separator:ae720fac02093a09ecae223a4b2a28318"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a78bd8597e6eec56a7c845d3ff581d04f" id="r_a78bd8597e6eec56a7c845d3ff581d04f"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:a78bd8597e6eec56a7c845d3ff581d04f"><td class="memTemplItemLeft" align="right" valign="top">constexpr std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 3 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a78bd8597e6eec56a7c845d3ff581d04f">GetQuadTriangle1</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;quad)</td></tr>
-<tr class="separator:a78bd8597e6eec56a7c845d3ff581d04f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8f4b0ab21ff681dac0c359f391974eeb" id="r_a8f4b0ab21ff681dac0c359f391974eeb"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:a8f4b0ab21ff681dac0c359f391974eeb"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a8f4b0ab21ff681dac0c359f391974eeb">GetLT</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
+<tr class="separator:a8f4b0ab21ff681dac0c359f391974eeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c4da16bc42afb0ae0913797b9a6f0e3" id="r_a4c4da16bc42afb0ae0913797b9a6f0e3"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:a4c4da16bc42afb0ae0913797b9a6f0e3"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a4c4da16bc42afb0ae0913797b9a6f0e3">GetRT</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
+<tr class="separator:a4c4da16bc42afb0ae0913797b9a6f0e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a525217696d6e6a57c6b5221b5d3f3471" id="r_a525217696d6e6a57c6b5221b5d3f3471"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:a525217696d6e6a57c6b5221b5d3f3471"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a525217696d6e6a57c6b5221b5d3f3471">GetRB</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
+<tr class="separator:a525217696d6e6a57c6b5221b5d3f3471"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d50dc8d55bdebb9971a5e03da79ea05" id="r_a5d50dc8d55bdebb9971a5e03da79ea05"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:a5d50dc8d55bdebb9971a5e03da79ea05"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a5d50dc8d55bdebb9971a5e03da79ea05">GetLB</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
+<tr class="separator:a5d50dc8d55bdebb9971a5e03da79ea05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5397d776ab4fb21c41d7107d25af7448" id="r_a5397d776ab4fb21c41d7107d25af7448"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:a5397d776ab4fb21c41d7107d25af7448"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a5397d776ab4fb21c41d7107d25af7448">GetLeft</a> (<a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
+<tr class="separator:a5397d776ab4fb21c41d7107d25af7448"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a336bac34d798792d7c0463504e6e05f6" id="r_a336bac34d798792d7c0463504e6e05f6"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:a336bac34d798792d7c0463504e6e05f6"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a336bac34d798792d7c0463504e6e05f6">GetTop</a> (<a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
+<tr class="separator:a336bac34d798792d7c0463504e6e05f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68bb59094a272311df75fdf0854993e1" id="r_a68bb59094a272311df75fdf0854993e1"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:a68bb59094a272311df75fdf0854993e1"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a68bb59094a272311df75fdf0854993e1">GetRight</a> (<a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
+<tr class="separator:a68bb59094a272311df75fdf0854993e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acdd9f4940adc571488c01876afd768cb" id="r_acdd9f4940adc571488c01876afd768cb"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:acdd9f4940adc571488c01876afd768cb"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#acdd9f4940adc571488c01876afd768cb">GetButtom</a> (<a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
+<tr class="separator:acdd9f4940adc571488c01876afd768cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af452e76f6b63b9a02ca6a13d025e9fbd" id="r_af452e76f6b63b9a02ca6a13d025e9fbd"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:af452e76f6b63b9a02ca6a13d025e9fbd"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#af452e76f6b63b9a02ca6a13d025e9fbd">GetHeight</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
+<tr class="memdesc:af452e76f6b63b9a02ca6a13d025e9fbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算返回 矩形 右下角坐标y 减去 左上角坐标y  <br /></td></tr>
+<tr class="separator:af452e76f6b63b9a02ca6a13d025e9fbd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa578b926f9679b46ad30bff43f10f612" id="r_aa578b926f9679b46ad30bff43f10f612"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:aa578b926f9679b46ad30bff43f10f612"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#aa578b926f9679b46ad30bff43f10f612">GetWidth</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
+<tr class="memdesc:aa578b926f9679b46ad30bff43f10f612"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算返回 矩形 右下角坐标x 减去 左上角坐标x  <br /></td></tr>
+<tr class="separator:aa578b926f9679b46ad30bff43f10f612"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61835f381b8a591ef72cf67d60645d4b" id="r_a61835f381b8a591ef72cf67d60645d4b"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:a61835f381b8a591ef72cf67d60645d4b"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a61835f381b8a591ef72cf67d60645d4b">GetSize</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
+<tr class="memdesc:a61835f381b8a591ef72cf67d60645d4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算返回 矩形 宽和高  <br /></td></tr>
+<tr class="separator:a61835f381b8a591ef72cf67d60645d4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa060d1ce553a0fe8f3ad5a048afc2029" id="r_aa060d1ce553a0fe8f3ad5a048afc2029"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:aa060d1ce553a0fe8f3ad5a048afc2029"><td class="memTemplItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#aa060d1ce553a0fe8f3ad5a048afc2029">Shrink</a> (<a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect, const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v)</td></tr>
+<tr class="memdesc:aa060d1ce553a0fe8f3ad5a048afc2029"><td class="mdescLeft">&#160;</td><td class="mdescRight">拓展矩形  <br /></td></tr>
+<tr class="separator:aa060d1ce553a0fe8f3ad5a048afc2029"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1be1edd972cee4992edacd178eb221d7" id="r_a1be1edd972cee4992edacd178eb221d7"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:a1be1edd972cee4992edacd178eb221d7"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a1be1edd972cee4992edacd178eb221d7">Shrink</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect, const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v)</td></tr>
+<tr class="separator:a1be1edd972cee4992edacd178eb221d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 变量</h2></td></tr>
-<tr class="memitem:ad84b240b963cebbd1b30aa69916dee5b" id="r_ad84b240b963cebbd1b30aa69916dee5b"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad84b240b963cebbd1b30aa69916dee5b">LT</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a> }</td></tr>
+<tr class="memitem:ad84b240b963cebbd1b30aa69916dee5b" id="r_ad84b240b963cebbd1b30aa69916dee5b"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad84b240b963cebbd1b30aa69916dee5b">LT</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a> }</td></tr>
 <tr class="separator:ad84b240b963cebbd1b30aa69916dee5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af1e5f722e9c33dc1909dd059929db7c9" id="r_af1e5f722e9c33dc1909dd059929db7c9"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1e5f722e9c33dc1909dd059929db7c9">LC</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a> }</td></tr>
+<tr class="memitem:af1e5f722e9c33dc1909dd059929db7c9" id="r_af1e5f722e9c33dc1909dd059929db7c9"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1e5f722e9c33dc1909dd059929db7c9">LC</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a> }</td></tr>
 <tr class="separator:af1e5f722e9c33dc1909dd059929db7c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3753f75e15f331c3f99065d512a195c0" id="r_a3753f75e15f331c3f99065d512a195c0"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3753f75e15f331c3f99065d512a195c0">LB</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a> }</td></tr>
+<tr class="memitem:a3753f75e15f331c3f99065d512a195c0" id="r_a3753f75e15f331c3f99065d512a195c0"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3753f75e15f331c3f99065d512a195c0">LB</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a> }</td></tr>
 <tr class="separator:a3753f75e15f331c3f99065d512a195c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a908a97eff5085ef24d7a7f38071b7ec5" id="r_a908a97eff5085ef24d7a7f38071b7ec5"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a908a97eff5085ef24d7a7f38071b7ec5">CT</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a> }</td></tr>
+<tr class="memitem:a908a97eff5085ef24d7a7f38071b7ec5" id="r_a908a97eff5085ef24d7a7f38071b7ec5"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a908a97eff5085ef24d7a7f38071b7ec5">CT</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a> }</td></tr>
 <tr class="separator:a908a97eff5085ef24d7a7f38071b7ec5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac209a03bf892bbcc2b5d1f0227126ffe" id="r_ac209a03bf892bbcc2b5d1f0227126ffe"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac209a03bf892bbcc2b5d1f0227126ffe">CC</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a> }</td></tr>
+<tr class="memitem:ac209a03bf892bbcc2b5d1f0227126ffe" id="r_ac209a03bf892bbcc2b5d1f0227126ffe"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac209a03bf892bbcc2b5d1f0227126ffe">CC</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a> }</td></tr>
 <tr class="separator:ac209a03bf892bbcc2b5d1f0227126ffe"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a55deda4e85c43f11caf78360cd0655e8" id="r_a55deda4e85c43f11caf78360cd0655e8"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55deda4e85c43f11caf78360cd0655e8">CB</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a> }</td></tr>
+<tr class="memitem:a55deda4e85c43f11caf78360cd0655e8" id="r_a55deda4e85c43f11caf78360cd0655e8"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55deda4e85c43f11caf78360cd0655e8">CB</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a> }</td></tr>
 <tr class="separator:a55deda4e85c43f11caf78360cd0655e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa12b82d91d5bf75ecf092f3b3dafdbbd" id="r_aa12b82d91d5bf75ecf092f3b3dafdbbd"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa12b82d91d5bf75ecf092f3b3dafdbbd">RT</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a> }</td></tr>
+<tr class="memitem:aa12b82d91d5bf75ecf092f3b3dafdbbd" id="r_aa12b82d91d5bf75ecf092f3b3dafdbbd"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa12b82d91d5bf75ecf092f3b3dafdbbd">RT</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a> }</td></tr>
 <tr class="separator:aa12b82d91d5bf75ecf092f3b3dafdbbd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a693337a9158a3e3a5e59c468f664a275" id="r_a693337a9158a3e3a5e59c468f664a275"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a693337a9158a3e3a5e59c468f664a275">RC</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a> }</td></tr>
+<tr class="memitem:a693337a9158a3e3a5e59c468f664a275" id="r_a693337a9158a3e3a5e59c468f664a275"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a693337a9158a3e3a5e59c468f664a275">RC</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a> }</td></tr>
 <tr class="separator:a693337a9158a3e3a5e59c468f664a275"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:add8862386c1ad39f756e12912764a584" id="r_add8862386c1ad39f756e12912764a584"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add8862386c1ad39f756e12912764a584">RB</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a> }</td></tr>
+<tr class="memitem:add8862386c1ad39f756e12912764a584" id="r_add8862386c1ad39f756e12912764a584"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add8862386c1ad39f756e12912764a584">RB</a> = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a> }</td></tr>
 <tr class="separator:add8862386c1ad39f756e12912764a584"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock"><p>方向、对齐定义 </p>
 </div><h2 class="groupheader">类型定义说明</h2>
-<a id="a0fefef282a8c452f163d40135c44055b" name="a0fefef282a8c452f163d40135c44055b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0fefef282a8c452f163d40135c44055b">&#9670;&#160;</a></span>Direction2</h2>
+<a id="a48cd0eba7de9d3427adf72f9d9bf50f5" name="a48cd0eba7de9d3427adf72f9d9bf50f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48cd0eba7de9d3427adf72f9d9bf50f5">&#9670;&#160;</a></span>Direction2</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#a0fefef282a8c452f163d40135c44055b">dl::Align::Direction2</a> = std::array&lt;<a class="el" href="#a5151d3d49e4c178180183ec07e428129">Direction</a>, 2&gt;</td>
+          <td class="memname">using <a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">dl::Align::Direction2</a> = <a class="el" href="classdl_1_1_array.html">Array</a>&lt;<a class="el" href="#a5151d3d49e4c178180183ec07e428129">Direction</a>, 2&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -259,7 +261,39 @@ $(function(){ initResizable(false); });
 <tr><td class="fieldname"><a id="ae1eaa667a7b7247b7950dd50568dc550ac951270e425b15fc20c64da4341c1d89" name="ae1eaa667a7b7247b7950dd50568dc550ac951270e425b15fc20c64da4341c1d89"></a>LB&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00098">98</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00156">156</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a6919c06bdd6b7d91992eaaabb4413758" name="a6919c06bdd6b7d91992eaaabb4413758"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6919c06bdd6b7d91992eaaabb4413758">&#9670;&#160;</a></span>CornerMask</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a6919c06bdd6b7d91992eaaabb4413758">dl::Align::CornerMask</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>斜角位置掩码（按象限顺序编号） </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a6919c06bdd6b7d91992eaaabb4413758ac8ee22e1fc2165dfd3d2b04aef93b2f2" name="a6919c06bdd6b7d91992eaaabb4413758ac8ee22e1fc2165dfd3d2b04aef93b2f2"></a>RB&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6919c06bdd6b7d91992eaaabb4413758ac951270e425b15fc20c64da4341c1d89" name="a6919c06bdd6b7d91992eaaabb4413758ac951270e425b15fc20c64da4341c1d89"></a>LB&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6919c06bdd6b7d91992eaaabb4413758ac562607189d77eb9dfb707464c1e7b0b" name="a6919c06bdd6b7d91992eaaabb4413758ac562607189d77eb9dfb707464c1e7b0b"></a>LT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6919c06bdd6b7d91992eaaabb4413758a705610ed3e5ec724f5cb0d76a5fd3aa1" name="a6919c06bdd6b7d91992eaaabb4413758a705610ed3e5ec724f5cb0d76a5fd3aa1"></a>RT&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00165">165</a> 行定义.</p>
 
 </div>
 </div>
@@ -321,6 +355,7 @@ $(function(){ initResizable(false); });
 <tr><td class="fieldname"><a id="a4a2717e37f7f86f1ebba6f7518652f86ac562607189d77eb9dfb707464c1e7b0b" name="a4a2717e37f7f86f1ebba6f7518652f86ac562607189d77eb9dfb707464c1e7b0b"></a>LT&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a4a2717e37f7f86f1ebba6f7518652f86a6705777b712ee811e76fb07162081d63" name="a4a2717e37f7f86f1ebba6f7518652f86a6705777b712ee811e76fb07162081d63"></a>TOP&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a4a2717e37f7f86f1ebba6f7518652f86a705610ed3e5ec724f5cb0d76a5fd3aa1" name="a4a2717e37f7f86f1ebba6f7518652f86a705610ed3e5ec724f5cb0d76a5fd3aa1"></a>RT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a4a2717e37f7f86f1ebba6f7518652f86ab50339a10e1de285ac99d4c3990b8693" name="a4a2717e37f7f86f1ebba6f7518652f86ab50339a10e1de285ac99d4c3990b8693"></a>NONE&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 <p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00054">54</a> 行定义.</p>
@@ -386,7 +421,7 @@ $(function(){ initResizable(false); });
 <tr><td class="fieldname"><a id="a2a32f7b0906c35f1afb7d5496cbdaf00a1fabf63de5c96c78e2a40805bcdeb73b" name="a2a32f7b0906c35f1afb7d5496cbdaf00a1fabf63de5c96c78e2a40805bcdeb73b"></a>BOTTOM&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00081">81</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00139">139</a> 行定义.</p>
 
 </div>
 </div>
@@ -398,7 +433,7 @@ $(function(){ initResizable(false); });
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a> dl::Align::Anchor2Direction </td>
+          <td class="memname"><a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a> dl::Align::Anchor2Direction </td>
           <td>(</td>
           <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>anchor</em></span></td><td>)</td>
           <td></td>
@@ -468,8 +503,8 @@ $(function(){ initResizable(false); });
 
 </div>
 </div>
-<a id="af9482317166676b00698d853d625e521" name="af9482317166676b00698d853d625e521"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af9482317166676b00698d853d625e521">&#9670;&#160;</a></span>GetButtom()</h2>
+<a id="acdd9f4940adc571488c01876afd768cb" name="acdd9f4940adc571488c01876afd768cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdd9f4940adc571488c01876afd768cb">&#9670;&#160;</a></span>GetButtom()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -482,7 +517,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp; dl::Align::GetButtom </td>
           <td>(</td>
-          <td class="paramtype">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -493,12 +528,70 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00249">249</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00316">316</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a9346283f9737b6ddfdda718d51aa501b" name="a9346283f9737b6ddfdda718d51aa501b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9346283f9737b6ddfdda718d51aa501b">&#9670;&#160;</a></span>GetHeight()</h2>
+<a id="a5371d8f109bc49105b803b381008bf07" name="a5371d8f109bc49105b803b381008bf07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5371d8f109bc49105b803b381008bf07">&#9670;&#160;</a></span>GetDir8()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a4a2717e37f7f86f1ebba6f7518652f86">Dir8</a> dl::Align::GetDir8 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p1</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00067">67</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a12ce7f2b903017ba79df1c04af28ffe2" name="a12ce7f2b903017ba79df1c04af28ffe2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12ce7f2b903017ba79df1c04af28ffe2">&#9670;&#160;</a></span>GetDir8R()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a4a2717e37f7f86f1ebba6f7518652f86">Dir8</a> dl::Align::GetDir8R </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a4a2717e37f7f86f1ebba6f7518652f86">Dir8</a></td>          <td class="paramname"><span class="paramname"><em>dir</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00100">100</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af452e76f6b63b9a02ca6a13d025e9fbd" name="af452e76f6b63b9a02ca6a13d025e9fbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af452e76f6b63b9a02ca6a13d025e9fbd">&#9670;&#160;</a></span>GetHeight()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -511,7 +604,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> dl::Align::GetHeight </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -530,12 +623,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00260">260</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00327">327</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a7cdddd37ea1c2211bc857b31b5abf387" name="a7cdddd37ea1c2211bc857b31b5abf387"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7cdddd37ea1c2211bc857b31b5abf387">&#9670;&#160;</a></span>GetLB()</h2>
+<a id="a5d50dc8d55bdebb9971a5e03da79ea05" name="a5d50dc8d55bdebb9971a5e03da79ea05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d50dc8d55bdebb9971a5e03da79ea05">&#9670;&#160;</a></span>GetLB()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -546,9 +639,9 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; dl::Align::GetLB </td>
+          <td class="memname"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; dl::Align::GetLB </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -559,12 +652,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00228">228</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00295">295</a> 行定义.</p>
 
 </div>
 </div>
-<a id="ace8cd384378f3bfbfe44bf2677b9f82c" name="ace8cd384378f3bfbfe44bf2677b9f82c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ace8cd384378f3bfbfe44bf2677b9f82c">&#9670;&#160;</a></span>GetLeft()</h2>
+<a id="a5397d776ab4fb21c41d7107d25af7448" name="a5397d776ab4fb21c41d7107d25af7448"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5397d776ab4fb21c41d7107d25af7448">&#9670;&#160;</a></span>GetLeft()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -577,7 +670,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp; dl::Align::GetLeft </td>
           <td>(</td>
-          <td class="paramtype">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -588,12 +681,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00234">234</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00301">301</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a0006aded0ae0ba42086833ac807833de" name="a0006aded0ae0ba42086833ac807833de"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0006aded0ae0ba42086833ac807833de">&#9670;&#160;</a></span>GetLT()</h2>
+<a id="a8f4b0ab21ff681dac0c359f391974eeb" name="a8f4b0ab21ff681dac0c359f391974eeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f4b0ab21ff681dac0c359f391974eeb">&#9670;&#160;</a></span>GetLT()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -604,9 +697,9 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; dl::Align::GetLT </td>
+          <td class="memname"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; dl::Align::GetLT </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -617,12 +710,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00213">213</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00280">280</a> 行定义.</p>
 
 </div>
 </div>
-<a id="aa7a66379c8cffd36628f37e85612d37c" name="aa7a66379c8cffd36628f37e85612d37c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa7a66379c8cffd36628f37e85612d37c">&#9670;&#160;</a></span>GetQuadSize()</h2>
+<a id="a525217696d6e6a57c6b5221b5d3f3471" name="a525217696d6e6a57c6b5221b5d3f3471"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a525217696d6e6a57c6b5221b5d3f3471">&#9670;&#160;</a></span>GetRB()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -633,9 +726,9 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> dl::Align::GetQuadSize </td>
+          <td class="memname"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; dl::Align::GetRB </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>quad</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -646,104 +739,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p>返回 <a class="el" href="namespacedl.html#a4b8de3cfcb72496babdc6a901288137c">Quad</a> 的大小 </p>
-
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00309">309</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00290">290</a> 行定义.</p>
 
 </div>
 </div>
-<a id="ae720fac02093a09ecae223a4b2a28318" name="ae720fac02093a09ecae223a4b2a28318"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae720fac02093a09ecae223a4b2a28318">&#9670;&#160;</a></span>GetQuadTriangle0()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 3 &gt; dl::Align::GetQuadTriangle0 </td>
-          <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>quad</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>返回 Quad的三角形 </p>
-<dl class="section note"><dt>注解</dt><dd>顺时针绕序，0为右上方 </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00319">319</a> 行定义.</p>
-
-</div>
-</div>
-<a id="a78bd8597e6eec56a7c845d3ff581d04f" name="a78bd8597e6eec56a7c845d3ff581d04f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a78bd8597e6eec56a7c845d3ff581d04f">&#9670;&#160;</a></span>GetQuadTriangle1()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 3 &gt; dl::Align::GetQuadTriangle1 </td>
-          <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>quad</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00324">324</a> 行定义.</p>
-
-</div>
-</div>
-<a id="aa9ae2ca07592cf9646e24c4c71891dbf" name="aa9ae2ca07592cf9646e24c4c71891dbf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa9ae2ca07592cf9646e24c4c71891dbf">&#9670;&#160;</a></span>GetRB()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; dl::Align::GetRB </td>
-          <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00223">223</a> 行定义.</p>
-
-</div>
-</div>
-<a id="a05add7f06458cefe2048f8d1b7051dc1" name="a05add7f06458cefe2048f8d1b7051dc1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a05add7f06458cefe2048f8d1b7051dc1">&#9670;&#160;</a></span>GetRight()</h2>
+<a id="a68bb59094a272311df75fdf0854993e1" name="a68bb59094a272311df75fdf0854993e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68bb59094a272311df75fdf0854993e1">&#9670;&#160;</a></span>GetRight()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -756,7 +757,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp; dl::Align::GetRight </td>
           <td>(</td>
-          <td class="paramtype">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -767,12 +768,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00244">244</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00311">311</a> 行定义.</p>
 
 </div>
 </div>
-<a id="ac5a5fc104e644470e0d528cc90b9948e" name="ac5a5fc104e644470e0d528cc90b9948e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac5a5fc104e644470e0d528cc90b9948e">&#9670;&#160;</a></span>GetRT()</h2>
+<a id="a4c4da16bc42afb0ae0913797b9a6f0e3" name="a4c4da16bc42afb0ae0913797b9a6f0e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c4da16bc42afb0ae0913797b9a6f0e3">&#9670;&#160;</a></span>GetRT()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -783,9 +784,9 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; dl::Align::GetRT </td>
+          <td class="memname"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; dl::Align::GetRT </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -796,12 +797,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00218">218</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00285">285</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a0f5625bb49e6ff73f1340453026e9d90" name="a0f5625bb49e6ff73f1340453026e9d90"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0f5625bb49e6ff73f1340453026e9d90">&#9670;&#160;</a></span>GetSize()</h2>
+<a id="a61835f381b8a591ef72cf67d60645d4b" name="a61835f381b8a591ef72cf67d60645d4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61835f381b8a591ef72cf67d60645d4b">&#9670;&#160;</a></span>GetSize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -812,9 +813,9 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; dl::Align::GetSize </td>
+          <td class="memname"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; dl::Align::GetSize </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -833,12 +834,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00280">280</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00347">347</a> 行定义.</p>
 
 </div>
 </div>
-<a id="af9984c1c27fca4ed4e4785e61d98e5b2" name="af9984c1c27fca4ed4e4785e61d98e5b2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af9984c1c27fca4ed4e4785e61d98e5b2">&#9670;&#160;</a></span>GetTop()</h2>
+<a id="a336bac34d798792d7c0463504e6e05f6" name="a336bac34d798792d7c0463504e6e05f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a336bac34d798792d7c0463504e6e05f6">&#9670;&#160;</a></span>GetTop()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -851,7 +852,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp; dl::Align::GetTop </td>
           <td>(</td>
-          <td class="paramtype">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -862,12 +863,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00239">239</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00306">306</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a88831040e538040e96d44315f1180abc" name="a88831040e538040e96d44315f1180abc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a88831040e538040e96d44315f1180abc">&#9670;&#160;</a></span>GetWidth()</h2>
+<a id="aa578b926f9679b46ad30bff43f10f612" name="aa578b926f9679b46ad30bff43f10f612"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa578b926f9679b46ad30bff43f10f612">&#9670;&#160;</a></span>GetWidth()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -880,7 +881,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> dl::Align::GetWidth </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -899,45 +900,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00270">270</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00337">337</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a545ee350a7fa92fd9e2ef0dffa06e066" name="a545ee350a7fa92fd9e2ef0dffa06e066"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a545ee350a7fa92fd9e2ef0dffa06e066">&#9670;&#160;</a></span>Shrink() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; dl::Align::Shrink </td>
-          <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00297">297</a> 行定义.</p>
-
-</div>
-</div>
-<a id="ae5baf32ee7411e86fdf9bc13f0de0161" name="ae5baf32ee7411e86fdf9bc13f0de0161"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae5baf32ee7411e86fdf9bc13f0de0161">&#9670;&#160;</a></span>Shrink() <span class="overload">[2/2]</span></h2>
+<a id="aa060d1ce553a0fe8f3ad5a048afc2029" name="aa060d1ce553a0fe8f3ad5a048afc2029"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa060d1ce553a0fe8f3ad5a048afc2029">&#9670;&#160;</a></span>Shrink() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -950,7 +918,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">void dl::Align::Shrink </td>
           <td>(</td>
-          <td class="paramtype">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span>, </td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -973,12 +941,45 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00289">289</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00356">356</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a1a321cfe6ccec3fa21d370532631122d" name="a1a321cfe6ccec3fa21d370532631122d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1a321cfe6ccec3fa21d370532631122d">&#9670;&#160;</a></span>Size2Anchor() <span class="overload">[1/2]</span></h2>
+<a id="a1be1edd972cee4992edacd178eb221d7" name="a1be1edd972cee4992edacd178eb221d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1be1edd972cee4992edacd178eb221d7">&#9670;&#160;</a></span>Shrink() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; dl::Align::Shrink </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00364">364</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad714df65beaef3ed8c4a3c51747b142f" name="ad714df65beaef3ed8c4a3c51747b142f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad714df65beaef3ed8c4a3c51747b142f">&#9670;&#160;</a></span>Size2Anchor() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -989,14 +990,14 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; dl::Align::Size2Anchor </td>
+          <td class="memname"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; dl::Align::Size2Anchor </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="#a5151d3d49e4c178180183ec07e428129">Direction</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>dir</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="#a5151d3d49e4c178180183ec07e428129">Direction</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>dir</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -1009,12 +1010,12 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
 <p>垂直位置 </p>
 <p>根据大小和对齐，计算锚点 </p><dl class="section note"><dt>注解</dt><dd>例如{32, 24}居中对齐返回的是{16, 12} </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00167">167</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00234">234</a> 行定义.</p>
 
 </div>
 </div>
-<a id="aeb4621da64344f9803cbd9d92ff3d058" name="aeb4621da64344f9803cbd9d92ff3d058"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeb4621da64344f9803cbd9d92ff3d058">&#9670;&#160;</a></span>Size2Anchor() <span class="overload">[2/2]</span></h2>
+<a id="a770916af1526e09b23aba60dd337d777" name="a770916af1526e09b23aba60dd337d777"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a770916af1526e09b23aba60dd337d777">&#9670;&#160;</a></span>Size2Anchor() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1025,19 +1026,19 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; dl::Align::Size2Anchor </td>
+          <td class="memname"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; dl::Align::Size2Anchor </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>size_self</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>size_self</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="#a5151d3d49e4c178180183ec07e428129">Direction</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>dir</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="#a5151d3d49e4c178180183ec07e428129">Direction</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>dir</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -1050,7 +1051,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
 <p>根据大小和对齐，计算锚点 </p>
 <dl class="section note"><dt>注解</dt><dd>例如{32, 24}居中对齐返回的是{16, 12} </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00182">182</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__align_8h_source.html">dl_align.h</a> 第 <a class="el" href="dl__align_8h_source.html#l00249">249</a> 行定义.</p>
 
 </div>
 </div>
@@ -1065,7 +1066,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a> dl::Align::CB = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a> }</td>
+          <td class="memname"><a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a> dl::Align::CB = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a> }</td>
         </tr>
       </table>
   </td>
@@ -1089,7 +1090,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a> dl::Align::CC = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a> }</td>
+          <td class="memname"><a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a> dl::Align::CC = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a> }</td>
         </tr>
       </table>
   </td>
@@ -1113,7 +1114,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a> dl::Align::CT = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a> }</td>
+          <td class="memname"><a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a> dl::Align::CT = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a> }</td>
         </tr>
       </table>
   </td>
@@ -1137,7 +1138,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a> dl::Align::LB = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a> }</td>
+          <td class="memname"><a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a> dl::Align::LB = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a> }</td>
         </tr>
       </table>
   </td>
@@ -1161,7 +1162,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a> dl::Align::LC = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a> }</td>
+          <td class="memname"><a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a> dl::Align::LC = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a> }</td>
         </tr>
       </table>
   </td>
@@ -1185,7 +1186,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a> dl::Align::LT = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a> }</td>
+          <td class="memname"><a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a> dl::Align::LT = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a> }</td>
         </tr>
       </table>
   </td>
@@ -1209,7 +1210,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a> dl::Align::RB = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a> }</td>
+          <td class="memname"><a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a> dl::Align::RB = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a> }</td>
         </tr>
       </table>
   </td>
@@ -1233,7 +1234,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a> dl::Align::RC = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a> }</td>
+          <td class="memname"><a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a> dl::Align::RC = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a529e9e0beb5f85d1f132917c1a09860c">Direction::ZERO</a> }</td>
         </tr>
       </table>
   </td>
@@ -1257,7 +1258,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a0fefef282a8c452f163d40135c44055b">Direction2</a> dl::Align::RT = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a> }</td>
+          <td class="memname"><a class="el" href="#a48cd0eba7de9d3427adf72f9d9bf50f5">Direction2</a> dl::Align::RT = { <a class="el" href="#a5151d3d49e4c178180183ec07e428129abb2fe5c916efb43aab8cbb68f997d2ee">Direction::FRONT</a>, <a class="el" href="#a5151d3d49e4c178180183ec07e428129a1dd26f1f1790f0b56d5752fb0fbecef0">Direction::BACK</a> }</td>
         </tr>
       </table>
   </td>

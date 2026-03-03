@@ -101,7 +101,7 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:ae78d65b750238ac78f4255fa599caad3"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回fps  <br /></td></tr>
 <tr class="separator:ae78d65b750238ac78f4255fa599caad3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af8154200b8bc69539cfc8d8dae65a7ec" id="r_af8154200b8bc69539cfc8d8dae65a7ec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8154200b8bc69539cfc8d8dae65a7ec">SetFPS</a> (unsigned fps)</td></tr>
-<tr class="memdesc:af8154200b8bc69539cfc8d8dae65a7ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回fps  <br /></td></tr>
+<tr class="memdesc:af8154200b8bc69539cfc8d8dae65a7ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置fps  <br /></td></tr>
 <tr class="separator:af8154200b8bc69539cfc8d8dae65a7ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a33846e85406ebd2fca9a9cb8d5cfaa7b" id="r_a33846e85406ebd2fca9a9cb8d5cfaa7b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a6af7d8bb1cfd1de15a3df367243868ee">FloatTime</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33846e85406ebd2fca9a9cb8d5cfaa7b">GetCurrent</a> ()</td></tr>
 <tr class="memdesc:a33846e85406ebd2fca9a9cb8d5cfaa7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回游戏运行累计时间  <br /></td></tr>
@@ -135,6 +135,9 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:ad68b74001c40a911ae55b4c43a925cc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa2de0d3daa4ddf23e851035bfeac91b9" id="r_aa2de0d3daa4ddf23e851035bfeac91b9"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2de0d3daa4ddf23e851035bfeac91b9">ExTimeStamp2StringLog</a> ()</td></tr>
 <tr class="separator:aa2de0d3daa4ddf23e851035bfeac91b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f64dff7957e57ec716f8fff491e21b7" id="r_a5f64dff7957e57ec716f8fff491e21b7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f64dff7957e57ec716f8fff491e21b7">Sleep</a> (unsigned t=0)</td></tr>
+<tr class="memdesc:a5f64dff7957e57ec716f8fff491e21b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">阻塞线程毫秒数（不精确）  <br /></td></tr>
+<tr class="separator:a5f64dff7957e57ec716f8fff491e21b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
 友元</h2></td></tr>
@@ -510,9 +513,36 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>返回fps </p>
+<p>设置fps </p>
 
 <p class="definition">在文件 <a class="el" href="dl__time_8h_source.html">dl_time.h</a> 第 <a class="el" href="dl__time_8h_source.html#l00055">55</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a5f64dff7957e57ec716f8fff491e21b7" name="a5f64dff7957e57ec716f8fff491e21b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f64dff7957e57ec716f8fff491e21b7">&#9670;&#160;</a></span>Sleep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void dl::Time::Sleep </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>t</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>阻塞线程毫秒数（不精确） </p>
 
 </div>
 </div>

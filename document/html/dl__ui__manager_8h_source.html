@@ -237,162 +237,169 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        _refresh_standard_size();</div>
 <div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    }</div>
 </div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span></div>
-<div class="foldopen" id="foldopen00225" data-start="{" data-end="}">
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#af5afbaffd18ad24726b0ee20ddab6068">  225</a></span>    <span class="keywordtype">float</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#af5afbaffd18ad24726b0ee20ddab6068">GetScale</a>()</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    {</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        <span class="keywordflow">return</span> _uiScale;</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    }</div>
+<div class="foldopen" id="foldopen00222" data-start="{" data-end="}">
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#ad7b59a5517a45a1969cd6fc23883bc4c">  222</a></span>    <a class="code hl_typedef" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#ad7b59a5517a45a1969cd6fc23883bc4c">GetStandardSize</a>()</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    {</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespacedl_1_1_any.html#adc9993453f04d8bf33c7bc53cb8643a1">Any::Zero</a>(_sizeStandard) ?</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>            <a class="code hl_variable" href="namespacedl.html#ab7afa4571bbf2c18a00e8359c8000bff">g_system</a>-&gt;GetWindowSize() : _sizeStandard;</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    }</div>
 </div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span> </div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span></div>
 <div class="foldopen" id="foldopen00230" data-start="{" data-end="}">
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a190744469f5f6cfae40bdf0c898d88ac">  230</a></span>    <span class="keyword">const</span> <a class="code hl_class" href="classdl_1_1_n_tree.html">NTree&lt;Panel*&gt;</a>&amp; <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a190744469f5f6cfae40bdf0c898d88ac">GetPanelAll</a>()</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#af5afbaffd18ad24726b0ee20ddab6068">  230</a></span>    <span class="keywordtype">float</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#af5afbaffd18ad24726b0ee20ddab6068">GetScale</a>()</div>
 <div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    {</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        <span class="keywordflow">return</span> _allPanel;</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        <span class="keywordflow">return</span> _uiScale;</div>
 <div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    }</div>
 </div>
 <div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span> </div>
 <div class="foldopen" id="foldopen00235" data-start="{" data-end="}">
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#ac1f2b98ccb997935f2b2b3062f1f6173">  235</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#ac1f2b98ccb997935f2b2b3062f1f6173">RefreshLang</a>()</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a190744469f5f6cfae40bdf0c898d88ac">  235</a></span>    <span class="keyword">const</span> <a class="code hl_class" href="classdl_1_1_n_tree.html">NTree&lt;Panel*&gt;</a>&amp; <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a190744469f5f6cfae40bdf0c898d88ac">GetPanelAll</a>()</div>
 <div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    {</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; node : _allPanel)</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        {</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>            node-&gt;GetValue()-&gt;_refresh_lang();</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        }</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    }</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        <span class="keywordflow">return</span> _allPanel;</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    }</div>
 </div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span></div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="comment">/*Components* CloneCpt(Components* cpt)</span></div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span><span class="comment">    {</span></div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span><span class="comment">        if (auto p = cpt-&gt;Cast&lt;UI::Text&gt;())</span></div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span><span class="comment">            return p-&gt;Clone()-&gt;GetCpt();</span></div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span><span class="comment">        if (auto p = cpt-&gt;Cast&lt;UI::ButtonSprite&gt;())</span></div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span><span class="comment">            return p-&gt;Clone()-&gt;GetCpt();</span></div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span><span class="comment">        assert(0);</span></div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span><span class="comment">        return nullptr;</span></div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span><span class="comment">    }*/</span></div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span></div>
-<div class="foldopen" id="foldopen00258" data-start="{" data-end="}">
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a5a0de79e477b2268f543b0d84a8126ef">  258</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a5a0de79e477b2268f543b0d84a8126ef">SetHide</a>(<span class="keywordtype">bool</span> hide)</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    {</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>        _bHide = hide;</div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    }</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span> </div>
+<div class="foldopen" id="foldopen00240" data-start="{" data-end="}">
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#ac1f2b98ccb997935f2b2b3062f1f6173">  240</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#ac1f2b98ccb997935f2b2b3062f1f6173">RefreshLang</a>()</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    {</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; node : _allPanel)</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        {</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>            node-&gt;GetValue()-&gt;_refresh_lang();</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        }</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    }</div>
 </div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span></div>
-<div class="foldopen" id="foldopen00264" data-start="{" data-end="}">
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a868e9d32c6d098178595c5624952e751">  264</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a868e9d32c6d098178595c5624952e751">IsHide</a>()</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    {</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        <span class="keywordflow">return</span> _bHide;</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    }</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span></div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    <span class="comment">/*Components* CloneCpt(Components* cpt)</span></div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span><span class="comment">    {</span></div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span><span class="comment">        if (auto p = cpt-&gt;Cast&lt;UI::Text&gt;())</span></div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span><span class="comment">            return p-&gt;Clone()-&gt;GetCpt();</span></div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span><span class="comment">        if (auto p = cpt-&gt;Cast&lt;UI::ButtonSprite&gt;())</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span><span class="comment">            return p-&gt;Clone()-&gt;GetCpt();</span></div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span><span class="comment">        assert(0);</span></div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span><span class="comment">        return nullptr;</span></div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span><span class="comment">    }*/</span></div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span></div>
+<div class="foldopen" id="foldopen00263" data-start="{" data-end="}">
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a5a0de79e477b2268f543b0d84a8126ef">  263</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a5a0de79e477b2268f543b0d84a8126ef">SetHide</a>(<span class="keywordtype">bool</span> hide)</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    {</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        _bHide = hide;</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    }</div>
 </div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span> </div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a26dd03be31774981a2bfb4ea5e5f0c0a">  269</a></span>    <a class="code hl_class" href="classdl_1_1_u_i_1_1_edit_box.html">EditBox</a>* <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a26dd03be31774981a2bfb4ea5e5f0c0a">GetFocusEditBox</a>() { <span class="keywordflow">return</span> _edtFocus; }</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span></div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#acc34e284755274a2d2cbd18bb3c196c4">  272</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#acc34e284755274a2d2cbd18bb3c196c4">SetFocusEditBox</a>(<a class="code hl_class" href="classdl_1_1_u_i_1_1_edit_box.html">EditBox</a>* edt, <span class="keywordtype">bool</span> focus = <span class="keyword">true</span>);</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span></div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#ad1cdc01e50de1f1ad93d121f2b1c8aa8">  277</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#ad1cdc01e50de1f1ad93d121f2b1c8aa8">RenderDebug</a>();</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#aacce67ed1b9505180900a2c2214e71dd">  278</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#aacce67ed1b9505180900a2c2214e71dd">RenderDebugElementData</a>(<a class="code hl_class" href="classdl_1_1_coor.html">Coor</a>* coor, <span class="keyword">const</span> <a class="code hl_class" href="classdl_1_1_cpt_1_1_element_data.html">Cpt::ElementData</a>&amp; elem_data);</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span> </div>
-<div class="foldopen" id="foldopen00280" data-start="{" data-end="}">
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a9fc4bca368ccbeeebfe39d567fa37a5a">  280</a></span>    <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a9fc4bca368ccbeeebfe39d567fa37a5a">~Manager</a>()</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    {</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; node : _allPanel)</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        {</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>            <span class="keyword">delete</span> node-&gt;GetValue();</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        }</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        _release();</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    }</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span></div>
+<div class="foldopen" id="foldopen00269" data-start="{" data-end="}">
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a868e9d32c6d098178595c5624952e751">  269</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a868e9d32c6d098178595c5624952e751">IsHide</a>()</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    {</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>        <span class="keywordflow">return</span> _bHide;</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    }</div>
 </div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span></div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a546c62fefc725bbea26ec828e5da36f2">  290</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a546c62fefc725bbea26ec828e5da36f2">_update_pre</a>();</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#ad07f0594ada2fcd3162dd730400f1b09">  291</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#ad07f0594ada2fcd3162dd730400f1b09">_update</a>();</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#afad07bba8ffc8e64283c5dff36e0f4dc">  292</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#afad07bba8ffc8e64283c5dff36e0f4dc">_render</a>();</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span> </div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a26dd03be31774981a2bfb4ea5e5f0c0a">  274</a></span>    <a class="code hl_class" href="classdl_1_1_u_i_1_1_edit_box.html">EditBox</a>* <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a26dd03be31774981a2bfb4ea5e5f0c0a">GetFocusEditBox</a>() { <span class="keywordflow">return</span> _edtFocus; }</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span></div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#acc34e284755274a2d2cbd18bb3c196c4">  277</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#acc34e284755274a2d2cbd18bb3c196c4">SetFocusEditBox</a>(<a class="code hl_class" href="classdl_1_1_u_i_1_1_edit_box.html">EditBox</a>* edt, <span class="keywordtype">bool</span> focus = <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span></div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#ad1cdc01e50de1f1ad93d121f2b1c8aa8">  282</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#ad1cdc01e50de1f1ad93d121f2b1c8aa8">RenderDebug</a>();</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#aacce67ed1b9505180900a2c2214e71dd">  283</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#aacce67ed1b9505180900a2c2214e71dd">RenderDebugElementData</a>(<a class="code hl_class" href="classdl_1_1_coor.html">Coor</a>* coor, <span class="keyword">const</span> <a class="code hl_class" href="classdl_1_1_cpt_1_1_element_data.html">Cpt::ElementData</a>&amp; elem_data);</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span> </div>
+<div class="foldopen" id="foldopen00285" data-start="{" data-end="}">
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a9fc4bca368ccbeeebfe39d567fa37a5a">  285</a></span>    <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a9fc4bca368ccbeeebfe39d567fa37a5a">~Manager</a>()</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    {</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; node : _allPanel)</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        {</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>            <span class="keyword">delete</span> node-&gt;GetValue();</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        }</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>        _release();</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    }</div>
+</div>
 <div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span></div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a71efe8953912746035ee9517205fe3a9">  295</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a71efe8953912746035ee9517205fe3a9">_resize</a>();</div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#ad3cbaf38a335399c873105f1aa042b15">  296</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#ad3cbaf38a335399c873105f1aa042b15">_resize_panel_root</a>();</div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span></div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a51d73ef5f600034bbb8b160d4477b35e">  299</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a51d73ef5f600034bbb8b160d4477b35e">_on_char</a>(<span class="keywordtype">char32_t</span> ch);</div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a6314de9f2baf6bb6f7857ad82a555585">  301</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a6314de9f2baf6bb6f7857ad82a555585">_on_key</a>(<span class="keywordtype">int</span> action, <span class="keywordtype">bool</span> ctrl);</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    <a class="code hl_class" href="classdl_1_1_n_tree.html">NTree&lt;Panel*&gt;</a> _allPanel;</div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    <a class="code hl_class" href="classdl_1_1_u_i_1_1_panel.html">Panel</a>* _panelRoot;</div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span></div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    <a class="code hl_typedef" href="namespacedl.html#a2deb3e79723ed0c188c47443a48744b7">Float</a> _uiScale;</div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    <a class="code hl_typedef" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> _sizeStandard;<span class="comment">// 标准大小</span></div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span> </div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    <span class="keywordtype">bool</span> _bDebug;<span class="comment">// 调试绘图</span></div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    <span class="keywordtype">bool</span> _bHide;<span class="comment">// 隐藏ui界面</span></div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span> </div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    <a class="code hl_class" href="classdl_1_1_u_i_1_1_edit_box.html">EditBox</a>* _edtFocus;<span class="comment">// 焦点输入框</span></div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a546c62fefc725bbea26ec828e5da36f2">  295</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a546c62fefc725bbea26ec828e5da36f2">_update_pre</a>();</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#ad07f0594ada2fcd3162dd730400f1b09">  296</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#ad07f0594ada2fcd3162dd730400f1b09">_update</a>();</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#afad07bba8ffc8e64283c5dff36e0f4dc">  297</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#afad07bba8ffc8e64283c5dff36e0f4dc">_render</a>();</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span></div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a71efe8953912746035ee9517205fe3a9">  300</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a71efe8953912746035ee9517205fe3a9">_resize</a>();</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#ad3cbaf38a335399c873105f1aa042b15">  301</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#ad3cbaf38a335399c873105f1aa042b15">_resize_panel_root</a>();</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span></div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a51d73ef5f600034bbb8b160d4477b35e">  304</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a51d73ef5f600034bbb8b160d4477b35e">_on_char</a>(<span class="keywordtype">char32_t</span> ch);</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno"><a class="line" href="classdl_1_1_u_i_1_1_manager.html#a6314de9f2baf6bb6f7857ad82a555585">  306</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#a6314de9f2baf6bb6f7857ad82a555585">_on_key</a>(<span class="keywordtype">int</span> action, <span class="keywordtype">bool</span> ctrl);</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    <a class="code hl_class" href="classdl_1_1_n_tree.html">NTree&lt;Panel*&gt;</a> _allPanel;</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    <a class="code hl_class" href="classdl_1_1_u_i_1_1_panel.html">Panel</a>* _panelRoot;</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span></div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    <a class="code hl_typedef" href="namespacedl.html#a2deb3e79723ed0c188c47443a48744b7">Float</a> _uiScale;</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    <a class="code hl_typedef" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> _sizeStandard;<span class="comment">// 标准大小</span></div>
 <div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span> </div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    <span class="comment">// 默认ui大小</span></div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    <a class="code hl_class" href="classdl_1_1_array_enum.html">ArrayEnum&lt;Float, SizeType::MAX_NUM&gt;</a> _arrSizeType;</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    <span class="keywordtype">bool</span> _bDebug;<span class="comment">// 调试绘图</span></div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    <span class="keywordtype">bool</span> _bHide;<span class="comment">// 隐藏ui界面</span></div>
 <div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span> </div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    <span class="comment">//-------------------------模板--------------------------</span></div>
-<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    std::unordered_map&lt;std::string, Text*, string_hash, std::equal_to&lt;&gt;&gt; _allText;</div>
-<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>    std::unordered_map&lt;std::string, MsgBox*, string_hash, std::equal_to&lt;&gt;&gt; _allMsgBox;</div>
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    std::unordered_map&lt;std::string, ButtonSprite*, string_hash, std::equal_to&lt;&gt;&gt; _allBtnSprite;</div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    std::unordered_map&lt;std::string, Background*, string_hash, std::equal_to&lt;&gt;&gt; _allBackground;</div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>    std::unordered_map&lt;std::string, Locator::SL, string_hash, std::equal_to&lt;&gt;&gt; _allLocator;</div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    std::unordered_map&lt;std::string, ListBox*, string_hash, std::equal_to&lt;&gt;&gt; _allListBox;</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span> </div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span></div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    <span class="keyword">struct </span>RegKey</div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    {</div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>        <a class="code hl_enumeration" href="namespacedl_1_1_u_i.html#a07bf576cab44ac48e691d8da9e49ffcd">ElementType</a> _type;</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>        std::string _name;</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>        <a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a> _json;</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span> </div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>        <span class="keywordtype">bool</span> operator&lt;(<span class="keyword">const</span> RegKey&amp; b)<span class="keyword"> const</span></div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span><span class="keyword">        </span>{</div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>            <span class="keywordflow">return</span> _type &lt; b._type;</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>        }</div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>    };</div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    std::list&lt;RegKey&gt; _allReg;</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span> </div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>    <span class="keywordtype">void</span> _reg_text(<a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j, <span class="keyword">const</span> std::string&amp; name);</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>    <span class="keywordtype">void</span> _reg_msg_box(<a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j, <span class="keyword">const</span> std::string&amp; name);</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    <span class="keywordtype">void</span> _reg_button(<a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j, <span class="keyword">const</span> std::string&amp; name);</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    <span class="keywordtype">void</span> _reg_background(<a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j, <span class="keyword">const</span> std::string&amp; name);</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    <span class="keywordtype">void</span> _reg_locator(<a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j, std::string_view name);</div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    <span class="keywordtype">void</span> _reg_list_box(<a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j, std::string_view name);</div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span> </div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    <span class="keywordtype">void</span> _release()</div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>    {</div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _allText)</div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>            <span class="keyword">delete</span> iter.second;</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _allMsgBox)</div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>            <span class="keyword">delete</span> iter.second;</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _allBtnSprite)</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>            <span class="keyword">delete</span> iter.second;</div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _allBackground)</div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>            <span class="keyword">delete</span> iter.second;</div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _allListBox)</div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>            <span class="keyword">delete</span> iter.second;</div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    }</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span> </div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>    <span class="keywordtype">void</span> _refresh_scale()</div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    {</div>
-<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        _panelRoot-&gt;_coor-&gt;<a class="code hl_function" href="classdl_1_1_coor.html#ae83783a357f8c115b4603d63f5837c69">SetScale</a>(_uiScale);</div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>        <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#ad3cbaf38a335399c873105f1aa042b15">_resize_panel_root</a>();</div>
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>    }</div>
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>    <span class="keywordtype">void</span> _refresh_standard_size();</div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span> </div>
-<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>    <span class="keywordtype">void</span> _debug_render();</div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>};</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    <a class="code hl_class" href="classdl_1_1_u_i_1_1_edit_box.html">EditBox</a>* _edtFocus;<span class="comment">// 焦点输入框</span></div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span> </div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    <span class="comment">// 默认ui大小</span></div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>    <a class="code hl_class" href="classdl_1_1_array_enum.html">ArrayEnum&lt;Float, SizeType::MAX_NUM&gt;</a> _arrSizeType;</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span> </div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    <span class="comment">//-------------------------模板--------------------------</span></div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    std::unordered_map&lt;std::string, Text*, string_hash, std::equal_to&lt;&gt;&gt; _allText;</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    std::unordered_map&lt;std::string, MsgBox*, string_hash, std::equal_to&lt;&gt;&gt; _allMsgBox;</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    std::unordered_map&lt;std::string, ButtonSprite*, string_hash, std::equal_to&lt;&gt;&gt; _allBtnSprite;</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    std::unordered_map&lt;std::string, Background*, string_hash, std::equal_to&lt;&gt;&gt; _allBackground;</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    std::unordered_map&lt;std::string, Locator::SL, string_hash, std::equal_to&lt;&gt;&gt; _allLocator;</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    std::unordered_map&lt;std::string, ListBox*, string_hash, std::equal_to&lt;&gt;&gt; _allListBox;</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span> </div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span></div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    <span class="keyword">struct </span>RegKey</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    {</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>        <a class="code hl_enumeration" href="namespacedl_1_1_u_i.html#a07bf576cab44ac48e691d8da9e49ffcd">ElementType</a> _type;</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>        std::string _name;</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>        <a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a> _json;</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span> </div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>        <span class="keywordtype">bool</span> operator&lt;(<span class="keyword">const</span> RegKey&amp; b)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>            <span class="keywordflow">return</span> _type &lt; b._type;</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>        }</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    };</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    std::list&lt;RegKey&gt; _allReg;</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span> </div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    <span class="keywordtype">void</span> _reg_text(<a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j, <span class="keyword">const</span> std::string&amp; name);</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    <span class="keywordtype">void</span> _reg_msg_box(<a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j, <span class="keyword">const</span> std::string&amp; name);</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    <span class="keywordtype">void</span> _reg_button(<a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j, <span class="keyword">const</span> std::string&amp; name);</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>    <span class="keywordtype">void</span> _reg_background(<a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j, <span class="keyword">const</span> std::string&amp; name);</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    <span class="keywordtype">void</span> _reg_locator(<a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j, std::string_view name);</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    <span class="keywordtype">void</span> _reg_list_box(<a class="code hl_typedef" href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a>&amp; j, std::string_view name);</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span> </div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    <span class="keywordtype">void</span> _release()</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    {</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _allText)</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>            <span class="keyword">delete</span> iter.second;</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _allMsgBox)</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>            <span class="keyword">delete</span> iter.second;</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _allBtnSprite)</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>            <span class="keyword">delete</span> iter.second;</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _allBackground)</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>            <span class="keyword">delete</span> iter.second;</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; iter : _allListBox)</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>            <span class="keyword">delete</span> iter.second;</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>    }</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span> </div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>    <span class="keywordtype">void</span> _refresh_scale()</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>    {</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>        _panelRoot-&gt;_coor-&gt;<a class="code hl_function" href="classdl_1_1_coor.html#ae83783a357f8c115b4603d63f5837c69">SetScale</a>(_uiScale);</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>        <a class="code hl_function" href="classdl_1_1_u_i_1_1_manager.html#ad3cbaf38a335399c873105f1aa042b15">_resize_panel_root</a>();</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>    }</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>    <span class="keywordtype">void</span> _refresh_standard_size();</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span> </div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>    <span class="keywordtype">void</span> _debug_render();</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>};</div>
 </div>
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span> </div>
-<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span> </div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>}</div>
-<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span> </div>
-<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
-<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>{</div>
-<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span><span class="comment">// panel可能是全局的，注意生命周期</span></div>
-<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span><span class="keyword">extern</span> <a class="code hl_class" href="classdl_1_1_u_i_1_1_manager.html">UI::Manager</a>* <a class="code hl_variable" href="namespacedl.html#ae53cbacca2ac189491f77c2b24a4e11d">g_ui</a>;</div>
-<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>}</div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span> </div>
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span> </div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span> </div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span> </div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>}</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span> </div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedl.html">dl</a></div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>{</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span><span class="comment">// panel可能是全局的，注意生命周期</span></div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span><span class="keyword">extern</span> <a class="code hl_class" href="classdl_1_1_u_i_1_1_manager.html">UI::Manager</a>* <a class="code hl_variable" href="namespacedl.html#ae53cbacca2ac189491f77c2b24a4e11d">g_ui</a>;</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>}</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span> </div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span> </div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aclassdl_1_1_array_enum_html"><div class="ttname"><a href="classdl_1_1_array_enum.html">dl::ArrayEnum</a></div><div class="ttdoc">枚举类数组</div><div class="ttdef"><b>定义</b> <a href="dl__array__enum_8h_source.html#l00021">dl_array_enum.h:22</a></div></div>
 <div class="ttc" id="aclassdl_1_1_coor_html"><div class="ttname"><a href="classdl_1_1_coor.html">dl::Coor</a></div><div class="ttdoc">2d坐标系</div><div class="ttdef"><b>定义</b> <a href="dl__coor_8h_source.html#l00026">dl_coor.h:27</a></div></div>
 <div class="ttc" id="aclassdl_1_1_coor_html_a411d31e37f28e6217a7cb30142a35845"><div class="ttname"><a href="classdl_1_1_coor.html#a411d31e37f28e6217a7cb30142a35845">dl::Coor::SetParent</a></div><div class="ttdeci">void SetParent(Coor *coor)</div></div>
@@ -408,9 +415,9 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a0679a9a38e02389536e5f5a22081059f"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a0679a9a38e02389536e5f5a22081059f">dl::UI::Manager::GetPanelRoot</a></div><div class="ttdeci">Panel * GetPanelRoot()</div><div class="ttdef"><b>定义</b> <a href="#l00130">dl_ui_manager.h:130</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a10b19f7aa655e65797ea9c939cbf7666"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a10b19f7aa655e65797ea9c939cbf7666">dl::UI::Manager::CreateListBox</a></div><div class="ttdeci">ListBox * CreateListBox(std::string_view name)</div><div class="ttdoc">创建一个ListBox</div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a17b79460c5a2c11633f8cd4df4e89e1d"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a17b79460c5a2c11633f8cd4df4e89e1d">dl::UI::Manager::CreateText</a></div><div class="ttdeci">UI::Text * CreateText(std::string_view name)</div><div class="ttdoc">创建一个UI::Text</div></div>
-<div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a190744469f5f6cfae40bdf0c898d88ac"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a190744469f5f6cfae40bdf0c898d88ac">dl::UI::Manager::GetPanelAll</a></div><div class="ttdeci">const NTree&lt; Panel * &gt; &amp; GetPanelAll()</div><div class="ttdef"><b>定义</b> <a href="#l00230">dl_ui_manager.h:230</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a190744469f5f6cfae40bdf0c898d88ac"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a190744469f5f6cfae40bdf0c898d88ac">dl::UI::Manager::GetPanelAll</a></div><div class="ttdeci">const NTree&lt; Panel * &gt; &amp; GetPanelAll()</div><div class="ttdef"><b>定义</b> <a href="#l00235">dl_ui_manager.h:235</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a1ab4ad5360ddc7bb8eafcfad835ebe70"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a1ab4ad5360ddc7bb8eafcfad835ebe70">dl::UI::Manager::CreatePanel</a></div><div class="ttdeci">Panel * CreatePanel()</div><div class="ttdef"><b>定义</b> <a href="#l00087">dl_ui_manager.h:87</a></div></div>
-<div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a26dd03be31774981a2bfb4ea5e5f0c0a"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a26dd03be31774981a2bfb4ea5e5f0c0a">dl::UI::Manager::GetFocusEditBox</a></div><div class="ttdeci">EditBox * GetFocusEditBox()</div><div class="ttdef"><b>定义</b> <a href="#l00269">dl_ui_manager.h:269</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a26dd03be31774981a2bfb4ea5e5f0c0a"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a26dd03be31774981a2bfb4ea5e5f0c0a">dl::UI::Manager::GetFocusEditBox</a></div><div class="ttdeci">EditBox * GetFocusEditBox()</div><div class="ttdef"><b>定义</b> <a href="#l00274">dl_ui_manager.h:274</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a2879a31ffc4ef6600c25621545584a03"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a2879a31ffc4ef6600c25621545584a03">dl::UI::Manager::CreateBackground</a></div><div class="ttdeci">Background * CreateBackground(std::string_view name)</div><div class="ttdoc">创建一个Background</div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a30dbbc6d4f570f9ce6028a1eb44d79fc"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a30dbbc6d4f570f9ce6028a1eb44d79fc">dl::UI::Manager::SetStandardSize</a></div><div class="ttdeci">void SetStandardSize(const Size &amp;size)</div><div class="ttdoc">设置ui标准大小，窗口缩放后，ui会自动缩放</div><div class="ttdef"><b>定义</b> <a href="#l00212">dl_ui_manager.h:212</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a49cc5f3ec8e4cd4a8af49737d0b07d7d"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a49cc5f3ec8e4cd4a8af49737d0b07d7d">dl::UI::Manager::SetPanelParent</a></div><div class="ttdeci">void SetPanelParent(Panel *panel, Panel *parent)</div><div class="ttdoc">设置panel的父panel</div><div class="ttdef"><b>定义</b> <a href="#l00124">dl_ui_manager.h:124</a></div></div>
@@ -418,7 +425,7 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a4c7d07d6c8bc59885fc78fdf87e08d94"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a4c7d07d6c8bc59885fc78fdf87e08d94">dl::UI::Manager::DeletePanelChild</a></div><div class="ttdeci">void DeletePanelChild(Panel *panel, bool recursion=true)</div><div class="ttdoc">删除一个Panel的子节点</div><div class="ttdef"><b>定义</b> <a href="#l00113">dl_ui_manager.h:113</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a51d73ef5f600034bbb8b160d4477b35e"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a51d73ef5f600034bbb8b160d4477b35e">dl::UI::Manager::_on_char</a></div><div class="ttdeci">void _on_char(char32_t ch)</div><div class="ttdoc">输入时调用</div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a546c62fefc725bbea26ec828e5da36f2"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a546c62fefc725bbea26ec828e5da36f2">dl::UI::Manager::_update_pre</a></div><div class="ttdeci">void _update_pre()</div><div class="ttdoc">system调用</div></div>
-<div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a5a0de79e477b2268f543b0d84a8126ef"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a5a0de79e477b2268f543b0d84a8126ef">dl::UI::Manager::SetHide</a></div><div class="ttdeci">void SetHide(bool hide)</div><div class="ttdoc">Components克隆</div><div class="ttdef"><b>定义</b> <a href="#l00258">dl_ui_manager.h:258</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a5a0de79e477b2268f543b0d84a8126ef"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a5a0de79e477b2268f543b0d84a8126ef">dl::UI::Manager::SetHide</a></div><div class="ttdeci">void SetHide(bool hide)</div><div class="ttdoc">Components克隆</div><div class="ttdef"><b>定义</b> <a href="#l00263">dl_ui_manager.h:263</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a5da1ee7505a4eb48d77a87ae5d194fa6"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a5da1ee7505a4eb48d77a87ae5d194fa6">dl::UI::Manager::RegisterAll</a></div><div class="ttdeci">void RegisterAll(std::string_view path)</div><div class="ttdoc">注册多个，传入目录。会调用RegisterEnd</div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a5fd6425776ce901db2ccbf3d8b2a2505"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a5fd6425776ce901db2ccbf3d8b2a2505">dl::UI::Manager::ButtonStyle</a></div><div class="ttdeci">ButtonStyle</div><div class="ttdef"><b>定义</b> <a href="#l00166">dl_ui_manager.h:167</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a5fd6425776ce901db2ccbf3d8b2a2505a1e23852820b9154316c7c06e2b7ba051"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a5fd6425776ce901db2ccbf3d8b2a2505a1e23852820b9154316c7c06e2b7ba051">dl::UI::Manager::ButtonStyle::NORMAL</a></div><div class="ttdeci">@ NORMAL</div><div class="ttdef"><b>定义</b> <a href="#l00169">dl_ui_manager.h:169</a></div></div>
@@ -435,11 +442,11 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a70fcfadb08f069f9b114a3b52e85ccec"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a70fcfadb08f069f9b114a3b52e85ccec">dl::UI::Manager::SetScale</a></div><div class="ttdeci">void SetScale(float s)</div><div class="ttdoc">设置ui缩放</div><div class="ttdef"><b>定义</b> <a href="#l00203">dl_ui_manager.h:203</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a71efe8953912746035ee9517205fe3a9"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a71efe8953912746035ee9517205fe3a9">dl::UI::Manager::_resize</a></div><div class="ttdeci">void _resize()</div><div class="ttdoc">窗口大小变化时调用</div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a84da743082dfb54c8d190f3fdc502368"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a84da743082dfb54c8d190f3fdc502368">dl::UI::Manager::CreateMenuDefault</a></div><div class="ttdeci">Menu * CreateMenuDefault()</div></div>
-<div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a868e9d32c6d098178595c5624952e751"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a868e9d32c6d098178595c5624952e751">dl::UI::Manager::IsHide</a></div><div class="ttdeci">bool IsHide()</div><div class="ttdoc">是否隐藏ui</div><div class="ttdef"><b>定义</b> <a href="#l00264">dl_ui_manager.h:264</a></div></div>
-<div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a9fc4bca368ccbeeebfe39d567fa37a5a"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a9fc4bca368ccbeeebfe39d567fa37a5a">dl::UI::Manager::~Manager</a></div><div class="ttdeci">~Manager()</div><div class="ttdef"><b>定义</b> <a href="#l00280">dl_ui_manager.h:280</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a868e9d32c6d098178595c5624952e751"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a868e9d32c6d098178595c5624952e751">dl::UI::Manager::IsHide</a></div><div class="ttdeci">bool IsHide()</div><div class="ttdoc">是否隐藏ui</div><div class="ttdef"><b>定义</b> <a href="#l00269">dl_ui_manager.h:269</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_a9fc4bca368ccbeeebfe39d567fa37a5a"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#a9fc4bca368ccbeeebfe39d567fa37a5a">dl::UI::Manager::~Manager</a></div><div class="ttdeci">~Manager()</div><div class="ttdef"><b>定义</b> <a href="#l00285">dl_ui_manager.h:285</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_aa556bab4b6eb795dec31d40f40c36baf"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#aa556bab4b6eb795dec31d40f40c36baf">dl::UI::Manager::CreateBackgroundDefault</a></div><div class="ttdeci">Background * CreateBackgroundDefault()</div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_aacce67ed1b9505180900a2c2214e71dd"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#aacce67ed1b9505180900a2c2214e71dd">dl::UI::Manager::RenderDebugElementData</a></div><div class="ttdeci">void RenderDebugElementData(Coor *coor, const Cpt::ElementData &amp;elem_data)</div></div>
-<div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_ac1f2b98ccb997935f2b2b3062f1f6173"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#ac1f2b98ccb997935f2b2b3062f1f6173">dl::UI::Manager::RefreshLang</a></div><div class="ttdeci">void RefreshLang()</div><div class="ttdef"><b>定义</b> <a href="#l00235">dl_ui_manager.h:235</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_ac1f2b98ccb997935f2b2b3062f1f6173"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#ac1f2b98ccb997935f2b2b3062f1f6173">dl::UI::Manager::RefreshLang</a></div><div class="ttdeci">void RefreshLang()</div><div class="ttdef"><b>定义</b> <a href="#l00240">dl_ui_manager.h:240</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_ac52ad0ad9fac0ecfe9e38c634702bac3"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#ac52ad0ad9fac0ecfe9e38c634702bac3">dl::UI::Manager::CreateTextOnly</a></div><div class="ttdeci">gcText CreateTextOnly(std::string_view name)</div><div class="ttdoc">创建一个Text，忽略UI::Text的额外的信息</div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_ac6fd6c9ee15948f49c4a3b644de48136"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#ac6fd6c9ee15948f49c4a3b644de48136">dl::UI::Manager::Register</a></div><div class="ttdeci">void Register(std::string_view json_path)</div><div class="ttdoc">注册一个东西</div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_ac86add41393a3f1e253f70400e8ada7f"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#ac86add41393a3f1e253f70400e8ada7f">dl::UI::Manager::CreateButtonSprite</a></div><div class="ttdeci">ButtonSprite * CreateButtonSprite(std::string_view name)</div><div class="ttdoc">创建一个ButtonSprite</div></div>
@@ -450,13 +457,14 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_ad1cdc01e50de1f1ad93d121f2b1c8aa8"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#ad1cdc01e50de1f1ad93d121f2b1c8aa8">dl::UI::Manager::RenderDebug</a></div><div class="ttdeci">void RenderDebug()</div><div class="ttdoc">绘制调试信息</div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_ad1ef414e0085ead8c0d4b6e42645f1f7"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#ad1ef414e0085ead8c0d4b6e42645f1f7">dl::UI::Manager::CreateButtonSpriteDefault</a></div><div class="ttdeci">ButtonSprite * CreateButtonSpriteDefault(ButtonStyle style=ButtonStyle::NORMAL)</div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_ad3cbaf38a335399c873105f1aa042b15"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#ad3cbaf38a335399c873105f1aa042b15">dl::UI::Manager::_resize_panel_root</a></div><div class="ttdeci">void _resize_panel_root()</div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_ad7b59a5517a45a1969cd6fc23883bc4c"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#ad7b59a5517a45a1969cd6fc23883bc4c">dl::UI::Manager::GetStandardSize</a></div><div class="ttdeci">Size GetStandardSize()</div><div class="ttdef"><b>定义</b> <a href="#l00222">dl_ui_manager.h:222</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_ae1c57b1a29fb3d46351a86c4e5ff2c70"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#ae1c57b1a29fb3d46351a86c4e5ff2c70">dl::UI::Manager::RegisterEnd</a></div><div class="ttdeci">void RegisterEnd()</div><div class="ttdoc">真正注册操作</div></div>
-<div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_af5afbaffd18ad24726b0ee20ddab6068"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#af5afbaffd18ad24726b0ee20ddab6068">dl::UI::Manager::GetScale</a></div><div class="ttdeci">float GetScale()</div><div class="ttdoc">返回ui缩放</div><div class="ttdef"><b>定义</b> <a href="#l00225">dl_ui_manager.h:225</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_af5afbaffd18ad24726b0ee20ddab6068"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#af5afbaffd18ad24726b0ee20ddab6068">dl::UI::Manager::GetScale</a></div><div class="ttdeci">float GetScale()</div><div class="ttdoc">返回ui缩放</div><div class="ttdef"><b>定义</b> <a href="#l00230">dl_ui_manager.h:230</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_af8c72a9e1800b0592ceac2df79cded1f"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#af8c72a9e1800b0592ceac2df79cded1f">dl::UI::Manager::CreateTreeDefault</a></div><div class="ttdeci">Tree * CreateTreeDefault()</div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_af9caafc1a0ce13677d7e6cfd85a44320"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#af9caafc1a0ce13677d7e6cfd85a44320">dl::UI::Manager::CreateTextDefault</a></div><div class="ttdeci">UI::Text * CreateTextDefault()</div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_afaa67ff4aac2930eb0622f5dd1691155"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#afaa67ff4aac2930eb0622f5dd1691155">dl::UI::Manager::CreatePanel</a></div><div class="ttdeci">Panel * CreatePanel(Panel *parent)</div><div class="ttdoc">创建一个Panel</div><div class="ttdef"><b>定义</b> <a href="#l00076">dl_ui_manager.h:76</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_manager_html_afad07bba8ffc8e64283c5dff36e0f4dc"><div class="ttname"><a href="classdl_1_1_u_i_1_1_manager.html#afad07bba8ffc8e64283c5dff36e0f4dc">dl::UI::Manager::_render</a></div><div class="ttdeci">void _render()</div></div>
-<div class="ttc" id="aclassdl_1_1_u_i_1_1_menu_html"><div class="ttname"><a href="classdl_1_1_u_i_1_1_menu.html">dl::UI::Menu</a></div><div class="ttdoc">ui菜单</div><div class="ttdef"><b>定义</b> <a href="dl__ui__menu_8h_source.html#l00101">dl_ui_menu.h:102</a></div></div>
+<div class="ttc" id="aclassdl_1_1_u_i_1_1_menu_html"><div class="ttname"><a href="classdl_1_1_u_i_1_1_menu.html">dl::UI::Menu</a></div><div class="ttdoc">ui菜单</div><div class="ttdef"><b>定义</b> <a href="dl__ui__menu_8h_source.html#l00115">dl_ui_menu.h:116</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_msg_box_html"><div class="ttname"><a href="classdl_1_1_u_i_1_1_msg_box.html">dl::UI::MsgBox</a></div><div class="ttdoc">UI消息框</div><div class="ttdef"><b>定义</b> <a href="dl__ui__msg__box_8h_source.html#l00024">dl_ui_msg_box.h:25</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_panel_html"><div class="ttname"><a href="classdl_1_1_u_i_1_1_panel.html">dl::UI::Panel</a></div><div class="ttdoc">UI面板</div><div class="ttdef"><b>定义</b> <a href="dl__ui__panel_8h_source.html#l00064">dl_ui_panel.h:65</a></div></div>
 <div class="ttc" id="aclassdl_1_1_u_i_1_1_text_html"><div class="ttname"><a href="classdl_1_1_u_i_1_1_text.html">dl::UI::Text</a></div><div class="ttdoc">ui文本</div><div class="ttdef"><b>定义</b> <a href="dl__ui__text_8h_source.html#l00025">dl_ui_text.h:26</a></div></div>
@@ -464,7 +472,7 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="adl__component__use_8h_html"><div class="ttname"><a href="dl__component__use_8h.html">dl_component_use.h</a></div><div class="ttdoc">组件实例</div></div>
 <div class="ttc" id="adl__factory_8h_html"><div class="ttname"><a href="dl__factory_8h.html">dl_factory.h</a></div><div class="ttdoc">资源工厂</div></div>
 <div class="ttc" id="adl__json_8h_html"><div class="ttname"><a href="dl__json_8h.html">dl_json.h</a></div><div class="ttdoc">json格式相关</div></div>
-<div class="ttc" id="adl__json_8h_html_ab701e3ac61a85b337ec5c1abaad6742d"><div class="ttname"><a href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a></div><div class="ttdeci">nlohmann::json json</div><div class="ttdef"><b>定义</b> <a href="dl__json_8h_source.html#l00019">dl_json.h:19</a></div></div>
+<div class="ttc" id="adl__json_8h_html_ab701e3ac61a85b337ec5c1abaad6742d"><div class="ttname"><a href="dl__json_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a></div><div class="ttdeci">nlohmann::json json</div><div class="ttdef"><b>定义</b> <a href="dl__json_8h_source.html#l00020">dl_json.h:20</a></div></div>
 <div class="ttc" id="adl__locator_8h_html"><div class="ttname"><a href="dl__locator_8h.html">dl_locator.h</a></div><div class="ttdoc">2d定位器</div></div>
 <div class="ttc" id="adl__log_8h_html_abc86a6b34614cb6484cdf935d9350abd"><div class="ttname"><a href="dl__log_8h.html#abc86a6b34614cb6484cdf935d9350abd">log_err</a></div><div class="ttdeci">#define log_err(...)</div><div class="ttdef"><b>定义</b> <a href="dl__log_8h_source.html#l00231">dl_log.h:231</a></div></div>
 <div class="ttc" id="adl__tree_8h_html"><div class="ttname"><a href="dl__tree_8h.html">dl_tree.h</a></div><div class="ttdoc">N叉树</div></div>
@@ -481,6 +489,7 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="adl__ui__sprite_8h_html"><div class="ttname"><a href="dl__ui__sprite_8h.html">dl_ui_sprite.h</a></div><div class="ttdoc">UI之精灵</div></div>
 <div class="ttc" id="adl__ui__text_8h_html"><div class="ttname"><a href="dl__ui__text_8h.html">dl_ui_text.h</a></div><div class="ttdoc">UI之文本</div></div>
 <div class="ttc" id="adl__ui__tree_8h_html"><div class="ttname"><a href="dl__ui__tree_8h.html">dl_ui_tree.h</a></div><div class="ttdoc">UI之树</div></div>
+<div class="ttc" id="anamespacedl_1_1_any_html_adc9993453f04d8bf33c7bc53cb8643a1"><div class="ttname"><a href="namespacedl_1_1_any.html#adc9993453f04d8bf33c7bc53cb8643a1">dl::Any::Zero</a></div><div class="ttdeci">bool Zero(const C &amp;container)</div><div class="ttdef"><b>定义</b> <a href="dl__range__any_8h_source.html#l00036">dl_range_any.h:36</a></div></div>
 <div class="ttc" id="anamespacedl_1_1_u_i_html"><div class="ttname"><a href="namespacedl_1_1_u_i.html">dl::UI</a></div><div class="ttdoc">UI系统</div><div class="ttdef"><b>定义</b> <a href="dl__ui__background_8h_source.html#l00020">dl_ui_background.h:21</a></div></div>
 <div class="ttc" id="anamespacedl_1_1_u_i_html_a07bf576cab44ac48e691d8da9e49ffcd"><div class="ttname"><a href="namespacedl_1_1_u_i.html#a07bf576cab44ac48e691d8da9e49ffcd">dl::UI::ElementType</a></div><div class="ttdeci">ElementType</div><div class="ttdef"><b>定义</b> <a href="dl__ui__panel_8h_source.html#l00031">dl_ui_panel.h:32</a></div></div>
 <div class="ttc" id="anamespacedl_1_1_u_i_html_ac1ac13e4fe4993d09e1971e8cc753016"><div class="ttname"><a href="namespacedl_1_1_u_i.html#ac1ac13e4fe4993d09e1971e8cc753016">dl::UI::SizeType</a></div><div class="ttdeci">SizeType</div><div class="ttdef"><b>定义</b> <a href="#l00043">dl_ui_manager.h:44</a></div></div>
@@ -489,12 +498,12 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="anamespacedl_1_1_u_i_html_ac1ac13e4fe4993d09e1971e8cc753016a71726adf0ff60cd03eaf3c515883eeb8"><div class="ttname"><a href="namespacedl_1_1_u_i.html#ac1ac13e4fe4993d09e1971e8cc753016a71726adf0ff60cd03eaf3c515883eeb8">dl::UI::SizeType::LARGE</a></div><div class="ttdeci">@ LARGE</div><div class="ttdef"><b>定义</b> <a href="#l00047">dl_ui_manager.h:47</a></div></div>
 <div class="ttc" id="anamespacedl_1_1_u_i_html_ac1ac13e4fe4993d09e1971e8cc753016a9b9c17e13f0e3dc9860a26e08b59b2a7"><div class="ttname"><a href="namespacedl_1_1_u_i.html#ac1ac13e4fe4993d09e1971e8cc753016a9b9c17e13f0e3dc9860a26e08b59b2a7">dl::UI::SizeType::SMALL</a></div><div class="ttdeci">@ SMALL</div><div class="ttdef"><b>定义</b> <a href="#l00045">dl_ui_manager.h:45</a></div></div>
 <div class="ttc" id="anamespacedl_1_1_u_i_html_ac1ac13e4fe4993d09e1971e8cc753016ac1fabfea54ec6011e694f211f3ffebf3"><div class="ttname"><a href="namespacedl_1_1_u_i.html#ac1ac13e4fe4993d09e1971e8cc753016ac1fabfea54ec6011e694f211f3ffebf3">dl::UI::SizeType::LONG</a></div><div class="ttdeci">@ LONG</div><div class="ttdef"><b>定义</b> <a href="#l00048">dl_ui_manager.h:48</a></div></div>
-<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>定义</b> <a href="dl__array2_8h_source.html#l00018">dl_array2.h:19</a></div></div>
-<div class="ttc" id="anamespacedl_html_a2deb3e79723ed0c188c47443a48744b7"><div class="ttname"><a href="namespacedl.html#a2deb3e79723ed0c188c47443a48744b7">dl::Float</a></div><div class="ttdeci">float Float</div><div class="ttdef"><b>定义</b> <a href="dl__type__def_8h_source.html#l00037">dl_type_def.h:37</a></div></div>
+<div class="ttc" id="anamespacedl_html"><div class="ttname"><a href="namespacedl.html">dl</a></div><div class="ttdef"><b>定义</b> <a href="dl__array_8h_source.html#l00020">dl_array.h:21</a></div></div>
+<div class="ttc" id="anamespacedl_html_a2deb3e79723ed0c188c47443a48744b7"><div class="ttname"><a href="namespacedl.html#a2deb3e79723ed0c188c47443a48744b7">dl::Float</a></div><div class="ttdeci">float Float</div><div class="ttdef"><b>定义</b> <a href="dl__type__def_8h_source.html#l00038">dl_type_def.h:38</a></div></div>
 <div class="ttc" id="anamespacedl_html_a8f0e6731976718af7c238139a5bc6e3c"><div class="ttname"><a href="namespacedl.html#a8f0e6731976718af7c238139a5bc6e3c">dl::gcText</a></div><div class="ttdeci">GC&lt; Text &gt; gcText</div><div class="ttdef"><b>定义</b> <a href="dl__text_8h_source.html#l00371">dl_text.h:371</a></div></div>
 <div class="ttc" id="anamespacedl_html_ab7afa4571bbf2c18a00e8359c8000bff"><div class="ttname"><a href="namespacedl.html#ab7afa4571bbf2c18a00e8359c8000bff">dl::g_system</a></div><div class="ttdeci">System * g_system</div></div>
 <div class="ttc" id="anamespacedl_html_ae53cbacca2ac189491f77c2b24a4e11d"><div class="ttname"><a href="namespacedl.html#ae53cbacca2ac189491f77c2b24a4e11d">dl::g_ui</a></div><div class="ttdeci">UI::Manager * g_ui</div></div>
-<div class="ttc" id="anamespacedl_html_af4b025efbd5dae0045cce4cbc9546416"><div class="ttname"><a href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">dl::Size</a></div><div class="ttdeci">PointU Size</div><div class="ttdef"><b>定义</b> <a href="dl__type__def_8h_source.html#l00034">dl_type_def.h:34</a></div></div>
+<div class="ttc" id="anamespacedl_html_af4b025efbd5dae0045cce4cbc9546416"><div class="ttname"><a href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">dl::Size</a></div><div class="ttdeci">PointU Size</div><div class="ttdef"><b>定义</b> <a href="dl__type__def_8h_source.html#l00035">dl_type_def.h:35</a></div></div>
 <div class="ttc" id="astructdl_1_1_locator_1_1_s_l_html"><div class="ttname"><a href="structdl_1_1_locator_1_1_s_l.html">dl::Locator::SL</a></div><div class="ttdoc">创建参数</div><div class="ttdef"><b>定义</b> <a href="dl__locator_8h_source.html#l00031">dl_locator.h:32</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->

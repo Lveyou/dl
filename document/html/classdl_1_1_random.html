@@ -82,6 +82,15 @@ $(function(){ initResizable(false); });
 <tr class="memitem:a4bbfcf06cec69e1db9c7c9b8e5c1a8b7"><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a4bbfcf06cec69e1db9c7c9b8e5c1a8b7">Integer</a> (<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> min, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> max)</td></tr>
 <tr class="memdesc:a4bbfcf06cec69e1db9c7c9b8e5c1a8b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回[min,max]区间的 随机整数  <br /></td></tr>
 <tr class="separator:a4bbfcf06cec69e1db9c7c9b8e5c1a8b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abdaeba0688588e0d2ef7bbe6c5b885f0" id="r_abdaeba0688588e0d2ef7bbe6c5b885f0"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:abdaeba0688588e0d2ef7bbe6c5b885f0"><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#abdaeba0688588e0d2ef7bbe6c5b885f0">Normal</a> (<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> u=0, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> o=1)</td></tr>
+<tr class="memdesc:abdaeba0688588e0d2ef7bbe6c5b885f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回期望为u，标准差为o的正态分布随机值  <br /></td></tr>
+<tr class="separator:abdaeba0688588e0d2ef7bbe6c5b885f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8af2e797f8fb648a945b561efee121f" id="r_ad8af2e797f8fb648a945b561efee121f"><td class="memItemLeft" align="right" valign="top">static FloatType&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8af2e797f8fb648a945b561efee121f">FloatNormal</a> (FloatType u=0_f, FloatType o=1_f)</td></tr>
+<tr class="separator:ad8af2e797f8fb648a945b561efee121f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6cba849082c8d49d2a93281d606a4963" id="r_a6cba849082c8d49d2a93281d606a4963"><td class="memItemLeft" align="right" valign="top">static FloatType&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6cba849082c8d49d2a93281d606a4963">FloatNormalX</a> (FloatType scale=1/3_f, FloatType min=-1, FloatType max=1)</td></tr>
+<tr class="memdesc:a6cba849082c8d49d2a93281d606a4963"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回标准正态分布的缩放值，且限制到指定值  <br /></td></tr>
+<tr class="separator:a6cba849082c8d49d2a93281d606a4963"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a99880e3c681cbb1fa994bf26fec21168" id="r_a99880e3c681cbb1fa994bf26fec21168"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a99880e3c681cbb1fa994bf26fec21168">Bool</a> ()</td></tr>
 <tr class="separator:a99880e3c681cbb1fa994bf26fec21168"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5161bc47a6f2b0c88674a8148068bb05" id="r_a5161bc47a6f2b0c88674a8148068bb05"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5161bc47a6f2b0c88674a8148068bb05">Int</a> (int min, int max)</td></tr>
@@ -90,16 +99,71 @@ $(function(){ initResizable(false); });
 <tr class="memitem:abdac9a5604a92ae1037ae47cabdc3fe0" id="r_abdac9a5604a92ae1037ae47cabdc3fe0"><td class="memItemLeft" align="right" valign="top">static unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abdac9a5604a92ae1037ae47cabdc3fe0">Uint</a> (unsigned min, unsigned max)</td></tr>
 <tr class="memdesc:abdac9a5604a92ae1037ae47cabdc3fe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回[min,max]区间的 unsigned型整数  <br /></td></tr>
 <tr class="separator:abdac9a5604a92ae1037ae47cabdc3fe0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a385833a342d16f512e8f88f8346313be" id="r_a385833a342d16f512e8f88f8346313be"><td class="memItemLeft" align="right" valign="top">static size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a385833a342d16f512e8f88f8346313be">SizeT</a> (size_t min, size_t max)</td></tr>
+<tr class="memdesc:a385833a342d16f512e8f88f8346313be"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回[min,max]区间的 size_t型整数  <br /></td></tr>
+<tr class="separator:a385833a342d16f512e8f88f8346313be"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2f240827718f0289e973c5e30b9ecee8" id="r_a2f240827718f0289e973c5e30b9ecee8"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">C</a>&gt; </td></tr>
 <tr class="memitem:a2f240827718f0289e973c5e30b9ecee8"><td class="memTemplItemLeft" align="right" valign="top">static auto &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a2f240827718f0289e973c5e30b9ecee8">Select</a> (<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">C</a> &amp;container)</td></tr>
 <tr class="memdesc:a2f240827718f0289e973c5e30b9ecee8"><td class="mdescLeft">&#160;</td><td class="mdescRight">从容器随机选择一个  <br /></td></tr>
 <tr class="separator:a2f240827718f0289e973c5e30b9ecee8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe96f0f39b1a679b62f4f815f1325788" id="r_afe96f0f39b1a679b62f4f815f1325788"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">C</a>&gt; </td></tr>
+<tr class="memitem:afe96f0f39b1a679b62f4f815f1325788"><td class="memTemplItemLeft" align="right" valign="top">static auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#afe96f0f39b1a679b62f4f815f1325788">SelectErase</a> (<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">C</a> &amp;container)</td></tr>
+<tr class="memdesc:afe96f0f39b1a679b62f4f815f1325788"><td class="mdescLeft">&#160;</td><td class="mdescRight">从容器随机选择一个，并且从容器移除  <br /></td></tr>
+<tr class="separator:afe96f0f39b1a679b62f4f815f1325788"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6960876479000d25f8c47992fafdf669" id="r_a6960876479000d25f8c47992fafdf669"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6960876479000d25f8c47992fafdf669">ExPoint</a> (const <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &amp;p0, const <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &amp;p1)</td></tr>
+<tr class="separator:a6960876479000d25f8c47992fafdf669"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49b81aefaa63731003cf2b8bed64ed6d" id="r_a49b81aefaa63731003cf2b8bed64ed6d"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49b81aefaa63731003cf2b8bed64ed6d">ExPointU</a> (const <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a> &amp;p0, const <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a> &amp;p1)</td></tr>
+<tr class="separator:a49b81aefaa63731003cf2b8bed64ed6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab9ef2f3bc08f4f02e4292783f91ae86d" id="r_ab9ef2f3bc08f4f02e4292783f91ae86d"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9ef2f3bc08f4f02e4292783f91ae86d">ExDirection</a> ()</td></tr>
+<tr class="separator:ab9ef2f3bc08f4f02e4292783f91ae86d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8d2cf951f850bb71eaed0e555aa2a26" id="r_ac8d2cf951f850bb71eaed0e555aa2a26"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8d2cf951f850bb71eaed0e555aa2a26">Percent</a> (int v)</td></tr>
+<tr class="memdesc:ac8d2cf951f850bb71eaed0e555aa2a26"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回百分比命中  <br /></td></tr>
+<tr class="separator:ac8d2cf951f850bb71eaed0e555aa2a26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aedb01dd57e928701f8fed45101844514" id="r_aedb01dd57e928701f8fed45101844514"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aedb01dd57e928701f8fed45101844514">Angle</a> (float min=0, float max=3.1415926f *2.0f)</td></tr>
+<tr class="memdesc:aedb01dd57e928701f8fed45101844514"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回角度（弧度制）  <br /></td></tr>
+<tr class="separator:aedb01dd57e928701f8fed45101844514"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e46b749b805ed655658a81e4230fafa" id="r_a7e46b749b805ed655658a81e4230fafa"><td class="memItemLeft" align="right" valign="top">static std::default_random_engine &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e46b749b805ed655658a81e4230fafa">GetEngine</a> ()</td></tr>
+<tr class="memdesc:a7e46b749b805ed655658a81e4230fafa"><td class="mdescLeft">&#160;</td><td class="mdescRight">一般不使用，传给标准库接口才使用  <br /></td></tr>
+<tr class="separator:a7e46b749b805ed655658a81e4230fafa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock"><p>随机数 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00018">18</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00019">19</a> 行定义.</p>
 </div><h2 class="groupheader">成员函数说明</h2>
+<a id="aedb01dd57e928701f8fed45101844514" name="aedb01dd57e928701f8fed45101844514"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedb01dd57e928701f8fed45101844514">&#9670;&#160;</a></span>Angle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static float dl::Random::Angle </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>min</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>max</em></span><span class="paramdefsep"> = </span><span class="paramdefval">3.1415926f&#160;*&#160;2.0f</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回角度（弧度制） </p>
+
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00191">191</a> 行定义.</p>
+
+</div>
+</div>
 <a id="a99880e3c681cbb1fa994bf26fec21168" name="a99880e3c681cbb1fa994bf26fec21168"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a99880e3c681cbb1fa994bf26fec21168">&#9670;&#160;</a></span>Bool()</h2>
 
@@ -123,7 +187,96 @@ $(function(){ initResizable(false); });
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00078">78</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00109">109</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab9ef2f3bc08f4f02e4292783f91ae86d" name="ab9ef2f3bc08f4f02e4292783f91ae86d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9ef2f3bc08f4f02e4292783f91ae86d">&#9670;&#160;</a></span>ExDirection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> dl::Random::ExDirection </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00176">176</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a6960876479000d25f8c47992fafdf669" name="a6960876479000d25f8c47992fafdf669"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6960876479000d25f8c47992fafdf669">&#9670;&#160;</a></span>ExPoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> dl::Random::ExPoint </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p1</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00168">168</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a49b81aefaa63731003cf2b8bed64ed6d" name="a49b81aefaa63731003cf2b8bed64ed6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49b81aefaa63731003cf2b8bed64ed6d">&#9670;&#160;</a></span>ExPointU()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a> dl::Random::ExPointU </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p1</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00172">172</a> 行定义.</p>
 
 </div>
 </div>
@@ -159,7 +312,105 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <p>返回[min,max)区间的 浮点数随机值 </p>
 <dl class="section note"><dt>注解</dt><dd>如果min等于max，则返回min。如果min大于max则交换位置后比较，但会发出一条警告。 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00041">41</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00042">42</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad8af2e797f8fb648a945b561efee121f" name="ad8af2e797f8fb648a945b561efee121f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8af2e797f8fb648a945b561efee121f">&#9670;&#160;</a></span>FloatNormal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static FloatType dl::Random::FloatNormal </td>
+          <td>(</td>
+          <td class="paramtype">FloatType</td>          <td class="paramname"><span class="paramname"><em>u</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0_f</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">FloatType</td>          <td class="paramname"><span class="paramname"><em>o</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1_f</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00094">94</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a6cba849082c8d49d2a93281d606a4963" name="a6cba849082c8d49d2a93281d606a4963"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cba849082c8d49d2a93281d606a4963">&#9670;&#160;</a></span>FloatNormalX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static FloatType dl::Random::FloatNormalX </td>
+          <td>(</td>
+          <td class="paramtype">FloatType</td>          <td class="paramname"><span class="paramname"><em>scale</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1/3_f</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">FloatType</td>          <td class="paramname"><span class="paramname"><em>min</em></span><span class="paramdefsep"> = </span><span class="paramdefval">-1</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">FloatType</td>          <td class="paramname"><span class="paramname"><em>max</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回标准正态分布的缩放值，且限制到指定值 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00101">101</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a7e46b749b805ed655658a81e4230fafa" name="a7e46b749b805ed655658a81e4230fafa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e46b749b805ed655658a81e4230fafa">&#9670;&#160;</a></span>GetEngine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::default_random_engine &amp; dl::Random::GetEngine </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>一般不使用，传给标准库接口才使用 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00197">197</a> 行定义.</p>
 
 </div>
 </div>
@@ -192,7 +443,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回[min,max]区间的 int型整数 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00086">86</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00117">117</a> 行定义.</p>
 
 </div>
 </div>
@@ -228,7 +479,72 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <p>返回[min,max]区间的 随机整数 </p>
 <dl class="section note"><dt>注解</dt><dd>如果min等于max，则返回min。如果min大于max则交换位置后比较，但会发出一条警告。 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00062">62</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00063">63</a> 行定义.</p>
+
+</div>
+</div>
+<a id="abdaeba0688588e0d2ef7bbe6c5b885f0" name="abdaeba0688588e0d2ef7bbe6c5b885f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdaeba0688588e0d2ef7bbe6c5b885f0">&#9670;&#160;</a></span>Normal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> dl::Random::Normal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a></td>          <td class="paramname"><span class="paramname"><em>u</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a></td>          <td class="paramname"><span class="paramname"><em>o</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回期望为u，标准差为o的正态分布随机值 </p>
+<dl class="section note"><dt>注解</dt><dd>标准正态分布 1)34% 2)13.5% 3)2.5% </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00084">84</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ac8d2cf951f850bb71eaed0e555aa2a26" name="ac8d2cf951f850bb71eaed0e555aa2a26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8d2cf951f850bb71eaed0e555aa2a26">&#9670;&#160;</a></span>Percent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool dl::Random::Percent </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回百分比命中 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00184">184</a> 行定义.</p>
 
 </div>
 </div>
@@ -271,7 +587,50 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00104">104</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00142">142</a> 行定义.</p>
+
+</div>
+</div>
+<a id="afe96f0f39b1a679b62f4f815f1325788" name="afe96f0f39b1a679b62f4f815f1325788"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe96f0f39b1a679b62f4f815f1325788">&#9670;&#160;</a></span>SelectErase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">C</a>&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static auto dl::Random::SelectErase </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">C</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>container</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从容器随机选择一个，并且从容器移除 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">container</td><td>容器（不能为空） </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>返回值</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">返回引用</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00157">157</a> 行定义.</p>
 
 </div>
 </div>
@@ -301,7 +660,40 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <p>设置随机数种子 </p>
 <dl class="section note"><dt>注解</dt><dd>0会随机生成一个种子 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00025">25</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00027">27</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a385833a342d16f512e8f88f8346313be" name="a385833a342d16f512e8f88f8346313be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a385833a342d16f512e8f88f8346313be">&#9670;&#160;</a></span>SizeT()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static size_t dl::Random::SizeT </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>min</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>max</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回[min,max]区间的 size_t型整数 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00131">131</a> 行定义.</p>
 
 </div>
 </div>
@@ -334,7 +726,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>返回[min,max]区间的 unsigned型整数 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00093">93</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__random_8h_source.html">dl_random.h</a> 第 <a class="el" href="dl__random_8h_source.html#l00124">124</a> 行定义.</p>
 
 </div>
 </div>

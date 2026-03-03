@@ -69,10 +69,6 @@ $(function(){ initResizable(false); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:adc2eef8a2f237baac3340aa5d985c265" id="r_adc2eef8a2f237baac3340aa5d985c265"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:adc2eef8a2f237baac3340aa5d985c265"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#adc2eef8a2f237baac3340aa5d985c265">Limit</a> (const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v, const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v_min, const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;v_max)</td></tr>
-<tr class="memdesc:adc2eef8a2f237baac3340aa5d985c265"><td class="mdescLeft">&#160;</td><td class="mdescRight">限制数值到 闭区间  <br /></td></tr>
-<tr class="separator:adc2eef8a2f237baac3340aa5d985c265"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a179e7cdae2c5e2721dcce18f539ba1dc" id="r_a179e7cdae2c5e2721dcce18f539ba1dc"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
 <tr class="memitem:a179e7cdae2c5e2721dcce18f539ba1dc"><td class="memTemplItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a179e7cdae2c5e2721dcce18f539ba1dc">IsOutRange</a> (<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> x, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> a, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> b)</td></tr>
 <tr class="memdesc:a179e7cdae2c5e2721dcce18f539ba1dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断数值是否越界（前闭后开）  <br /></td></tr>
@@ -96,53 +92,87 @@ $(function(){ initResizable(false); });
 <tr class="memitem:a7317ab76cec9c98260f3cbb7f6530238" id="r_a7317ab76cec9c98260f3cbb7f6530238"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7317ab76cec9c98260f3cbb7f6530238">RSqrt</a> (float x)</td></tr>
 <tr class="memdesc:a7317ab76cec9c98260f3cbb7f6530238"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回平方根的倒数  <br /></td></tr>
 <tr class="separator:a7317ab76cec9c98260f3cbb7f6530238"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afdd665fa764c4ac91dfea2ed03b27911" id="r_afdd665fa764c4ac91dfea2ed03b27911"><td class="memTemplParams" colspan="2">template&lt;size_t N&gt; </td></tr>
-<tr class="memitem:afdd665fa764c4ac91dfea2ed03b27911"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#afdd665fa764c4ac91dfea2ed03b27911">NormalizeFast</a> (std::array&lt; float, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;v)</td></tr>
-<tr class="memdesc:afdd665fa764c4ac91dfea2ed03b27911"><td class="mdescLeft">&#160;</td><td class="mdescRight">向量单位化，精度低速度快  <br /></td></tr>
-<tr class="separator:afdd665fa764c4ac91dfea2ed03b27911"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa991e5074aa12b6294e3d14fb24a03f0" id="r_aa991e5074aa12b6294e3d14fb24a03f0"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
-<tr class="memitem:aa991e5074aa12b6294e3d14fb24a03f0"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#aa991e5074aa12b6294e3d14fb24a03f0">DistancePow2</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;a)</td></tr>
-<tr class="memdesc:aa991e5074aa12b6294e3d14fb24a03f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 向量 距离的平方  <br /></td></tr>
-<tr class="separator:aa991e5074aa12b6294e3d14fb24a03f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0338badfbb484372d4f18a8153298009" id="r_a0338badfbb484372d4f18a8153298009"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
-<tr class="memitem:a0338badfbb484372d4f18a8153298009"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a0338badfbb484372d4f18a8153298009">DistancePow2</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 3 &gt; &amp;a)</td></tr>
-<tr class="separator:a0338badfbb484372d4f18a8153298009"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5402ce87017e2db2ec1c4260c8d7dd23" id="r_a5402ce87017e2db2ec1c4260c8d7dd23"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
-<tr class="memitem:a5402ce87017e2db2ec1c4260c8d7dd23"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a5402ce87017e2db2ec1c4260c8d7dd23">DistancePow2</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;a)</td></tr>
-<tr class="separator:a5402ce87017e2db2ec1c4260c8d7dd23"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5ff01c3c0a5e72a18fdfe38db0263ec0" id="r_a5ff01c3c0a5e72a18fdfe38db0263ec0"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
-<tr class="memitem:a5ff01c3c0a5e72a18fdfe38db0263ec0"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a5ff01c3c0a5e72a18fdfe38db0263ec0">DistancePow2</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;a, const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;b)</td></tr>
-<tr class="memdesc:a5ff01c3c0a5e72a18fdfe38db0263ec0"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 距离的平方  <br /></td></tr>
-<tr class="separator:a5ff01c3c0a5e72a18fdfe38db0263ec0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0380237a8e9d81a1ee75916a12b836db" id="r_a0380237a8e9d81a1ee75916a12b836db"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T&gt; </td></tr>
-<tr class="memitem:a0380237a8e9d81a1ee75916a12b836db"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a0380237a8e9d81a1ee75916a12b836db">SubU</a> (<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> a, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> b)</td></tr>
-<tr class="memdesc:a0380237a8e9d81a1ee75916a12b836db"><td class="mdescLeft">&#160;</td><td class="mdescRight">无符号类型相减，负数转为0  <br /></td></tr>
-<tr class="separator:a0380237a8e9d81a1ee75916a12b836db"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a834f4782bdd70e7034832d5b4c5ea87c" id="r_a834f4782bdd70e7034832d5b4c5ea87c"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T&gt; </td></tr>
-<tr class="memitem:a834f4782bdd70e7034832d5b4c5ea87c"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a834f4782bdd70e7034832d5b4c5ea87c">DisU</a> (<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> a, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> b)</td></tr>
-<tr class="memdesc:a834f4782bdd70e7034832d5b4c5ea87c"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回无符号类型的差值  <br /></td></tr>
-<tr class="separator:a834f4782bdd70e7034832d5b4c5ea87c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a883b5ed41484062d5437ce662cf52319" id="r_a883b5ed41484062d5437ce662cf52319"><td class="memTemplParams" colspan="2">template&lt;size_t N&gt; </td></tr>
+<tr class="memitem:a883b5ed41484062d5437ce662cf52319"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a883b5ed41484062d5437ce662cf52319">NormalizeFast</a> (<a class="el" href="classdl_1_1_array.html">Array</a>&lt; float, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;v)</td></tr>
+<tr class="memdesc:a883b5ed41484062d5437ce662cf52319"><td class="mdescLeft">&#160;</td><td class="mdescRight">向量单位化，精度低速度快  <br /></td></tr>
+<tr class="separator:a883b5ed41484062d5437ce662cf52319"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf5f859bf7a1ed57578fbf040113fd37" id="r_aaf5f859bf7a1ed57578fbf040113fd37"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
+<tr class="memitem:aaf5f859bf7a1ed57578fbf040113fd37"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#aaf5f859bf7a1ed57578fbf040113fd37">DistancePow2</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;a)</td></tr>
+<tr class="memdesc:aaf5f859bf7a1ed57578fbf040113fd37"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 向量 距离的平方  <br /></td></tr>
+<tr class="separator:aaf5f859bf7a1ed57578fbf040113fd37"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a952ba8a92e01b978568ea5c6574fe663" id="r_a952ba8a92e01b978568ea5c6574fe663"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
+<tr class="memitem:a952ba8a92e01b978568ea5c6574fe663"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a952ba8a92e01b978568ea5c6574fe663">DistancePow2</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 3 &gt; &amp;a)</td></tr>
+<tr class="separator:a952ba8a92e01b978568ea5c6574fe663"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7de12e808a28574d032ddc38c11876cd" id="r_a7de12e808a28574d032ddc38c11876cd"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
+<tr class="memitem:a7de12e808a28574d032ddc38c11876cd"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a7de12e808a28574d032ddc38c11876cd">DistancePow2</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;a)</td></tr>
+<tr class="separator:a7de12e808a28574d032ddc38c11876cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c490226a724b0c8bcb9de118c0e4242" id="r_a7c490226a724b0c8bcb9de118c0e4242"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </td></tr>
+<tr class="memitem:a7c490226a724b0c8bcb9de118c0e4242"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a7c490226a724b0c8bcb9de118c0e4242">DistancePow2</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;a, const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;b)</td></tr>
+<tr class="memdesc:a7c490226a724b0c8bcb9de118c0e4242"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 距离的平方  <br /></td></tr>
+<tr class="separator:a7c490226a724b0c8bcb9de118c0e4242"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af74bba51c5ae4f7eafe21b0d8b41dd77" id="r_af74bba51c5ae4f7eafe21b0d8b41dd77"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T0, <a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T1&gt; </td></tr>
 <tr class="memitem:af74bba51c5ae4f7eafe21b0d8b41dd77"><td class="memTemplItemLeft" align="right" valign="top">T0&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#af74bba51c5ae4f7eafe21b0d8b41dd77">AddU</a> (T0 a, T1 b)</td></tr>
 <tr class="memdesc:af74bba51c5ae4f7eafe21b0d8b41dd77"><td class="mdescLeft">&#160;</td><td class="mdescRight">无符号 加 有符号，防止小于0  <br /></td></tr>
 <tr class="separator:af74bba51c5ae4f7eafe21b0d8b41dd77"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afdcbce287b28d856de6d071b09b91b83" id="r_afdcbce287b28d856de6d071b09b91b83"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T&gt; </td></tr>
-<tr class="memitem:afdcbce287b28d856de6d071b09b91b83"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#afdcbce287b28d856de6d071b09b91b83">DistancePow2U</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;a, const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;b)</td></tr>
-<tr class="memdesc:afdcbce287b28d856de6d071b09b91b83"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 距离的平方  <br /></td></tr>
-<tr class="separator:afdcbce287b28d856de6d071b09b91b83"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1ee4a5aeca19232f199584cde3f9db01" id="r_a1ee4a5aeca19232f199584cde3f9db01"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T, size_t N&gt; </td></tr>
-<tr class="memitem:a1ee4a5aeca19232f199584cde3f9db01"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a1ee4a5aeca19232f199584cde3f9db01">Normalize</a> (std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;v)</td></tr>
-<tr class="memdesc:a1ee4a5aeca19232f199584cde3f9db01"><td class="mdescLeft">&#160;</td><td class="mdescRight">向量单位化  <br /></td></tr>
-<tr class="separator:a1ee4a5aeca19232f199584cde3f9db01"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adae05097111f17da9c434185d592ed9a" id="r_adae05097111f17da9c434185d592ed9a"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T, size_t N&gt; </td></tr>
-<tr class="memitem:adae05097111f17da9c434185d592ed9a"><td class="memTemplItemLeft" align="right" valign="top">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#adae05097111f17da9c434185d592ed9a">Normalize</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;v)</td></tr>
-<tr class="separator:adae05097111f17da9c434185d592ed9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aca23bfcc95794ec9a541abcba40b3d0e" id="r_aca23bfcc95794ec9a541abcba40b3d0e"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca23bfcc95794ec9a541abcba40b3d0e">getCircle</a> (const <a class="el" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> &amp;size, const <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a> &amp;xy, unsigned rad)</td></tr>
-<tr class="memdesc:aca23bfcc95794ec9a541abcba40b3d0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回圆形范围的节点，考虑越界  <br /></td></tr>
-<tr class="separator:aca23bfcc95794ec9a541abcba40b3d0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9b220d02e5ee7eb9fee6b7a0200cf098" id="r_a9b220d02e5ee7eb9fee6b7a0200cf098"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b220d02e5ee7eb9fee6b7a0200cf098">getCircle</a> (const <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &amp;xy, unsigned rad)</td></tr>
-<tr class="memdesc:a9b220d02e5ee7eb9fee6b7a0200cf098"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回圆形范围的节点，不考虑越界  <br /></td></tr>
-<tr class="separator:a9b220d02e5ee7eb9fee6b7a0200cf098"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a11c31edeab26c0aa7709e5033a5829a4" id="r_a11c31edeab26c0aa7709e5033a5829a4"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T0, <a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T1, size_t N&gt; </td></tr>
+<tr class="memitem:a11c31edeab26c0aa7709e5033a5829a4"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a11c31edeab26c0aa7709e5033a5829a4">AddU</a> (<a class="el" href="classdl_1_1_array.html">Array</a>&lt; T0, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;a, const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T1, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;b)</td></tr>
+<tr class="memdesc:a11c31edeab26c0aa7709e5033a5829a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">无符号 加 有符号，负数转为0  <br /></td></tr>
+<tr class="separator:a11c31edeab26c0aa7709e5033a5829a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72afdf382458d013dfcdf794db9c9e0d" id="r_a72afdf382458d013dfcdf794db9c9e0d"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T0, <a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T1, size_t N&gt; </td></tr>
+<tr class="memitem:a72afdf382458d013dfcdf794db9c9e0d"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; T0, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a72afdf382458d013dfcdf794db9c9e0d">AddU</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T0, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;a, const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T1, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;b)</td></tr>
+<tr class="separator:a72afdf382458d013dfcdf794db9c9e0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ee9f3ba35fa7a809016bf99b50f9665" id="r_a4ee9f3ba35fa7a809016bf99b50f9665"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T0, <a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T1&gt; </td></tr>
+<tr class="memitem:a4ee9f3ba35fa7a809016bf99b50f9665"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a4ee9f3ba35fa7a809016bf99b50f9665">AddUCheck</a> (T0 a, T1 b, T0 &amp;ret)</td></tr>
+<tr class="memdesc:a4ee9f3ba35fa7a809016bf99b50f9665"><td class="mdescLeft">&#160;</td><td class="mdescRight">无符号 加 有符号，检查负数  <br /></td></tr>
+<tr class="separator:a4ee9f3ba35fa7a809016bf99b50f9665"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7299d8bc3086fec32c6587be339d8da4" id="r_a7299d8bc3086fec32c6587be339d8da4"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T0, <a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T1, size_t N&gt; </td></tr>
+<tr class="memitem:a7299d8bc3086fec32c6587be339d8da4"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a7299d8bc3086fec32c6587be339d8da4">AddUCheck</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T0, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;a, const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T1, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;b, const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T0, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;ret)</td></tr>
+<tr class="memdesc:a7299d8bc3086fec32c6587be339d8da4"><td class="mdescLeft">&#160;</td><td class="mdescRight">无符号 加 有符号，检查负数  <br /></td></tr>
+<tr class="separator:a7299d8bc3086fec32c6587be339d8da4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0380237a8e9d81a1ee75916a12b836db" id="r_a0380237a8e9d81a1ee75916a12b836db"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T&gt; </td></tr>
+<tr class="memitem:a0380237a8e9d81a1ee75916a12b836db"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a0380237a8e9d81a1ee75916a12b836db">SubU</a> (<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> a, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> b)</td></tr>
+<tr class="memdesc:a0380237a8e9d81a1ee75916a12b836db"><td class="mdescLeft">&#160;</td><td class="mdescRight">无符号类型相减，负数转为0  <br /></td></tr>
+<tr class="separator:a0380237a8e9d81a1ee75916a12b836db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a657ce888b215ad854d96df93500f0ad4" id="r_a657ce888b215ad854d96df93500f0ad4"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T0, <a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T1&gt; </td></tr>
+<tr class="memitem:a657ce888b215ad854d96df93500f0ad4"><td class="memTemplItemLeft" align="right" valign="top">T0&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a657ce888b215ad854d96df93500f0ad4">SubU</a> (T0 a, T1 b)</td></tr>
+<tr class="memdesc:a657ce888b215ad854d96df93500f0ad4"><td class="mdescLeft">&#160;</td><td class="mdescRight">无符号减有符号，结果负数转为0  <br /></td></tr>
+<tr class="separator:a657ce888b215ad854d96df93500f0ad4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cb8bdfad54eb42aa820147f7dde5e9a" id="r_a5cb8bdfad54eb42aa820147f7dde5e9a"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T, size_t N&gt; </td></tr>
+<tr class="memitem:a5cb8bdfad54eb42aa820147f7dde5e9a"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a5cb8bdfad54eb42aa820147f7dde5e9a">SubU</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;a, const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;b)</td></tr>
+<tr class="memdesc:a5cb8bdfad54eb42aa820147f7dde5e9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">无符号类型相减，负数转为0  <br /></td></tr>
+<tr class="separator:a5cb8bdfad54eb42aa820147f7dde5e9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f56a2e9e6fac28373c63f40ff62ca37" id="r_a1f56a2e9e6fac28373c63f40ff62ca37"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T0, <a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T1, size_t N&gt; </td></tr>
+<tr class="memitem:a1f56a2e9e6fac28373c63f40ff62ca37"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; T0, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a1f56a2e9e6fac28373c63f40ff62ca37">SubU</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T0, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;a, const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T1, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;b)</td></tr>
+<tr class="memdesc:a1f56a2e9e6fac28373c63f40ff62ca37"><td class="mdescLeft">&#160;</td><td class="mdescRight">无符号减有符号，负数转为0  <br /></td></tr>
+<tr class="separator:a1f56a2e9e6fac28373c63f40ff62ca37"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a834f4782bdd70e7034832d5b4c5ea87c" id="r_a834f4782bdd70e7034832d5b4c5ea87c"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T&gt; </td></tr>
+<tr class="memitem:a834f4782bdd70e7034832d5b4c5ea87c"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a834f4782bdd70e7034832d5b4c5ea87c">DisU</a> (<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> a, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> b)</td></tr>
+<tr class="memdesc:a834f4782bdd70e7034832d5b4c5ea87c"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回无符号类型的差值  <br /></td></tr>
+<tr class="separator:a834f4782bdd70e7034832d5b4c5ea87c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a17273ff24ed2be16e7bf6ba58a0eee62" id="r_a17273ff24ed2be16e7bf6ba58a0eee62"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T, size_t N&gt; </td></tr>
+<tr class="memitem:a17273ff24ed2be16e7bf6ba58a0eee62"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a17273ff24ed2be16e7bf6ba58a0eee62">DisU</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;a, const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;b)</td></tr>
+<tr class="memdesc:a17273ff24ed2be16e7bf6ba58a0eee62"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回无符号类型的差值  <br /></td></tr>
+<tr class="separator:a17273ff24ed2be16e7bf6ba58a0eee62"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a125c73a721ba7fffc381d396dd09cbe6" id="r_a125c73a721ba7fffc381d396dd09cbe6"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T&gt; </td></tr>
+<tr class="memitem:a125c73a721ba7fffc381d396dd09cbe6"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a125c73a721ba7fffc381d396dd09cbe6">DistancePow2U</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;a, const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;b)</td></tr>
+<tr class="memdesc:a125c73a721ba7fffc381d396dd09cbe6"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 距离的平方  <br /></td></tr>
+<tr class="separator:a125c73a721ba7fffc381d396dd09cbe6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae4ea8b4e5f810327297dd5264056e03e" id="r_ae4ea8b4e5f810327297dd5264056e03e"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T&gt; </td></tr>
+<tr class="memitem:ae4ea8b4e5f810327297dd5264056e03e"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ae4ea8b4e5f810327297dd5264056e03e">DistanceU</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;a, const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;b)</td></tr>
+<tr class="separator:ae4ea8b4e5f810327297dd5264056e03e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58fa4763197d4ffe4d73c5f14db25ad3" id="r_a58fa4763197d4ffe4d73c5f14db25ad3"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T, size_t N&gt; </td></tr>
+<tr class="memitem:a58fa4763197d4ffe4d73c5f14db25ad3"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a58fa4763197d4ffe4d73c5f14db25ad3">Normalize</a> (<a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;v)</td></tr>
+<tr class="memdesc:a58fa4763197d4ffe4d73c5f14db25ad3"><td class="mdescLeft">&#160;</td><td class="mdescRight">向量单位化  <br /></td></tr>
+<tr class="separator:a58fa4763197d4ffe4d73c5f14db25ad3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad93e72766e62852fcc99f56f37d3a52e" id="r_ad93e72766e62852fcc99f56f37d3a52e"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T, size_t N&gt; </td></tr>
+<tr class="memitem:ad93e72766e62852fcc99f56f37d3a52e"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ad93e72766e62852fcc99f56f37d3a52e">Normalize</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;v)</td></tr>
+<tr class="separator:ad93e72766e62852fcc99f56f37d3a52e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a44e4357e81bf26026604eb39fd6bcf46" id="r_a44e4357e81bf26026604eb39fd6bcf46"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44e4357e81bf26026604eb39fd6bcf46">GetCircle</a> (const <a class="el" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> &amp;size, const <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a> &amp;xy, unsigned rad)</td></tr>
+<tr class="memdesc:a44e4357e81bf26026604eb39fd6bcf46"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回圆形范围的节点，考虑越界  <br /></td></tr>
+<tr class="separator:a44e4357e81bf26026604eb39fd6bcf46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd6d26eb243e7190c83bf3447db83fa6" id="r_abd6d26eb243e7190c83bf3447db83fa6"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd6d26eb243e7190c83bf3447db83fa6">GetCircle</a> (const <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &amp;xy, unsigned rad)</td></tr>
+<tr class="memdesc:abd6d26eb243e7190c83bf3447db83fa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回圆形范围的节点，不考虑越界  <br /></td></tr>
+<tr class="separator:abd6d26eb243e7190c83bf3447db83fa6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6c4d5b783a36df0968baff39b508ec0b" id="r_a6c4d5b783a36df0968baff39b508ec0b"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c4d5b783a36df0968baff39b508ec0b">PI</a> (unsigned n=1, unsigned d=1)</td></tr>
 <tr class="memdesc:a6c4d5b783a36df0968baff39b508ec0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回PI的分数  <br /></td></tr>
 <tr class="separator:a6c4d5b783a36df0968baff39b508ec0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -154,6 +184,9 @@ $(function(){ initResizable(false); });
 <tr class="memitem:a19fda0cdde99bb9cdd07a0d4a7f27643"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a19fda0cdde99bb9cdd07a0d4a7f27643">Align</a> (<a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> x, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> align)</td></tr>
 <tr class="memdesc:a19fda0cdde99bb9cdd07a0d4a7f27643"><td class="mdescLeft">&#160;</td><td class="mdescRight">对齐align的倍数  <br /></td></tr>
 <tr class="separator:a19fda0cdde99bb9cdd07a0d4a7f27643"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a059f5a13706b19d1097577c6a413a30a" id="r_a059f5a13706b19d1097577c6a413a30a"><td class="memItemLeft" align="right" valign="top">constexpr unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a059f5a13706b19d1097577c6a413a30a">IsPow2</a> (unsigned x)</td></tr>
+<tr class="memdesc:a059f5a13706b19d1097577c6a413a30a"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否2的幂  <br /></td></tr>
+<tr class="separator:a059f5a13706b19d1097577c6a413a30a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a21b27263260ecfff829431dffe79db24" id="r_a21b27263260ecfff829431dffe79db24"><td class="memItemLeft" align="right" valign="top">constexpr unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21b27263260ecfff829431dffe79db24">AlignPow2</a> (unsigned x, unsigned align)</td></tr>
 <tr class="memdesc:a21b27263260ecfff829431dffe79db24"><td class="mdescLeft">&#160;</td><td class="mdescRight">对齐align的倍数  <br /></td></tr>
 <tr class="separator:a21b27263260ecfff829431dffe79db24"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -166,16 +199,16 @@ $(function(){ initResizable(false); });
 <tr class="memitem:a2bae19c3ef6fe4dd56cbbcf6e5017011" id="r_a2bae19c3ef6fe4dd56cbbcf6e5017011"><td class="memItemLeft" align="right" valign="top">constexpr float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2bae19c3ef6fe4dd56cbbcf6e5017011">OffsetOrder</a> (float order, int u=1, int v=0, int w=0)</td></tr>
 <tr class="memdesc:a2bae19c3ef6fe4dd56cbbcf6e5017011"><td class="mdescLeft">&#160;</td><td class="mdescRight">偏移order  <br /></td></tr>
 <tr class="separator:a2bae19c3ef6fe4dd56cbbcf6e5017011"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1e09b79ab628cb0cafba38f6deb9e555" id="r_a1e09b79ab628cb0cafba38f6deb9e555"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a2deb3e79723ed0c188c47443a48744b7">Float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e09b79ab628cb0cafba38f6deb9e555">CrossProduct</a> (const <a class="el" href="namespacedl.html#af79aeaab585a0cab19330c96706ac456">Position2</a> &amp;a, const <a class="el" href="namespacedl.html#af79aeaab585a0cab19330c96706ac456">Position2</a> &amp;b)</td></tr>
+<tr class="memitem:a1e09b79ab628cb0cafba38f6deb9e555" id="r_a1e09b79ab628cb0cafba38f6deb9e555"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a2deb3e79723ed0c188c47443a48744b7">Float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e09b79ab628cb0cafba38f6deb9e555">CrossProduct</a> (const <a class="el" href="namespacedl.html#a50cf03966b4ef57c19c125108102ac6a">Position2</a> &amp;a, const <a class="el" href="namespacedl.html#a50cf03966b4ef57c19c125108102ac6a">Position2</a> &amp;b)</td></tr>
 <tr class="memdesc:a1e09b79ab628cb0cafba38f6deb9e555"><td class="mdescLeft">&#160;</td><td class="mdescRight">叉乘  <br /></td></tr>
 <tr class="separator:a1e09b79ab628cb0cafba38f6deb9e555"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeb9de51c93bf99eae86de5c7f4d2ac4b" id="r_aeb9de51c93bf99eae86de5c7f4d2ac4b"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a198d5c2099caa2edaf0b2cc32822faf7">Position3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb9de51c93bf99eae86de5c7f4d2ac4b">CrossProduct</a> (const <a class="el" href="namespacedl.html#a198d5c2099caa2edaf0b2cc32822faf7">Position3</a> &amp;a, const <a class="el" href="namespacedl.html#a198d5c2099caa2edaf0b2cc32822faf7">Position3</a> &amp;b)</td></tr>
+<tr class="memitem:aeb9de51c93bf99eae86de5c7f4d2ac4b" id="r_aeb9de51c93bf99eae86de5c7f4d2ac4b"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a8caf4bcf54955de2e79b95811306b841">Position3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb9de51c93bf99eae86de5c7f4d2ac4b">CrossProduct</a> (const <a class="el" href="namespacedl.html#a8caf4bcf54955de2e79b95811306b841">Position3</a> &amp;a, const <a class="el" href="namespacedl.html#a8caf4bcf54955de2e79b95811306b841">Position3</a> &amp;b)</td></tr>
 <tr class="separator:aeb9de51c93bf99eae86de5c7f4d2ac4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6efca1041be64431b1272ceffb60d27c" id="r_a6efca1041be64431b1272ceffb60d27c"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, size_t N&gt; </td></tr>
-<tr class="memitem:a6efca1041be64431b1272ceffb60d27c"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a6efca1041be64431b1272ceffb60d27c">DotProduct</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;a, const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;b)</td></tr>
-<tr class="memdesc:a6efca1041be64431b1272ceffb60d27c"><td class="mdescLeft">&#160;</td><td class="mdescRight">点乘  <br /></td></tr>
-<tr class="separator:a6efca1041be64431b1272ceffb60d27c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6b4a57c034f58c7ba26105da97b21d22" id="r_a6b4a57c034f58c7ba26105da97b21d22"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#a1dde01c2f0003ed1bef4d165f087d17f">Position4</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b4a57c034f58c7ba26105da97b21d22">Slerp</a> (const <a class="el" href="namespacedl.html#a1dde01c2f0003ed1bef4d165f087d17f">Position4</a> &amp;q0, const <a class="el" href="namespacedl.html#a1dde01c2f0003ed1bef4d165f087d17f">Position4</a> &amp;q1, const <a class="el" href="namespacedl.html#a2deb3e79723ed0c188c47443a48744b7">Float</a> &amp;t)</td></tr>
+<tr class="memitem:acbf3faf5f923f308a154146ae2bcaef6" id="r_acbf3faf5f923f308a154146ae2bcaef6"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, size_t N&gt; </td></tr>
+<tr class="memitem:acbf3faf5f923f308a154146ae2bcaef6"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#acbf3faf5f923f308a154146ae2bcaef6">DotProduct</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;a, const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;b)</td></tr>
+<tr class="memdesc:acbf3faf5f923f308a154146ae2bcaef6"><td class="mdescLeft">&#160;</td><td class="mdescRight">点乘  <br /></td></tr>
+<tr class="separator:acbf3faf5f923f308a154146ae2bcaef6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b4a57c034f58c7ba26105da97b21d22" id="r_a6b4a57c034f58c7ba26105da97b21d22"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedl.html#aa4bb00cad84e587e46364ac39f4d3d4a">Position4</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b4a57c034f58c7ba26105da97b21d22">Slerp</a> (const <a class="el" href="namespacedl.html#aa4bb00cad84e587e46364ac39f4d3d4a">Position4</a> &amp;q0, const <a class="el" href="namespacedl.html#aa4bb00cad84e587e46364ac39f4d3d4a">Position4</a> &amp;q1, const <a class="el" href="namespacedl.html#a2deb3e79723ed0c188c47443a48744b7">Float</a> &amp;t)</td></tr>
 <tr class="memdesc:a6b4a57c034f58c7ba26105da97b21d22"><td class="mdescLeft">&#160;</td><td class="mdescRight">球面线性插值  <br /></td></tr>
 <tr class="separator:a6b4a57c034f58c7ba26105da97b21d22"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac646c4be3e3f82f16711b9c6fe342e76" id="r_ac646c4be3e3f82f16711b9c6fe342e76"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a0d61f8370cad1d412f80b84d143e1257">C</a>&gt; </td></tr>
@@ -201,28 +234,39 @@ $(function(){ initResizable(false); });
 <tr class="memitem:a30cec7b226756e813b19eca19cb38746"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a30cec7b226756e813b19eca19cb38746">MergePathDirect</a> (std::list&lt; <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &gt; &amp;list_pos, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a800618943025315f869e4e1f09471012">F</a> func_pass)</td></tr>
 <tr class="memdesc:a30cec7b226756e813b19eca19cb38746"><td class="mdescLeft">&#160;</td><td class="mdescRight">路径合并（网格路径）  <br /></td></tr>
 <tr class="separator:a30cec7b226756e813b19eca19cb38746"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a39b9d727a82716fd16d003998c801207" id="r_a39b9d727a82716fd16d003998c801207"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:a39b9d727a82716fd16d003998c801207"><td class="memTemplItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a39b9d727a82716fd16d003998c801207">IsRectValid</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
-<tr class="memdesc:a39b9d727a82716fd16d003998c801207"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断 矩形 是否有效  <br /></td></tr>
-<tr class="separator:a39b9d727a82716fd16d003998c801207"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8dfafeaaacd8a5be8aa9c4155e95790d" id="r_a8dfafeaaacd8a5be8aa9c4155e95790d"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:a8dfafeaaacd8a5be8aa9c4155e95790d"><td class="memTemplItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a8dfafeaaacd8a5be8aa9c4155e95790d">IsRectEmpty</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
-<tr class="memdesc:a8dfafeaaacd8a5be8aa9c4155e95790d"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断 矩形 是否空  <br /></td></tr>
-<tr class="separator:a8dfafeaaacd8a5be8aa9c4155e95790d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a78be92833ccac20156fdf129563f244c" id="r_a78be92833ccac20156fdf129563f244c"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
-<tr class="memitem:a78be92833ccac20156fdf129563f244c"><td class="memTemplItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a78be92833ccac20156fdf129563f244c">IsRectInSize</a> (const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect, const <a class="el" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> &amp;size)</td></tr>
-<tr class="memdesc:a78be92833ccac20156fdf129563f244c"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断 矩形 在 大小 内，首先它必须是有效的矩形  <br /></td></tr>
-<tr class="separator:a78be92833ccac20156fdf129563f244c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a65e291f6c8fbee166a55652a2af6cd" id="r_a4a65e291f6c8fbee166a55652a2af6cd"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:a4a65e291f6c8fbee166a55652a2af6cd"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a4a65e291f6c8fbee166a55652a2af6cd">GetQuadSize</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;quad)</td></tr>
+<tr class="memdesc:a4a65e291f6c8fbee166a55652a2af6cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 <a class="el" href="namespacedl.html#ae4f29e205fdc73953f8757963a2731fd">Quad</a> 的大小  <br /></td></tr>
+<tr class="separator:a4a65e291f6c8fbee166a55652a2af6cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a65d9465077735120c1e2087908402e7b" id="r_a65d9465077735120c1e2087908402e7b"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:a65d9465077735120c1e2087908402e7b"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 3 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a65d9465077735120c1e2087908402e7b">GetQuadTriangle0</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;quad)</td></tr>
+<tr class="memdesc:a65d9465077735120c1e2087908402e7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 Quad的三角形  <br /></td></tr>
+<tr class="separator:a65d9465077735120c1e2087908402e7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae400ae778f11859dbe0b3eba018483b0" id="r_ae400ae778f11859dbe0b3eba018483b0"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:ae400ae778f11859dbe0b3eba018483b0"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 3 &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ae400ae778f11859dbe0b3eba018483b0">GetQuadTriangle1</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;quad)</td></tr>
+<tr class="separator:ae400ae778f11859dbe0b3eba018483b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae767ab216cd5f9ae60549bfc2361b223" id="r_ae767ab216cd5f9ae60549bfc2361b223"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:ae767ab216cd5f9ae60549bfc2361b223"><td class="memTemplItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ae767ab216cd5f9ae60549bfc2361b223">IsRectValid</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
+<tr class="memdesc:ae767ab216cd5f9ae60549bfc2361b223"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断 矩形 是否有效  <br /></td></tr>
+<tr class="separator:ae767ab216cd5f9ae60549bfc2361b223"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a45a957095c103eeab76b6aebbcc43b82" id="r_a45a957095c103eeab76b6aebbcc43b82"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:a45a957095c103eeab76b6aebbcc43b82"><td class="memTemplItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a45a957095c103eeab76b6aebbcc43b82">IsRectEmpty</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect)</td></tr>
+<tr class="memdesc:a45a957095c103eeab76b6aebbcc43b82"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断 矩形 是否空  <br /></td></tr>
+<tr class="separator:a45a957095c103eeab76b6aebbcc43b82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7d693ca46e7a9a3d26aaca78638b4b7" id="r_ae7d693ca46e7a9a3d26aaca78638b4b7"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </td></tr>
+<tr class="memitem:ae7d693ca46e7a9a3d26aaca78638b4b7"><td class="memTemplItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ae7d693ca46e7a9a3d26aaca78638b4b7">IsRectInSize</a> (const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;rect, const <a class="el" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> &amp;size)</td></tr>
+<tr class="memdesc:ae7d693ca46e7a9a3d26aaca78638b4b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断 矩形 在 大小 内，首先它必须是有效的矩形  <br /></td></tr>
+<tr class="separator:ae7d693ca46e7a9a3d26aaca78638b4b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a48d2083efe7e913aaec26ebf33e7e308" id="r_a48d2083efe7e913aaec26ebf33e7e308"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a48d2083efe7e913aaec26ebf33e7e308">IsXyInSize</a> (const <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &amp;xy, const <a class="el" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> &amp;size)</td></tr>
 <tr class="memdesc:a48d2083efe7e913aaec26ebf33e7e308"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断 点是否在大小内  <br /></td></tr>
 <tr class="separator:a48d2083efe7e913aaec26ebf33e7e308"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0fb9b2d9b508e046d83ed387a2ace051" id="r_a0fb9b2d9b508e046d83ed387a2ace051"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0fb9b2d9b508e046d83ed387a2ace051">IsXyInRect</a> (const <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &amp;xy, const <a class="el" href="namespacedl.html#ac239c3e197b60bee840b9583cf35db65">Rect</a> &amp;rect)</td></tr>
 <tr class="memdesc:a0fb9b2d9b508e046d83ed387a2ace051"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断 点是否在矩形内  <br /></td></tr>
 <tr class="separator:a0fb9b2d9b508e046d83ed387a2ace051"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af9c0efe2a1a602f28edae22000be7c26" id="r_af9c0efe2a1a602f28edae22000be7c26"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9c0efe2a1a602f28edae22000be7c26">IsDotInTriangle</a> (const <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> &amp;dot, const <a class="el" href="namespacedl.html#aadd8574c8d7dd508d8f704c7fa31e679">Triangle</a> &amp;triangle)</td></tr>
+<tr class="memitem:af9c0efe2a1a602f28edae22000be7c26" id="r_af9c0efe2a1a602f28edae22000be7c26"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9c0efe2a1a602f28edae22000be7c26">IsDotInTriangle</a> (const <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> &amp;dot, const <a class="el" href="namespacedl.html#a5ab03b7215d3aa1c91c31befb442b33d">Triangle</a> &amp;triangle)</td></tr>
 <tr class="memdesc:af9c0efe2a1a602f28edae22000be7c26"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断点是否在三角形内  <br /></td></tr>
 <tr class="separator:af9c0efe2a1a602f28edae22000be7c26"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adbd4f647071ac06d6308428d50ba7d54" id="r_adbd4f647071ac06d6308428d50ba7d54"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adbd4f647071ac06d6308428d50ba7d54">IsDotInQuad</a> (const <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> &amp;dot, const <a class="el" href="namespacedl.html#a4b8de3cfcb72496babdc6a901288137c">Quad</a> &amp;quad)</td></tr>
+<tr class="memitem:adbd4f647071ac06d6308428d50ba7d54" id="r_adbd4f647071ac06d6308428d50ba7d54"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adbd4f647071ac06d6308428d50ba7d54">IsDotInQuad</a> (const <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a> &amp;dot, const <a class="el" href="namespacedl.html#ae4f29e205fdc73953f8757963a2731fd">Quad</a> &amp;quad)</td></tr>
 <tr class="memdesc:adbd4f647071ac06d6308428d50ba7d54"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断点是否在凸四边形内  <br /></td></tr>
 <tr class="separator:adbd4f647071ac06d6308428d50ba7d54"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a267c9aeadb50488d8f0a3e8fe9d885f8" id="r_a267c9aeadb50488d8f0a3e8fe9d885f8"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacedl.html#a04611b2d3b24b5b4ad6569cdea6f62d4">Position</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a267c9aeadb50488d8f0a3e8fe9d885f8">CreatePositionByRatioGoldW</a> (<a class="el" href="namespacedl.html#a2deb3e79723ed0c188c47443a48744b7">Float</a> w)</td></tr>
@@ -248,16 +292,73 @@ $(function(){ initResizable(false); });
   </dd>
 </dl>
 </div><h2 class="groupheader">函数说明</h2>
+<a id="a11c31edeab26c0aa7709e5033a5829a4" name="a11c31edeab26c0aa7709e5033a5829a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11c31edeab26c0aa7709e5033a5829a4">&#9670;&#160;</a></span>AddU() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T0, <a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T1, size_t N&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::Math::AddU </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; T0, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T1, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>无符号 加 有符号，负数转为0 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00269">269</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a72afdf382458d013dfcdf794db9c9e0d" name="a72afdf382458d013dfcdf794db9c9e0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72afdf382458d013dfcdf794db9c9e0d">&#9670;&#160;</a></span>AddU() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T0, <a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T1, size_t N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; T0, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; dl::Math::AddU </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T0, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T1, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00277">277</a> 行定义.</p>
+
+</div>
+</div>
 <a id="af74bba51c5ae4f7eafe21b0d8b41dd77" name="af74bba51c5ae4f7eafe21b0d8b41dd77"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af74bba51c5ae4f7eafe21b0d8b41dd77">&#9670;&#160;</a></span>AddU()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af74bba51c5ae4f7eafe21b0d8b41dd77">&#9670;&#160;</a></span>AddU() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T0, <a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T1&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">T0 dl::Math::AddU </td>
@@ -270,16 +371,75 @@ template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a
           <td class="paramtype">T1</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>无符号 加 有符号，防止小于0 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00292">292</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00258">258</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a7299d8bc3086fec32c6587be339d8da4" name="a7299d8bc3086fec32c6587be339d8da4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7299d8bc3086fec32c6587be339d8da4">&#9670;&#160;</a></span>AddUCheck() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T0, <a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T1, size_t N&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool dl::Math::AddUCheck </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T0, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T1, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T0, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>ret</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>无符号 加 有符号，检查负数 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00302">302</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a4ee9f3ba35fa7a809016bf99b50f9665" name="a4ee9f3ba35fa7a809016bf99b50f9665"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ee9f3ba35fa7a809016bf99b50f9665">&#9670;&#160;</a></span>AddUCheck() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T0, <a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T1&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool dl::Math::AddUCheck </td>
+          <td>(</td>
+          <td class="paramtype">T0</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T1</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T0 &amp;</td>          <td class="paramname"><span class="paramname"><em>ret</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>无符号 加 有符号，检查负数 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00288">288</a> 行定义.</p>
 
 </div>
 </div>
@@ -315,7 +475,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a
 <p>对齐align的倍数 </p>
 <dl class="section note"><dt>注解</dt><dd>注意，现在如果x为0，则返回align </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00449">449</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00525">525</a> 行定义.</p>
 
 </div>
 </div>
@@ -354,7 +514,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#a7762439da1bf04d0bed1010a735
 <dd>
 负数向右对齐 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00420">420</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00496">496</a> 行定义.</p>
 
 </div>
 </div>
@@ -393,7 +553,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#a7762439da1bf04d0bed1010a735
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00465">465</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00549">549</a> 行定义.</p>
 
 </div>
 </div>
@@ -425,7 +585,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <p>向上取2的幂次 </p>
 <dl class="section note"><dt>注解</dt><dd>bit_ceil很难触发常量表达式，但在计算变量时最快 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00185">185</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00169">169</a> 行定义.</p>
 
 </div>
 </div>
@@ -452,7 +612,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00169">169</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00153">153</a> 行定义.</p>
 
 </div>
 </div>
@@ -479,7 +639,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00154">154</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00138">138</a> 行定义.</p>
 
 </div>
 </div>
@@ -508,7 +668,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>按宽生成黄金比例大小 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00740">740</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00848">848</a> 行定义.</p>
 
 </div>
 </div>
@@ -524,12 +684,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="namespacedl.html#a2deb3e79723ed0c188c47443a48744b7">Float</a> dl::Math::CrossProduct </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#af79aeaab585a0cab19330c96706ac456">Position2</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#a50cf03966b4ef57c19c125108102ac6a">Position2</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#af79aeaab585a0cab19330c96706ac456">Position2</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#a50cf03966b4ef57c19c125108102ac6a">Position2</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -541,7 +701,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>叉乘 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00524">524</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00606">606</a> 行定义.</p>
 
 </div>
 </div>
@@ -555,14 +715,14 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacedl.html#a198d5c2099caa2edaf0b2cc32822faf7">Position3</a> dl::Math::CrossProduct </td>
+          <td class="memname"><a class="el" href="namespacedl.html#a8caf4bcf54955de2e79b95811306b841">Position3</a> dl::Math::CrossProduct </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#a198d5c2099caa2edaf0b2cc32822faf7">Position3</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#a8caf4bcf54955de2e79b95811306b841">Position3</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#a198d5c2099caa2edaf0b2cc32822faf7">Position3</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#a8caf4bcf54955de2e79b95811306b841">Position3</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -572,7 +732,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00529">529</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00611">611</a> 行定义.</p>
 
 </div>
 </div>
@@ -608,12 +768,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <p>纹理区域转uv </p>
 <p>对角线距离（注意不是真的对角线，而是取宽高较大者） </p>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00578">578</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00660">660</a> 行定义.</p>
 
 </div>
 </div>
-<a id="aa991e5074aa12b6294e3d14fb24a03f0" name="aa991e5074aa12b6294e3d14fb24a03f0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa991e5074aa12b6294e3d14fb24a03f0">&#9670;&#160;</a></span>DistancePow2() <span class="overload">[1/4]</span></h2>
+<a id="aaf5f859bf7a1ed57578fbf040113fd37" name="aaf5f859bf7a1ed57578fbf040113fd37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf5f859bf7a1ed57578fbf040113fd37">&#9670;&#160;</a></span>DistancePow2() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -623,7 +783,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
         <tr>
           <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> dl::Math::DistancePow2 </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -632,12 +792,12 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
 <p>返回 向量 距离的平方 </p>
 <dl class="section note"><dt>注解</dt><dd>有符号版本 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00242">242</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00226">226</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a5ff01c3c0a5e72a18fdfe38db0263ec0" name="a5ff01c3c0a5e72a18fdfe38db0263ec0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5ff01c3c0a5e72a18fdfe38db0263ec0">&#9670;&#160;</a></span>DistancePow2() <span class="overload">[2/4]</span></h2>
+<a id="a7c490226a724b0c8bcb9de118c0e4242" name="a7c490226a724b0c8bcb9de118c0e4242"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c490226a724b0c8bcb9de118c0e4242">&#9670;&#160;</a></span>DistancePow2() <span class="overload">[2/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -647,12 +807,12 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
         <tr>
           <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> dl::Math::DistancePow2 </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -660,33 +820,12 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
 <p>返回 距离的平方 </p>
 <dl class="section note"><dt>注解</dt><dd>有符号版本 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00264">264</a> 行定义.</p>
-
-</div>
-</div>
-<a id="a0338badfbb484372d4f18a8153298009" name="a0338badfbb484372d4f18a8153298009"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0338badfbb484372d4f18a8153298009">&#9670;&#160;</a></span>DistancePow2() <span class="overload">[3/4]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> dl::Math::DistancePow2 </td>
-          <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
 <p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00248">248</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a5402ce87017e2db2ec1c4260c8d7dd23" name="a5402ce87017e2db2ec1c4260c8d7dd23"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5402ce87017e2db2ec1c4260c8d7dd23">&#9670;&#160;</a></span>DistancePow2() <span class="overload">[4/4]</span></h2>
+<a id="a952ba8a92e01b978568ea5c6574fe663" name="a952ba8a92e01b978568ea5c6574fe663"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a952ba8a92e01b978568ea5c6574fe663">&#9670;&#160;</a></span>DistancePow2() <span class="overload">[3/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -696,18 +835,39 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
         <tr>
           <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> dl::Math::DistancePow2 </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 3 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00254">254</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00232">232</a> 行定义.</p>
 
 </div>
 </div>
-<a id="afdcbce287b28d856de6d071b09b91b83" name="afdcbce287b28d856de6d071b09b91b83"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afdcbce287b28d856de6d071b09b91b83">&#9670;&#160;</a></span>DistancePow2U()</h2>
+<a id="a7de12e808a28574d032ddc38c11876cd" name="a7de12e808a28574d032ddc38c11876cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7de12e808a28574d032ddc38c11876cd">&#9670;&#160;</a></span>DistancePow2() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> dl::Math::DistancePow2 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00238">238</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a125c73a721ba7fffc381d396dd09cbe6" name="a125c73a721ba7fffc381d396dd09cbe6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a125c73a721ba7fffc381d396dd09cbe6">&#9670;&#160;</a></span>DistancePow2U()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -717,12 +877,12 @@ template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a
         <tr>
           <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> dl::Math::DistancePow2U </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -730,12 +890,64 @@ template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a
 <p>返回 距离的平方 </p>
 <dl class="section note"><dt>注解</dt><dd>无符号版本 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00306">306</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00380">380</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ae4ea8b4e5f810327297dd5264056e03e" name="ae4ea8b4e5f810327297dd5264056e03e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4ea8b4e5f810327297dd5264056e03e">&#9670;&#160;</a></span>DistanceU()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> dl::Math::DistanceU </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 2 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00387">387</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a17273ff24ed2be16e7bf6ba58a0eee62" name="a17273ff24ed2be16e7bf6ba58a0eee62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17273ff24ed2be16e7bf6ba58a0eee62">&#9670;&#160;</a></span>DisU() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T, size_t N&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; dl::Math::DisU </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>返回无符号类型的差值 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00366">366</a> 行定义.</p>
 
 </div>
 </div>
 <a id="a834f4782bdd70e7034832d5b4c5ea87c" name="a834f4782bdd70e7034832d5b4c5ea87c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a834f4782bdd70e7034832d5b4c5ea87c">&#9670;&#160;</a></span>DisU()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a834f4782bdd70e7034832d5b4c5ea87c">&#9670;&#160;</a></span>DisU() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -757,7 +969,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a
 
 <p>返回无符号类型的差值 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00282">282</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00357">357</a> 行定义.</p>
 
 </div>
 </div>
@@ -797,7 +1009,7 @@ template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00480">480</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00562">562</a> 行定义.</p>
 
 </div>
 </div>
@@ -838,12 +1050,12 @@ template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00493">493</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00575">575</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a6efca1041be64431b1272ceffb60d27c" name="a6efca1041be64431b1272ceffb60d27c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6efca1041be64431b1272ceffb60d27c">&#9670;&#160;</a></span>DotProduct()</h2>
+<a id="acbf3faf5f923f308a154146ae2bcaef6" name="acbf3faf5f923f308a154146ae2bcaef6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbf3faf5f923f308a154146ae2bcaef6">&#9670;&#160;</a></span>DotProduct()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -856,12 +1068,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> dl::Math::DotProduct </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -873,7 +1085,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>点乘 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00542">542</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00624">624</a> 行定义.</p>
 
 </div>
 </div>
@@ -971,14 +1183,14 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 </div>
 </div>
-<a id="a9b220d02e5ee7eb9fee6b7a0200cf098" name="a9b220d02e5ee7eb9fee6b7a0200cf098"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9b220d02e5ee7eb9fee6b7a0200cf098">&#9670;&#160;</a></span>getCircle() <span class="overload">[1/2]</span></h2>
+<a id="abd6d26eb243e7190c83bf3447db83fa6" name="abd6d26eb243e7190c83bf3447db83fa6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd6d26eb243e7190c83bf3447db83fa6">&#9670;&#160;</a></span>GetCircle() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::vector&lt; <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &gt; dl::Math::getCircle </td>
+          <td class="memname">std::vector&lt; <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &gt; dl::Math::GetCircle </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="namespacedl.html#af6ec361004784c4eabc4ee2b9e85d603">Point</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>xy</em></span>, </td>
         </tr>
@@ -1000,14 +1212,14 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 </div>
 </div>
-<a id="aca23bfcc95794ec9a541abcba40b3d0e" name="aca23bfcc95794ec9a541abcba40b3d0e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aca23bfcc95794ec9a541abcba40b3d0e">&#9670;&#160;</a></span>getCircle() <span class="overload">[2/2]</span></h2>
+<a id="a44e4357e81bf26026604eb39fd6bcf46" name="a44e4357e81bf26026604eb39fd6bcf46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44e4357e81bf26026604eb39fd6bcf46">&#9670;&#160;</a></span>GetCircle() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::vector&lt; <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a> &gt; dl::Math::getCircle </td>
+          <td class="memname">std::vector&lt; <a class="el" href="namespacedl.html#a6347394cca146fd6b8fedf1d3545de59">PointU</a> &gt; dl::Math::GetCircle </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="namespacedl.html#af4b025efbd5dae0045cce4cbc9546416">Size</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
         </tr>
@@ -1031,7 +1243,98 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </table>
   </dd>
 </dl>
-<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000001">待办事项</a></b></dt><dd>暂未测试 </dd></dl>
+
+</div>
+</div>
+<a id="a4a65e291f6c8fbee166a55652a2af6cd" name="a4a65e291f6c8fbee166a55652a2af6cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a65e291f6c8fbee166a55652a2af6cd">&#9670;&#160;</a></span>GetQuadSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> dl::Math::GetQuadSize </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>quad</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回 <a class="el" href="namespacedl.html#ae4f29e205fdc73953f8757963a2731fd">Quad</a> 的大小 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00736">736</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a65d9465077735120c1e2087908402e7b" name="a65d9465077735120c1e2087908402e7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65d9465077735120c1e2087908402e7b">&#9670;&#160;</a></span>GetQuadTriangle0()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 3 &gt; dl::Math::GetQuadTriangle0 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>quad</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回 Quad的三角形 </p>
+<dl class="section note"><dt>注解</dt><dd>顺时针绕序，0为右上方 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00746">746</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ae400ae778f11859dbe0b3eba018483b0" name="ae400ae778f11859dbe0b3eba018483b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae400ae778f11859dbe0b3eba018483b0">&#9670;&#160;</a></span>GetQuadTriangle1()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 3 &gt; dl::Math::GetQuadTriangle1 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>quad</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00751">751</a> 行定义.</p>
 
 </div>
 </div>
@@ -1052,7 +1355,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#a4b8de3cfcb72496babdc6a901288137c">Quad</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>quad</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#ae4f29e205fdc73953f8757963a2731fd">Quad</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>quad</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -1071,7 +1374,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00731">731</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00839">839</a> 行定义.</p>
 
 </div>
 </div>
@@ -1092,7 +1395,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#aadd8574c8d7dd508d8f704c7fa31e679">Triangle</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#a5ab03b7215d3aa1c91c31befb442b33d">Triangle</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>triangle</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -1111,7 +1414,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00713">713</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00821">821</a> 行定义.</p>
 
 </div>
 </div>
@@ -1151,12 +1454,41 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>判断数值是否越界（前闭后开） </p>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00090">90</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00074">74</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a8dfafeaaacd8a5be8aa9c4155e95790d" name="a8dfafeaaacd8a5be8aa9c4155e95790d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8dfafeaaacd8a5be8aa9c4155e95790d">&#9670;&#160;</a></span>IsRectEmpty()</h2>
+<a id="a059f5a13706b19d1097577c6a413a30a" name="a059f5a13706b19d1097577c6a413a30a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a059f5a13706b19d1097577c6a413a30a">&#9670;&#160;</a></span>IsPow2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned dl::Math::IsPow2 </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否2的幂 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00540">540</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a45a957095c103eeab76b6aebbcc43b82" name="a45a957095c103eeab76b6aebbcc43b82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45a957095c103eeab76b6aebbcc43b82">&#9670;&#160;</a></span>IsRectEmpty()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1169,7 +1501,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">bool dl::Math::IsRectEmpty </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1188,12 +1520,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00664">664</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00772">772</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a78be92833ccac20156fdf129563f244c" name="a78be92833ccac20156fdf129563f244c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a78be92833ccac20156fdf129563f244c">&#9670;&#160;</a></span>IsRectInSize()</h2>
+<a id="ae7d693ca46e7a9a3d26aaca78638b4b7" name="ae7d693ca46e7a9a3d26aaca78638b4b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7d693ca46e7a9a3d26aaca78638b4b7">&#9670;&#160;</a></span>IsRectInSize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1206,7 +1538,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">bool dl::Math::IsRectInSize </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1229,12 +1561,12 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00675">675</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00783">783</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a39b9d727a82716fd16d003998c801207" name="a39b9d727a82716fd16d003998c801207"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a39b9d727a82716fd16d003998c801207">&#9670;&#160;</a></span>IsRectValid()</h2>
+<a id="ae767ab216cd5f9ae60549bfc2361b223" name="ae767ab216cd5f9ae60549bfc2361b223"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae767ab216cd5f9ae60549bfc2361b223">&#9670;&#160;</a></span>IsRectValid()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1247,7 +1579,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
         <tr>
           <td class="memname">bool dl::Math::IsRectValid </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, 4 &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1267,7 +1599,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </dl>
 <dl class="section note"><dt>注解</dt><dd>空矩形也是有效的 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00654">654</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00762">762</a> 行定义.</p>
 
 </div>
 </div>
@@ -1306,7 +1638,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00700">700</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00808">808</a> 行定义.</p>
 
 </div>
 </div>
@@ -1339,50 +1671,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 <p>判断 点是否在大小内 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00688">688</a> 行定义.</p>
-
-</div>
-</div>
-<a id="adc2eef8a2f237baac3340aa5d985c265" name="adc2eef8a2f237baac3340aa5d985c265"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adc2eef8a2f237baac3340aa5d985c265">&#9670;&#160;</a></span>Limit()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> dl::Math::Limit </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>v_min</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>v_max</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>限制数值到 闭区间 </p>
-<dl class="section note"><dt>注解</dt><dd>注意无符号误区 </dd>
-<dd>
-请使用Every::Clamp </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00077">77</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00796">796</a> 行定义.</p>
 
 </div>
 </div>
@@ -1430,12 +1719,35 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <p>路径合并（网格路径） </p>
 <dl class="section note"><dt>注解</dt><dd>两点之间没有障碍物，则删除之间的（路径会发生变化） </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00619">619</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00701">701</a> 行定义.</p>
 
 </div>
 </div>
-<a id="adae05097111f17da9c434185d592ed9a" name="adae05097111f17da9c434185d592ed9a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adae05097111f17da9c434185d592ed9a">&#9670;&#160;</a></span>Normalize() <span class="overload">[1/2]</span></h2>
+<a id="a58fa4763197d4ffe4d73c5f14db25ad3" name="a58fa4763197d4ffe4d73c5f14db25ad3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58fa4763197d4ffe4d73c5f14db25ad3">&#9670;&#160;</a></span>Normalize() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T, size_t N&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::Math::Normalize </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>向量单位化 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00395">395</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad93e72766e62852fcc99f56f37d3a52e" name="ad93e72766e62852fcc99f56f37d3a52e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad93e72766e62852fcc99f56f37d3a52e">&#9670;&#160;</a></span>Normalize() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1446,9 +1758,9 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; dl::Math::Normalize </td>
+          <td class="memname"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; dl::Math::Normalize </td>
           <td>(</td>
-          <td class="paramtype">const std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1459,35 +1771,12 @@ template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c8
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00327">327</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00405">405</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a1ee4a5aeca19232f199584cde3f9db01" name="a1ee4a5aeca19232f199584cde3f9db01"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1ee4a5aeca19232f199584cde3f9db01">&#9670;&#160;</a></span>Normalize() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;<a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T, size_t N&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">void dl::Math::Normalize </td>
-          <td>(</td>
-          <td class="paramtype">std::array&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>向量单位化 </p>
-
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00317">317</a> 行定义.</p>
-
-</div>
-</div>
-<a id="afdd665fa764c4ac91dfea2ed03b27911" name="afdd665fa764c4ac91dfea2ed03b27911"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afdd665fa764c4ac91dfea2ed03b27911">&#9670;&#160;</a></span>NormalizeFast()</h2>
+<a id="a883b5ed41484062d5437ce662cf52319" name="a883b5ed41484062d5437ce662cf52319"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a883b5ed41484062d5437ce662cf52319">&#9670;&#160;</a></span>NormalizeFast()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1497,7 +1786,7 @@ template&lt;size_t N&gt; </div>
         <tr>
           <td class="memname">void dl::Math::NormalizeFast </td>
           <td>(</td>
-          <td class="paramtype">std::array&lt; float, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; float, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1505,7 +1794,7 @@ template&lt;size_t N&gt; </div>
 
 <p>向量单位化，精度低速度快 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00221">221</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00205">205</a> 行定义.</p>
 
 </div>
 </div>
@@ -1562,7 +1851,7 @@ template&lt;size_t N&gt; </div>
 <dd>
 在一组内，优先使用负数靠近屏幕 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00509">509</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00591">591</a> 行定义.</p>
 
 </div>
 </div>
@@ -1602,7 +1891,7 @@ template&lt;size_t N&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00353">353</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00429">429</a> 行定义.</p>
 
 </div>
 </div>
@@ -1644,7 +1933,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00102">102</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00086">86</a> 行定义.</p>
 
 </div>
 </div>
@@ -1675,7 +1964,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00120">120</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00104">104</a> 行定义.</p>
 
 </div>
 </div>
@@ -1706,7 +1995,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00111">111</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00095">95</a> 行定义.</p>
 
 </div>
 </div>
@@ -1738,7 +2027,7 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <dd>
 类型转换也需要时间，如果是非内联函数也会变慢许多。 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00201">201</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00185">185</a> 行定义.</p>
 
 </div>
 </div>
@@ -1749,14 +2038,14 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacedl.html#a1dde01c2f0003ed1bef4d165f087d17f">Position4</a> dl::Math::Slerp </td>
+          <td class="memname"><a class="el" href="namespacedl.html#aa4bb00cad84e587e46364ac39f4d3d4a">Position4</a> dl::Math::Slerp </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#a1dde01c2f0003ed1bef4d165f087d17f">Position4</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>q0</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#aa4bb00cad84e587e46364ac39f4d3d4a">Position4</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>q0</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="namespacedl.html#a1dde01c2f0003ed1bef4d165f087d17f">Position4</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>q1</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="namespacedl.html#aa4bb00cad84e587e46364ac39f4d3d4a">Position4</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>q1</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1771,8 +2060,62 @@ template&lt;typename <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba
 
 </div>
 </div>
+<a id="a5cb8bdfad54eb42aa820147f7dde5e9a" name="a5cb8bdfad54eb42aa820147f7dde5e9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cb8bdfad54eb42aa820147f7dde5e9a">&#9670;&#160;</a></span>SubU() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T, size_t N&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; dl::Math::SubU </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132ab9ece18c950afbfa6b0fdbfa4ff731d3">T</a>, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>无符号类型相减，负数转为0 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00334">334</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a1f56a2e9e6fac28373c63f40ff62ca37" name="a1f56a2e9e6fac28373c63f40ff62ca37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f56a2e9e6fac28373c63f40ff62ca37">&#9670;&#160;</a></span>SubU() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T0, <a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T1, size_t N&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdl_1_1_array.html">Array</a>&lt; T0, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; dl::Math::SubU </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T0, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdl_1_1_array.html">Array</a>&lt; T1, <a class="el" href="namespacedl.html#a38a0162879cdbfbbe99ba16e7a170132a8d9c307cb7f3c4a32822a51922d1ceaa">N</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>无符号减有符号，负数转为0 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00345">345</a> 行定义.</p>
+
+</div>
+</div>
 <a id="a0380237a8e9d81a1ee75916a12b836db" name="a0380237a8e9d81a1ee75916a12b836db"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0380237a8e9d81a1ee75916a12b836db">&#9670;&#160;</a></span>SubU()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0380237a8e9d81a1ee75916a12b836db">&#9670;&#160;</a></span>SubU() <span class="overload">[3/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1794,7 +2137,34 @@ template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a
 
 <p>无符号类型相减，负数转为0 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00273">273</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00316">316</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a657ce888b215ad854d96df93500f0ad4" name="a657ce888b215ad854d96df93500f0ad4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a657ce888b215ad854d96df93500f0ad4">&#9670;&#160;</a></span>SubU() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a774d9">IsUnsigned</a> T0, <a class="el" href="dl__concept_8h.html#ab17af810219f1bceede4ed860c82c1d0">IsSigned</a> T1&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T0 dl::Math::SubU </td>
+          <td>(</td>
+          <td class="paramtype">T0</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T1</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>无符号减有符号，结果负数转为0 </p>
+
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00324">324</a> 行定义.</p>
 
 </div>
 </div>
@@ -1827,11 +2197,11 @@ template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a
 <div class="line">    <a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,40),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,41),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,42),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,43),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,44),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,45),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,46),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,47),</div>
 <div class="line">    <a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,48),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,49),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,50),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,51),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,52),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,53),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,54),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,55),</div>
 <div class="line">    <a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,56),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,57),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,58),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,59),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,60),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,61),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,62),<a class="code hl_function" href="#a105a64a6e1c5f63f3510ddc57c676365">Pow64</a>(2,63) }</div>
-<div class="ttc" id="anamespacedl_1_1_math_html_a105a64a6e1c5f63f3510ddc57c676365"><div class="ttname"><a href="#a105a64a6e1c5f63f3510ddc57c676365">dl::Math::Pow64</a></div><div class="ttdeci">constexpr uint64_t Pow64(uint64_t x, uint8_t n)</div><div class="ttdef"><b>定义</b> <a href="dl__math_8h_source.html#l00111">dl_math.h:111</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_math_html_a105a64a6e1c5f63f3510ddc57c676365"><div class="ttname"><a href="#a105a64a6e1c5f63f3510ddc57c676365">dl::Math::Pow64</a></div><div class="ttdeci">constexpr uint64_t Pow64(uint64_t x, uint8_t n)</div><div class="ttdef"><b>定义</b> <a href="dl__math_8h_source.html#l00095">dl_math.h:95</a></div></div>
 </div><!-- fragment -->
 <p>2的整数次幂列表 </p>
 
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00133">133</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00117">117</a> 行定义.</p>
 
 </div>
 </div>
@@ -1859,9 +2229,9 @@ template&lt;<a class="el" href="dl__concept_8h.html#ad9e40980cee7ba9349ac5a2f57a
 <div class="line">    <a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,8),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,9),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,10),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,11),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,12),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,13),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,14),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,15),</div>
 <div class="line">    <a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,16),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,17),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,18),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,19),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,20),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,21),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,22),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,23),</div>
 <div class="line">    <a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,24),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,25),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,26),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,27),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,28),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,29),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,30),<a class="code hl_function" href="#a4c440b8fe617bc79637854455b4be336">Pow32</a>(2,31) }</div>
-<div class="ttc" id="anamespacedl_1_1_math_html_a4c440b8fe617bc79637854455b4be336"><div class="ttname"><a href="#a4c440b8fe617bc79637854455b4be336">dl::Math::Pow32</a></div><div class="ttdeci">constexpr uint32_t Pow32(uint32_t x, uint8_t n)</div><div class="ttdef"><b>定义</b> <a href="dl__math_8h_source.html#l00120">dl_math.h:120</a></div></div>
+<div class="ttc" id="anamespacedl_1_1_math_html_a4c440b8fe617bc79637854455b4be336"><div class="ttname"><a href="#a4c440b8fe617bc79637854455b4be336">dl::Math::Pow32</a></div><div class="ttdeci">constexpr uint32_t Pow32(uint32_t x, uint8_t n)</div><div class="ttdef"><b>定义</b> <a href="dl__math_8h_source.html#l00104">dl_math.h:104</a></div></div>
 </div><!-- fragment -->
-<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00142">142</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__math_8h_source.html">dl_math.h</a> 第 <a class="el" href="dl__math_8h_source.html#l00126">126</a> 行定义.</p>
 
 </div>
 </div>

@@ -59,6 +59,7 @@ $(function(){ initResizable(false); });
 <div class="header">
   <div class="summary">
 <a href="#namespaces">命名空间</a> &#124;
+<a href="#nested-classes">类</a> &#124;
 <a href="#enum-members">枚举</a> &#124;
 <a href="#func-members">函数</a>  </div>
   <div class="headertitle"><div class="title">dl::File 命名空间参考</div></div>
@@ -74,6 +75,11 @@ $(function(){ initResizable(false); });
 <tr class="memdesc:namespacedl_1_1_file_1_1_lua"><td class="mdescLeft">&#160;</td><td class="mdescRight">文件系统lua接口 <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdl_1_1_file_1_1_search_rule.html">SearchRule</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
 <tr class="memitem:a65ba6efea9a512e9ba5c2d10d5e3fba0" id="r_a65ba6efea9a512e9ba5c2d10d5e3fba0"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65ba6efea9a512e9ba5c2d10d5e3fba0">CopyMode</a> { <a class="el" href="#a65ba6efea9a512e9ba5c2d10d5e3fba0ab50339a10e1de285ac99d4c3990b8693">NONE</a>
@@ -87,6 +93,9 @@ $(function(){ initResizable(false); });
 <tr class="memitem:a3ee7cd52109759691467c4056ce675f2" id="r_a3ee7cd52109759691467c4056ce675f2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ee7cd52109759691467c4056ce675f2">GetPathFileAll</a> (std::string_view path, std::vector&lt; std::string &gt; &amp;ret, std::string_view regex=&quot;&quot;, bool recursion=true)</td></tr>
 <tr class="memdesc:a3ee7cd52109759691467c4056ce675f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取文件夹所有文件  <br /></td></tr>
 <tr class="separator:a3ee7cd52109759691467c4056ce675f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af7e3a8109f74c2c3bb04fbb6394c94bc" id="r_af7e3a8109f74c2c3bb04fbb6394c94bc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7e3a8109f74c2c3bb04fbb6394c94bc">GetPathFileAll</a> (std::string_view path, std::vector&lt; std::string &gt; &amp;ret, const <a class="el" href="structdl_1_1_file_1_1_search_rule.html">SearchRule</a> &amp;rule, bool recursion=true)</td></tr>
+<tr class="memdesc:af7e3a8109f74c2c3bb04fbb6394c94bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取文件夹所有文件  <br /></td></tr>
+<tr class="separator:af7e3a8109f74c2c3bb04fbb6394c94bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a66b12455ef0b35f95b15187bd7904f8f" id="r_a66b12455ef0b35f95b15187bd7904f8f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66b12455ef0b35f95b15187bd7904f8f">GetPathContent</a> (std::string_view path, std::vector&lt; std::string &gt; &amp;ret, std::string_view regex=&quot;&quot;, bool folder=true, bool file=true)</td></tr>
 <tr class="memdesc:a66b12455ef0b35f95b15187bd7904f8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取文件夹当前内容  <br /></td></tr>
 <tr class="separator:a66b12455ef0b35f95b15187bd7904f8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -170,9 +179,9 @@ $(function(){ initResizable(false); });
 <tr class="memitem:a856568eab88642c605e42e29b87a1c6e" id="r_a856568eab88642c605e42e29b87a1c6e"><td class="memItemLeft" align="right" valign="top">time_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a856568eab88642c605e42e29b87a1c6e">GetLastWriteTime</a> (std::string_view path_name)</td></tr>
 <tr class="memdesc:a856568eab88642c605e42e29b87a1c6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回文件最后修改时间  <br /></td></tr>
 <tr class="separator:a856568eab88642c605e42e29b87a1c6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8fb08dbb9ad1a4eb9ee013d99397a5c1" id="r_a8fb08dbb9ad1a4eb9ee013d99397a5c1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8fb08dbb9ad1a4eb9ee013d99397a5c1">CheckPathFileModified</a> (std::string_view path_name, std::string_view regex, std::string_view cache, bool update)</td></tr>
-<tr class="memdesc:a8fb08dbb9ad1a4eb9ee013d99397a5c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断路径内的文件是否有修改（包括增加、删除文件）  <br /></td></tr>
-<tr class="separator:a8fb08dbb9ad1a4eb9ee013d99397a5c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21b1933ea35cbf28b4cce42fce888700" id="r_a21b1933ea35cbf28b4cce42fce888700"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21b1933ea35cbf28b4cce42fce888700">CheckPathFileModified</a> (std::string_view path_name, const <a class="el" href="structdl_1_1_file_1_1_search_rule.html">SearchRule</a> &amp;rule, std::string_view cache, bool update)</td></tr>
+<tr class="memdesc:a21b1933ea35cbf28b4cce42fce888700"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断路径内的文件是否有修改（包括增加、删除文件）  <br /></td></tr>
+<tr class="separator:a21b1933ea35cbf28b4cce42fce888700"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7cb490aa80c8fc8070c104916548bb81" id="r_a7cb490aa80c8fc8070c104916548bb81"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7cb490aa80c8fc8070c104916548bb81">PathCurrent</a> ()</td></tr>
 <tr class="memdesc:a7cb490aa80c8fc8070c104916548bb81"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回资源路径  <br /></td></tr>
 <tr class="separator:a7cb490aa80c8fc8070c104916548bb81"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -180,9 +189,10 @@ $(function(){ initResizable(false); });
 <tr class="memdesc:ac3db9ec3eb4786fe8d34521a9e88dcfe"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回临时路径 rw  <br /></td></tr>
 <tr class="separator:ac3db9ec3eb4786fe8d34521a9e88dcfe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad71bbfbb1c1a90047440abf028aa5ba7" id="r_ad71bbfbb1c1a90047440abf028aa5ba7"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad71bbfbb1c1a90047440abf028aa5ba7">PathStorage</a> ()</td></tr>
-<tr class="memdesc:ad71bbfbb1c1a90047440abf028aa5ba7"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回存储路径 rw（安卓只读）  <br /></td></tr>
+<tr class="memdesc:ad71bbfbb1c1a90047440abf028aa5ba7"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回存储路径 rw  <br /></td></tr>
 <tr class="separator:ad71bbfbb1c1a90047440abf028aa5ba7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a36bbd794f2614ed394d18e91fa1e3784" id="r_a36bbd794f2614ed394d18e91fa1e3784"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36bbd794f2614ed394d18e91fa1e3784">PathStorageRoot</a> ()</td></tr>
+<tr class="memdesc:a36bbd794f2614ed394d18e91fa1e3784"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回存储路径根位置 rw  <br /></td></tr>
 <tr class="separator:a36bbd794f2614ed394d18e91fa1e3784"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7ebe295f85a0e5a50db3b6a905ff01b7" id="r_a7ebe295f85a0e5a50db3b6a905ff01b7"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ebe295f85a0e5a50db3b6a905ff01b7">PathPrivate</a> ()</td></tr>
 <tr class="memdesc:a7ebe295f85a0e5a50db3b6a905ff01b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回私有路径 rw  <br /></td></tr>
@@ -224,13 +234,13 @@ $(function(){ initResizable(false); });
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="dl__file_8h_source.html">dl_file.h</a> 第 <a class="el" href="dl__file_8h_source.html#l00208">208</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dl__file_8h_source.html">dl_file.h</a> 第 <a class="el" href="dl__file_8h_source.html#l00223">223</a> 行定义.</p>
 
 </div>
 </div>
 <h2 class="groupheader">函数说明</h2>
-<a id="a8fb08dbb9ad1a4eb9ee013d99397a5c1" name="a8fb08dbb9ad1a4eb9ee013d99397a5c1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8fb08dbb9ad1a4eb9ee013d99397a5c1">&#9670;&#160;</a></span>CheckPathFileModified()</h2>
+<a id="a21b1933ea35cbf28b4cce42fce888700" name="a21b1933ea35cbf28b4cce42fce888700"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21b1933ea35cbf28b4cce42fce888700">&#9670;&#160;</a></span>CheckPathFileModified()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -243,7 +253,7 @@ $(function(){ initResizable(false); });
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>regex</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="structdl_1_1_file_1_1_search_rule.html">SearchRule</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rule</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -262,7 +272,7 @@ $(function(){ initResizable(false); });
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">path_name</td><td>路径名称 </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">regex</td><td>类型匹配 </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">rule</td><td>匹配规则 </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">cache</td><td>用于生成和保存的文件信息的文件 </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">update</td><td>cache文件如果存在且不匹配，是否更新cache</td></tr>
   </table>
@@ -818,7 +828,7 @@ $(function(){ initResizable(false); });
 <dl class="section note"><dt>注解</dt><dd>排除特定文件写法：^(?!a.png$|b.jpg$).*.(png|jpg)$ </dd></dl>
 <dl class="retval"><dt>返回值</dt><dd>
   <table class="retval">
-    <tr><td class="paramname">返回绝对路径</td><td></td></tr>
+    <tr><td class="paramname">返回相对路径</td><td></td></tr>
   </table>
   </dd>
 </dl>
@@ -855,8 +865,56 @@ $(function(){ initResizable(false); });
 
 </div>
 </div>
+<a id="af7e3a8109f74c2c3bb04fbb6394c94bc" name="af7e3a8109f74c2c3bb04fbb6394c94bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7e3a8109f74c2c3bb04fbb6394c94bc">&#9670;&#160;</a></span>GetPathFileAll() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dl::File::GetPathFileAll </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; std::string &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>ret</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structdl_1_1_file_1_1_search_rule.html">SearchRule</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rule</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>recursion</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>获取文件夹所有文件 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">path</td><td>路径 </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">ret</td><td>返回的文件名 </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">rule</td><td>匹配规则 </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">recursion</td><td>递归文件夹 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>返回值</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">返回相对路径</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a3ee7cd52109759691467c4056ce675f2" name="a3ee7cd52109759691467c4056ce675f2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3ee7cd52109759691467c4056ce675f2">&#9670;&#160;</a></span>GetPathFileAll()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ee7cd52109759691467c4056ce675f2">&#9670;&#160;</a></span>GetPathFileAll() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -896,7 +954,7 @@ $(function(){ initResizable(false); });
 </dl>
 <dl class="retval"><dt>返回值</dt><dd>
   <table class="retval">
-    <tr><td class="paramname">返回绝对路径</td><td></td></tr>
+    <tr><td class="paramname">返回相对路径</td><td></td></tr>
   </table>
   </dd>
 </dl>
@@ -930,7 +988,13 @@ $(function(){ initResizable(false); });
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>注解</dt><dd>效率较低，可以使用String移除头部字符串 </dd></dl>
+<dl class="retval"><dt>返回值</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">返回值带有./</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>效率较低，可以使用String::ErasePath移除头部字符串 </dd></dl>
 
 </div>
 </div>
@@ -1044,7 +1108,7 @@ $(function(){ initResizable(false); });
 </div><div class="memdoc">
 
 <p>返回资源路径 </p>
-<dl class="section note"><dt>注解</dt><dd>windows rw exe linux rw android r 空（assets通过特殊方式读取，没有路径） </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>windows rw exe linux rw android rw PathStorage + "assets/" </dd></dl>
 
 </div>
 </div>
@@ -1064,7 +1128,7 @@ $(function(){ initResizable(false); });
 </div><div class="memdoc">
 
 <p>返回私有路径 rw </p>
-<dl class="section note"><dt>注解</dt><dd>windows AppData/LocalLow/ linux android /data/data/org.dl.test/files/ 安卓容量有限 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>windows AppData/LocalLow/dl_test linux android /data/user/0/com.dl.dl_test/files 安卓容量有限 </dd></dl>
 
 </div>
 </div>
@@ -1103,8 +1167,8 @@ $(function(){ initResizable(false); });
       </table>
 </div><div class="memdoc">
 
-<p>返回存储路径 rw（安卓只读） </p>
-<dl class="section note"><dt>注解</dt><dd>windows AppData/Local/ linux android /storage/emulated/0/Android/data/org.dl.test/files </dd></dl>
+<p>返回存储路径 rw </p>
+<dl class="section note"><dt>注解</dt><dd>windows AppData/Local/dl_test/ linux android /storage/emulated/0/Android/data/com.dl.dl_test/files </dd></dl>
 
 </div>
 </div>
@@ -1122,6 +1186,9 @@ $(function(){ initResizable(false); });
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>返回存储路径根位置 rw </p>
+<dl class="section note"><dt>注解</dt><dd>windows AppData/Local/ linux android 与PathPublic等价 </dd></dl>
 
 </div>
 </div>
