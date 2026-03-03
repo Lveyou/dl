@@ -350,6 +350,15 @@ namespace dl::Infoware
 		log_msg0(String::FillEndl(ret, '|'));
 	}
 
+
+	std::string GetCpuId()
+	{
+		const auto quantities = iware::cpu::quantities();
+		return iware::cpu::model_name() +
+			std::to_string(quantities.physical) +
+			std::to_string(quantities.logical) +
+			architecture_name(iware::cpu::architecture());
+	}
 }
 #else
 namespace dl::Infoware
@@ -359,5 +368,11 @@ namespace dl::Infoware
     void DumpPci() { log_warn0("本平台暂未支持！");}
     void DumpSystem() { log_warn0("本平台暂未支持！");}
     void DumpSimple() { log_warn0("本平台暂未支持！");}
+
+
+	std::string GetCpuId()
+	{
+		return "cpu id";
+	}
 }
 #endif

@@ -196,6 +196,9 @@ public:
 	//! 返回引擎运行状态
 	SystemStep GetStep() { return _step; }
 
+	//! 硬件码（md5）
+	std::string GetHardwareId();
+
 	//! 内部调用
 	void _add_drop_file(std::string_view str)
 	{

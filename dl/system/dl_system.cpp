@@ -3,7 +3,10 @@
 #ifndef DL_DISABLE_RENDER
 #if DL_PLATFORM == DL_PLATFORM_WIN32
 #include <Windows.h>
+#include <iptypes.h>
+#include <iphlpapi.h>
 #pragma comment(lib, "Winmm.lib")
+#pragma comment(lib, "IPHLPAPI.lib")
 #endif
 
 #if DL_PLATFORM != DL_PLATFORM_ANDROID
@@ -36,6 +39,8 @@
 #include "system/dl_audio.h"
 #include "ui/dl_ui_scene.h"
 #include "script/dl_lua.h"
+#include "memory/dl_crypto.h"
+#include "system/dl_infoware.h"
 
 namespace dl
 {
@@ -484,6 +489,69 @@ void System::SetFullScreen(FullScreenMode mode, const Size& size /*= {}*/)
 void System::SetWindowSize(const Size& size)
 {
 	SetFullScreen(_fullScreenMode, size);
+}
+
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+bool GetMacByGetAdaptersInfo(std::string& macOUT)
+{
+	bool ret = false;
+
+	ULONG ulOutBufLen = sizeof(IP_ADAPTER_INFO);
+	PIP_ADAPTER_INFO pAdapterInfo = (IP_ADAPTER_INFO*)malloc(sizeof(IP_ADAPTER_INFO));
+	if (pAdapterInfo == NULL)
+		return false;
+
+	if (GetAdaptersInfo(pAdapterInfo, &ulOutBufLen) == ERROR_BUFFER_OVERFLOW)
+	{
+		free(pAdapterInfo);
+		pAdapterInfo = (IP_ADAPTER_INFO*)malloc(ulOutBufLen);
+		if (pAdapterInfo == NULL)
+			return false;
+	}
+
+	if (GetAdaptersInfo(pAdapterInfo, &ulOutBufLen) == NO_ERROR)
+	{
+		for (PIP_ADAPTER_INFO pAdapter = pAdapterInfo; pAdapter != NULL; pAdapter = pAdapter->Next)
+		{
+			// 确保是以太网
+			if (pAdapter->Type != MIB_IF_TYPE_ETHERNET)
+				continue;
+			// 确保MAC地址的长度为 00-00-00-00-00-00
+			if (pAdapter->AddressLength != 6)
+				continue;
+			char acMAC[32];
+			sprintf(acMAC, "%02X-%02X-%02X-%02X-%02X-%02X",
+				int(pAdapter->Address[0]),
+				int(pAdapter->Address[1]),
+				int(pAdapter->Address[2]),
+				int(pAdapter->Address[3]),
+				int(pAdapter->Address[4]),
+				int(pAdapter->Address[5]));
+			macOUT = acMAC;
+			ret = true;
+			break;
+		}
+	}
+
+	free(pAdapterInfo);
+	return ret;
+}
+#endif
+
+std::string System::GetHardwareId()
+{
+	std::string str;
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+	str += Infoware::GetCpuId();
+	std::string str_mac;
+	GetMacByGetAdaptersInfo(str_mac);
+	str += str_mac;
+	return to_string_hex(Crypto::HashMd5(CreateBufferView(str)));
+#else
+	str = "dl engine";
+#endif
+	return to_string_hex(Crypto::HashMd5(CreateBufferView(str)));
+
 }
 
 void System::_init_glfw()

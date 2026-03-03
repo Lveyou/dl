@@ -170,6 +170,15 @@ std::string to_string_check(BufferView buf, bool tips = true);
 std::string to_string_hex(BufferView buf, bool add_tag = false);
 
 /**
+* @brief buf转为16进制字符串
+*/
+template<size_t N>
+std::string to_string_hex(std::array<std::byte, N> buf, bool add_tag = false)
+{
+	return to_string_hex(std::span<std::byte>(buf), add_tag);
+}
+
+/**
 * @brief buf转为字符串，若不为utf8则转为16进制
 */
 std::string to_string_auto(BufferView buf, bool add_tag = false);

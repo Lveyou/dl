@@ -49,6 +49,9 @@ concept IsTrivial = std::is_trivial<T>::value;
 template<typename T>
 concept IsPod = std::is_pod<T>::value;
 
+template<typename T>
+concept IsNotPod = !std::is_pod<T>::value;
+
 //! 平凡可复制 唯一可以使用std::memcpy和fstream::write/read的类型
 template<typename T>
 concept IsCopyable = std::is_trivially_copyable<T>::value;
@@ -69,6 +72,7 @@ concept IsPointer = std::is_pointer<T>::value;
 #define IsStandardLayout typename
 #define IsTrivial typename
 #define IsPod typename
+#define IsNotPod typename
 #define IsCopyable typename
 #define IsBase typename
 #define IsPointer typename

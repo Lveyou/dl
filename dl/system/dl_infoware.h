@@ -31,4 +31,7 @@ namespace dl::Infoware
 	}
 
 	void DumpSimple();
+
+	//! 返回cpu特征码
+	std::string GetCpuId();
 }

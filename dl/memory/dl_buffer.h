@@ -16,11 +16,15 @@
 #include <string>
 #include <span>
 #include <cstring>
+#include "base/dl_concept.h"
 
 namespace dl
 {
 using Buffer = std::vector<std::byte>;
 using BufferView = std::span<std::byte>; // 一般视作不可修改
+
+// Buffer -> BufferView      隐式转换，要求buf不是右值
+// BufferView -> Buffer      使用 CreateBuffer{ buf_view }
 
 //! 创建buffer视图
 inline BufferView CreateBufferView(std::string_view str)
@@ -41,14 +45,20 @@ inline BufferView CreateBufferView(BufferView buf, size_t i)
 	return { buf.data(), i };
 }
 template<typename T, size_t N>
-inline BufferView CreateBufferView(const std::array<T, N>& v)
+BufferView CreateBufferView(const std::array<T, N>& v)
 {
 	return { (std::byte*)v.data(), v.size() };
 }
 template<typename T>
-inline BufferView CreateBufferView(const std::vector<T>& v)
+BufferView CreateBufferView(const std::vector<T>& v)
 {
 	return { (std::byte*)v.data(), v.size() };
+}
+
+template<IsPod T>
+BufferView CreateBufferView(const T& a)
+{
+	return { (std::byte*)&a, (std::byte*)(&a + 1) };
 }
 
 //! 追加数据
@@ -60,10 +70,12 @@ inline void BufferAppend(Buffer& buf, BufferView buf_app)
 	memcpy(buf.data() + size_old, buf_app.data(), size_app);
 }
 
+
 inline Buffer CreateBuffer(BufferView buf)
 {
 	return { buf.data(), buf.data() + buf.size() };
 }
+
 
 //! 弱引用（设计为可修改，毕竟直接引用指针）
 //struct BufferRef
