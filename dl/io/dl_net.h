@@ -82,7 +82,7 @@ class ClientImp;
 class Client
 {
 public:
-	bool Connent();
+	bool Connent(std::string_view ip, uint16_t port);
 	void Send(BufferView buf);
 
 	Client();
@@ -102,8 +102,11 @@ class ServerImp;
 class Server
 {
 public:
-	bool Accept();
+	bool Accept(uint16_t port);
 	void Run();
+
+	std::string GetIp();
+	uint16_t GetPort();
 
 	Server();
 	~Server();
