@@ -51,12 +51,15 @@ class ServerConnect
 public:
 	ServerConnect(ServerImp* parent, asio::io_context& context) :
 		_parent{ parent },
-		_socket{ context }
+		_socket{ context },
+		_bDelete{ false },
+		_eventCount{ 0 }
 	{
 		_buf.resize(DEFAULT_BUFFER_SIZE);
 	}
 	void Start()
 	{
+		//_socketId = _socket.native_handle();
 		_read_head();
 		_write_head();
 	}
@@ -67,11 +70,10 @@ public:
 	Buffer _buf; 
 	TcpMessageList _msgListSend;
 	TcpMessage _msgSend;
+	bool _bDelete;			// 删除标记（设置后等待事件全部完成）
+	unsigned _eventCount;	// 事件计数器（删除标记，且计数为0，则可以删除自己）
 
-	~ServerConnect()
-	{
-		_socket.close();
-	}
+	~ServerConnect();
 private:
 	void _read_head();
 	void _read_tail(uint32_t size);
@@ -91,6 +93,7 @@ public:
 	// 待处理数据（按用户）TODO
 	std::unordered_map<int, TcpMessage> _allMsgUser;
 	std::mutex _mutexMsg;
+	ServerConnect* _scFree; // 空闲连接
 
 	ServerImp() :
 		_acceptor{ _ioContext }
@@ -99,6 +102,7 @@ public:
 	}
 	~ServerImp()
 	{
+		delete _scFree;
 		for (auto& iter : _allConnect)
 		{
 			delete iter.second;
@@ -110,11 +114,11 @@ public:
 		try
 		{
 			// 创建一个待连接
-			ServerConnect* sc = new ServerConnect(this, _ioContext);
+			_scFree = new ServerConnect(this, _ioContext);
 
 			// 异步accept
-			_acceptor.async_accept(sc->_socket,
-				std::bind(&ServerImp::_accept_handler, this, sc, std::placeholders::_1));
+			_acceptor.async_accept(_scFree->_socket,
+				std::bind(&ServerImp::_accept_handler, this, _scFree, std::placeholders::_1));
 
 			return true;
 		}
@@ -151,9 +155,19 @@ public:
 
 	void _handle_error(asio::error_code ec, const asio::ip::tcp::socket& socket)
 	{
-		std::string str = fmt::format("与tcp客户端[{}:{}]：",
-			socket.remote_endpoint().address().to_string(),
-			socket.remote_endpoint().port());
+		std::string str;
+		
+		try
+		{
+			str = fmt::format("与tcp客户端[{}:{}]：",
+				socket.remote_endpoint().address().to_string(),
+				socket.remote_endpoint().port());
+		}
+		catch (...)
+		{
+			str = "与tcp客户端：";
+		}
+		
 
 		
 		if (ec == asio::error::eof)
@@ -178,8 +192,14 @@ public:
 		log_msg("tcp移除客户端连接：{}:{}",
 			sc->_socket.remote_endpoint().address().to_string(),
 			sc->_socket.remote_endpoint().port());
-		_allConnect.erase(sc->_socket.native_handle());
-		//delete sc;
+
+		sc->_bDelete = true;
+
+		int socket_id = sc->_socket.native_handle();
+		_allConnect.erase(socket_id);
+
+		sc->_socket.shutdown(asio::socket_base::shutdown_both);
+		sc->_socket.close();
 	}
 };
 
@@ -286,7 +306,16 @@ std::vector<std::string> Network::GetIpAddressLocal(bool ipv4 /*= true*/)
 	asio::io_service io_service;
 	asio::ip::tcp::resolver resolver(io_service);
 	asio::ip::tcp::resolver::query query(asio::ip::host_name(), "");
-	asio::ip::tcp::resolver::iterator endpoint_iterator = resolver.resolve(query);
+	asio::ip::tcp::resolver::iterator endpoint_iterator;
+	try
+	{
+		// 无网卡时，异常
+		endpoint_iterator = resolver.resolve(query);
+	}
+	catch (...)
+	{
+		return {};
+	}
 	asio::ip::tcp::resolver::iterator end;
 
 	for (; endpoint_iterator != end; ++endpoint_iterator)
@@ -705,14 +734,42 @@ void ServerConnect::Send(uint32_t msg_id, BufferView buf)
 	_msgListSend.Add(msg);
 }
 
+ServerConnect::~ServerConnect()
+{
+	/*while (true)
+	{
+		if(_bReadEnd && _bWriteEnd)
+			break;
+		g_time->Sleep();
+	}
+	_socket.shutdown(asio::socket_base::shutdown_both);
+	_socket.close();*/
+
+	/*asio::post(_parent->_ioContext, [&]() {
+		if (_socket.is_open())
+		{
+			
+			_socket.close();
+		}
+		});*/
+}
+
 //--------------------------------------后置实现
 
 void ServerConnect::_read_head()
 {
+	++_eventCount;
 	// 读头
 	asio::async_read(_socket, asio::buffer(&_head, sizeof(MsgHead)),
 		[&](asio::error_code ec, size_t size)
 		{
+			--_eventCount;
+			if (_bDelete)
+			{
+				if (_eventCount == 0)
+					delete this;
+				return;
+			}
 			if (ec)
 			{
 				_parent->_handle_error(ec, _socket);
@@ -737,10 +794,18 @@ void ServerConnect::_read_head()
 
 void ServerConnect::_read_tail(uint32_t size)
 {
+	++_eventCount;
 	_buf.resize(size);
 	asio::async_read(_socket, asio::buffer(_buf.data(), size),
 		[&, size](asio::error_code ec, size_t s)
 		{
+			--_eventCount;
+			if (_bDelete)
+			{
+				if (_eventCount == 0)
+					delete this;
+				return;
+			}
 			if (ec)
 			{
 				_parent->_handle_error(ec, _socket);
@@ -768,6 +833,7 @@ void ServerConnect::_read_tail(uint32_t size)
 
 void ServerConnect::_write_head()
 {
+	++_eventCount;
 	bool send = false;
 	if (_msgListSend.PopFront(_msgSend))
 		send = true;
@@ -775,6 +841,13 @@ void ServerConnect::_write_head()
 	asio::async_write(_socket, asio::buffer(&_msgSend._head, send ? sizeof(MsgHead) : 0),
 		[&](asio::error_code ec, size_t size)
 		{
+			--_eventCount;
+			if (_bDelete)
+			{
+				if (_eventCount == 0)
+					delete this;
+				return;
+			}
 			if (ec)
 			{
 				_parent->_handle_error(ec, _socket);
@@ -794,9 +867,17 @@ void ServerConnect::_write_head()
 
 void ServerConnect::_write_tail(uint32_t size)
 {
+	++_eventCount;
 	asio::async_write(_socket, asio::buffer(_msgSend._buf.data(), size),
 		[&, size](asio::error_code ec, size_t s)
 		{
+			--_eventCount;
+			if (_bDelete)
+			{
+				if (_eventCount == 0)
+					delete this;
+				return;
+			}
 			if (ec)
 			{
 				_parent->_handle_error(ec, _socket);
