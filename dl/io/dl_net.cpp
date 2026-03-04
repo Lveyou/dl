@@ -2,6 +2,8 @@
 
 #include <asio.hpp>
 
+#include "system/dl_time.h"
+
 namespace dl
 {
 Network* g_net;
@@ -19,61 +21,76 @@ public:
 	ClientImp() :
 		_socket{ _ioContext }
 	{}
+
+	void _handle_error(asio::error_code ec)
+	{
+		std::string str = fmt::format("与tcp服务端[{}:{}]：",
+			_socket.remote_endpoint().address().to_string(),
+			_socket.remote_endpoint().port());
+
+		if (ec == asio::error::eof)
+		{
+			str += "正常断开";
+			log_msg0(str);
+		}
+		else if (ec == asio::error::connection_reset)
+		{
+			str += "连接被重置";
+			log_warn0(str);
+		}
+		else if (ec != asio::error::operation_aborted)
+		{
+			str += CodeCvt::MultiByteToUtf8(ec.message());
+			log_err0(str);
+		}
+	}
 };
 // tcp一个连接
 class ServerConnect
 {
 public:
-	ServerConnect(asio::io_context& context) :
+	ServerConnect(ServerImp* parent, asio::io_context& context) :
+		_parent{ parent },
 		_socket{ context }
 	{
 		_buf.resize(DEFAULT_BUFFER_SIZE);
-		_read_head();
 	}
-	void Start() {}
+	void Start()
+	{
+		_read_head();
+		_write_head();
+	}
+	void Send(uint32_t msg_id, BufferView buf);
+	ServerImp* _parent;
 	asio::ip::tcp::socket _socket;
 	MsgHead _head;
-	Buffer _buf;
+	Buffer _buf; 
+	TcpMessageList _msgListSend;
+	TcpMessage _msgSend;
+
+	~ServerConnect()
+	{
+		_socket.close();
+	}
 private:
-	void _read_head()
-	{
-		// 读头
-		asio::async_read(_socket, asio::buffer(&_head, sizeof(MsgHead)),
-			[&](asio::error_code ec, size_t size)
-			{
-				if (size == 0)
-				{
-					_read_head();
-					return;
-				}
-				if (_head._magic != NETWORK_MESSAGE_TAG)
-				{
-					log_warn("不合法的包：{}", _head._magic);
-					return;
-				}
-				log_msg("包大小：{}", _head._size);
-				_read_tail(_head._size);
-			});
-	}
-	void _read_tail(uint32_t size)
-	{
-		_buf.resize(size);
-		asio::async_read(_socket, asio::buffer(_buf.data(), size),
-			[&](asio::error_code ec, size_t s)
-			{
-				assert(s == size);
-				log_msg("{}", to_string(_buf));
-				_read_head();
-			});
-	}
+	void _read_head();
+	void _read_tail(uint32_t size);
+	void _write_head();
+	void _write_tail(uint32_t size);
 };
+
 // tcp服务器
 class ServerImp
 {
 public:
 	asio::io_context _ioContext;
 	asio::ip::tcp::acceptor _acceptor;
-	std::list<ServerConnect*> _allConnect;
+	std::unordered_map<int, ServerConnect*> _allConnect;
+	// 待处理数据（按顺序）
+	std::list<TcpMessageServer> _allMsg;
+	// 待处理数据（按用户）TODO
+	std::unordered_map<int, TcpMessage> _allMsgUser;
+	std::mutex _mutexMsg;
 
 	ServerImp() :
 		_acceptor{ _ioContext }
@@ -84,7 +101,7 @@ public:
 	{
 		for (auto& iter : _allConnect)
 		{
-			delete iter;
+			delete iter.second;
 		}
 	}
 
@@ -93,12 +110,12 @@ public:
 		try
 		{
 			// 创建一个待连接
-			ServerConnect* sc = new ServerConnect(_ioContext);
-			_allConnect.push_back(sc);
+			ServerConnect* sc = new ServerConnect(this, _ioContext);
 
 			// 异步accept
 			_acceptor.async_accept(sc->_socket,
 				std::bind(&ServerImp::_accept_handler, this, sc, std::placeholders::_1));
+
 			return true;
 		}
 		catch (std::exception& e)
@@ -110,12 +127,59 @@ public:
 
 	void _accept_handler(ServerConnect* sc, std::error_code ec)
 	{
-		if (!ec)
+		if (ec)
 		{
-			sc->Start();
+			_handle_error(ec, sc->_socket);
+			delete sc;
 		}
+		else
+		{
+			// todo id复用问题
+			int socket_id = sc->_socket.native_handle();
+			assert(_allConnect.find(socket_id) == _allConnect.end());
+			_allConnect[socket_id] = sc;
 
+			sc->Start();
+			log_msg("tcp服务器接收到连接：{}:{}",
+				sc->_socket.remote_endpoint().address().to_string(),
+				sc->_socket.remote_endpoint().port());
+		}
 		_accept();
+	}
+
+
+
+	void _handle_error(asio::error_code ec, const asio::ip::tcp::socket& socket)
+	{
+		std::string str = fmt::format("与tcp客户端[{}:{}]：",
+			socket.remote_endpoint().address().to_string(),
+			socket.remote_endpoint().port());
+
+		
+		if (ec == asio::error::eof)
+		{
+			str += "正常断开";
+			log_msg0(str);
+		}
+		else if (ec == asio::error::connection_reset)
+		{
+			str += "连接被重置";
+			log_warn0(str);
+		}
+		else if (ec != asio::error::operation_aborted)
+		{
+			str += CodeCvt::MultiByteToUtf8(ec.message());
+			log_err0(str);
+		}
+	}
+
+	void _remove_connect(ServerConnect* sc)
+	{
+		log_msg("tcp移除客户端连接：{}:{}",
+			sc->_socket.remote_endpoint().address().to_string(),
+			sc->_socket.remote_endpoint().port());
+		_allConnect.erase(sc->_socket.native_handle());
+		//delete sc;
 	}
 };
 
@@ -249,8 +313,11 @@ bool Client::Connent(std::string_view ip, uint16_t port)
 
 		asio::connect(_imp->_socket, vec_ed);
 
-		_t = g_thread->Create();
-		_t->Start(_thread_run, this);
+		_tSend = g_thread->Create();
+		_tSend->Start(_thread_send, this);
+
+		_tRecv = g_thread->Create();
+		_tRecv->Start(_thread_recv, this);
 
 		return true;
 	}
@@ -261,13 +328,17 @@ bool Client::Connent(std::string_view ip, uint16_t port)
 	return false;
 }
 
-void Client::Send(BufferView buf)
+void Client::Send(uint32_t msg_id, BufferView buf)
 {
-	_bufList.Add(CreateBuffer(buf));
+	TcpMessage msg;
+	msg._head._id = msg_id;
+	msg._buf = CreateBuffer(buf);
+	_bufListSend.Add(msg);
 }
 
 Client::Client() :
-	_t{ nullptr },
+	_tSend{ nullptr },
+	_tRecv{ nullptr },
 	_bEnd{ false }
 {
 	_imp = new ClientImp;
@@ -276,37 +347,115 @@ Client::Client() :
 Client::~Client()
 {
 	_bEnd = true;
+
+	// 关闭发送（发送FIN包）
+	{
+		asio::error_code ec;
+		_imp->_socket.shutdown(asio::socket_base::shutdown_send, ec);
+		if (ec)
+			log_err0(ec);
+		// 等待发送线程结束
+		while (!_tSend->IsFinish())
+		{
+			g_time->Sleep();
+		}
+	}
+	// 关闭接收
+	{
+		// 等待接收线程结束（服务器返回eof）
+		while (!_tRecv->IsFinish())
+		{
+			g_time->Sleep();
+		}
+	}
+	
+	_imp->_socket.close();
+
 	delete _imp;
-	delete _t;
+	delete _tSend;
+	delete _tRecv;
 }
 
-void Client::_thread_run(void* p)
+void Client::_thread_send(void* p)
 {
 	// 子线程
 	Client* c = (Client*)p;
 	
 	while (!c->_bEnd)
 	{
-		Buffer* buf = c->_bufList.Beg();
-		if(!buf)
+		TcpMessage msg;
+		if (!c->_bufListSend.PopFront(msg))
+		{
+			g_time->Sleep();
 			continue;
+		}
 		
 		//
-		std::error_code ec;
+		std::error_code ec; 
+		size_t size;
 
-		MsgHead head;
-		head._magic = NETWORK_MESSAGE_TAG;
-		head._size = (uint32_t)buf->size();
-		head._check = 0;
-		head._compress = 0;
+		msg._head._size = (uint32_t)msg._buf.size();
+		msg._head._check = 0;
+		msg._head._compress = 0;
+		msg._head._magic = NETWORK_MESSAGE_TAG;
 
-		asio::write(c->_imp->_socket, asio::buffer(&head, sizeof(MsgHead)));
-		size_t size = asio::write(c->_imp->_socket, asio::buffer(*buf));
-		assert(size == buf->size());
+		try
+		{
+			asio::write(c->_imp->_socket, asio::buffer(&msg._head, sizeof(MsgHead)));
+			size = asio::write(c->_imp->_socket, asio::buffer(msg._buf));
+		}
+		catch (std::system_error& e)
+		{
+			c->_imp->_handle_error(e.code());
+			return;
+		}
+		assert(size == msg._buf.size());
 
-		c->_bufList.End();
+#ifdef DL_NETWORK_DEBUG_INFO
+		log_msg("tcp客户端上行{}:{}：\n{} {}",
+			c->_imp->_socket.remote_endpoint().address().to_string(),
+			c->_imp->_socket.remote_endpoint().port(),
+			msg._head._id, to_string_auto(msg._buf));
+#endif
 	}
 }
+
+void Client::_thread_recv(void* p)
+{
+	// 子线程
+	Client* c = (Client*)p;
+
+	while (!c->_bEnd)
+	{
+		std::error_code ec;
+		TcpMessage msg;
+		size_t size = 0;
+		try
+		{
+			c->_imp->_socket.read_some(asio::buffer(&msg._head, sizeof(MsgHead)));
+
+			//
+			msg._buf.resize(msg._head._size);
+
+			size = c->_imp->_socket.read_some(asio::buffer(msg._buf));
+		}
+		catch (std::system_error& e)
+		{
+			c->_imp->_handle_error(e.code());
+			return;
+		}
+		assert(size == msg._buf.size());
+
+#ifdef DL_NETWORK_DEBUG_INFO
+		log_msg("tcp客户端下行{}:{}：\n{} {}", 
+			c->_imp->_socket.remote_endpoint().address().to_string(), 
+			c->_imp->_socket.remote_endpoint().port(),
+			msg._head._id, to_string_auto(msg._buf));
+#endif
+		c->_bufListRecv.Add(msg);
+	}
+}
+
 //--------------------------------------Tcp Server
 bool Server::Accept(uint16_t port)
 {
@@ -330,6 +479,19 @@ void Server::Run()
 	_t->Start(_thread_run, this);
 }
 
+void Server::Send(int sokect_id, uint32_t msg_id, BufferView buf)
+{
+	auto iter = _imp->_allConnect.find(sokect_id);
+	if (iter == _imp->_allConnect.end())
+	{
+		log_warn("tcp服务端Send目标无效：{}", sokect_id);
+		return;
+	}
+	ServerConnect* sc = iter->second;
+
+	sc->Send(msg_id, buf);
+}
+
 std::string Server::GetIp()
 {
 	return _imp->_acceptor.local_endpoint().address().to_string();
@@ -338,6 +500,19 @@ std::string Server::GetIp()
 uint16_t Server::GetPort()
 {
 	return _imp->_acceptor.local_endpoint().port();
+}
+
+dl::TcpMessageServer* Server::GetPopMsg()
+{
+	std::lock_guard guard{ _imp->_mutexMsg };
+	if (_imp->_allMsg.empty())
+		return nullptr;
+	return &*_imp->_allMsg.begin();
+}
+
+void Server::PopMsg()
+{
+	_imp->_allMsg.pop_front();
 }
 
 Server::Server() :
@@ -417,28 +592,29 @@ void ClientUdp::_thread_send(void* p)
 
 	while (!c->_bEnd)
 	{
-		Buffer* buf = c->_bufListSend.Beg();
-		if(!buf)
+		Buffer buf;
+		if (!c->_bufListSend.PopFront(buf))
+		{
+			g_time->Sleep();
 			continue;
+		}
 		//
 		std::error_code ec;
 		size_t size;
 		try
 		{
-			size = c->_imp->_socket.send_to(asio::buffer(*buf), c->_imp->_endpoint);
+			size = c->_imp->_socket.send_to(asio::buffer(buf), c->_imp->_endpoint);
 		}
 		catch (std::system_error& e)
 		{
 			log_err0(e);
 		}
-		assert(size == buf->size());
+		assert(size == buf.size());
 
 #ifdef DL_NETWORK_DEBUG_INFO
 		log_msg("ClientUdp Send >> [{}:{}]：\n{}", c->_imp->_endpoint.address().to_string(), c->_imp->_endpoint.port(),
-			to_string_auto(*buf));
+			to_string_auto(buf));
 #endif
-
-		c->_bufListSend.End();
 	}
 }
 
@@ -510,6 +686,129 @@ void ServerUdp::_thread_run(void* p)
 	//-----------------------子线程----------------------------
 	ServerUdp* s = (ServerUdp*)p;
 	s->_imp->_ioContext.run();
+}
+
+
+void ServerConnect::Send(uint32_t msg_id, BufferView buf)
+{
+	TcpMessage msg;
+
+	msg._head._id = msg_id;
+	msg._head._size = buf.size();
+	msg._head._check = 0;
+	msg._head._compress = 0;
+	msg._head._magic = NETWORK_MESSAGE_TAG;
+	msg._head._pad = 0;
+
+	msg._buf = CreateBuffer(buf);
+
+	_msgListSend.Add(msg);
+}
+
+//--------------------------------------后置实现
+
+void ServerConnect::_read_head()
+{
+	// 读头
+	asio::async_read(_socket, asio::buffer(&_head, sizeof(MsgHead)),
+		[&](asio::error_code ec, size_t size)
+		{
+			if (ec)
+			{
+				_parent->_handle_error(ec, _socket);
+				_parent->_remove_connect(this);
+				return;
+			}
+			if (size == 0)
+			{
+				g_time->Sleep();
+				_read_head();
+				return;
+			}
+			if (_head._magic != NETWORK_MESSAGE_TAG)
+			{
+				log_warn("不合法的包：{}", _head._magic);
+				return;
+			}
+			log_msg("包大小：{}", _head._size);
+			_read_tail(_head._size);
+		});
+}
+
+void ServerConnect::_read_tail(uint32_t size)
+{
+	_buf.resize(size);
+	asio::async_read(_socket, asio::buffer(_buf.data(), size),
+		[&, size](asio::error_code ec, size_t s)
+		{
+			if (ec)
+			{
+				_parent->_handle_error(ec, _socket);
+				_parent->_remove_connect(this);
+				return;
+			}
+
+			assert(s == size);
+			log_msg("{}", to_string_auto(_buf));
+
+			TcpMessageServer msg;
+			msg._socketId = _socket.native_handle();
+			msg._head = _head;
+			msg._buf = _buf;
+			
+			_parent->_mutexMsg.lock();
+			_parent->_allMsg.push_back(msg);
+			_parent->_mutexMsg.unlock();
+
+
+			_read_head();
+		});
+}
+
+
+void ServerConnect::_write_head()
+{
+	bool send = false;
+	if (_msgListSend.PopFront(_msgSend))
+		send = true;
+	// 写头
+	asio::async_write(_socket, asio::buffer(&_msgSend._head, send ? sizeof(MsgHead) : 0),
+		[&](asio::error_code ec, size_t size)
+		{
+			if (ec)
+			{
+				_parent->_handle_error(ec, _socket);
+				_parent->_remove_connect(this);
+				return;
+			}
+			if (size == 0)
+			{
+				g_time->Sleep();
+				_write_head();
+				return;
+			}
+			log_msg("包大小：{}", _msgSend._head._size);
+			_write_tail(_msgSend._head._size);
+		});
+}
+
+void ServerConnect::_write_tail(uint32_t size)
+{
+	asio::async_write(_socket, asio::buffer(_msgSend._buf.data(), size),
+		[&, size](asio::error_code ec, size_t s)
+		{
+			if (ec)
+			{
+				_parent->_handle_error(ec, _socket);
+				_parent->_remove_connect(this);
+				return;
+			}
+
+			assert(s == size);
+			log_msg("{}", to_string_auto(_msgSend._buf));
+
+			_write_head();
+		});
 }
 
 }

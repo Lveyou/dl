@@ -14,6 +14,7 @@
 #include "io/dl_log.h"
 #include "base/dl_string.h"
 #include "system/dl_thread.h"
+#include "base/dl_list_mt.h"
 
 #ifndef NDEBUG
 #define DL_NETWORK_DEBUG_INFO
@@ -21,14 +22,16 @@
 
 namespace dl
 {
-	constexpr uint32_t NETWORK_MESSAGE_TAG = 0x1efe9722;
+	constexpr uint8_t NETWORK_MESSAGE_TAG = 0x1e;
 //! 网络消息头
 struct MsgHead
 {
-	uint32_t _magic;
-	uint32_t _size;
-	uint32_t _check;
-	bool _compress;
+	uint32_t _id;		//!< 协议号
+	uint32_t _size;		//!< 数据大小
+	uint32_t _check;	//!< 校验
+	uint8_t _compress;	//!< 压缩标记
+	uint8_t _magic;		//!< 魔法数字
+	uint8_t _pad;
 };
 //! upd消息
 struct UdpMessage
@@ -37,45 +40,23 @@ struct UdpMessage
 	uint16_t _port;
 	Buffer _buf;
 };
-//! 多线程队列
-template<typename T>
-struct ListMultiThread
+//! tcp消息
+struct TcpMessage
 {
-	std::mutex _mutex;// 队列锁
-	std::list<T> _list;// 先入先出队列
-	std::list<T> _listTemp;// 主线程缓冲
-
-	T* Beg()
-	{
-		_mutex.lock();
-		if (_list.empty())
-		{
-			_mutex.unlock();
-			return nullptr;
-		}
-		return &_list.front();
-	}
-	void End()
-	{
-		_list.pop_front();
-		_mutex.unlock();
-	}
-
-	// todo 左值引用
-	void Add(const T& buf)
-	{
-		if (_mutex.try_lock())
-		{
-			_list.splice(_list.begin(), _listTemp);
-			_list.push_back(buf);
-			_mutex.unlock();
-			return;
-		}
-		_listTemp.push_back(buf);
-	}
+	MsgHead _head;
+	Buffer _buf;
 };
+
+struct TcpMessageServer
+{
+	MsgHead _head;
+	Buffer _buf;
+	int _socketId;
+};
+
 using BufferList = ListMultiThread<Buffer>;
 using UdpMessageList = ListMultiThread<UdpMessage>;
+using TcpMessageList = ListMultiThread<TcpMessage>;
 
 class ClientImp;
 //! TCP客户端
@@ -83,19 +64,39 @@ class Client
 {
 public:
 	bool Connent(std::string_view ip, uint16_t port);
-	void Send(BufferView buf);
+	void Send(uint32_t msg_id, BufferView buf);
+	void Send(uint32_t msg_id, const Buffer& buf)
+	{
+		Send(msg_id, CreateBufferView(buf));
+	}
+	/*template<typename T>
+	void Send(const T& a)
+	{
+		Send(typeid(T).hash_code(), a.ToBuffer());
+	}*/
+
+	TcpMessage* GetPopMsg() 
+	{ 
+		if (_bufListRecv.PopFront(_msgTemp))
+			return &_msgTemp;
+		else
+			return nullptr;
+	}
 
 	Client();
 	~Client();
 private:
 	ClientImp* _imp;
-	Thread* _t;
+	Thread* _tSend;
+	Thread* _tRecv;
 	std::atomic_bool _bEnd;
-	BufferList _bufList;
+	TcpMessageList _bufListSend;
+	TcpMessageList _bufListRecv;
+	TcpMessage _msgTemp;
 
-	static void _thread_run(void*);// 主循环
+	static void _thread_send(void*);// 发送线程
+	static void _thread_recv(void*);// 接收线程
 };
-
 
 class ServerImp;
 //! TCP服务器
@@ -104,9 +105,13 @@ class Server
 public:
 	bool Accept(uint16_t port);
 	void Run();
+	void Send(int sokect_id, uint32_t msg_id, BufferView buf);
 
 	std::string GetIp();
 	uint16_t GetPort();
+
+	TcpMessageServer* GetPopMsg();
+	void PopMsg();
 
 	Server();
 	~Server();
@@ -128,8 +133,14 @@ public:
 	{
 		Send(CreateBufferView(str));
 	}
-	Buffer* GetPopMsg() { return _bufListRecv.Beg(); }
-	void PopMsg() { _bufListRecv.End(); }
+
+	Buffer* GetPopMsg()
+	{
+		if (_bufListRecv.PopFront(_bufTemp))
+			return &_bufTemp;
+		else
+			return nullptr;
+	}
 
 	ClientUdp();
 	~ClientUdp();
@@ -140,6 +151,7 @@ private:
 	Thread* _tRecv;
 	BufferList _bufListSend;
 	BufferList _bufListRecv;
+	Buffer _bufTemp;
 
 	static void _thread_send(void*);
 	static void _thread_recv(void*);
@@ -153,8 +165,13 @@ class ServerUdp
 public:
 	void Start(std::string_view ip, uint16_t port);
 
-	UdpMessage* GetPopMsg() { return _listMsg.Beg(); }
-	void PopMsg() { _listMsg.End(); }
+	UdpMessage* GetPopMsg() 
+	{ 
+		if (_listMsg.PopFront(_msgTemp))
+			return &_msgTemp;
+		else
+			return nullptr;
+	}
 
 	std::string GetIp();
 	uint16_t GetPort();
@@ -165,6 +182,7 @@ private:
 	ServerUdpImp* _imp;
 	Thread* _t; 
 	UdpMessageList _listMsg;
+	UdpMessage _msgTemp;
 
 	static void _thread_run(void*);
 };
