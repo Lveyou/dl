@@ -149,6 +149,8 @@ message("------------------wcwidth 字符宽度检测-----------")
 add_subdirectory ("third/wcwidth")
 message("------------------simde 向量化计算-----------")
 add_subdirectory ("third/simde")
+message("------------------magic_enum 枚举静态反射-----------")
+add_subdirectory ("third/magic_enum")
 
 message("------------------其余库以其他形式链接----------")
 message("------------------nlohmann-json json库---------")

@@ -67,6 +67,8 @@ include_directories(${CMAKE_SOURCE_DIR}/third/LuaBridge3/Source)
 include_directories(${CMAKE_SOURCE_DIR}/third/infoware/include)
 # simd
 include_directories(${CMAKE_SOURCE_DIR}/third/simde)
+# magic enmu
+include_directories(${CMAKE_SOURCE_DIR}/third/magic_enum/include)
 
 
 # dl资源文件夹

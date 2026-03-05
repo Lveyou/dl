@@ -16,6 +16,11 @@ std::string to_string(std::error_code code)
 		CodeCvt::MultiByteToUtf8(code.message()));
 }
 
+std::string to_string(std::exception& e)
+{
+	return CodeCvt::MultiByteToUtf8(e.what());
+}
+
 namespace String
 {
 std::string Sprintf(const char* format, ...)

@@ -147,6 +147,8 @@ std::string to_string_ex(const std::vector<T>& vec, std::string_view delimiter =
 //! 错误码信息
 std::string to_string(std::error_code code);
 
+//! 异常信息
+std::string to_string(std::exception& e);
 
 /**
 * @brief buf转为utf8字符串（不进行检查）
