@@ -269,6 +269,7 @@ public:
 
 	//------------------------Render--------------------------
 	gcSprite RenderSprite(std::string_view name, size_t index = 0);
+	gcSprite RenderSpriteDefault();
 	gcText RenderText();
 	gcAnimation RenderAnimation(std::string_view name, std::string_view state, unsigned dir = 0);
 

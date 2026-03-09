@@ -491,6 +491,14 @@ dl::gcSprite Factory::RenderSprite(std::string_view name, size_t index)
 	_vecSprite.push_back(ret);
 	return ret;
 }
+
+dl::gcSprite Factory::RenderSpriteDefault()
+{
+	gcSprite ret = CreateSpriteDefault();
+	_vecSprite.push_back(ret);
+	return ret;
+}
+
 dl::gcText Factory::RenderText()
 {
 	gcText ret = CreateTextDefault();

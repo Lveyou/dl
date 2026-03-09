@@ -369,29 +369,30 @@ Client::~Client()
 {
 	_bEnd = true;
 
-	// 关闭发送（发送FIN包）
+	if (_tRecv)
 	{
-		asio::error_code ec;
-		_imp->_socket.shutdown(asio::socket_base::shutdown_send, ec);
-		if (ec)
-			log_err0(ec);
-		// 等待发送线程结束
-		while (!_tSend->IsFinish())
+		// 关闭发送（发送FIN包）
 		{
-			g_time->Sleep();
+			asio::error_code ec;
+			_imp->_socket.shutdown(asio::socket_base::shutdown_send, ec);
+			if (ec)
+				log_err0(ec);
+			// 等待发送线程结束
+			while (!_tSend->IsFinish())
+			{
+				g_time->Sleep();
+			}
 		}
-	}
-	// 关闭接收
-	{
-		// 等待接收线程结束（服务器返回eof）
-		while (!_tRecv->IsFinish())
+		// 关闭接收
 		{
-			g_time->Sleep();
+			// 等待接收线程结束（服务器返回eof）
+			while (!_tRecv->IsFinish())
+			{
+				g_time->Sleep();
+			}
 		}
+		_imp->_socket.close();
 	}
-	
-	_imp->_socket.close();
-
 	delete _imp;
 	delete _tSend;
 	delete _tRecv;

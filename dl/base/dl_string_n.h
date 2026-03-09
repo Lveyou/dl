@@ -7,7 +7,7 @@
 * @author	lveyou
 * @date		26-03-09
 *
-* @note		含结束符，pod类型
+* @note		含结束符，pod类型，未初始化行为未定义
 */
 #pragma once
 
@@ -28,7 +28,8 @@ public:
 	}
 	const char* c_str() const
 	{
-		return _data.data();
+		_back = 0;
+		return _data;
 	}
 	/**
 	* @brief 填充值
@@ -50,7 +51,7 @@ public:
 
 	operator std::string() const
 	{
-		return { _data.data() };
+		return { _data };
 	}
 
 	StringN() = default;
@@ -58,17 +59,18 @@ public:
 	StringN(const std::string& str)
 	{
 		size_t n = (std::min)(N, str.size());
-		memcpy(_data.data(), str.data(), n);
+		memcpy(_data, str.data(), n);
 		_data[n] = 0;
 	}
 	StringN(const char* str)
 	{
 		size_t n = (std::min)(N, strlen(str));
-		memcpy(_data.data(), str, n);
+		memcpy(_data, str, n);
 		_data[n] = 0;
 	}
 private:
-    std::array<char, N> _data;
+	char _data[N - 1];
+	mutable char _back;
 };
 
 

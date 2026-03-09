@@ -172,6 +172,11 @@ if(NOT DL_DISABLE_RENDER)
     message("------------------解析dl_test-----------------------")
     add_subdirectory ("project/dl_test")
 
+    if(NOT CMAKE_SYSTEM_NAME MATCHES "Android")
+        message("------------------解析dl_console-----------------------")
+        add_subdirectory ("project/dl_console")
+    endif()
+
     if(EXISTS ${CMAKE_SOURCE_DIR}/project/dl_editor/CMakeLists.txt)
         message("------------------解析dl_editor-----------------------")
         add_subdirectory ("project/dl_editor")
@@ -183,10 +188,6 @@ if(NOT DL_DISABLE_RENDER)
     if(EXISTS ${CMAKE_SOURCE_DIR}/project/dl_chess/CMakeLists.txt)
         message("------------------解析dl_chess-----------------------")
         add_subdirectory ("project/dl_chess")
-    endif()
-    if(EXISTS ${CMAKE_SOURCE_DIR}/project/dl_chess_server/CMakeLists.txt)
-        message("------------------解析dl_chess_server-----------------------")
-        add_subdirectory ("project/dl_chess_server")
     endif()
     if(EXISTS ${CMAKE_SOURCE_DIR}/project/dl_snake/CMakeLists.txt)
         message("------------------解析dl_snake-----------------------")
@@ -202,10 +203,7 @@ if(NOT DL_DISABLE_RENDER)
     endif()
 endif()
 
-if(NOT CMAKE_SYSTEM_NAME MATCHES "Android")
-message("------------------解析dl_console-----------------------")
-add_subdirectory ("project/dl_console")
-endif()
+# 无界面程序
 
 if(EXISTS ${CMAKE_SOURCE_DIR}/project/dl_config/CMakeLists.txt AND
         NOT CMAKE_SYSTEM_NAME MATCHES "Android")
@@ -213,7 +211,10 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/project/dl_config/CMakeLists.txt AND
     add_subdirectory ("project/dl_config")
 endif()
 
-
+if(EXISTS ${CMAKE_SOURCE_DIR}/project/dl_chess_server/CMakeLists.txt)
+    message("------------------解析dl_chess_server-----------------------")
+    add_subdirectory ("project/dl_chess_server")
+endif()
 
 message("若解析Cmake失败，有以下几个常见原因：")
 message("1.未安装VulkanSDK")
