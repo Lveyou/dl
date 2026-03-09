@@ -63,6 +63,10 @@ concept IsBase = std::is_fundamental<T>::value;
 //! 是指针类型
 template<typename T>
 concept IsPointer = std::is_pointer<T>::value;
+
+//! 是枚举类型
+template<typename T>
+concept IsEnum = std::is_enum<T>::value;
 #else
 #define PopFrontAble typename
 #define IsUnsigned typename
@@ -76,6 +80,7 @@ concept IsPointer = std::is_pointer<T>::value;
 #define IsCopyable typename
 #define IsBase typename
 #define IsPointer typename
+#define IsEnum typename
 #endif
 
 }

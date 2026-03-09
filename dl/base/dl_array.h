@@ -93,6 +93,11 @@ public:
 			T w;
 			T h;
 		};
+		struct
+		{
+			T col;
+			T row;
+		};
 	};
 	Array() = default;
 

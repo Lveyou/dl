@@ -142,7 +142,7 @@ public:
 		else
 		{
 			// todo id复用问题
-			int socket_id = sc->_socket.native_handle();
+			int socket_id = (int)sc->_socket.native_handle();
 			assert(_allConnect.find(socket_id) == _allConnect.end());
 			_allConnect[socket_id] = sc;
 
@@ -187,7 +187,7 @@ public:
 
 		sc->_bDelete = true;
 
-		int socket_id = sc->_socket.native_handle();
+		int socket_id = (int)sc->_socket.native_handle();
 		_allConnect.erase(socket_id);
 
 		sc->_socket.shutdown(asio::socket_base::shutdown_both);
@@ -510,7 +510,7 @@ void Server::Run()
 	_t->Start(_thread_run, this);
 }
 
-void Server::Send(int sokect_id, uint32_t msg_id, BufferView buf)
+void Server::_send_imp(int sokect_id, uint32_t msg_id, BufferView buf)
 {
 	auto iter = _imp->_allConnect.find(sokect_id);
 	if (iter == _imp->_allConnect.end())
@@ -727,7 +727,7 @@ void ServerConnect::Send(uint32_t msg_id, BufferView buf)
 	TcpMessage msg;
 
 	msg._head._id = msg_id;
-	msg._head._size = buf.size();
+	msg._head._size = (uint32_t)buf.size();
 	msg._head._check = 0;
 	msg._head._compress = 0;
 	msg._head._magic = NETWORK_MESSAGE_TAG;
@@ -804,7 +804,7 @@ void ServerConnect::_read_tail(uint32_t size)
 			assert(s == size);
 
 			TcpMessageServer msg;
-			msg._socketId = _socket.native_handle();
+			msg._socketId = (int)_socket.native_handle();
 			msg._head = _head;
 			msg._buf = _buf;
 			

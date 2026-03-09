@@ -52,6 +52,15 @@ public:
 		return _data[j * W + i];
 	}
 
+	bool CheckRange(size_t j, size_t i) const
+	{
+		return j < H && i < W;
+	}
+	bool CheckRange(const SizeT& xy) const
+	{
+		return CheckRange(xy.y, xy.x);
+	}
+
 	/**
 	* @brief 填充值
 	*/

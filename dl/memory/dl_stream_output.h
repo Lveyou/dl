@@ -34,7 +34,17 @@ public:
 	/**
 	* @brief 返回指向的内存指针
 	*/
-	const std::byte* GetBuffer();
+	const std::byte* GetData();
+
+
+	BufferView GetBuffer()
+	{
+		return _buf;
+	}
+	Buffer ToBuffer()
+	{
+		return _buf;
+	}
 
 	/**
 	* @brief 写入一个对象

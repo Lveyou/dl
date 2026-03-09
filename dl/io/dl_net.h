@@ -22,7 +22,14 @@
 
 namespace dl
 {
-	constexpr uint8_t NETWORK_MESSAGE_TAG = 0x1e;
+
+constexpr uint8_t NETWORK_MESSAGE_TAG = 0x1e;
+
+struct MessageType
+{
+
+};
+
 //! 网络消息头
 struct MsgHead
 {
@@ -74,6 +81,11 @@ public:
 	{
 		Send(typeid(T).hash_code(), a.ToBuffer());
 	}*/
+	template<IsEnum E, IsPod T>
+	void Send(E msg_id, const T& a)
+	{
+		Send((uint32_t)msg_id, CreateBufferView(a));
+	}
 
 	TcpMessage* GetPopMsg() 
 	{ 
@@ -105,7 +117,20 @@ class Server
 public:
 	bool Accept(uint16_t port);
 	void Run();
-	void Send(int sokect_id, uint32_t msg_id, BufferView buf);
+
+
+	template<IsEnum E, IsPod T>
+	void Send(int sokect_id, E msg_id, const T& a)
+	{
+		_send_imp(sokect_id, (uint32_t)msg_id, CreateBufferView(a));
+	}
+
+	template<IsEnum E, IsNotPod T>
+	void Send(int sokect_id, E msg_id, const T& a)
+	{
+		Buffer buf = a.ToBuffer();
+		_send_imp(sokect_id, (uint32_t)msg_id, buf);
+	}
 
 	std::string GetIp();
 	uint16_t GetPort();
@@ -120,6 +145,9 @@ private:
 	Thread* _t;
 
 	static void _thread_run(void*);
+
+
+	void _send_imp(int sokect_id, uint32_t msg_id, BufferView buf);
 };
 
 class ClientUdpImp;

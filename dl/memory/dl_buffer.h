@@ -76,6 +76,16 @@ inline Buffer CreateBuffer(BufferView buf)
 	return { buf.data(), buf.data() + buf.size() };
 }
 
+template<IsPod T>
+inline void BufferCast(BufferView buf, T& a)
+{
+	if (sizeof(T) != buf.size())
+	{
+		log_err("数据大小不匹配：{}->{}", buf.size(), sizeof(T));
+		return;
+	}
+	memcpy(&a, buf.data(), sizeof(T));
+}
 
 //! 弱引用（设计为可修改，毕竟直接引用指针）
 //struct BufferRef

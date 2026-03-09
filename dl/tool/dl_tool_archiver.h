@@ -96,8 +96,8 @@ public:
 
 		StreamOutput s_all;
 		s_all.Write(&head);
-		s_all.Write(s1.GetBuffer(), s1.GetPos());
-		s_all.Write(s.GetBuffer(), s.GetPos());
+		s_all.Write(s1.GetData(), s1.GetPos());
+		s_all.Write(s.GetData(), s.GetPos());
 
 		s_all.Save(p._out);
 	}

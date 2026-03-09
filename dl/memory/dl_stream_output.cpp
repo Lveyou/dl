@@ -25,7 +25,7 @@ StreamOutput::~StreamOutput()
 		free(_buffer);*/
 }
 
-const std::byte* StreamOutput::GetBuffer()
+const std::byte* StreamOutput::GetData()
 {
 	return _buf.data();
 }

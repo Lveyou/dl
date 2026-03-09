@@ -1070,5 +1070,25 @@ namespace fmt
 			return fmt::format_to(ctx.out(), "{}, {}, {}, {}", arr.x, arr.y, arr.z, arr.w);
 		}
 	};
+	//
+	template <size_t N>
+	struct formatter<dl::StringN<N>>
+	{
+		// 解析格式化参数（这里简化，不处理自定义格式）
+		constexpr auto parse(fmt::format_parse_context& ctx) -> decltype(ctx.begin())
+		{
+			// 检查是否有多余的格式符
+			auto it = ctx.begin();
+			if (it != ctx.end() && *it != '}')
+				throw fmt::format_error("invalid format specifier for dl::Array<T, 2>");
+			return it;
+		}
 
+		// 格式化逻辑
+		template <typename FormatContext>
+		auto format(const dl::StringN<N>& str, FormatContext& ctx) const -> decltype(ctx.out())
+		{
+			return fmt::format_to(ctx.out(), "{}", str.c_str());
+		}
+	};
 }
