@@ -1,8 +1,8 @@
 #include "dl_midi.h"
 
+#if DL_PLATFORM != DL_PLATFORM_ANDROID
 #include "io/dl_log.h"
 
-#if DL_PLATFORM == DL_PLATFORM_WIN32
 #include <RtMidi.h>
 
 namespace dl

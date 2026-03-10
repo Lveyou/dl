@@ -10,6 +10,9 @@
 * @note		基于rtmidi
 */
 #pragma once
+#include "system/dl_platform.h"
+
+#if DL_PLATFORM != DL_PLATFORM_ANDROID
 #include "memory/dl_buffer.h"
 
 
@@ -32,3 +35,4 @@ private:
 extern Midi* g_midi;
 
 }
+#endif
