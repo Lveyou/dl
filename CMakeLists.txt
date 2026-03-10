@@ -19,7 +19,7 @@ message("------------------dl option------------------")
 
 # 传递 DL_EASY 禁用绘图
 if(NOT DEFINED DL_EASY)
-    set(DL_EASY false)
+    set(DL_EASY true)
 endif()
 
 if(DL_EASY)
@@ -115,8 +115,12 @@ if (NOT CMAKE_SYSTEM_NAME MATCHES "Android"
 	message("------------------glfw 窗口库------------------")
 	add_subdirectory ("third/glfw")
 endif()
-message("------------------freetype 字体解析库-----------")
-add_subdirectory ("third/freetype")
+
+if(NOT DL_DISABLE_RENDER)
+    message("------------------freetype 字体解析库-----------")
+    add_subdirectory ("third/freetype")
+endif()
+
 message("------------------ogg vorbis 音频格式库-----------")
 add_subdirectory ("third/ogg")
 set (OGG_LIBRARY "third/ogg")

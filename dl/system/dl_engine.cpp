@@ -32,9 +32,8 @@
 namespace dl
 {
 
-FreeType* g_freetype; 
-
 #ifndef DL_DISABLE_RENDER
+FreeType* g_freetype;
 UI::Manager* g_ui;
 Graphics* g_gfx;
 UI::SceneManager* g_scene;
@@ -77,8 +76,8 @@ void Engine::Init()
 	//g_modelLoader = new ModelLoader;
 	
 	g_time = _param._useTime ? new Time : nullptr;
-	g_freetype = _param._useFreetype ? new FreeType : nullptr;
 #ifndef DL_DISABLE_RENDER
+	g_freetype = _param._useFreetype ? new FreeType : nullptr;
 	g_system = new System;
 	g_system->_init_glfw();
 	g_input = new Input;
@@ -150,11 +149,11 @@ void Engine::Release()
 	delete g_input;
 	g_system->_delete_glfw();
 	delete g_system;
+	delete g_freetype;
 #endif
 	delete g_physics;
 	//delete g_lang;
 	//delete g_modelLoader;
-	delete g_freetype;
 	delete g_time;
 	delete g_thread;
 	log_msg0("引擎即将正常终止");

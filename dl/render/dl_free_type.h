@@ -10,6 +10,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include <vector>
 #include <string>
 #include <unordered_map>
@@ -333,3 +334,4 @@ private:
 extern FreeType* g_freetype;
 
 }
+#endif

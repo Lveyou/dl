@@ -140,8 +140,10 @@ elseif(CMAKE_SYSTEM_NAME MATCHES "Android")
 #target_link_libraries(${PROJECT_NAME} PRIVATE Libiconv)
 endif()
 
-# freetype
-target_link_libraries(${PROJECT_NAME} PRIVATE freetype)
+if (NOT DL_DISABLE_RENDER)
+	# freetype
+	target_link_libraries(${PROJECT_NAME} PRIVATE freetype)
+endif()
 
 #---------------------------audio----------------------------
 if (NOT DL_DISABLE_AUDIO)
