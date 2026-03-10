@@ -339,7 +339,7 @@ void log_err0(const std::exception& e)
 	if (g_log->IsLevelLimit(LogSystem::Level::ERR))
 		return;
 	g_log->PushLevel(LogSystem::Level::ERR);
-	log("捕获到C++异常：" + e.what());
+	log(fmt::format("捕获到C++异常：{}", e.what()));
 	g_log->Pop();
 }
 void log_err0(const std::system_error& e)
@@ -347,7 +347,7 @@ void log_err0(const std::system_error& e)
 	if (g_log->IsLevelLimit(LogSystem::Level::ERR))
 		return;
 	g_log->PushLevel(LogSystem::Level::ERR);
-	log(fmt::format("捕获到系统异常[{}]：{}", e.code().value(), e.what()), location);
+	log(fmt::format("捕获到系统异常[{}]：{}", e.code().value(), e.what()));
 	g_log->Pop();
 }
 
