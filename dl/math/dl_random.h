@@ -12,6 +12,8 @@
 #include <random>
 #include "io/dl_log.h"
 #include "base/dl_type_def.h"
+#include "math/dl_algorithm.h"
+
 
 namespace dl
 {
@@ -102,7 +104,11 @@ public:
 		FloatType scale = 1/3_f,
 		FloatType min = -1, FloatType max = 1)
 	{
+#if DL_PLATFORM == DL_PLATFORM_LINUX
+		return dl::clamp(FloatNormal() * scale, min, max);
+#else
 		return std::clamp(FloatNormal() * scale, min, max);
+#endif
 	}
 
 

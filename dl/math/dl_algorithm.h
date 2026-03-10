@@ -22,13 +22,31 @@
 
 namespace dl
 {
+
+/**
+* @brief 限制数值到 [a, b]
+*/
+template<typename T>
+constexpr T clamp(const T& x, const T& a, const T& b)
+{
+	if (x < a)
+		return a;
+	if (b < a)
+		return b;
+	return x;
+}
+
 /**
 * @brief 限制数值到 [0, 1]
 */
 template<typename T>
 constexpr T saturate(const T& x)
 {
+#if DL_PLATFORM == DL_PLATFORM_LINUX
+	return dl::clamp<T>(x, 0, 1);
+#else
 	return std::clamp<T>(x, 0, 1);
+#endif
 }
 
 /**
