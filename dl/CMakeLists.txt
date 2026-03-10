@@ -163,7 +163,7 @@ if (NOT DL_DISABLE_AUDIO)
 	endif()
 endif()
 #rtmidi
-if (CMAKE_SYSTEM_NAME MATCHES "Windows")
+if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
 target_link_libraries(${PROJECT_NAME} PRIVATE rtmidi)
 endif()
 
