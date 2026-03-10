@@ -327,11 +327,8 @@ void log(std::string_view str, const std::source_location location /*= std::sour
 	log_imp(str, location);
 }
 
+#else
 
-#endif
-
-
-#if (DL_PLATFORM == DL_PLATFORM_LINUX)
 void log(std::string_view str)
 {
 	std::cout << str << std::endl;
@@ -342,7 +339,15 @@ void log_err0(const std::exception& e)
 	if (g_log->IsLevelLimit(LogSystem::Level::ERR))
 		return;
 	g_log->PushLevel(LogSystem::Level::ERR);
-	log("捕获到C++异常：" + CodeCvt::MultiByteToUtf8(e.what()));
+	log("捕获到C++异常：" + e.what());
+	g_log->Pop();
+}
+void log_err0(const std::system_error& e)
+{
+	if (g_log->IsLevelLimit(LogSystem::Level::ERR))
+		return;
+	g_log->PushLevel(LogSystem::Level::ERR);
+	log(fmt::format("捕获到系统异常[{}]：{}", e.code().value(), e.what()), location);
 	g_log->Pop();
 }
 

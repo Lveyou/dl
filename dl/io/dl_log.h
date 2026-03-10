@@ -19,7 +19,7 @@
 
 #include "system/dl_platform.h"
 
-#if ((DL_PLATFORM == DL_PLATFORM_WIN32) || (DL_PLATFORM == DL_PLATFORM_LINUX))
+#if ((DL_PLATFORM == DL_PLATFORM_WIN32)/* || (DL_PLATFORM == DL_PLATFORM_LINUX)*/)
 #include <stacktrace>
 #include <source_location>
 #endif
@@ -202,7 +202,7 @@ inline void log_easy(std::string_view str)
 	//std::cout << str << std::endl;
 }
 
-#if ((DL_PLATFORM == DL_PLATFORM_WIN32) || (DL_PLATFORM == DL_PLATFORM_LINUX))
+#if ((DL_PLATFORM == DL_PLATFORM_WIN32)/* || (DL_PLATFORM == DL_PLATFORM_LINUX)*/)
 //void log_imp(std::string_view str, const std::source_location location = std::source_location::current());
 
 
@@ -245,8 +245,8 @@ inline void log_warn0(std::string_view str) { log(str); }
 inline void log_err0(std::string_view str) { log(str); }
 inline void log_damage0(std::string_view str)  { log(str); }
 
-
 void log_err0(const std::exception& e);
+void log_err0(const std::system_error& e);
 
 #define log_(...) log(fmt::format(__VA_ARGS__))
 #define log_pause(...) log_pause0(fmt::format(__VA_ARGS__))
