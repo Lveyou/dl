@@ -187,7 +187,7 @@ private:
 			else if constexpr (sizeof(T) == 8)
 				return ctx->GetReturnQWord();
 			else
-				static_assert(0);
+				assert(0);
 		}
 		else if constexpr (std::is_pointer<T>::value)
 		{
@@ -200,10 +200,11 @@ private:
 			else if constexpr (sizeof(T) == 8)
 				return ctx->GetReturnDouble();
 			else
-				static_assert(0);
+				assert(0);
 		}
 		else
-			static_assert(0);
+			assert(0);
+		return {};
 	}
 
 };
