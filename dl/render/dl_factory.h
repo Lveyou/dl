@@ -12,6 +12,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include <unordered_map>
 #include <optional>
 
@@ -487,3 +488,4 @@ private:
 extern Factory* g_factory;
 
 }
+#endif

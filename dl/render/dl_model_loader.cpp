@@ -1,5 +1,6 @@
 #include "dl_model_loader.h"
 
+#ifndef DL_DISABLE_RENDER
 #define TINYOBJLOADER_IMPLEMENTATION
 #include <tiny_obj_loader.h>
 #define TINYGLTF_IMPLEMENTATION
@@ -986,3 +987,4 @@ namespace dl
 	}
 
 }
+#endif

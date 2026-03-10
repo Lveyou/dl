@@ -1,5 +1,6 @@
 #include "dl_model_data.h"
 
+#ifndef DL_DISABLE_RENDER
 #include "vk/dl_vk.h"
 
 namespace dl
@@ -268,3 +269,4 @@ namespace dl
 	}
 
 }
+#endif

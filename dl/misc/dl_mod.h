@@ -11,6 +11,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include "io/dl_json.h"
 
 namespace dl
@@ -59,3 +60,4 @@ private:
 
 extern ModManager* g_mod;
 }
+#endif

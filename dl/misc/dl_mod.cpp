@@ -1,5 +1,6 @@
 #include "dl_mod.h"
 
+#ifndef DL_DISABLE_RENDER
 #include "base/dl_string.h"
 #include "io/dl_file.h"
 #include "render/dl_factory.h"
@@ -75,3 +76,4 @@ void ModManager::LoadModAll(std::string_view path)
 }
 
 }
+#endif

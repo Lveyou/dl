@@ -16,8 +16,13 @@ set(DL_VULKAN_DIR AUTO)
 #set(DL_VULKAN_DIR D:/VulkanSDK/1.3.268.0)
 #set(DL_VULKAN_DIR D:/VulkanSDK/1.3.250.0)
 message("------------------dl option------------------")
-# 设为true禁用绘图
-if(false)
+
+# 传递 DL_EASY 禁用绘图
+if(NOT DEFINED DL_EASY)
+    set(DL_EASY false)
+endif()
+
+if(DL_EASY)
     set(DL_DISABLE_RENDER true)
     set(DL_DISABLE_AUDIO true)
     set(DL_DISABLE_OPENSSL false)
@@ -105,7 +110,8 @@ endif()
 message("------------------OpenXLSX xlsx格式库-----------")
 add_subdirectory ("third/OpenXLSX")
 
-if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
+if (NOT CMAKE_SYSTEM_NAME MATCHES "Android"
+    AND NOT DL_DISABLE_RENDER)
 	message("------------------glfw 窗口库------------------")
 	add_subdirectory ("third/glfw")
 endif()

@@ -11,6 +11,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include <dl_type.h>
 
 namespace dl::Tool
@@ -90,3 +91,4 @@ private:
 };
 
 }
+#endif

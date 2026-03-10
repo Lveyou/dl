@@ -1,5 +1,6 @@
 #include "dl_tool_manager.h"
 
+#ifndef DL_DISABLE_RENDER
 namespace dl::Tool
 {
 
@@ -106,3 +107,4 @@ namespace dl::Tool
 	}
 
 }
+#endif

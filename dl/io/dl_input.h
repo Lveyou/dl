@@ -9,7 +9,6 @@
 */
 #pragma once
 
-#ifndef DL_DISABLE_RENDER
 #include <string>
 
 #include "dl_type.h"
@@ -466,5 +465,3 @@ private:
 extern Input* g_input;
 
 }
-
-#endif

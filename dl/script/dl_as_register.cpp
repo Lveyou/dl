@@ -54,6 +54,7 @@ namespace dl
 	}
 	void as_register_ui(AngelScript* as)
 	{
+#ifndef DL_DISABLE_RENDER
 		asIScriptEngine* eng = as->GetEngine();
 		int r = -1;
 		r = eng->SetDefaultNamespace("UI"); assert(r >= 0);
@@ -80,6 +81,7 @@ namespace dl
 
 		r = eng->SetDefaultNamespace(""); assert(r >= 0);
 		r = eng->RegisterGlobalProperty("UI::Manager@ g_ui", &g_ui); assert(r >= 0);
+#endif
 	}
 
 }

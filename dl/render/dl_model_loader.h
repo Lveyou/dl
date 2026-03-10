@@ -11,6 +11,7 @@
 */
 #pragma once
 
+#ifndef DL_DISABLE_RENDER
 #include <tiny_obj_loader.h>
 #include <tiny_gltf.h>
 
@@ -119,3 +120,4 @@ private:
 extern ModelLoader* g_modelLoader;
 
 }
+#endif

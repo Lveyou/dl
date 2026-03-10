@@ -86,13 +86,13 @@ void Engine::Init()
 	g_ui = new UI::Manager;
 	g_gfx = new Graphics;
 	g_scene = _param._useScene ? new UI::SceneManager : nullptr;
+	g_mod = new ModManager;
 #endif
 	//g_lang = new Language;
 	g_physics = _param._useFreetype ? new Physics : nullptr;
 	g_script = new ScriptSystem;
 	g_as = _param._useAngelScript ? new AngelScript : nullptr;
 	g_lua = _param._useLua ? new LuaScript : nullptr;
-	g_mod = new ModManager;
 #ifndef DL_DISABLE_AUDIO
 	g_audio = new Audio(_param._useAudio);
 #endif
@@ -138,11 +138,11 @@ void Engine::Release()
 #endif
 	delete g_action;
 	delete g_net; 
-	delete g_mod;
 	delete g_lua;
 	delete g_as;
 	delete g_script;
 #ifndef DL_DISABLE_RENDER
+	delete g_mod;
 	delete g_scene;
 	delete g_gfx;
 	delete g_ui;

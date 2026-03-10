@@ -1,5 +1,6 @@
 #include "dl_ui_menu.h"
 
+#ifndef DL_DISABLE_RENDER
 #include "dl_ui_manager.h"
 
 namespace dl::UI
@@ -179,3 +180,4 @@ namespace dl::UI
 	}
 
 }
+#endif
