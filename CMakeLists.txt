@@ -56,7 +56,15 @@ if (CMAKE_SYSTEM_NAME MATCHES "Windows")
     set(CMAKE_SHARED_LINKER_FLAGS_RELEASE "${CMAKE_SHARED_LINKER_FLAGS_RELEASE} /DEBUG /OPT:REF /OPT:ICF")
 endif()
 
+# 使用C++最新标准
 set(CMAKE_CXX_STANDARD 23)
+# Clang 使用 libc++ 标准库
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    # 编译选项：指定标准库为 libc++
+    add_compile_options(-stdlib=libc++)
+    # 链接选项：链接 libc++ + libc++abi（异常处理库）
+    add_link_options(-stdlib=libc++ -lc++abi)
+endif()
 
 message("------------------第三方库option------------------")
 if(DEFINED BUILD_DOCS)
