@@ -7,7 +7,7 @@ PATH_RES=$(echo "$PATH_RES" | sed 's/\\/\//g')
 PATH_OUT=$(echo "$PATH_OUT" | sed 's/\\/\//g')
 
 # 提示信息
-echo "进行资源软链接，失败请检查权限（可尝试 sudo 执行）"
+echo "进行资源软链接，若失败请检查权限"
 
 # Linux 创建目录软链接（ln -s 源 目标，与 Windows mklink 顺序相反！）
 ln -s "$PATH_RES" "$PATH_OUT"
