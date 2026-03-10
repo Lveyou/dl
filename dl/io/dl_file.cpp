@@ -392,23 +392,20 @@ bool ConvertMb2U8(std::string_view path_name, std::string_view out)
 		log_err("转换文件编码，文件加载失败：{}", path_name);
 		return false;
 	}
-
-
-	std::ofstream ofs;
-	ofs.open(out);
-	if (!ofs.is_open())
+	std::string str = GetString(path_name);
+	if (str.empty())
 	{
-		log_err("转换文件编码，文件创建失败：{}", out );
+		log_err("文件不存在，或为空：{}", path_name);
 		return false;
 	}
 
-	std::istreambuf_iterator<char> beg(ifs), end;
-	std::string str(beg, end);
-	ifs.close();
-
 	std::string str_u8 = CodeCvt::MultiByteToUtf8(str);
-	ofs << str_u8;
-
+	
+	if (!SaveString(str_u8, out))
+	{
+		log_err("文件保存失败：{}", out );
+		return false;
+	}
 	return true;
 }
 

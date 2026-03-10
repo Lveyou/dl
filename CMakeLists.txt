@@ -18,8 +18,9 @@ set(DL_VULKAN_DIR AUTO)
 message("------------------dl option------------------")
 
 # 传递 DL_EASY 禁用绘图
+#set(DL_EASY false)
 if(NOT DEFINED DL_EASY)
-    set(DL_EASY true)
+    set(DL_EASY false)
 endif()
 
 if(DL_EASY)
@@ -27,15 +28,14 @@ if(DL_EASY)
     set(DL_DISABLE_AUDIO true)
     set(DL_DISABLE_OPENSSL false)
     set(DL_DISABLE_CURL false)
-    set(DL_DISABLE_CONSOLE true)
     set(DL_USE_MT true)
+    #set(DL_USE_MT false)
 else()
     set(DL_DISABLE_RENDER false)
     set(DL_DISABLE_AUDIO false)
     set(DL_DISABLE_OPENSSL false)
     set(DL_DISABLE_CURL false)
-    set(DL_DISABLE_CONSOLE false) # 仅控制是否有控制台
-    set(DL_USE_MT false)
+    set(DL_USE_MT true)
 endif()
 # 安卓暂不使用openssl
 if (CMAKE_SYSTEM_NAME MATCHES "Android")

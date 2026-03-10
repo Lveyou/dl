@@ -13,7 +13,12 @@ extern int Main();
 #include "system/dl_platform.h"
 #if DL_PLATFORM != DL_PLATFORM_ANDROID
 
-#if DL_DISABLE_CONSOLE
+#if DL_USE_CONSOLE
+int main()
+{
+	return Main();
+}
+#else
 #include <wtypes.h>
 int CALLBACK WinMain(
 	__in  HINSTANCE hInstance,
@@ -21,11 +26,6 @@ int CALLBACK WinMain(
 	__in  LPSTR lpCmdLine,
 	__in  int nCmdShow
 )
-{
-	return Main();
-}
-#else
-int main()
 {
 	return Main();
 }
