@@ -22,6 +22,7 @@
 #include <array>
 #include <string>
 #include <system_error>
+#include <charconv>
 
 #include <fmt/format.h>
 

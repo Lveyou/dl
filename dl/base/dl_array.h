@@ -197,7 +197,7 @@ public:
 		if (i < 3)
 			return _data[i];
 		else
-			throw std::out_of_range();
+			throw std::out_of_range("dl::Array::at outrange");
 	}
 	constexpr const T& at(size_t i) const
 	{
@@ -205,7 +205,7 @@ public:
 		if (i < 3)
 			return _data[i];
 		else
-			throw std::out_of_range();
+			throw std::out_of_range("dl::Array::at outrange");
 	}
 
 	T* begin() { return &x; }
@@ -274,7 +274,7 @@ public:
 		if (i < 4)
 			return _data[i];
 		else
-			throw std::out_of_range();
+			throw std::out_of_range("dl::Array::at outrange");
 	}
 	constexpr const T& at(size_t i) const
 	{
@@ -282,7 +282,7 @@ public:
 		if (i < 4)
 			return _data[i];
 		else
-			throw std::out_of_range();
+			throw std::out_of_range("dl::Array::at outrange");
 	}
 
 	T* begin() { return &x; }
@@ -313,11 +313,11 @@ public:
 	}
 	constexpr T& at(size_t i)
 	{
-		throw std::out_of_range();
+		throw std::out_of_range("dl::Array::at outrange");
 	}
 	constexpr const T& at(size_t i) const
 	{
-		throw std::out_of_range();
+		throw std::out_of_range("dl::Array::at outrange");
 	}
 
 	T* begin() { return nullptr; }
