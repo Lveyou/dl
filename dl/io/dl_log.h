@@ -19,7 +19,7 @@
 
 #include "system/dl_platform.h"
 
-#if (DL_PLATFORM == DL_PLATFORM_WIN32)
+#if ((DL_PLATFORM == DL_PLATFORM_WIN32) || (DL_PLATFORM == DL_PLATFORM_LINUX))
 #include <stacktrace>
 #include <source_location>
 #endif
