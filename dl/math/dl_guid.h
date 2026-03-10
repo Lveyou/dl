@@ -26,7 +26,7 @@ namespace dl
 	//! 单步生成时间（毫秒）
 	constexpr uint8_t  UID_STEP = 16;
 	//! 一年生成的数量
-	constexpr uint64_t UID_YEAR_SECOND_X = 366ui64 * 24ui64 * 60ui64 * 60ui64 * UID_STEP;
+	constexpr uint64_t UID_YEAR_SECOND_X = 366ull * 24ull * 60ull * 60ull * UID_STEP;
 	//! 需要支持多少年
 	constexpr uint8_t  UID_YEAR = 100;
 	//! 自定义数据位数

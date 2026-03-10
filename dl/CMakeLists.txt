@@ -180,8 +180,9 @@ target_link_libraries(${PROJECT_NAME} PRIVATE lua)
 # lua bridge
 target_link_libraries(${PROJECT_NAME} PRIVATE LuaBridge)
 # infoware
-if (CMAKE_SYSTEM_NAME MATCHES "Windows")
-target_link_libraries(${PROJECT_NAME} PRIVATE infoware)
+if (CMAKE_SYSTEM_NAME MATCHES "Windows"
+OR CMAKE_SYSTEM_NAME MATCHES "Linux")
+	target_link_libraries(${PROJECT_NAME} PRIVATE infoware)
 endif()
 # wcwidth
 target_link_libraries(${PROJECT_NAME} PRIVATE wcwidth)

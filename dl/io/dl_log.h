@@ -202,7 +202,7 @@ inline void log_easy(std::string_view str)
 	//std::cout << str << std::endl;
 }
 
-#if (DL_PLATFORM == DL_PLATFORM_WIN32)
+#if ((DL_PLATFORM == DL_PLATFORM_WIN32) || (DL_PLATFORM == DL_PLATFORM_LINUX))
 //void log_imp(std::string_view str, const std::source_location location = std::source_location::current());
 
 
@@ -231,9 +231,8 @@ void log_err0(const std::system_error& e, const std::source_location location = 
 #define log_err(...) log_err0(fmt::format(__VA_ARGS__), std::source_location::current())
 #define log_damage(...) log_damage0(fmt::format(__VA_ARGS__), std::source_location::current())
 
-#endif
 
-#if (DL_PLATFORM == DL_PLATFORM_LINUX) || (DL_PLATFORM == DL_PLATFORM_ANDROID)
+#else
 
 void log(std::string_view str);
 

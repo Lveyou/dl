@@ -39,8 +39,8 @@ void Coor::DtScale(Float dt)
 void Coor::DtRotate(Float dt)
 {
 	_rotate += dt;
-	_cosR = std::cosf(_rotate);
-	_sinRNag = -std::sinf(_rotate);
+	_cosR = std::cos(_rotate);
+	_sinRNag = -std::sin(_rotate);
 }
 
 
@@ -59,8 +59,8 @@ void Coor::SetScale(const Position& scale)
 void Coor::SetRotate(Float rotate)
 {
 	_rotate = rotate;
-	_cosR = std::cosf(_rotate);
-	_sinRNag = -std::sinf(_rotate);
+	_cosR = std::cos(_rotate);
+	_sinRNag = -std::sin(_rotate);
 }
 
 void Coor::SetParent(Coor* coor)
