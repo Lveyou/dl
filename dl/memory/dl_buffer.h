@@ -17,6 +17,7 @@
 #include <span>
 #include <cstring>
 #include "base/dl_concept.h"
+#include "io/dl_log.h"
 
 namespace dl
 {
