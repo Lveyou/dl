@@ -196,7 +196,7 @@ public:
 	//! 返回引擎运行状态
 	SystemStep GetStep() { return _step; }
 
-	//! 硬件码（md5）
+	//! 硬件码（md5 长度32）
 	std::string GetHardwareId();
 
 	//! 内部调用

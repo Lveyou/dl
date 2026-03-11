@@ -465,7 +465,7 @@ bool CheckPathFileModified(std::string_view path_name, const SearchRule& rule, s
 	log_info("尝试对文件夹进行改动检查：{}，缓存文件：{}", path_name, cache);
 
 
-	constexpr uint32_t VERSION = 0;
+	constexpr uint32_t VERSION = 1;
 
 
 	if (!IsExist(cache))

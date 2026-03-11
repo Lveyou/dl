@@ -1097,6 +1097,7 @@ void Factory::_load_sprite()
             File::CreateFolder(path_out);
 			File::SearchRule rule;
 			rule._vecFmt.push_back("jpg");
+			rule._vecFmt.push_back("jpeg");
 			rule._vecFmt.push_back("png");
 			rule._vecFmt.push_back("tag");
 			rule._vecFmt.push_back("bmp");
@@ -1140,6 +1141,7 @@ void Factory::_load_sprite_binary()
 			if (!name.empty())
 				path_out += '/';
 
+			Json::DisableLog l;
 			json j = Json::Parse(path_out + "sprite.json");
 			if (j.is_null())
 			{

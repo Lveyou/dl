@@ -81,7 +81,11 @@ public:
 	{
 		_spr->SetOrder(order);
 	}
-
+	/**
+	* @brief 设置显示的大小
+	* @param[in] size 大小
+	* @note 需要SetMode可能才会生效
+	*/
 	void SetSize(const Size& size) 
 	{ 
 		_sizeSet = size;

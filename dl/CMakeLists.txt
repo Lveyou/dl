@@ -188,6 +188,8 @@ endif()
 target_link_libraries(${PROJECT_NAME} PRIVATE wcwidth)
 # simde
 target_link_libraries(${PROJECT_NAME} PRIVATE simde)
+# magic enmu
+include_directories(${CMAKE_SOURCE_DIR}/third/magic_enum/include)
 
 # curl
 if (NOT DL_DISABLE_CURL)

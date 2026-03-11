@@ -50,10 +50,10 @@ bool TailFromLast(T& container, const V& a)
 	return true;
 }
 /**
-* @brief 从容器container中移除 最开始 匹配到的子容器a 之后（不包含a）的所有元素，如果没有匹配到，则什么都不做。
+* @brief 从容器container中移除 最开始 匹配到的a元素 之后（包含a）的所有元素，如果没有匹配到，则什么都不做。
 * @param container 操作的容器
 * @param[in] a 要匹配的元素
-* @remarks {"data/image/cat.png", '.'} -> "data/image/cat."
+* @remarks {"data/image/cat.png", '.'} -> "data/image/cat"
 */
 template<typename T, typename V>
 bool TailFromFirst(T& container, const V& a)
