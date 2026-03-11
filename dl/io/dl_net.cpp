@@ -111,6 +111,7 @@ public:
 	std::unordered_map<int, TcpMessage> _allMsgUser;
 	std::mutex _mutexMsg;
 	ServerConnect* _scFree; // 空闲连接
+	Server::CbDisconnect _cbDisconnect;
 
 	ServerImp() :
 		_acceptor{ _ioContext }
@@ -192,10 +193,14 @@ public:
 	{
 		log_info("移除连接->[{}:{}]", sc->_remoteIp, sc->_remotePort);
 
+
 		sc->_bDelete = true;
 
 		int socket_id = (int)sc->_socket.native_handle();
 		_allConnect.erase(socket_id);
+
+		if (_cbDisconnect)
+			_cbDisconnect(socket_id);
 
 		try
 		{
@@ -537,6 +542,11 @@ void Server::Run()
 {
 	_t = g_thread->Create();
 	_t->Start(_thread_run, this);
+}
+
+void Server::SetCbDisconnect(CbDisconnect func)
+{
+	_imp->_cbDisconnect = func;
 }
 
 void Server::_send_imp(int sokect_id, uint32_t msg_id, BufferView buf)

@@ -192,8 +192,14 @@ class ServerImp;
 class Server
 {
 public:
+	//! 断线回调
+	using CbDisconnect = std::function<void(int)> ;
+
 	bool Accept(uint16_t port);
 	void Run();
+
+	//! 设置断线回调
+	void SetCbDisconnect(CbDisconnect func);
 
 
 	template<IsEnum E, IsPod T>
