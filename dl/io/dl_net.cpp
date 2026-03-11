@@ -197,8 +197,14 @@ public:
 		int socket_id = (int)sc->_socket.native_handle();
 		_allConnect.erase(socket_id);
 
-		sc->_socket.shutdown(asio::socket_base::shutdown_both);
-		sc->_socket.close();
+		try
+		{
+			sc->_socket.shutdown(asio::socket_base::shutdown_both);
+			sc->_socket.close();
+		}
+		catch (...)
+		{
+		}
 	}
 };
 
@@ -401,7 +407,12 @@ Client::~Client()
 				g_time->Sleep();
 			}
 		}
-		_imp->_socket.close();
+		{
+			asio::error_code ec;
+			_imp->_socket.close(ec);
+			if (ec)
+				log_err0(ec);
+		}
 	}
 	delete _imp;
 	delete _tSend;
