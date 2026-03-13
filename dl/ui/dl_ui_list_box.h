@@ -83,16 +83,28 @@ namespace dl::UI
 			return _vecItemData[i];
 		}
 		/**
-		* @brief 返回选中的数据，并且双击
+		* @brief 返回双击选中的数据
 		*/
 		Value GetSelectClickDouble()
 		{
-			if (!g_input->ClickDouble())
+			if (!g_input->ClickDouble() || !IsPickup())
 				return {};
 			size_t i = GetSelectIndex();
 			if (i >= _vecItemData.size())
 				return {};
 			return _vecItemData[i];
+		}
+		/**
+		* @brief 返回双击选中下标
+		*/
+		size_t GetSelectIndexClickDouble()
+		{
+			if (!g_input->ClickDouble() || !IsPickup())
+				return -1;
+			size_t i = GetSelectIndex();
+			if (i >= _vecItemData.size())
+				return -1;
+			return i;
 		}
 
 		//! 设置绘制顺序

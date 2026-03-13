@@ -111,6 +111,7 @@ public:
 	std::unordered_map<int, TcpMessage> _allMsgUser;
 	std::mutex _mutexMsg;
 	ServerConnect* _scFree; // 空闲连接
+	Server::CbDisconnect _cbDisconnect;
 
 	ServerImp() :
 		_acceptor{ _ioContext }
@@ -192,10 +193,14 @@ public:
 	{
 		log_info("移除连接->[{}:{}]", sc->_remoteIp, sc->_remotePort);
 
+
 		sc->_bDelete = true;
 
 		int socket_id = (int)sc->_socket.native_handle();
 		_allConnect.erase(socket_id);
+
+		if (_cbDisconnect)
+			_cbDisconnect(socket_id);
 
 		try
 		{
@@ -373,6 +378,11 @@ void Client::Send(uint32_t msg_id, BufferView buf)
 	_bufListSend.Add(msg);
 }
 
+std::string Client::GetRemoteAddressString()
+{
+	return fmt::format("{}:{}", _imp->_remoteIp, _imp->_remotePort);
+}
+
 Client::Client() :
 	_tSend{ nullptr },
 	_tRecv{ nullptr },
@@ -454,17 +464,18 @@ void Client::_thread_send(void* p)
 		}
 		assert(size == msg._buf.size());
 
-#ifdef DL_NETWORK_DEBUG_INFO
-		log_msg(
-			"上行->[{}:{}]：\n"
-			"消息id：{}\n"
-			"数据大小：{}\n"
-			"{}",
-			c->_imp->_remoteIp,
-			c->_imp->_remotePort,
-			msg._head._id, msg._head._size,
-			to_string_auto(msg._buf));
-#endif
+		if (NETWORK_LOG_LOW)
+		{
+			log_msg(
+				"上行->[{}:{}]：\n"
+				"消息id：{}\n"
+				"数据大小：{}\n"
+				"{}",
+				c->_imp->_remoteIp,
+				c->_imp->_remotePort,
+				msg._head._id, msg._head._size,
+				to_string_auto(msg._buf));
+		}
 	}
 }
 
@@ -494,17 +505,18 @@ void Client::_thread_recv(void* p)
 		}
 		assert(size == msg._buf.size());
 
-#ifdef DL_NETWORK_DEBUG_INFO
-		log_msg("下行<-[{}:{}]：\n"
-			"消息id：{}\n"
-			"数据大小：{}\n"
-			"{}",
-			c->_imp->_remoteIp, 
-			c->_imp->_remotePort,
-			msg._head._id,
-			msg._head._size,
-			to_string_auto(msg._buf));
-#endif
+		if (NETWORK_LOG_LOW)
+		{
+			log_msg("下行<-[{}:{}]：\n"
+				"消息id：{}\n"
+				"数据大小：{}\n"
+				"{}",
+				c->_imp->_remoteIp,
+				c->_imp->_remotePort,
+				msg._head._id,
+				msg._head._size,
+				to_string_auto(msg._buf));
+		}
 		c->_bufListRecv.Add(msg);
 	}
 }
@@ -532,6 +544,11 @@ void Server::Run()
 	_t->Start(_thread_run, this);
 }
 
+void Server::SetCbDisconnect(CbDisconnect func)
+{
+	_imp->_cbDisconnect = func;
+}
+
 void Server::_send_imp(int sokect_id, uint32_t msg_id, BufferView buf)
 {
 	auto iter = _imp->_allConnect.find(sokect_id);
@@ -555,17 +572,26 @@ uint16_t Server::GetPort()
 	return _imp->_acceptor.local_endpoint().port();
 }
 
-dl::TcpMessageServer* Server::GetPopMsg()
+TcpMessageServer* Server::_get_pop_msg()
 {
 	std::lock_guard guard{ _imp->_mutexMsg };
 	if (_imp->_allMsg.empty())
 		return nullptr;
-	return &*_imp->_allMsg.begin();
+	_msgTemp = _imp->_allMsg.front();
+	_imp->_allMsg.pop_front();
+	return &_msgTemp;
 }
 
-void Server::PopMsg()
+std::string Server::GetRemoteAddressString(int socket_id)
 {
-	_imp->_allMsg.pop_front();
+	auto iter = _imp->_allConnect.find(socket_id);
+	if (iter == _imp->_allConnect.end())
+	{
+		log_warn("目标无效->[sosket:{}]", socket_id);
+		return {};
+	}
+	ServerConnect* sc = iter->second;
+	return fmt::format("{}:{}", sc->_remoteIp, sc->_remotePort);
 }
 
 Server::Server() :
@@ -827,7 +853,20 @@ void ServerConnect::_read_tail(uint32_t size)
 			msg._socketId = (int)_socket.native_handle();
 			msg._head = _head;
 			msg._buf = _buf;
-			
+	
+			if (NETWORK_LOG_LOW)
+			{
+				log_msg(
+					"下行<-[{}:{}]：\n"
+					"消息id：{}\n"
+					"数据大小：{}\n"
+					"{}",
+					_remoteIp,
+					_remotePort,
+					msg._head._id, msg._head._size,
+					to_string_auto(msg._buf));
+			}
+
 			_parent->_mutexMsg.lock();
 			_parent->_allMsg.push_back(msg);
 			_parent->_mutexMsg.unlock();
@@ -891,6 +930,18 @@ void ServerConnect::_write_tail(uint32_t size)
 				return;
 			}
 			assert(s == size);
+			if (NETWORK_LOG_LOW)
+			{
+				log_msg(
+					"上行->[{}:{}]：\n"
+					"消息id：{}\n"
+					"数据大小：{}\n"
+					"{}",
+					_remoteIp,
+					_remotePort,
+					_msgSend._head._id, _msgSend._head._size,
+					to_string_auto(_msgSend._buf));
+			}
 
 			_write_head();
 		});
