@@ -843,6 +843,21 @@ struct FileImp
     }
 };
 #endif
+
+#if DL_PLATFORM == DL_PLATFORM_APPLE
+struct FileImp
+{
+    std::string _pathFilesDir;
+    std::string _pathExternalFilesDir;
+    std::string _pathExternalStorageDirectory;
+    void Build()
+    {
+		_pathFilesDir = "/Users/zego/code/dl/out/";
+        _pathExternalFilesDir = _pathFilesDir;
+        _pathExternalStorageDirectory = _pathFilesDir;
+    }
+};
+#endif
 FileImp g_fileImp;
 
 void InitFileSystem()

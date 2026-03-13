@@ -249,7 +249,16 @@ elseif (CMAKE_SYSTEM_NAME MATCHES "Linux")
 	target_link_libraries(${PROJECT_NAME} PRIVATE libcrypto.so)
 	target_link_libraries(${PROJECT_NAME} PRIVATE libssl.so)
 endif()
-
+if (APPLE)
+    # Apple Silicon
+    set(OPENSSL_ROOT_DIR "/opt/homebrew/opt/openssl@3")
+    # Intel Mac 替换为：set(OPENSSL_ROOT_DIR "/usr/local/opt/openssl@3")
+    
+    # 添加头文件路径
+    include_directories(${OPENSSL_ROOT_DIR}/include)
+    # 添加库路径
+    link_directories(${OPENSSL_ROOT_DIR}/lib)
+endif()
 # asio
 include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)
 # sqlite

@@ -195,41 +195,105 @@ enum class StringType
 //! 字符串操作
 namespace String
 { 
-/**
-* @brief 字符串 -> Float
-* @note 失败返回0
-*/
-inline Float toFloat(std::string_view str, Float default_v = 0)
-{
-	std::from_chars(str.data(), str.data() + str.size(), default_v);
-	return default_v;
-}
-/**
-* @brief 转为整数，失败返回设定的默认值
-* @note 不建议依赖默认值，会增加代码复杂度
-*/
-inline int toInt(std::string_view str, int default_v = 0)
-{
-	std::from_chars(str.data(), str.data() + str.size(), default_v);
-	return default_v;
-}
-/**
-* @brief 转为整数，失败返回设定的默认值
-* @note 不建议依赖默认值，会增加代码复杂度
-*/
-inline int64_t toInt64(std::string_view str, int64_t default_v = 0)
-{
-	std::from_chars(str.data(), str.data() + str.size(), default_v);
-	return default_v;
-}
-/**
-* @brief 转为整数，失败不修改原值
-*/
-inline bool getInt(std::string_view str, int& ret)
-{
-	std::from_chars_result r = std::from_chars(str.data(), str.data() + str.size(), ret);
-	return r.ec == std::errc();
-}
+
+	/**
+	* @brief 字符串 -> Float
+	* @note 失败返回0
+	*/
+	inline Float toFloat(std::string_view str, Float default_v = 0)
+	{
+#if DL_PLATFORM != DL_PLATFORM_APPLE
+		std::from_chars(str.data(), str.data() + str.size(), default_v);
+		return default_v;
+#else
+		if (str.empty())
+			return default_v;
+
+		if constexpr (std::is_same_v<Float, float>)
+		{
+			try
+			{
+				return std::stof(str.data());
+			}
+			catch (...)
+			{
+				return default_v;
+			}
+		}
+		else if constexpr (std::is_same_v<Float, double>)
+		{
+			try
+			{
+				return std::stod(str.data());
+			}
+			catch (...)
+			{
+				return default_v;
+			}
+		}
+#endif
+	}
+	/**
+	* @brief 转为整数，失败返回设定的默认值
+	* @note 不建议依赖默认值，会增加代码复杂度
+	*/
+	inline int toInt(std::string_view str, int default_v = 0)
+	{
+#if DL_PLATFORM != DL_PLATFORM_APPLE
+		std::from_chars(str.data(), str.data() + str.size(), default_v);
+		return default_v;
+#else
+		try
+		{
+			return std::stoi(str.data());
+		}
+		catch (...)
+		{
+			return default_v;
+		}
+#endif
+	}
+	/**
+	* @brief 转为整数，失败返回设定的默认值
+	* @note 不建议依赖默认值，会增加代码复杂度
+	*/
+	inline int64_t toInt64(std::string_view str, int64_t default_v = 0)
+	{
+#if DL_PLATFORM != DL_PLATFORM_APPLE
+		std::from_chars(str.data(), str.data() + str.size(), default_v);
+		return default_v;
+#else
+		try
+		{
+			return std::stoll(str.data());
+		}
+		catch (...)
+		{
+			return default_v;
+		}
+#endif
+	}
+	/**
+	* @brief 转为整数，失败不修改原值
+	*/
+	inline bool getInt(std::string_view str, int& ret)
+	{
+
+#if DL_PLATFORM != DL_PLATFORM_APPLE
+		std::from_chars_result r = std::from_chars(str.data(), str.data() + str.size(), ret);
+		return r.ec == std::errc();
+#else
+		try
+		{
+			ret = std::stoi(str.data());
+		}
+		catch (...)
+		{
+			return false;
+		}
+		return true;
+#endif
+	}
 
 /**
 * @brief 字符串 -> Point

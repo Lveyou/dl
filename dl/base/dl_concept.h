@@ -15,13 +15,13 @@
 #if (DL_PLATFORM == DL_PLATFORM_ANDROID)
 #include <concepts>
 #endif
+#include <concepts>
 
 #include "system/dl_platform.h"
 
 namespace dl
 {
-#if (DL_PLATFORM != DL_PLATFORM_ANDROID)
-//标准库为小写下划线命名，我们使用大写开头
+#if ((DL_PLATFORM != DL_PLATFORM_ANDROID) && (DL_PLATFORM != DL_PLATFORM_APPLE))//标准库为小写下划线命名，我们使用大写开头
 template<typename T>
 concept PopFrontAble = requires(T x) { x.pop_front(); };
 

@@ -68,6 +68,10 @@ set(CMAKE_CXX_STANDARD 23)
 #    add_link_options(-stdlib=libc++ -lc++abi)
 #endif()
 
+if (APPLE)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -stdlib=libc++")
+endif()
+
 message("------------------第三方库option------------------")
 if(DEFINED BUILD_DOCS)
         unset(BUILD_DOCS CACHE)
@@ -140,7 +144,16 @@ message("------------------flac 音频格式库-----------")
 add_subdirectory ("third/flac")
 message("------------------openal-soft 音频库-----------")
 if (NOT CMAKE_SYSTEM_NAME MATCHES "Linux")
-	add_subdirectory ("third/openal-soft")
+    # Mac系统（Darwin）下，先修复openal-soft的dl依赖问题
+    if (CMAKE_SYSTEM_NAME MATCHES "Darwin")
+        # 定义CMAKE_DL_LIBS（Mac下指向系统dl库），避免openal-soft找不到dl目标
+        set(CMAKE_DL_LIBS "-ldl")
+        # 强制跳过openal-soft的export/install（核心报错点）
+        set(OPENAL_BUILD_INSTALL OFF CACHE BOOL "Disable OpenAL install" FORCE)
+        set(OPENAL_BUILD_EXAMPLES OFF CACHE BOOL "Disable OpenAL examples" FORCE)
+    endif()
+    # 再添加openal-soft子目录
+    add_subdirectory ("third/openal-soft")
 endif()
 message("------------------rtmidi midi库-----------")
 if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
