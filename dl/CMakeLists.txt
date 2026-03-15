@@ -138,6 +138,10 @@ endif()
 elseif(CMAKE_SYSTEM_NAME MATCHES "Android")
 #include_directories(${CMAKE_SOURCE_DIR}/third/libiconv/include)
 #target_link_libraries(${PROJECT_NAME} PRIVATE Libiconv)
+elseif(CMAKE_SYSTEM_NAME MATCHES "Darwin")
+# 查找 iconv 库（兼容系统/新版）
+find_library(ICONV_LIBRARY NAMES iconv libiconv)
+target_link_libraries(${PROJECT_NAME} PRIVATE ${ICONV_LIBRARY})
 endif()
 
 if (NOT DL_DISABLE_RENDER)
@@ -159,7 +163,8 @@ if (NOT DL_DISABLE_AUDIO)
 	if (NOT CMAKE_SYSTEM_NAME MATCHES "Linux")
 		target_link_libraries(${PROJECT_NAME} PRIVATE OpenAL)
 	else()
-		target_link_libraries(${PROJECT_NAME} PRIVATE libopenal.so)
+		find_package(OpenAL REQUIRED)
+		target_link_libraries(${PROJECT_NAME} PRIVATE OpenAL)
 	endif()
 endif()
 #rtmidi
@@ -247,11 +252,22 @@ if (CMAKE_SYSTEM_NAME MATCHES "Windows")
 			Crypt32.lib)
 		endif()
 	endif()
-elseif (CMAKE_SYSTEM_NAME MATCHES "Linux")
-	target_link_libraries(${PROJECT_NAME} PRIVATE libcrypto.so)
-	target_link_libraries(${PROJECT_NAME} PRIVATE libssl.so)
+elseif (CMAKE_SYSTEM_NAME MATCHES "Linux" OR CMAKE_SYSTEM_NAME MATCHES "Darwin")
+	find_package(OpenSSL REQUIRED)	
+	# 链接 libcrypto
+	target_include_directories(${PROJECT_NAME} PRIVATE ${OPENSSL_INCLUDE_DIR})
+	target_link_libraries(${PROJECT_NAME} PRIVATE ${OPENSSL_CRYPTO_LIBRARY})  # 显式链接 libcrypto
 endif()
-
+if (APPLE)
+    # Apple Silicon
+    set(OPENSSL_ROOT_DIR "/opt/homebrew/opt/openssl@3")
+    # Intel Mac 替换为：set(OPENSSL_ROOT_DIR "/usr/local/opt/openssl@3")
+    
+    # 添加头文件路径
+    include_directories(${OPENSSL_ROOT_DIR}/include)
+    # 添加库路径
+    link_directories(${OPENSSL_ROOT_DIR}/lib)
+endif()
 # asio
 include_directories(${CMAKE_SOURCE_DIR}/third/asio/include)
 # sqlite

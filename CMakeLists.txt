@@ -58,7 +58,9 @@ endif()
 
 # 使用C++最新标准
 set(CMAKE_CXX_STANDARD 23)
-
+if (APPLE)
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -stdlib=libc++ -lc++abi")
+endif()
 # CentOs无默认源，暂还是使用stdlibc++
 # Clang 使用 libc++ 标准库
 #if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -67,6 +69,10 @@ set(CMAKE_CXX_STANDARD 23)
 #    # 链接选项：链接 libc++ + libc++abi（异常处理库）
 #    add_link_options(-stdlib=libc++ -lc++abi)
 #endif()
+
+if (APPLE)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -stdlib=libc++")
+endif()
 
 message("------------------第三方库option------------------")
 if(DEFINED BUILD_DOCS)
@@ -83,6 +89,9 @@ if(DEFINED ALSOFT_INSTALL)
         unset(ALSOFT_INSTALL CACHE)
 endif()
 if (CMAKE_SYSTEM_NAME MATCHES "Android")
+option(ALSOFT_INSTALL "解决安卓openal报错" OFF)
+endif()
+if (CMAKE_SYSTEM_NAME MATCHES "Darwin")
 option(ALSOFT_INSTALL "解决安卓openal报错" OFF)
 endif()
 
@@ -140,7 +149,16 @@ message("------------------flac 音频格式库-----------")
 add_subdirectory ("third/flac")
 message("------------------openal-soft 音频库-----------")
 if (NOT CMAKE_SYSTEM_NAME MATCHES "Linux")
-	add_subdirectory ("third/openal-soft")
+    # Mac系统（Darwin）下，先修复openal-soft的dl依赖问题
+    if (CMAKE_SYSTEM_NAME MATCHES "Darwin")
+        # 定义CMAKE_DL_LIBS（Mac下指向系统dl库），避免openal-soft找不到dl目标
+        set(CMAKE_DL_LIBS "-ldl")
+        # 强制跳过openal-soft的export/install（核心报错点）
+        set(OPENAL_BUILD_INSTALL OFF CACHE BOOL "Disable OpenAL install" FORCE)
+        set(OPENAL_BUILD_EXAMPLES OFF CACHE BOOL "Disable OpenAL examples" FORCE)
+    endif()
+    # 再添加openal-soft子目录
+    add_subdirectory ("third/openal-soft")
 endif()
 message("------------------rtmidi midi库-----------")
 if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
@@ -161,10 +179,11 @@ message("------------------lua 脚本语言库-----------")
 add_subdirectory ("third/lua")
 add_subdirectory ("third/LuaBridge3")
 message("------------------infoware 硬件信息库-----------")
-if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
+if (CMAKE_HOST_SYSTEM_PROCESSOR MATCHES "AMD64")
 set(INFOWARE_PCI_IDS_PATH ${CMAKE_SOURCE_DIR}/third/infoware/pci.ids CACHE FILEPATH "使用本地piiids" FORCE)
 add_subdirectory ("third/infoware")
 endif()
+
 message("------------------wcwidth 字符宽度检测-----------")
 add_subdirectory ("third/wcwidth")
 message("------------------simde 向量化计算-----------")

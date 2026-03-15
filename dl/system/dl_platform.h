@@ -15,6 +15,7 @@
 #define DL_PLATFORM_WIN32 1
 #define DL_PLATFORM_LINUX 2
 #define DL_PLATFORM_ANDROID 3
+#define DL_PLATFORM_APPLE 4
 
 #define DL_PLATFORM DL_PLATFORM_ERROR
 
@@ -31,6 +32,11 @@
 #ifdef __ANDROID__
 #undef	DL_PLATFORM
 #define	DL_PLATFORM DL_PLATFORM_ANDROID
+#endif
+
+#ifdef __APPLE__
+#undef	DL_PLATFORM
+#define	DL_PLATFORM DL_PLATFORM_APPLE
 #endif
 
 //! 是否64位

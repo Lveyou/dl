@@ -14,7 +14,7 @@
 #include "dl_platform.h"
 
 #include <string>
-#if DL_PLATFORM != DL_PLATFORM_ANDROID
+#ifdef __x86_64__
 #include <infoware/infoware.hpp>
 #endif
 

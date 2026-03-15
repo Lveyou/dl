@@ -10,7 +10,7 @@
 
 #ifndef ASIO_DETAIL_CONFIG_HPP
 #define ASIO_DETAIL_CONFIG_HPP
-
+#define ASIO_HAS_STD_EXCEPTION_PTR 0
 // boostify: non-boost code starts here
 #if !defined(ASIO_STANDALONE)
 # if !defined(ASIO_ENABLE_BOOST)
@@ -173,7 +173,7 @@
 # define ASIO_HAS_STD_FUTURE 1
 # define ASIO_HAS_STD_TUPLE 1
 # define ASIO_HAS_STD_IOSTREAM_MOVE 1
-# define ASIO_HAS_STD_EXCEPTION_PTR 1
+# define ASIO_HAS_STD_EXCEPTION_PTR 0
 # define ASIO_HAS_STD_NESTED_EXCEPTION 1
 # define ASIO_HAS_STD_HASH 1
 #endif // !defined(ASIO_DISABLE_CXX11_MACROS)
