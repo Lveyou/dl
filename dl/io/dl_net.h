@@ -202,7 +202,7 @@ public:
 	void SetCbDisconnect(CbDisconnect func);
 
 
-	template<IsEnum E, IsPod T>
+	template<IsEnum E, IsPod T, std::enable_if_t<std::is_pod_v<T>, bool> = true>
 	void Send(int sokect_id, E msg_id, const T& a)
 	{
 		BufferView buf = CreateBufferView(a);

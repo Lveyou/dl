@@ -58,7 +58,9 @@ endif()
 
 # 使用C++最新标准
 set(CMAKE_CXX_STANDARD 23)
-
+if (APPLE)
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -stdlib=libc++ -lc++abi")
+endif()
 # CentOs无默认源，暂还是使用stdlibc++
 # Clang 使用 libc++ 标准库
 #if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -87,6 +89,9 @@ if(DEFINED ALSOFT_INSTALL)
         unset(ALSOFT_INSTALL CACHE)
 endif()
 if (CMAKE_SYSTEM_NAME MATCHES "Android")
+option(ALSOFT_INSTALL "解决安卓openal报错" OFF)
+endif()
+if (CMAKE_SYSTEM_NAME MATCHES "Darwin")
 option(ALSOFT_INSTALL "解决安卓openal报错" OFF)
 endif()
 
@@ -174,10 +179,11 @@ message("------------------lua 脚本语言库-----------")
 add_subdirectory ("third/lua")
 add_subdirectory ("third/LuaBridge3")
 message("------------------infoware 硬件信息库-----------")
-if (NOT CMAKE_SYSTEM_NAME MATCHES "Android")
+if (CMAKE_HOST_SYSTEM_PROCESSOR MATCHES "AMD64")
 set(INFOWARE_PCI_IDS_PATH ${CMAKE_SOURCE_DIR}/third/infoware/pci.ids CACHE FILEPATH "使用本地piiids" FORCE)
 add_subdirectory ("third/infoware")
 endif()
+
 message("------------------wcwidth 字符宽度检测-----------")
 add_subdirectory ("third/wcwidth")
 message("------------------simde 向量化计算-----------")

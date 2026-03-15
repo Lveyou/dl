@@ -12,7 +12,8 @@
 #pragma once
 
 #include "dl_platform.h"
-#if (DL_PLATFORM != DL_PLATFORM_ANDROID && DL_PLATFORM != DL_PLATFORM_APPLE) 
+#include <string>
+#ifdef __x86_64__
 #include <infoware/infoware.hpp>
 #endif
 

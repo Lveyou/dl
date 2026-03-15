@@ -21,18 +21,18 @@ constexpr std::array<std::string_view, 4> TIP_LV2 = {
 	"不要乱点！"
 };
 
-constexpr Position POS_LT = { 20.0, 20.0 };
-constexpr Float LENGTH_GRID = 60;
-constexpr Position SIZE_GRID = toLonger(LENGTH_GRID);
-constexpr Position SIZE_BOARD = SIZE_GRID * 9.0_f;
-constexpr Float WIDTH_GRID_LINE_0 = 4;
-constexpr Float WIDTH_GRID_LINE_1 = 2;
-constexpr float ORDER_BOARD = 0.5f;
-constexpr float ORDER_GRID_LINE_0 = Math::OffsetOrder(ORDER_BOARD, -1);
-constexpr float ORDER_GRID_LINE_1 = Math::OffsetOrder(ORDER_BOARD, -2);
-constexpr float ORDER_NUMBER = Math::OffsetOrder(ORDER_BOARD, -4);
-constexpr float ORDER_MOUSE = Math::OffsetOrder(ORDER_BOARD, -5);
-constexpr float ORDER_MOUSE_TEXT = Math::OffsetOrder(ORDER_BOARD, -6);
+const Position POS_LT = { 20.0, 20.0 };
+const Float LENGTH_GRID = 60;
+const Position SIZE_GRID = toLonger(LENGTH_GRID);
+const Position SIZE_BOARD = SIZE_GRID * 9.0_f;
+const Float WIDTH_GRID_LINE_0 = 4;
+const Float WIDTH_GRID_LINE_1 = 2;
+const float ORDER_BOARD = 0.5f;
+const float ORDER_GRID_LINE_0 = Math::OffsetOrder(ORDER_BOARD, -1);
+const float ORDER_GRID_LINE_1 = Math::OffsetOrder(ORDER_BOARD, -2);
+const float ORDER_NUMBER = Math::OffsetOrder(ORDER_BOARD, -4);
+const float ORDER_MOUSE = Math::OffsetOrder(ORDER_BOARD, -5);
+const float ORDER_MOUSE_TEXT = Math::OffsetOrder(ORDER_BOARD, -6);
 
 GameSudo::GameSudo() :
 	_diff{ 0 },

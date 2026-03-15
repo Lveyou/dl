@@ -3,7 +3,6 @@
 #include <asio.hpp>
 
 #include "system/dl_time.h"
-
 namespace dl
 {
 Network* g_net;

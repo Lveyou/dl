@@ -5,7 +5,7 @@
 #include "io/dl_log.h"
 #include "base/dl_string.h"
 
-#if DL_PLATFORM != DL_PLATFORM_ANDROID
+#if DL_PLATFORM != DL_PLATFORM_ANDROID && DL_PLATFORM != DL_PLATFORM_APPLE
 
 namespace dl::Infoware
 {
