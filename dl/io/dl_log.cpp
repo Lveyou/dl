@@ -327,7 +327,7 @@ void log(std::string_view str, const std::source_location location /*= std::sour
 	log_imp(str, location);
 }
 
-#else
+#elif (DL_PLATFORM != DL_PLATFORM_ANDROID)
 
 void log(std::string_view str)
 {

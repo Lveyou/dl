@@ -12,15 +12,13 @@
 #pragma once
 
 #include "system/dl_platform.h"
-#if (DL_PLATFORM == DL_PLATFORM_ANDROID)
-#include <concepts>
-#endif
 
-#include "system/dl_platform.h"
+#include <type_traits>
+#include <concepts>
 
 namespace dl
 {
-#if (DL_PLATFORM != DL_PLATFORM_ANDROID)
+#if 1//(DL_PLATFORM != DL_PLATFORM_ANDROID)
 //标准库为小写下划线命名，我们使用大写开头
 template<typename T>
 concept PopFrontAble = requires(T x) { x.pop_front(); };
@@ -47,10 +45,10 @@ concept IsTrivial = std::is_trivial<T>::value;
 
 //标准布局 与 平凡类型 的组合
 template<typename T>
-concept IsPod = std::is_pod<T>::value;
+concept IsPod = std::is_trivial_v<T> && std::is_standard_layout_v<T>;
 
 template<typename T>
-concept IsNotPod = !std::is_pod<T>::value;
+concept IsNotPod = !std::is_trivial_v<T> || !std::is_standard_layout_v<T>;
 
 //! 平凡可复制 唯一可以使用std::memcpy和fstream::write/read的类型
 template<typename T>

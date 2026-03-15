@@ -213,7 +213,7 @@ constexpr Array<T, M + 1> toLonger(const T& v)
 {
 	Array<T, M + 1> ret;
 	for (size_t i = 0; i < M + 1; ++i)
-		ret[i] = v;
+		ret._data[i] = v; // clang需要直接访问_data才能生成常量表达式
 	return ret;
 }
 /**

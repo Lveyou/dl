@@ -45,4 +45,29 @@ consteval bool is_x64()
 #endif
 #endif
 
+
+// CPU架构
+#define DL_CPU_ARCH_ERROR 0
+#define DL_CPU_ARCH_AMD64 0
+#define DL_CPU_ARCH_ARM64 1
+#define DL_CPU_ARCH_X86 2
+#define DL_CPU_ARCH_ARM 3
+
+#define DL_CPU_ARCH DL_CPU_ARCH_ERROR
+
+#if defined(__x86_64__) || defined(_M_X64)
+#undef	DL_CPU_ARCH
+#define	DL_CPU_ARCH DL_CPU_ARCH_AMD64
+#elif defined(__arm64__) || defined(__aarch64__) || defined(_M_ARM64)
+#undef	DL_CPU_ARCH
+#define	DL_CPU_ARCH DL_CPU_ARCH_ARM64
+#elif defined(__arm__) || defined(_M_ARM)
+#undef	DL_CPU_ARCH
+#define	DL_CPU_ARCH DL_CPU_ARCH_ARM
+#elif defined(__i386__) || defined(_M_IX86)
+#undef	DL_CPU_ARCH
+#define	DL_CPU_ARCH DL_CPU_ARCH_X86
+#endif
+
+
 #define DL_ENDIAN_LITTLE can-not-use

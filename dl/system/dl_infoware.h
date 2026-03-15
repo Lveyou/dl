@@ -12,6 +12,8 @@
 #pragma once
 
 #include "dl_platform.h"
+
+#include <string>
 #if DL_PLATFORM != DL_PLATFORM_ANDROID
 #include <infoware/infoware.hpp>
 #endif
