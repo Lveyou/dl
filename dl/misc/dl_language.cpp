@@ -70,6 +70,8 @@ void Language::LoadXlsx(std::string_view path_name)
 
 std::string_view Language::Get(std::string_view tag, std::string_view name)
 {
+    if(_typeCur >= _data.size())
+        return "type_error";
 	MulTag& vec_tag = _data[_typeCur];
 	auto iter = vec_tag.find(tag);
 	if (iter == vec_tag.end())

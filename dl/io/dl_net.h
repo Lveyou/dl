@@ -24,6 +24,8 @@ namespace dl
 constexpr uint8_t NETWORK_MESSAGE_TAG = 0x1e;
 constexpr bool NETWORK_LOG_CLIENT = true;
 constexpr bool NETWORK_LOG_SERVER = true;
+constexpr bool NETWORK_LOG_CLIENT_UDP = true;
+constexpr bool NETWORK_LOG_SERVER_UDP = true;
 
 #ifndef NDEBUG
 constexpr bool NETWORK_LOG_LOW = true; // 更底层的上下行日志（write、read完成后）
@@ -163,6 +165,7 @@ private:
 	Thread* _tSend;
 	Thread* _tRecv;
 	std::atomic_bool _bEnd;
+	std::atomic_bool _bValid;
 	TcpMessageList _bufListSend;
 	TcpMessageList _bufListRecv;
 	TcpMessage _msgTemp;
@@ -185,6 +188,14 @@ private:
 		else
 			return nullptr;
 	}
+
+	bool _check_valid()
+	{
+		if (_bValid)
+			return true;
+		log_warn("未调用 Connent，或无网络权限，后续调用无效！");
+		return false;
+	}
 };
 
 class ServerImp;
@@ -202,7 +213,7 @@ public:
 	void SetCbDisconnect(CbDisconnect func);
 
 
-	template<IsEnum E, IsPod T, std::enable_if_t<std::is_pod_v<T>, bool> = true>
+	template<IsEnum E, IsPod T>
 	void Send(int sokect_id, E msg_id, const T& a)
 	{
 		BufferView buf = CreateBufferView(a);
@@ -314,6 +325,7 @@ public:
 	~ClientUdp();
 private:
 	ClientUdpImp* _imp;
+	std::atomic_bool _bValid;
 	std::atomic_bool _bEnd;
 	Thread* _tSend;
 	Thread* _tRecv;
@@ -323,6 +335,14 @@ private:
 
 	static void _thread_send(void*);
 	static void _thread_recv(void*);
+
+	bool _check_valid()
+	{
+		if (_bValid)
+			return true;
+		log_warn("未调用 SetAddress，或无网络权限，后续调用无效！");
+		return false;
+	}
 };
 
 class ServerUdpImp;
@@ -331,7 +351,7 @@ class ServerUdp
 {
 	friend class ServerUdpImp;
 public:
-	void Start(std::string_view ip, uint16_t port);
+	bool Start(std::string_view ip, uint16_t port);
 
 	UdpMessage* GetPopMsg() 
 	{ 

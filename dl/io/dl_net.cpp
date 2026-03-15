@@ -219,16 +219,29 @@ public:
 	asio::io_context _ioContext; 
 	asio::ip::udp::endpoint _endpoint;
 	asio::ip::udp::socket _socket;
+	std::string _remoteIp;
+	uint16_t _remotePort;
 
 	ClientUdpImp() :
 		_socket{ _ioContext }
 	{}
-	void _init(const asio::ip::address& addr, asio::ip::port_type port, bool broadcast)
+	bool _init(const asio::ip::address& addr, asio::ip::port_type port, bool broadcast)
 	{
-		_endpoint = asio::ip::udp::endpoint{ addr, port };
-		_socket.open(_endpoint.protocol());
-		if (broadcast)
-			_socket.set_option(asio::socket_base::broadcast(true));
+        try
+        {
+            _endpoint = asio::ip::udp::endpoint{ addr, port };
+            _socket.open(_endpoint.protocol());
+            if (broadcast)
+                _socket.set_option(asio::socket_base::broadcast(true));
+			_remoteIp = _endpoint.address().to_string();
+			_remotePort = _endpoint.port();
+			return true;
+        }
+        catch(std::system_error& e)
+        {
+            log_err0(e);
+        }
+		return false;
 	}
 };
 // udp服务器
@@ -251,18 +264,26 @@ public:
 	{
 	}
 
-	void _init(const asio::ip::address& addr, asio::ip::port_type port)
+	bool _init(const asio::ip::address& addr, asio::ip::port_type port)
 	{
-		asio::ip::udp::endpoint listen_endpoint{ addr, port };
+        try
+        {
+            asio::ip::udp::endpoint listen_endpoint{ addr, port };
 
-		_socket.open(listen_endpoint.protocol());
-		_socket.set_option(asio::ip::udp::socket::reuse_address(true));
-		_socket.bind(listen_endpoint);
-
+            _socket.open(listen_endpoint.protocol());
+            _socket.set_option(asio::ip::udp::socket::reuse_address(true));
+            _socket.bind(listen_endpoint);
+			return true;
+        }
+        catch (std::system_error& e)
+        {
+            log_err0(e);
+        }
 		// 广播不需要加入多播组
 		// Join the multicast group.
 		/*socket_.set_option(
 			asio::ip::multicast::join_group(multicast_address));*/
+		return false;
 	}
 
 	bool _read()
@@ -293,10 +314,16 @@ public:
 		msg._port = _endpoint.port();
 		_parent->_listMsg.Add(msg);
 
-#ifdef DL_NETWORK_DEBUG_INFO
-		log_msg("ServerUDP Recv << [{}:{}]：\n{}", _endpoint.address().to_string(), _endpoint.port(),
-			to_string_auto(CreateBufferView(_buf, length)));
-#endif
+		if (NETWORK_LOG_LOW)
+		{
+			log_msg("下行<-[{}:{}]：\n"
+				"数据大小：{}\n"
+				"{}",
+				msg._ip,
+				msg._port,
+				msg._buf.size(),
+				to_string_auto(msg._buf));
+		}
 		_read();
 	}
 };
@@ -360,6 +387,7 @@ bool Client::Connent(std::string_view ip, uint16_t port)
 		_imp->_remoteIp = _imp->_socket.remote_endpoint().address().to_string();
 		_imp->_remotePort = _imp->_socket.remote_endpoint().port();
 
+		_bValid = true;
 		return true;
 	}
 	catch (std::exception& e)
@@ -371,6 +399,8 @@ bool Client::Connent(std::string_view ip, uint16_t port)
 
 void Client::Send(uint32_t msg_id, BufferView buf)
 {
+	if (!_check_valid())
+		return;
 	TcpMessage msg;
 	msg._head._id = msg_id;
 	msg._buf = CreateBuffer(buf);
@@ -383,9 +413,10 @@ std::string Client::GetRemoteAddressString()
 }
 
 Client::Client() :
+	_bValid{ false },
+	_bEnd{ false },
 	_tSend{ nullptr },
-	_tRecv{ nullptr },
-	_bEnd{ false }
+	_tRecv{ nullptr }
 {
 	_imp = new ClientImp;
 }
@@ -615,160 +646,6 @@ void Server::_thread_run(void* p)
 }
 
 
-//--------------------------------------Udp Client
-//bool ClientUdp::Connent()
-//{
-//	_imp->_endpoint( { asio::ip::make_address(ip), port };
-//	_imp->
-//
-//	_t = g_thread->Create();
-//	_t->Start(_thread_run, this);
-//
-//	return true;
-//}
-
-ClientUdp::ClientUdp() :
-	_bEnd{ false },
-	_tSend{ nullptr },
-	_tRecv{ nullptr }
-{
-	_imp = new ClientUdpImp();
-}
-
-ClientUdp::~ClientUdp()
-{
-	_bEnd = true;
-	delete _imp;
-	delete _tSend;
-	delete _tRecv;
-}
-
-void ClientUdp::SetAddress(std::string_view ip, uint16_t port, bool broadcast /*= false*/)
-{
-	_imp->_init(asio::ip::make_address(ip), port, broadcast);
-}
-
-
-
-void ClientUdp::Send(BufferView buf)
-{
-	if (!_tSend)
-	{
-		_tSend = g_thread->Create();
-		_tSend->Start(_thread_send, this);
-
-		_tRecv = g_thread->Create();
-		_tRecv->Start(_thread_recv, this);
-	}
-	_bufListSend.Add(CreateBuffer(buf));
-}
-
-void ClientUdp::_thread_send(void* p)
-{
-	// 子线程
-	ClientUdp* c = (ClientUdp*)p;
-
-	while (!c->_bEnd)
-	{
-		Buffer buf;
-		if (!c->_bufListSend.PopFront(buf))
-		{
-			g_time->Sleep();
-			continue;
-		}
-		//
-		std::error_code ec;
-		size_t size;
-		try
-		{
-			size = c->_imp->_socket.send_to(asio::buffer(buf), c->_imp->_endpoint);
-		}
-		catch (std::system_error& e)
-		{
-			log_err0(e);
-		}
-		assert(size == buf.size());
-
-#ifdef DL_NETWORK_DEBUG_INFO
-		log_msg("上行->[{}:{}]：\n{}", 
-			c->_imp->_endpoint.address().to_string(), c->_imp->_endpoint.port(),
-			to_string_auto(buf));
-#endif
-	}
-}
-
-void ClientUdp::_thread_recv(void* p)
-{
-	// 子线程
-	ClientUdp* c = (ClientUdp*)p;
-
-	while (!c->_bEnd)
-	{
-		std::error_code ec;
-		Buffer buf;
-		size_t size;
-		try
-		{
-			size = c->_imp->_socket.receive_from(asio::buffer(buf), c->_imp->_endpoint);
-		}
-		catch (std::system_error& e)
-		{
-			if(e.code().value() == 10004)
-				break;
-			log_err0(e);
-		}
-		assert(size == buf.size());
-
-#ifdef DL_NETWORK_DEBUG_INFO
-		log_msg("下行<-[{}:{}]：\n{}", 
-			c->_imp->_endpoint.address().to_string(), c->_imp->_endpoint.port(),
-			to_string_auto(buf));
-#endif
-		c->_bufListRecv.Add(buf);
-	}
-}
-
-//--------------------------------------Udp Server
-void ServerUdp::Start(std::string_view ip, uint16_t port)
-{
-	_imp->_init(asio::ip::make_address(ip), port);
-	_imp->_read();
-
-	_t = g_thread->Create();
-	_t->Start(_thread_run, this);
-}
-
-std::string ServerUdp::GetIp()
-{
-	return _imp->_socket.local_endpoint().address().to_string();
-}
-
-uint16_t ServerUdp::GetPort()
-{
-	return _imp->_socket.local_endpoint().port();
-}
-
-ServerUdp::ServerUdp()
-{
-	_imp = new ServerUdpImp(this);
-}
-
-ServerUdp::~ServerUdp()
-{
-	_imp->_ioContext.stop();
-	// 先删除线程，等待执行完后，再删自己
-	delete _t;
-	delete _imp;
-}
-
-void ServerUdp::_thread_run(void* p)
-{
-	//-----------------------子线程----------------------------
-	ServerUdp* s = (ServerUdp*)p;
-	s->_imp->_ioContext.run();
-}
-
-
 void ServerConnect::Send(uint32_t msg_id, BufferView buf)
 {
 	TcpMessage msg;
@@ -945,5 +822,190 @@ void ServerConnect::_write_tail(uint32_t size)
 			_write_head();
 		});
 }
+
+//--------------------------------------Udp Client
+//bool ClientUdp::Connent()
+//{
+//	_imp->_endpoint( { asio::ip::make_address(ip), port };
+//	_imp->
+//
+//	_t = g_thread->Create();
+//	_t->Start(_thread_run, this);
+//
+//	return true;
+//}
+
+ClientUdp::ClientUdp() :
+	_bValid{ false },
+	_bEnd{ false },
+	_tSend{ nullptr },
+	_tRecv{ nullptr }
+{
+	_imp = new ClientUdpImp();
+}
+
+ClientUdp::~ClientUdp()
+{
+	_bEnd = true;
+	delete _imp;
+	delete _tSend;
+	delete _tRecv;
+}
+
+void ClientUdp::SetAddress(std::string_view ip, uint16_t port, bool broadcast /*= false*/)
+{
+	_bValid = _imp->_init(asio::ip::make_address(ip), port, broadcast);
+}
+
+
+
+void ClientUdp::Send(BufferView buf)
+{
+	if (!_check_valid())
+		return;
+	if (!_tSend)
+	{
+		_tSend = g_thread->Create();
+		_tSend->Start(_thread_send, this);
+
+		_tRecv = g_thread->Create();
+		_tRecv->Start(_thread_recv, this);
+	}
+	_bufListSend.Add(CreateBuffer(buf));
+}
+
+void ClientUdp::_thread_send(void* p)
+{
+	// 子线程
+	ClientUdp* c = (ClientUdp*)p;
+
+	while (!c->_bEnd)
+	{
+		Buffer buf;
+		if (!c->_bufListSend.PopFront(buf))
+		{
+			g_time->Sleep();
+			continue;
+		}
+		//
+		std::error_code ec;
+		size_t size;
+		try
+		{
+			size = c->_imp->_socket.send_to(asio::buffer(buf), c->_imp->_endpoint);
+		}
+		catch (std::system_error& e)
+		{
+			log_err0(e);
+		}
+		assert(size == buf.size());
+
+		if (NETWORK_LOG_LOW)
+		{
+			log_msg(
+				"上行->[{}:{}]：\n"
+				"数据大小：{}\n"
+				"{}",
+				c->_imp->_remoteIp, c->_imp->_remotePort,
+				size,
+				to_string_auto(buf));
+		}
+	}
+}
+
+void ClientUdp::_thread_recv(void* p)
+{
+	// 子线程
+	ClientUdp* c = (ClientUdp*)p;
+
+	while (!c->_bEnd)
+	{
+		std::error_code ec;
+		Buffer buf;
+		size_t size;
+		try
+		{
+			size = c->_imp->_socket.receive_from(asio::buffer(buf), c->_imp->_endpoint);
+		}
+		catch (std::system_error& e)
+		{
+			if(e.code().value() == 10004)
+				break;
+			log_err0(e);
+		}
+		assert(size == buf.size());
+
+		if (NETWORK_LOG_LOW)
+		{
+			log_msg("下行<-[{}:{}]：\n"
+				"数据大小：{}\n"
+				"{}",
+				c->_imp->_remoteIp, c->_imp->_remotePort,
+				size,
+				to_string_auto(buf));
+		}
+		c->_bufListRecv.Add(buf);
+	}
+}
+
+//--------------------------------------Udp Server
+bool ServerUdp::Start(std::string_view ip, uint16_t port)
+{
+	if (!_imp->_init(asio::ip::make_address(ip), port))
+		return false;
+	
+	_imp->_read();
+
+	_t = g_thread->Create();
+	_t->Start(_thread_run, this);
+	return true;
+}
+
+std::string ServerUdp::GetIp()
+{
+    try
+    {
+        return _imp->_socket.local_endpoint().address().to_string();
+    }
+    catch (std::system_error& e)
+    {
+        log_err0(e);
+    }
+    return "127.0.0.1";
+}
+
+uint16_t ServerUdp::GetPort()
+{
+    try
+    {
+        return _imp->_socket.local_endpoint().port();
+    }
+    catch (std::system_error& e)
+    {
+        log_err0(e);
+    }
+    return 0;
+}
+
+ServerUdp::ServerUdp()
+{
+	_imp = new ServerUdpImp(this);
+}
+
+ServerUdp::~ServerUdp()
+{
+	_imp->_ioContext.stop();
+	// 先删除线程，等待执行完后，再删自己
+	delete _t;
+	delete _imp;
+}
+
+void ServerUdp::_thread_run(void* p)
+{
+	//-----------------------子线程----------------------------
+	ServerUdp* s = (ServerUdp*)p;
+	s->_imp->_ioContext.run();
+}
+
 
 }

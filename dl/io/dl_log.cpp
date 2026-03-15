@@ -328,7 +328,7 @@ void log(std::string_view str, const std::source_location location /*= std::sour
 }
 
 #elif (DL_PLATFORM != DL_PLATFORM_ANDROID)
-
+// 非windows、安卓
 void log(std::string_view str)
 {
 	std::cout << str << std::endl;
@@ -354,7 +354,6 @@ void log_err0(const std::system_error& e)
 #endif
 
 #if (DL_PLATFORM == DL_PLATFORM_ANDROID)
-
 #include <android/log.h>
 
 void log(std::string_view s)
@@ -372,10 +371,17 @@ void log_err0(const std::exception& e)
 	if (g_log->IsLevelLimit(LogSystem::Level::ERR))
 		return;
 	g_log->PushLevel(LogSystem::Level::ERR);
-	log("捕获到C++异常：" + CodeCvt::MultiByteToUtf8(e.what()));
+    log(fmt::format("捕获到C++异常：{}", e.what()));
 	g_log->Pop();
 }
-
+void log_err0(const std::system_error& e)
+{
+    if (g_log->IsLevelLimit(LogSystem::Level::ERR))
+        return;
+    g_log->PushLevel(LogSystem::Level::ERR);
+    log(fmt::format("捕获到系统异常[{}]：{}", e.code().value(), e.what()));
+    g_log->Pop();
+}
 #endif
 
 LogSystem::LogSystem() :

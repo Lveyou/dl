@@ -118,6 +118,7 @@ constexpr Dir8 GetDir8R(Dir8 dir)
 	case Dir8::RT:
 		return Dir8::LB;
     default:
+		break;
 	}
 	return Dir8::NONE;
 }

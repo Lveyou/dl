@@ -6,19 +6,22 @@
 <!--    <uses-feature android:name="android.hardware.vulkan.version" android:version="0x400003" android:required="true" />-->
 <!--    <uses-feature android:name="android.hardware.vulkan.level" android:version="0" android:required="true" />-->
 
+
+    <!-- 基础联网权限 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
+        android:label="@string/DL_APP_NAME"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.dl">
         <activity
             android:name="com.dl.project.MainActivity"
             android:configChanges="keyboardHidden|orientation"
-            android:screenOrientation="portrait"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

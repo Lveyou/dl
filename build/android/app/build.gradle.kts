@@ -1,10 +1,16 @@
+import com.android.build.api.dsl.Packaging
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
 }
 
+// 包名
 var DL_APPLICATION_ID = "com.dl.dl_chess"
+// 目标项目名字
 var DL_PROJECT_NAME = "dl_chess"
+// 实际显示的应用名字
+var DL_APP_NAME = "dl中国象棋"
 
 android {
     signingConfigs {
@@ -31,7 +37,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         externalNativeBuild {
             cmake {
-                cppFlags += "-std=c++20"
+                cppFlags += "-std=c++23"
             }
         }
     }
@@ -40,10 +46,12 @@ android {
         debug{
             buildConfigField("String", "DL_PROJECT_NAME", "\"${DL_PROJECT_NAME}\"")
             resValue("string", "DL_PROJECT_NAME", DL_PROJECT_NAME)
+            resValue("string", "DL_APP_NAME", DL_APP_NAME)
         }
         release {
             buildConfigField("String", "DL_PROJECT_NAME", "\"${DL_PROJECT_NAME}\"")
             resValue("string", "DL_PROJECT_NAME", DL_PROJECT_NAME)
+            resValue("string", "DL_APP_NAME", DL_APP_NAME)
 
             isMinifyEnabled = false
             proguardFiles(
@@ -73,6 +81,23 @@ android {
     sourceSets {
         getByName("main"){
             assets.srcDirs("../../../project/$DL_PROJECT_NAME/res")
+        }
+    }
+
+    // Native 库专属规则
+    packaging {
+        jniLibs {
+            excludes += "lib/x86/**"
+            excludes += "lib/x86_64/**"
+            excludes += "lib/armeabi-v7a/**"
+
+            excludes += "lib/arm64-v8a/libdl_chess_server.so"
+            excludes += "lib/arm64-v8a/libdl_editor.so"
+            excludes += "lib/arm64-v8a/libdl_midi.so"
+            excludes += "lib/arm64-v8a/libdl_snake.so"
+            excludes += "lib/arm64-v8a/libdl_test.so"
+            excludes += "lib/arm64-v8a/libHistorySim.so"
+            //keepDebugSymbols += "lib/arm64-v8a/lib$DL_PROJECT_NAME.so"
         }
     }
 }

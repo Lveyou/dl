@@ -14,7 +14,7 @@
 #include "dl_platform.h"
 
 #include <string>
-#ifdef __x86_64__
+#if ((DL_CPU_ARCH == DL_CPU_ARCH_AMD64 || DL_CPU_ARCH == DL_CPU_ARCH_X86) && DL_PLATFORM != DL_PLATFORM_ANDROID)
 #include <infoware/infoware.hpp>
 #endif
 
