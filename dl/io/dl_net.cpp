@@ -339,24 +339,22 @@ std::vector<std::string> Network::GetIpAddressLocal(bool ipv4 /*= true*/)
 {
 	std::vector<std::string> ret;
 
-	asio::io_service io_service;
-	asio::ip::tcp::resolver resolver(io_service);
-	asio::ip::tcp::resolver::query query(asio::ip::host_name(), "");
-	asio::ip::tcp::resolver::iterator endpoint_iterator;
+	asio::io_context io_context;
+	asio::ip::tcp::resolver resolver{ io_context };
+	asio::ip::tcp::resolver::results_type endpoints;
 	try
 	{
 		// 无网卡时，异常
-		endpoint_iterator = resolver.resolve(query);
+		endpoints = resolver.resolve(asio::ip::host_name(), "");
 	}
 	catch (...)
 	{
 		return {};
 	}
-	asio::ip::tcp::resolver::iterator end;
 
-	for (; endpoint_iterator != end; ++endpoint_iterator)
+	for (const auto& iter : endpoints)
 	{
-		asio::ip::basic_endpoint<asio::ip::tcp> ep = endpoint_iterator->endpoint();
+		asio::ip::tcp::endpoint ep = iter.endpoint();
 		if (!ep.address().is_loopback()
 			&& ep.address().is_v4() == ipv4)
 		{
@@ -372,9 +370,8 @@ bool Client::Connent(std::string_view ip, uint16_t port)
 	try
 	{
 		asio::ip::tcp::resolver r{ _imp->_ioContext };
-		asio::ip::tcp::resolver::query q{ ip.data(), std::to_string(port) };
 		asio::ip::tcp::resolver::results_type vec_ed =
-			r.resolve(q);
+			r.resolve(ip.data(), std::to_string(port));
 
 		asio::connect(_imp->_socket, vec_ed);
 
