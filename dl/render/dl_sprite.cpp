@@ -12,6 +12,12 @@ namespace dl
 void Sprite::Render()
 {
 #ifndef NDEBUG
+	if (_bRender)
+	{
+		log_err("此帧已调用了绘制，请勿重复调用！RenderSprite创建的精灵会自动Render！");
+		return;
+	}
+
 	if (g_input->KeyUp(KeyCode::PAUSE) && IsPickup())
 	{
 		log_pause("pause键检测当前精灵：{}", "xx");
@@ -29,7 +35,7 @@ void Sprite::Render()
 	}
 
 	g_factory->_render_sprite(this);
-
+	_bRender = true;
 }
 
 

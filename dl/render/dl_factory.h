@@ -269,8 +269,16 @@ public:
 	gcAnimation CloneAnimation(gcAnimation ani);
 
 	//------------------------Render--------------------------
+	/**
+	* @brief 创建临时精灵，并绘制
+	* @note 不能再调用Render
+	*/
 	gcSprite RenderSprite(std::string_view name, size_t index = 0);
 	gcSprite RenderSpriteDefault();
+	/**
+	* @brief 创建临时文本，并绘制
+	* @note 不能再调用Render
+	*/
 	gcText RenderText();
 	gcAnimation RenderAnimation(std::string_view name, std::string_view state, unsigned dir = 0);
 

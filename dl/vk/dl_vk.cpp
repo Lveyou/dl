@@ -3933,6 +3933,7 @@ void VK::Update()
 		for (int i = (int)canvas->_allSprite.size() - 1; i >= 0; --i)
 		{
 			Sprite* spr = canvas->_allSprite[i];
+			spr->_bRender = false;
 			DrawCallList dcl;
 			DrawCall& dc = dcl._dc;
 			dc._canvas = canvas;
@@ -4023,6 +4024,7 @@ void VK::Update()
 		for (size_t i = 0; i < canvas->_allSpriteTrans.size(); ++i)
 		{
 			Sprite* spr = canvas->_allSpriteTrans[i];
+			spr->_bRender = false;
 			DrawCallZ& dcz = _2d._tempDcListZ;
 			dcz._z = spr->GetOrder();
 			dcz._dcl._listSpr.clear();

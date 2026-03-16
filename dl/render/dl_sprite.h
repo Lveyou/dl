@@ -224,6 +224,10 @@ public:
 
 	~Sprite()
 	{
+#ifndef NDEBUG
+		if(_bRender)
+			log_err("已调用了绘制，但进行了释放，请持有精灵对象，或使用 RenderSprite创建临时精灵！");
+#endif
 		if (_bOwnCoor)
 			delete _coor;
 	}
@@ -237,7 +241,8 @@ private:
 		_bright{ 1.0f },
 		_ui(false),
 		_bOwnCoor{ false },
-		_bRoundPixel{ true }
+		_bRoundPixel{ true },
+		_bRender{}
 	{}
 
 	Quad _quad; // 64byte
@@ -260,6 +265,7 @@ private:
 	bool _bOwnCoor;// 拥有coor，为真时析构会delete coor
 
 	bool _bRoundPixel;// 像素取整
+	bool _bRender;// 此帧已绘制
 
 #ifndef NDEBUG
 	std::string _name;
