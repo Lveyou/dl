@@ -288,50 +288,46 @@ public:
 
 	void Render(Coor* coor) {
 		// 渲染蛇头
-		if (!_body.empty() && coor) {
+		if (!_body.empty())
+		{
 			PointU head = _body.front();
-			gcSprite headSprite = g_factory->CreateSprite("right");
-			if (headSprite) {
-				headSprite->SetOrder(0.7f);
+			gcSprite headSprite = g_factory->RenderSprite("right");
+			
+			headSprite->SetOrder(0.7f);
 				
-				// 使用精灵自身的AddCoor方法创建坐标系
-				headSprite->SetCoor(coor);
-				Coor* headCoor = headSprite->AddCoor();
-				if (headCoor) {
-					// 计算蛇头的位置
-					Position pos = toPosition(head * MAP_NODE_SIZE);
-					
-					// 根据移动方向旋转蛇头（弧度制）
-					float rotate = 0.0f;
-					switch (_dir) {
-					case Direction::UP:
-						rotate = 3.1415926535f / 2.0f; // 90度
-						// 调整位置，使旋转后蛇头保持在正确位置
-						headCoor->SetPosition(pos + Position{12.0f, 0.0f});
-						break;
-					case Direction::DOWN:
-						rotate = 3.0f * 3.1415926535f / 2.0f; // 270度
-						// 调整位置，使旋转后蛇头保持在正确位置
-						headCoor->SetPosition(pos + Position{0.0f, 12.0f});
-						break;
-					case Direction::LEFT:
-						rotate = 3.1415926535f; // 180度
-						// 调整位置，使旋转后蛇头保持在正确位置
-						headCoor->SetPosition(pos + Position{12.0f, 12.0f});
-						break;
-					case Direction::RIGHT:
-						rotate = 0.0f; // 0度
-						// 不需要调整位置
-						headCoor->SetPosition(pos);
-						break;
-					}
-					
-					headSprite->SetQuad(createQuad(Position{0.0f, 0.0f}, Position{12.0f, 12.0f}));
-					headCoor->SetRotate(rotate);
-					
-					headSprite->Render();
-				}
+			// 使用精灵自身的AddCoor方法创建坐标系
+			headSprite->SetCoor(coor);
+			Coor* headCoor = headSprite->AddCoor();
+			// 计算蛇头的位置
+			Position pos = toPosition(head * MAP_NODE_SIZE);
+
+			// 根据移动方向旋转蛇头（弧度制）
+			float rotate = 0.0f;
+			switch (_dir) {
+			case Direction::UP:
+				rotate = 3.1415926535f / 2.0f; // 90度
+				// 调整位置，使旋转后蛇头保持在正确位置
+				headCoor->SetPosition(pos + Position{ 12.0f, 0.0f });
+				break;
+			case Direction::DOWN:
+				rotate = 3.0f * 3.1415926535f / 2.0f; // 270度
+				// 调整位置，使旋转后蛇头保持在正确位置
+				headCoor->SetPosition(pos + Position{ 0.0f, 12.0f });
+				break;
+			case Direction::LEFT:
+				rotate = 3.1415926535f; // 180度
+				// 调整位置，使旋转后蛇头保持在正确位置
+				headCoor->SetPosition(pos + Position{ 12.0f, 12.0f });
+				break;
+			case Direction::RIGHT:
+				rotate = 0.0f; // 0度
+				// 不需要调整位置
+				headCoor->SetPosition(pos);
+				break;
 			}
+
+			headSprite->SetQuad(createQuad(Position{ 0.0f, 0.0f }, Position{ 12.0f, 12.0f }));
+			headCoor->SetRotate(rotate);
 		}
 	}
 
@@ -403,7 +399,6 @@ public:
 	void Update() {
 		_sprBg->SetQuad(createQuad(g_system->GetWindowSize(), false));
 		_sprBg->SetOrder(0.9f);
-		_sprBg->Render();
 
 		// 计算地图偏移量，使地图居中显示
 		Size mapSize = MAP_SIZE * MAP_NODE_SIZE;
@@ -416,18 +411,15 @@ public:
 		_txtFps->SetString("FPS: " + std::to_string(g_time->GetFPS()));
 		_txtFps->GetCoor()->SetPosition({ 10, 10 });
 		_txtFps->SetOrder(0.5f);
-		_txtFps->Render();
 
 		// 放置Score到围墙左上角上方
 		_txtScore->SetString("Score: " + std::to_string(_score));
 		_txtScore->GetCoor()->SetPosition({ offset[0], offset[1] - 30.0f });
 		_txtScore->SetOrder(0.5f);
-		_txtScore->Render();
 
 		// 放置操作提示文本到围墙左下角
 		_txtControl->GetCoor()->SetPosition({ offset[0], offset[1] + mapSize[1] + 10.0f });
 		_txtControl->SetOrder(0.5f);
-		_txtControl->Render();
 
 		// 处理输入
 		HandleInput();
@@ -482,6 +474,14 @@ public:
 				_snake.Render(_map.GetCoor());
 		}
 
+	}
+
+	void Render()
+	{
+		_sprBg->Render();
+		_txtFps->Render();
+		_txtScore->Render();
+		_txtControl->Render();
 	}
 
 private:

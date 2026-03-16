@@ -10,6 +10,7 @@ void Init() {
 
 void Run() {
 	g_Game->Update();
+	g_Game->Render();
 }
 
 int Main()
@@ -31,7 +32,7 @@ int Main()
 
 	g_system->Start(pw);
 
-
+	delete g_Game;
 	dl::Engine::Release();
 	return 0;
 }
