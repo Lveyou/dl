@@ -18,6 +18,9 @@ int Main()
 	log_msg("snake start");
 
 	g_factory->SetPath("img/","model/","out/","temp/");
+	
+	// 设置音频路径
+	g_audio->SetPath("sound/");
 
 	g_system->SetFuncInit(Init);
 	g_system->SetFuncRun(Run);
