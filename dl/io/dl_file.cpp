@@ -465,7 +465,7 @@ bool CheckPathFileModified(std::string_view path_name, const SearchRule& rule, s
 	log_info("尝试对文件夹进行改动检查：{}，缓存文件：{}", path_name, cache);
 
 
-	constexpr uint32_t VERSION = 1;
+	constexpr uint32_t VERSION = 2;
 
 
 	if (!IsExist(cache))
@@ -498,75 +498,71 @@ bool CheckPathFileModified(std::string_view path_name, const SearchRule& rule, s
 	}
 	else
 	{//cache文件存在
-		json j = Json::Parse(cache);
-		if (j.is_null())
-		{
-			log_err("cache加载失败：{}", cache);
-			return true;
-		}
 
-		//
-		uint32_t version;
-		Json::Get(j, "version", version);
-		if (version != VERSION)
-		{
-			log_err0("VERSION值不匹配！");
-			File::Delete(cache);
-			return true;
-		}
-
-		std::vector<FileInfoCrc> vec_file;
-		Json::Get(j, "files", vec_file);
-
-		// 读取到cache文件数据后，再与现有文件比对
 		bool not_match = false;
-
-		std::vector<std::string> mul_file;
-		GetPathFileAll(path_name, mul_file, rule);
-
-		// 数量不一致
-		if (vec_file.size() != mul_file.size())
+		do
 		{
-			log_msg("增加了文件：{} -> {}",
-				vec_file.size(), mul_file.size());
-			not_match = true;
-		}
-		else
-		{
-			auto iter = vec_file.begin();
-			//遍历文件夹所有文件
-			for (auto& iter_file : mul_file)
+			json j = Json::Parse(cache);
+			if (j.is_null())
 			{
-				////已经数据不够，说明新增加了文件
-				//if (iter == vec_file.end())
-				//{
-				//	not_match = true;
-				//	break;
-				//}
-
-				// 比较操作
-				time_t t = GetLastWriteTime(iter_file);
-				if (t != iter->_t)
-				{
-					log_msg("此文件时间戳变化：{}，t：{} -> {}",
-						iter_file, iter->_t, t);
-
-					uint32_t crc32 = GetCrc32(iter_file);
-
-					if (crc32 != iter->_crc32
-						|| iter_file != iter->_pathName)
-					{
-						log_msg("此文件内容被修改：{}，crc32：{} -> {}",
-							iter_file, iter->_crc32, crc32);
-						not_match = true;
-						break;
-					}
-				}
-				++iter;
+				log_err("cache加载失败：{}", cache);
+				not_match = true;
+				break;
 			}
-		}
 
+			//
+			uint32_t version;
+			Json::Get(j, "version", version);
+			if (version != VERSION)
+			{
+				log_msg("VERSION值不匹配！");
+				not_match = true;
+				break;
+			}
 
+			std::vector<FileInfoCrc> vec_file;
+			Json::Get(j, "files", vec_file);
+
+			// 读取到cache文件数据后，再与现有文件比对
+
+			std::vector<std::string> mul_file;
+			GetPathFileAll(path_name, mul_file, rule);
+
+			// 数量不一致
+			if (vec_file.size() != mul_file.size())
+			{
+				log_msg("增加了文件：{} -> {}",
+					vec_file.size(), mul_file.size());
+				not_match = true;
+			}
+			else
+			{
+				auto iter = vec_file.begin();
+				//遍历文件夹所有文件
+				for (auto& iter_file : mul_file)
+				{
+					// 比较操作
+					time_t t = GetLastWriteTime(iter_file);
+					if (t != iter->_t)
+					{
+						log_msg("此文件时间戳变化：{}，t：{} -> {}",
+							iter_file, iter->_t, t);
+
+						uint32_t crc32 = GetCrc32(iter_file);
+
+						if (crc32 != iter->_crc32
+							|| iter_file != iter->_pathName)
+						{
+							log_msg("此文件内容被修改：{}，crc32：{} -> {}",
+								iter_file, iter->_crc32, crc32);
+							not_match = true;
+							break;
+						}
+					}
+					++iter;
+				}
+			}
+		} while (false);
 
 		if (not_match && update)
 		{

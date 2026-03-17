@@ -199,6 +199,9 @@ public:
 	//! 硬件码（md5 长度32）
 	std::string GetHardwareId();
 
+	//! 返回用户名
+	std::string GetUserName();
+
 	//! 内部调用
 	void _add_drop_file(std::string_view str)
 	{

@@ -14,16 +14,26 @@
 #include <GLFW/glfw3.h>
 
 #if DL_PLATFORM == DL_PLATFORM_WIN32
+
 #define GLFW_EXPOSE_NATIVE_WIN32
 #include <GLFW/glfw3native.h>
+
 #elif DL_PLATFORM == DL_PLATFORM_LINUX
+
 #define GLFW_EXPOSE_NATIVE_X11
 #include <GLFW/glfw3native.h>
 #undef Bool
 #endif
 
-#else
+#elif DL_PLATFORM == DL_PLATFORM_ANDROID
+
 #include "system/dl_android.h"
+
+#elif DL_PLATFORM == DL_PLATFORM_APPLE
+
+#include <unistd.h> 
+#include <pwd.h>
+
 #endif
 
 
@@ -552,6 +562,22 @@ std::string System::GetHardwareId()
 #endif
 	return to_string_hex(Crypto::HashMd5(CreateBufferView(str)));
 
+}
+
+std::string System::GetUserName()
+{
+#if DL_PLATFORM == DL_PLATFORM_APPLE
+	// 1. 获取当前进程的用户ID（UID）
+	uid_t uid = getuid();
+
+	// 2. 通过UID查询用户信息
+	struct passwd* pw = getpwuid(uid);
+
+	if (pw == nullptr)
+		return {};
+	return pw->pw_name;
+#endif
+	return {};
 }
 
 void System::_init_glfw()
