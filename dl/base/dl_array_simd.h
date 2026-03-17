@@ -12,8 +12,55 @@
 */
 #pragma once
 
+#include "base/dl_array.h"
+#include "base/dl_type_op.h"
+
 #if (DL_CPU_ARCH == DL_CPU_ARCH_AMD64 || DL_CPU_ARCH == DL_CPU_ARCH_X86)
 #include <simde/x86/sse.h>
+#else
+namespace dl
+{
+	using simde__m128 = Array<float, 4>;
+
+	inline simde__m128 simde_mm_load_ps(float arr[4])
+	{
+		simde__m128 ret;
+		ret[0] = arr[0];
+		ret[1] = arr[1];
+		ret[2] = arr[2];
+		ret[3] = arr[3];
+	}
+	inline simde__m128 simde_mm_set1_ps(float a)
+	{
+		simde__m128 ret;
+		ret[0] = a;
+		ret[1] = a;
+		ret[2] = a;
+		ret[3] = a;
+	}
+	inline void simde_mm_store_ps(simde__m128& ret, const simde__m128& a)
+	{
+		ret = a;
+	}
+
+	inline simde__m128 simde_mm_add_ps(const simde__m128& a, const simde__m128& b)
+	{
+		return a + b;
+	}
+	inline simde__m128 simde_mm_sub_ps(const simde__m128& a, const simde__m128& b)
+	{
+		return a - b;
+	}
+	inline simde__m128 simde_mm_mul_ps(const simde__m128& a, const simde__m128& b)
+	{
+		return a * b;
+	}
+	inline simde__m128 simde_mm_div_ps(const simde__m128& a, const simde__m128& b)
+	{
+		return a / b;
+	}
+}
+#endif
 
 namespace dl
 {
@@ -220,4 +267,3 @@ constexpr ArrayS2<T, N - M> toShorter(const ArrayS2<T, N>& a)
 }
 
 }
-#endif

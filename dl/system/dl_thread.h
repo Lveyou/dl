@@ -13,6 +13,7 @@
 #include <functional>
 #include <thread>
 #include <cassert>
+#include <atomic>
 
 #include "io/dl_log.h"
 
