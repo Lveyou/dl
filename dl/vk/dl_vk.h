@@ -27,6 +27,10 @@
 #include "system/dl_android.h"
 #endif
 
+#if DL_PLATFORM == DL_PLATFORM_APPLE
+#include <vulkan/vulkan_beta.h>
+#endif
+
 #include "io/dl_log.h"
 #include "math/dl_matrix.h"
 #include "render/dl_sprite.h"
