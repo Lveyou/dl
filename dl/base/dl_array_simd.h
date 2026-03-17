@@ -12,6 +12,7 @@
 */
 #pragma once
 
+#if (DL_CPU_ARCH == DL_CPU_ARCH_AMD64 || DL_CPU_ARCH == DL_CPU_ARCH_X86)
 #include <simde/x86/sse.h>
 
 namespace dl
@@ -219,3 +220,4 @@ constexpr ArrayS2<T, N - M> toShorter(const ArrayS2<T, N>& a)
 }
 
 }
+#endif

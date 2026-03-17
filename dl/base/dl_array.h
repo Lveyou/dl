@@ -15,6 +15,7 @@
 #include <array>
 #include <cassert>
 #include <stdexcept>
+#include <type_traits>
 
 #if 1
 namespace dl
