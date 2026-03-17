@@ -200,7 +200,7 @@ public:
 	std::string GetHardwareId();
 
 	//! 返回用户名
-	std::string GetUserName();
+	std::string GetUsername();
 
 	//! 内部调用
 	void _add_drop_file(std::string_view str)

@@ -1,29 +1,25 @@
 #include "dl_system.h"
 
 #ifndef DL_DISABLE_RENDER
+
 #if DL_PLATFORM == DL_PLATFORM_WIN32
+
 #include <Windows.h>
 #include <iptypes.h>
 #include <iphlpapi.h>
 #pragma comment(lib, "Winmm.lib")
 #pragma comment(lib, "IPHLPAPI.lib")
-#endif
-
-#if DL_PLATFORM != DL_PLATFORM_ANDROID
 // glfw必须包含在windows.h后面
 #include <GLFW/glfw3.h>
-
-#if DL_PLATFORM == DL_PLATFORM_WIN32
-
 #define GLFW_EXPOSE_NATIVE_WIN32
 #include <GLFW/glfw3native.h>
 
 #elif DL_PLATFORM == DL_PLATFORM_LINUX
 
+#include <GLFW/glfw3.h>
 #define GLFW_EXPOSE_NATIVE_X11
 #include <GLFW/glfw3native.h>
 #undef Bool
-#endif
 
 #elif DL_PLATFORM == DL_PLATFORM_ANDROID
 
@@ -31,6 +27,7 @@
 
 #elif DL_PLATFORM == DL_PLATFORM_APPLE
 
+#include <GLFW/glfw3.h>
 #include <unistd.h> 
 #include <pwd.h>
 
@@ -564,19 +561,19 @@ std::string System::GetHardwareId()
 
 }
 
-std::string System::GetUserName()
+std::string System::GetUsername()
 {
-#if DL_PLATFORM == DL_PLATFORM_APPLE
-	// 1. 获取当前进程的用户ID（UID）
-	uid_t uid = getuid();
-
-	// 2. 通过UID查询用户信息
-	struct passwd* pw = getpwuid(uid);
-
-	if (pw == nullptr)
-		return {};
-	return pw->pw_name;
-#endif
+//#if DL_PLATFORM == DL_PLATFORM_APPLE
+//	// 1. 获取当前进程的用户ID（UID）
+//	uid_t uid = getuid();
+//
+//	// 2. 通过UID查询用户信息
+//	struct passwd* pw = getpwuid(uid);
+//
+//	if (pw == nullptr)
+//		return {};
+//	return pw->pw_name;
+//#endif
 	return {};
 }
 
@@ -590,9 +587,8 @@ void System::_init_glfw()
 		return;
 	}
 
-#if DL_PLATFORM == DL_PLATFORM_APPLE
-	glfwWindowHint(GLFW_COCOA_RETINA_FRAMEBUFFER, GLFW_TRUE);
-#endif
+	glfwWindowHint(GLFW_SCALE_TO_MONITOR, GLFW_TRUE);  // 自动调整窗口大小
+	glfwWindowHint(GLFW_COCOA_RETINA_FRAMEBUFFER, GLFW_TRUE); // 自动调整帧缓冲区大小
 
 	glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);//设置不使用OpenGL
 	//glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);//设置窗口禁止修改大小
