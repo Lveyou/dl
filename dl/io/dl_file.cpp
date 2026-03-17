@@ -511,6 +511,7 @@ bool CheckPathFileModified(std::string_view path_name, const SearchRule& rule, s
 		if (version != VERSION)
 		{
 			log_err0("VERSION值不匹配！");
+			File::Delete(cache);
 			return true;
 		}
 

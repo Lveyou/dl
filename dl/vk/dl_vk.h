@@ -28,6 +28,7 @@
 #endif
 
 #if DL_PLATFORM == DL_PLATFORM_APPLE
+#include <vulkan/vulkan.h>
 #include <vulkan/vulkan_beta.h>
 #endif
 
@@ -390,7 +391,7 @@ public:
 			VK_KHR_SWAPCHAIN_EXTENSION_NAME
 		};
 #if DL_PLATFORM == DL_PLATFORM_APPLE
-		_allDeviceExtension.push_back(VK_KHR_portability_subset);
+		_allDeviceExtension.push_back(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME);
 #endif
 		_init(window);
 	}
