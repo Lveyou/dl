@@ -590,6 +590,10 @@ void System::_init_glfw()
 		return;
 	}
 
+#if DL_PLATFORM == DL_PLATFORM_APPLE
+	glfwWindowHint(GLFW_COCOA_RETINA_FRAMEBUFFER, GLFW_TRUE);
+#endif
+
 	glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);//设置不使用OpenGL
 	//glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);//设置窗口禁止修改大小
 
