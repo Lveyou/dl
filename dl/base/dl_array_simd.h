@@ -29,6 +29,7 @@ namespace dl
 		ret[1] = arr[1];
 		ret[2] = arr[2];
 		ret[3] = arr[3];
+		return ret;
 	}
 	inline simde__m128 simde_mm_set1_ps(float a)
 	{
@@ -37,6 +38,7 @@ namespace dl
 		ret[1] = a;
 		ret[2] = a;
 		ret[3] = a;
+		return ret;
 	}
 	inline void simde_mm_store_ps(simde__m128& ret, const simde__m128& a)
 	{

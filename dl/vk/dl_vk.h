@@ -385,6 +385,9 @@ public:
 		{
 			VK_KHR_SWAPCHAIN_EXTENSION_NAME
 		};
+#if DL_PLATFORM == DL_PLATFORM_APPLE
+		_allDeviceExtension.push_back(VK_KHR_portability_subset);
+#endif
 		_init(window);
 	}
 
