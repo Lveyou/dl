@@ -286,6 +286,10 @@ void Panel::_refresh_size()
 				spr->SetMode(spr->GetAutoSize(), spr->GetFillMode());
 			}
 		}
+		else if (UI::Background* bg = iter->Cast<UI::Background>())
+		{
+			bg->RefreshSize();
+		}
 	}
 }
 

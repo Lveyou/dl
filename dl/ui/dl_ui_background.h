@@ -47,16 +47,34 @@ public:
 	* @brief 设置偏移
 	*/
 	void SetOffset(const Position& offset);
-	Position GetOffset();
 	/**
-	* @brief 设置偏移
+	* @brief 设置大小，若设置了填充属性，则作为额外大小使用
 	*/
 	void SetSize(const Position& size);
+
+
+	Position GetOffset();
+	/**
+	* @brief 返回设置的大小
+	*/
 	Position GetSize();
+	/**
+	* @brief 返回显示的实际大小
+	*/
+	Position GetSizeReal();
+
+
 	Coor* GetCoor()
 	{
 		return _coor;
 	}
+
+	// TODO 刷新
+	void SetFixedW(bool fixed) { _bParentW = fixed; }
+	void SetFixedH(bool fixed) { _bParentH = fixed; }
+
+	bool IsFixedW() { return _bParentW; }
+	bool IsFixedH() { return _bParentH; }
 
 	bool IsPickup();
 
@@ -68,6 +86,9 @@ public:
 
 	void RenderDebug();
 
+	//! ui缩放变更后会调用
+	void RefreshSize();
+
 	Components* GetCpt() { return &_cpt; }
 
 	~Background()
@@ -77,13 +98,28 @@ public:
 	}
 private:
 	Background() :
-		_cpt{ this },
 		_size{},
-		_offset{}
+		_offset{},
+		_bParentW{ false },
+		_bParentH{ false },
+		_cpt{ this }
 	{
 		_init_cpt();
 	}
+
+	struct UI
+	{
+		Type _type = Background::Type::NONE;
+		gcSprite _spr;
+		Sprite9* _spr9 = nullptr;
+	};
+
 	Coor* _coor;
+	Position _size; // 设置的大小
+	Position _offset;
+	bool _bParentW; // 填充父节点宽度
+	bool _bParentH; // 填充父节点高度
+	UI _ui;
 
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;
@@ -115,17 +151,6 @@ private:
 		_cpt.PushBack(&_cptElemData);
 	}
 
-	struct UI
-	{
-		Type _type		= Background::Type::NONE;
-		gcSprite _spr;
-		Sprite9* _spr9	= nullptr;
-	}_ui;
-
-	Position _size;
-	Position _offset;
-
-	void _refresh_size();
 };
 
 

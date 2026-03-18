@@ -3,17 +3,25 @@
 
 #ifndef DL_DISABLE_RENDER
 #include "render/dl_graphics.h"
+#include "ui/dl_ui_manager.h"
+
 namespace dl::UI
 {
-	void Background::_refresh_size()
+	void Background::RefreshSize()
 	{
+		Position size = _size;
+		if (_bParentW)
+			size.w += g_system->GetWindowSize().w / g_ui->GetScale();
+		if (_bParentH)
+			size.h += g_system->GetWindowSize().h / g_ui->GetScale();
+
 		switch (_ui._type)
 		{
 		case Type::SPRITE:
-			_ui._spr->SetQuad(createQuad(_size, false) + _offset);
+			_ui._spr->SetQuad(createQuad(size, false) + _offset);
 			break;
 		case Type::SPRITE9:
-			_ui._spr9->SetRect(createRect(toPoint(_offset), toSize(_size)));
+			_ui._spr9->SetRect(createRect(toPoint(_offset), toSize(size)));
 			break;
 		default:
 			break;
@@ -140,7 +148,7 @@ namespace dl::UI
 	void Background::SetOffset(const Position& offset)
 	{
 		_offset = offset;
-		_refresh_size();
+		RefreshSize();
 	}
 
 	Position Background::GetOffset()
@@ -151,7 +159,7 @@ namespace dl::UI
 	void Background::SetSize(const Position& size)
 	{
 		_size = size;
-		_refresh_size();
+		RefreshSize();
 	}
 
 	Position Background::GetSize()
@@ -168,6 +176,20 @@ namespace dl::UI
 			g_gfx->SetColor(createColor(ColorDef::PURPLE, 1.0f));
 			g_gfx->Rectangle2D(p0, p1);
 		}
+	}
+
+	dl::Position Background::GetSizeReal()
+	{
+		switch (_ui._type)
+		{
+		case Type::SPRITE:
+			return _ui._spr->GetSize();
+		case Type::SPRITE9:
+			return toPosition(_ui._spr9->GetSize());
+		default:
+			break;
+		}
+		return {};
 	}
 
 }
