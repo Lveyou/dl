@@ -86,6 +86,10 @@ public:
 		}
 		_vecSceneDelete.push_back(std::string{ name });
 	}
+	void Del(Scene* scene)
+	{
+		Del(scene->GetName());
+	}
 	void _update_pre()
 	{
 		// 处理上一帧的删除

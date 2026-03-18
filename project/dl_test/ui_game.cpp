@@ -1,6 +1,7 @@
 #include "ui_game.h"
 
 #include "game_sudo.h"
+#include "game_snake.h"
 
 UIGame::UIGame()
 {
@@ -22,7 +23,7 @@ UIGame::UIGame()
 				item->ExSetString({});
 			});
 		_allGame.push_back("数独");
-		_allGame.push_back("贪吃蛇（TODO）");
+		_allGame.push_back("贪吃蛇");
 		lst->SetItemData(_allGame);
 		panel_menu->Add(lst);
 		_edt = lst;
@@ -31,6 +32,7 @@ UIGame::UIGame()
 		UI::Text* txt = g_ui->CreateTextDefault();
 		txt->SetElementData(Align::LT);
 		txt->GetText()->SetMaxW(400);
+		txt->SetString("请选择一个示例");
 		panel_menu->Add(txt);
 		_txtInfo = txt;
 	}
@@ -45,11 +47,11 @@ void UIGame::Update()
 		{
 			if (name.ToString() == "数独")
 			{
-				_txtInfo->SetString("数独游戏，双击进入。\n操作说明：按1-9选择数字，按~取消选择。");
+				_txtInfo->SetString("数独游戏，双击进入。\n操作说明：按1-9选择数字，按~取消选择");
 			}
-			else if (name.ToString() == "贪吃蛇（TODO）")
+			else if (name.ToString() == "贪吃蛇")
 			{
-				_txtInfo->SetString("贪吃蛇（未实现）。");
+				_txtInfo->SetString("贪吃蛇，双击进入。\n由ai编写");
 			}
 			else
 				_txtInfo->SetString("");
@@ -64,6 +66,12 @@ void UIGame::Update()
 			g_scene->Del("child");
 			g_scene->Del("main");
 			g_scene->Add("game", new GameSudo);
+		}
+		else if(enter.ToString() == "贪吃蛇")
+		{
+			g_scene->Del("child");
+			g_scene->Del("main");
+			g_scene->Add("game", new GameSnake);
 		}
 	}
 }

@@ -47,7 +47,7 @@ UIMain::UIMain()
 	{
 		// 二维码
 		Image* img = QR::EncodeString("https://gitee.com/lveyou/dl");
-		g_factory->RegisterSprite("qr", img);
+		g_factory->RegisterSprite("qr", 0, img);
 		delete img;
 
 		gcSprite spr = g_factory->CreateSprite("qr");

@@ -192,17 +192,18 @@ public:
 	*/
 	gcSprite CreateSpriteRandom(std::string_view name)
 	{
-		// TODO
+		// TODO：可优化性能
 		return CreateSprite(name, Random::SizeT(0, GetSpriteSheetNum(name) - 1));
 	}
 	/**
 	* @brief 注册一个精灵（动态）
 	* @param[in] name 命名
+	* @param[in] index 下标
 	* @param[in] img 图像
 	* @param[in] anchor 锚点
 	* @note 注意，此操作是非常慢的
 	*/
-	bool RegisterSprite(std::string_view name, Image* img, const Position& anchor = {});
+	bool RegisterSprite(std::string_view name, size_t index, Image* img, const Position& anchor = {});
 	/**
 	* @brief 检测精灵是否存在
 	*/

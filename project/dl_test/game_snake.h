@@ -1,25 +1,29 @@
 #pragma once
 #include "head.h"
+#include "ui_main.h"
+
+// trae ai 写的
+
 constexpr Size MAP_SIZE = { 24,24 };
 constexpr Size MAP_NODE_SIZE = { 12,12 };
 constexpr float MOVE_SPEED = 0.15f; // 移动速度（秒/步）
 
 
-enum class MapNodeState {
+enum class GameSnakeMapNodeState {
 	PASS,
 	FOOD,
 	BODY,
 	WALL
 };
 
-enum class Direction {
+enum class GameSnakeDirection {
 	UP,
 	DOWN,
 	LEFT,
 	RIGHT
 };
 
-class MapNode {
+class GameSnakeMapNode {
 public:
 	void SetNodeXy(const PointU& xy)
 	{
@@ -36,16 +40,16 @@ public:
 		_coor = coor;
 	}
 
-	void SetNodeState(MapNodeState s)
+	void SetNodeState(GameSnakeMapNodeState s)
 	{
 		_state = s;
 		switch (_state)
 		{
-		case MapNodeState::PASS:
+		case GameSnakeMapNodeState::PASS:
 			_spr.CancelRef();
 			break;
-		case MapNodeState::FOOD:
-			_spr = g_factory->CreateSprite("apple");
+		case GameSnakeMapNodeState::FOOD:
+			_spr = g_factory->CreateSprite("snake.apple");
 			_spr->SetOrder(0.8f);
 			// 使用共享的Coor
 			_spr->SetCoor(_coor);
@@ -53,8 +57,8 @@ public:
 			Position pos = toPosition(_xy * MAP_NODE_SIZE);
 			_spr->SetQuad(createQuad(pos, pos + Position{12.0f,12.0f}));
 			break;
-		case MapNodeState::BODY:
-			_spr = g_factory->CreateSprite("body");
+		case GameSnakeMapNodeState::BODY:
+			_spr = g_factory->CreateSprite("snake.body");
 			_spr->SetOrder(0.8f);
 			// 使用共享的Coor
 			_spr->SetCoor(_coor);
@@ -62,7 +66,7 @@ public:
 			Position posBody = toPosition(_xy * MAP_NODE_SIZE);
 			_spr->SetQuad(createQuad(posBody, posBody + Position{12.0f,12.0f}));
 			break;
-		case MapNodeState::WALL:
+		case GameSnakeMapNodeState::WALL:
 			_spr = g_factory->CreateSpriteDefault(ColorDef::GRAY);
 			_spr->SetOrder(0.8f);
 			// 使用共享的Coor
@@ -76,7 +80,7 @@ public:
 		}
 	}
 
-	MapNodeState GetNodeState() const
+	GameSnakeMapNodeState GetNodeState() const
 	{
 		return _state;
 	}
@@ -90,22 +94,22 @@ public:
 	}
 
 private:
-	MapNodeState _state;
+	GameSnakeMapNodeState _state;
 	PointU _xy;
 	Coor* _coor; // 共享的Coor对象
 	gcSprite _spr;
 
 };
 
-class Map {
+class GameSnakeMap {
 public:
-	Map()
+	GameSnakeMap()
 	{
 		// 创建一个Coor对象，所有精灵的Coor都指向它
 		_coor = Coor::Create();
 	}
 
-	~Map()
+	~GameSnakeMap()
 	{
 		delete _coor;
 	}
@@ -125,11 +129,11 @@ public:
 				// 边界设置为墙壁
 				if (i == 0 || i == MAP_SIZE[0] - 1 || j == 0 || j == MAP_SIZE[1] - 1)
 				{
-					_vec[idx].SetNodeState(MapNodeState::WALL);
+					_vec[idx].SetNodeState(GameSnakeMapNodeState::WALL);
 				}
 				else
 				{
-					_vec[idx].SetNodeState(MapNodeState::PASS);
+					_vec[idx].SetNodeState(GameSnakeMapNodeState::PASS);
 				}
 			}
 		}
@@ -150,10 +154,10 @@ public:
 			return;
 		}
 
-		_vec[idx].SetNodeState(MapNodeState::FOOD);
+		_vec[idx].SetNodeState(GameSnakeMapNodeState::FOOD);
 	}
 
-	void SetNodeState(const PointU& xy, MapNodeState state)
+	void SetNodeState(const PointU& xy, GameSnakeMapNodeState state)
 	{
 		unsigned idx = MAP_SIZE[0] * xy[1] + xy[0];
 		if (idx < _vec.size())
@@ -162,14 +166,14 @@ public:
 		}
 	}
 
-	MapNodeState GetNodeState(const PointU& xy) const
+	GameSnakeMapNodeState GetNodeState(const PointU& xy) const
 	{
 		unsigned idx = MAP_SIZE[0] * xy[1] + xy[0];
 		if (idx < _vec.size())
 		{
 			return _vec[idx].GetNodeState();
 		}
-		return MapNodeState::PASS;
+		return GameSnakeMapNodeState::PASS;
 	}
 
 	void RenderMap(const std::vector<PointU>& snakeBody)
@@ -205,38 +209,38 @@ public:
 	}
 
 private:
-	std::vector<MapNode> _vec;
+	std::vector<GameSnakeMapNode> _vec;
 	Coor* _coor; // 所有精灵共享的Coor
 };
 
-class Snake {
+class GameSnakeSnake {
 public:
-	Snake()
+	GameSnakeSnake()
 	{
 		// 初始位置
 		_body.push_back({ 8, 8 });
 		_body.push_back({ 7, 8 });
 		_body.push_back({ 6, 8 });
-		_dir = Direction::RIGHT;
-		_nextDir = Direction::RIGHT;
+		_dir = GameSnakeDirection::RIGHT;
+		_nextDir = GameSnakeDirection::RIGHT;
 		_moveTimer = 0.0f;
 		_grow = false;
 	}
 
-	void SetDirection(Direction dir)
+	void SetDirection(GameSnakeDirection dir)
 	{
 		// 防止180度反向移动
-		if ((dir == Direction::UP && _dir == Direction::DOWN) ||
-			(dir == Direction::DOWN && _dir == Direction::UP) ||
-			(dir == Direction::LEFT && _dir == Direction::RIGHT) ||
-			(dir == Direction::RIGHT && _dir == Direction::LEFT))
+		if ((dir == GameSnakeDirection::UP && _dir == GameSnakeDirection::DOWN) ||
+			(dir == GameSnakeDirection::DOWN && _dir == GameSnakeDirection::UP) ||
+			(dir == GameSnakeDirection::LEFT && _dir == GameSnakeDirection::RIGHT) ||
+			(dir == GameSnakeDirection::RIGHT && _dir == GameSnakeDirection::LEFT))
 		{
 			return;
 		}
 		_nextDir = dir;
 	}
 
-	bool Update(float deltaTime, Map& map, int& score)
+	bool Update(float deltaTime, GameSnakeMap& map, int& score)
 	{
 		_moveTimer += deltaTime;
 		if (_moveTimer < MOVE_SPEED)
@@ -252,16 +256,16 @@ public:
 		PointU head = _body.front();
 		switch (_dir)
 		{
-		case Direction::UP:
+		case GameSnakeDirection::UP:
 			head.y--;
 			break;
-		case Direction::DOWN:
+		case GameSnakeDirection::DOWN:
 			head.y++;
 			break;
-		case Direction::LEFT:
+		case GameSnakeDirection::LEFT:
 			head.x--;
 			break;
-		case Direction::RIGHT:
+		case GameSnakeDirection::RIGHT:
 			head.x++;
 			break;
 		}
@@ -273,7 +277,7 @@ public:
 		}
 
 		// 墙壁碰撞检查
-		if (map.GetNodeState(head) == MapNodeState::WALL)
+		if (map.GetNodeState(head) == GameSnakeMapNodeState::WALL)
 		{
 			return false; // 碰撞墙壁，游戏结束
 		}
@@ -288,7 +292,7 @@ public:
 		}
 
 		// 检查是否吃到食物
-		if (map.GetNodeState(head) == MapNodeState::FOOD)
+		if (map.GetNodeState(head) == GameSnakeMapNodeState::FOOD)
 		{
 			_grow = true;
 			score += 10; // 增加分数
@@ -303,7 +307,7 @@ public:
 					Random::Uint(1, MAP_SIZE[1] - 2)
 				};
 			}
-			while (map.GetNodeState(foodPos) != MapNodeState::PASS);
+			while (map.GetNodeState(foodPos) != GameSnakeMapNodeState::PASS);
 			map.CreateFood(foodPos);
 		}
 		else
@@ -312,7 +316,7 @@ public:
 			if (!_grow)
 			{
 				PointU tail = _body.back();
-				map.SetNodeState(tail, MapNodeState::PASS);
+				map.SetNodeState(tail, GameSnakeMapNodeState::PASS);
 				_body.pop_back();
 			}
 			else
@@ -323,7 +327,7 @@ public:
 
 		// 添加新头部
 		_body.insert(_body.begin(), head);
-		map.SetNodeState(head, MapNodeState::BODY);
+		map.SetNodeState(head, GameSnakeMapNodeState::BODY);
 
 		return true;
 	}
@@ -334,7 +338,7 @@ public:
 		if (!_body.empty())
 		{
 			PointU head = _body.front();
-			gcSprite head_sprite = g_factory->RenderSprite("right");
+			gcSprite head_sprite = g_factory->RenderSprite("snake.right");
 			
 			head_sprite->SetOrder(0.7f);
 			
@@ -348,22 +352,22 @@ public:
 			float rotate = 0.0f;
 			switch (_dir)
 			{
-			case Direction::UP:
+			case GameSnakeDirection::UP:
 				rotate = 3.1415926535f / 2.0f; // 90度
 				// 调整位置，使旋转后蛇头保持在正确位置
 				head_coor->SetPosition(pos + Position{ 12.0f, 0.0f });
 				break;
-			case Direction::DOWN:
+			case GameSnakeDirection::DOWN:
 				rotate = 3.0f * 3.1415926535f / 2.0f; // 270度
 				// 调整位置，使旋转后蛇头保持在正确位置
 				head_coor->SetPosition(pos + Position{ 0.0f, 12.0f });
 				break;
-			case Direction::LEFT:
+			case GameSnakeDirection::LEFT:
 				rotate = 3.1415926535f; // 180度
 				// 调整位置，使旋转后蛇头保持在正确位置
 				head_coor->SetPosition(pos + Position{ 12.0f, 12.0f });
 				break;
-			case Direction::RIGHT:
+			case GameSnakeDirection::RIGHT:
 				rotate = 0.0f; // 0度
 				// 不需要调整位置
 				head_coor->SetPosition(pos);
@@ -382,17 +386,19 @@ public:
 
 private:
 	std::vector<PointU> _body;
-	Direction _dir;
-	Direction _nextDir;
+	GameSnakeDirection _dir;
+	GameSnakeDirection _nextDir;
 	float _moveTimer;
 	bool _grow;
 };
 
-class Game{
-
+class GameSnake : public UI::Scene
+{
 public:
-	Game()
+	GameSnake()
 	{
+		g_system->SetWindowSize({ 800, 600 });
+
 		Random::SetSeed(0);
 		_sprBg = g_factory->CreateSpriteDefault(createColor(0x2c3e50ff)); // 深蓝色背景
 		_txtFps = g_factory->CreateTextDefault();
@@ -402,7 +408,7 @@ public:
 		
 		_txtControl = g_factory->CreateTextDefault();
 		_txtControl->SetFontSize(16);
-		_txtControl->SetString("WASD/方向键控制，R开始游戏");
+		_txtControl->SetString("WASD/方向键控制，R开始游戏，ESC返回主菜单");
 		
 		_txtStart = g_factory->CreateTextDefault();
 		_txtStart->SetFontSize(36);
@@ -417,14 +423,14 @@ public:
 	void ResetGame()
 	{
 		_map.Reset();
-		_snake = Snake();
+		_snake = GameSnakeSnake();
 		_score = 0;
 		_txtScore->SetString("Score: 0");
 		
 		// 初始化蛇身
 		for (const auto& bodyPart : _snake.GetBody())
 		{
-			_map.SetNodeState(bodyPart, MapNodeState::BODY);
+			_map.SetNodeState(bodyPart, GameSnakeMapNodeState::BODY);
 		}
 		
 		// 创建初始食物
@@ -436,7 +442,7 @@ public:
 				Random::Uint(1, MAP_SIZE[1] - 2)
 			};
 		}
-		while (_map.GetNodeState(foodPos) != MapNodeState::PASS);
+		while (_map.GetNodeState(foodPos) != GameSnakeMapNodeState::PASS);
 		_map.CreateFood(foodPos);
 		
 		// 播放游戏开始音效
@@ -446,8 +452,14 @@ public:
 		_gameStarted = true;
 	}
 
-	void Update()
+	virtual void Update() override
 	{
+		if (g_input->KeyDown(KeyCode::ESCAPE))
+		{
+			g_scene->Del(this);
+			g_scene->Add("ui_main", new UIMain);
+		}
+
 		_sprBg->SetQuad(createQuad(g_system->GetWindowSize(), false));
 		_sprBg->SetOrder(0.9f);
 
@@ -537,7 +549,7 @@ public:
 		}
 	}
 
-	void Render()
+	virtual void Render() override
 	{
 		_sprBg->Render();
 		_txtFps->Render();
@@ -550,19 +562,19 @@ private:
 	{
 		if (g_input->KeyDown(KeyCode::W) || g_input->KeyDown(KeyCode::UP))
 		{
-			_snake.SetDirection(Direction::UP);
+			_snake.SetDirection(GameSnakeDirection::UP);
 		}
 		else if (g_input->KeyDown(KeyCode::S) || g_input->KeyDown(KeyCode::DOWN))
 		{
-			_snake.SetDirection(Direction::DOWN);
+			_snake.SetDirection(GameSnakeDirection::DOWN);
 		}
 		else if (g_input->KeyDown(KeyCode::A) || g_input->KeyDown(KeyCode::LEFT))
 		{
-			_snake.SetDirection(Direction::LEFT);
+			_snake.SetDirection(GameSnakeDirection::LEFT);
 		}
 		else if (g_input->KeyDown(KeyCode::D) || g_input->KeyDown(KeyCode::RIGHT))
 		{
-			_snake.SetDirection(Direction::RIGHT);
+			_snake.SetDirection(GameSnakeDirection::RIGHT);
 		}
 	}
 
@@ -573,8 +585,8 @@ private:
 	gcText _txtRestart;
 	gcText _txtControl;
 	gcText _txtStart;
-	Map _map;
-	Snake _snake;
+	GameSnakeMap _map;
+	GameSnakeSnake _snake;
 	int _score;
 	bool _gameOver;
 	bool _gameStarted;

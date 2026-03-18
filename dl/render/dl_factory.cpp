@@ -222,7 +222,7 @@ gcSprite Factory::CreateSprite(std::string_view name, size_t index /*= 0*/)
 	return CreateSprite(GetSpriteId(name, index));
 }
 
-bool Factory::RegisterSprite(std::string_view name, Image* img, const Position& anchor)
+bool Factory::RegisterSprite(std::string_view name, size_t index, Image* img, const Position& anchor)
 {
 	if (!img)
 	{
@@ -233,7 +233,7 @@ bool Factory::RegisterSprite(std::string_view name, Image* img, const Position& 
 	auto iter = _imp->_sprGroup._mapName2SpriteID.find(std::string{ name });
 	if (iter != _imp->_sprGroup._mapName2SpriteID.end())
 	{
-		log_err("精灵名字已存在：{}", name);
+		log_warn("精灵名字已存在：{}", name);
 		return false;
 	}
 
@@ -261,7 +261,7 @@ bool Factory::RegisterSprite(std::string_view name, Image* img, const Position& 
 
 	// 创建 sprite_id
 	std::vector<SpriteID>& vec_spr_id = _imp->_sprGroup._mapName2SpriteID[std::string{ name }];
-	SpriteID& spr_id = Select::CreateIfEmpty(vec_spr_id, 0);
+	SpriteID& spr_id = Select::CreateIfEmpty(vec_spr_id, index);
 	spr_id._tex = id_tex;
 	spr_id._rect = id_rect;
 

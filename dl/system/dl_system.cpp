@@ -587,7 +587,7 @@ void System::_init_glfw()
 		return;
 	}
 
-	glfwWindowHint(GLFW_SCALE_TO_MONITOR, GLFW_TRUE);  // 自动调整窗口大小
+	//glfwWindowHint(GLFW_SCALE_TO_MONITOR, GLFW_TRUE);  // 自动调整窗口大小
 	glfwWindowHint(GLFW_COCOA_RETINA_FRAMEBUFFER, GLFW_TRUE); // 自动调整帧缓冲区大小
 
 	glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);//设置不使用OpenGL
