@@ -1384,8 +1384,10 @@ void Factory::_load_sprite_sub(std::string_view path, std::string_view name, std
 	// 特殊精灵 添加到默认图集
 	if (name.empty())
 	{
-		list_sheet_node_normal.push_back({ ":white", 0, createRectU(SIZE_SPRITE_DEFAULT), {} });
-		list_sheet_node_trans.push_back({ ":white_trans", 0, createRectU(SIZE_SPRITE_DEFAULT), {} });
+		list_sheet_node_normal.push_back({ ":white", 0, 
+			createRectU(SIZE_SPRITE_DEFAULT), {}, ColorDef::WHITE });
+		list_sheet_node_trans.push_back({ ":white_trans", 0, 
+			createRectU(SIZE_SPRITE_DEFAULT), {}, ColorDef::WHITE });
 	}
 	
 	// 3.合并图集

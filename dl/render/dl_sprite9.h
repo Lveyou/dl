@@ -67,6 +67,12 @@ public:
 			iter->SetOrder(order);
 	}
 
+	void SetColor(const Color& color)
+	{
+		for (auto& iter : _spr)
+			iter->SetColor(color);
+	}
+
 	/**
 	* @brief 返回坐标系
 	*/
@@ -117,6 +123,10 @@ public:
 	{
 		return _sizePut;
 	}
+	Position GetAnchor()
+	{
+		return _anchor;
+	}
 
 	void SetUI(bool ui)
 	{
@@ -142,13 +152,26 @@ private:
 	void _create(std::string_view spr_name)
 	{
 		_coor = Coor::Create();
-		_anchor = g_factory->GetSpriteAnchor(g_factory->GetSpriteId(spr_name, 0));
 
-		for (int i = 0; i != 9; ++i)
+		if (!spr_name.empty())
 		{
-			_spr[i] = g_factory->CreateSprite(spr_name, i);
-			_spr[i]->SetCoor(_coor);
+			_anchor = g_factory->GetSpriteAnchor(g_factory->GetSpriteId(spr_name, 0));
+			for (int i = 0; i != 9; ++i)
+			{
+				_spr[i] = g_factory->CreateSprite(spr_name, i);
+				_spr[i]->SetCoor(_coor);
+			}
 		}
+		else
+		{
+			_anchor = {};
+			for (int i = 0; i != 9; ++i)
+			{
+				_spr[i] = g_factory->CreateSpriteDefault();
+				_spr[i]->SetCoor(_coor);
+			}
+		}
+		
 
 		_size[0] = g_factory->GetSpriteTexSize(_spr[0]);
 		_size[1] = g_factory->GetSpriteTexSize(_spr[8]);

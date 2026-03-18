@@ -24,6 +24,7 @@
 #include "ui/dl_ui_text.h"
 #include "ui/dl_ui_msg_box.h"
 #include "ui/dl_ui_button_sprite.h"
+#include "ui/dl_ui_button_sprite9.h"
 #include "io/dl_json.h"
 
 namespace dl::UI
@@ -375,6 +376,10 @@ public:
 	*/
 	Panel* GetChildSelect();
 	/**
+	* @brief 设置被选中的子panel，可以传空
+	*/
+	void SetChildSelect(Panel* panel);
+	/**
 	* @brief 返回光标悬停的子panel
 	*/
 	Panel* GetChildPickup();
@@ -586,6 +591,7 @@ public:
 	//! 返回第n个按钮
 	UI::Button* ExGetButton(size_t n = 0, bool show_log = true);
 	UI::ButtonSprite* ExGetButtonSprite(size_t n = 0, bool show_log = true);
+	UI::ButtonSprite9* ExGetButtonSprite9(size_t n = 0, bool show_log = true);
 	//! 返回第n个列表框
 	UI::EditBox* ExGetEditBox(size_t n = 0, bool show_log = true);
 	//! 返回第n个text

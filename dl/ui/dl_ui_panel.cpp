@@ -394,6 +394,17 @@ dl::UI::ButtonSprite* Panel::ExGetButtonSprite(size_t n, bool show_log)
 	return nullptr;
 }
 
+dl::UI::ButtonSprite9* Panel::ExGetButtonSprite9(size_t n /*= 0*/, bool show_log /*= true*/)
+{
+	auto* btn = GetElement<UI::Button>(n);
+	auto* ret = dynamic_cast<UI::ButtonSprite9*>(btn);
+	if (ret)
+		return ret;
+	if (show_log)
+		log_warn("获取第{}个 ButtonSprite9失败！", n);
+	return nullptr;
+}
+
 dl::UI::EditBox* Panel::ExGetEditBox(size_t n /*= 0*/, bool show_log)
 {
 	auto ret = GetElement<UI::EditBox>(n);
@@ -426,6 +437,12 @@ void Panel::ExSetString(std::string_view str, size_t n /*= 0*/)
 	if (btn)
 	{
 		btn->SetString(str);
+		return;
+	}
+	auto btn9 = ExGetButtonSprite9(n, false);
+	if (btn9)
+	{
+		btn9->SetString(str);
 		return;
 	}
 	log_warn("设置 Panel第{}个 String失败！", n);
@@ -496,6 +513,15 @@ dl::UI::Panel* Panel::GetChildSelect()
 			return child;
 	}
 	return nullptr;
+}
+
+void Panel::SetChildSelect(Panel* panel)
+{
+	for (auto& iter : _node->GetChild())
+	{
+		Panel* child = iter->GetValue();
+		child->SetSelectAll(panel == child);
+	}
 }
 
 dl::UI::Panel* Panel::GetChildPickup()

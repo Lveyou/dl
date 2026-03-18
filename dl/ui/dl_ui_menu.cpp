@@ -25,68 +25,6 @@ namespace dl::UI
 		_panelBtn->SetOrderInParent(-4);
 	}
 
-	void Menu::Refresh(const MenuData& data)
-	{
-		for (const MenuTop& top : data._allTop)
-		{
-			Panel* p = _panelMenu->Clone();
-			p->ExSetString(top.GetString());
-			p->SetAutoRun(true);
-			p->SetName("menu_btn");
-			_panel->AddPanel(p);
-
-			_make_child_list(top._allNode, p, "");
-		}
-		SetMenuButtonOffset(_offsetMenu);
-		SetMenuBackgroundOffset(_offsetBg);
-		SetMenuBackgroundSize(_sizeBg);
-		_panel->RefreshOrder();
-	}
-
-	void Menu::_make_child_list(const std::vector<MenuNode>& vec,
-		Panel* parent, const std::string& name_perfix)
-	{
-		Panel* p_list = g_ui->CreatePanel(parent);
-		p_list->SetPosPixel(_bgCombox->GetOffset());
-		Locator loc = _locButton;
-		size_t i = 0;
-		for (const MenuNode& node : vec)
-		{
-			std::string name = fmt::format("{}.{}", name_perfix, node._str);
-			Panel* p = _panelBtn->Clone();
-			p->ExSetString(node._str);
-			p->SetAutoRun(true);
-			p->SetName(name);
-			p->SetPosPixel(loc.Get(i));
-			p_list->AddPanel(p);
-
-			switch (node._type)
-			{
-			case MenuNodeType::NORMAL:
-			{
-				_tp._allButton.push_back(p);
-			}
-			break;
-			case MenuNodeType::SWITCH:
-			{
-			}
-			break;
-			case MenuNodeType::DIR:
-			{
-				_make_child_list(node._allNode, p, name_perfix);
-			}
-			break;
-			case MenuNodeType::GROUP:
-			{
-				p->ExSetString("-------------------------");
-				_make_child_list(node._allNode, p, name_perfix);
-			}
-			break;
-			}
-			++i;
-		}
-	}
-
 	void Menu::SetOrder(float order)
 	{
 		_panel->SetOrder(Math::OffsetOrder(order, 0, 0, 0));
@@ -132,8 +70,18 @@ namespace dl::UI
 		}
 	}
 
+	// 取消显示列表
+	inline void MenuListCancelShow(Panel*& p)
+	{
+		Panel* panel_list = p->GetChild(0);
+		panel_list->SetAutoRun(false);
+		p = nullptr;
+	}
+
 	void Menu::Update()
 	{
+		UI::Panel* panel_select_pre = _panel->GetChildSelect();
+
 		// 菜单栏分为点击前、点击后
 		_panel->Update();
 
@@ -142,17 +90,50 @@ namespace dl::UI
 		if (panel_select)
 		{
 			UI::Panel* panel_pickup = _panel->GetChildPickup();
-			if (panel_pickup && panel_pickup != panel_select)
+			if (panel_pickup)
 			{
-				panel_pickup->SetSelectAll(true);
-				panel_select->SetSelectAll(false);
+				if (panel_pickup != panel_select)
+				{
+					// 切换
+					panel_pickup->SetSelectAll(true);
+					panel_select->SetSelectAll(false);
+					MenuListCancelShow(panel_select);
+					panel_select = panel_pickup;
+				}
+				else if(panel_pickup == panel_select_pre)
+				{
+					// 点击自己
+					if (g_input->KeyUp(MouseCode::LEFT))
+					{
+						_panel->SetChildSelect(nullptr);
+						MenuListCancelShow(panel_select);
+					}
+				}
 			}
-			Position pos = panel_select->GetPosition();
-			pos += _offsetMenu;
-			pos[1] += panel_select->GetRect()[3];
-			_bgCombox->SetOffset(pos);
-			_bgCombox->SetSize({ 400,400 });
-			_tp._bRenderCombox = true;
+			else
+			{
+				// 点击外部
+				if (g_input->KeyDown(MouseCode::LEFT))
+				{
+					_panel->SetChildSelect(nullptr);
+					MenuListCancelShow(panel_select);
+				}
+			}
+
+			if (panel_select)
+			{
+				// 刷新下拉框
+				Position pos = panel_select->GetPosition();
+				pos += _offsetMenu;
+				pos[1] += panel_select->GetRect()[3];
+				_bgCombox->SetOffset(pos);
+				_bgCombox->SetSize({ 400,400 });
+				_tp._bRenderCombox = true;
+				// 显示列表
+				Panel* panel_list = panel_select->GetChild(0);
+				panel_list->SetAutoRun(true);
+				panel_list->SetPosPixel({ 0, _bgCombox->GetOffset().y });
+			}
 		}
 	}
 
@@ -161,6 +142,70 @@ namespace dl::UI
 		if (_tp._bRenderCombox)
 		{
 			_bgCombox->Render();
+		}
+	}
+
+	void Menu::Refresh(const MenuData& data)
+	{
+		for (const MenuTop& top : data._allTop)
+		{
+			Panel* p = _panelMenu->Clone();
+			p->ExSetString(top.GetString());
+			p->SetAutoRun(true);
+			p->SetName("menu_btn");
+			_panel->AddPanel(p);
+
+			_make_child_list(top._allNode, p, "");
+		}
+		SetMenuButtonOffset(_offsetMenu);
+		SetMenuBackgroundOffset(_offsetBg);
+		SetMenuBackgroundSize(_sizeBg);
+		_panel->RefreshOrder();
+	}
+
+	void Menu::_make_child_list(const std::vector<MenuNode>& vec,
+		Panel* parent, const std::string& name_perfix)
+	{
+		Panel* p_list = g_ui->CreatePanel(parent);
+		p_list->SetName("menu_list");
+		p_list->SetAutoRun(false);
+		p_list->SetPosPixel(_bgCombox->GetOffset());
+		Locator loc = _locButton;
+		size_t i = 0;
+		for (const MenuNode& node : vec)
+		{
+			std::string name = fmt::format("{}.{}", name_perfix, node._str);
+			Panel* p = _panelBtn->Clone();
+			p->ExSetString(node._str);
+			p->SetAutoRun(true);
+			p->SetName(name);
+			p->SetPosPixel(loc.Get(i));
+			p_list->AddPanel(p);
+
+			switch (node._type)
+			{
+			case MenuNodeType::NORMAL:
+			{
+				_tp._allButton.push_back(p);
+			}
+			break;
+			case MenuNodeType::SWITCH:
+			{
+			}
+			break;
+			case MenuNodeType::DIR:
+			{
+				_make_child_list(node._allNode, p, name_perfix);
+			}
+			break;
+			case MenuNodeType::GROUP:
+			{
+				p->ExSetString("-------------------------");
+				_make_child_list(node._allNode, p, name_perfix);
+			}
+			break;
+			}
+			++i;
 		}
 	}
 

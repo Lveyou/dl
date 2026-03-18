@@ -30,6 +30,7 @@
 #include "ui/dl_ui_text.h"
 #include "ui/dl_ui_msg_box.h"
 #include "ui/dl_ui_button_sprite.h"
+#include "ui/dl_ui_button_sprite9.h"
 #include "ui/dl_ui_button_text_color.h"
 #include "ui/dl_ui_button_scale.h"
 #include "ui/dl_ui_list_box.h"

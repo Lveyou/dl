@@ -164,7 +164,7 @@ Position Coor::ThisToWorld(Position pos) const
 
 Position Coor::WorldToThis(Position pos) const
 {
-	std::array<const Coor*, 8> stack;
+	std::array<const Coor*, 32> stack;
 	size_t i = 0;
 	const Coor* coor = this;
 
