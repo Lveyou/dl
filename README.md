@@ -154,6 +154,29 @@ git submodule update --init --recursive project/dl_chess_server/
 2. 安装 vulkan-sdk：https://vulkan.lunarg.com/sdk/home
 3. 使用 Android Studio打开build/android目录编译执行
 
+### Mac(Apple M1)
+安装 cmake
+```bash
+# 安装 brew，已安装跳过
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+brew update
+brew install cmake
+
+```
+下载vlukan-sdk：https://sdk.lunarg.com/sdk/download/1.4.341.1/mac/vulkansdk-macos-1.4.341.1.zip
+
+下载完成后解压，按照界面提示进行vlukan的安装
+
+在根目录执行
+```
+mdkir -p out
+cd out
+cmake ..
+make -j4 
+```
+成功后二进制文件在 `/out/project/dl_chess/bin/`
+
 ## 使用说明
 
 编译dl_test查看测试程序，也可直接下载发行版预览
