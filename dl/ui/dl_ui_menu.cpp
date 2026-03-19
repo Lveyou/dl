@@ -113,11 +113,11 @@ namespace dl::UI
 			else
 			{
 				// 点击外部
-				if (g_input->KeyDown(MouseCode::LEFT))
+				/*if (g_input->KeyDown(MouseCode::LEFT))
 				{
 					_panel->SetChildSelect(nullptr);
 					MenuListCancelShow(panel_select);
-				}
+				}*/
 			}
 
 			if (panel_select)
@@ -167,7 +167,7 @@ namespace dl::UI
 			p->SetName("menu_btn");
 			_panel->AddPanel(p);
 
-			_make_child_list(top._allNode, p, "");
+			_make_child_list(top._allNode, p, top._str);
 		}
 		SetMenuButtonOffset(_offsetMenu);
 		SetMenuBackgroundOffset(_offsetBg);
@@ -212,8 +212,22 @@ namespace dl::UI
 			break;
 			case MenuNodeType::GROUP:
 			{
+				// 添加分隔符后，直接展开
 				p->ExSetString("-------------------------");
-				_make_child_list(node._allNode, p, name_perfix);
+
+				std::string name_perfix1 = fmt::format("{}.{}", name_perfix, node._str);
+				for (const MenuNode& node : node._allNode)
+				{
+					++i;
+					std::string name = fmt::format("{}.{}", name_perfix1, node._str);
+					Panel* p = _panelBtn->Clone();
+					p->ExSetString(node._str);
+					p->SetAutoRun(true);
+					p->SetName(name);
+					p->SetPosPixel(loc.Get(i));
+					p_list->AddPanel(p);
+					_tp._allButton.push_back(p);
+				}
 			}
 			break;
 			}

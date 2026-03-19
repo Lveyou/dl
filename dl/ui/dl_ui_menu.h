@@ -78,7 +78,7 @@ public:
 	MenuNode& AddGroup(std::string_view str = {})
 	{
 		MenuNode ret;
-		ret._type = MenuNodeType::DIR;
+		ret._type = MenuNodeType::GROUP;
 		ret._str = str;
 		_allNode.push_back(ret);
 		return _allNode.back();
