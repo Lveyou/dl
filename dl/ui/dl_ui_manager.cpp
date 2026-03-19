@@ -714,8 +714,13 @@ void Manager::_debug_render()
 		Panel* panel = node->GetValue();
 		if (!panel->IsUpdate())
 			continue;
+		// 绘制：panel坐标
 		g_gfx->RenderCoor(panel->_coor,
 			panel->GetParent() != _panelRoot);
+		// 绘制：panel大小
+		/*g_gfx->SetCoor(panel->_coor);
+		g_gfx->SetColor(createColorRandom(0.1f));
+		g_gfx->RectangleSolid2D({}, panel->GetSize());*/
 
 		//组件处理
 		for (Components* cpts : panel->_allEle)
@@ -728,14 +733,17 @@ void Manager::_debug_render()
 				{
 					if (comp->Call())
 					{
+						// 绘制：拾取到的组件坐标
 						g_gfx->RenderCoor(coor);
 					}
 				}
 			}
+			// 绘制：组件大小
 			if (Cpt::ElementData* comp = cpts->Get<Cpt::ElementData>())
 			{
 				RenderDebugElementData(coor, *comp);
 			}
+			// 绘制：组件自定义绘制
 			if (Cpt::RenderDebug* comp = cpts->Get<Cpt::RenderDebug>())
 			{
 				comp->Call();

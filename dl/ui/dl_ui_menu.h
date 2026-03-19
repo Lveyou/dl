@@ -195,6 +195,10 @@ public:
 	void SetMenuBackgroundSize(const Position& size);
 	//! 设置menu按钮偏移
 	void SetMenuButtonOffset(const Position& offset);
+	//! 设置list下拉框偏移
+	void SetListOffset(const Position& offset);
+	//! 设置list背景偏移
+	void SetListBgOffset(const Position& offset, const Position& extra_size);
 
 	Coor* GetCoor() { return _panel->GetCoor(); }
 
@@ -209,7 +213,10 @@ private:
 		_cpt{ this },
 		_offsetBg{},
 		_sizeBg{},
-		_offsetMenu{}
+		_offsetMenu{},
+		_offsetList{},
+		_offsetListBg{},
+		_sizeListBg{}
 	{
 		_init_cpt();
 	}
@@ -225,6 +232,9 @@ private:
 	Position _offsetBg;
 	Position _sizeBg;
 	Position _offsetMenu;
+	Position _offsetList;
+	Position _offsetListBg;
+	Position _sizeListBg;
 
 	struct Temp
 	{

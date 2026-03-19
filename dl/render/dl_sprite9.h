@@ -97,14 +97,18 @@ public:
 	{
 		_sizePut = toSizeNeg2Zero(Align::GetSize(rect));
 
-		//最小值限定
-		if (limit_bigger(_sizePut, _sizeMin))
-		{
-			log_warn0("9图精灵设置得过小，请设置更大，或者将图像变小！");
-		}
+		std::array<unsigned, 4> px;
+		std::array<unsigned, 4> py;
 
-		unsigned px[4] = { 0, _size[0][0], _sizePut[0] - _size[1][0], _sizePut[0] };
-		unsigned py[4] = { 0, _size[0][1], _sizePut[1] - _size[1][1], _sizePut[1] };
+		if (_sizePut.w >= _sizeMin.w)
+			px = { 0, _size[0][0], _sizePut[0] - _size[1][0], _sizePut[0] };
+		else
+			px = { 0, _sizePut.w / 3, _sizePut.w * 2 / 3, _sizePut.w };
+
+		if (_sizePut.h >= _sizeMin.h)
+			py = { 0, _size[0][1], _sizePut[1] - _size[1][1], _sizePut[1] };
+		else
+			py = { 0, _sizePut.h / 3, _sizePut.h * 2 / 3, _sizePut.h };
 
 		for (int i = 0; i != 9; ++i)
 		{
@@ -114,10 +118,11 @@ public:
 				+ toPosition(Align::GetLT(rect))
 				- _anchor);
 		}
+		
 	}
 
 	/**
-	* @brief 返回设置的大小
+	* @brief 返回大小
 	*/
 	Size GetSize()
 	{
@@ -184,9 +189,9 @@ private:
 	std::array<gcSprite, 9> _spr;
 	Coor* _coor;
 
-	Size _size[2];//0号与8号的大小
-	Size _sizeMin;//最小大小
-	Size _sizePut;//当前大小
+	Size _size[2];// 0号与8号的大小
+	Size _sizeMin;// 正常显示的最小大小
+	Size _sizePut;// 当前大小
 	Position _anchor;
 };
 }

@@ -122,17 +122,29 @@ namespace dl::UI
 
 			if (panel_select)
 			{
-				// 刷新下拉框
-				Position pos = panel_select->GetPosition();
-				pos += _offsetMenu;
-				pos[1] += panel_select->GetRect()[3];
-				_bgCombox->SetOffset(pos);
-				_bgCombox->SetSize({ 400,400 });
+				if (panel_select != panel_select_pre)
+				{
+					Panel* panel_list = panel_select->GetChild(0);
+					// 列表大小计算
+					Position size_list = Align::GetSize(panel_list->GetRect());
+					size_list.h = _locButton.GetDy() * panel_list->GetChildNum();
+
+					// 显示列表
+					panel_list->SetAutoRun(true);
+					panel_list->SetPosPixel(_offsetList);
+					// 设置子按钮大小
+					for (auto& iter : panel_list->GetChildAll())
+					{
+						iter->SetSize({ size_list.w - 1, _locButton.GetDy() - 1 });
+					}
+
+
+					// 刷新下拉框
+					Position offset = panel_select->GetPosition();
+					_bgCombox->SetOffset(offset + _offsetListBg);
+					_bgCombox->SetSize(size_list + _sizeListBg);
+				}
 				_tp._bRenderCombox = true;
-				// 显示列表
-				Panel* panel_list = panel_select->GetChild(0);
-				panel_list->SetAutoRun(true);
-				panel_list->SetPosPixel({ 0, _bgCombox->GetOffset().y });
 			}
 		}
 	}
@@ -222,6 +234,18 @@ namespace dl::UI
 				return iter->GetName();
 		}
 		return {};
+	}
+
+	void Menu::SetListOffset(const Position& offset)
+	{
+		_offsetList = offset;
+	}
+
+	void Menu::SetListBgOffset(const Position& offset, const Position& extra_size)
+	{
+		_offsetListBg = offset;
+		_sizeListBg = extra_size;
+		
 	}
 
 }

@@ -290,6 +290,37 @@ void Panel::_refresh_size()
 		{
 			bg->RefreshSize();
 		}
+		// 跟随大小处理
+		if (Cpt::ElementData* comp = iter->Get<Cpt::ElementData>())
+		{
+			Position size;
+			bool change_size = false;
+			if (comp->_bParentW && comp->_bParentH)
+			{
+				size = GetSize();
+				change_size = true;
+			}
+			else if (comp->_bParentW || comp->_bParentH)
+			{
+				Cpt::GetSize* comp_get_size = iter->Get<Cpt::GetSize>();
+				if (comp_get_size)
+				{
+					size = comp_get_size->Call();
+					if (comp->_bParentW)
+						size.w = GetSize().w;
+					if (comp->_bParentH)
+						size.h = GetSize().h;
+					change_size = true;
+				}
+			}
+
+			if (change_size)
+			{
+				Cpt::SetSize* comp_size = iter->Get<Cpt::SetSize>();
+				if (comp_size)
+					comp_size->Call(size);
+			}
+		}
 	}
 }
 

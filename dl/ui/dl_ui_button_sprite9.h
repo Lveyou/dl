@@ -65,6 +65,10 @@ public:
 			_txtData->_hv = hv;
 	}
 
+	void SetSize(const Position& size)
+	{
+		SetSpriteRect(Button::State::MAX_NUM, createRect(size));
+	}
 	/**
 	* @brief 设置精灵quad
 	* @param[in] state 状态，传入MAX_NUM表示所有
@@ -79,6 +83,9 @@ public:
 	* @note 会拉伸图像
 	*/
 	void SetSpriteColor(Button::State state, const Color& color);
+
+	//! 设置精灵大小跟随文本
+	void SetSpriteSizeWithText(bool with, const Position& extra_size);
 
 	Sprite9* GetSpriteCurrent() { return _spr[GetState()]; }
 
@@ -104,8 +111,18 @@ public:
 private:
 	ButtonSprite9() :
 		_spr{},
-		_txtData{ nullptr }
-	{}
+		_txtData{ nullptr },
+		_bSizeWithText{ false },
+		_extraSize{}
+	{
+		_init_cpt_1();
+	}
+
+	void _init_cpt_1()
+	{
+		_cptSetSize = std::bind(&ButtonSprite9::SetSize, this, std::placeholders::_1);
+		GetCpt()->PushBack(&_cptSetSize);
+	}
 
 	void _init(const std::vector<Sprite9*>& mul_spr);
 
@@ -119,6 +136,11 @@ private:
 		ArrayEnum<Position, Button::State::MAX_NUM> _offset;
 	};
 	TextData* _txtData;
+	bool _bSizeWithText;
+	Position _extraSize;
+
+
+	Cpt::SetSize _cptSetSize;
 
 	virtual void UpdateChild(State state_pre, State state) override
 	{
@@ -146,6 +168,15 @@ private:
 		}
 		if(_txtData)
 			_txtData->_txt->GetCoor()->SetParent(_coor);
+	}
+
+	void _refresh_size()
+	{
+		if (_bSizeWithText)
+		{
+			SetSpriteRect(Button::State::MAX_NUM, 
+				createRect(_extraSize + _txtData->_txt->GetSize()));
+		}
 	}
 };
 

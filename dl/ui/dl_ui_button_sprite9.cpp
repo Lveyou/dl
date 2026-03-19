@@ -11,6 +11,7 @@ UI::ButtonSprite9* ButtonSprite9::Clone()
 {
 	// 注意基类Control复制的正确性
 	ButtonSprite9* ret = new ButtonSprite9(*this);
+	ret->_init_cpt_1();
 
 	for (size_t i = 0; i != _spr.size(); ++i)
 	{
@@ -90,6 +91,8 @@ void ButtonSprite9::SetString(std::string_view str)
 		AddTextDefault();
 	}
 	_txtData->_txt->SetString(str);
+
+	_refresh_size();
 }
 
 void ButtonSprite9::_init(const std::vector<Sprite9*>& mul_spr)
@@ -157,13 +160,13 @@ void ButtonSprite9::AddTextDefault()
 
 void ButtonSprite9::RenderDebug()
 {
-	/*{
-		Position p0 = GetSpriteCurrent()->GetCoor()->GetPosition();
-		Position p1 = p0 + GetSpriteCurrent()->GetSize();
-		g_gfx->SetCoor(_coor);
+	{
+		Position p0 = {};
+		Position p1 = toPosition(GetSpriteCurrent()->GetSize());
+		g_gfx->SetCoor(GetSpriteCurrent()->GetCoor());
 		g_gfx->SetColor(createColor(ColorDef::PURPLE, 1.0f));
 		g_gfx->Rectangle2D(p0, p1);
-	}*/
+	}
 	if (_txtData)
 	{
 		Position p0 = _txtData->_txt->GetCoor()->GetPosition();
@@ -172,6 +175,13 @@ void ButtonSprite9::RenderDebug()
 		g_gfx->SetColor(createColor(ColorDef::PURPLE, 1.0f));
 		g_gfx->Rectangle2D(p0, p1);
 	}
+}
+
+void ButtonSprite9::SetSpriteSizeWithText(bool with, const Position& extra_size)
+{
+	_bSizeWithText = with;
+	_extraSize = extra_size;
+	_refresh_size();
 }
 
 }

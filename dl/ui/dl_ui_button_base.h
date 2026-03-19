@@ -144,6 +144,11 @@ public:
 	{
 		_cptElemData._bRunAble = able;
 	}
+	void SetElementDataAutoSize(bool parent_w, bool parent_h)
+	{
+		_cptElemData._bParentW = parent_w;
+		_cptElemData._bParentH = parent_h;
+	}
 
 	Components* GetCpt() { return &_cpt; }
 
@@ -223,6 +228,7 @@ private:
 	Cpt::RenderDebug _cptRenderDebug;
 	Cpt::ElementData _cptElemData;
 	Cpt::Clone _cptClone;
+	Cpt::GetSize _cptGetSize;
 
 	void _delete_this() { delete this; }
 
@@ -245,6 +251,7 @@ private:
 		_cptSetOpen = std::bind(&Button::SetSelect, this, std::placeholders::_1);
 		_cptRenderDebug = std::bind(&Button::RenderDebug, this);
 		_cptClone = std::bind(&Button::_clone, this);
+		_cptGetSize = std::bind(&Button::GetSize, this);
 
 		_cpt.PushBack(&_cptDeleteThis);
 		_cpt.PushBack(&_cptUpdate);
@@ -258,6 +265,7 @@ private:
 		_cpt.PushBack(&_cptSetOpen);
 		_cpt.PushBack(&_cptRenderDebug);
 		_cpt.PushBack(&_cptClone);
+		_cpt.PushBack(&_cptGetSize);
 
 		_cpt.PushBack(&_cptElemData);
 	}

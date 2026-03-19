@@ -148,6 +148,10 @@ constexpr Rect createRect(const Size& size)
 {
 	return { 0, 0, (int)size[0], (int)size[1] };
 }
+constexpr Rect createRect(const Position& size)
+{
+	return { 0, 0, (int)size[0], (int)size[1] };
+}
 /**
 * @brief 创建一个Rect，依据左上角和大小
 * @param[in] lt 左上角

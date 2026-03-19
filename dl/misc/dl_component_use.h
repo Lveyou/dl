@@ -33,6 +33,8 @@ namespace Cpt
 	using DeleteThis = Function<std::function<void()>, str_uid("DeleteThis")>;//!< 删除自身
 	using Clone = Function<std::function<Components* ()>, str_uid("Clone")>;//!< 克隆
 	using RenderDebug = Function<std::function<void()>, str_uid("RenderD")>;//!< 调试绘图
+	using SetSize = Function<std::function<void(const Position& size)>, str_uid("SetSize")>;//!< 设置大小
+	using GetSize = Function<std::function<Position(void)>, str_uid("GetSize")>;//!< 获取大小
 
 	//! 语言本地化
 	class Lang
@@ -52,9 +54,11 @@ namespace Cpt
 			_pos{},
 			_hv{ Align::LT },
 			_orderOffset{ 0 },
-			_bRunAble{true},
-			_bUpdateAble{true},
-			_bRenderAble{true}
+			_bRunAble{ true },
+			_bUpdateAble{ true },
+			_bRenderAble{ true },
+			_bParentW{ false },
+			_bParentH{ false }
 		{}
 		//! 位置偏移（实际coor位置）
 		Position GetOffset() const
@@ -92,6 +96,9 @@ namespace Cpt
 		bool _bRunAble;		// 可运行
 		bool _bUpdateAble;	// 可更新
 		bool _bRenderAble;	// 可绘制
+
+		bool _bParentW; // 跟随panel宽度
+		bool _bParentH; // 跟随panel高度
 	};
 
 	//! 拖拽组件
