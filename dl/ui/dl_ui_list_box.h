@@ -166,6 +166,8 @@ namespace dl::UI
 		{
 			_init_cpt();
 			_coorItem = Coor::Create();
+			_cbItem = std::bind(&ListBox::_cb_default, 
+				std::placeholders::_1, std::placeholders::_2);
 		}
 
 		Panel* _panel;
@@ -217,7 +219,10 @@ namespace dl::UI
 		// 计算滚轮位置
 		size_t _calc_scroll()
 		{
-			return (size_t)((_scroll + 1.0_f) / _locItem.GetDy());
+			Float dy = _locItem.GetDy();
+			if (dy == 0)
+				return 0;
+			return (size_t)((_scroll + 1.0_f) / dy);
 		}
 		void _limit_scroll();
 		void _refresh_scroll()
@@ -240,6 +245,8 @@ namespace dl::UI
 		}
 		void _refresh_item();
 		void _refresh_select();
+
+		static void _cb_default(Panel* item, Value v);
 	};
 }
 

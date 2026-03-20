@@ -51,6 +51,13 @@ void Panel::AddCpt(Components* cpt)
 	_allEle.push_back(cpt);
 }
 
+void Panel::DelCpt(Components* cpt)
+{
+	auto iter = std::find(_allEle.begin(), _allEle.end(), cpt);
+	if(iter != _allEle.end())
+		_allEle.erase(iter);
+}
+
 void Panel::Add(std::string_view json_path)
 {
 	std::ifstream ifs = File::Get(json_path);

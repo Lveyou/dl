@@ -83,7 +83,6 @@ public:
 	using value_type = T;
 	union
 	{
-		T _data[2];
 		struct
 		{
 			T x;
@@ -99,6 +98,7 @@ public:
 			T col;
 			T row;
 		};
+		T _data[2];
 	};
 	Array() = default;
 
@@ -155,7 +155,6 @@ public:
 	using value_type = T;
 	union
 	{
-		T _data[3];
 		struct
 		{
 			T x;
@@ -168,6 +167,13 @@ public:
 			T h;
 			T d;
 		};
+		struct
+		{
+			T col;
+			T row;
+			T dep;
+		};
+		T _data[3];
 	};
 	Array() = default;
 
@@ -224,7 +230,6 @@ public:
 	using value_type = T;
 	union
 	{
-		T _data[4];
 		struct
 		{
 			T x;
@@ -239,6 +244,7 @@ public:
 			T rb;
 			T lb;
 		};
+		T _data[4];
 	};
 	Array() = default;
 

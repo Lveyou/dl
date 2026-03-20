@@ -37,6 +37,8 @@
 #include "ui/dl_ui_edit_box.h"
 #include "ui/dl_ui_tree.h"
 #include "ui/dl_ui_menu.h"
+#include "ui/dl_ui_window.h"
+#include "ui/dl_ui_extend.h"
 
 //! UI系统
 namespace dl::UI

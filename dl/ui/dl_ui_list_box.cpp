@@ -252,6 +252,17 @@ bool ListBox::IsPickup()
 	return false;
 }
 
+void ListBox::_cb_default(Panel* item, Value v)
+{
+	if (v)
+	{
+		std::string str = v.ToString();
+		item->ExSetString(str);
+	}
+	else
+		item->ExSetString({});
+}
+
 }
 
 #endif

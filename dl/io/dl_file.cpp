@@ -860,6 +860,10 @@ FileImp g_fileImp;
 void InitFileSystem()
 {
 	g_fileImp.Build();
+
+	File::CreateFolder(PathStorage());
+	File::CreateFolder(PathPrivate());
+	File::CreateFolder(PathPublic());
 }
 
 std::string PathCurrent()
@@ -887,7 +891,7 @@ std::string PathTemp()
 std::string PathStorage() 
 {
 #if DL_PLATFORM == DL_PLATFORM_WIN32
-	return fmt::format("{}/dl/{}/", g_fileImp._pathAppDataLocal, Engine::GetParamRef()._projectName);
+	return fmt::format("{}dl/{}/", g_fileImp._pathAppDataLocal, Engine::GetParamRef()._projectName);
 #elif DL_PLATFORM == DL_PLATFORM_ANDROID
 	return g_fileImp._pathExternalFilesDir;
 #endif
@@ -905,7 +909,7 @@ std::string PathStorageRoot()
 std::string PathPrivate()
 {
 #if DL_PLATFORM == DL_PLATFORM_WIN32
-	return fmt::format("{}/dl/{}/", g_fileImp._pathAppDataLocal, Engine::GetParamRef()._projectName);
+	return fmt::format("{}dl/{}/", g_fileImp._pathAppDataLocal, Engine::GetParamRef()._projectName);
 #elif DL_PLATFORM == DL_PLATFORM_ANDROID
 	return g_fileImp._pathFilesDir;
 #endif
@@ -914,7 +918,7 @@ std::string PathPrivate()
 std::string PathPublic()
 {
 #if DL_PLATFORM == DL_PLATFORM_WIN32
-	return fmt::format("{}/dl/{}/", g_fileImp._pathProgramData, Engine::GetParamRef()._projectName);
+	return fmt::format("{}dl/{}/", g_fileImp._pathProgramData, Engine::GetParamRef()._projectName);
 #elif DL_PLATFORM == DL_PLATFORM_ANDROID
 	return g_fileImp._pathExternalStorageDirectory;
 #endif

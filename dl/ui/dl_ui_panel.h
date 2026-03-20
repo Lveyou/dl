@@ -78,7 +78,10 @@ public:
 		CUSTOM,		//!< 手动设置
 		FORCE,		//!< 强行设置全局
 	};
-
+	/**
+	* @brief 添加一个Element
+	*/
+	void AddCpt(Components* cpt);
 	/**
 	* @brief 添加一个Element
 	*/
@@ -89,11 +92,6 @@ public:
 	}
 	//! 脚本导出使用
 	void Add(Text* p) { AddCpt(p->GetCpt()); }
-
-	/**
-	* @brief 添加一个Element
-	*/
-	void AddCpt(Components* cpt);
 	/**
 	* @brief 添加多个Element，通过json文件
 	*/
@@ -102,6 +100,20 @@ public:
 	* @brief 添加子panel
 	*/
 	void AddPanel(Panel* child);
+
+	/**
+	* @brief 移除子Element，不删除
+	* @note 仅移除，不会重新刷其他内容的位置
+	*/
+	void DelCpt(Components* cpt);
+	/**
+	* @brief 添加一个Element
+	*/
+	template<typename T>
+	void Del(T* p)
+	{
+		DelCpt(p->GetCpt());
+	}
 	/**
 	* @brief 克隆
 	*/
