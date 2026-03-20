@@ -649,5 +649,4 @@ void UISprite::_update_animation()
 	txt->GetCoor()->SetParent(_panelMenu->GetCoorRef());
 	txt->GetCoor()->SetPosition({ 0, 300 });
 	txt->SetString("wasd移动，j攻击，space滚动");
-	txt->Render();
 }
