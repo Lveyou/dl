@@ -12,7 +12,7 @@ dl（drawing library）是以 C++ 语言为基础，集成各类 C/C++ 开源库
 
 #### 支持平台
 
-| 平台 | Windows7+  | Linux      | Android | Mac | IOS |
+| 平台 | Windows7+  | Linux      | Android | MacOS | IOS |
 |------|------------|--------------|--------|------|------|
 | 编译 | OK         | OK           | OK    | OK | TODO |
 | 绘图 | OK         | OK           | OK    | OK | TODO |
@@ -154,28 +154,22 @@ git submodule update --init --recursive project/dl_chess_server/
 2. 安装 vulkan-sdk：https://vulkan.lunarg.com/sdk/home
 3. 使用 Android Studio打开build/android目录编译执行
 
-### Mac(Apple M1)
-安装 cmake
+### MacOS
+1. 安装cmake
 ```bash
 # 安装 brew，已安装跳过
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-
 brew update
 brew install cmake
-
 ```
-下载vlukan-sdk：https://sdk.lunarg.com/sdk/download/1.4.341.1/mac/vulkansdk-macos-1.4.341.1.zip
-
-下载完成后解压，按照界面提示进行vlukan的安装
-
-在根目录执行
+2. 安装 vulkan-sdk：https://vulkan.lunarg.com/sdk/home
+3. 编译，在dl根目录执行
 ```
 mdkir -p out
 cd out
 cmake ..
 make -j4 
 ```
-成功后二进制文件在 `/out/project/dl_chess/bin/`
 
 ## 使用说明
 
