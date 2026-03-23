@@ -27,23 +27,52 @@ public:
 	* @brief 创建窗口
 	* @param[in] panel 元素模板
 	*/
-	static FileExplorer* Create()
+	static FileExplorer* Create(UI::Text* txt_path, UI::ListBox* lst)
 	{
 		FileExplorer* ret = new FileExplorer;
+		ret->_txtPath = txt_path;
+		ret->_lst = lst;
+		ret->_init();
 		return ret;
 	}
 
-	void SetListBox(UI::ListBox* lst)
+	void Refresh()
 	{
-		if (_lst)
-			GetPanel()->Del(_lst);
-		GetPanel()->Add(lst);
-		_lst = lst;
-
+		//
+		_txtPath->SetString(_pathCurrent);
+		//
+		_vecDir.clear();
+		_vecDir.push_back("../");
 		File::GetPathContent(_pathCurrent, _vecDir);
+		for (auto& iter : _vecDir)
+		{
+			iter = String::ErasePath(iter, _pathCurrent);
+		}
 		_lst->SetItemData(_vecDir);
 	}
 
+	virtual void Update() override
+	{
+		Window::Update();
+
+		Value v = _lst->GetSelectClickDouble();
+		if (v)
+		{
+			std::string path = v.ToString();
+			if (path.empty())
+				;
+			else if (path == "../")
+			{
+				_pathCurrent = File::GetParentPath(_pathCurrent);
+				Refresh();
+			}
+			else if(path.back() == '/')
+			{
+				_pathCurrent += path;
+				Refresh();
+			}
+		}
+	}
 
 	~FileExplorer() {}
 private:
@@ -52,10 +81,18 @@ private:
 	{
 		_pathCurrent = File::PathPublic();
 	}
-
+	UI::Text* _txtPath;
 	UI::ListBox* _lst;
 	std::string _pathCurrent;
 	std::vector<std::string> _vecDir;
+
+	void _init()
+	{
+		_panel->Add(_txtPath);
+		_panel->Add(_lst);
+
+		Refresh();
+	}
 };
 }
 

@@ -107,6 +107,8 @@ public:
 	~ButtonSprite9()
 	{
 		delete _txtData;
+		for (auto& iter : _spr)
+			delete iter;
 	}
 private:
 	ButtonSprite9() :

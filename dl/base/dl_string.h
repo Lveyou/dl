@@ -841,7 +841,7 @@ inline std::string GetFileStem(std::string_view path_name)
 */
 inline std::string ErasePath(std::string_view path_name, std::string_view path)
 {
-	std::string ret;
+	std::string ret{ path_name };
 	Erase::HeadSub(ret, std::string{ path });
 	return ret;
 }

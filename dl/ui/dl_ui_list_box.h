@@ -147,6 +147,7 @@ namespace dl::UI
 
 
 		void SetElementDataAnchor(const Position& anchor);
+		void SetElementDataPos(const Position& offset);
 		void SetElementDataRunAble(bool able) { _cptElemData._bRunAble = able; }
 
 		[[deprecated]]
@@ -219,6 +220,10 @@ namespace dl::UI
 		// 计算滚轮位置
 		size_t _calc_scroll()
 		{
+			if (_vecItemData.size() <= _num)
+			{// 能完全绘制
+				return 0;
+			}
 			Float dy = _locItem.GetDy();
 			if (dy == 0)
 				return 0;

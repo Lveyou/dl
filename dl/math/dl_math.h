@@ -812,14 +812,27 @@ constexpr bool IsXyInRect(const Point& xy, const Rect& rect)
 		&& xy[0] < rect[2]
 		&& xy[1] < rect[3];
 }
+/**
+* @brief 判断是否三角形
+* @param[in] triangle 三角形
+*/
+constexpr bool IsTriangle(const Triangle& triangle)
+{
+	Position ab = triangle[0] - triangle[1];
+	Position ac = triangle[0] - triangle[2];
+
+	return CrossProduct(ab, ac) != 0;
+}
 
 /**
-* @brief 判断点是否在三角形内
+* @brief 判断点是否在三角形内（包含边）
 * @param[in] dot 点
 * @param[in] triangle 三角形
 */
 constexpr bool IsDotInTriangle(const Position& dot, const Triangle& triangle)
 {
+	if (!IsTriangle(triangle))
+		return false;
 	Position pa = triangle[0] - dot;
 	Position pb = triangle[1] - dot;
 	Position pc = triangle[2] - dot;
@@ -832,15 +845,25 @@ constexpr bool IsDotInTriangle(const Position& dot, const Triangle& triangle)
 }
 
 /**
-* @brief 判断点是否在凸四边形内
+* @brief 判断点是否在四边形内（包含边）
 * @param[in] dot 点
-* @param[in] quad 四边形（凸）
+* @param[in] quad 四边形
 */
 constexpr bool IsDotInQuad(const Position& dot, const Quad& quad)
 {
 	return Math::IsDotInTriangle(dot, GetQuadTriangle0(quad))
 		|| Math::IsDotInTriangle(dot, GetQuadTriangle1(quad));
 }
+
+/**
+* @brief 判断点是否在凸四边形内
+* @param[in] dot 点
+* @param[in] quad 四边形（凸）
+*/
+//constexpr bool IsDotInQuadConvex(const Position& dot, const Quad& quad)
+//{
+//	
+//}
 
 /**
 * @brief 按宽生成黄金比例大小

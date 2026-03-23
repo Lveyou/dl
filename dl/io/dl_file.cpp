@@ -1099,6 +1099,61 @@ bool Rename(std::string_view src, std::string_view tar)
 	return false;
 }
 
+std::string GetParentPath(std::string_view path_name)
+{
+	try
+	{
+		std::string str_path{ path_name };
+		if (!str_path.empty() && str_path.back() == '/')
+			str_path.pop_back();
+
+		std::filesystem::path p{ CastU8StringView(str_path) };
+		str_path = ToString(p.parent_path().u8string());
+		if (!str_path.empty() && str_path.back() != '/')
+			str_path += '/';
+		return str_path;
+	}
+	catch (std::filesystem::filesystem_error& e)
+	{
+		log_err("{}", e.what());
+	}
+	catch (...)
+	{
+		log_err("未知异常！");
+	}
+	return std::string{ path_name };
+}
+
+std::vector<std::string> PathRegular()
+{
+	std::vector<std::string> ret;
+#if DL_PLATFORM == DL_PLATFORM_WIN32
+	// 1. 获取盘符位掩码
+	DWORD drive_mask = GetLogicalDrives();
+	if (drive_mask == 0)
+	{ // 获取失败
+		DWORD error_code = GetLastError();
+		log_warn("获取盘符失败！错误码：{}", error_code);
+	}
+	else
+	{
+		// 2. 遍历 A-Z 盘符（共26个）
+		for (char drive = 'A'; drive <= 'Z'; ++drive) 
+		{
+			// 计算当前盘符对应的位掩码
+			DWORD bit = 1 << (drive - 'A');
+
+			// 判断该位是否为1（盘符存在）
+			if (drive_mask & bit) 
+			{
+				std::string drive_path = std::string(1, drive) + ":/";
+				ret.push_back(drive_path);
+			}
+		}
+	}
+#endif
+	return ret;
+}
 
 }
 

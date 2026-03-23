@@ -125,6 +125,11 @@ void ListBox::SetElementDataAnchor(const Position& anchor)
 	_cptElemData._anchor = anchor;
 }
 
+void ListBox::SetElementDataPos(const Position& pos)
+{
+	_cptElemData._pos = pos;
+}
+
 void ListBox::_limit_scroll()
 {
 	if (_scroll < 0)

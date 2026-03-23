@@ -282,6 +282,12 @@ std::string GetAbsolute(std::string_view path_name);
 * @note 效率较低，可以使用String::ErasePath移除头部字符串
 */
 std::string GetRelative(std::string_view path_name, std::string_view path_base);
+/**
+* @brief 返回上一级路径
+* @param[in] path_name 路径
+* @retval 失败返回原路径
+*/
+std::string GetParentPath(std::string_view path_name);
 
 /**
 * @brief 创建目录
@@ -356,6 +362,11 @@ std::string PathPrivate();
 */
 std::string PathPublic();
 
+/**
+* @brief 返回常用路径
+* @note 盘符、我的文件、主目录等
+*/
+std::vector<std::string> PathRegular();
 
 ////! C++20才有标准化的转换方式s
 //string LastWriteTimeTostring(const std::file_time_type& ftime)

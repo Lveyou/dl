@@ -22,7 +22,7 @@ namespace dl::UI
 class Window
 {
 public:
-	void Update()
+	virtual void Update()
 	{
 		_panel->Update();
 	}
@@ -58,10 +58,13 @@ public:
 	void SetBackground(UI::Background* bg)
 	{
 		if (_bg)
-			GetPanel()->Del(_bg);
+			_panel->Del(_bg);
 
-		GetPanel()->Add(bg);
+		_panel->Add(bg);
 		_bg = bg;
+		_bg->SetSize(_panel->GetSize());
+		_drag._bControlPanel = true;
+		_bg->GetCpt()->PushBack(&_drag);
 	}
 
 
@@ -75,7 +78,7 @@ public:
 	Components* GetCpt() { return &_cpt; }
 
 
-	~Window() {}
+	virtual ~Window() {}
 protected:
 	Window() :
 		_cpt{ this },
@@ -84,10 +87,10 @@ protected:
 		_init_cpt();
 		_init();
 	}
-private:
-
 	Panel* _panel;
+private:
 	Background* _bg;
+	Cpt::Drag _drag;
 
 	Components _cpt;
 	Cpt::DeleteThis _cptDeleteThis;

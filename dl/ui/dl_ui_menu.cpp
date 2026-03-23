@@ -29,7 +29,7 @@ namespace dl::UI
 	{
 		_panel->SetOrder(Math::OffsetOrder(order, 0, 0, 0));
 		_bgMenu->SetOrder(Math::OffsetOrder(order, 0, 0, -1));
-		_bgCombox->SetOrder(Math::OffsetOrder(order, 0, 0, -3));
+		//_bgCombox->SetOrder(Math::OffsetOrder(order, 0, 0, -3));
 	}
 
 	Menu::~Menu()
@@ -140,9 +140,9 @@ namespace dl::UI
 
 
 					// 刷新下拉框
-					Position offset = panel_select->GetPosition();
+					/*Position offset = panel_select->GetPosition();
 					_bgCombox->SetOffset(offset + _offsetListBg);
-					_bgCombox->SetSize(size_list + _sizeListBg);
+					_bgCombox->SetSize(size_list + _sizeListBg);*/
 				}
 				_tp._bRenderCombox = true;
 			}
@@ -151,10 +151,6 @@ namespace dl::UI
 
 	void Menu::Render()
 	{
-		if (_tp._bRenderCombox)
-		{
-			_bgCombox->Render();
-		}
 	}
 
 	void Menu::Refresh(const MenuData& data)
@@ -182,6 +178,8 @@ namespace dl::UI
 		p_list->SetName("menu_list");
 		p_list->SetAutoRun(false);
 		p_list->SetPosPixel(_bgCombox->GetOffset());
+		UI::Background* bg_combox = _bgCombox->Clone();
+		p_list->Add(bg_combox);
 		Locator loc = _locButton;
 		size_t i = 0;
 		for (const MenuNode& node : vec)
@@ -233,11 +231,15 @@ namespace dl::UI
 			}
 			++i;
 		}
+		// 列表大小计算
+		Position size_list = Align::GetSize(p_list->GetRect());
+		size_list.h = _locButton.GetDy() * p_list->GetChildNum();
+		bg_combox->SetSize(size_list + _offsetListBg);
 	}
 
 	void Menu::RenderDebug()
 	{
-		_bgCombox->RenderDebug();
+		//_bgCombox->RenderDebug();
 	}
 
 	std::string Menu::GetClick()
