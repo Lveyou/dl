@@ -181,7 +181,7 @@ std::string Animation::Dump(unsigned tkc)
 		"进度：{}\n"
 		"总进度：{}\n",
 		_name, _dir,
-		dl::to_string_ex(_vecFtime),
+		dl::to_string(_vecFtime),
 		_speed, _count, _countMax,
 		_cur, _vecFtime.size(),
 		str_t, str_k);

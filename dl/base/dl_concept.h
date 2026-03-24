@@ -7,7 +7,7 @@
 * @author	lveyou
 * @date		21-08-12
 *
-* @note		
+* @note		标准库为小写下划线命名，我们使用大写开头
 */
 #pragma once
 
@@ -18,8 +18,7 @@
 
 namespace dl
 {
-#if 1//(DL_PLATFORM != DL_PLATFORM_ANDROID)
-//标准库为小写下划线命名，我们使用大写开头
+
 template<typename T>
 concept PopFrontAble = requires(T x) { x.pop_front(); };
 
@@ -65,20 +64,5 @@ concept IsPointer = std::is_pointer<T>::value;
 //! 是枚举类型
 template<typename T>
 concept IsEnum = std::is_enum<T>::value;
-#else
-#define PopFrontAble typename
-#define IsUnsigned typename
-#define IsSigned typename
-#define IsInteger typename
-#define IsReal typename
-#define IsStandardLayout typename
-#define IsTrivial typename
-#define IsPod typename
-#define IsNotPod typename
-#define IsCopyable typename
-#define IsBase typename
-#define IsPointer typename
-#define IsEnum typename
-#endif
 
 }

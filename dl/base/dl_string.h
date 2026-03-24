@@ -70,7 +70,7 @@ inline std::string operator+(std::string_view a, std::string_view b)
 * @brief to_string包装
 * @note	小数默认两位
 */
-template<typename T>
+template<IsBase T>
 std::string to_string(T v)
 {
 	if constexpr (std::is_floating_point_v<T>)
@@ -79,6 +79,11 @@ std::string to_string(T v)
 	}
 	else
 		return std::to_string(v);
+}
+
+inline std::string to_string(const std::string& str)
+{
+	return str;
 }
 
 /**
@@ -131,7 +136,7 @@ std::string to_string(const ArrayS2<T, N>& arr, std::string_view delimiter = ", 
 * @brief vector通用to_string
 */
 template<typename T>
-std::string to_string_ex(const std::vector<T>& vec, std::string_view delimiter = ", ")
+std::string to_string(const std::vector<T>& vec, std::string_view delimiter = ", ")
 {
 	if (vec.empty())
 		return {};
@@ -154,10 +159,9 @@ std::string to_string(std::exception& e);
 /**
 * @brief buf转为utf8字符串（不进行检查）
 */
-template<>
-std::string to_string<BufferView>(BufferView buf);
-template<>
-inline std::string to_string<Buffer>(Buffer buf)
+std::string to_string(BufferView buf);
+
+inline std::string to_string(Buffer buf)
 {
 	return to_string(BufferView{ buf });
 }

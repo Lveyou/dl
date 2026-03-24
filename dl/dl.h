@@ -31,6 +31,7 @@
 #include <system/dl_audio.h>
 #include <system/dl_midi.h>
 #include <system/dl_thread.h>
+#include <system/dl_process.h>
 #include <system/dl_infoware.h>
 
 #include <dl_render.h>

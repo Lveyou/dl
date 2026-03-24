@@ -516,19 +516,18 @@ void Client::_thread_recv(void* p)
 		std::error_code ec;
 		TcpMessage msg;
 		size_t size = 0;
-		try
-		{
-			c->_imp->_socket.read_some(asio::buffer(&msg._head, sizeof(MsgHead)));
 
-			//
+		c->_imp->_socket.read_some(asio::buffer(&msg._head, sizeof(MsgHead)), ec);
+		if (ec)
+		{
+			c->_imp->_handle_error(ec);
+			return;
+		}
+		else
+		{
 			msg._buf.resize(msg._head._size);
 
 			size = c->_imp->_socket.read_some(asio::buffer(msg._buf));
-		}
-		catch (std::system_error& e)
-		{
-			c->_imp->_handle_error(e.code());
-			return;
 		}
 		assert(size == msg._buf.size());
 

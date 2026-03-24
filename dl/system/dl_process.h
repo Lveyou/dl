@@ -6,18 +6,17 @@
 * @author	lveyou
 * @date		24-04-12
 *
-* @note		只支持windows平台
+* @note		基于subprocess.h库
 */
 #pragma once
 
-#if DL_PLATFORM == DL_PLATFORM_WIN32
 #include <string>
 
 #include "system/dl_thread.h"
 
 namespace dl
 {
-//! 系统进程（平台相关）
+//! 系统进程
 class Process
 {
 public:
@@ -35,44 +34,41 @@ public:
 		std::string _log;
 	};	
 	// 异步调用
-	struct ExecMultiData
+	struct Instance
 	{
 		Thread* _thread;
-		void* _handle;
-		std::string _exe;
-		std::string _cmd;
+		void* _p;
+		std::vector<std::string> _cmd;
 		Result _result;
+		bool _bEnd = false;
+		std::mutex _mutexRet;
 	};
 
 	// 阻塞调用
-	static bool Exec(std::string_view exe, std::string_view cmd,
-		Result* result = nullptr, ExecMultiData* data = nullptr);
+	static bool Exec(const std::vector<std::string>& cmd, Result* result = nullptr);
 
 	// 异步调用
-	static void ExecMulti(ExecMultiData* data, bool terminate_last = false)
-	{
-		if (terminate_last)
-		{
-			data->_thread->Terminate();
-			data->_thread->Clear();
-		}
-		data->_thread->Start(_thread_exec, data);
-	}
+	static bool ExecMulti(const std::vector<std::string>& cmd, Instance* instance);
+
 
 	// 中止进程
-	static void Terminate(ExecMultiData* data);
+	static void Terminate(Instance* data);
 
+	static void Write(Instance* instance, std::string_view str);
 private:
 	static void _thread_exec(void* p)
 	{
-		ExecMultiData* data = (ExecMultiData*)p;
-		Exec(
-			data->_exe,
-			data->_cmd,
-			&data->_result,
-			data);
+		Instance* instance = (Instance*)p;
+
+		while (true)
+		{
+			instance->_mutexRet.lock();
+			instance->_result._log += Process::Read(instance);
+			instance->_mutexRet.unlock();
+		}
 	}
+
+
+	static std::string Read(Instance* instance);
 };
 }
-#endif
-

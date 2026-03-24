@@ -275,8 +275,7 @@ size_t Wcwidth(wchar_t ch)
 
 }
 
-template<>
-std::string to_string<BufferView>(BufferView buf)
+std::string to_string(BufferView buf)
 {
 	std::string ret = { (char*)buf.data(), buf.size() };
 	return ret;
