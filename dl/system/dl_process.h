@@ -13,6 +13,7 @@
 #include <string>
 
 #include "system/dl_thread.h"
+#include "base/dl_list_mt.h"
 
 namespace subprocess
 {
@@ -43,18 +44,32 @@ public:
 	{
 		friend class Process;
 	public:
+		//! 返回所有输出
 		std::string GetOutput()
 		{
 			std::lock_guard guard{ _mutexRet };
 			return _result._str;
 		}
+		//! 按行返回（不包含换行符）
+		ListMultiThread<std::string>& GetOutputLine()
+		{
+			return _listLine;
+		}
+		Instance() :
+			_thread{ nullptr },
+			_p{ nullptr },
+			_bEnd{ false }
+		{
+		}
+		~Instance();
 	private:
 		Thread* _thread;
 		subprocess::Popen* _p;
 		std::vector<std::string> _cmd;
-		bool _bEnd = false;
+		bool _bEnd;
 		std::mutex _mutexRet;
 		Result _result;
+		ListMultiThread<std::string> _listLine;
 	};
 
 	// 阻塞调用
@@ -64,8 +79,6 @@ public:
 	static bool ExecMulti(const std::vector<std::string>& cmd, Instance& instance);
 
 
-	// 中止进程
-	static void Terminate(Instance& instance);
 
 	static void Send(Instance& instance, std::string_view str);
 private:

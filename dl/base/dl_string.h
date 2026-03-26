@@ -584,6 +584,22 @@ inline std::string EraseBlankHead(std::string_view str)
 {
 	return EraseCharHead(str, " \t\n");
 }
+/**
+* @brief 字符串删除末尾换行符号
+*/
+inline std::string EraseEndl(std::string_view str)
+{
+	if (str.empty())
+		return {};
+
+	size_t i = str.size() - 1;
+	for (; i >= 0; --i)
+	{
+		if (str[i] != '\n' && str[i] != '\r')
+			break;
+	}
+	return { str.data(), str.data() + i + 1 };
+}
 
 /**
 * @brief wchar_t字符返回utf8

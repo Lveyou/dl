@@ -65,25 +65,37 @@ namespace dl
 
 		while (true)
 		{
+			std::string str = Process::_read(instance);
+			if(str.empty())
+				break;
 			instance._mutexRet.lock();
-			instance._result._str += Process::_read(instance);
+			instance._result._str += str;
 			instance._mutexRet.unlock();
+			instance._listLine.Add(String::EraseEndl(str));
 			g_time->Sleep();
 		}
 	}
 
 	std::string Process::_read(Instance& instance)
 	{
+		std::string ret;
 		char buf[1024];
-		if (fgets(buf, sizeof(buf), instance._p->output()))
-			return buf;
-		else
-			return {};
+		while (fgets(buf, sizeof(buf), instance._p->output()))
+		{
+			ret += buf;
+			if(ret.back() == '\n')
+				return ret;
+		}
+		// eof or error
+		return ret;
 	}
 
-	void Process::Terminate(Instance& instance)
+
+	Process::Instance::~Instance()
 	{
-		instance._p->kill();
-		instance._thread->Terminate();
+		_p->kill();
+		delete _p;
+		delete _thread;
 	}
+
 }
