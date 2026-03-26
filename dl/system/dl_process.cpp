@@ -1,115 +1,89 @@
 #include "dl_process.h"
 
-#include <subprocess.h>
+#include <cpp-subprocess/subprocess.hpp>
+using namespace subprocess;
 
 #include "memory/dl_code_cvt.h"
 #include "io/dl_log.h"
 #include "base/dl_string.h"
+#include "dl_time.h"
 
 namespace dl
 {
-	bool Process::Exec(const std::vector<std::string>& cmd, Result* result)
+	bool Process::Exec(const std::vector<std::string>& cmd, Result& result)
 	{
-		if (cmd.size() >= 64)
+		try
 		{
-			log_err("命令行参数过多，最多63个！");
-			return false;
+			Popen p = Popen(cmd, output{ PIPE });
+			// 等待结束，并读取管道
+			result._str = p.communicate().first.buf.data();
+			result._exitCode = p.retcode();
+			return true;
 		}
-		const char* p_cmd[64] = {};
-		size_t i = 0;
-		for (; i < cmd.size(); ++i)
+		catch (CalledProcessError& e)
 		{
-			p_cmd[i] = cmd[i].c_str();
+			log_err("创建进程失败{}，{}", dl::to_string(cmd), dl::to_string(e.what()));
 		}
-
-
-		subprocess_s p;
-		int rc = subprocess_create(p_cmd, 0, &p);
-		if (0 != rc) 
+		catch (...)
 		{
-			log_err("创建进程失败[{}]：{}", rc, dl::to_string(cmd));
-			return false;
+			log_err0("未知异常！");
 		}
 
-		int process_return;
-		rc = subprocess_join(&p, &process_return);
-		if (0 != rc)
-		{
-			log_err("执行进程失败[{}]：{}", rc, dl::to_string(cmd));
-			return false;
-		}
-
-		if (result)
-		{
-			result->_exitCode = process_return;
-
-			FILE* p_stdout = subprocess_stdout(&p);
-
-			while (true)
-			{
-				char buf[1024];
-				char* c = fgets(buf, 1024, p_stdout);
-				if (c == nullptr)
-					break;
-				result->_log += buf;
-			}
-		}
-		return true;
+		return false;
 	}
 
-	bool Process::ExecMulti(const std::vector<std::string>& cmd, Instance* instance)
+	bool Process::ExecMulti(const std::vector<std::string>& cmd, Instance& instance)
 	{
-		if (cmd.size() >= 64)
+		try
 		{
-			log_err("命令行参数过多，最多63个！");
-			return false;
+			instance._p = new Popen(cmd, output{ PIPE }, input{ PIPE });
 		}
-		const char* p_cmd[64] = {};
-		size_t i = 0;
-		for (; i < cmd.size(); ++i)
+		catch (CalledProcessError& e)
 		{
-			p_cmd[i] = cmd[i].c_str();
+			log_err("创建进程失败{}，{}", dl::to_string(cmd), dl::to_string(e.what()));
 		}
-
-		instance->_p = new subprocess_s;
-		int rc = subprocess_create(p_cmd, 0, (subprocess_s*)instance->_p);
-		if (0 != rc)
+		catch (...)
 		{
-			log_err("创建进程失败[{}]：{}", rc, dl::to_string(cmd));
-			return false;
+			log_err0("未知异常！");
 		}
 
-		instance->_thread = g_thread->Create();
-		instance->_thread->Start(_thread_exec, instance);
+		instance._thread = g_thread->Create();
+		instance._thread->Start(_thread_exec, &instance);
 
 		return true;
 	}
 
-	void Process::Write(Instance* instance, std::string_view str)
+	void Process::Send(Instance& instance, std::string_view str)
 	{
-		FILE* p_stdin = subprocess_stdin((subprocess_s*)instance->_p);
-		fputs(str.data(), p_stdin);
-		fflush(p_stdin);
+		instance._p->send(std::string{ str } + '\n');
+		fflush(instance._p->input());
 	}
 
-	std::string Process::Read(Instance* instance)
+	void Process::_thread_exec(void* p)
 	{
-		FILE* p_stdout = subprocess_stdout((subprocess_s*)instance->_p);
-		std::string ret;
+		Instance& instance = *(Instance*)p;
+
 		while (true)
 		{
-			char buf[1024];
-			char* c = fgets(buf, 1024, p_stdout);
-			if (c == nullptr)
-				break;
-			ret += buf;
+			instance._mutexRet.lock();
+			instance._result._str += Process::_read(instance);
+			instance._mutexRet.unlock();
+			g_time->Sleep();
 		}
-		return ret;
 	}
 
-	void Process::Terminate(Instance* data)
+	std::string Process::_read(Instance& instance)
 	{
-		//TerminateProcess(data->_p, 0);//终止进程
-		data->_thread->Terminate();
+		char buf[1024];
+		if (fgets(buf, sizeof(buf), instance._p->output()))
+			return buf;
+		else
+			return {};
+	}
+
+	void Process::Terminate(Instance& instance)
+	{
+		instance._p->kill();
+		instance._thread->Terminate();
 	}
 }

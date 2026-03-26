@@ -6,13 +6,18 @@
 * @author	lveyou
 * @date		24-04-12
 *
-* @note		基于subprocess.h库
+* @note		基于cpp-subprocess库
 */
 #pragma once
 
 #include <string>
 
 #include "system/dl_thread.h"
+
+namespace subprocess
+{
+	class Popen;
+}
 
 namespace dl
 {
@@ -31,44 +36,42 @@ public:
 	struct Result
 	{
 		int _exitCode;
-		std::string _log;
+		std::string _str;
 	};	
 	// 异步调用
-	struct Instance
+	class Instance
 	{
+		friend class Process;
+	public:
+		std::string GetOutput()
+		{
+			std::lock_guard guard{ _mutexRet };
+			return _result._str;
+		}
+	private:
 		Thread* _thread;
-		void* _p;
+		subprocess::Popen* _p;
 		std::vector<std::string> _cmd;
-		Result _result;
 		bool _bEnd = false;
 		std::mutex _mutexRet;
+		Result _result;
 	};
 
 	// 阻塞调用
-	static bool Exec(const std::vector<std::string>& cmd, Result* result = nullptr);
+	static bool Exec(const std::vector<std::string>& cmd, Result& result);
 
 	// 异步调用
-	static bool ExecMulti(const std::vector<std::string>& cmd, Instance* instance);
+	static bool ExecMulti(const std::vector<std::string>& cmd, Instance& instance);
 
 
 	// 中止进程
-	static void Terminate(Instance* data);
+	static void Terminate(Instance& instance);
 
-	static void Write(Instance* instance, std::string_view str);
+	static void Send(Instance& instance, std::string_view str);
 private:
-	static void _thread_exec(void* p)
-	{
-		Instance* instance = (Instance*)p;
-
-		while (true)
-		{
-			instance->_mutexRet.lock();
-			instance->_result._log += Process::Read(instance);
-			instance->_mutexRet.unlock();
-		}
-	}
+	static void _thread_exec(void* p);
 
 
-	static std::string Read(Instance* instance);
+	static std::string _read(Instance& instance);
 };
 }

@@ -195,8 +195,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE wcwidth)
 target_link_libraries(${PROJECT_NAME} PRIVATE simde)
 # magic enmu
 include_directories(${CMAKE_SOURCE_DIR}/third/magic_enum/include)
-# subprocess
-include_directories(${CMAKE_SOURCE_DIR}/third/subprocess)
+# cpp-subprocess
+target_link_libraries(${PROJECT_NAME} PRIVATE cpp-subprocess::subprocess)
 
 # curl
 if (NOT DL_DISABLE_CURL)
